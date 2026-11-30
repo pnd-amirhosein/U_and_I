@@ -1,3 +1,8 @@
+import type { IconStyleEnum } from './enums';
+
+/** String variants accepted by the icon registry. */
+export type IconType = `${IconStyleEnum}`;
+
 export type Alert = {
     message: string,
     type: "danger" | "success"

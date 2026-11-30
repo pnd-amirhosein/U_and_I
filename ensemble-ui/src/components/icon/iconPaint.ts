@@ -1,4 +1,4 @@
-type IconType = 'solid' | 'outline' | 'mini' | 'micro';
+import type { IconType } from '../../../packages/core/utils/helpers/types';
 
 // These bundled logos intentionally use their original brand colors and masks.
 const brandIcons = new Set(['angular', 'figma', 'javascript', 'react', 'typescript', 'vue']);

@@ -2,7 +2,7 @@ import { Component, h, State, Element, Listen, Prop, EventEmitter, Event, Watch 
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { formatSelectionLabel, toText } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
-import { isEventInside } from 'packages/core/utils/helpers/events';
+import { isEventInside, readInputValue } from 'packages/core/utils/helpers/events';
 import { positionOverlay } from 'packages/core/utils/helpers/floatingOverlay';
 import { deepGet } from '../../../packages/core/utils/helpers/deep'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
@@ -64,25 +64,21 @@ export class EUIDropdown {
 
     }
 
-    private async onInput(e: InputEvent) {
-        this.value = (e.target as HTMLInputElement).value;
+    private async onInput(e: Event) {
+        const value = readInputValue(e);
+        if (value === undefined) return;
+        this.value = value;
         this.suggestions = [];
         this.loading = true;
 
         try {
-            if (this.displayField) {
+            const field = this.displayField;
+            if (field) {
                 const q = this.value.toLowerCase();
-                const candidates = Array.isArray(this.data) ? this.data : [];
-                this.suggestions = candidates.filter(item => {
-                    const values = deepGet(item, this.displayField!);
-                    if (Array.isArray(values)) {
-                        return values.some(v => String(v).toLowerCase().includes(q));
-                    }
-                    if (values !== undefined && values !== null) {
-                        return String(values).toLowerCase().includes(q);
-                    }
-                    return false;
-                });
+                const candidates: unknown[] = Array.isArray(this.data) ? this.data : [];
+                this.suggestions = candidates.filter(item =>
+                    deepGet(item, field).some(value => String(value).toLowerCase().includes(q))
+                );
             } else {
                 console.error('Error fetching suggestions: please add display field!');
             }
@@ -99,7 +95,7 @@ export class EUIDropdown {
         }
     }
 
-    private getSafeDisplay(item: any): string {
+    private getSafeDisplay(item: unknown): string {
         return formatSelectionLabel(item, this.displayField ? deepGet(item, this.displayField) : []);
     }
 
@@ -154,7 +150,7 @@ export class EUIDropdown {
         positionOverlay(this.positionScope, trigger, popup);
     }
 
-    private selectItem(item: any) {
+    private selectItem(item: unknown) {
         this.value = this.getSafeDisplay(item);
         this.itemSelected?.emit(item);
         this.suggestions = [];
@@ -222,7 +218,7 @@ export class EUIDropdown {
                     compact={this.compact}
                     value={this.value}
                     placeholder={this.placeholder}
-                    onInput={(e: any) => this.onInput(e)}
+                    onInput={e => this.onInput(e)}
                     onBlur={() => this.handleBlur()}
                     noClearButton={this.noClearButton}
                     {...attrs} {...this.nativeAttrs}

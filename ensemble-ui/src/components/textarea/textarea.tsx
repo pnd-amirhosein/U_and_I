@@ -1,5 +1,6 @@
 import { Component, Prop, h, Host, Element, State, Watch, EventEmitter, Event } from '@stencil/core';
 import { stepNumericValue, toText } from 'packages/core/utils/helpers/values';
+import { readInputValue } from 'packages/core/utils/helpers/events';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { classNames } from 'packages/core/utils/helpers/classNames';
@@ -76,8 +77,10 @@ export class EUITextarea {
     return true;
   }
 
-  private onInput = (e: InputEvent) => {
-    this.value = (e.target as HTMLTextAreaElement).value;
+  private onInput = (e: Event) => {
+    const value = readInputValue(e);
+    if (value === undefined) return;
+    this.value = value;
     this.isValid = this.validate(this.value);
   };
 

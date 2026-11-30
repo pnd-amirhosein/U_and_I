@@ -6,7 +6,6 @@ import { getEventsOfTheDay } from 'packages/core/utils/helpers/date/eventsOfTheD
 import { HolidayService } from 'packages/core/utils/helpers/date/holiday.service';
 import { CalendarEventType, Holiday, HolidayEventType } from 'packages/core/utils/helpers/types';
 import { dayTimeHours } from 'packages/core/utils/helpers/date/holiday.data';
-import { EuiMonthCardCustomEvent } from 'src/components';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
 
@@ -61,7 +60,7 @@ export class EUIDayView {
         this.currentDay = this.day;
     }
 
-    changeDay = (e: EuiMonthCardCustomEvent<Date>) => {
+    changeDay = (e: CustomEvent<Date>) => {
         const newValue = e.detail.getDate() - 1;
         this.currentDay = newValue;
     }

@@ -1,10 +1,9 @@
 import { Component, Prop, h, Element, State, Host } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
-import { CalendarViewEnum } from 'packages/core/utils/helpers/enums'
+import { CalendarViewEnum, isCalendarView } from 'packages/core/utils/helpers/enums'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { getCurrentWeekIndex } from 'packages/core/utils/helpers/date/calendar.utils'
 import type { CalendarEventType, HolidayEventType } from 'packages/core/utils/helpers/types';
-import type { EuiCalendarHeaderCustomEvent } from 'src/components';
 @Component({
     tag: 'eui-calendar',
     styleUrl: "./calendars.scss",
@@ -29,12 +28,12 @@ export class EUICalendar {
         this.currentViewMode = this.calendarViewMode ?? CalendarViewEnum.year;
     }
 
-    onDateChange = (e: EuiCalendarHeaderCustomEvent<Date>) => {
+    onDateChange = (e: CustomEvent<Date>) => {
         this.currentDate = new Date(e.detail);
     }
 
-    onViewChange = (event: EuiCalendarHeaderCustomEvent<any>) => {
-        this.currentViewMode = (event.detail ?? CalendarViewEnum.year) as CalendarViewEnum;
+    onViewChange = (event: CustomEvent<unknown>) => {
+        this.currentViewMode = isCalendarView(event.detail) ? event.detail : CalendarViewEnum.year;
     }
 
     render() {

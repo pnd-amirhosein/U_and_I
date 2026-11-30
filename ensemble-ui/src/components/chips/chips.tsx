@@ -2,7 +2,7 @@ import { Component, h, State, Element, Listen, Prop, EventEmitter, Event } from 
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { formatSelectionLabel } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
-import { isEventInside } from 'packages/core/utils/helpers/events';
+import { isEventInside, readInputValue } from 'packages/core/utils/helpers/events';
 import { positionOverlay } from 'packages/core/utils/helpers/floatingOverlay';
 import { deepEqual, deepGet } from '../../../packages/core/utils/helpers/deep'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
@@ -27,7 +27,7 @@ export class EUIChips {
 
     @State() loading: boolean = false;
     @State() value: string = '';
-    @State() selectedChips: any[] = []
+    @State() selectedChips: unknown[] = []
     @State() typingMode: boolean = false;
     @State() isChipsMenuOpen = false; // why state? cuz it is changing "counter" to "active" mode!
 
@@ -84,25 +84,21 @@ export class EUIChips {
 
     }
 
-    private async onInput(e: InputEvent) {
-        this.value = (e.target as HTMLInputElement).value;
+    private async onInput(e: Event) {
+        const value = readInputValue(e);
+        if (value === undefined) return;
+        this.value = value;
         this.suggestions = [];
         this.loading = true;
 
         try {
-            if (this.displayField) {
+            const field = this.displayField;
+            if (field) {
                 const q = this.value.toLowerCase();
-                const candidates = Array.isArray(this.data) ? this.data : [];
-                this.suggestions = candidates.filter(item => {
-                    const values = deepGet(item, this.displayField!);
-                    if (Array.isArray(values)) {
-                        return values.some(v => String(v).toLowerCase().includes(q));
-                    }
-                    if (values !== undefined && values !== null) {
-                        return String(values).toLowerCase().includes(q);
-                    }
-                    return false;
-                });
+                const candidates: unknown[] = Array.isArray(this.data) ? this.data : [];
+                this.suggestions = candidates.filter(item =>
+                    deepGet(item, field).some(value => String(value).toLowerCase().includes(q))
+                );
             } else {
                 console.error('Error fetching suggestions: please add display field!');
             }
@@ -119,7 +115,7 @@ export class EUIChips {
         }
     }
 
-    private getSafeDisplay(item: any): string {
+    private getSafeDisplay(item: unknown): string {
         return formatSelectionLabel(item, this.displayField ? deepGet(item, this.displayField) : []);
     }
 
@@ -231,7 +227,7 @@ export class EUIChips {
         positionOverlay(this.menuScope, trigger, popup);
     }
 
-    private selectItem(element: HTMLLIElement, item: any) {
+    private selectItem(element: HTMLLIElement, item: unknown) {
         // this.value = this.getSafeDisplay(item);
         // this.itemSelected?.emit(item);
         this.value = "";
@@ -305,7 +301,7 @@ export class EUIChips {
 
     }
 
-    deleteChip = (chip: any, chipElement?: HTMLElement) => {
+    deleteChip = (chip: unknown, chipElement?: HTMLElement) => {
         this.selectedChips = this.selectedChips.filter(x => !deepEqual(x, chip));
         if (this.selectedChips.length == 0) {
             this.openCloseChipsMenu(true)
@@ -351,7 +347,7 @@ export class EUIChips {
                 <eui-input
                     value={this.value}
                     placeholder={this.placeholder}
-                    onInput={(e: any) => this.onInput(e)}
+                    onInput={e => this.onInput(e)}
                     onBlur={() => this.handleBlur()}
                     showClear={false}
                     {...attrs} {...this.nativeAttrs}

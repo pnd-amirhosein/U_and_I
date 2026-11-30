@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.0.14
+
+### EUI-2.07 · Common TypeScript contracts and Datepicker layout
+
+- Narrow internal selection data to `unknown`; use typed dynamic field reads and native event contracts without changing public prop or event declarations.
+- Share calendar view validation and the icon registry type; use a fixed two-number decade range and correct Datepicker day-event typing.
+- Guard malformed input events and object equality with shadowed `hasOwnProperty`.
+- Give Datepicker a viewport-capped 24rem minimum width, compact responsive grids and a flexible heading; keep the trigger width when wider and leave other calendars/overlays unchanged.
+- Add contract regression tests; no new dependencies.
+
 ## 0.0.13
 
 ### EUI-2.06 · Shared positioning and overlay utilities

@@ -8,6 +8,10 @@
     position: absolute;
     padding: 0;
     overflow-y: auto;
+    // Keep a usable calendar when the trigger is narrow, without exceeding the viewport.
+    box-sizing: border-box;
+    min-width: min(24rem, calc(100vw - 16px));
+    max-width: calc(100vw - 16px);
     font-size: var(--font-paragraph-fontSize);
     font-weight: var(--font-paragraph-fontWeight);
     font-family: inherit;
@@ -23,11 +27,50 @@
     .eui--mntcard {
         border: unset !important;
 
-        background-color: var(--color-neutral-10);
+        background-color: var(--color-neutral-50);
 
         @media (prefers-color-scheme: dark) {
             background-color: var(--color-neutral-900);
         }
+    }
+
+    // Calendar cards also appear in standalone views; compact only the popup grids.
+    .date-container .days-grid,
+    .date-container .weekdays,
+    .date-container .months-grid,
+    .date-container .decade-grid {
+        gap: var(--space-sm);
+        row-gap: var(--space-lg);
+        padding-inline: var(--space-lg);
+    }
+
+    .date-container .days-grid,
+    .date-container .weekdays {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+
+    .date-container .months-grid,
+    .date-container .decade-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .date-container .days-grid .day-cell {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 2.5rem;
+        padding-inline: var(--space-xs);
+        text-align: center;
+        &:not(.is-selected) {
+            border: 1px solid transparent;
+        }
+    }
+
+    .date-container .months-grid .day-cell,
+    .date-container .decade-grid .year-cell {
+        min-width: 0;
+        padding-inline: var(--space-xs);
+        text-align: center;
+        overflow-wrap: anywhere;
     }
 
     eui-decade-card {
@@ -43,11 +86,17 @@
         .topbar {
             display: grid;
             align-items: center;
-            gap: var(--space-2xl);
-            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-sm);
+            grid-template-columns: auto minmax(0, 1fr) auto;
             justify-items: center;
-            padding: var(--space-2xl) var(--space-3xl);
+            padding: var(--space-2xl) var(--space-lg);
             padding-bottom: var(--space-lg);
+
+            .central-value {
+                min-width: 0;
+                text-align: center;
+                overflow-wrap: anywhere;
+            }
 
             &>* {
                 font-size: var(--font-h5-fontSize);

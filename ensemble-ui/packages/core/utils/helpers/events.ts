@@ -10,3 +10,11 @@ export function isEventInside(
     const path = event.composedPath();
     return boundaries.some(boundary => boundary != null && path.includes(boundary));
 }
+
+/** Read a text control's value; ignore events without a string-valued target. */
+export function readInputValue(event: Pick<Event, 'target'>): string | undefined {
+    const target = event.target;
+    return target && 'value' in target && typeof target.value === 'string'
+        ? target.value
+        : undefined;
+}

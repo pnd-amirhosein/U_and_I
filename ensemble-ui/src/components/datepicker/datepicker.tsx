@@ -3,11 +3,9 @@ import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { isEventInside } from 'packages/core/utils/helpers/events';
 import { positionOverlay } from 'packages/core/utils/helpers/floatingOverlay';
-// import { deepGet } from '../../../packages/core/utils/helpers/deep'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { DatepickerViewEnum } from 'packages/core/utils/helpers/enums';
 import { monthNumberToText } from 'packages/core/utils/helpers/date/calendar.utils';
-import { EuiDecadeCardCustomEvent, EuiYearCardCustomEvent } from 'src/components';
 
 @Component({
     tag: 'eui-datepicker',
@@ -31,7 +29,7 @@ export class EUIDatepicker {
     @State() currentDate: Date = new Date();
     @State() currentViewMode: DatepickerViewEnum = DatepickerViewEnum.day;
     @State() loading: boolean = false;
-    @State() currentDecade: number[] = [1900 - 1909]
+    @State() currentDecade: [number, number] = [1900, 1909]
     @State() currentMonth?: number
     @State() currentYear?: number
 
@@ -149,17 +147,17 @@ export class EUIDatepicker {
         this.currentYear = this.date.getFullYear();
     }
 
-    changeDay = (e: EuiYearCardCustomEvent<Date>) => {
+    changeDay = (e: CustomEvent<Date>) => {
         this.currentDate = new Date(this.currentYear ?? this.currentDate.getFullYear(),
             this.currentMonth ?? this.currentDate.getMonth(), e.detail.getDate());
         this.dateChanged?.emit(this.currentDate)
         this.openCloseDatepicker()
     }
-    changeMonth = (e: EuiYearCardCustomEvent<Date>) => {
+    changeMonth = (e: CustomEvent<Date>) => {
         this.currentMonth = e.detail.getMonth() ?? this.currentDate.getMonth()
         this.changeViewToDay()
     }
-    changeYear = (e: EuiDecadeCardCustomEvent<Date>) => {
+    changeYear = (e: CustomEvent<Date>) => {
         this.currentYear = e.detail.getFullYear() ?? this.currentDate.getFullYear()
         this.changeViewToMonth()
     }

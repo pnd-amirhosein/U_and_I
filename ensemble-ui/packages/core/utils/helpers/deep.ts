@@ -1,15 +1,19 @@
-// packages/core/utils/helpers/deep.ts
-export function deepGet(obj: any, path: string): any[] {
+/** Read a dynamic field without exposing an unchecked `any` to callers. */
+export function readField(value: unknown, key: string): unknown {
+  return value == null ? undefined : (value as Record<string, unknown>)[key];
+}
+
+export function deepGet(obj: unknown, path: string): unknown[] {
   if (!obj || !path) return [];
 
   const parts = path.split('.');
-  const results: any[] = [];
+  const results: unknown[] = [];
 
-  function recurse(current: any, i: number) {
+  function recurse(current: unknown, i: number) {
     if (current == null) return;
 
     const key = parts[i];
-    const next = current[key];
+    const next = readField(current, key);
 
     if (Array.isArray(next)) {
       next.forEach(item => recurse(item, i + 1));
@@ -24,7 +28,7 @@ export function deepGet(obj: any, path: string): any[] {
   return results;
 }
 
-export function deepEqual(a: any, b: any): boolean {
+export function deepEqual(a: unknown, b: unknown): boolean {
   if (a === b) return true;
 
   if (typeof a !== typeof b) return false;
@@ -40,7 +44,7 @@ export function deepEqual(a: any, b: any): boolean {
     const bKeys = Object.keys(b);
     if (aKeys.length !== bKeys.length) return false;
 
-    return aKeys.every(key => b.hasOwnProperty(key) && deepEqual(a[key], b[key]));
+    return aKeys.every(key => Object.prototype.hasOwnProperty.call(b, key) && deepEqual(readField(a, key), readField(b, key)));
   }
 
   return false;

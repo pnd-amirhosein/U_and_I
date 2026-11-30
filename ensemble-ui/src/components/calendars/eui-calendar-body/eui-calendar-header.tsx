@@ -1,9 +1,9 @@
 import { Component, EventEmitter, Prop, h, Event, Element, State, Host } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
-import { CalendarViewEnum } from 'packages/core/utils/helpers/enums'
+import { CalendarViewEnum, isCalendarView } from 'packages/core/utils/helpers/enums'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { monthNumberToText } from 'packages/core/utils/helpers/date/calendar.utils'
-import { EuiCalendarNavigatorCustomEvent, EuiDropdownCustomEvent } from 'src/components';
+import { readField } from 'packages/core/utils/helpers/deep';
 
 @Component({
     tag: 'eui-calendar-header',
@@ -32,16 +32,17 @@ export class EUICalendarHeader {
         this.currentViewMode = this.calendarViewMode ?? CalendarViewEnum.year;
     }
 
-    onViewChange = (event: EuiDropdownCustomEvent<any>) => {
+    onViewChange = (event: CustomEvent<unknown>) => {
 
-        const newView = event.detail.name as CalendarViewEnum;
+        const newView = readField(event.detail, "name");
+        if (!isCalendarView(newView)) return;
 
         this.currentViewMode = newView
 
         this.viewChange?.emit(this.currentViewMode)
     }
 
-    changeDate = (e: EuiCalendarNavigatorCustomEvent<Date>) => {
+    changeDate = (e: CustomEvent<Date>) => {
         this.currentDate = new Date(e.detail);
         this.dateChange?.emit(this.currentDate)
     }

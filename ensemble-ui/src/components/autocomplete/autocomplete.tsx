@@ -1,8 +1,9 @@
 import { Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
+import { readField } from 'packages/core/utils/helpers/deep';
 import { formatSelectionLabel } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
-import { isEventInside } from 'packages/core/utils/helpers/events';
+import { isEventInside, readInputValue } from 'packages/core/utils/helpers/events';
 import { positionOverlay } from 'packages/core/utils/helpers/floatingOverlay';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
@@ -24,7 +25,7 @@ export class EUIAutoComplete {
 
   @State() loading: boolean = false;
   @State() value: string = '';
-  @State() suggestions: any[] = [];
+  @State() suggestions: unknown[] = [];
 
   private dropdownClicked = false;
   private readonly positionScope = new CleanupScope();
@@ -32,9 +33,11 @@ export class EUIAutoComplete {
   public inputEl?: HTMLElement;
   private dropdownEl: HTMLUListElement | null = null;
 
-  private async onInput(e: InputEvent) {
+  private async onInput(e: Event) {
     if (!this.hostEl.isConnected) return;
-    this.value = (e.target as HTMLInputElement).value;
+    const value = readInputValue(e);
+    if (value === undefined) return;
+    this.value = value;
 
     const signal = this.requestScope.reset();
     if (typeof this.fetchSuggestions !== 'function') {
@@ -63,8 +66,8 @@ export class EUIAutoComplete {
     }
   }
 
-  private getSafeDisplay(item: any): string {
-    const value = item != null && this.displayField ? item[this.displayField] : undefined;
+  private getSafeDisplay(item: unknown): string {
+    const value = this.displayField ? readField(item, this.displayField) : undefined;
     return formatSelectionLabel(item, [value]);
   }
 
@@ -107,7 +110,7 @@ export class EUIAutoComplete {
   }
 
 
-  private selectItem(item: any) {
+  private selectItem(item: unknown) {
     // 1. Set the input's visual value to the display text (e.g., the title)
     this.value = this.getSafeDisplay(item);
 
@@ -167,7 +170,7 @@ export class EUIAutoComplete {
         <eui-input
           value={this.value}
           placeholder={this.placeholder}
-          onInput={(e: any) => this.onInput(e)}
+          onInput={e => this.onInput(e)}
           onBlur={() => this.handleBlur()}
           {...attrs} {...this.nativeAttrs}
 
