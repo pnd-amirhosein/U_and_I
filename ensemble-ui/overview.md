@@ -46,3 +46,7 @@ The compact Input clear icon uses a token-sized square independently of the inpu
 Phase 2 audit: all 39 component implementations use the common attribute and style utilities; the six body-mounted positioning paths use `positionOverlay()`. Keep component-specific state, selection behavior and rendering in components. Public event/value conventions, native form integration, general selector scoping, full overlay viewport sizing, accessibility and performance remain scheduled for subsequent phases. No generic component base class or overlay manager is needed for the current architecture.
 
 For source changes, run `npm run typecheck` with installed dependencies before `npm run build`. Transpilation/syntax checks and helper tests alone do not catch missing component members.
+
+## Component API standardization (EUI-3.01)
+
+See [API conventions](docs/API-CONVENTIONS.md) for the proposed Phase 3 development standard and [API audit](docs/API-AUDIT.md) for the source baseline inventory and migration risks. The conventions require maintainer approval before runtime migrations. Existing public contracts remain unchanged in v0.0.17.

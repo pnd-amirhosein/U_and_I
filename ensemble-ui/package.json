@@ -1,6 +1,6 @@
 {
   "name": "ensemble-ui",
-  "version": "0.0.16",
+  "version": "0.0.17",
   "description": "Framework-independent Ensemble UI component library built with Stencil.",
   "types": "dist/types/index.d.ts",
   "main": "dist/cjs/ensemble-ui.cjs.js",
@@ -73,7 +73,9 @@
     "dist-vue/",
     "installation.md",
     "overview.md",
-    "ANGULAR-APF.md"
+    "ANGULAR-APF.md",
+    "docs/API-CONVENTIONS.md",
+    "docs/API-AUDIT.md"
   ],
   "scripts": {
     "start": "npm run generate:assets && stencil build --dev --watch --serve",

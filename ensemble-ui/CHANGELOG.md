@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.17
+
+### EUI-3.01 · Component API conventions and audit
+
+- Inventory all 39 component declarations, including 234 props, 36 events, slots and explicit custom event names; no decorated public methods currently exist.
+- Document proposed naming, value, event, interaction, validation, method and compatibility conventions for maintainer approval.
+- Record migration risks and preserve all current component contracts, behavior and dependency versions. Documentation-only release.
+
 ## 0.0.16
 
 ### EUI-2.08 · Input/Textarea compilation hotfix

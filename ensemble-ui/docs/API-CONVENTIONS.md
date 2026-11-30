@@ -1,0 +1,98 @@
+# Ensemble UI API conventions
+
+EUI-3.01 | v0.0.17 | Proposed standard, pending maintainer approval
+
+This document defines the target public API for new components and subsequent Phase 3 migrations. It is not a description of behavior already implemented. Existing APIs remain in effect until a versioned migration explicitly implements and documents a change. See [the source API audit](API-AUDIT.md) for the v0.0.16 baseline.
+
+## 1. Principles
+
+- Stencil source is authoritative; generate Angular, React and Vue wrappers. Never edit generated output to fix a core contract.
+- Similar responsibilities should have similar names, types and behavior. Do not force identical APIs onto unrelated components.
+- Prefer native HTML behavior where appropriate, focused shared helpers, explicit types and straightforward component implementations.
+- Keep component state, styling, public contracts and framework integration separate. Avoid a universal base class or public API added only for symmetry.
+- Preserve existing names, defaults, event details, slots and import paths until their migration is approved.
+
+## 2. Naming and attributes (EUI-3.02)
+
+| Responsibility | Target convention |
+| --- | --- |
+| Element name | `eui-` prefix with kebab-case; retain existing tags (including `eui-auto-complete` and `eui-progressbar`) |
+| JS/TS property, method and data member | camelCase; PascalCase for exported types |
+| HTML attributes for new primitive props | kebab-case, with exact mapping documented; no silent change to existing explicit attribute aliases |
+| Size | `size: 'sm' \| 'md' \| 'lg'` where those sizes make sense; use `compact` for density, not a second unrelated size scale |
+| Semantic appearance | `variant` for intent (primary, danger, success, warning, neutral, info where applicable) |
+| Presentation | `mode` for rendering treatment; `type` for native control type or a genuine content kind (e.g. Icon style) |
+| Layout | `orientation: 'horizontal' \| 'vertical'`; `direction` for LTR/RTL when required |
+| Content | default slot for primary content, kebab-case named slots; preserve existing slots |
+| Native escape hatches | retain `nativeAttrs` and `styleValue`; document target element and precedence per component |
+
+Use explicit property types, meaningful defaults and JSDoc for units, nullability and constraints. Use properties/bindings, not string attributes, for objects, arrays, callbacks, RegExp and Date. Avoid introducing stringified JSON prop contracts. Keep library-defined record fields camelCase for new interfaces; existing `Title`, `Icon`, `Children`, `Action` fields require compatibility aliases or an approved migration. Do not rename keys in consumer-owned selection records.
+
+`nativeAttrs` remains an escape hatch, not a substitute for core interaction props. Future migration must define a forwarding allow/exclusion policy, prevent duplicated IDs and ensure forwarded attributes cannot bypass disabled/readonly behavior. Preserve current precedence until reviewed. Do not claim ARIA or native form support solely because attributes are forwarded.
+
+Use `unknown` for arbitrary input internally, narrow before reading and preserve original objects in selection events. Export named public types through supported package entry points when implemented. Narrowing public `any` to `unknown` can break TypeScript consumers; review examples and declarations before changing it. Do not advertise generic component type inference unless every supported wrapper actually supports it.
+
+## 3. Value contracts (EUI-3.02 / 3.04)
+
+`value` represents the domain value, not its formatted label. `defaultValue` initializes an uncontrolled value only once. A proposed controlled API is explicit: when `value` is provided the application owns it; when absent (`undefined`) the component owns state initialized from `defaultValue`. No automatic mode switching after initialization; document precedence and test both modes. Keep existing mutable prop behavior as a legacy contract until each component's migration is approved. A proposed controlled component may show an optimistic draft during editing only if documented and reconciled with the next external value. Do not rely on truthiness to determine ownership or emptiness.
+
+| Category | Proposed value / clearing behavior |
+| --- | --- |
+| Input / Textarea | string, including numeric input text; clear to `''`; parse to number at the application boundary when needed |
+| Checkbox | existing `'null' \| 'false' \| 'partial' \| 'true'` string union; preserve configurable state cycling; do not convert to boolean |
+| Radio | item `value` identifies choice; `checked` is its boolean selected state; group value is the selected string or null when empty |
+| Dropdown / Autocomplete | selected item (consumer data); null for no selection; query/display label is distinct state |
+| Chips | selected item array; clear to `[]`; publish a fresh array on selection changes, never mutate consumer arrays |
+| Slider / Progressbar | finite ratio 0–1 (not 0–100); Progressbar is display-only |
+| Knob | finite numeric value in its min/max range; display-only in current API |
+| Toggle / Tab | zero-based selected index, not item label |
+| Stepper | zero-based step index; preserve completed-state sentinel equal to step count until documented otherwise |
+| Paginator | one-based integer page; minimum one under current total-page policy |
+| Datepicker | Date or null for no date; keep display formatting separate; no ISO/timezone conversion without a defined calendar contract |
+| Calendar | navigation date and selected date are different concepts; preserve view-specific events; clarify current public date semantics before migration |
+| Color Picker | confirmed hex string, with draft color distinct from committed value; preserve confirm/cancel semantics |
+
+Null is proposed for empty scalar selection, but an item that itself is null cannot simultaneously represent a distinct selection; document the allowed selection domain and reserve a sentinel only after approval. Preserve `0`, `false` and empty-string items. Use immutable array updates; define equality explicitly and preserve current `deepEqual` behavior until separately reviewed.
+
+External assignments, initialization and internal reconciliation must not generate user-change notifications. Reset and clear need explicit documented behavior; do not use initialization as an implicit reset. Tests must cover unchanged values, invalid ranges, external changes, falsy values, initial defaults, and controlled parent acceptance/rejection.
+
+## 4. Events (EUI-3.03)
+
+The proposed standard for value-bearing interactive controls is `valueChange`, emitted as a Stencil `CustomEvent<T>` whose `detail` is the domain value, not a browser event or a `{ value }` envelope. Keep camelCase event spelling consistent with existing Checkbox and Stencil wrappers. DOM listeners use exact event names; framework wrapper binding names and payload access must be checked against generated output. Explicitly use `{ bubbles: true, composed: true, cancelable: false }` for new notification events; use cancelable events only for documented vetoable actions with a checked cancellation result.
+
+```ts
+// Proposed contract, not an existing API change.
+@Event({ bubbles: true, composed: true, cancelable: false })
+valueChange!: EventEmitter<string>;
+```
+
+- Notify on user-originated effective value changes, including clear and step operations; for typing/dragging notify as the value changes. A separate commit event is justified only by a real requirement. Color Picker should notify on confirmation, not discarded drafts.
+- For a controlled component, the event requests the next value; the parent decides whether to apply it. For uncontrolled components update internal state before notification. Do not echo parent writes back as new events.
+- Action/notification events (`itemClick`, `primaryClick`, `dismissing`, date/view navigation) are not necessarily value changes. Preserve their meaning; new payload-less notifications use `void`.
+- Native input/change/focus/blur/keyboard/click events must retain their normal browser meaning. Avoid synthetic duplicates or wrapping native events in same-named custom events in new contracts. Keep existing legacy events and timing until their migration is explicitly approved. Test propagation through composed controls and detached overlays; a child event must not masquerade as the parent's own domain event. Do not globally stop native propagation merely to avoid conflicts.
+- Additive event migration: new event and legacy event may both fire once per documented interaction; preserve each legacy payload and timing. Document subscribing to one contract rather than both. Do not blindly re-emit legacy events that previously never fired (notably Chips). Do not change existing `change` listeners to a different detail type in place.
+
+## 5. Interaction states (EUI-3.05)
+
+- `disabled` blocks user value changes and activation, popup opening, clear/step actions and keyboard interaction; cancel active drag/fetch/popup work as appropriate. Native disabled semantics take precedence over attribute escape hatches. Programmatic updates remain allowed and silent.
+- `readonly` permits reading, focus, selection and copying where appropriate, but blocks user modification. Only expose on controls for which it has a clear meaning.
+- `loading` signals pending work, with documented interaction policy. For asynchronous search, keep typing available and disregard obsolete results; a pending submit may block repeated activation. Do not assume loading always equals disabled.
+- Use real semantic attributes and accessible names; define focus treatment and ARIA by component. Full form participation, labels, keyboard behavior and WCAG evaluation are Phase 6 work, not claimed by adding flags.
+
+## 6. Validation (EUI-3.06)
+
+Retain current `Validation` rules (`required`, `minLength`, `maxLength`, `pattern`, synchronous `custom`) and `Alert` API during migration. `validateText()` is the common evaluation path for text controls. Define a typed result separating validity from an optional error message; internal validation must not overwrite consumer-owned configuration. Validate on documented triggers (proposed input/clear/step/external value updates with separate display policy); don't emit value events solely because validation changes. Keep error text separate from the domain value. Later align externally supplied invalid state, native constraints and form adapters; async validation is not part of this proposal.
+
+## 7. Methods (EUI-3.07)
+
+Current inventory has zero `@Method()` declarations. Ordinary public class members are not automatically custom-element methods. Add only operations consumers need: candidates `clear()` for clearable controls, `open()`/`close()` for popups, a focus operation (prefer `setFocus()` to avoid collision with inherited HTMLElement `focus()`), and an explicit validation method if required. Stencil public methods use `@Method()` and return Promise; document effects, disabled behavior, return values and event semantics. Don't expose internal state, measurement or cleanup operations. Test through actual custom elements and generated wrappers.
+
+## 8. Compatibility and release gates (EUI-3.08)
+
+Apply compatibility rules throughout Phase 3, not only in its last task. Add aliases only for equivalent contracts; define precedence when both names are set (canonical explicitly supplied value wins; legacy defaults must not override it). Preserve old attribute aliases, payload shapes, data fields, import paths and default behavior. Type narrowing, value ownership, event timing, newly emitted events, disabled semantics and default changes all count as potential compatibility changes even in 0.x. Deprecation means documented alternative, examples, and removal only in a separately approved breaking release. Maintain migration notes per version. Do not silently drop aliases or use console warnings on every render.
+
+For every runtime migration: update the API audit/migration notes, add focused behavior tests, run `npm run typecheck`, `npm run test:tooling`, `npm run test:unit`, `npm run build`, `npm run pack:check`, compare freshly generated declarations and wrapper output, and verify all affected framework showcases. Include negative tests and actual public event observations, not just syntax or helper tests. Clearly label checks blocked in the implementation environment. Maintainer approval is the final gate.
+
+## 9. Approval points
+
+Before implementation, approve the proposed value/event model (including controlled vs existing mutable behavior), null selection policy, naming/alias policy and native event separation. If a component cannot adopt a convention compatibly, retain its existing API and document a migration plan. EUI-3.01 itself changes no component behavior. Version assignments after v0.0.17 are provisional.
