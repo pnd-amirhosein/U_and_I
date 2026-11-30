@@ -2,12 +2,12 @@ import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers
 import type { ValueMode } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element, State, Watch, EventEmitter, Event } from '@stencil/core';
 import { stepNumericValue, toText } from 'packages/core/utils/helpers/values';
-import { validateText } from 'packages/core/utils/helpers/validation';
+import { evaluateTextValidation, resolveValidationAlert } from 'packages/core/utils/helpers/validation';
 import { readInputValue } from 'packages/core/utils/helpers/events';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { classNames } from 'packages/core/utils/helpers/classNames';
-import { Alert, Validation } from "packages/core/utils/helpers/types";
+import type { Alert, Validation, ValidationDisplay, ValidationResult } from "packages/core/utils/helpers/types";
 
 @Component({
   tag: 'eui-textarea',
@@ -26,6 +26,12 @@ export class EUITextarea {
   private controlled = false;
 
   @Prop() validation?: Validation;
+  /** External invalid state; false never overrides a failed local rule. */
+  @Prop() invalid: boolean = false;
+  /** Optional error text override, including an intentional empty string. */
+  @Prop() errorMessage?: string;
+  /** Show local feedback immediately or after the first enabled blur. */
+  @Prop() validationDisplay: ValidationDisplay = 'immediate';
   @Prop() alert: Alert = { message: "There's an error!", type: "danger" };
   @Prop() mode: 'normal' | 'outline' | 'text-textarea' = 'normal';
   @Prop() type: HTMLTextAreaElement['type'] = 'text';
@@ -67,41 +73,61 @@ export class EUITextarea {
   @Event() keyPress?: EventEmitter<any>;
 
   private inputEl!: HTMLTextAreaElement;
-  @State() isValid: boolean = true;
+  @State() validationResult: ValidationResult = { valid: true };
+  @State() validationBlurred: boolean = false;
+  private committingText = false;
   @State() passwordVisible: boolean = false;
 
   componentWillLoad() {
     this.controlled = this.valueMode === 'controlled';
-    if (!this.controlled && this.defaultValue !== undefined) this.value = this.defaultValue;
-    if (this.controlled || this.defaultValue !== undefined) this.valueChanged(this.value);
+    if (!this.controlled && this.defaultValue !== undefined) {
+      this.commitText(this.defaultValue);
+    } else {
+      this.valueChanged(this.value);
+    }
   }
 
   /** Watch for external value changes */
   @Watch('value')
   valueChanged(newValue: string) {
     const value = toText(newValue);
-    this.isValid = this.validate(value);
+    if (!this.committingText) this.updateValidation();
     if (this.inputEl && this.inputEl.value !== value) this.inputEl.value = value;
   }
 
   private resetInput = () => {
     if (this.interactionLocked) return;
     const changed = toText(this.value) !== '';
-    if (!this.controlled) this.value = '';
+    if (!this.controlled) this.commitText('');
     if (this.inputEl) this.inputEl.value = toText(this.value);
-    this.isValid = this.validate(toText(this.value));
     this.clear?.emit(null);
     if (changed) this.valueChange?.emit('');
-    if (this.controlled) this.valueChanged(this.value);
+    if (this.controlled && this.inputEl) this.inputEl.value = toText(this.value);
   };
 
-  private validate(value: string) {
-    const result = validateText(value, this.validation);
-    if (typeof result === 'string') {
-      this.alert = { message: result, type: 'danger' };
-      return false;
+  @Watch('validation')
+  protected updateValidation() {
+    this.validationResult = evaluateTextValidation(toText(this.value), this.validation);
+  }
+
+  private commitText(value: string) {
+    // Stencil's value watcher is synchronous. Evaluate exactly once for a
+    // local edit, and still evaluate no-op actions such as clearing empty text.
+    this.committingText = true;
+    try {
+      this.value = value;
+    } finally {
+      this.committingText = false;
     }
-    return result;
+    this.updateValidation();
+  }
+
+  private onBlur = (e: FocusEvent) => {
+    if (!this.interactionDisabled) {
+      this.validationBlurred = true;
+      this.updateValidation();
+    }
+    this.hostEl.dispatchEvent(new CustomEvent('blur', { detail: e, bubbles: true }));
   };
 
   private onInput = (e: Event) => {
@@ -113,10 +139,7 @@ export class EUITextarea {
       return;
     }
     const changed = toText(this.value) !== value;
-    if (!this.controlled) {
-      this.value = value;
-      this.isValid = this.validate(this.value);
-    }
+    if (!this.controlled) this.commitText(value);
     if (changed) this.valueChange?.emit(value);
     if (this.controlled) {
       // Reconcile after the native event has finished bubbling.
@@ -133,10 +156,10 @@ export class EUITextarea {
     const next = stepNumericValue(this.value, this.step, direction, this.min, this.max);
     if (next === undefined) return;
     const changed = toText(this.value) !== next;
-    if (!this.controlled) this.value = next;
+    if (!this.controlled) this.commitText(next);
     this.change?.emit({ value: next });
     if (changed) this.valueChange?.emit(next);
-    if (this.controlled) this.valueChanged(this.value);
+    if (this.controlled && this.inputEl) this.inputEl.value = toText(this.value);
   }
 
   private increment = () => this.stepValue(1);
@@ -144,11 +167,15 @@ export class EUITextarea {
 
   render() {
     const value = toText(this.value);
+    const alert = resolveValidationAlert(
+      this.validationResult, this.alert, this.invalid, this.errorMessage,
+      this.validationDisplay !== 'blur' || this.validationBlurred,
+    );
 
     const attrs = getNativeAttributes(this.hostEl.attributes, [
       'disabled', 'readonly', 'loading',
       'value', 'valueMode', 'defaultValue',
-      'validation',
+      'validation', 'invalid', 'errorMessage', 'validationDisplay',
       'alert',
       'mode',
       'type',
@@ -173,15 +200,13 @@ export class EUITextarea {
           data-eui-disabled={this.interactionDisabled ? "true" : undefined}
           data-eui-readonly={this.interactionReadonly ? "true" : undefined}
         >
-          <span class={classNames("textarea",
-            !this.isValid && this.alert.type == 'danger' && "danger",
-            this.isValid && this.alert.type == 'success' && "success")}>
+          <span class={classNames("textarea", alert?.type)}>
 
             <textarea
               ref={el => (this.inputEl = el!)}
               value={value}
               onInput={this.onInput}
-              onBlur={(e) => this.hostEl.dispatchEvent(new CustomEvent('blur', { detail: e, bubbles: true }))}
+              onBlur={this.onBlur}
               class={{
                 [`textarea--${this.mode}`]: this.mode !== 'normal',
               }}
@@ -192,6 +217,7 @@ export class EUITextarea {
               {...attrs} {...withoutInteractionFlags(this.nativeAttrs)}
               disabled={this.interactionDisabled}
               readOnly={this.interactionReadonly}
+              {...(alert?.type === 'danger' ? { "aria-invalid": "true" } : {})}
               {...(this.loading ? { "aria-busy": "true" } : {})}
             />
 
@@ -254,16 +280,16 @@ export class EUITextarea {
           </span>
 
           {/* Alerts */}
-          {(!this.isValid && this.alert.type === 'danger') && (
+          {alert?.type === 'danger' && alert.message !== '' && (
             <span class="alert danger">
               <eui-icon name='exclamation-triangle' type='solid'></eui-icon>
-              <p class="alert-text">{this.alert.message}</p>
+              <p class="alert-text">{alert.message}</p>
             </span>
           )}
-          {(this.isValid && this.alert.type === 'success') && (
+          {alert?.type === 'success' && (
             <span class="alert success">
               <eui-icon name='check-circle' type='solid'></eui-icon>
-              <p class="alert-text">{this.alert.message}</p>
+              <p class="alert-text">{alert.message}</p>
             </span>
           )}
         </div>

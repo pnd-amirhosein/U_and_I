@@ -1,11 +1,10 @@
 import { EuiInput } from 'ensemble-ui/react'
 
-export default function InputPage() {
-  const sell = '1'
+const successValidation = {
+  custom: (value: string): boolean | string => value.trim().length > 0 || 'Enter a value.'
+}
 
-  const checkMate = (value: unknown): boolean => {
-    return !value
-  }
+export default function InputPage() {
 
   return (
     <div className="doc">
@@ -70,9 +69,8 @@ export default function InputPage() {
         <EuiInput
           styleValue="width:25vw;"
           type="text"
-          validation={{
-            custom: checkMate(sell),
-          }}
+          value="Ready"
+          validation={successValidation}
           alert={{
             message: 'There is a success!',
             type: 'success',

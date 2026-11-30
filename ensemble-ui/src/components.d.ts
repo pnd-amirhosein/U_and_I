@@ -5,10 +5,10 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { Alert, BreadcrumbData, CalendarEventType, CheckboxValue, ComponentSize, FeedData, HolidayEventType, Orientation, TabData, TreeData, Validation, ValueMode } from "../packages/core/utils/helpers/types";
+import { Alert, BreadcrumbData, CalendarEventType, CheckboxValue, ComponentSize, FeedData, HolidayEventType, Orientation, TabData, TreeData, Validation, ValidationDisplay, ValueMode } from "../packages/core/utils/helpers/types";
 import { CalendarViewEnum, FeedMode } from "../packages/core/utils/helpers/enums";
 import { ToggleItem } from "./components/toggle/toggle";
-export { Alert, BreadcrumbData, CalendarEventType, CheckboxValue, ComponentSize, FeedData, HolidayEventType, Orientation, TabData, TreeData, Validation, ValueMode } from "../packages/core/utils/helpers/types";
+export { Alert, BreadcrumbData, CalendarEventType, CheckboxValue, ComponentSize, FeedData, HolidayEventType, Orientation, TabData, TreeData, Validation, ValidationDisplay, ValueMode } from "../packages/core/utils/helpers/types";
 export { CalendarViewEnum, FeedMode } from "../packages/core/utils/helpers/enums";
 export { ToggleItem } from "./components/toggle/toggle";
 export namespace Components {
@@ -447,6 +447,15 @@ export namespace Components {
          */
         "disabled": boolean;
         /**
+          * Optional error text override, including an intentional empty string.
+         */
+        "errorMessage"?: string;
+        /**
+          * External invalid state; false never overrides a failed local rule.
+          * @default false
+         */
+        "invalid": boolean;
+        /**
           * Pending work; does not lock editable text/search controls.
           * @default false
          */
@@ -485,6 +494,11 @@ export namespace Components {
          */
         "type": HTMLInputElement['type'];
         "validation"?: Validation;
+        /**
+          * Show local feedback immediately or after the first enabled blur.
+          * @default 'immediate'
+         */
+        "validationDisplay": ValidationDisplay;
         /**
           * External value prop (mutable so it can be updated from parent)
           * @default ''
@@ -838,6 +852,15 @@ export namespace Components {
          */
         "disabled": boolean;
         /**
+          * Optional error text override, including an intentional empty string.
+         */
+        "errorMessage"?: string;
+        /**
+          * External invalid state; false never overrides a failed local rule.
+          * @default false
+         */
+        "invalid": boolean;
+        /**
           * Pending work; does not lock editable text/search controls.
           * @default false
          */
@@ -876,6 +899,11 @@ export namespace Components {
          */
         "type": HTMLTextAreaElement['type'];
         "validation"?: Validation;
+        /**
+          * Show local feedback immediately or after the first enabled blur.
+          * @default 'immediate'
+         */
+        "validationDisplay": ValidationDisplay;
         /**
           * External value prop (mutable so it can be updated from parent)
           * @default ''
@@ -2139,6 +2167,15 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * Optional error text override, including an intentional empty string.
+         */
+        "errorMessage"?: string;
+        /**
+          * External invalid state; false never overrides a failed local rule.
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
           * Pending work; does not lock editable text/search controls.
           * @default false
          */
@@ -2186,6 +2223,11 @@ declare namespace LocalJSX {
          */
         "type"?: HTMLInputElement['type'];
         "validation"?: Validation;
+        /**
+          * Show local feedback immediately or after the first enabled blur.
+          * @default 'immediate'
+         */
+        "validationDisplay"?: ValidationDisplay;
         /**
           * External value prop (mutable so it can be updated from parent)
           * @default ''
@@ -2568,6 +2610,15 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * Optional error text override, including an intentional empty string.
+         */
+        "errorMessage"?: string;
+        /**
+          * External invalid state; false never overrides a failed local rule.
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
           * Pending work; does not lock editable text/search controls.
           * @default false
          */
@@ -2615,6 +2666,11 @@ declare namespace LocalJSX {
          */
         "type"?: HTMLTextAreaElement['type'];
         "validation"?: Validation;
+        /**
+          * Show local feedback immediately or after the first enabled blur.
+          * @default 'immediate'
+         */
+        "validationDisplay"?: ValidationDisplay;
         /**
           * External value prop (mutable so it can be updated from parent)
           * @default ''
@@ -2856,6 +2912,9 @@ declare namespace LocalJSX {
         "value": string;
         "valueMode": ValueMode;
         "defaultValue": string;
+        "invalid": boolean;
+        "errorMessage": string;
+        "validationDisplay": ValidationDisplay;
         "mode": 'normal' | 'outline' | 'text-input';
         "type": HTMLInputElement['type'];
         "placeholder": string;
@@ -2981,6 +3040,9 @@ declare namespace LocalJSX {
         "value": string;
         "valueMode": ValueMode;
         "defaultValue": string;
+        "invalid": boolean;
+        "errorMessage": string;
+        "validationDisplay": ValidationDisplay;
         "mode": 'normal' | 'outline' | 'text-textarea';
         "type": HTMLTextAreaElement['type'];
         "placeholder": string;

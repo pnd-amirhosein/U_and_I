@@ -64,3 +64,7 @@ See [v0.0.20 value ownership migration](docs/API-MIGRATION-0.0.20.md). Existing 
 See [v0.0.21 interaction state migration](docs/API-MIGRATION-0.0.21.md). Disabled controls block activation and clear/step/selection actions; readonly controls preserve inspection without modifications. Loading Button blocks repeat submission, while text/search controls remain editable. Locking overlays or Slider disposes active resources. Programmatic value updates and existing event payloads remain supported.
 
 For Angular showcases, bind boolean properties with `[disabled]="true"` (or a boolean expression), not `disabled="true"`. After public API changes, build the library and compile both Angular showcases (`npm run build` in each sibling application) with strict template checking; a successful library build alone is insufficient.
+
+### Validation contracts (v0.0.23)
+
+See [v0.0.23 validation migration](docs/API-MIGRATION-0.0.23.md). Use `evaluateTextValidation()` and `resolveValidationAlert()` for Input/Textarea. Evaluate accepted values independently of feedback visibility; do not mutate `alert`. Use stable rule objects and pass a custom callback, not its result. External errors are additive (`invalid`, `errorMessage`); optional `validationDisplay="blur"` delays local feedback until the first enabled blur. All four showcase custom-validation examples use actual callbacks. Verify all four showcase builds whenever contracts change.

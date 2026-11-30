@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.23
+
+### EUI-3.06 · Validation contracts
+
+- Separate synchronous text validation results from the consumer-owned `alert` configuration. Preserve existing rules and callback return types.
+- Add `invalid`, `errorMessage` and `validationDisplay` to Input and Textarea; validate initial and accepted values and rule replacements, with optional feedback after first blur. External errors are immediate.
+- Prevent duplicate rule evaluation for local writes; preserve legacy events and controlled ownership. Correct custom validator examples in all four showcases.
+- Add 16 permanent validation regression tests and migration documentation. No dependency changes.
+
 ## 0.0.22
 
 ### EUI-3.05 · Angular showcase compatibility hotfix

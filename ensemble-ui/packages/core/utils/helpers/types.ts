@@ -17,6 +17,14 @@ export type Alert = {
     type: "danger" | "success"
 }
 
+/** Result of evaluating synchronous text validation rules. */
+export type ValidationResult =
+    | { valid: true }
+    | { valid: false; message?: string };
+
+/** When local validation feedback becomes visible. */
+export type ValidationDisplay = 'immediate' | 'blur';
+
 export type Validation = {
     required?: boolean;
     minLength?: number;

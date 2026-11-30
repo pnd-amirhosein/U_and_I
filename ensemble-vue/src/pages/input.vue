@@ -2,10 +2,8 @@
 
 import { EuiInput } from 'ensemble-ui/vue';
 
-const sell = '1'
-
-const checkMate = (value: unknown): boolean => {
-  return !value
+const successValidation = {
+  custom: (value: string): boolean | string => value.trim().length > 0 || 'Enter a value.'
 }
 </script>
 
@@ -81,9 +79,8 @@ const checkMate = (value: unknown): boolean => {
       <EuiInput
         styleValue="width:25vw;"
         type="text"
-        :validation="{
-          custom: checkMate(sell)
-        }"
+        value="Ready"
+        :validation="successValidation"
         :alert="{
           message: 'There is a success!',
           type: 'success'
