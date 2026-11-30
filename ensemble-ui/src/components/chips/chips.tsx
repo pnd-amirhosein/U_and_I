@@ -3,7 +3,7 @@ import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { formatSelectionLabel } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { isEventInside } from 'packages/core/utils/helpers/events';
-import { computePosition, autoUpdate, offset, flip, shift } from '@floating-ui/dom';
+import { positionOverlay } from 'packages/core/utils/helpers/floatingOverlay';
 import { deepEqual, deepGet } from '../../../packages/core/utils/helpers/deep'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { classNames } from 'packages/core/utils/helpers/classNames';
@@ -170,28 +170,9 @@ export class EUIChips {
         this.inputEl = trigger;
         this.isDropdownOpen = true;
 
-        // start floating-ui auto update
         const popup = this.chipsEl;
         if (!popup) return;
-        const signal = this.suggestionsScope.reset();
-        this.suggestionsScope.add(autoUpdate(trigger, popup, async () => {
-            if (signal.aborted) return;
-            const { x, y } = await computePosition(trigger, popup, {
-                placement: 'bottom-start',
-                middleware: [offset(6), flip(), shift({ padding: 8 })],
-            });
-            if (signal.aborted) return;
-
-            Object.assign(popup.style, {
-                position: 'absolute',
-                left: `${x}px`,
-                top: `${y}px`,
-                width: `${trigger.offsetWidth}px`,
-                zIndex: '9999',
-                visibility: 'visible',
-                opacity: '1',
-            });
-        }), signal);
+        positionOverlay(this.suggestionsScope, trigger, popup);
     }
 
     private renderChipsMenu = () => {
@@ -247,25 +228,7 @@ export class EUIChips {
 
         const popup = this.chipsMenuEl;
         if (!popup) return;
-        const signal = this.menuScope.reset();
-        this.menuScope.add(autoUpdate(trigger, popup, async () => {
-            if (signal.aborted) return;
-            const { x, y } = await computePosition(trigger, popup, {
-                placement: 'bottom-start',
-                middleware: [offset(6), flip(), shift({ padding: 8 })],
-            });
-            if (signal.aborted) return;
-
-            Object.assign(popup.style, {
-                position: 'absolute',
-                left: `${x}px`,
-                top: `${y}px`,
-                width: `${trigger.offsetWidth}px`,
-                zIndex: '9999',
-                visibility: 'visible',
-                opacity: '1',
-            });
-        }), signal);
+        positionOverlay(this.menuScope, trigger, popup);
     }
 
     private selectItem(element: HTMLLIElement, item: any) {

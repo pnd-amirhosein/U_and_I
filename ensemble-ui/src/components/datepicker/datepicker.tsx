@@ -2,7 +2,7 @@ import { Component, h, State, Element, Listen, Prop, EventEmitter, Event, Watch 
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { isEventInside } from 'packages/core/utils/helpers/events';
-import { computePosition, autoUpdate, offset, flip, shift } from '@floating-ui/dom';
+import { positionOverlay } from 'packages/core/utils/helpers/floatingOverlay';
 // import { deepGet } from '../../../packages/core/utils/helpers/deep'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { DatepickerViewEnum } from 'packages/core/utils/helpers/enums';
@@ -88,26 +88,7 @@ export class EUIDatepicker {
         popup.style.display = 'block';
         this.inputEl = trigger;
 
-        // start floating-ui auto update
-        const signal = this.positionScope.reset();
-        this.positionScope.add(autoUpdate(trigger, popup, async () => {
-            if (signal.aborted) return;
-            const { x, y } = await computePosition(trigger, popup, {
-                placement: 'bottom-start',
-                middleware: [offset(6), flip(), shift({ padding: 8 })],
-            });
-            if (signal.aborted) return;
-
-            Object.assign(popup.style, {
-                position: 'absolute',
-                left: `${x}px`,
-                top: `${y}px`,
-                width: `${trigger.offsetWidth}px`,
-                zIndex: '9999',
-                visibility: 'visible',
-                opacity: '1',
-            });
-        }), signal);
+        positionOverlay(this.positionScope, trigger, popup);
     }
 
     private cleanupDatepicker() {

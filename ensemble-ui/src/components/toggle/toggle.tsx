@@ -6,8 +6,7 @@ import {
     Element,
     State,
     Event,
-    EventEmitter,
-    Watch
+    EventEmitter
 } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 
@@ -41,17 +40,10 @@ export class EUIToggle {
 
     private frameId?: number;
 
-    componentDidLoad() {
-        this.moveIsland();
-    }
+    private resizeObserver?: ResizeObserver;
+    private observedElements: HTMLElement[] = [];
 
-    @Watch("value")
-    valueChangedWatcher() {
-        this.scheduleMoveIsland();
-    }
-
-    @Watch("data")
-    dataChangedWatcher() {
+    componentDidRender() {
         this.scheduleMoveIsland();
     }
 
@@ -61,6 +53,9 @@ export class EUIToggle {
 
     disconnectedCallback() {
         this.cancelMoveIsland();
+        this.resizeObserver?.disconnect();
+        this.resizeObserver = undefined;
+        this.observedElements = [];
     }
 
     private cancelMoveIsland() {
@@ -73,14 +68,29 @@ export class EUIToggle {
         if (!this.hostEl.isConnected) return;
         this.frameId = requestAnimationFrame(() => {
             this.frameId = undefined;
+            if (!this.hostEl.isConnected) return;
+            this.observeLayout();
             this.moveIsland();
         });
+    }
+
+    private observeLayout() {
+        if (typeof ResizeObserver === 'undefined') return;
+        const track = this.hostEl.querySelector<HTMLElement>('.tgl');
+        const elements = track ? [track, ...Array.from(track.querySelectorAll<HTMLElement>(':scope > .item'))] : [];
+        if (elements.length === this.observedElements.length &&
+            elements.every((element, index) => element === this.observedElements[index])) return;
+
+        this.resizeObserver ??= new ResizeObserver(() => this.scheduleMoveIsland());
+        this.resizeObserver.disconnect();
+        for (const element of elements) this.resizeObserver.observe(element);
+        this.observedElements = elements;
     }
 
     private select(index: number) {
 
         if (this.disabled) return;
-        if (this.data[index]?.disabled) return;
+        if (!this.data[index] || this.data[index].disabled) return;
 
         this.value = index;
         this.moveIsland();

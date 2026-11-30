@@ -12,7 +12,7 @@
 
     .island {
         position: absolute;
-        left: var(--space-sm);
+        left: 0; // Item offsetLeft already includes track padding.
         top: var(--space-sm);
         bottom: var(--space-sm);
         width: 0;

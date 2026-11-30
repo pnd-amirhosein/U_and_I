@@ -2,7 +2,7 @@ import { Component, h, Element, Event, EventEmitter, State, Prop } from "@stenci
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { isEventInside } from 'packages/core/utils/helpers/events';
-import { computePosition, autoUpdate, offset, flip, shift } from "@floating-ui/dom";
+import { positionOverlay } from 'packages/core/utils/helpers/floatingOverlay';
 import { parseStyleString } from "packages/core/utils/helpers/parseStyle";
 
 @Component({
@@ -133,18 +133,7 @@ export class EUIColorPicker {
         this.syncUI();
 
         const popup = this.popupEl;
-        const signal = this.positionScope.reset();
-        this.positionScope.add(autoUpdate(trigger, popup, async () => {
-            if (signal.aborted) return;
-            const { x, y } = await computePosition(trigger, popup, {
-                placement: "top", middleware: [offset(8), flip(), shift({ padding: 8 })]
-            });
-            if (signal.aborted) return;
-            Object.assign(popup.style, {
-                position: "absolute", left: `${x}px`, top: `${y}px`, zIndex: "9999"
-            });
-            popup.style.visibility = "visible";
-        }), signal);
+        positionOverlay(this.positionScope, trigger, popup, { placement: "top", gap: 8, matchWidth: false });
     }
 
     private handleColorPick = (ev: MouseEvent) => {

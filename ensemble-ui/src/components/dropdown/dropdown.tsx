@@ -3,7 +3,7 @@ import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { formatSelectionLabel, toText } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { isEventInside } from 'packages/core/utils/helpers/events';
-import { computePosition, autoUpdate, offset, flip, shift } from '@floating-ui/dom';
+import { positionOverlay } from 'packages/core/utils/helpers/floatingOverlay';
 import { deepGet } from '../../../packages/core/utils/helpers/deep'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
@@ -149,28 +149,9 @@ export class EUIDropdown {
         this.inputEl = trigger;
         this.isOpen = true;
 
-        // start floating-ui auto update
         const popup = this.dropdownEl;
         if (!popup) return;
-        const signal = this.positionScope.reset();
-        this.positionScope.add(autoUpdate(trigger, popup, async () => {
-            if (signal.aborted) return;
-            const { x, y } = await computePosition(trigger, popup, {
-                placement: 'bottom-start',
-                middleware: [offset(6), flip(), shift({ padding: 8 })],
-            });
-            if (signal.aborted) return;
-
-            Object.assign(popup.style, {
-                position: 'absolute',
-                left: `${x}px`,
-                top: `${y}px`,
-                width: `${trigger.offsetWidth}px`,
-                zIndex: '9999',
-                visibility: 'visible',
-                opacity: '1',
-            });
-        }), signal);
+        positionOverlay(this.positionScope, trigger, popup);
     }
 
     private selectItem(item: any) {

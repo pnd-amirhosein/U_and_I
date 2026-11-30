@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.13
+
+### EUI-2.06 · Shared positioning and overlay utilities
+
+- Centralized six Floating UI positioning routines across five components, keeping existing placements, gaps, shift padding, width policies and popup ownership.
+- Apply absolute positioning and matched width before measurement; ignore stale or detached results and handle positioning failures.
+- Fixed Toggle indicator double-counting track padding. Recalculate after renders and layout resizing; dispose ResizeObserver and pending frames on disconnect.
+- Added overlay positioning regression tests; no new dependencies or public prop/event contract changes.
+
 ## 0.0.12
 
 ### EUI-2.05 · Shared DOM and lifecycle utilities
