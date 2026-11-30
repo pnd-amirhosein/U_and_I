@@ -36,3 +36,13 @@ Use `positionOverlay()` from `packages/core/utils/helpers/floatingOverlay.ts` fo
 Internal data from flexible selection APIs stays `unknown` until inspected. Use `readField()` / `deepGet()` for dynamic fields, `readInputValue()` for native text input events, and `CustomEvent<T>` when only the event detail is needed. Keep consumer-facing `any` prop/event declarations unchanged until the API standardization phase. `isCalendarView()` validates unknown view selections against the existing enum.
 
 Datepicker retains trigger-matched positioning, with its CSS minimum and maximum width controlling the measured calendar layout. Popup-only grid rules adapt to narrow viewports without changing standalone calendar cards.
+
+## Shared architecture completion (EUI-2.08)
+
+Use `validateText()` for common text validation. Components own alert presentation and event emission; the helper returns a boolean or the custom message. `filterByDisplayField()` reuses existing nested-field lookup for local selection search. Do not apply it to Autocomplete's externally supplied search function.
+
+The compact Input clear icon uses a token-sized square independently of the input line height. Other icon-bar actions retain their existing styles.
+
+Phase 2 audit: all 39 component implementations use the common attribute and style utilities; the six body-mounted positioning paths use `positionOverlay()`. Keep component-specific state, selection behavior and rendering in components. Public event/value conventions, native form integration, general selector scoping, full overlay viewport sizing, accessibility and performance remain scheduled for subsequent phases. No generic component base class or overlay manager is needed for the current architecture.
+
+For source changes, run `npm run typecheck` with installed dependencies before `npm run build`. Transpilation/syntax checks and helper tests alone do not catch missing component members.

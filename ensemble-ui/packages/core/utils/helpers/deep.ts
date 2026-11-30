@@ -49,3 +49,12 @@ export function deepEqual(a: unknown, b: unknown): boolean {
 
   return false;
 }
+
+
+/** Filter by the existing nested display-field lookup, without modifying the source. */
+export function filterByDisplayField<T>(items: readonly T[], field: string, query: string): T[] {
+  const normalizedQuery = query.toLowerCase();
+  return Array.isArray(items) ? items.filter(item =>
+    deepGet(item, field).some(value => String(value).toLowerCase().includes(normalizedQuery)),
+  ) : [];
+}

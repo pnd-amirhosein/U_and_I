@@ -171,5 +171,14 @@
         eui-icon {
             padding: var(--space-sm);
         }
+
+        // The clear action must not inherit the full-size icon-bar padding.
+        // Keep its artwork and clickable area independent of the input height.
+        .input .icon-bar > eui-icon.clear-button {
+            flex: 0 0 auto;
+            width: var(--space-3xl);
+            height: var(--space-3xl);
+            padding: var(--space-xs);
+        }
     }
 }

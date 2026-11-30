@@ -4,7 +4,7 @@ import { formatSelectionLabel } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { isEventInside, readInputValue } from 'packages/core/utils/helpers/events';
 import { positionOverlay } from 'packages/core/utils/helpers/floatingOverlay';
-import { deepEqual, deepGet } from '../../../packages/core/utils/helpers/deep'
+import { deepEqual, deepGet, filterByDisplayField } from '../../../packages/core/utils/helpers/deep'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { classNames } from 'packages/core/utils/helpers/classNames';
 
@@ -94,11 +94,7 @@ export class EUIChips {
         try {
             const field = this.displayField;
             if (field) {
-                const q = this.value.toLowerCase();
-                const candidates: unknown[] = Array.isArray(this.data) ? this.data : [];
-                this.suggestions = candidates.filter(item =>
-                    deepGet(item, field).some(value => String(value).toLowerCase().includes(q))
-                );
+                this.suggestions = filterByDisplayField(this.data, field, this.value);
             } else {
                 console.error('Error fetching suggestions: please add display field!');
             }

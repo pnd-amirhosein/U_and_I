@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.0.16
+
+### EUI-2.08 · Input/Textarea compilation hotfix
+
+- Restore the native input handlers accidentally removed during the shared validation refactor; preserve value updates, validation and native event contracts.
+- Add a standalone `npm run typecheck` command for semantic TypeScript validation before compilation.
+
+## 0.0.15
+
+### EUI-2.08 · Shared architecture audit and compact Input clear icon
+
+- Fix compact Input clear-button sizing with a token-based 24px box and 20px SVG at the default root font size; this also applies to composed controls using compact Input.
+- Share Input/Textarea validation and Dropdown/Chips display-field filtering, preserving rule order, messages, selection types and event contracts. Stateful RegExp validation no longer mutates caller lastIndex.
+- Complete the shared utility adoption audit and document remaining work for later phases. Add eight regression tests; no new dependencies.
+
 ## 0.0.14
 
 ### EUI-2.07 · Common TypeScript contracts and Datepicker layout

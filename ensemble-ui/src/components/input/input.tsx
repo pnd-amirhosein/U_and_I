@@ -1,5 +1,6 @@
 import { Component, Prop, h, Host, Element, State, Watch, EventEmitter, Event } from '@stencil/core';
 import { stepNumericValue, toText } from 'packages/core/utils/helpers/values';
+import { validateText } from 'packages/core/utils/helpers/validation';
 import { readInputValue } from 'packages/core/utils/helpers/events';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
@@ -58,25 +59,13 @@ export class EUIInput {
   };
 
   private validate(value: string) {
-    const v = this.validation;
-    if (!v) return true;
-
-    if (v.required && !value.trim()) return false;
-    if (v.minLength && value.length < v.minLength) return false;
-    if (v.maxLength && value.length > v.maxLength) return false;
-    if (v.pattern && !v.pattern.test(value)) return false;
-
-    if (v.custom) {
-      const result = v.custom(value);
-      if (typeof result === 'string') {
-        this.alert = { message: result, type: 'danger' };
-        return false;
-      }
-      return result;
+    const result = validateText(value, this.validation);
+    if (typeof result === 'string') {
+      this.alert = { message: result, type: 'danger' };
+      return false;
     }
-
-    return true;
-  }
+    return result;
+  };
 
   private onInput = (e: Event) => {
     const value = readInputValue(e);
