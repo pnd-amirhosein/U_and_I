@@ -1,5 +1,5 @@
 import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
-import { Watch, Component, h, Element, Event, EventEmitter, State, Prop } from "@stencil/core";
+import { Method, Watch, Component, h, Element, Event, EventEmitter, State, Prop } from "@stencil/core";
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { isEventInside, internalValueChangeListener } from 'packages/core/utils/helpers/events';
@@ -399,6 +399,19 @@ export class EUIColorPicker {
         this.copyScope.clear();
         this.copyClicked = false;
         this.hidePopup();
+    }
+
+    /** Open the editor using the last confirmed color. */
+    @Method()
+    async open(): Promise<void> {
+        if (!this.hostEl.isConnected || this.interactionLocked || this.popupEl) return;
+        this.showPopup();
+    }
+
+    /** Close the editor and discard its unconfirmed draft. */
+    @Method()
+    async close(): Promise<void> {
+        this.cancelColor();
     }
 
     render() {

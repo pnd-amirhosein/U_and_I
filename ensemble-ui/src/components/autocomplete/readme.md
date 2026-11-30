@@ -29,6 +29,49 @@
 | `valueChange`  | User-originated change to the domain value. | `CustomEvent<unknown>` |
 
 
+## Methods
+
+### `clearValue() => Promise<void>`
+
+Request an empty selection and cancel outstanding suggestion work.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `close() => Promise<void>`
+
+Close suggestions and invalidate any pending fetch.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `open() => Promise<void>`
+
+Fetch suggestions for the current query unless already open or fetching.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `setFocus() => Promise<void>`
+
+Focus the internal text control when enabled.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+
 ## Dependencies
 
 ### Depends on

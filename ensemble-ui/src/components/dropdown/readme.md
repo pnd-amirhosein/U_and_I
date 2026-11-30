@@ -33,6 +33,49 @@
 | `valueChange`  | User-originated change to the domain value. | `CustomEvent<unknown>` |
 
 
+## Methods
+
+### `clearValue() => Promise<void>`
+
+Request an empty selection and close the popup.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `close() => Promise<void>`
+
+Close the popup and dispose its resources, even when locked.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `open() => Promise<void>`
+
+Open the popup if available; repeated calls leave an open popup unchanged.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `setFocus() => Promise<void>`
+
+Focus the internal text control when enabled.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+
 ## Dependencies
 
 ### Used by

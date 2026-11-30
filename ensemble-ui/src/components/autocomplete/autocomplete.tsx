@@ -1,5 +1,5 @@
-import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
-import { Watch, Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
+import { focusNativeControl, nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
+import { Method, Watch, Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { readField } from 'packages/core/utils/helpers/deep';
 import { formatSelectionLabel } from 'packages/core/utils/helpers/values';
@@ -74,7 +74,10 @@ export class EUIAutoComplete {
     const value = readInputValue(e);
     if (value === undefined) return;
     this.query = value;
+    await this.loadSuggestions();
+  }
 
+  private async loadSuggestions() {
     const signal = this.requestScope.reset();
     if (typeof this.fetchSuggestions !== 'function') {
       console.warn('eui-auto-complete: No fetchSuggestions function provided.');
@@ -232,6 +235,35 @@ export class EUIAutoComplete {
     this.suggestions = [];
     this.cleanupDropdown();
     if (changed) this.valueChange?.emit(null);
+  }
+
+  /** Focus the internal text control when enabled. */
+  @Method()
+  async setFocus(): Promise<void> {
+    if (this.interactionDisabled) return;
+    focusNativeControl(this.hostEl, this.hostEl.querySelector<HTMLInputElement>('eui-input input'));
+  }
+
+  /** Request an empty selection and cancel outstanding suggestion work. */
+  @Method()
+  async clearValue(): Promise<void> {
+    if (!this.hostEl.isConnected || this.interactionLocked) return;
+    this.handleClear();
+  }
+
+  /** Fetch suggestions for the current query unless already open or fetching. */
+  @Method()
+  async open(): Promise<void> {
+    if (!this.hostEl.isConnected || this.interactionLocked || this.dropdownEl || this.fetching) return;
+    await this.loadSuggestions();
+  }
+
+  /** Close suggestions and invalidate any pending fetch. */
+  @Method()
+  async close(): Promise<void> {
+    this.suggestions = [];
+    this.cleanupDropdown();
+    if (this.managedSelection) this.syncSelection(this.selectedItem);
   }
 
   render() {

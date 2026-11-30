@@ -10,3 +10,9 @@ export function withoutInteractionFlags(attrs: Record<string, unknown> | undefin
     return Object.fromEntries(Object.entries(attrs ?? {}).filter(([key]) =>
         !['disabled', 'readonly', 'loading'].includes(key.toLowerCase())));
 }
+
+/** Focus the owned native control only while mounted and natively enabled. */
+export function focusNativeControl(host: HTMLElement, target: HTMLElement | null | undefined): void {
+    if (!host.isConnected || !target?.isConnected || target.matches(':disabled')) return;
+    target.focus();
+}

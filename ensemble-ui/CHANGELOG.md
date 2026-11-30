@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.24
+
+### EUI-3.07 · Public component methods
+
+- Add 24 asynchronous Stencil methods across seven components: `setFocus()`, `clearValue()`, `open()`, `close()` and `validate()` where appropriate. Avoid collisions with native focus and legacy clear events.
+- Preserve value ownership and interaction locks; popup methods are idempotent and reuse lifecycle cleanup. Autocomplete open uses the existing fetch pipeline; close invalidates pending results. Color Picker close discards drafts.
+- Explicit validation returns effective validity and reveals feedback without synthetic blur or value notifications. Add 25 permanent source-fixture tests and migration documentation. No dependency changes.
+
 ## 0.0.23
 
 ### EUI-3.06 · Validation contracts

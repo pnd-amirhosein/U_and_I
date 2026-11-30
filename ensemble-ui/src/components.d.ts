@@ -5,14 +5,22 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { Alert, BreadcrumbData, CalendarEventType, CheckboxValue, ComponentSize, FeedData, HolidayEventType, Orientation, TabData, TreeData, Validation, ValidationDisplay, ValueMode } from "../packages/core/utils/helpers/types";
+import { Alert, BreadcrumbData, CalendarEventType, CheckboxValue, ComponentSize, FeedData, HolidayEventType, Orientation, TabData, TreeData, Validation, ValidationDisplay, ValidationResult, ValueMode } from "../packages/core/utils/helpers/types";
 import { CalendarViewEnum, FeedMode } from "../packages/core/utils/helpers/enums";
 import { ToggleItem } from "./components/toggle/toggle";
-export { Alert, BreadcrumbData, CalendarEventType, CheckboxValue, ComponentSize, FeedData, HolidayEventType, Orientation, TabData, TreeData, Validation, ValidationDisplay, ValueMode } from "../packages/core/utils/helpers/types";
+export { Alert, BreadcrumbData, CalendarEventType, CheckboxValue, ComponentSize, FeedData, HolidayEventType, Orientation, TabData, TreeData, Validation, ValidationDisplay, ValidationResult, ValueMode } from "../packages/core/utils/helpers/types";
 export { CalendarViewEnum, FeedMode } from "../packages/core/utils/helpers/enums";
 export { ToggleItem } from "./components/toggle/toggle";
 export namespace Components {
     interface EuiAutoComplete {
+        /**
+          * Request an empty selection and cancel outstanding suggestion work.
+         */
+        "clearValue": () => Promise<void>;
+        /**
+          * Close suggestions and invalidate any pending fetch.
+         */
+        "close": () => Promise<void>;
         /**
           * Initial uncontrolled selection.
          */
@@ -31,6 +39,10 @@ export namespace Components {
         "loading": boolean;
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Fetch suggestions for the current query unless already open or fetching.
+         */
+        "open": () => Promise<void>;
+        /**
           * @default ''
          */
         "placeholder": string;
@@ -39,6 +51,10 @@ export namespace Components {
           * @default false
          */
         "readonly": boolean;
+        /**
+          * Focus the internal text control when enabled.
+         */
+        "setFocus": () => Promise<void>;
         "styleValue"?: string;
         /**
           * Selected item; null clears. Set as a DOM property.
@@ -200,6 +216,14 @@ export namespace Components {
     }
     interface EuiChips {
         /**
+          * Request an empty selection array, not merely an empty search query.
+         */
+        "clearValue": () => Promise<void>;
+        /**
+          * Close both owned popups without changing the selection.
+         */
+        "close": () => Promise<void>;
+        /**
           * @default []
          */
         "data": any[];
@@ -217,6 +241,10 @@ export namespace Components {
         "loading": boolean;
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Open the suggestions list (not the selected-items counter menu).
+         */
+        "open": () => Promise<void>;
+        /**
           * @default ''
          */
         "placeholder": string;
@@ -225,6 +253,10 @@ export namespace Components {
           * @default false
          */
         "readonly": boolean;
+        /**
+          * Focus the search input when enabled.
+         */
+        "setFocus": () => Promise<void>;
         "styleValue"?: string;
         /**
           * @default []
@@ -233,6 +265,10 @@ export namespace Components {
         "value"?: unknown[];
     }
     interface EuiColorPicker {
+        /**
+          * Close the editor and discard its unconfirmed draft.
+         */
+        "close": () => Promise<void>;
         "defaultValue"?: string;
         /**
           * Prevent user interaction.
@@ -245,6 +281,10 @@ export namespace Components {
         "mode": "compact" | "standard" | "full";
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Open the editor using the last confirmed color.
+         */
+        "open": () => Promise<void>;
+        /**
           * Allow reading without user modification.
           * @default false
          */
@@ -253,6 +293,14 @@ export namespace Components {
         "value"?: string;
     }
     interface EuiDatepicker {
+        /**
+          * Request an empty selection and close the popup.
+         */
+        "clearValue": () => Promise<void>;
+        /**
+          * Close the popup and dispose its resources, even when locked.
+         */
+        "close": () => Promise<void>;
         /**
           * @default new Date()
          */
@@ -279,6 +327,10 @@ export namespace Components {
          */
         "noClearButton": boolean;
         /**
+          * Open the popup if available; repeated calls leave an open popup unchanged.
+         */
+        "open": () => Promise<void>;
+        /**
           * @default ''
          */
         "placeholder": string;
@@ -287,6 +339,10 @@ export namespace Components {
           * @default false
          */
         "readonly": boolean;
+        /**
+          * Focus the internal text control when enabled.
+         */
+        "setFocus": () => Promise<void>;
         "styleValue"?: string;
         /**
           * @default []
@@ -347,6 +403,14 @@ export namespace Components {
     }
     interface EuiDropdown {
         /**
+          * Request an empty selection and close the popup.
+         */
+        "clearValue": () => Promise<void>;
+        /**
+          * Close the popup and dispose its resources, even when locked.
+         */
+        "close": () => Promise<void>;
+        /**
           * @default false
          */
         "compact"?: boolean;
@@ -379,6 +443,10 @@ export namespace Components {
          */
         "noClearButton": boolean;
         /**
+          * Open the popup if available; repeated calls leave an open popup unchanged.
+         */
+        "open": () => Promise<void>;
+        /**
           * @default ''
          */
         "placeholder": string;
@@ -387,6 +455,10 @@ export namespace Components {
           * @default false
          */
         "readonly": boolean;
+        /**
+          * Focus the internal text control when enabled.
+         */
+        "setFocus": () => Promise<void>;
         "styleValue"?: string;
         /**
           * @default []
@@ -433,6 +505,10 @@ export namespace Components {
           * @default { message: "There's an error!", type: "danger" }
          */
         "alert": Alert;
+        /**
+          * Request an empty text value, respecting interaction locks and ownership.
+         */
+        "clearValue": () => Promise<void>;
         /**
           * @default false
          */
@@ -481,6 +557,10 @@ export namespace Components {
          */
         "readonly": boolean;
         /**
+          * Focus the native text control when enabled. Readonly controls may be focused.
+         */
+        "setFocus": () => Promise<void>;
+        /**
           * @default true
          */
         "showClear"?: boolean;
@@ -493,6 +573,10 @@ export namespace Components {
           * @default 'text'
          */
         "type": HTMLInputElement['type'];
+        /**
+          * Evaluate the accepted value and reveal feedback without emitting a blur or value event.
+         */
+        "validate": () => Promise<ValidationResult>;
         "validation"?: Validation;
         /**
           * Show local feedback immediately or after the first enabled blur.
@@ -843,6 +927,10 @@ export namespace Components {
          */
         "alert": Alert;
         /**
+          * Request an empty text value, respecting interaction locks and ownership.
+         */
+        "clearValue": () => Promise<void>;
+        /**
           * Initial value for self-managed controls.
          */
         "defaultValue"?: string;
@@ -886,6 +974,10 @@ export namespace Components {
          */
         "readonly": boolean;
         /**
+          * Focus the native text control when enabled. Readonly controls may be focused.
+         */
+        "setFocus": () => Promise<void>;
+        /**
           * @default true
          */
         "showClear"?: boolean;
@@ -898,6 +990,10 @@ export namespace Components {
           * @default 'text'
          */
         "type": HTMLTextAreaElement['type'];
+        /**
+          * Evaluate the accepted value and reveal feedback without emitting a blur or value event.
+         */
+        "validate": () => Promise<ValidationResult>;
         "validation"?: Validation;
         /**
           * Show local feedback immediately or after the first enabled blur.

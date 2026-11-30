@@ -1,6 +1,6 @@
-import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
+import { focusNativeControl, nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ValueMode } from 'packages/core/utils/helpers/types';
-import { Component, Prop, h, Host, Element, State, Watch, EventEmitter, Event } from '@stencil/core';
+import { Method, Component, Prop, h, Host, Element, State, Watch, EventEmitter, Event } from '@stencil/core';
 import { stepNumericValue, toText } from 'packages/core/utils/helpers/values';
 import { evaluateTextValidation, resolveValidationAlert } from 'packages/core/utils/helpers/validation';
 import { readInputValue } from 'packages/core/utils/helpers/events';
@@ -165,6 +165,29 @@ export class EUIInput {
 
   private increment = () => this.stepValue(1);
   private decrement = () => this.stepValue(-1);
+
+  /** Focus the native text control when enabled. Readonly controls may be focused. */
+  @Method()
+  async setFocus(): Promise<void> {
+    if (this.interactionDisabled) return;
+    focusNativeControl(this.hostEl, this.inputEl);
+  }
+
+  /** Request an empty text value, respecting interaction locks and ownership. */
+  @Method()
+  async clearValue(): Promise<void> {
+    if (!this.hostEl.isConnected || this.interactionLocked || toText(this.value) === '') return;
+    this.resetInput();
+  }
+
+  /** Evaluate the accepted value and reveal feedback without emitting a blur or value event. */
+  @Method()
+  async validate(): Promise<ValidationResult> {
+    this.updateValidation();
+    this.validationBlurred = true;
+    const alert = resolveValidationAlert(this.validationResult, this.alert, this.invalid, this.errorMessage, true);
+    return alert?.type === 'danger' ? { valid: false, message: alert.message } : { valid: true };
+  }
 
   render() {
     const value = toText(this.value);

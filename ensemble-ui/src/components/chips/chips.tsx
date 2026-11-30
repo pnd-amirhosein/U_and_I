@@ -1,5 +1,5 @@
-import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
-import { Watch, Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
+import { focusNativeControl, nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
+import { Method, Watch, Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { formatSelectionLabel } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
@@ -364,6 +364,47 @@ export class EUIChips {
             chipElement.style.display = "none"
         }
         if (changed) this.valueChange?.emit([...next]);
+    }
+
+    /** Focus the search input when enabled. */
+    @Method()
+    async setFocus(): Promise<void> {
+        if (this.interactionDisabled) return;
+        focusNativeControl(this.hostEl, this.hostEl.querySelector<HTMLInputElement>('eui-input input'));
+    }
+
+    /** Request an empty selection array, not merely an empty search query. */
+    @Method()
+    async clearValue(): Promise<void> {
+        if (!this.hostEl.isConnected || this.interactionLocked) return;
+        const changed = this.selectedChips.length > 0;
+        if (!this.controlled) this.selectedChips = [];
+        this.query = '';
+        const input = this.hostEl.querySelector('eui-input');
+        if (input) input.value = '';
+        this.closePopups();
+        if (changed) this.valueChange?.emit([]);
+    }
+
+    /** Open the suggestions list (not the selected-items counter menu). */
+    @Method()
+    async open(): Promise<void> {
+        if (!this.hostEl.isConnected || this.interactionLocked || this.chipsEl) return;
+        this.cleanupChipsMenu();
+        this.openCloseDropDownMenu();
+    }
+
+    /** Close both owned popups without changing the selection. */
+    @Method()
+    async close(): Promise<void> {
+        this.closePopups();
+    }
+
+    private closePopups() {
+        this.suggestions = [];
+        this.cleanupChips();
+        this.cleanupChipsMenu();
+        this.typingMode = false;
     }
 
     render() {

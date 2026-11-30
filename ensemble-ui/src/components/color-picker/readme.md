@@ -26,6 +26,29 @@
 | `valueChange` | User-originated change to the domain value. | `CustomEvent<string>` |
 
 
+## Methods
+
+### `close() => Promise<void>`
+
+Close the editor and discard its unconfirmed draft.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `open() => Promise<void>`
+
+Open the editor using the last confirmed color.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+
 ## Dependencies
 
 ### Depends on

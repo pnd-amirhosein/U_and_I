@@ -1,5 +1,5 @@
-import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
-import { Component, h, State, Element, Listen, Prop, EventEmitter, Event, Watch } from '@stencil/core';
+import { focusNativeControl, nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
+import { Method, Component, h, State, Element, Listen, Prop, EventEmitter, Event, Watch } from '@stencil/core';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { formatSelectionLabel, toText } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
@@ -90,12 +90,12 @@ export class EUIDropdown {
         }
 
     }
-    private clear() {
+    private clear(closeOnly = false) {
         if (this.interactionLocked) return;
         const changed = this.selectedItem !== null;
         this.syncSelection(this.controlled ? this.value : null);
         this.suggestions = [];
-        if (this.managedSelection) this.cleanupDropdown();
+        if (closeOnly || this.managedSelection) this.cleanupDropdown();
         else this.openCloseDropdown();
         if (changed) this.valueChange?.emit(null);
 
@@ -271,6 +271,35 @@ export class EUIDropdown {
         this.managedSelection = this.controlled || this.defaultSelection !== undefined;
         if (this.managedSelection) this.syncSelection(this.controlled ? this.value : this.defaultSelection);
         else this.query = toText(this.defaultValue);
+    }
+
+    /** Focus the internal text control when enabled. */
+    @Method()
+    async setFocus(): Promise<void> {
+        if (this.interactionDisabled) return;
+        focusNativeControl(this.hostEl, this.hostEl.querySelector<HTMLInputElement>('eui-input input'));
+    }
+
+    /** Request an empty selection and close the popup. */
+    @Method()
+    async clearValue(): Promise<void> {
+        if (!this.hostEl.isConnected || this.interactionLocked) return;
+        this.clear(true);
+    }
+
+    /** Open the popup if available; repeated calls leave an open popup unchanged. */
+    @Method()
+    async open(): Promise<void> {
+        if (!this.hostEl.isConnected || this.interactionLocked || this.dropdownEl) return;
+        this.openCloseDropdown();
+    }
+
+    /** Close the popup and dispose its resources, even when locked. */
+    @Method()
+    async close(): Promise<void> {
+        this.suggestions = [];
+        this.cleanupDropdown();
+        if (this.managedSelection) this.syncSelection(this.selectedItem);
     }
 
     render() {

@@ -68,3 +68,7 @@ For Angular showcases, bind boolean properties with `[disabled]="true"` (or a bo
 ### Validation contracts (v0.0.23)
 
 See [v0.0.23 validation migration](docs/API-MIGRATION-0.0.23.md). Use `evaluateTextValidation()` and `resolveValidationAlert()` for Input/Textarea. Evaluate accepted values independently of feedback visibility; do not mutate `alert`. Use stable rule objects and pass a custom callback, not its result. External errors are additive (`invalid`, `errorMessage`); optional `validationDisplay="blur"` delays local feedback until the first enabled blur. All four showcase custom-validation examples use actual callbacks. Verify all four showcase builds whenever contracts change.
+
+### Public component methods (v0.0.24)
+
+See [v0.0.24 method migration](docs/API-MIGRATION-0.0.24.md). Public Stencil methods are asynchronous, use `setFocus()` and `clearValue()` rather than colliding names, and respect ownership and interaction locks. Popup open/close operations are idempotent; close always releases resources. Text `validate()` returns effective validity and reveals feedback without changing the value. Rebuild the library and validate native element refs and all wrapper outputs; do not edit generated declarations manually.

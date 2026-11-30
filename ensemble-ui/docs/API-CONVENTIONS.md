@@ -89,7 +89,7 @@ Input and Textarea retain `Validation` (`required`, `minLength`, `maxLength`, `p
 
 ## 7. Methods (EUI-3.07)
 
-Current inventory has zero `@Method()` declarations. Ordinary public class members are not automatically custom-element methods. Add only operations consumers need: candidates `clear()` for clearable controls, `open()`/`close()` for popups, a focus operation (prefer `setFocus()` to avoid collision with inherited HTMLElement `focus()`), and an explicit validation method if required. Stencil public methods use `@Method()` and return Promise; document effects, disabled behavior, return values and event semantics. Don't expose internal state, measurement or cleanup operations. Test through actual custom elements and generated wrappers.
+Use `@Method()` with explicit Promise return types, and only expose consumer-facing operations. v0.0.24 adds 24 methods across seven components. `setFocus()` avoids the native `HTMLElement.focus()` collision; `clearValue()` avoids the existing `clear` event collision. Clear is an interaction-style request respecting locks and controlled ownership, not a silent assignment. `open()` is idempotent and guarded; `close()` releases resources regardless of locks and never commits a draft. `validate()` returns effective `ValidationResult` and reveals feedback without synthetic blur. Document applicability, no-op behavior, async completion and event effects. Avoid exposing implementation internals or adding methods which collide with public properties (e.g. Snackbar `open`). See [v0.0.24 method migration](API-MIGRATION-0.0.24.md). Verify real custom-element and wrapper calls after rebuilding.
 
 ## 8. Compatibility and release gates (EUI-3.08)
 

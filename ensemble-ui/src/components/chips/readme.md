@@ -30,6 +30,49 @@
 | `valueChange`  | User-originated change to the domain value. | `CustomEvent<unknown[]>` |
 
 
+## Methods
+
+### `clearValue() => Promise<void>`
+
+Request an empty selection array, not merely an empty search query.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `close() => Promise<void>`
+
+Close both owned popups without changing the selection.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `open() => Promise<void>`
+
+Open the suggestions list (not the selected-items counter menu).
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `setFocus() => Promise<void>`
+
+Focus the search input when enabled.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+
 ## Dependencies
 
 ### Depends on

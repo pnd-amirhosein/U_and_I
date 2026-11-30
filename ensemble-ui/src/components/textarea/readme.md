@@ -44,6 +44,39 @@
 | `valueChange` | User-originated change to the domain value. | `CustomEvent<string>` |
 
 
+## Methods
+
+### `clearValue() => Promise<void>`
+
+Request an empty text value, respecting interaction locks and ownership.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `setFocus() => Promise<void>`
+
+Focus the native text control when enabled. Readonly controls may be focused.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `validate() => Promise<ValidationResult>`
+
+Evaluate the accepted value and reveal feedback without emitting a blur or value event.
+
+#### Returns
+
+Type: `Promise<ValidationResult>`
+
+
+
+
 ## Slots
 
 | Slot         | Description |
