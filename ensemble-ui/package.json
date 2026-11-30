@@ -1,6 +1,6 @@
 {
   "name": "ensemble-ui",
-  "version": "0.0.7",
+  "version": "0.0.8",
   "description": "Framework-independent Ensemble UI component library built with Stencil.",
   "types": "dist/types/index.d.ts",
   "main": "dist/cjs/ensemble-ui.cjs.js",
@@ -78,7 +78,7 @@
   "scripts": {
     "start": "npm run generate:assets && stencil build --dev --watch --serve",
     "generate": "stencil generate",
-    "build": "npm run test:tooling && npm run build:core && npm run build:react && npm run build:vue && npm run build:angular && npm run verify:package",
+    "build": "npm run test:tooling && npm run test:unit && npm run build:core && npm run build:react && npm run build:vue && npm run build:angular && npm run verify:package",
     "build:core": "npm run build:prepare && stencil build && npm run metadata",
     "build:prepare": "npm run clean && npm run generate:assets && npm run prepare:outputs",
     "build:react": "tsc -p react-tsconfig.json && node scripts/verify-react-build.mjs",
@@ -104,7 +104,8 @@
     "clean": "npm run delete:old && npm run clean:build",
     "verify:package": "node scripts/verify-package.mjs",
     "test:tooling": "node --test scripts/tests/package-exports.test.mjs scripts/tests/cleanup.test.mjs",
-    "pack:check": "node scripts/verify-package.mjs --pack"
+    "pack:check": "node scripts/verify-package.mjs --pack",
+    "test:unit": "tsx --test scripts/tests/native-attributes.test.ts"
   },
   "devDependencies": {
     "@angular/compiler": "^20.3.0",

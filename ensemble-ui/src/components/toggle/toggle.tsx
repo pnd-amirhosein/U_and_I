@@ -9,6 +9,7 @@ import {
     EventEmitter,
     Watch
 } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
@@ -73,19 +74,7 @@ export class EUIToggle {
 
     render() {
 
-        const attrs = Array.from(this.hostEl.attributes)
-            .filter(attr => ![
-                'class',
-                'styleValue',
-                'nativeAttrs',
-                'data',
-                'value',
-                'disabled'
-            ].includes(attr.name))
-            .reduce((acc, attr) => {
-                acc[attr.name] = attr.value;
-                return acc;
-            }, {} as Record<string, string>);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['data', 'value', 'disabled']);
 
         return (
 

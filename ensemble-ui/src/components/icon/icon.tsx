@@ -1,4 +1,5 @@
 import { Component, Element, h, Prop, State, Watch } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { icons } from '../../../packages/icons';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
@@ -30,18 +31,7 @@ export class EUIIcon {
 
   render() {
     // Grab all native attributes except props we handle
-    const attrs = Array.from(this.hostEl.attributes)
-      .filter(attr => ![
-        'class',
-        'styleValue',
-        'nativeAttrs',
-        'name',
-        'type'
-      ].includes(attr.name))
-      .reduce((acc, attr) => {
-        acc[attr.name] = attr.value;
-        return acc;
-      }, {} as Record<string, string>);
+    const attrs = getNativeAttributes(this.hostEl.attributes, ['name', 'type']);
 
     return this.svg
       ? <div {...attrs} {...this.nativeAttrs} style={this.styleValue ? parseStyleString(this.styleValue) : undefined} class={`icon-wrapper icon-${this.type}`} innerHTML={this.svg}></div>

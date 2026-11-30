@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Prop, h, Event, Element, State } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { getCalendarDays } from 'packages/core/utils/helpers/date/calendar.utils';
 import { HolidayService } from 'packages/core/utils/helpers/date/holiday.service';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
@@ -40,23 +41,15 @@ export class EUIMonthCard {
         const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
         const days = getCalendarDays(this.year, this.month);
 
-        const attrs = Array.from(this.hostEl.attributes)
-            .filter(attr => ![
-                'class',
-                'styleValue',
-                'nativeAttrs',
-                'year',
-                'month',
-                'selectedDate',
-                'interactive',
-                'holidayEventType',
-                'showHeader',
-                'dayClick'
-            ].includes(attr.name))
-            .reduce((acc, attr) => {
-                acc[attr.name] = attr.value;
-                return acc;
-            }, {} as Record<string, string>);
+        const attrs = getNativeAttributes(this.hostEl.attributes, [
+            'year',
+            'month',
+            'selectedDate',
+            'interactive',
+            'holidayEventType',
+            'showHeader',
+            'dayClick',
+        ]);
 
         const holidays = HolidayService.getHolidaysForMonth(
             this.year,

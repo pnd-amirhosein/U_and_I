@@ -1,4 +1,5 @@
 import { Component, Prop, h, Host, Element, State, EventEmitter, Event, Watch } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
 @Component({
@@ -58,20 +59,7 @@ export class EUICheckbox {
 
     render() {
         // Grab all native attributes except props we handle
-        const attrs = Array.from(this.hostEl.attributes)
-            .filter(attr => ![
-                'class',
-                'styleValue',
-                'nativeAttrs',
-                'mutable',
-                'states',
-                'size',
-                'mode'
-            ].includes(attr.name))
-            .reduce((acc, attr) => {
-                acc[attr.name] = attr.value;
-                return acc;
-            }, {} as Record<string, string>);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['mutable', 'states', 'size', 'mode']);
 
         // Map our value to proper aria-checked
         const ariaChecked =

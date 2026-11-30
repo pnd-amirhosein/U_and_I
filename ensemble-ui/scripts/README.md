@@ -46,6 +46,7 @@ This folder contains the repository's internal build, development, verification,
 ### Tooling regression tests
 
 - `npm run test:tooling` runs Node’s built-in test runner.
+- `npm run test:unit` runs shared library unit tests with the existing `tsx` dependency and Node’s test runner. Both test commands run before compilation in `npm run build`.
 - Tests use temporary fixtures and do not delete real source files or build output.
 - `npm run pack:check` verifies the existing artifacts without running prepack or publishing.
 

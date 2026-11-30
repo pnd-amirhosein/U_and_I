@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Prop, h, Event, Element, State } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { formatHour12, getCalendarDays, removeExtraWeek } from 'packages/core/utils/helpers/date/calendar.utils';
 import { mergeEventsIntoPacks } from 'packages/core/utils/helpers/date/mergeEvents';
 import { getEventsOfTheDay } from 'packages/core/utils/helpers/date/eventsOfTheDay';
@@ -44,24 +45,16 @@ export class EUIWeekView {
         const trimmedDays = removeExtraWeek(days, this.month);
         const selectedWeek = trimmedDays.slice(this.week * 7, (this.week + 1) * 7);
 
-        const attrs = Array.from(this.hostEl.attributes)
-            .filter(attr => ![
-                'class',
-                'styleValue',
-                'nativeAttrs',
-                'year',
-                'month',
-                'week',
-                'selectedDate',
-                'interactive',
-                'holidayEventType',
-                'calendarEvents',
-                'dayClick'
-            ].includes(attr.name))
-            .reduce((acc, attr) => {
-                acc[attr.name] = attr.value;
-                return acc;
-            }, {} as Record<string, string>);
+        const attrs = getNativeAttributes(this.hostEl.attributes, [
+            'year',
+            'month',
+            'week',
+            'selectedDate',
+            'interactive',
+            'holidayEventType',
+            'calendarEvents',
+            'dayClick',
+        ]);
 
         const holidays = HolidayService.getHolidaysForMonth(
             this.year,

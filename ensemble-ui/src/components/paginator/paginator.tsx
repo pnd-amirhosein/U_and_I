@@ -1,4 +1,5 @@
 import { Component, Prop, h, Host, Element, Watch, State, Event, EventEmitter } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
 @Component({
@@ -81,20 +82,12 @@ export class EUIPaginator {
 
     render() {
 
-        const attrs = Array.from(this.hostEl.attributes)
-            .filter(attr => ![
-                'class',
-                'styleValue',
-                'nativeAttrs',
-                'defaultCurrentPage',
-                'totalPages',
-                'disabled',
-                'paginatorFormat'
-            ].includes(attr.name))
-            .reduce((acc, attr) => {
-                acc[attr.name] = attr.value;
-                return acc;
-            }, {} as Record<string, string>);
+        const attrs = getNativeAttributes(this.hostEl.attributes, [
+            'defaultCurrentPage',
+            'totalPages',
+            'disabled',
+            'paginatorFormat',
+        ]);
 
         return (
             <Host>

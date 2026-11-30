@@ -1,4 +1,5 @@
 import { Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { computePosition, autoUpdate, offset, flip, shift } from '@floating-ui/dom';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
@@ -183,20 +184,12 @@ export class EUIAutoComplete {
 
   render() {
 
-    const attrs = Array.from(this.hostEl.attributes)
-      .filter(attr => ![
-        'class',
-        'placeholder',
-        'fetchSuggestions',
-        'displayField',
-        'styleValue',
-        'nativeAttrs',
-        'itemSelected'
-      ].includes(attr.name))
-      .reduce((acc, attr) => {
-        acc[attr.name] = attr.value;
-        return acc;
-      }, {} as Record<string, string>);
+    const attrs = getNativeAttributes(this.hostEl.attributes, [
+      'placeholder',
+      'fetchSuggestions',
+      'displayField',
+      'itemSelected',
+    ]);
 
     return (
       <div class="auto-complete"

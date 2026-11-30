@@ -1,4 +1,5 @@
 import { Component, Prop, h, Host, Element, Event, EventEmitter } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { BreadcrumbData } from 'packages/core/utils/helpers/types';
 
@@ -26,17 +27,7 @@ export class EUIBreadcrumb {
     render() {
         if (!this.data) return (<></>);
 
-        const attrs = Array.from(this.hostEl.attributes)
-            .filter(attr => ![
-                'class',
-                'attribute',
-                'nativeAttrs',
-                'data',
-                'itemClick'].includes(attr.name))
-            .reduce((acc, attr) => {
-                acc[attr.name] = attr.value;
-                return acc;
-            }, {} as Record<string, string>);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['attribute', 'data', 'itemClick']);
 
         return (
             <Host>

@@ -1,4 +1,5 @@
 import { Component, Prop, h, Host, Element } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
 @Component({
@@ -23,19 +24,7 @@ export class EUICard {
 
     render() {
 
-        const attrs = Array.from(this.hostEl.attributes)
-            .filter(attr => ![
-                'class',
-                'styleValue',
-                'nativeAttrs',
-                'img',
-                'orientation',
-                'mode'
-            ].includes(attr.name))
-            .reduce((acc, attr) => {
-                acc[attr.name] = attr.value;
-                return acc;
-            }, {} as Record<string, string>);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['img', 'orientation', 'mode']);
 
         return (
             <Host>

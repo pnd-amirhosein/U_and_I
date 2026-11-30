@@ -1,4 +1,5 @@
 import { Component, Prop, h, Host, Element } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from '../../../packages/core/utils/helpers/parseStyle'
 
 @Component({
@@ -24,18 +25,7 @@ export class EUIDialogue {
             warning: <eui-icon name="exclamation-triangle" type="solid" />,
         };
 
-        const attrs = Array.from(this.hostEl.attributes)
-            .filter(attr => ![
-                'class',
-                'styleValue',
-                'nativeAttrs',
-                'variant',
-                'headerMessage'
-            ].includes(attr.name))
-            .reduce((acc, attr) => {
-                acc[attr.name] = attr.value;
-                return acc;
-            }, {} as Record<string, string>);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['variant', 'headerMessage']);
 
         return (
             <Host>

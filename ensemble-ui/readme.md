@@ -9,6 +9,7 @@ Use Node.js 22.12+ (or another version allowed by `package.json`) and npm. Run t
 ```sh
 npm ci
 npm run test:tooling
+npm run test:unit
 npm run build
 npm run pack:check
 ```
@@ -18,11 +19,12 @@ The icon generator reads the SVGs already in `packages/icons/`. No sibling icon 
 | Command | Purpose |
 | --- | --- |
 | `npm start` | Generate assets and launch the Stencil development server |
-| `npm run build` | Test tooling, clean and build all outputs, then verify exports |
+| `npm run build` | Run tooling and unit tests, clean and build all outputs, then verify exports |
 | `npm run build:core` | Generate assets, build Stencil and metadata (cleans previous outputs) |
 | `npm run build:react` / `build:vue` / `build:angular` | Build the selected wrapper after the core build |
 | `npm run clean` | Remove library-generated outputs only |
 | `npm run test:tooling` | Run dependency-free tooling regression tests |
+| `npm run test:unit` | Run TypeScript unit tests for shared library behavior |
 | `npm run verify:package` | Verify existing build outputs and core module resolution |
 | `npm run pack:check` | Verify outputs and npm's dry-run tarball contents without rebuilding |
 | `npm run dev:angular` / `dev:angular:web` / `dev:react` / `dev:vue` | Build and start the corresponding sibling showcase |
@@ -52,5 +54,7 @@ See [installation.md](installation.md) for local setup and import examples, and 
 See [overview.md](overview.md). In the source repository, `scripts/README.md` documents the tooling. Component contracts, styling and behavior live in the core source. The adapters are generated from that source.
 
 ## Releases
+
+See [CHANGELOG.md](CHANGELOG.md) for versioned changes.
 
 The package stays private while under development. Local tarballs can be produced with `npm pack` (which runs a full build). `npm run pack:check` checks the existing output without producing a tarball. Keep the package version and lockfile synchronized; use semantic versioning and record breaking public API changes. Before public distribution, verify font and other asset redistribution rights, complete cross-framework installation tests and explicitly approve removal of `private: true`. Do not publish the internal Angular build project separately.

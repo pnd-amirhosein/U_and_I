@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Prop, h, Event, Element, State, Host } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { CalendarViewEnum } from 'packages/core/utils/helpers/enums'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { monthNumberToText } from 'packages/core/utils/helpers/date/calendar.utils'
@@ -47,21 +48,13 @@ export class EUICalendarHeader {
 
     render() {
 
-        const attrs = Array.from(this.hostEl.attributes)
-            .filter(attr => ![
-                'class',
-                'selectedDate',
-                'interactive',
-                'styleValue',
-                'nativeAttrs',
-                'calendarViewMode',
-                'dateChange',
-                'viewChange',
-            ].includes(attr.name))
-            .reduce((acc, attr) => {
-                acc[attr.name] = attr.value;
-                return acc;
-            }, {} as Record<string, string>);
+        const attrs = getNativeAttributes(this.hostEl.attributes, [
+            'selectedDate',
+            'interactive',
+            'calendarViewMode',
+            'dateChange',
+            'viewChange',
+        ]);
 
         const data = Object.values(CalendarViewEnum).map(x => ({ name: x }));
 

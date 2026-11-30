@@ -1,4 +1,5 @@
 import { Component, Prop, h, Host, Element, State, Watch, EventEmitter, Event } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { Alert, Validation } from "packages/core/utils/helpers/types";
 
@@ -96,31 +97,23 @@ export class EUIInput {
 
   render() {
 
-    const attrs = Array.from(this.hostEl.attributes)
-      .filter(attr => ![
-        'class',
-        'validation',
-        'alert',
-        'mode',
-        'type',
-        'placeholder',
-        'step',
-        'min',
-        'max',
-        'showClear',
-        'styleValue',
-        'nativeAttrs',
-        'noClearButton',
-        'clear',
-        'change',
-        'keyUp',
-        'keyDown',
-        'keyPress'
-      ].includes(attr.name))
-      .reduce((acc, attr) => {
-        acc[attr.name] = attr.value;
-        return acc;
-      }, {} as Record<string, string>);
+    const attrs = getNativeAttributes(this.hostEl.attributes, [
+      'validation',
+      'alert',
+      'mode',
+      'type',
+      'placeholder',
+      'step',
+      'min',
+      'max',
+      'showClear',
+      'noClearButton',
+      'clear',
+      'change',
+      'keyUp',
+      'keyDown',
+      'keyPress',
+    ]);
 
     return (
       <Host >

@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Prop, h, Event, Element, State } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { HolidayEventType } from 'packages/core/utils/helpers/types';
 
@@ -33,22 +34,14 @@ export class EUIDecadeCard {
 
     render() {
 
-        const attrs = Array.from(this.hostEl.attributes)
-            .filter(attr => ![
-                'class',
-                'styleValue',
-                'nativeAttrs',
-                'selectedDate',
-                'startingYear',
-                'interactive',
-                'holidayEventType',
-                'showHeader',
-                'yearClick'
-            ].includes(attr.name))
-            .reduce((acc, attr) => {
-                acc[attr.name] = attr.value;
-                return acc;
-            }, {} as Record<string, string>);
+        const attrs = getNativeAttributes(this.hostEl.attributes, [
+            'selectedDate',
+            'startingYear',
+            'interactive',
+            'holidayEventType',
+            'showHeader',
+            'yearClick',
+        ]);
 
 
         const year = this.currentDate.getFullYear();

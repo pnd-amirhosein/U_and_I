@@ -1,4 +1,5 @@
 import { Component, Prop, h, Host, Element, State, Event, EventEmitter } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
 @Component({
@@ -64,18 +65,7 @@ export class EUISlider {
         else
             this.value_state = this.value_state;
 
-        const attrs = Array.from(this.hostEl.attributes)
-            .filter(attr => ![
-                'class',
-                'nativeAttrs',
-                'size',
-                'value',
-                'valueChange'
-            ].includes(attr.name))
-            .reduce((acc, attr) => {
-                acc[attr.name] = attr.value;
-                return acc;
-            }, {} as Record<string, string>);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['size', 'value', 'valueChange']);
 
         return (
             <Host>

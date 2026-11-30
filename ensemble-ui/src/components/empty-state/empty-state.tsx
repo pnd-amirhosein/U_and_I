@@ -1,4 +1,5 @@
 import { Component, Prop, h, Host, Element, Event, EventEmitter } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
 @Component({
@@ -20,21 +21,13 @@ export class EUIEmptyState {
 
     render() {
 
-        const attrs = Array.from(this.hostEl.attributes)
-            .filter(attr => ![
-                'class',
-                'styleValue',
-                'nativeAttrs',
-                'icon',
-                'primaryAction',
-                'secondaryAction',
-                'primaryClick',
-                'secondaryClick'
-            ].includes(attr.name))
-            .reduce((acc, attr) => {
-                acc[attr.name] = attr.value;
-                return acc;
-            }, {} as Record<string, string>);
+        const attrs = getNativeAttributes(this.hostEl.attributes, [
+            'icon',
+            'primaryAction',
+            'secondaryAction',
+            'primaryClick',
+            'secondaryClick',
+        ]);
 
         return (
             <Host>

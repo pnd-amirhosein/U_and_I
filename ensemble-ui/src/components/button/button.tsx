@@ -1,4 +1,5 @@
 import { Component, Prop, h, Host, Element } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
 @Component({
@@ -17,19 +18,7 @@ export class EUIButton {
 
   render() {
 
-    const attrs = Array.from(this.hostEl.attributes)
-      .filter(attr => ![
-        'class',
-        'styleValue',
-        'nativeAttrs',
-        'size',
-        'variant',
-        'mode'
-      ].includes(attr.name))
-      .reduce((acc, attr) => {
-        acc[attr.name] = attr.value;
-        return acc;
-      }, {} as Record<string, string>);
+    const attrs = getNativeAttributes(this.hostEl.attributes, ['size', 'variant', 'mode']);
 
     return (
       <Host>

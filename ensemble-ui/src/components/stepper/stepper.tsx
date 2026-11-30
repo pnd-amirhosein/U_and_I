@@ -1,4 +1,5 @@
 import { Component, Prop, h, Host, Element, State, Event, EventEmitter } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { numberToWords } from 'packages/core/utils/helpers/numberToText'
 
@@ -26,20 +27,12 @@ export class EUIStepper {
         if (this.currentStep > this.steps.length) this.currentStep = this.steps.length
         else if (this.currentStep < 0) this.currentStep = 0
 
-        const attrs = Array.from(this.hostEl.attributes)
-            .filter(attr => ![
-                'class',
-                'styleValue',
-                'nativeAttrs',
-                'orientation',
-                'steps',
-                'currentStep',
-                'stepSelect'
-            ].includes(attr.name))
-            .reduce((acc, attr) => {
-                acc[attr.name] = attr.value;
-                return acc;
-            }, {} as Record<string, string>);
+        const attrs = getNativeAttributes(this.hostEl.attributes, [
+            'orientation',
+            'steps',
+            'currentStep',
+            'stepSelect',
+        ]);
 
         return (
             <Host>

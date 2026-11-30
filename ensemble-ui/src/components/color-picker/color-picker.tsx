@@ -1,4 +1,5 @@
 import { Component, h, Element, Event, EventEmitter, State, Prop } from "@stencil/core";
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { computePosition, autoUpdate, offset, flip, shift } from "@floating-ui/dom";
 import { parseStyleString } from "packages/core/utils/helpers/parseStyle";
 
@@ -338,18 +339,7 @@ export class EUIColorPicker {
 
     render() {
 
-        const attrs = Array.from(this.hostEl.attributes)
-            .filter(attr => ![
-                'class',
-                'changed',
-                'styleValue',
-                'nativeAttrs',
-                'mode'
-            ].includes(attr.name))
-            .reduce((acc, attr) => {
-                acc[attr.name] = attr.value;
-                return acc;
-            }, {} as Record<string, string>);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['changed', 'mode']);
 
         return (
             <span

@@ -1,4 +1,5 @@
 import { Component, Element, Host, Prop, Watch, h } from "@stencil/core";
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from "packages/core/utils/helpers/parseStyle";
 
 const KNOB_PATH =
@@ -77,19 +78,7 @@ export class EUIKnob {
 
     render() {
 
-        const attrs = Array.from(this.hostEl.attributes)
-            .filter(attr => ![
-                'class',
-                'nativeAttrs',
-                'value',
-                'min',
-                'max',
-                'isPercent'
-            ].includes(attr.name))
-            .reduce((acc, attr) => {
-                acc[attr.name] = attr.value;
-                return acc;
-            }, {} as Record<string, string>);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['value', 'min', 'max', 'isPercent']);
 
         return (
             <Host>

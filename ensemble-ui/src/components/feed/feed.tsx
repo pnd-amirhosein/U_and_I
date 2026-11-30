@@ -1,4 +1,5 @@
 import { Component, Prop, h, Host, Element } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { formatMonthYear, getRelativeDate } from 'packages/core/utils/helpers/date/calendar.utils';
 import { FeedMode } from 'packages/core/utils/helpers/enums';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
@@ -20,13 +21,7 @@ export class EUIFeed {
 
     render() {
 
-        const attrs = Array.from(this.hostEl.attributes)
-            .filter(attr => ![
-                'class', 'data', 'mode', 'stylevalue', 'nativeAttrs'].includes(attr.name))
-            .reduce((acc, attr) => {
-                acc[attr.name] = attr.value;
-                return acc;
-            }, {} as Record<string, string>);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['data', 'mode']);
 
         return (
             <Host>

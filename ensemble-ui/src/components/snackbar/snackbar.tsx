@@ -8,6 +8,7 @@ import {
     EventEmitter,
     Watch
 } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
@@ -118,25 +119,15 @@ export class EUISnackbar {
 
     render() {
 
-        const attrs = Array.from(this.hostEl.attributes)
-            .filter(attr => ![
-                'class',
-                'nativeAttrs',
-                'dismiss',
-                'variant',
-                'header',
-                'icon',
-                'message',
-                'awakeTime',
-                'open'
-            ].includes(attr.name))
-            .reduce((acc, attr) => {
-
-                acc[attr.name] = attr.value;
-
-                return acc;
-
-            }, {} as Record<string, string>);
+        const attrs = getNativeAttributes(this.hostEl.attributes, [
+            'dismiss',
+            'variant',
+            'header',
+            'icon',
+            'message',
+            'awakeTime',
+            'open',
+        ]);
 
         return (
             <Host>

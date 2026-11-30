@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Prop, h, Event, Element, State } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { monthNumberToText, monthTextToNumber } from 'packages/core/utils/helpers/date/calendar.utils';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { HolidayEventType } from 'packages/core/utils/helpers/types';
@@ -37,21 +38,13 @@ export class EUIYearCard {
 
         const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] as const;
 
-        const attrs = Array.from(this.hostEl.attributes)
-            .filter(attr => ![
-                'class',
-                'styleValue',
-                'nativeAttrs',
-                'selectedDate',
-                'interactive',
-                'holidayEventType',
-                'showHeader',
-                'monthClick'
-            ].includes(attr.name))
-            .reduce((acc, attr) => {
-                acc[attr.name] = attr.value;
-                return acc;
-            }, {} as Record<string, string>);
+        const attrs = getNativeAttributes(this.hostEl.attributes, [
+            'selectedDate',
+            'interactive',
+            'holidayEventType',
+            'showHeader',
+            'monthClick',
+        ]);
 
 
         const holidayMap = new Map<string, Holiday[]>();

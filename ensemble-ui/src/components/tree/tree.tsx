@@ -1,4 +1,5 @@
 import { Component, Prop, h, Host, Element, State } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { TreeData } from 'packages/core/utils/helpers/types';
 
@@ -85,19 +86,7 @@ export class EUITree {
 
     render() {
 
-        const attrs = Array.from(this.hostEl.attributes)
-            .filter(attr => ![
-                'class',
-                'styleValue',
-                'nativeAttrs',
-                'collapse',
-                'data'
-            ].includes(attr.name)
-            )
-            .reduce((acc, attr) => {
-                acc[attr.name] = attr.value;
-                return acc;
-            }, {} as Record<string, string>);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['collapse', 'data']);
 
         return (
             <Host>

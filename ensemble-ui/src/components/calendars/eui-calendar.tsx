@@ -1,4 +1,5 @@
 import { Component, Prop, h, Element, State, Host } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { CalendarViewEnum } from 'packages/core/utils/helpers/enums'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { getCurrentWeekIndex } from 'packages/core/utils/helpers/date/calendar.utils'
@@ -38,21 +39,13 @@ export class EUICalendar {
 
     render() {
 
-        const attrs = Array.from(this.hostEl.attributes)
-            .filter(attr => ![
-                'class',
-                'selectedDate',
-                'interactive',
-                'holidayEventType',
-                'calendarEvents',
-                'styleValue',
-                'nativeAttrs',
-                'calendarViewMode'
-            ].includes(attr.name))
-            .reduce((acc, attr) => {
-                acc[attr.name] = attr.value;
-                return acc;
-            }, {} as Record<string, string>);
+        const attrs = getNativeAttributes(this.hostEl.attributes, [
+            'selectedDate',
+            'interactive',
+            'holidayEventType',
+            'calendarEvents',
+            'calendarViewMode',
+        ]);
 
         const year = new Date(this.currentDate).getFullYear();
         const month = new Date(this.currentDate).getMonth();
