@@ -1,3 +1,4 @@
+import type { ValueMode } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element, State, Event, EventEmitter, Watch } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
@@ -21,19 +22,33 @@ export class EUITab {
     @Prop({ attribute: "selectedTab" }) selectedTab: number = 0;
     /** Zero-based selected tab index. Uses legacy mutable behavior in v0.0.18. */
     @Prop({ mutable: true }) value?: number;
+    /** Explicit value ownership; fixed at initialization. */
+    @Prop() valueMode?: ValueMode;
+    /** Initial value for self-managed controls. */
+    @Prop() defaultValue?: number;
+    private controlled = false;
 
     @State() currentTab: number = 0;
 
     @Event() itemSelected?: EventEmitter<any>;
+    /** User-originated change to the domain value. */
+    @Event({ bubbles: true, composed: true, cancelable: false })
+    valueChange?: EventEmitter<number>;
 
     private changeSelected = (i: number) => {
         if (this.disabled) return;
-        if (this.value !== undefined) this.value = i;
-        this.currentTab = i;
-        this.itemSelected?.emit(this.currentTab);
+        const changed = this.currentTab !== i;
+        if (!this.controlled) {
+            if (this.value !== undefined) this.value = i;
+            this.currentTab = i;
+        }
+        this.itemSelected?.emit(i);
+        if (changed) this.valueChange?.emit(i);
     }
 
     componentWillLoad() {
+        this.controlled = this.valueMode === 'controlled';
+        if (!this.controlled && this.defaultValue !== undefined) this.value = this.defaultValue;
         this.currentTab = this.value ?? this.selectedTab;
     }
 
@@ -44,7 +59,7 @@ export class EUITab {
 
     render() {
 
-        const attrs = getNativeAttributes(this.hostEl.attributes, ['disabled', 'collapse', 'data', 'selectedTab', 'value']);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['disabled', 'collapse', 'data', 'selectedTab', 'value', 'valueMode', 'defaultValue', 'valueChange']);
 
         return (
             <Host>

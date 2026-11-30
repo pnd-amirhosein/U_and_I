@@ -2,7 +2,7 @@ import { Component, h, State, Element, Listen, Prop, EventEmitter, Event, Watch 
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { formatSelectionLabel, toText } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
-import { isEventInside, readInputValue } from 'packages/core/utils/helpers/events';
+import { isEventInside, readInputValue, internalValueChangeListener } from 'packages/core/utils/helpers/events';
 import { positionOverlay } from 'packages/core/utils/helpers/floatingOverlay';
 import { deepGet, filterByDisplayField } from '../../../packages/core/utils/helpers/deep'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
@@ -17,6 +17,12 @@ export class EUIDropdown {
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Selected item; null clears. Set as a DOM property. */
+    @Prop() value?: unknown;
+    /** Initial uncontrolled selection. */
+    @Prop() defaultSelection?: unknown;
+    private controlled = false;
+    private managedSelection = false;
     @Prop({ attribute: "displayField" }) displayField?: string;
     @Prop() placeholder: string = '';
     @Prop() data: any[] = [];
@@ -26,9 +32,13 @@ export class EUIDropdown {
     @Prop() compact?: boolean = false
 
     @Event() itemSelected?: EventEmitter<any>;
+    /** User-originated change to the domain value. */
+    @Event({ bubbles: true, composed: true, cancelable: false })
+    valueChange?: EventEmitter<unknown>;
 
     @State() loading: boolean = false;
-    @State() value: string = '';
+    @State() query: string = '';
+    private selectedItem: unknown = null;
 
     private dropdownClicked = false;
     private isOpen = false;
@@ -38,7 +48,9 @@ export class EUIDropdown {
 
     @Watch('defaultValue')
     defaultValueChanged(newValue: string) {
-        this.value = toText(newValue);
+        if (this.managedSelection) return;
+        this.query = toText(newValue);
+        this.selectedItem = null;
     }
 
     // make openCloseDropdown an arrow so `this` is preserved
@@ -53,28 +65,32 @@ export class EUIDropdown {
         } else {
             this.suggestions = []
             this.cleanupDropdown()
+            if (this.managedSelection) this.syncSelection(this.selectedItem);
             this.isOpen = false
         }
 
     }
     private clear() {
-        this.value = ''
+        const changed = this.selectedItem !== null;
+        this.syncSelection(this.controlled ? this.value : null);
         this.suggestions = [];
-        this.openCloseDropdown();
+        if (this.managedSelection) this.cleanupDropdown();
+        else this.openCloseDropdown();
+        if (changed) this.valueChange?.emit(null);
 
     }
 
     private async onInput(e: Event) {
         const value = readInputValue(e);
         if (value === undefined) return;
-        this.value = value;
+        this.query = value;
         this.suggestions = [];
         this.loading = true;
 
         try {
             const field = this.displayField;
             if (field) {
-                this.suggestions = filterByDisplayField(this.data, field, this.value);
+                this.suggestions = filterByDisplayField(this.data, field, this.query);
             } else {
                 console.error('Error fetching suggestions: please add display field!');
             }
@@ -89,6 +105,27 @@ export class EUIDropdown {
                 this.cleanupDropdown();
             }
         }
+    }
+
+    @Watch('displayField')
+    protected displayFieldChanged() {
+        if (this.managedSelection) this.syncSelection(this.selectedItem);
+    }
+
+    @Watch('value')
+    protected selectionChanged() {
+        if (this.controlled) {
+            this.syncSelection(this.value);
+            this.suggestions = [];
+            this.cleanupDropdown();
+        }
+    }
+
+    private syncSelection(item: unknown) {
+        this.selectedItem = item ?? null;
+        this.query = this.selectedItem === null ? '' : this.getSafeDisplay(this.selectedItem);
+        const input = this.hostEl.querySelector('eui-input');
+        if (input) input.value = this.query;
     }
 
     private getSafeDisplay(item: unknown): string {
@@ -117,7 +154,7 @@ export class EUIDropdown {
             icon.type = "mini";
             icon.name = "check"
             li.appendChild(icon);
-            if (itemContext == this.value) {
+            if (itemContext == this.query) {
                 li.classList.add("selected-item")
             }
             li.onclick = () => this.selectItem(item);
@@ -147,8 +184,12 @@ export class EUIDropdown {
     }
 
     private selectItem(item: unknown) {
-        this.value = this.getSafeDisplay(item);
+        const next = item ?? null;
+        const changed = !Object.is(this.selectedItem, next);
+        if (!this.controlled) this.syncSelection(next);
+        else this.syncSelection(this.value);
         this.itemSelected?.emit(item);
+        if (changed) this.valueChange?.emit(next);
         this.suggestions = [];
         this.cleanupDropdown();
     }
@@ -174,6 +215,7 @@ export class EUIDropdown {
             return;
         }
         this.cleanupDropdown();
+        if (this.managedSelection) this.syncSelection(this.selectedItem);
     }
 
     @Listen('click', { target: 'document', capture: true })
@@ -182,6 +224,7 @@ export class EUIDropdown {
             return;
         }
         this.openCloseDropdown(true);
+        if (this.managedSelection) this.syncSelection(this.selectedItem);
     }
 
     @Listen('clear')
@@ -190,7 +233,10 @@ export class EUIDropdown {
     }
 
     componentWillLoad() {
-        this.value = toText(this.defaultValue);
+        this.controlled = this.value !== undefined;
+        this.managedSelection = this.controlled || this.defaultSelection !== undefined;
+        if (this.managedSelection) this.syncSelection(this.controlled ? this.value : this.defaultSelection);
+        else this.query = toText(this.defaultValue);
     }
 
     render() {
@@ -204,6 +250,7 @@ export class EUIDropdown {
             'defaultValue',
             'noClearButton',
             'itemSelected',
+            'value', 'defaultSelection', 'valueChange',
         ]);
 
         return (
@@ -212,12 +259,12 @@ export class EUIDropdown {
             >
                 <eui-input
                     compact={this.compact}
-                    value={this.value}
+                    value={this.query}
                     placeholder={this.placeholder}
                     onInput={e => this.onInput(e)}
                     onBlur={() => this.handleBlur()}
                     noClearButton={this.noClearButton}
-                    {...attrs} {...this.nativeAttrs}
+                    {...attrs} {...this.nativeAttrs} {...internalValueChangeListener}
                 >
                     <span class="icon-end" slot="icon-end">
                         {this.loading && (

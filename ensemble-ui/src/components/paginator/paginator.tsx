@@ -1,3 +1,4 @@
+import type { ValueMode } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element, Watch, State, Event, EventEmitter } from '@stencil/core';
 import { clampNumber } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
@@ -18,14 +19,24 @@ export class EUIPaginator {
     @Prop({ attribute: "defaultCurrentPage" }) defaultCurrentPage: number = 1;
     /** One-based current page. Uses legacy mutable behavior in v0.0.18. */
     @Prop({ mutable: true }) value?: number;
+    /** Explicit value ownership; fixed at initialization. */
+    @Prop() valueMode?: ValueMode;
+    /** Initial value for self-managed controls. */
+    @Prop() defaultValue?: number;
+    private controlled = false;
     @Prop({ attribute: "totalPages" }) totalPages: number = 1;
     @Prop() disabled: boolean = false;
 
     @State() paginatorFormat: (number | string)[] = [];
 
     @Event() currentPage?: EventEmitter<any>;
+    /** User-originated change to the domain value. */
+    @Event({ bubbles: true, composed: true, cancelable: false })
+    valueChange?: EventEmitter<number>;
 
     componentWillLoad() {
+        this.controlled = this.valueMode === 'controlled';
+        if (!this.controlled && this.defaultValue !== undefined) this.value = this.defaultValue;
         this.paginatorFormat = this.getPagination(this.totalPages, this.value ?? this.defaultCurrentPage);
         if (this.styleValue) {
             this.hostEl.setAttribute('style', this.styleValue);
@@ -82,10 +93,14 @@ export class EUIPaginator {
 
     changePage(item: number) {
         if (this.disabled || !Number.isSafeInteger(item) || item < 1 || item > this.pageCount(this.totalPages)) return;
-        if (this.value !== undefined) this.value = item;
-        this.defaultCurrentPage = item;
-        this.paginatorFormat = this.getPagination(this.totalPages, item);
-        this.currentPage?.emit(item)
+        const changed = this.pageNumber(this.value ?? this.defaultCurrentPage, this.totalPages) !== item;
+        if (!this.controlled) {
+            if (this.value !== undefined) this.value = item;
+            this.defaultCurrentPage = item;
+            this.paginatorFormat = this.getPagination(this.totalPages, item);
+        }
+        this.currentPage?.emit(item);
+        if (changed) this.valueChange?.emit(item);
     }
 
     previous(item: number) {
@@ -105,10 +120,11 @@ export class EUIPaginator {
 
         const attrs = getNativeAttributes(this.hostEl.attributes, [
             'defaultCurrentPage',
-            'value',
+            'value', 'valueMode', 'defaultValue',
             'totalPages',
             'disabled',
             'paginatorFormat',
+            'valueChange',
         ]);
 
         return (

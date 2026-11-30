@@ -15,13 +15,19 @@ import { type EuiSliderCustomEvent } from "ensemble-ui";
 import type { Components } from "ensemble-ui/dist/components";
 import { EuiSlider as EuiSliderElement, defineCustomElement as defineEuiSlider } from "ensemble-ui/dist/components/eui-slider.js";
 
-export type EuiSliderEvents = { onChange: EventName<EuiSliderCustomEvent<number>> };
+export type EuiSliderEvents = {
+    onChange: EventName<EuiSliderCustomEvent<number>>,
+    onValueChange: EventName<EuiSliderCustomEvent<number>>
+};
 
 export const EuiSlider: StencilReactComponent<EuiSliderElement, EuiSliderEvents, Components.EuiSlider> = /*@__PURE__*/ createComponent<EuiSliderElement, EuiSliderEvents, Components.EuiSlider>({
     tagName: 'eui-slider',
     elementClass: EuiSliderElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onChange: 'change' } as EuiSliderEvents,
+    events: {
+        onChange: 'change',
+        onValueChange: 'valueChange'
+    } as EuiSliderEvents,
     defineCustomElement: defineEuiSlider
 });

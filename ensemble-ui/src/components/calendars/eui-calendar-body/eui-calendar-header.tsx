@@ -3,6 +3,7 @@ import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttribute
 import { CalendarViewEnum, isCalendarView } from 'packages/core/utils/helpers/enums'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { monthNumberToText } from 'packages/core/utils/helpers/date/calendar.utils'
+import { internalValueChangeListener } from 'packages/core/utils/helpers/events';
 import { readField } from 'packages/core/utils/helpers/deep';
 
 @Component({
@@ -88,6 +89,7 @@ export class EUICalendarHeader {
                                 onItemSelected={this.onViewChange}
                                 placeholder="Search views..."
                                 noClearButton={true}
+                                {...internalValueChangeListener}
                             />
                         </span>
                     </div>

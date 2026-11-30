@@ -1,55 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-// Exercise the handwritten methods and JSX output without claiming to run
-// Stencil's generated custom elements. Only the decorators/h() are mocked.
+import { root, evaluateSource, component, nodes, withClass } from './helpers/component-source.mjs';
 const require = createRequire(import.meta.url);
-const ts = require('typescript');
-const root = fileURLToPath(new URL('../../', import.meta.url));
-const noopDecorator = () => () => {};
-const stencil = {
-    Component: noopDecorator, Element: noopDecorator, Prop: noopDecorator,
-    State: noopDecorator, Event: noopDecorator, Watch: noopDecorator, Listen: noopDecorator,
-    Host: 'host', h: (tag, props, ...children) => ({ tag, props: props ?? {}, children: children.flat(Infinity) }),
-};
-const modules = new Map();
-function evaluateSource(path, localRequire) {
-    const { outputText } = ts.transpileModule(readFileSync(path, 'utf8'), {
-        compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022,
-            experimentalDecorators: true, esModuleInterop: true, jsx: ts.JsxEmit.React, jsxFactory: 'h' },
-        fileName: path,
-    });
-    const module = { exports: {} };
-    new Function('require', 'module', 'exports', outputText)(localRequire, module, module.exports);
-    return module.exports;
-}
-function loadSource(file) {
-    const path = resolve(root, file);
-    if (modules.has(path)) return modules.get(path);
-    const localRequire = id => {
-        if (id === '@stencil/core') return stencil;
-        if (id.startsWith('packages/')) return loadSource(`${id}.ts`);
-        throw new Error(`Unexpected source fixture import: ${id}`);
-    };
-    const exports = evaluateSource(path, localRequire);
-    modules.set(path, exports);
-    return exports;
-}
-function component(folder, name) {
-    const instance = new (loadSource(`src/components/${folder}/${folder}.tsx`)[name])();
-    instance.hostEl = { attributes: [], setAttribute() {} };
-    return instance;
-}
-function nodes(node, predicate) {
-    if (!node || typeof node !== 'object') return [];
-    return [...(predicate(node) ? [node] : []), ...(node.children ?? []).flatMap(child => nodes(child, predicate))];
-}
-const withClass = name => node => typeof node.props.class === 'string'
-    ? node.props.class.split(' ').includes(name) : !!node.props.class?.[name];
 
 function radioFixture() {
     const group = component('radio-group', 'EUIRadioGroup');

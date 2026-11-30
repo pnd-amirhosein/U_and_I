@@ -10,6 +10,7 @@
 | Property        | Attribute       | Description                                                    | Type                                                                                                                                                                                                                 | Default                                            |
 | --------------- | --------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
 | `alert`         | --              |                                                                | `{ message: string; type: "danger" \| "success"; }`                                                                                                                                                                  | `{ message: "There's an error!", type: "danger" }` |
+| `defaultValue`  | `default-value` | Initial value for self-managed controls.                       | `string \| undefined`                                                                                                                                                                                                | `undefined`                                        |
 | `max`           | `max`           |                                                                | `number \| undefined`                                                                                                                                                                                                | `undefined`                                        |
 | `min`           | `min`           |                                                                | `number \| undefined`                                                                                                                                                                                                | `undefined`                                        |
 | `mode`          | `mode`          |                                                                | `"normal" \| "outline" \| "text-textarea"`                                                                                                                                                                           | `'normal'`                                         |
@@ -22,17 +23,19 @@
 | `type`          | `type`          |                                                                | `string`                                                                                                                                                                                                             | `'text'`                                           |
 | `validation`    | --              |                                                                | `undefined \| ({ required?: boolean \| undefined; minLength?: number \| undefined; maxLength?: number \| undefined; pattern?: RegExp \| undefined; custom?: ((value: string) => string \| boolean) \| undefined; })` | `undefined`                                        |
 | `value`         | `value`         | External value prop (mutable so it can be updated from parent) | `string`                                                                                                                                                                                                             | `''`                                               |
+| `valueMode`     | `value-mode`    | Explicit value ownership; fixed at initialization.             | `"controlled" \| "uncontrolled" \| undefined`                                                                                                                                                                        | `undefined`                                        |
 
 
 ## Events
 
-| Event      | Description | Type               |
-| ---------- | ----------- | ------------------ |
-| `change`   |             | `CustomEvent<any>` |
-| `clear`    |             | `CustomEvent<any>` |
-| `keyDown`  |             | `CustomEvent<any>` |
-| `keyPress` |             | `CustomEvent<any>` |
-| `keyUp`    |             | `CustomEvent<any>` |
+| Event         | Description                                 | Type                  |
+| ------------- | ------------------------------------------- | --------------------- |
+| `change`      |                                             | `CustomEvent<any>`    |
+| `clear`       |                                             | `CustomEvent<any>`    |
+| `keyDown`     |                                             | `CustomEvent<any>`    |
+| `keyPress`    |                                             | `CustomEvent<any>`    |
+| `keyUp`       |                                             | `CustomEvent<any>`    |
+| `valueChange` | User-originated change to the domain value. | `CustomEvent<string>` |
 
 
 ## Slots

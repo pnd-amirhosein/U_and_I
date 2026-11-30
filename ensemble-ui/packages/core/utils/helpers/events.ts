@@ -18,3 +18,10 @@ export function readInputValue(event: Pick<Event, 'target'>): string | undefined
         ? target.value
         : undefined;
 }
+
+/** Private composed controls consume their own domain notifications.
+ * Native input/change events and all legacy events remain untouched.
+ */
+export const internalValueChangeListener = {
+    onValueChange: (event: Event) => event.stopPropagation(),
+};

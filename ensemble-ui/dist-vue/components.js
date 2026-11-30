@@ -47,9 +47,13 @@ export const EuiAutoComplete = /*@__PURE__*/ defineContainer('eui-auto-complete'
     'displayField',
     'styleValue',
     'nativeAttrs',
-    'itemSelected'
+    'value',
+    'defaultValue',
+    'itemSelected',
+    'valueChange'
 ], [
-    'itemSelected'
+    'itemSelected',
+    'valueChange'
 ]);
 export const EuiBadge = /*@__PURE__*/ defineContainer('eui-badge', defineEuiBadge, [
     'styleValue',
@@ -114,6 +118,8 @@ export const EuiCheckbox = /*@__PURE__*/ defineContainer('eui-checkbox', defineE
     'styleValue',
     'nativeAttrs',
     'value',
+    'valueMode',
+    'defaultValue',
     'states',
     'size',
     'mode',
@@ -128,17 +134,25 @@ export const EuiChips = /*@__PURE__*/ defineContainer('eui-chips', defineEuiChip
     'placeholder',
     'data',
     'suggestions',
-    'itemSelected'
+    'value',
+    'defaultValue',
+    'itemSelected',
+    'valueChange'
 ], [
-    'itemSelected'
+    'itemSelected',
+    'valueChange'
 ]);
 export const EuiColorPicker = /*@__PURE__*/ defineContainer('eui-color-picker', defineEuiColorPicker, [
     'styleValue',
     'nativeAttrs',
+    'value',
+    'defaultValue',
     'mode',
-    'changed'
+    'changed',
+    'valueChange'
 ], [
-    'changed'
+    'changed',
+    'valueChange'
 ]);
 export const EuiDatepicker = /*@__PURE__*/ defineContainer('eui-datepicker', defineEuiDatepicker, [
     'styleValue',
@@ -149,9 +163,13 @@ export const EuiDatepicker = /*@__PURE__*/ defineContainer('eui-datepicker', def
     'defaultValue',
     'noClearButton',
     'date',
-    'dateChanged'
+    'value',
+    'defaultSelection',
+    'dateChanged',
+    'valueChange'
 ], [
-    'dateChanged'
+    'dateChanged',
+    'valueChange'
 ]);
 export const EuiDayView = /*@__PURE__*/ defineContainer('eui-day-view', defineEuiDayView, [
     'styleValue',
@@ -189,6 +207,8 @@ export const EuiDialogue = /*@__PURE__*/ defineContainer('eui-dialogue', defineE
 export const EuiDropdown = /*@__PURE__*/ defineContainer('eui-dropdown', defineEuiDropdown, [
     'styleValue',
     'nativeAttrs',
+    'value',
+    'defaultSelection',
     'displayField',
     'placeholder',
     'data',
@@ -196,9 +216,11 @@ export const EuiDropdown = /*@__PURE__*/ defineContainer('eui-dropdown', defineE
     'defaultValue',
     'noClearButton',
     'compact',
-    'itemSelected'
+    'itemSelected',
+    'valueChange'
 ], [
-    'itemSelected'
+    'itemSelected',
+    'valueChange'
 ]);
 export const EuiEmptyState = /*@__PURE__*/ defineContainer('eui-empty-state', defineEuiEmptyState, [
     'styleValue',
@@ -226,6 +248,8 @@ export const EuiIcon = /*@__PURE__*/ defineContainer('eui-icon', defineEuiIcon, 
 ]);
 export const EuiInput = /*@__PURE__*/ defineContainer('eui-input', defineEuiInput, [
     'value',
+    'valueMode',
+    'defaultValue',
     'validation',
     'alert',
     'mode',
@@ -241,12 +265,14 @@ export const EuiInput = /*@__PURE__*/ defineContainer('eui-input', defineEuiInpu
     'noClearButton',
     'clear',
     'change',
+    'valueChange',
     'keyUp',
     'keyDown',
     'keyPress'
 ], [
     'clear',
     'change',
+    'valueChange',
     'keyUp',
     'keyDown',
     'keyPress'
@@ -265,6 +291,7 @@ export const EuiMonthCard = /*@__PURE__*/ defineContainer('eui-month-card', defi
     'year',
     'month',
     'selectedDate',
+    'selectionControlled',
     'interactive',
     'holidayEventType',
     'showHeader',
@@ -290,11 +317,15 @@ export const EuiPaginator = /*@__PURE__*/ defineContainer('eui-paginator', defin
     'nativeAttrs',
     'defaultCurrentPage',
     'value',
+    'valueMode',
+    'defaultValue',
     'totalPages',
     'disabled',
-    'currentPage'
+    'currentPage',
+    'valueChange'
 ], [
-    'currentPage'
+    'currentPage',
+    'valueChange'
 ]);
 export const EuiProgressbar = /*@__PURE__*/ defineContainer('eui-progressbar', defineEuiProgressbar, [
     'styleValue',
@@ -320,9 +351,13 @@ export const EuiRadioGroup = /*@__PURE__*/ defineContainer('eui-radio-group', de
     'stacked',
     'selected',
     'value',
-    'changed'
+    'valueMode',
+    'defaultValue',
+    'changed',
+    'valueChange'
 ], [
-    'changed'
+    'changed',
+    'valueChange'
 ]);
 export const EuiSideNav = /*@__PURE__*/ defineContainer('eui-side-nav', defineEuiSideNav, [
     'styleValue',
@@ -336,9 +371,13 @@ export const EuiSlider = /*@__PURE__*/ defineContainer('eui-slider', defineEuiSl
     'nativeAttrs',
     'size',
     'value',
-    'change'
+    'valueMode',
+    'defaultValue',
+    'change',
+    'valueChange'
 ], [
-    'change'
+    'change',
+    'valueChange'
 ]);
 export const EuiSnackbar = /*@__PURE__*/ defineContainer('eui-snackbar', defineEuiSnackbar, [
     'styleValue',
@@ -367,9 +406,13 @@ export const EuiStepper = /*@__PURE__*/ defineContainer('eui-stepper', defineEui
     'steps',
     'currentStep',
     'value',
-    'stepSelect'
+    'valueMode',
+    'defaultValue',
+    'stepSelect',
+    'valueChange'
 ], [
-    'stepSelect'
+    'stepSelect',
+    'valueChange'
 ]);
 export const EuiTab = /*@__PURE__*/ defineContainer('eui-tab', defineEuiTab, [
     'styleValue',
@@ -379,12 +422,18 @@ export const EuiTab = /*@__PURE__*/ defineContainer('eui-tab', defineEuiTab, [
     'data',
     'selectedTab',
     'value',
-    'itemSelected'
+    'valueMode',
+    'defaultValue',
+    'itemSelected',
+    'valueChange'
 ], [
-    'itemSelected'
+    'itemSelected',
+    'valueChange'
 ]);
 export const EuiTextarea = /*@__PURE__*/ defineContainer('eui-textarea', defineEuiTextarea, [
     'value',
+    'valueMode',
+    'defaultValue',
     'validation',
     'alert',
     'mode',
@@ -399,12 +448,14 @@ export const EuiTextarea = /*@__PURE__*/ defineContainer('eui-textarea', defineE
     'noClearButton',
     'clear',
     'change',
+    'valueChange',
     'keyUp',
     'keyDown',
     'keyPress'
 ], [
     'clear',
     'change',
+    'valueChange',
     'keyUp',
     'keyDown',
     'keyPress'
@@ -414,10 +465,14 @@ export const EuiToggle = /*@__PURE__*/ defineContainer('eui-toggle', defineEuiTo
     'nativeAttrs',
     'data',
     'value',
+    'valueMode',
+    'defaultValue',
     'disabled',
-    'valueChanged'
+    'valueChanged',
+    'valueChange'
 ], [
-    'valueChanged'
+    'valueChanged',
+    'valueChange'
 ]);
 export const EuiTree = /*@__PURE__*/ defineContainer('eui-tree', defineEuiTree, [
     'styleValue',

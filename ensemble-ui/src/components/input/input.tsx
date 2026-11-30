@@ -1,3 +1,4 @@
+import type { ValueMode } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element, State, Watch, EventEmitter, Event } from '@stencil/core';
 import { stepNumericValue, toText } from 'packages/core/utils/helpers/values';
 import { validateText } from 'packages/core/utils/helpers/validation';
@@ -17,6 +18,11 @@ export class EUIInput {
 
   /** External value prop (mutable so it can be updated from parent) */
   @Prop({ mutable: true }) value: string = '';
+  /** Explicit value ownership; fixed at initialization. */
+  @Prop() valueMode?: ValueMode;
+  /** Initial value for self-managed controls. */
+  @Prop() defaultValue?: string;
+  private controlled = false;
 
   @Prop() validation?: Validation;
   @Prop() alert: Alert = { message: "There's an error!", type: "danger" };
@@ -35,6 +41,9 @@ export class EUIInput {
 
   @Event() clear?: EventEmitter<any>;
   @Event() change?: EventEmitter<any>;
+  /** User-originated change to the domain value. */
+  @Event({ bubbles: true, composed: true, cancelable: false })
+  valueChange?: EventEmitter<string>;
   @Event() keyUp?: EventEmitter<any>;
   @Event() keyDown?: EventEmitter<any>;
   @Event() keyPress?: EventEmitter<any>;
@@ -43,19 +52,28 @@ export class EUIInput {
   @State() isValid: boolean = true;
   @State() passwordVisible: boolean = false;
 
+  componentWillLoad() {
+    this.controlled = this.valueMode === 'controlled';
+    if (!this.controlled && this.defaultValue !== undefined) this.value = this.defaultValue;
+    if (this.controlled || this.defaultValue !== undefined) this.valueChanged(this.value);
+  }
+
   /** Watch for external value changes */
   @Watch('value')
   valueChanged(newValue: string) {
     const value = toText(newValue);
     this.isValid = this.validate(value);
-    if (this.inputEl) this.inputEl.value = value;
+    if (this.inputEl && this.inputEl.value !== value) this.inputEl.value = value;
   }
 
   private resetInput = () => {
-    this.value = '';
-    if (this.inputEl) this.inputEl.value = '';
-    this.validate('');
-    this.clear?.emit(null)
+    const changed = toText(this.value) !== '';
+    if (!this.controlled) this.value = '';
+    if (this.inputEl) this.inputEl.value = toText(this.value);
+    this.isValid = this.validate(toText(this.value));
+    this.clear?.emit(null);
+    if (changed) this.valueChange?.emit('');
+    if (this.controlled) this.valueChanged(this.value);
   };
 
   private validate(value: string) {
@@ -70,15 +88,30 @@ export class EUIInput {
   private onInput = (e: Event) => {
     const value = readInputValue(e);
     if (value === undefined) return;
-    this.value = value;
-    this.isValid = this.validate(this.value);
+    const changed = toText(this.value) !== value;
+    if (!this.controlled) {
+      this.value = value;
+      this.isValid = this.validate(this.value);
+    }
+    if (changed) this.valueChange?.emit(value);
+    if (this.controlled) {
+      // Reconcile after the native event has finished bubbling.
+      const target = e.target as HTMLInputElement | HTMLTextAreaElement | null;
+      queueMicrotask(() => {
+        if (!this.hostEl.isConnected) return;
+        if (target && target.value !== toText(this.value)) target.value = toText(this.value);
+      });
+    }
   };
 
   private stepValue(direction: 1 | -1) {
     const next = stepNumericValue(this.value, this.step, direction, this.min, this.max);
     if (next === undefined) return;
-    this.value = next;
-    this.change?.emit({ value: this.value });
+    const changed = toText(this.value) !== next;
+    if (!this.controlled) this.value = next;
+    this.change?.emit({ value: next });
+    if (changed) this.valueChange?.emit(next);
+    if (this.controlled) this.valueChanged(this.value);
   }
 
   private increment = () => this.stepValue(1);
@@ -88,6 +121,7 @@ export class EUIInput {
     const value = toText(this.value);
 
     const attrs = getNativeAttributes(this.hostEl.attributes, [
+      'value', 'valueMode', 'defaultValue',
       'validation',
       'alert',
       'mode',
@@ -100,6 +134,7 @@ export class EUIInput {
       'noClearButton',
       'clear',
       'change',
+      'valueChange',
       'keyUp',
       'keyDown',
       'keyPress',

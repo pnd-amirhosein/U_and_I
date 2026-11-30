@@ -7,20 +7,23 @@
 
 ## Properties
 
-| Property           | Attribute      | Description | Type                                               | Default     |
-| ------------------ | -------------- | ----------- | -------------------------------------------------- | ----------- |
-| `displayField`     | `displayfield` |             | `string \| undefined`                              | `undefined` |
-| `fetchSuggestions` | --             |             | `((query: string) => Promise<any[]>) \| undefined` | `undefined` |
-| `nativeAttrs`      | --             |             | `any \| string \| undefined`                       | `undefined` |
-| `placeholder`      | `placeholder`  |             | `string`                                           | `''`        |
-| `styleValue`       | `stylevalue`   |             | `string \| undefined`                              | `undefined` |
+| Property           | Attribute      | Description                                        | Type                                               | Default     |
+| ------------------ | -------------- | -------------------------------------------------- | -------------------------------------------------- | ----------- |
+| `defaultValue`     | --             | Initial uncontrolled selection.                    | `unknown`                                          | `undefined` |
+| `displayField`     | `displayfield` |                                                    | `string \| undefined`                              | `undefined` |
+| `fetchSuggestions` | --             |                                                    | `((query: string) => Promise<any[]>) \| undefined` | `undefined` |
+| `nativeAttrs`      | --             |                                                    | `any \| string \| undefined`                       | `undefined` |
+| `placeholder`      | `placeholder`  |                                                    | `string`                                           | `''`        |
+| `styleValue`       | `stylevalue`   |                                                    | `string \| undefined`                              | `undefined` |
+| `value`            | --             | Selected item; null clears. Set as a DOM property. | `unknown`                                          | `undefined` |
 
 
 ## Events
 
-| Event          | Description | Type               |
-| -------------- | ----------- | ------------------ |
-| `itemSelected` |             | `CustomEvent<any>` |
+| Event          | Description                                 | Type                   |
+| -------------- | ------------------------------------------- | ---------------------- |
+| `itemSelected` |                                             | `CustomEvent<any>`     |
+| `valueChange`  | User-originated change to the domain value. | `CustomEvent<unknown>` |
 
 
 ## Dependencies

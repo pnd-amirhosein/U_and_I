@@ -7,14 +7,16 @@
 
 ## Properties
 
-| Property      | Attribute    | Description | Type                                       | Default                                |
-| ------------- | ------------ | ----------- | ------------------------------------------ | -------------------------------------- |
-| `mode`        | `mode`       |             | `"fill" \| "outline"`                      | `"fill"`                               |
-| `nativeAttrs` | --           |             | `any \| string \| undefined`               | `undefined`                            |
-| `size`        | `size`       |             | `"lg" \| "md" \| "sm"`                     | `"md"`                                 |
-| `states`      | --           |             | `CheckboxValue[]`                          | `['null', 'false', 'partial', 'true']` |
-| `styleValue`  | `stylevalue` |             | `string \| undefined`                      | `undefined`                            |
-| `value`       | `value`      |             | `"false" \| "null" \| "partial" \| "true"` | `'null'`                               |
+| Property       | Attribute       | Description                                        | Type                                                    | Default                                |
+| -------------- | --------------- | -------------------------------------------------- | ------------------------------------------------------- | -------------------------------------- |
+| `defaultValue` | `default-value` | Initial value for self-managed controls.           | `"false" \| "null" \| "partial" \| "true" \| undefined` | `undefined`                            |
+| `mode`         | `mode`          |                                                    | `"fill" \| "outline"`                                   | `"fill"`                               |
+| `nativeAttrs`  | --              |                                                    | `any \| string \| undefined`                            | `undefined`                            |
+| `size`         | `size`          |                                                    | `"lg" \| "md" \| "sm"`                                  | `"md"`                                 |
+| `states`       | --              |                                                    | `CheckboxValue[]`                                       | `['null', 'false', 'partial', 'true']` |
+| `styleValue`   | `stylevalue`    |                                                    | `string \| undefined`                                   | `undefined`                            |
+| `value`        | `value`         |                                                    | `"false" \| "null" \| "partial" \| "true"`              | `'null'`                               |
+| `valueMode`    | `value-mode`    | Explicit value ownership; fixed at initialization. | `"controlled" \| "uncontrolled" \| undefined`           | `undefined`                            |
 
 
 ## Events

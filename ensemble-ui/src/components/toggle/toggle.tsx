@@ -1,3 +1,4 @@
+import type { ValueMode } from 'packages/core/utils/helpers/types';
 import {
     Component,
     Prop,
@@ -31,17 +32,30 @@ export class EUIToggle {
     @Prop() nativeAttrs?: Record<string, any>;
     @Prop() data: ToggleItem[] = [];
     @Prop({ mutable: true }) value: number = 0;
+    /** Explicit value ownership; fixed at initialization. */
+    @Prop() valueMode?: ValueMode;
+    /** Initial value for self-managed controls. */
+    @Prop() defaultValue?: number;
+    private controlled = false;
     @Prop() disabled: boolean = false;
 
     @State() islandX = 0;
     @State() islandWidth = 0;
 
     @Event() valueChanged!: EventEmitter<number>;
+    /** User-originated change to the domain value. */
+    @Event({ bubbles: true, composed: true, cancelable: false })
+    valueChange?: EventEmitter<number>;
 
     private frameId?: number;
 
     private resizeObserver?: ResizeObserver;
     private observedElements: HTMLElement[] = [];
+
+    componentWillLoad() {
+        this.controlled = this.valueMode === 'controlled';
+        if (!this.controlled && this.defaultValue !== undefined) this.value = this.defaultValue;
+    }
 
     componentDidRender() {
         this.scheduleMoveIsland();
@@ -92,9 +106,11 @@ export class EUIToggle {
         if (this.disabled) return;
         if (!this.data[index] || this.data[index].disabled) return;
 
-        this.value = index;
+        const changed = this.value !== index;
+        if (!this.controlled) this.value = index;
         this.moveIsland();
         this.valueChanged.emit(index);
+        if (changed) this.valueChange?.emit(index);
     }
 
     private moveIsland() {
@@ -110,7 +126,7 @@ export class EUIToggle {
 
     render() {
 
-        const attrs = getNativeAttributes(this.hostEl.attributes, ['data', 'value', 'disabled']);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['data', 'value', 'valueMode', 'defaultValue', 'disabled', 'valueChange']);
 
         return (
 

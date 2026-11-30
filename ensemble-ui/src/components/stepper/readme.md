@@ -7,21 +7,24 @@
 
 ## Properties
 
-| Property      | Attribute      | Description                                                                                          | Type                         | Default        |
-| ------------- | -------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------- | -------------- |
-| `currentStep` | `current-step` | <span style="color:red">**[DEPRECATED]**</span> Use value for the zero-based current step.<br/><br/> | `number`                     | `0`            |
-| `nativeAttrs` | --             |                                                                                                      | `any \| string \| undefined` | `undefined`    |
-| `orientation` | `orientation`  |                                                                                                      | `"horizontal" \| "vertical"` | `"horizontal"` |
-| `steps`       | --             |                                                                                                      | `string[]`                   | `[]`           |
-| `styleValue`  | `stylevalue`   |                                                                                                      | `string \| undefined`        | `undefined`    |
-| `value`       | `value`        | Zero-based current step; steps.length represents completion.                                         | `number \| undefined`        | `undefined`    |
+| Property       | Attribute       | Description                                                                                          | Type                                          | Default        |
+| -------------- | --------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------- | -------------- |
+| `currentStep`  | `current-step`  | <span style="color:red">**[DEPRECATED]**</span> Use value for the zero-based current step.<br/><br/> | `number`                                      | `0`            |
+| `defaultValue` | `default-value` | Initial value for self-managed controls.                                                             | `number \| undefined`                         | `undefined`    |
+| `nativeAttrs`  | --              |                                                                                                      | `any \| string \| undefined`                  | `undefined`    |
+| `orientation`  | `orientation`   |                                                                                                      | `"horizontal" \| "vertical"`                  | `"horizontal"` |
+| `steps`        | --              |                                                                                                      | `string[]`                                    | `[]`           |
+| `styleValue`   | `stylevalue`    |                                                                                                      | `string \| undefined`                         | `undefined`    |
+| `value`        | `value`         | Zero-based current step; steps.length represents completion.                                         | `number \| undefined`                         | `undefined`    |
+| `valueMode`    | `value-mode`    | Explicit value ownership; fixed at initialization.                                                   | `"controlled" \| "uncontrolled" \| undefined` | `undefined`    |
 
 
 ## Events
 
-| Event        | Description | Type                  |
-| ------------ | ----------- | --------------------- |
-| `stepSelect` |             | `CustomEvent<number>` |
+| Event         | Description                                 | Type                  |
+| ------------- | ------------------------------------------- | --------------------- |
+| `stepSelect`  |                                             | `CustomEvent<number>` |
+| `valueChange` | User-originated change to the domain value. | `CustomEvent<number>` |
 
 
 ## Dependencies

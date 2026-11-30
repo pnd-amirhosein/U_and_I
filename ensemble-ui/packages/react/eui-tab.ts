@@ -15,13 +15,19 @@ import { type EuiTabCustomEvent } from "ensemble-ui";
 import type { Components } from "ensemble-ui/dist/components";
 import { EuiTab as EuiTabElement, defineCustomElement as defineEuiTab } from "ensemble-ui/dist/components/eui-tab.js";
 
-export type EuiTabEvents = { onItemSelected: EventName<EuiTabCustomEvent<any>> };
+export type EuiTabEvents = {
+    onItemSelected: EventName<EuiTabCustomEvent<any>>,
+    onValueChange: EventName<EuiTabCustomEvent<number>>
+};
 
 export const EuiTab: StencilReactComponent<EuiTabElement, EuiTabEvents, Components.EuiTab> = /*@__PURE__*/ createComponent<EuiTabElement, EuiTabEvents, Components.EuiTab>({
     tagName: 'eui-tab',
     elementClass: EuiTabElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onItemSelected: 'itemSelected' } as EuiTabEvents,
+    events: {
+        onItemSelected: 'itemSelected',
+        onValueChange: 'valueChange'
+    } as EuiTabEvents,
     defineCustomElement: defineEuiTab
 });

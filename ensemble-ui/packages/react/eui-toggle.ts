@@ -15,13 +15,19 @@ import { type EuiToggleCustomEvent } from "ensemble-ui";
 import type { Components } from "ensemble-ui/dist/components";
 import { EuiToggle as EuiToggleElement, defineCustomElement as defineEuiToggle } from "ensemble-ui/dist/components/eui-toggle.js";
 
-export type EuiToggleEvents = { onValueChanged: EventName<EuiToggleCustomEvent<number>> };
+export type EuiToggleEvents = {
+    onValueChanged: EventName<EuiToggleCustomEvent<number>>,
+    onValueChange: EventName<EuiToggleCustomEvent<number>>
+};
 
 export const EuiToggle: StencilReactComponent<EuiToggleElement, EuiToggleEvents, Components.EuiToggle> = /*@__PURE__*/ createComponent<EuiToggleElement, EuiToggleEvents, Components.EuiToggle>({
     tagName: 'eui-toggle',
     elementClass: EuiToggleElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onValueChanged: 'valueChanged' } as EuiToggleEvents,
+    events: {
+        onValueChanged: 'valueChanged',
+        onValueChange: 'valueChange'
+    } as EuiToggleEvents,
     defineCustomElement: defineEuiToggle
 });

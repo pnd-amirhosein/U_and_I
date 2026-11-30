@@ -1,9 +1,9 @@
-import { Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
+import { Watch, Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { readField } from 'packages/core/utils/helpers/deep';
 import { formatSelectionLabel } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
-import { isEventInside, readInputValue } from 'packages/core/utils/helpers/events';
+import { isEventInside, readInputValue, internalValueChangeListener } from 'packages/core/utils/helpers/events';
 import { positionOverlay } from 'packages/core/utils/helpers/floatingOverlay';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
@@ -20,11 +20,21 @@ export class EUIAutoComplete {
   @Prop({ attribute: "displayField" }) displayField?: string;
   @Prop({ attribute: "styleValue" }) styleValue?: string;
   @Prop() nativeAttrs?: Record<string, any>;
+  /** Selected item; null clears. Set as a DOM property. */
+  @Prop() value?: unknown;
+  /** Initial uncontrolled selection. */
+  @Prop() defaultValue?: unknown;
+  private controlled = false;
+  private managedSelection = false;
 
   @Event() itemSelected?: EventEmitter<any>;
+  /** User-originated change to the domain value. */
+  @Event({ bubbles: true, composed: true, cancelable: false })
+  valueChange?: EventEmitter<unknown>;
 
   @State() loading: boolean = false;
-  @State() value: string = '';
+  @State() query: string = '';
+  private selectedItem: unknown = null;
   @State() suggestions: unknown[] = [];
 
   private dropdownClicked = false;
@@ -33,11 +43,17 @@ export class EUIAutoComplete {
   public inputEl?: HTMLElement;
   private dropdownEl: HTMLUListElement | null = null;
 
+  componentWillLoad() {
+    this.controlled = this.value !== undefined;
+    this.managedSelection = this.controlled || this.defaultValue !== undefined;
+    if (this.managedSelection) this.syncSelection(this.controlled ? this.value : this.defaultValue);
+  }
+
   private async onInput(e: Event) {
     if (!this.hostEl.isConnected) return;
     const value = readInputValue(e);
     if (value === undefined) return;
-    this.value = value;
+    this.query = value;
 
     const signal = this.requestScope.reset();
     if (typeof this.fetchSuggestions !== 'function') {
@@ -50,7 +66,7 @@ export class EUIAutoComplete {
     this.suggestions = [];
 
     try {
-      const results = await this.fetchSuggestions(this.value);
+      const results = await this.fetchSuggestions(this.query);
       if (signal.aborted || !this.hostEl.isConnected) return;
       this.suggestions = Array.isArray(results) ? results : [];
     } catch (error) {
@@ -64,6 +80,27 @@ export class EUIAutoComplete {
         else this.cleanupDropdown();
       }
     }
+  }
+
+  @Watch('displayField')
+  protected displayFieldChanged() {
+    if (this.managedSelection) this.syncSelection(this.selectedItem);
+  }
+
+  @Watch('value')
+  protected selectionChanged() {
+    if (this.controlled) {
+      this.syncSelection(this.value);
+      this.suggestions = [];
+      this.cleanupDropdown();
+    }
+  }
+
+  private syncSelection(item: unknown) {
+    this.selectedItem = item ?? null;
+    this.query = this.selectedItem === null ? '' : this.getSafeDisplay(this.selectedItem);
+    const input = this.hostEl.querySelector('eui-input');
+    if (input) input.value = this.query;
   }
 
   private getSafeDisplay(item: unknown): string {
@@ -111,13 +148,12 @@ export class EUIAutoComplete {
 
 
   private selectItem(item: unknown) {
-    // 1. Set the input's visual value to the display text (e.g., the title)
-    this.value = this.getSafeDisplay(item);
-
-    // 2. Emit the full object for the consumer (Angular parent)
+    const next = item ?? null;
+    const changed = !Object.is(this.selectedItem, next);
+    if (!this.controlled) this.syncSelection(next);
+    else this.syncSelection(this.value);
     this.itemSelected?.emit(item);
-
-    // 3. Cleanup the component state
+    if (changed) this.valueChange?.emit(next);
     this.suggestions = [];
     this.cleanupDropdown();
   }
@@ -145,13 +181,24 @@ export class EUIAutoComplete {
       return;
     }
     this.cleanupDropdown();
+    if (this.managedSelection) this.syncSelection(this.selectedItem);
   }
 
   @Listen('document:click', { capture: true })
   handleOutsideClick(ev: Event) {
     if (!isEventInside(ev, this.hostEl, this.dropdownEl)) {
       this.cleanupDropdown();
+      if (this.managedSelection) this.syncSelection(this.selectedItem);
     }
+  }
+
+  @Listen('clear')
+  handleClear() {
+    const changed = this.selectedItem !== null;
+    this.syncSelection(this.controlled ? this.value : null);
+    this.suggestions = [];
+    this.cleanupDropdown();
+    if (changed) this.valueChange?.emit(null);
   }
 
   render() {
@@ -161,6 +208,7 @@ export class EUIAutoComplete {
       'fetchSuggestions',
       'displayField',
       'itemSelected',
+      'value', 'defaultValue', 'valueChange',
     ]);
 
     return (
@@ -168,11 +216,11 @@ export class EUIAutoComplete {
         style={parseStyleString(this.styleValue)}
       >
         <eui-input
-          value={this.value}
+          value={this.query}
           placeholder={this.placeholder}
           onInput={e => this.onInput(e)}
           onBlur={() => this.handleBlur()}
-          {...attrs} {...this.nativeAttrs}
+          {...attrs} {...this.nativeAttrs} {...internalValueChangeListener}
 
         >
           <span class="icon-end" slot='icon-end'>

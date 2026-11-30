@@ -50,3 +50,11 @@ For source changes, run `npm run typecheck` with installed dependencies before `
 ## Component API standardization (EUI-3.01)
 
 See [API conventions](docs/API-CONVENTIONS.md) for the proposed Phase 3 development standard and [API audit](docs/API-AUDIT.md) for the source baseline inventory and migration risks. The maintainer approved the conventions in v0.0.17. See [v0.0.18 property migration](docs/API-MIGRATION-0.0.18.md) for the first additive runtime migrations. Existing legacy property names and event contracts remain supported.
+
+## Event standardization (EUI-3.03)
+
+Canonical `valueChange` events carry domain values. Existing events remain unchanged; subscribe to one contract for a given action. Private composed controls use `internalValueChangeListener` from `events.ts` at the child boundary, not global native event suppression. See [v0.0.19 event migration](docs/API-MIGRATION-0.0.19.md).
+
+## Value ownership (EUI-3.04)
+
+See [v0.0.20 value ownership migration](docs/API-MIGRATION-0.0.20.md). Existing mutable controls retain legacy behavior unless `valueMode="controlled"` is selected at initial load. Newly introduced selection props infer ownership from the initial `value` (including null or an empty array). One-time defaults are `defaultValue`, except Dropdown and Datepicker use `defaultSelection` to preserve their legacy string props. Keep query and draft state separate from committed values; external writes are silent. Tests use actual handwritten component methods with lightweight fixtures, not compiled custom elements.

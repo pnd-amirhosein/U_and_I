@@ -94,3 +94,5 @@ export interface BreadcrumbData {
     title: string;
     action?: () => void;
 }
+/** Explicit value ownership for existing mutable controls. */
+export type ValueMode = 'controlled' | 'uncontrolled';

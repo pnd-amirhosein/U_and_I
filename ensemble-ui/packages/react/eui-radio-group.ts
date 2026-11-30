@@ -15,13 +15,19 @@ import { type EuiRadioGroupCustomEvent } from "ensemble-ui";
 import type { Components } from "ensemble-ui/dist/components";
 import { EuiRadioGroup as EuiRadioGroupElement, defineCustomElement as defineEuiRadioGroup } from "ensemble-ui/dist/components/eui-radio-group.js";
 
-export type EuiRadioGroupEvents = { onChanged: EventName<EuiRadioGroupCustomEvent<string>> };
+export type EuiRadioGroupEvents = {
+    onChanged: EventName<EuiRadioGroupCustomEvent<string>>,
+    onValueChange: EventName<EuiRadioGroupCustomEvent<string | null>>
+};
 
 export const EuiRadioGroup: StencilReactComponent<EuiRadioGroupElement, EuiRadioGroupEvents, Components.EuiRadioGroup> = /*@__PURE__*/ createComponent<EuiRadioGroupElement, EuiRadioGroupEvents, Components.EuiRadioGroup>({
     tagName: 'eui-radio-group',
     elementClass: EuiRadioGroupElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onChanged: 'changed' } as EuiRadioGroupEvents,
+    events: {
+        onChanged: 'changed',
+        onValueChange: 'valueChange'
+    } as EuiRadioGroupEvents,
     defineCustomElement: defineEuiRadioGroup
 });

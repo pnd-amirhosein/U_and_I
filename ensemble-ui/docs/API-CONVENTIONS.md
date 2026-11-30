@@ -72,6 +72,8 @@ valueChange!: EventEmitter<string>;
 - Native input/change/focus/blur/keyboard/click events must retain their normal browser meaning. Avoid synthetic duplicates or wrapping native events in same-named custom events in new contracts. Keep existing legacy events and timing until their migration is explicitly approved. Test propagation through composed controls and detached overlays; a child event must not masquerade as the parent's own domain event. Do not globally stop native propagation merely to avoid conflicts.
 - Additive event migration: new event and legacy event may both fire once per documented interaction; preserve each legacy payload and timing. Document subscribing to one contract rather than both. Do not blindly re-emit legacy events that previously never fired (notably Chips). Do not change existing `change` listeners to a different detail type in place.
 
+See [v0.0.19 event migration](API-MIGRATION-0.0.19.md) for event contracts and [v0.0.20 value ownership migration](API-MIGRATION-0.0.20.md) for implemented ownership rules. For existing mutable controls, strict controlled mode is explicitly opted into with `valueMode="controlled"`; preserve legacy mutable bindings by default. For newly introduced selection-domain props, infer ownership at initial load from `value !== undefined`. `defaultSelection` is used where a legacy text `defaultValue` already exists.
+
 ## 5. Interaction states (EUI-3.05)
 
 - `disabled` blocks user value changes and activation, popup opening, clear/step actions and keyboard interaction; cancel active drag/fetch/popup work as appropriate. Native disabled semantics take precedence over attribute escape hatches. Programmatic updates remain allowed and silent.

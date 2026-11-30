@@ -1,7 +1,7 @@
-import { Component, h, Element, Event, EventEmitter, State, Prop } from "@stencil/core";
+import { Watch, Component, h, Element, Event, EventEmitter, State, Prop } from "@stencil/core";
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
-import { isEventInside } from 'packages/core/utils/helpers/events';
+import { isEventInside, internalValueChangeListener } from 'packages/core/utils/helpers/events';
 import { positionOverlay } from 'packages/core/utils/helpers/floatingOverlay';
 import { parseStyleString } from "packages/core/utils/helpers/parseStyle";
 
@@ -15,9 +15,15 @@ export class EUIColorPicker {
     @Element() hostEl!: HTMLElement;
 
     @Event() changed!: EventEmitter<string>;
+    /** User-originated change to the domain value. */
+    @Event({ bubbles: true, composed: true, cancelable: false })
+    valueChange?: EventEmitter<string>;
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
+    @Prop() value?: string;
+    @Prop() defaultValue?: string;
+    private controlled = false;
 
     @Prop() mode: "compact" | "standard" | "full" = "compact"
 
@@ -33,7 +39,7 @@ export class EUIColorPicker {
     private hexInputEl?: HTMLInputElement;
     private hue = 0;
     private saturation = 50;
-    private value = 50;
+    private brightness = 50;
     private hex = "#000000";
     private popupEl: HTMLDivElement | null = null;
 
@@ -43,10 +49,32 @@ export class EUIColorPicker {
     private readonly popupScope = new CleanupScope();
     private readonly documentScope = new CleanupScope();
 
+    componentWillLoad() {
+        this.controlled = this.value !== undefined;
+        this.syncColor(this.controlled ? this.value : this.defaultValue);
+    }
+
+    @Watch('value')
+    protected valueChanged() {
+        if (this.controlled) {
+            this.syncColor(this.value);
+            this.hidePopup();
+        }
+    }
+
+    private syncColor(value: string | undefined) {
+        if (typeof value !== 'string' || !this.isValidHex(value)) return;
+        const hex = value.toUpperCase();
+        this.previousHex = hex.length === 4 ? `#${[...hex.slice(1)].map(c => c + c).join('')}` : hex;
+    }
+
     private confirmColor = () => {
+        const next = this.hex;
+        const changed = this.previousHex !== next;
         this.changed.emit(this.hex);
-        this.previousHex = this.hex;
+        if (!this.controlled) this.previousHex = next;
         this.hidePopup();
+        if (changed) this.valueChange?.emit(next);
     };
 
     private cancelColor = () => {
@@ -58,7 +86,7 @@ export class EUIColorPicker {
         if (hsv) {
             this.hue = hsv.h;
             this.saturation = hsv.s;
-            this.value = hsv.v;
+            this.brightness = hsv.v;
         }
 
         this.syncUI();
@@ -82,9 +110,15 @@ export class EUIColorPicker {
         if (!this.hostEl.isConnected) return;
         const trigger = this.hostEl.querySelector<HTMLElement>(".clp");
         if (!trigger) return;
-        this.previousHex = this.hex;
-
         if (!this.popupEl) {
+            // Start a fresh draft from the last confirmed color.
+            this.hex = this.previousHex;
+            const hsv = this.hexToHsv(this.hex);
+            if (hsv) {
+                this.hue = hsv.h;
+                this.saturation = hsv.s;
+                this.brightness = hsv.v;
+            }
             this.popupEl = document.createElement("div");
             this.popupEl.className = "color-picker-popup";
 
@@ -121,6 +155,7 @@ export class EUIColorPicker {
             this.colorAreaEl.addEventListener("mousedown", this.handleColorPick, { signal });
             this.hueEl.addEventListener("mousedown", this.handleHuePick, { signal });
             this.hexInputEl.addEventListener("input", this.handleHexInput, { signal });
+            this.hexInputEl.addEventListener("valueChange", internalValueChangeListener.onValueChange, { signal });
 
         }
 
@@ -148,9 +183,9 @@ export class EUIColorPicker {
             y = Math.max(0, Math.min(y, rect.height));
 
             this.saturation = (x / rect.width) * 100;
-            this.value = 100 - ((y / rect.height) * 100);
+            this.brightness = 100 - ((y / rect.height) * 100);
 
-            this.moveSelector(this.saturation, 100 - this.value);
+            this.moveSelector(this.saturation, 100 - this.brightness);
             this.updateHex();
         };
 
@@ -200,7 +235,7 @@ export class EUIColorPicker {
 
         this.hue = hsv.h;
         this.saturation = hsv.s;
-        this.value = hsv.v;
+        this.brightness = hsv.v;
 
         this.syncUI();
     };
@@ -211,7 +246,7 @@ export class EUIColorPicker {
     }
 
     private updateHex() {
-        this.hex = this.hsvToHex(this.hue, this.saturation, this.value).toUpperCase();
+        this.hex = this.hsvToHex(this.hue, this.saturation, this.brightness).toUpperCase();
 
         if (this.hexInputEl)
             this.hexInputEl.value = this.hex;
@@ -220,7 +255,7 @@ export class EUIColorPicker {
     private syncUI() {
         this.moveHueSelector((this.hue / 360) * 100);
 
-        this.moveSelector(this.saturation, 100 - this.value);
+        this.moveSelector(this.saturation, 100 - this.brightness);
 
         this.updateHue();
         this.updateHex();
@@ -329,7 +364,7 @@ export class EUIColorPicker {
 
     render() {
 
-        const attrs = getNativeAttributes(this.hostEl.attributes, ['changed', 'mode']);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['changed', 'mode', 'value', 'defaultValue', 'valueChange']);
 
         return (
             <span

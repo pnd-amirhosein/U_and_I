@@ -1,3 +1,4 @@
+import type { ValueMode } from 'packages/core/utils/helpers/types';
 import type { ComponentSize } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element, State, Watch, Event, EventEmitter } from '@stencil/core';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
@@ -17,8 +18,16 @@ export class EUISlider {
     @Prop() nativeAttrs?: Record<string, any>;
     @Prop() size: ComponentSize = "md";
     @Prop() value: number = 0;
+    /** Explicit value ownership; fixed at initialization. */
+    @Prop() valueMode?: ValueMode;
+    /** Initial value for self-managed controls. */
+    @Prop() defaultValue?: number;
+    private controlled = false;
 
     @Event() change!: EventEmitter<number>;
+    /** User-originated change to the domain value. */
+    @Event({ bubbles: true, composed: true, cancelable: false })
+    valueChange?: EventEmitter<number>;
 
     @State() value_state: number = 0
     @State() dragging: boolean = false;
@@ -26,7 +35,8 @@ export class EUISlider {
     private readonly dragScope = new CleanupScope();
 
     componentWillLoad() {
-        this.syncValue();
+        this.controlled = this.valueMode === 'controlled';
+        this.value_state = this.clamp(!this.controlled && this.defaultValue !== undefined ? this.defaultValue : this.value);
     }
 
     @Watch("value")
@@ -46,9 +56,12 @@ export class EUISlider {
         if (!Number.isFinite(rect.width) || rect.width <= 0 || !Number.isFinite(ev.clientX)) return;
         const percent = normalizeRatio(ev.clientX - rect.left, 0, rect.width);
 
-        this.value_state = percent;        
+        const previous = Number(this.value_state.toFixed(2));
+        const next = Number(percent.toFixed(2));
+        if (!this.controlled) this.value_state = percent;
 
-        this.change.emit(Number(percent.toFixed(2)));
+        this.change.emit(next);
+        if (next !== previous) this.valueChange?.emit(next);
     }
 
     onMouseDown = (ev: MouseEvent) => {
@@ -75,7 +88,7 @@ export class EUISlider {
     }
 
     render() {
-        const attrs = getNativeAttributes(this.hostEl.attributes, ['size', 'value', 'valueChange']);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['size', 'value', 'valueMode', 'defaultValue', 'valueChange']);
 
         return (
             <Host>

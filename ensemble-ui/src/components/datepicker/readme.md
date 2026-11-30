@@ -7,23 +7,26 @@
 
 ## Properties
 
-| Property        | Attribute       | Description | Type                         | Default      |
-| --------------- | --------------- | ----------- | ---------------------------- | ------------ |
-| `date`          | --              |             | `Date`                       | `new Date()` |
-| `defaultValue`  | `defaultvalue`  |             | `string`                     | `''`         |
-| `displayField`  | `displayfield`  |             | `string \| undefined`        | `undefined`  |
-| `nativeAttrs`   | --              |             | `any \| string \| undefined` | `undefined`  |
-| `noClearButton` | `noclearbutton` |             | `boolean`                    | `false`      |
-| `placeholder`   | `placeholder`   |             | `string`                     | `''`         |
-| `styleValue`    | `stylevalue`    |             | `string \| undefined`        | `undefined`  |
-| `suggestions`   | --              |             | `any[]`                      | `[]`         |
+| Property           | Attribute       | Description | Type                         | Default      |
+| ------------------ | --------------- | ----------- | ---------------------------- | ------------ |
+| `date`             | --              |             | `Date`                       | `new Date()` |
+| `defaultSelection` | --              |             | `Date \| null \| undefined`  | `undefined`  |
+| `defaultValue`     | `defaultvalue`  |             | `string`                     | `''`         |
+| `displayField`     | `displayfield`  |             | `string \| undefined`        | `undefined`  |
+| `nativeAttrs`      | --              |             | `any \| string \| undefined` | `undefined`  |
+| `noClearButton`    | `noclearbutton` |             | `boolean`                    | `false`      |
+| `placeholder`      | `placeholder`   |             | `string`                     | `''`         |
+| `styleValue`       | `stylevalue`    |             | `string \| undefined`        | `undefined`  |
+| `suggestions`      | --              |             | `any[]`                      | `[]`         |
+| `value`            | --              |             | `Date \| null \| undefined`  | `undefined`  |
 
 
 ## Events
 
-| Event         | Description | Type                |
-| ------------- | ----------- | ------------------- |
-| `dateChanged` |             | `CustomEvent<Date>` |
+| Event         | Description                                 | Type                        |
+| ------------- | ------------------------------------------- | --------------------------- |
+| `dateChanged` |                                             | `CustomEvent<Date>`         |
+| `valueChange` | User-originated change to the domain value. | `CustomEvent<Date \| null>` |
 
 
 ## Dependencies

@@ -15,13 +15,19 @@ import { type EuiDatepickerCustomEvent } from "ensemble-ui";
 import type { Components } from "ensemble-ui/dist/components";
 import { EuiDatepicker as EuiDatepickerElement, defineCustomElement as defineEuiDatepicker } from "ensemble-ui/dist/components/eui-datepicker.js";
 
-export type EuiDatepickerEvents = { onDateChanged: EventName<EuiDatepickerCustomEvent<Date>> };
+export type EuiDatepickerEvents = {
+    onDateChanged: EventName<EuiDatepickerCustomEvent<Date>>,
+    onValueChange: EventName<EuiDatepickerCustomEvent<Date | null>>
+};
 
 export const EuiDatepicker: StencilReactComponent<EuiDatepickerElement, EuiDatepickerEvents, Components.EuiDatepicker> = /*@__PURE__*/ createComponent<EuiDatepickerElement, EuiDatepickerEvents, Components.EuiDatepicker>({
     tagName: 'eui-datepicker',
     elementClass: EuiDatepickerElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onDateChanged: 'dateChanged' } as EuiDatepickerEvents,
+    events: {
+        onDateChanged: 'dateChanged',
+        onValueChange: 'valueChange'
+    } as EuiDatepickerEvents,
     defineCustomElement: defineEuiDatepicker
 });

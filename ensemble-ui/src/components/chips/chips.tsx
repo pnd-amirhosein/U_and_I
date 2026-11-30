@@ -1,8 +1,8 @@
-import { Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
+import { Watch, Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { formatSelectionLabel } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
-import { isEventInside, readInputValue } from 'packages/core/utils/helpers/events';
+import { isEventInside, readInputValue, internalValueChangeListener } from 'packages/core/utils/helpers/events';
 import { positionOverlay } from 'packages/core/utils/helpers/floatingOverlay';
 import { deepEqual, deepGet, filterByDisplayField } from '../../../packages/core/utils/helpers/deep'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
@@ -22,11 +22,17 @@ export class EUIChips {
     @Prop() placeholder: string = '';
     @Prop() data: any[] = [];
     @Prop() suggestions: any[] = [];
+    @Prop() value?: unknown[];
+    @Prop() defaultValue?: unknown[];
+    private controlled = false;
 
     @Event() itemSelected?: EventEmitter<any>;
+    /** User-originated change to the domain value. */
+    @Event({ bubbles: true, composed: true, cancelable: false })
+    valueChange?: EventEmitter<unknown[]>;
 
     @State() loading: boolean = false;
-    @State() value: string = '';
+    @State() query: string = '';
     @State() selectedChips: unknown[] = []
     @State() typingMode: boolean = false;
     @State() isChipsMenuOpen = false; // why state? cuz it is changing "counter" to "active" mode!
@@ -40,6 +46,23 @@ export class EUIChips {
     private chipsEl: HTMLUListElement | null = null;
     private chipsMenuEl: HTMLElement | null = null;
     private counterEl?: HTMLSpanElement;
+
+    componentWillLoad() {
+        this.controlled = this.value !== undefined;
+        this.selectedChips = this.copySelection(this.controlled ? this.value : this.defaultValue);
+    }
+
+    private copySelection(value: unknown): unknown[] {
+        return Array.isArray(value) ? [...value] : [];
+    }
+
+    @Watch('value')
+    protected selectionChanged() {
+        if (!this.controlled) return;
+        this.selectedChips = this.copySelection(this.value);
+        this.cleanupChips();
+        this.cleanupChipsMenu();
+    }
 
     @Listen('click')
     handleInputClick(event: Event) {
@@ -78,7 +101,7 @@ export class EUIChips {
     }
 
     private clear() {
-        this.value = ''
+        this.query = ''
         this.suggestions = [];
         this.openCloseDropDownMenu();
 
@@ -87,14 +110,14 @@ export class EUIChips {
     private async onInput(e: Event) {
         const value = readInputValue(e);
         if (value === undefined) return;
-        this.value = value;
+        this.query = value;
         this.suggestions = [];
         this.loading = true;
 
         try {
             const field = this.displayField;
             if (field) {
-                this.suggestions = filterByDisplayField(this.data, field, this.value);
+                this.suggestions = filterByDisplayField(this.data, field, this.query);
             } else {
                 console.error('Error fetching suggestions: please add display field!');
             }
@@ -224,20 +247,16 @@ export class EUIChips {
     }
 
     private selectItem(element: HTMLLIElement, item: unknown) {
-        // this.value = this.getSafeDisplay(item);
-        // this.itemSelected?.emit(item);
-        this.value = "";
-        if (!this.selectedChips.some(x => deepEqual(x, item))) {
-
-            this.selectedChips = [...this.selectedChips, item];
-            element.classList.add("selected-item");
+        this.query = '';
+        const selected = this.selectedChips.some(x => deepEqual(x, item));
+        const next = selected ? this.selectedChips.filter(x => !deepEqual(x, item)) : [...this.selectedChips, item];
+        if (!this.controlled) {
+            this.selectedChips = next;
+            if (selected) element.classList.remove('selected-item');
+            else element.classList.add('selected-item');
         }
-        else {
-            element.classList.remove("selected-item");
-            this.selectedChips = this.selectedChips.filter(x => !deepEqual(x, item))
-        }
-
         this.suggestions = [];
+        this.valueChange?.emit([...next]);
     }
 
     private cleanupChips() {
@@ -298,13 +317,16 @@ export class EUIChips {
     }
 
     deleteChip = (chip: unknown, chipElement?: HTMLElement) => {
-        this.selectedChips = this.selectedChips.filter(x => !deepEqual(x, chip));
+        const next = this.selectedChips.filter(x => !deepEqual(x, chip));
+        const changed = next.length !== this.selectedChips.length;
+        if (!this.controlled) this.selectedChips = next;
         if (this.selectedChips.length == 0) {
             this.openCloseChipsMenu(true)
         }
-        if (chipElement) {
+        if (!this.controlled && chipElement) {
             chipElement.style.display = "none"
         }
+        if (changed) this.valueChange?.emit([...next]);
     }
 
     render() {
@@ -315,6 +337,7 @@ export class EUIChips {
             'data',
             'suggestions',
             'itemSelected',
+            'value', 'defaultValue', 'valueChange',
         ]);
 
         return (
@@ -341,12 +364,12 @@ export class EUIChips {
                         >{this.selectedChips.length}</span>}
                 </span>
                 <eui-input
-                    value={this.value}
+                    value={this.query}
                     placeholder={this.placeholder}
                     onInput={e => this.onInput(e)}
                     onBlur={() => this.handleBlur()}
                     showClear={false}
-                    {...attrs} {...this.nativeAttrs}
+                    {...attrs} {...this.nativeAttrs} {...internalValueChangeListener}
                 >
                     <span class="icon-end" slot="icon-end">
                         {this.loading && (

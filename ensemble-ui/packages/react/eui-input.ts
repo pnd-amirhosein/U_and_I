@@ -18,6 +18,7 @@ import { EuiInput as EuiInputElement, defineCustomElement as defineEuiInput } fr
 export type EuiInputEvents = {
     onClear: EventName<EuiInputCustomEvent<any>>,
     onChange: EventName<EuiInputCustomEvent<any>>,
+    onValueChange: EventName<EuiInputCustomEvent<string>>,
     onKeyUp: EventName<EuiInputCustomEvent<any>>,
     onKeyDown: EventName<EuiInputCustomEvent<any>>,
     onKeyPress: EventName<EuiInputCustomEvent<any>>
@@ -31,6 +32,7 @@ export const EuiInput: StencilReactComponent<EuiInputElement, EuiInputEvents, Co
     events: {
         onClear: 'clear',
         onChange: 'change',
+        onValueChange: 'valueChange',
         onKeyUp: 'keyUp',
         onKeyDown: 'keyDown',
         onKeyPress: 'keyPress'

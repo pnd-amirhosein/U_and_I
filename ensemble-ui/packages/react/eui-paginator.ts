@@ -15,13 +15,19 @@ import { type EuiPaginatorCustomEvent } from "ensemble-ui";
 import type { Components } from "ensemble-ui/dist/components";
 import { EuiPaginator as EuiPaginatorElement, defineCustomElement as defineEuiPaginator } from "ensemble-ui/dist/components/eui-paginator.js";
 
-export type EuiPaginatorEvents = { onCurrentPage: EventName<EuiPaginatorCustomEvent<any>> };
+export type EuiPaginatorEvents = {
+    onCurrentPage: EventName<EuiPaginatorCustomEvent<any>>,
+    onValueChange: EventName<EuiPaginatorCustomEvent<number>>
+};
 
 export const EuiPaginator: StencilReactComponent<EuiPaginatorElement, EuiPaginatorEvents, Components.EuiPaginator> = /*@__PURE__*/ createComponent<EuiPaginatorElement, EuiPaginatorEvents, Components.EuiPaginator>({
     tagName: 'eui-paginator',
     elementClass: EuiPaginatorElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onCurrentPage: 'currentPage' } as EuiPaginatorEvents,
+    events: {
+        onCurrentPage: 'currentPage',
+        onValueChange: 'valueChange'
+    } as EuiPaginatorEvents,
     defineCustomElement: defineEuiPaginator
 });

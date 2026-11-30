@@ -18,6 +18,7 @@ import { EuiTextarea as EuiTextareaElement, defineCustomElement as defineEuiText
 export type EuiTextareaEvents = {
     onClear: EventName<EuiTextareaCustomEvent<any>>,
     onChange: EventName<EuiTextareaCustomEvent<any>>,
+    onValueChange: EventName<EuiTextareaCustomEvent<string>>,
     onKeyUp: EventName<EuiTextareaCustomEvent<any>>,
     onKeyDown: EventName<EuiTextareaCustomEvent<any>>,
     onKeyPress: EventName<EuiTextareaCustomEvent<any>>
@@ -31,6 +32,7 @@ export const EuiTextarea: StencilReactComponent<EuiTextareaElement, EuiTextareaE
     events: {
         onClear: 'clear',
         onChange: 'change',
+        onValueChange: 'valueChange',
         onKeyUp: 'keyUp',
         onKeyDown: 'keyDown',
         onKeyPress: 'keyPress'

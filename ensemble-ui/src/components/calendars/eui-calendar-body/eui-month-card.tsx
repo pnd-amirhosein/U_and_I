@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Prop, h, Event, Element, State } from '@stencil/core';
+import { Watch, Component, EventEmitter, Prop, h, Event, Element, State } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { getCalendarDays } from 'packages/core/utils/helpers/date/calendar.utils';
 import { HolidayService } from 'packages/core/utils/helpers/date/holiday.service';
@@ -20,21 +20,29 @@ export class EUIMonthCard {
     @Prop() year!: number;
     @Prop() month!: number; // 0-based
     @Prop({ attribute: "selectedDate" }) selectedDate?: Date;
+    /** When true, the parent owns the selected day (undefined means empty). */
+    @Prop() selectionControlled: boolean = false;
     @Prop() interactive: boolean = true;
     @Prop({ attribute: "holidayEventType" }) holidayEventType: HolidayEventType = "none";
     @Prop() showHeader: boolean = true
 
     @Event() dayClick?: EventEmitter<Date>;
 
-    @State() selectedDay: Date = new Date();
+    @State() selectedDay: Date | undefined = new Date();
 
     componentWillLoad() {
-        this.selectedDay = this.selectedDate ?? new Date();
+        this.selectedDay = this.selectionControlled ? this.selectedDate : this.selectedDate ?? new Date();
+    }
+
+    @Watch('selectedDate')
+    @Watch('selectionControlled')
+    protected selectedDateChanged() {
+        if (this.selectionControlled) this.selectedDay = this.selectedDate;
     }
 
     onClickEvent = (date: Date) => {
         this.dayClick?.emit(date);
-        this.selectedDay = date;
+        if (!this.selectionControlled) this.selectedDay = date;
     }
 
     render() {
@@ -45,7 +53,7 @@ export class EUIMonthCard {
         const attrs = getNativeAttributes(this.hostEl.attributes, [
             'year',
             'month',
-            'selectedDate',
+            'selectedDate', 'selectionControlled',
             'interactive',
             'holidayEventType',
             'showHeader',

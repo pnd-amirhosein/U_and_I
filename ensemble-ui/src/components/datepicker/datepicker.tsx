@@ -1,7 +1,7 @@
 import { Component, h, State, Element, Listen, Prop, EventEmitter, Event, Watch } from '@stencil/core';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
-import { isEventInside } from 'packages/core/utils/helpers/events';
+import { isEventInside, internalValueChangeListener } from 'packages/core/utils/helpers/events';
 import { positionOverlay } from 'packages/core/utils/helpers/floatingOverlay';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { DatepickerViewEnum } from 'packages/core/utils/helpers/enums';
@@ -23,10 +23,18 @@ export class EUIDatepicker {
     @Prop({ attribute: "defaultValue" }) defaultValue: string = ''
     @Prop({ attribute: "noClearButton" }) noClearButton: boolean = false;
     @Prop() date: Date = new Date();
+    @Prop() value?: Date | null;
+    @Prop() defaultSelection?: Date | null;
+    private controlled = false;
+    private managedSelection = false;
 
     @Event() dateChanged?: EventEmitter<Date>;
+    /** User-originated change to the domain value. */
+    @Event({ bubbles: true, composed: true, cancelable: false })
+    valueChange?: EventEmitter<Date | null>;
 
     @State() currentDate: Date = new Date();
+    @State() private dateCleared = false;
     @State() currentViewMode: DatepickerViewEnum = DatepickerViewEnum.day;
     @State() loading: boolean = false;
     @State() currentDecade: [number, number] = [1900, 1909]
@@ -64,9 +72,13 @@ export class EUIDatepicker {
 
     }
     private clear() {
-        //this.value = ''
+        const changed = !this.dateCleared;
+        if (!this.controlled) this.dateCleared = true;
+        if (this.managedSelection) this.syncInputDisplay();
         this.suggestions = [];
-        this.openCloseDatepicker();
+        if (this.managedSelection) this.cleanupDatepicker();
+        else this.openCloseDatepicker();
+        if (changed) this.valueChange?.emit(null);
 
     }
 
@@ -135,6 +147,28 @@ export class EUIDatepicker {
         this.clear();
     }
 
+    @Watch('value')
+    protected selectionChanged() {
+        if (this.controlled) this.syncSelection(this.value);
+    }
+
+    private syncInputDisplay() {
+        const input = this.hostEl.querySelector('eui-input');
+        if (input) input.value = this.dateCleared ? '' : this.currentDate.toDateString();
+    }
+
+    private syncSelection(value: Date | null | undefined) {
+        this.dateCleared = !(value instanceof Date && Number.isFinite(value.getTime()));
+        if (!this.dateCleared && value) {
+            this.currentDate = new Date(value.getTime());
+            this.currentMonth = value.getMonth();
+            this.currentYear = value.getFullYear();
+            const decade = Math.floor(value.getFullYear() / 10) * 10;
+            this.currentDecade = [decade, decade + 9];
+        }
+        this.syncInputDisplay();
+    }
+
     componentWillLoad() {
         if (this.defaultValue !== undefined && this.defaultValue !== '') {
             //this.value = this.defaultValue;
@@ -145,13 +179,32 @@ export class EUIDatepicker {
         this.currentDecade = [startingDecade, endingDecade]
         this.currentMonth = this.date.getMonth();
         this.currentYear = this.date.getFullYear();
+        this.controlled = this.value !== undefined;
+        this.managedSelection = this.controlled || this.defaultSelection !== undefined;
+        if (this.managedSelection) this.syncSelection(this.controlled ? this.value : this.defaultSelection);
     }
 
     changeDay = (e: CustomEvent<Date>) => {
-        this.currentDate = new Date(this.currentYear ?? this.currentDate.getFullYear(),
-            this.currentMonth ?? this.currentDate.getMonth(), e.detail.getDate());
-        this.dateChanged?.emit(this.currentDate)
-        this.openCloseDatepicker()
+        if (!(e.detail instanceof Date) || !Number.isFinite(e.detail.getTime())) return;
+        const next = this.managedSelection
+            ? new Date(e.detail.getFullYear(), e.detail.getMonth(), e.detail.getDate())
+            : new Date(this.currentYear ?? this.currentDate.getFullYear(),
+                this.currentMonth ?? this.currentDate.getMonth(), e.detail.getDate());
+        const changed = this.dateCleared || next.toDateString() !== this.currentDate.toDateString();
+        if (!this.controlled) {
+            if (this.managedSelection) this.syncSelection(next);
+            else {
+                this.currentDate = next;
+                this.dateCleared = false;
+            }
+        }
+        const notification = new Date(next.getTime());
+        this.dateChanged?.emit(next);
+        if (this.managedSelection) {
+            this.cleanupDatepicker();
+            this.syncInputDisplay();
+        } else this.openCloseDatepicker();
+        if (changed) this.valueChange?.emit(notification);
     }
     changeMonth = (e: CustomEvent<Date>) => {
         this.currentMonth = e.detail.getMonth() ?? this.currentDate.getMonth()
@@ -204,6 +257,7 @@ export class EUIDatepicker {
             'noClearButton',
             'date',
             'dateChanged',
+            'value', 'defaultSelection', 'valueChange',
         ]);
 
         return (
@@ -288,7 +342,8 @@ export class EUIDatepicker {
                                             ></eui-icon>
 
                                         </div>
-                                        <eui-month-card showHeader={false} month={month} year={+year} onDayClick={this.changeDay} holidayEventType="both" />
+                                        <eui-month-card showHeader={false} month={month} year={+year} onDayClick={this.changeDay} holidayEventType="both"
+                                            {...(this.managedSelection ? { selectionControlled: true, selectedDate: this.dateCleared ? undefined : this.currentDate } : {})} />
                                     </div>
                                 )
                         }
@@ -297,11 +352,12 @@ export class EUIDatepicker {
                     })()
                 }</span>
                 <eui-input
-                    value={this.currentDate.toDateString()}
+                    value={this.dateCleared ? '' : this.currentDate.toDateString()}
                     placeholder={this.placeholder}
+                    onInput={() => { if (this.managedSelection) this.syncInputDisplay(); }}
                     onBlur={() => this.handleBlur()}
                     noClearButton={this.noClearButton}
-                    {...attrs} {...this.nativeAttrs}
+                    {...attrs} {...this.nativeAttrs} {...internalValueChangeListener}
                 >
                     <span class="icon-end" slot="icon-end">
                         <eui-icon

@@ -5,14 +5,18 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { Alert, BreadcrumbData, CalendarEventType, CheckboxValue, ComponentSize, FeedData, HolidayEventType, Orientation, TabData, TreeData, Validation } from "../packages/core/utils/helpers/types";
+import { Alert, BreadcrumbData, CalendarEventType, CheckboxValue, ComponentSize, FeedData, HolidayEventType, Orientation, TabData, TreeData, Validation, ValueMode } from "../packages/core/utils/helpers/types";
 import { CalendarViewEnum, FeedMode } from "../packages/core/utils/helpers/enums";
 import { ToggleItem } from "./components/toggle/toggle";
-export { Alert, BreadcrumbData, CalendarEventType, CheckboxValue, ComponentSize, FeedData, HolidayEventType, Orientation, TabData, TreeData, Validation } from "../packages/core/utils/helpers/types";
+export { Alert, BreadcrumbData, CalendarEventType, CheckboxValue, ComponentSize, FeedData, HolidayEventType, Orientation, TabData, TreeData, Validation, ValueMode } from "../packages/core/utils/helpers/types";
 export { CalendarViewEnum, FeedMode } from "../packages/core/utils/helpers/enums";
 export { ToggleItem } from "./components/toggle/toggle";
 export namespace Components {
     interface EuiAutoComplete {
+        /**
+          * Initial uncontrolled selection.
+         */
+        "defaultValue"?: unknown;
         "displayField"?: string;
         "fetchSuggestions"?: (query: string) => Promise<any[]>;
         "nativeAttrs"?: Record<string, any>;
@@ -21,6 +25,10 @@ export namespace Components {
          */
         "placeholder": string;
         "styleValue"?: string;
+        /**
+          * Selected item; null clears. Set as a DOM property.
+         */
+        "value"?: unknown;
     }
     interface EuiBadge {
         /**
@@ -129,6 +137,10 @@ export namespace Components {
     }
     interface EuiCheckbox {
         /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: CheckboxValue;
+        /**
           * @default "fill"
          */
         "mode": "fill" | "outline";
@@ -146,12 +158,17 @@ export namespace Components {
           * @default 'null'
          */
         "value": CheckboxValue;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
     interface EuiChips {
         /**
           * @default []
          */
         "data": any[];
+        "defaultValue"?: unknown[];
         "displayField"?: string;
         "nativeAttrs"?: Record<string, any>;
         /**
@@ -163,20 +180,24 @@ export namespace Components {
           * @default []
          */
         "suggestions": any[];
+        "value"?: unknown[];
     }
     interface EuiColorPicker {
+        "defaultValue"?: string;
         /**
           * @default "compact"
          */
         "mode": "compact" | "standard" | "full";
         "nativeAttrs"?: Record<string, any>;
         "styleValue"?: string;
+        "value"?: string;
     }
     interface EuiDatepicker {
         /**
           * @default new Date()
          */
         "date": Date;
+        "defaultSelection"?: Date | null;
         /**
           * @default ''
          */
@@ -196,6 +217,7 @@ export namespace Components {
           * @default []
          */
         "suggestions": any[];
+        "value"?: Date | null;
     }
     interface EuiDayView {
         /**
@@ -258,6 +280,10 @@ export namespace Components {
          */
         "data": any[];
         /**
+          * Initial uncontrolled selection.
+         */
+        "defaultSelection"?: unknown;
+        /**
           * @default ''
          */
         "defaultValue": string;
@@ -276,6 +302,10 @@ export namespace Components {
           * @default []
          */
         "suggestions": any[];
+        /**
+          * Selected item; null clears. Set as a DOM property.
+         */
+        "value"?: unknown;
     }
     interface EuiEmptyState {
         "icon"?: string;
@@ -317,6 +347,10 @@ export namespace Components {
           * @default false
          */
         "compact"?: boolean;
+        /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: string;
         "max"?: number;
         "min"?: number;
         /**
@@ -351,6 +385,10 @@ export namespace Components {
           * @default ''
          */
         "value": string;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
     interface EuiKnob {
         /**
@@ -385,6 +423,11 @@ export namespace Components {
         "nativeAttrs"?: Record<string, any>;
         "selectedDate"?: Date;
         /**
+          * When true, the parent owns the selected day (undefined means empty).
+          * @default false
+         */
+        "selectionControlled": boolean;
+        /**
           * @default true
          */
         "showHeader": boolean;
@@ -417,6 +460,10 @@ export namespace Components {
          */
         "defaultCurrentPage": number;
         /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: number;
+        /**
           * @default false
          */
         "disabled": boolean;
@@ -430,6 +477,10 @@ export namespace Components {
           * One-based current page. Uses legacy mutable behavior in v0.0.18.
          */
         "value"?: number;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
     interface EuiProgressbar {
         "nativeAttrs"?: Record<string, any>;
@@ -462,6 +513,10 @@ export namespace Components {
           * @default "horizontal"
          */
         "alignment": Orientation;
+        /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: string | null;
         "nativeAttrs"?: Record<string, any>;
         /**
           * Axis of the radio group; overrides alignment when supplied.
@@ -480,6 +535,10 @@ export namespace Components {
           * Selected radio value; null means no selection. Uses legacy mutable behavior in v0.0.18.
          */
         "value"?: string | null;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
     interface EuiSideNav {
         /**
@@ -498,6 +557,10 @@ export namespace Components {
         "styleValue"?: string;
     }
     interface EuiSlider {
+        /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: number;
         "nativeAttrs"?: Record<string, any>;
         /**
           * @default "md"
@@ -508,6 +571,10 @@ export namespace Components {
           * @default 0
          */
         "value": number;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
     interface EuiSnackbar {
         /**
@@ -550,6 +617,10 @@ export namespace Components {
           * @default 0
          */
         "currentStep": number;
+        /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: number;
         "nativeAttrs"?: Record<string, any>;
         /**
           * @default "horizontal"
@@ -564,6 +635,10 @@ export namespace Components {
           * Zero-based current step; steps.length represents completion.
          */
         "value"?: number;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
     interface EuiTab {
         /**
@@ -574,6 +649,10 @@ export namespace Components {
           * @default []
          */
         "data": TabData[];
+        /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: number;
         /**
           * @default false
          */
@@ -589,12 +668,20 @@ export namespace Components {
           * Zero-based selected tab index. Uses legacy mutable behavior in v0.0.18.
          */
         "value"?: number;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
     interface EuiTextarea {
         /**
           * @default { message: "There's an error!", type: "danger" }
          */
         "alert": Alert;
+        /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: string;
         "max"?: number;
         "min"?: number;
         /**
@@ -629,12 +716,20 @@ export namespace Components {
           * @default ''
          */
         "value": string;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
     interface EuiToggle {
         /**
           * @default []
          */
         "data": ToggleItem[];
+        /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: number;
         /**
           * @default false
          */
@@ -645,6 +740,10 @@ export namespace Components {
           * @default 0
          */
         "value": number;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
     interface EuiTree {
         /**
@@ -815,6 +914,7 @@ export interface EuiYearCardCustomEvent<T> extends CustomEvent<T> {
 declare global {
     interface HTMLEuiAutoCompleteElementEventMap {
         "itemSelected": any;
+        "valueChange": unknown;
     }
     interface HTMLEuiAutoCompleteElement extends Components.EuiAutoComplete, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiAutoCompleteElementEventMap>(type: K, listener: (this: HTMLEuiAutoCompleteElement, ev: EuiAutoCompleteCustomEvent<HTMLEuiAutoCompleteElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -925,6 +1025,7 @@ declare global {
     };
     interface HTMLEuiChipsElementEventMap {
         "itemSelected": any;
+        "valueChange": unknown[];
     }
     interface HTMLEuiChipsElement extends Components.EuiChips, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiChipsElementEventMap>(type: K, listener: (this: HTMLEuiChipsElement, ev: EuiChipsCustomEvent<HTMLEuiChipsElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -942,6 +1043,7 @@ declare global {
     };
     interface HTMLEuiColorPickerElementEventMap {
         "changed": string;
+        "valueChange": string;
     }
     interface HTMLEuiColorPickerElement extends Components.EuiColorPicker, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiColorPickerElementEventMap>(type: K, listener: (this: HTMLEuiColorPickerElement, ev: EuiColorPickerCustomEvent<HTMLEuiColorPickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -959,6 +1061,7 @@ declare global {
     };
     interface HTMLEuiDatepickerElementEventMap {
         "dateChanged": Date;
+        "valueChange": Date | null;
     }
     interface HTMLEuiDatepickerElement extends Components.EuiDatepicker, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiDatepickerElementEventMap>(type: K, listener: (this: HTMLEuiDatepickerElement, ev: EuiDatepickerCustomEvent<HTMLEuiDatepickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1016,6 +1119,7 @@ declare global {
     };
     interface HTMLEuiDropdownElementEventMap {
         "itemSelected": any;
+        "valueChange": unknown;
     }
     interface HTMLEuiDropdownElement extends Components.EuiDropdown, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiDropdownElementEventMap>(type: K, listener: (this: HTMLEuiDropdownElement, ev: EuiDropdownCustomEvent<HTMLEuiDropdownElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1064,6 +1168,7 @@ declare global {
     interface HTMLEuiInputElementEventMap {
         "clear": any;
         "change": any;
+        "valueChange": string;
         "keyUp": any;
         "keyDown": any;
         "keyPress": any;
@@ -1124,6 +1229,7 @@ declare global {
     };
     interface HTMLEuiPaginatorElementEventMap {
         "currentPage": any;
+        "valueChange": number;
     }
     interface HTMLEuiPaginatorElement extends Components.EuiPaginator, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiPaginatorElementEventMap>(type: K, listener: (this: HTMLEuiPaginatorElement, ev: EuiPaginatorCustomEvent<HTMLEuiPaginatorElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1164,6 +1270,7 @@ declare global {
     };
     interface HTMLEuiRadioGroupElementEventMap {
         "changed": string;
+        "valueChange": string | null;
     }
     interface HTMLEuiRadioGroupElement extends Components.EuiRadioGroup, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiRadioGroupElementEventMap>(type: K, listener: (this: HTMLEuiRadioGroupElement, ev: EuiRadioGroupCustomEvent<HTMLEuiRadioGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1187,6 +1294,7 @@ declare global {
     };
     interface HTMLEuiSliderElementEventMap {
         "change": number;
+        "valueChange": number;
     }
     interface HTMLEuiSliderElement extends Components.EuiSlider, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiSliderElementEventMap>(type: K, listener: (this: HTMLEuiSliderElement, ev: EuiSliderCustomEvent<HTMLEuiSliderElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1227,6 +1335,7 @@ declare global {
     };
     interface HTMLEuiStepperElementEventMap {
         "stepSelect": number;
+        "valueChange": number;
     }
     interface HTMLEuiStepperElement extends Components.EuiStepper, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiStepperElementEventMap>(type: K, listener: (this: HTMLEuiStepperElement, ev: EuiStepperCustomEvent<HTMLEuiStepperElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1244,6 +1353,7 @@ declare global {
     };
     interface HTMLEuiTabElementEventMap {
         "itemSelected": any;
+        "valueChange": number;
     }
     interface HTMLEuiTabElement extends Components.EuiTab, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiTabElementEventMap>(type: K, listener: (this: HTMLEuiTabElement, ev: EuiTabCustomEvent<HTMLEuiTabElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1262,6 +1372,7 @@ declare global {
     interface HTMLEuiTextareaElementEventMap {
         "clear": any;
         "change": any;
+        "valueChange": string;
         "keyUp": any;
         "keyDown": any;
         "keyPress": any;
@@ -1282,6 +1393,7 @@ declare global {
     };
     interface HTMLEuiToggleElementEventMap {
         "valueChanged": number;
+        "valueChange": number;
     }
     interface HTMLEuiToggleElement extends Components.EuiToggle, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiToggleElementEventMap>(type: K, listener: (this: HTMLEuiToggleElement, ev: EuiToggleCustomEvent<HTMLEuiToggleElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1389,15 +1501,27 @@ declare namespace LocalJSX {
     type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K]?: never };
 
     interface EuiAutoComplete {
+        /**
+          * Initial uncontrolled selection.
+         */
+        "defaultValue"?: unknown;
         "displayField"?: string;
         "fetchSuggestions"?: (query: string) => Promise<any[]>;
         "nativeAttrs"?: Record<string, any>;
         "onItemSelected"?: (event: EuiAutoCompleteCustomEvent<any>) => void;
         /**
+          * User-originated change to the domain value.
+         */
+        "onValueChange"?: (event: EuiAutoCompleteCustomEvent<unknown>) => void;
+        /**
           * @default ''
          */
         "placeholder"?: string;
         "styleValue"?: string;
+        /**
+          * Selected item; null clears. Set as a DOM property.
+         */
+        "value"?: unknown;
     }
     interface EuiBadge {
         /**
@@ -1510,6 +1634,10 @@ declare namespace LocalJSX {
     }
     interface EuiCheckbox {
         /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: CheckboxValue;
+        /**
           * @default "fill"
          */
         "mode"?: "fill" | "outline";
@@ -1528,15 +1656,24 @@ declare namespace LocalJSX {
           * @default 'null'
          */
         "value"?: CheckboxValue;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
     interface EuiChips {
         /**
           * @default []
          */
         "data"?: any[];
+        "defaultValue"?: unknown[];
         "displayField"?: string;
         "nativeAttrs"?: Record<string, any>;
         "onItemSelected"?: (event: EuiChipsCustomEvent<any>) => void;
+        /**
+          * User-originated change to the domain value.
+         */
+        "onValueChange"?: (event: EuiChipsCustomEvent<unknown[]>) => void;
         /**
           * @default ''
          */
@@ -1546,21 +1683,29 @@ declare namespace LocalJSX {
           * @default []
          */
         "suggestions"?: any[];
+        "value"?: unknown[];
     }
     interface EuiColorPicker {
+        "defaultValue"?: string;
         /**
           * @default "compact"
          */
         "mode"?: "compact" | "standard" | "full";
         "nativeAttrs"?: Record<string, any>;
         "onChanged"?: (event: EuiColorPickerCustomEvent<string>) => void;
+        /**
+          * User-originated change to the domain value.
+         */
+        "onValueChange"?: (event: EuiColorPickerCustomEvent<string>) => void;
         "styleValue"?: string;
+        "value"?: string;
     }
     interface EuiDatepicker {
         /**
           * @default new Date()
          */
         "date"?: Date;
+        "defaultSelection"?: Date | null;
         /**
           * @default ''
          */
@@ -1573,6 +1718,10 @@ declare namespace LocalJSX {
         "noClearButton"?: boolean;
         "onDateChanged"?: (event: EuiDatepickerCustomEvent<Date>) => void;
         /**
+          * User-originated change to the domain value.
+         */
+        "onValueChange"?: (event: EuiDatepickerCustomEvent<Date | null>) => void;
+        /**
           * @default ''
          */
         "placeholder"?: string;
@@ -1581,6 +1730,7 @@ declare namespace LocalJSX {
           * @default []
          */
         "suggestions"?: any[];
+        "value"?: Date | null;
     }
     interface EuiDayView {
         /**
@@ -1645,6 +1795,10 @@ declare namespace LocalJSX {
          */
         "data"?: any[];
         /**
+          * Initial uncontrolled selection.
+         */
+        "defaultSelection"?: unknown;
+        /**
           * @default ''
          */
         "defaultValue"?: string;
@@ -1656,6 +1810,10 @@ declare namespace LocalJSX {
         "noClearButton"?: boolean;
         "onItemSelected"?: (event: EuiDropdownCustomEvent<any>) => void;
         /**
+          * User-originated change to the domain value.
+         */
+        "onValueChange"?: (event: EuiDropdownCustomEvent<unknown>) => void;
+        /**
           * @default ''
          */
         "placeholder"?: string;
@@ -1664,6 +1822,10 @@ declare namespace LocalJSX {
           * @default []
          */
         "suggestions"?: any[];
+        /**
+          * Selected item; null clears. Set as a DOM property.
+         */
+        "value"?: unknown;
     }
     interface EuiEmptyState {
         "icon"?: string;
@@ -1707,6 +1869,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "compact"?: boolean;
+        /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: string;
         "max"?: number;
         "min"?: number;
         /**
@@ -1723,6 +1889,10 @@ declare namespace LocalJSX {
         "onKeyDown"?: (event: EuiInputCustomEvent<any>) => void;
         "onKeyPress"?: (event: EuiInputCustomEvent<any>) => void;
         "onKeyUp"?: (event: EuiInputCustomEvent<any>) => void;
+        /**
+          * User-originated change to the domain value.
+         */
+        "onValueChange"?: (event: EuiInputCustomEvent<string>) => void;
         /**
           * @default ''
          */
@@ -1746,6 +1916,10 @@ declare namespace LocalJSX {
           * @default ''
          */
         "value"?: string;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
     interface EuiKnob {
         /**
@@ -1781,6 +1955,11 @@ declare namespace LocalJSX {
         "onDayClick"?: (event: EuiMonthCardCustomEvent<Date>) => void;
         "selectedDate"?: Date;
         /**
+          * When true, the parent owns the selected day (undefined means empty).
+          * @default false
+         */
+        "selectionControlled"?: boolean;
+        /**
           * @default true
          */
         "showHeader"?: boolean;
@@ -1814,11 +1993,19 @@ declare namespace LocalJSX {
          */
         "defaultCurrentPage"?: number;
         /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: number;
+        /**
           * @default false
          */
         "disabled"?: boolean;
         "nativeAttrs"?: Record<string, any>;
         "onCurrentPage"?: (event: EuiPaginatorCustomEvent<any>) => void;
+        /**
+          * User-originated change to the domain value.
+         */
+        "onValueChange"?: (event: EuiPaginatorCustomEvent<number>) => void;
         "styleValue"?: string;
         /**
           * @default 1
@@ -1828,6 +2015,10 @@ declare namespace LocalJSX {
           * One-based current page. Uses legacy mutable behavior in v0.0.18.
          */
         "value"?: number;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
     interface EuiProgressbar {
         "nativeAttrs"?: Record<string, any>;
@@ -1861,8 +2052,16 @@ declare namespace LocalJSX {
           * @default "horizontal"
          */
         "alignment"?: Orientation;
+        /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: string | null;
         "nativeAttrs"?: Record<string, any>;
         "onChanged"?: (event: EuiRadioGroupCustomEvent<string>) => void;
+        /**
+          * User-originated change to the domain value.
+         */
+        "onValueChange"?: (event: EuiRadioGroupCustomEvent<string | null>) => void;
         /**
           * Axis of the radio group; overrides alignment when supplied.
          */
@@ -1880,6 +2079,10 @@ declare namespace LocalJSX {
           * Selected radio value; null means no selection. Uses legacy mutable behavior in v0.0.18.
          */
         "value"?: string | null;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
     interface EuiSideNav {
         /**
@@ -1898,8 +2101,16 @@ declare namespace LocalJSX {
         "styleValue"?: string;
     }
     interface EuiSlider {
+        /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: number;
         "nativeAttrs"?: Record<string, any>;
         "onChange"?: (event: EuiSliderCustomEvent<number>) => void;
+        /**
+          * User-originated change to the domain value.
+         */
+        "onValueChange"?: (event: EuiSliderCustomEvent<number>) => void;
         /**
           * @default "md"
          */
@@ -1909,6 +2120,10 @@ declare namespace LocalJSX {
           * @default 0
          */
         "value"?: number;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
     interface EuiSnackbar {
         /**
@@ -1952,8 +2167,16 @@ declare namespace LocalJSX {
           * @default 0
          */
         "currentStep"?: number;
+        /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: number;
         "nativeAttrs"?: Record<string, any>;
         "onStepSelect"?: (event: EuiStepperCustomEvent<number>) => void;
+        /**
+          * User-originated change to the domain value.
+         */
+        "onValueChange"?: (event: EuiStepperCustomEvent<number>) => void;
         /**
           * @default "horizontal"
          */
@@ -1967,6 +2190,10 @@ declare namespace LocalJSX {
           * Zero-based current step; steps.length represents completion.
          */
         "value"?: number;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
     interface EuiTab {
         /**
@@ -1978,11 +2205,19 @@ declare namespace LocalJSX {
          */
         "data"?: TabData[];
         /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: number;
+        /**
           * @default false
          */
         "disabled"?: boolean;
         "nativeAttrs"?: Record<string, any>;
         "onItemSelected"?: (event: EuiTabCustomEvent<any>) => void;
+        /**
+          * User-originated change to the domain value.
+         */
+        "onValueChange"?: (event: EuiTabCustomEvent<number>) => void;
         /**
           * @deprecated Use value for the selected tab index.
           * @default 0
@@ -1993,12 +2228,20 @@ declare namespace LocalJSX {
           * Zero-based selected tab index. Uses legacy mutable behavior in v0.0.18.
          */
         "value"?: number;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
     interface EuiTextarea {
         /**
           * @default { message: "There's an error!", type: "danger" }
          */
         "alert"?: Alert;
+        /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: string;
         "max"?: number;
         "min"?: number;
         /**
@@ -2015,6 +2258,10 @@ declare namespace LocalJSX {
         "onKeyDown"?: (event: EuiTextareaCustomEvent<any>) => void;
         "onKeyPress"?: (event: EuiTextareaCustomEvent<any>) => void;
         "onKeyUp"?: (event: EuiTextareaCustomEvent<any>) => void;
+        /**
+          * User-originated change to the domain value.
+         */
+        "onValueChange"?: (event: EuiTextareaCustomEvent<string>) => void;
         /**
           * @default ''
          */
@@ -2038,6 +2285,10 @@ declare namespace LocalJSX {
           * @default ''
          */
         "value"?: string;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
     interface EuiToggle {
         /**
@@ -2045,16 +2296,28 @@ declare namespace LocalJSX {
          */
         "data"?: ToggleItem[];
         /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: number;
+        /**
           * @default false
          */
         "disabled"?: boolean;
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * User-originated change to the domain value.
+         */
+        "onValueChange"?: (event: EuiToggleCustomEvent<number>) => void;
         "onValueChanged"?: (event: EuiToggleCustomEvent<number>) => void;
         "styleValue"?: string;
         /**
           * @default 0
          */
         "value"?: number;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
     interface EuiTree {
         /**
@@ -2164,6 +2427,8 @@ declare namespace LocalJSX {
     interface EuiCheckboxAttributes {
         "styleValue": string;
         "value": CheckboxValue;
+        "valueMode": ValueMode;
+        "defaultValue": CheckboxValue;
         "size": ComponentSize;
         "mode": "fill" | "outline";
     }
@@ -2174,6 +2439,8 @@ declare namespace LocalJSX {
     }
     interface EuiColorPickerAttributes {
         "styleValue": string;
+        "value": string;
+        "defaultValue": string;
         "mode": "compact" | "standard" | "full";
     }
     interface EuiDatepickerAttributes {
@@ -2229,6 +2496,8 @@ declare namespace LocalJSX {
     }
     interface EuiInputAttributes {
         "value": string;
+        "valueMode": ValueMode;
+        "defaultValue": string;
         "mode": 'normal' | 'outline' | 'text-input';
         "type": HTMLInputElement['type'];
         "placeholder": string;
@@ -2251,6 +2520,7 @@ declare namespace LocalJSX {
         "styleValue": string;
         "year": number;
         "month": number;
+        "selectionControlled": boolean;
         "interactive": boolean;
         "holidayEventType": HolidayEventType;
         "showHeader": boolean;
@@ -2266,6 +2536,8 @@ declare namespace LocalJSX {
         "styleValue": string;
         "defaultCurrentPage": number;
         "value": number;
+        "valueMode": ValueMode;
+        "defaultValue": number;
         "totalPages": number;
         "disabled": boolean;
     }
@@ -2287,6 +2559,8 @@ declare namespace LocalJSX {
         "stacked": boolean;
         "selected": string;
         "value": string | null;
+        "valueMode": ValueMode;
+        "defaultValue": string | null;
     }
     interface EuiSideNavAttributes {
         "styleValue": string;
@@ -2298,6 +2572,8 @@ declare namespace LocalJSX {
         "styleValue": string;
         "size": ComponentSize;
         "value": number;
+        "valueMode": ValueMode;
+        "defaultValue": number;
     }
     interface EuiSnackbarAttributes {
         "styleValue": string;
@@ -2319,6 +2595,8 @@ declare namespace LocalJSX {
         "orientation": Orientation;
         "currentStep": number;
         "value": number;
+        "valueMode": ValueMode;
+        "defaultValue": number;
     }
     interface EuiTabAttributes {
         "styleValue": string;
@@ -2326,9 +2604,13 @@ declare namespace LocalJSX {
         "collapse": boolean;
         "selectedTab": number;
         "value": number;
+        "valueMode": ValueMode;
+        "defaultValue": number;
     }
     interface EuiTextareaAttributes {
         "value": string;
+        "valueMode": ValueMode;
+        "defaultValue": string;
         "mode": 'normal' | 'outline' | 'text-textarea';
         "type": HTMLTextAreaElement['type'];
         "placeholder": string;
@@ -2342,6 +2624,8 @@ declare namespace LocalJSX {
     interface EuiToggleAttributes {
         "styleValue": string;
         "value": number;
+        "valueMode": ValueMode;
+        "defaultValue": number;
         "disabled": boolean;
     }
     interface EuiTreeAttributes {

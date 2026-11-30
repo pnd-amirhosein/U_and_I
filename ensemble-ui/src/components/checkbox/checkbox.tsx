@@ -1,3 +1,4 @@
+import type { ValueMode } from 'packages/core/utils/helpers/types';
 import type { ComponentSize, CheckboxValue } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element, State, EventEmitter, Event, Watch } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
@@ -14,6 +15,11 @@ export class EUICheckbox {
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
     @Prop({ mutable: true }) value: CheckboxValue = 'null';
+    /** Explicit value ownership; fixed at initialization. */
+    @Prop() valueMode?: ValueMode;
+    /** Initial value for self-managed controls. */
+    @Prop() defaultValue?: CheckboxValue;
+    private controlled = false;
     @Prop() states: Array<CheckboxValue> = ['null', 'false', 'partial', 'true'];
     @Prop() size: ComponentSize = "md"
     @Prop() mode: "fill" | "outline" = "fill"
@@ -43,9 +49,11 @@ export class EUICheckbox {
     private toggle = () => {
         const currentIndex = this.states.indexOf(this.value);
         const nextIndex = (currentIndex + 1) % this.states.length;
-        this.value = this.states[nextIndex];
+        const next = this.states[nextIndex];
+        if (next === undefined) return;
+        if (!this.controlled) this.value = next;
 
-        this.valueChange.emit(this.value);
+        this.valueChange.emit(next);
         this.updateIcon();
 
         // Native change event for forms
@@ -55,12 +63,14 @@ export class EUICheckbox {
     };
 
     componentWillLoad() {
+        this.controlled = this.valueMode === 'controlled';
+        if (!this.controlled && this.defaultValue !== undefined) this.value = this.defaultValue;
         this.updateIcon();
     }
 
     render() {
         // Grab all native attributes except props we handle
-        const attrs = getNativeAttributes(this.hostEl.attributes, ['mutable', 'states', 'size', 'mode']);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['mutable', 'states', 'size', 'mode', 'valueMode', 'defaultValue']);
 
         // Map our value to proper aria-checked
         const ariaChecked =
@@ -93,7 +103,15 @@ export class EUICheckbox {
                         checked={this.value === 'true'}
                         {...attrs} {...this.nativeAttrs}
                         aria-checked={ariaChecked}
-                        onClick={this.toggle}
+                        onClick={event => {
+                            this.toggle();
+                            if (this.controlled) {
+                                const input = event.currentTarget as HTMLInputElement;
+                                queueMicrotask(() => {
+                                    if (this.hostEl.isConnected) input.checked = this.value === 'true';
+                                });
+                            }
+                        }}
                     />
                     <span class="checkbox-custom">
                         {this.currentIcon && <eui-icon name={this.currentIcon} type="solid" />}

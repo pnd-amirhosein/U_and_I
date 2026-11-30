@@ -1,3 +1,4 @@
+import type { ValueMode } from 'packages/core/utils/helpers/types';
 import type { Orientation } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element, Event, EventEmitter, Watch, Listen } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
@@ -22,11 +23,24 @@ export class EUIRadioGroup {
   @Prop({ mutable: true }) selected?: string;
   /** Selected radio value; null means no selection. Uses legacy mutable behavior in v0.0.18. */
   @Prop({ mutable: true }) value?: string | null;
+  /** Explicit value ownership; fixed at initialization. */
+  @Prop() valueMode?: ValueMode;
+  /** Initial value for self-managed controls. */
+  @Prop() defaultValue?: string | null;
+  private controlled = false;
 
   @Event() changed!: EventEmitter<string>;
+  /** User-originated change to the domain value. */
+  @Event({ bubbles: true, composed: true, cancelable: false })
+  valueChange?: EventEmitter<string | null>;
+
+  componentWillLoad() {
+    this.controlled = this.valueMode === 'controlled';
+    if (!this.controlled && this.defaultValue !== undefined) this.value = this.defaultValue;
+  }
 
   componentDidLoad() {
-    if (this.value !== undefined) this.updateSelection();
+    if (this.controlled || this.value !== undefined) this.updateSelection();
   }
 
   @Watch("value")
@@ -39,22 +53,34 @@ export class EUIRadioGroup {
   handleRadioSelected(event: CustomEvent<string>) {
     const radio = event.target as HTMLElement | null;
     if (radio?.tagName !== 'EUI-RADIO' || radio.closest('eui-radio-group') !== this.hostEl) return;
-    if (this.value !== undefined) this.value = event.detail;
-    this.selected = event.detail;
+    const next = event.detail;
+    const changed = this.effectiveValue() !== next;
+    if (!this.controlled) {
+      if (this.value !== undefined) this.value = next;
+      this.selected = next;
+    }
     this.updateSelection();
-    this.changed.emit(this.selected);
+    this.changed.emit(next);
+    if (changed) this.valueChange?.emit(next);
+  }
+
+  private effectiveValue() {
+    return this.controlled ? this.value ?? null : this.value === undefined ? this.selected : this.value;
   }
 
   private updateSelection() {
 
-    const selected = this.value === undefined ? this.selected : this.value;
+    const selected = this.effectiveValue();
     const radios = this.hostEl.querySelectorAll("eui-radio");
 
     radios.forEach(radio => {
       if (radio.closest('eui-radio-group') !== this.hostEl) return;
 
-      radio.checked =
-        radio.value === selected;
+      radio.checked = radio.value === selected;
+      if (this.controlled) {
+        const input = radio.querySelector?.<HTMLInputElement>('input[type="radio"]');
+        if (input) input.checked = radio.checked;
+      }
 
     });
 
@@ -62,7 +88,7 @@ export class EUIRadioGroup {
 
   render() {
 
-    const attrs = getNativeAttributes(this.hostEl.attributes, ['alignment', 'orientation', 'stacked', 'selected', 'value']);
+    const attrs = getNativeAttributes(this.hostEl.attributes, ['alignment', 'orientation', 'stacked', 'selected', 'value', 'valueMode', 'defaultValue', 'valueChange']);
 
     return (
       <Host>

@@ -7,18 +7,21 @@
 
 ## Properties
 
-| Property      | Attribute    | Description | Type                                | Default     |
-| ------------- | ------------ | ----------- | ----------------------------------- | ----------- |
-| `mode`        | `mode`       |             | `"compact" \| "full" \| "standard"` | `"compact"` |
-| `nativeAttrs` | --           |             | `any \| string \| undefined`        | `undefined` |
-| `styleValue`  | `stylevalue` |             | `string \| undefined`               | `undefined` |
+| Property       | Attribute       | Description | Type                                | Default     |
+| -------------- | --------------- | ----------- | ----------------------------------- | ----------- |
+| `defaultValue` | `default-value` |             | `string \| undefined`               | `undefined` |
+| `mode`         | `mode`          |             | `"compact" \| "full" \| "standard"` | `"compact"` |
+| `nativeAttrs`  | --              |             | `any \| string \| undefined`        | `undefined` |
+| `styleValue`   | `stylevalue`    |             | `string \| undefined`               | `undefined` |
+| `value`        | `value`         |             | `string \| undefined`               | `undefined` |
 
 
 ## Events
 
-| Event     | Description | Type                  |
-| --------- | ----------- | --------------------- |
-| `changed` |             | `CustomEvent<string>` |
+| Event         | Description                                 | Type                  |
+| ------------- | ------------------------------------------- | --------------------- |
+| `changed`     |                                             | `CustomEvent<string>` |
+| `valueChange` | User-originated change to the domain value. | `CustomEvent<string>` |
 
 
 ## Dependencies

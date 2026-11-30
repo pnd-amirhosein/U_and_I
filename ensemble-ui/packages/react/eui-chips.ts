@@ -15,13 +15,19 @@ import { type EuiChipsCustomEvent } from "ensemble-ui";
 import type { Components } from "ensemble-ui/dist/components";
 import { EuiChips as EuiChipsElement, defineCustomElement as defineEuiChips } from "ensemble-ui/dist/components/eui-chips.js";
 
-export type EuiChipsEvents = { onItemSelected: EventName<EuiChipsCustomEvent<any>> };
+export type EuiChipsEvents = {
+    onItemSelected: EventName<EuiChipsCustomEvent<any>>,
+    onValueChange: EventName<EuiChipsCustomEvent<unknown[]>>
+};
 
 export const EuiChips: StencilReactComponent<EuiChipsElement, EuiChipsEvents, Components.EuiChips> = /*@__PURE__*/ createComponent<EuiChipsElement, EuiChipsEvents, Components.EuiChips>({
     tagName: 'eui-chips',
     elementClass: EuiChipsElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onItemSelected: 'itemSelected' } as EuiChipsEvents,
+    events: {
+        onItemSelected: 'itemSelected',
+        onValueChange: 'valueChange'
+    } as EuiChipsEvents,
     defineCustomElement: defineEuiChips
 });

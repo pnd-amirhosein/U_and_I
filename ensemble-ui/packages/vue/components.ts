@@ -53,9 +53,13 @@ export const EuiAutoComplete: StencilVueComponent<JSX.EuiAutoComplete> = /*@__PU
   'displayField',
   'styleValue',
   'nativeAttrs',
-  'itemSelected'
+  'value',
+  'defaultValue',
+  'itemSelected',
+  'valueChange'
 ], [
-  'itemSelected'
+  'itemSelected',
+  'valueChange'
 ]);
 
 
@@ -136,6 +140,8 @@ export const EuiCheckbox: StencilVueComponent<JSX.EuiCheckbox> = /*@__PURE__*/ d
   'styleValue',
   'nativeAttrs',
   'value',
+  'valueMode',
+  'defaultValue',
   'states',
   'size',
   'mode',
@@ -152,19 +158,27 @@ export const EuiChips: StencilVueComponent<JSX.EuiChips> = /*@__PURE__*/ defineC
   'placeholder',
   'data',
   'suggestions',
-  'itemSelected'
+  'value',
+  'defaultValue',
+  'itemSelected',
+  'valueChange'
 ], [
-  'itemSelected'
+  'itemSelected',
+  'valueChange'
 ]);
 
 
 export const EuiColorPicker: StencilVueComponent<JSX.EuiColorPicker> = /*@__PURE__*/ defineContainer<JSX.EuiColorPicker>('eui-color-picker', defineEuiColorPicker, [
   'styleValue',
   'nativeAttrs',
+  'value',
+  'defaultValue',
   'mode',
-  'changed'
+  'changed',
+  'valueChange'
 ], [
-  'changed'
+  'changed',
+  'valueChange'
 ]);
 
 
@@ -177,9 +191,13 @@ export const EuiDatepicker: StencilVueComponent<JSX.EuiDatepicker> = /*@__PURE__
   'defaultValue',
   'noClearButton',
   'date',
-  'dateChanged'
+  'value',
+  'defaultSelection',
+  'dateChanged',
+  'valueChange'
 ], [
-  'dateChanged'
+  'dateChanged',
+  'valueChange'
 ]);
 
 
@@ -225,6 +243,8 @@ export const EuiDialogue: StencilVueComponent<JSX.EuiDialogue> = /*@__PURE__*/ d
 export const EuiDropdown: StencilVueComponent<JSX.EuiDropdown> = /*@__PURE__*/ defineContainer<JSX.EuiDropdown>('eui-dropdown', defineEuiDropdown, [
   'styleValue',
   'nativeAttrs',
+  'value',
+  'defaultSelection',
   'displayField',
   'placeholder',
   'data',
@@ -232,9 +252,11 @@ export const EuiDropdown: StencilVueComponent<JSX.EuiDropdown> = /*@__PURE__*/ d
   'defaultValue',
   'noClearButton',
   'compact',
-  'itemSelected'
+  'itemSelected',
+  'valueChange'
 ], [
-  'itemSelected'
+  'itemSelected',
+  'valueChange'
 ]);
 
 
@@ -270,6 +292,8 @@ export const EuiIcon: StencilVueComponent<JSX.EuiIcon> = /*@__PURE__*/ defineCon
 
 export const EuiInput: StencilVueComponent<JSX.EuiInput> = /*@__PURE__*/ defineContainer<JSX.EuiInput>('eui-input', defineEuiInput, [
   'value',
+  'valueMode',
+  'defaultValue',
   'validation',
   'alert',
   'mode',
@@ -285,12 +309,14 @@ export const EuiInput: StencilVueComponent<JSX.EuiInput> = /*@__PURE__*/ defineC
   'noClearButton',
   'clear',
   'change',
+  'valueChange',
   'keyUp',
   'keyDown',
   'keyPress'
 ], [
   'clear',
   'change',
+  'valueChange',
   'keyUp',
   'keyDown',
   'keyPress'
@@ -313,6 +339,7 @@ export const EuiMonthCard: StencilVueComponent<JSX.EuiMonthCard> = /*@__PURE__*/
   'year',
   'month',
   'selectedDate',
+  'selectionControlled',
   'interactive',
   'holidayEventType',
   'showHeader',
@@ -342,11 +369,15 @@ export const EuiPaginator: StencilVueComponent<JSX.EuiPaginator> = /*@__PURE__*/
   'nativeAttrs',
   'defaultCurrentPage',
   'value',
+  'valueMode',
+  'defaultValue',
   'totalPages',
   'disabled',
-  'currentPage'
+  'currentPage',
+  'valueChange'
 ], [
-  'currentPage'
+  'currentPage',
+  'valueChange'
 ]);
 
 
@@ -378,9 +409,13 @@ export const EuiRadioGroup: StencilVueComponent<JSX.EuiRadioGroup> = /*@__PURE__
   'stacked',
   'selected',
   'value',
-  'changed'
+  'valueMode',
+  'defaultValue',
+  'changed',
+  'valueChange'
 ], [
-  'changed'
+  'changed',
+  'valueChange'
 ]);
 
 
@@ -398,9 +433,13 @@ export const EuiSlider: StencilVueComponent<JSX.EuiSlider> = /*@__PURE__*/ defin
   'nativeAttrs',
   'size',
   'value',
-  'change'
+  'valueMode',
+  'defaultValue',
+  'change',
+  'valueChange'
 ], [
-  'change'
+  'change',
+  'valueChange'
 ]);
 
 
@@ -435,9 +474,13 @@ export const EuiStepper: StencilVueComponent<JSX.EuiStepper> = /*@__PURE__*/ def
   'steps',
   'currentStep',
   'value',
-  'stepSelect'
+  'valueMode',
+  'defaultValue',
+  'stepSelect',
+  'valueChange'
 ], [
-  'stepSelect'
+  'stepSelect',
+  'valueChange'
 ]);
 
 
@@ -449,14 +492,20 @@ export const EuiTab: StencilVueComponent<JSX.EuiTab> = /*@__PURE__*/ defineConta
   'data',
   'selectedTab',
   'value',
-  'itemSelected'
+  'valueMode',
+  'defaultValue',
+  'itemSelected',
+  'valueChange'
 ], [
-  'itemSelected'
+  'itemSelected',
+  'valueChange'
 ]);
 
 
 export const EuiTextarea: StencilVueComponent<JSX.EuiTextarea> = /*@__PURE__*/ defineContainer<JSX.EuiTextarea>('eui-textarea', defineEuiTextarea, [
   'value',
+  'valueMode',
+  'defaultValue',
   'validation',
   'alert',
   'mode',
@@ -471,12 +520,14 @@ export const EuiTextarea: StencilVueComponent<JSX.EuiTextarea> = /*@__PURE__*/ d
   'noClearButton',
   'clear',
   'change',
+  'valueChange',
   'keyUp',
   'keyDown',
   'keyPress'
 ], [
   'clear',
   'change',
+  'valueChange',
   'keyUp',
   'keyDown',
   'keyPress'
@@ -488,10 +539,14 @@ export const EuiToggle: StencilVueComponent<JSX.EuiToggle> = /*@__PURE__*/ defin
   'nativeAttrs',
   'data',
   'value',
+  'valueMode',
+  'defaultValue',
   'disabled',
-  'valueChanged'
+  'valueChanged',
+  'valueChange'
 ], [
-  'valueChanged'
+  'valueChanged',
+  'valueChange'
 ]);
 
 

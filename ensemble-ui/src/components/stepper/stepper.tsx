@@ -1,3 +1,4 @@
+import type { ValueMode } from 'packages/core/utils/helpers/types';
 import type { Orientation } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element, State, Event, EventEmitter } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
@@ -21,19 +22,34 @@ export class EUIStepper {
     @Prop() currentStep: number = 0;
     /** Zero-based current step; steps.length represents completion. */
     @Prop() value?: number;
+    /** Explicit value ownership; fixed at initialization. */
+    @Prop() valueMode?: ValueMode;
+    /** Initial value for self-managed controls. */
+    @Prop() defaultValue?: number;
+    private selfManaged = false;
+    @State() private localValue = 0;
 
     @State() localSteps: string[] = [];
 
     @Event() stepSelect!: EventEmitter<number>;
+    /** User-originated change to the domain value. */
+    @Event({ bubbles: true, composed: true, cancelable: false })
+    valueChange?: EventEmitter<number>;
+
+    componentWillLoad() {
+        this.selfManaged = this.valueMode === 'uncontrolled' ||
+            (this.valueMode !== 'controlled' && this.value === undefined && this.defaultValue !== undefined);
+        if (this.selfManaged) this.localValue = this.defaultValue ?? this.value ?? this.currentStep;
+    }
 
     render() {
         this.localSteps = this.steps;
 
-        const requestedStep = this.value ?? this.currentStep;
+        const requestedStep = this.selfManaged ? this.localValue : this.value ?? this.currentStep;
         const currentStep = Math.min(this.steps.length, Math.max(0, requestedStep));
 
         // Preserve the legacy property's existing normalization behavior.
-        if (this.value === undefined && currentStep !== this.currentStep && !Number.isNaN(currentStep)) {
+        if (!this.selfManaged && this.value === undefined && currentStep !== this.currentStep && !Number.isNaN(currentStep)) {
             this.currentStep = currentStep;
         }
 
@@ -41,8 +57,9 @@ export class EUIStepper {
             'orientation',
             'steps',
             'currentStep',
-            'value',
+            'value', 'valueMode', 'defaultValue',
             'stepSelect',
+            'valueChange',
         ]);
 
         return (
@@ -69,7 +86,11 @@ export class EUIStepper {
                                             (<span class="pending"></span>)}
                                 </span>
                                 <span class="bottom-wrapper">
-                                    <span class="bottom" onClick={() => this.stepSelect.emit(i)}>
+                                    <span class="bottom" onClick={() => {
+                                        if (this.selfManaged) this.localValue = i;
+                                        this.stepSelect.emit(i);
+                                        if (i !== currentStep) this.valueChange?.emit(i);
+                                    }}>
                                         <span class="step-counter">step {numberToWords(i)}</span>
                                         <span class="title">{item}</span>
                                         <span>

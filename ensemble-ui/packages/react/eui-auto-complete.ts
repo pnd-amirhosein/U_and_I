@@ -15,13 +15,19 @@ import { type EuiAutoCompleteCustomEvent } from "ensemble-ui";
 import type { Components } from "ensemble-ui/dist/components";
 import { EuiAutoComplete as EuiAutoCompleteElement, defineCustomElement as defineEuiAutoComplete } from "ensemble-ui/dist/components/eui-auto-complete.js";
 
-export type EuiAutoCompleteEvents = { onItemSelected: EventName<EuiAutoCompleteCustomEvent<any>> };
+export type EuiAutoCompleteEvents = {
+    onItemSelected: EventName<EuiAutoCompleteCustomEvent<any>>,
+    onValueChange: EventName<EuiAutoCompleteCustomEvent<unknown>>
+};
 
 export const EuiAutoComplete: StencilReactComponent<EuiAutoCompleteElement, EuiAutoCompleteEvents, Components.EuiAutoComplete> = /*@__PURE__*/ createComponent<EuiAutoCompleteElement, EuiAutoCompleteEvents, Components.EuiAutoComplete>({
     tagName: 'eui-auto-complete',
     elementClass: EuiAutoCompleteElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onItemSelected: 'itemSelected' } as EuiAutoCompleteEvents,
+    events: {
+        onItemSelected: 'itemSelected',
+        onValueChange: 'valueChange'
+    } as EuiAutoCompleteEvents,
     defineCustomElement: defineEuiAutoComplete
 });

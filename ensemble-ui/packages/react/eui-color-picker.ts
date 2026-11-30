@@ -15,13 +15,19 @@ import { type EuiColorPickerCustomEvent } from "ensemble-ui";
 import type { Components } from "ensemble-ui/dist/components";
 import { EuiColorPicker as EuiColorPickerElement, defineCustomElement as defineEuiColorPicker } from "ensemble-ui/dist/components/eui-color-picker.js";
 
-export type EuiColorPickerEvents = { onChanged: EventName<EuiColorPickerCustomEvent<string>> };
+export type EuiColorPickerEvents = {
+    onChanged: EventName<EuiColorPickerCustomEvent<string>>,
+    onValueChange: EventName<EuiColorPickerCustomEvent<string>>
+};
 
 export const EuiColorPicker: StencilReactComponent<EuiColorPickerElement, EuiColorPickerEvents, Components.EuiColorPicker> = /*@__PURE__*/ createComponent<EuiColorPickerElement, EuiColorPickerEvents, Components.EuiColorPicker>({
     tagName: 'eui-color-picker',
     elementClass: EuiColorPickerElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onChanged: 'changed' } as EuiColorPickerEvents,
+    events: {
+        onChanged: 'changed',
+        onValueChange: 'valueChange'
+    } as EuiColorPickerEvents,
     defineCustomElement: defineEuiColorPicker
 });

@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.0.20
+
+### EUI-3.04 · Controlled and uncontrolled values
+
+- Add opt-in `valueMode` and one-time `defaultValue` to existing mutable controls; Stepper retains request-only behavior unless self-management is requested. Legacy property names, defaults and event declarations remain supported.
+- Add canonical selected-value properties to Dropdown, Autocomplete, Chips, Datepicker and Color Picker, with one-time defaults. Use `defaultSelection` for Dropdown and Datepicker to avoid repurposing their existing text defaults.
+- Keep selection/query and committed/draft color separate; reconcile rejected native edits, radio/checkbox state and managed Datepicker day highlights; invalidate stale Autocomplete requests after external selection changes.
+- Add 25 permanent component-source ownership tests. No dependency changes. See `docs/API-MIGRATION-0.0.20.md` for mode precedence, migration examples and compatibility limitations.
+
+## 0.0.19
+
+### EUI-3.03 · Events and payload contracts
+
+- Add canonical `valueChange` notifications to 13 value-bearing controls while preserving all existing event declarations and legacy emission paths. Checkbox keeps its existing event contract.
+- Isolate private composed-control domain events; preserve native event propagation. Selection clear, Chips snapshots and confirmed color changes are explicitly defined.
+- Fix Autocomplete clear/request invalidation, Datepicker clear display and Color Picker draft restoration. Add 16 permanent component-source regression tests. No dependency changes.
+
 ## 0.0.18
 
 ### EUI-3.02 · Property names and types

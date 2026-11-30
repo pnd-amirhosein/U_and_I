@@ -15,13 +15,19 @@ import { type EuiStepperCustomEvent } from "ensemble-ui";
 import type { Components } from "ensemble-ui/dist/components";
 import { EuiStepper as EuiStepperElement, defineCustomElement as defineEuiStepper } from "ensemble-ui/dist/components/eui-stepper.js";
 
-export type EuiStepperEvents = { onStepSelect: EventName<EuiStepperCustomEvent<number>> };
+export type EuiStepperEvents = {
+    onStepSelect: EventName<EuiStepperCustomEvent<number>>,
+    onValueChange: EventName<EuiStepperCustomEvent<number>>
+};
 
 export const EuiStepper: StencilReactComponent<EuiStepperElement, EuiStepperEvents, Components.EuiStepper> = /*@__PURE__*/ createComponent<EuiStepperElement, EuiStepperEvents, Components.EuiStepper>({
     tagName: 'eui-stepper',
     elementClass: EuiStepperElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onStepSelect: 'stepSelect' } as EuiStepperEvents,
+    events: {
+        onStepSelect: 'stepSelect',
+        onValueChange: 'valueChange'
+    } as EuiStepperEvents,
     defineCustomElement: defineEuiStepper
 });
