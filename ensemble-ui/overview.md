@@ -28,3 +28,5 @@ EUI/
 The core component implementation and design tokens are the source of truth. Build outputs and framework wrapper sources are generated, not edited manually. The sibling showcase applications are independent consumers of the same local package.
 
 Shared value helpers live in `packages/core/utils/helpers/values.ts`. Text conversion, numeric stepping, ratio normalization and selection labels are independently tested. Public component values and event payload types remain component-owned; normalize at the point of use rather than coercing arbitrary props globally.
+
+`packages/core/utils/helpers/lifecycle.ts` provides `CleanupScope` for a resource lifetime. Use independent scopes for independent resources; `reset()` cancels the previous lifetime and returns an abort signal for native listeners and asynchronous guards. Register external cleanup functions with `add()` and call `clear()` when the resource closes or the host disconnects. Stencil `@Listen` remains preferred for host/document listeners where suitable.

@@ -39,7 +39,7 @@ export class EUIToggle {
 
     @Event() valueChanged!: EventEmitter<number>;
 
-    private itemRefs: HTMLElement[] = [];
+    private frameId?: number;
 
     componentDidLoad() {
         this.moveIsland();
@@ -47,12 +47,34 @@ export class EUIToggle {
 
     @Watch("value")
     valueChangedWatcher() {
-        requestAnimationFrame(() => this.moveIsland());
+        this.scheduleMoveIsland();
     }
 
     @Watch("data")
     dataChangedWatcher() {
-        requestAnimationFrame(() => this.moveIsland());
+        this.scheduleMoveIsland();
+    }
+
+    connectedCallback() {
+        this.scheduleMoveIsland();
+    }
+
+    disconnectedCallback() {
+        this.cancelMoveIsland();
+    }
+
+    private cancelMoveIsland() {
+        if (this.frameId !== undefined) cancelAnimationFrame(this.frameId);
+        this.frameId = undefined;
+    }
+
+    private scheduleMoveIsland() {
+        this.cancelMoveIsland();
+        if (!this.hostEl.isConnected) return;
+        this.frameId = requestAnimationFrame(() => {
+            this.frameId = undefined;
+            this.moveIsland();
+        });
     }
 
     private select(index: number) {
@@ -66,8 +88,12 @@ export class EUIToggle {
     }
 
     private moveIsland() {
-        const selected = this.itemRefs[this.value];
-        if (!selected) return;
+        const items = this.hostEl.querySelectorAll<HTMLElement>('.tgl > .item');
+        const selected = items[this.value];
+        if (!selected) {
+            this.islandWidth = 0;
+            return;
+        }
         this.islandX = selected.offsetLeft;
         this.islandWidth = selected.offsetWidth;
     }
@@ -99,8 +125,7 @@ export class EUIToggle {
 
                     {this.data.map((item, index) => (
 
-                        <div ref={el => { if (el) this.itemRefs[index] = el; }}
-                            class={{
+                        <div class={{
                                 "item": true,
                                 "selected": this.value === index,
                                 "disabled": item.disabled ?? false

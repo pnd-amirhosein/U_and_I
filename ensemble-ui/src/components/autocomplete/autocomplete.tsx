@@ -1,4 +1,5 @@
 import { Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
+import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { formatSelectionLabel } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { isEventInside } from 'packages/core/utils/helpers/events';
@@ -26,16 +27,19 @@ export class EUIAutoComplete {
   @State() suggestions: any[] = [];
 
   private dropdownClicked = false;
-  private cleanupAutoUpdate?: () => void;
+  private readonly positionScope = new CleanupScope();
+  private readonly requestScope = new CleanupScope();
   public inputEl?: HTMLElement;
   private dropdownEl: HTMLUListElement | null = null;
 
   private async onInput(e: InputEvent) {
+    if (!this.hostEl.isConnected) return;
     this.value = (e.target as HTMLInputElement).value;
 
-    // Check if the fetchSuggestions prop was actually provided
+    const signal = this.requestScope.reset();
     if (typeof this.fetchSuggestions !== 'function') {
       console.warn('eui-auto-complete: No fetchSuggestions function provided.');
+      this.cleanupDropdown();
       return;
     }
 
@@ -43,18 +47,18 @@ export class EUIAutoComplete {
     this.suggestions = [];
 
     try {
-      // This promise now resolves with any[]
       const results = await this.fetchSuggestions(this.value);
+      if (signal.aborted || !this.hostEl.isConnected) return;
       this.suggestions = Array.isArray(results) ? results : [];
     } catch (error) {
+      if (signal.aborted || !this.hostEl.isConnected) return;
       console.error('Error fetching suggestions:', error);
       this.suggestions = [];
     } finally {
-      this.loading = false;
-      if (this.suggestions.length > 0) {
-        this.renderDropdown();
-      } else {
-        this.cleanupDropdown();
+      if (!signal.aborted && this.hostEl.isConnected) {
+        this.loading = false;
+        if (this.suggestions.length > 0) this.renderDropdown();
+        else this.cleanupDropdown();
       }
     }
   }
@@ -84,28 +88,31 @@ export class EUIAutoComplete {
     });
 
     if (this.suggestions.length === 0) {
-      this.dropdownEl.remove()
-      this.dropdownEl = null;
+      this.cleanupDropdown();
       return;
     }
 
     this.dropdownEl.style.display = 'block';
 
-    // --- Floating UI magic ---
-    if (this.cleanupAutoUpdate) {
-      this.cleanupAutoUpdate(); // stop previous observer
+    const trigger = this.hostEl.querySelector('eui-input input') as HTMLElement | null;
+    if (!trigger) {
+      this.cleanupDropdown();
+      return;
     }
-
-    const trigger = this.hostEl.querySelector('eui-input input') as HTMLElement;
     this.inputEl = trigger;
 
-    this.cleanupAutoUpdate = autoUpdate(trigger, this.dropdownEl, async () => {
-      const { x, y } = await computePosition(trigger, this.dropdownEl!, {
+    const popup = this.dropdownEl;
+    if (!popup) return;
+    const signal = this.positionScope.reset();
+    this.positionScope.add(autoUpdate(trigger, popup, async () => {
+      if (signal.aborted) return;
+      const { x, y } = await computePosition(trigger, popup, {
         placement: 'bottom-start',
         middleware: [offset(6), flip(), shift({ padding: 8 })],
       });
+      if (signal.aborted) return;
 
-      Object.assign(this.dropdownEl!.style, {
+      Object.assign(popup.style, {
         position: 'absolute',
         left: `${x}px`,
         top: `${y}px`,
@@ -114,7 +121,7 @@ export class EUIAutoComplete {
         visibility: 'visible',
         opacity: '1',
       });
-    });
+    }), signal);
   }
 
 
@@ -131,10 +138,10 @@ export class EUIAutoComplete {
   }
 
   private cleanupDropdown() {
-    if (this.cleanupAutoUpdate) {
-      this.cleanupAutoUpdate(); // stop listeners
-      this.cleanupAutoUpdate = undefined;
-    }
+    this.requestScope.clear();
+    this.positionScope.clear();
+    this.loading = false;
+    this.dropdownClicked = false;
     if (this.dropdownEl) {
       this.dropdownEl.remove()
       this.dropdownEl = null;
@@ -142,7 +149,9 @@ export class EUIAutoComplete {
   }
 
   disconnectedCallback() {
-    if (this.cleanupAutoUpdate) this.cleanupAutoUpdate();
+    this.cleanupDropdown();
+    this.inputEl = undefined;
+    this.suggestions = [];
   }
 
   private handleBlur() {

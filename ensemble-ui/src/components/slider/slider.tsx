@@ -1,4 +1,5 @@
 import { Component, Prop, h, Host, Element, State, Watch, Event, EventEmitter } from '@stencil/core';
+import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { clampNumber, normalizeRatio } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
@@ -20,6 +21,8 @@ export class EUISlider {
 
     @State() value_state: number = 0
     @State() dragging: boolean = false;
+
+    private readonly dragScope = new CleanupScope();
 
     componentWillLoad() {
         this.syncValue();
@@ -48,11 +51,13 @@ export class EUISlider {
     }
 
     onMouseDown = (ev: MouseEvent) => {
+        if (!this.hostEl.isConnected) return;
+        const signal = this.dragScope.reset();
         this.dragging = true;
+        window.addEventListener("mousemove", this.onMouseMove, { signal });
+        window.addEventListener("mouseup", this.onMouseUp, { signal });
+        window.addEventListener("blur", this.onMouseUp, { signal });
         this.updateValueFromEvent(ev);
-
-        window.addEventListener("mousemove", this.onMouseMove);
-        window.addEventListener("mouseup", this.onMouseUp);
     }
 
     onMouseMove = (ev: MouseEvent) => {
@@ -61,8 +66,11 @@ export class EUISlider {
 
     onMouseUp = () => {
         this.dragging = false;
-        window.removeEventListener("mousemove", this.onMouseMove);
-        window.removeEventListener("mouseup", this.onMouseUp);
+        this.dragScope.clear();
+    }
+
+    disconnectedCallback() {
+        this.onMouseUp();
     }
 
     render() {

@@ -1,4 +1,5 @@
 import { Component, h, State, Element, Listen, Prop, EventEmitter, Event, Watch } from '@stencil/core';
+import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { isEventInside } from 'packages/core/utils/helpers/events';
 import { computePosition, autoUpdate, offset, flip, shift } from '@floating-ui/dom';
@@ -36,7 +37,10 @@ export class EUIDatepicker {
 
     private datepickerClicked = false;
     private isOpen = false;
-    private cleanupAutoUpdate?: () => void;
+    private readonly positionScope = new CleanupScope();
+    private readonly popupScope = new CleanupScope();
+    private popupParent: Node | null = null;
+    private popupNextSibling: Node | null = null;
     public inputEl?: HTMLElement;
     private datepickerEl: HTMLElement | null = null;
 
@@ -53,7 +57,7 @@ export class EUIDatepicker {
         if (!this.isOpen) {
             this.suggestions = [];
             this.renderDatepicker();
-            this.isOpen = true
+            this.isOpen = this.datepickerEl !== null;
         } else {
             this.suggestions = []
             this.cleanupDatepicker()
@@ -70,38 +74,31 @@ export class EUIDatepicker {
 
     private renderDatepicker() {
 
-        this.datepickerEl = this.hostEl.querySelector('.date-context-menu');
-        // this.datepickerEl.className = 'date-context-menu';
-        document.body.appendChild(this.datepickerEl!);
-        // use mousedown so clicks on the list don't blur the input before click
-        this.datepickerEl!.addEventListener('mousedown', () => {
+        const popup = this.hostEl.querySelector<HTMLElement>('.date-context-menu');
+        const trigger = this.hostEl.querySelector<HTMLElement>('eui-input input');
+        if (!this.hostEl.isConnected || !popup || !trigger) return;
+
+        this.datepickerEl = popup;
+        this.popupParent = popup.parentNode;
+        this.popupNextSibling = popup.nextSibling;
+        document.body.appendChild(popup);
+        popup.addEventListener('mousedown', () => {
             this.datepickerClicked = true;
-        });
-
-        this.datepickerEl!.style.display = 'block';
-
-        // cleanup previous autoUpdate
-        if (this.cleanupAutoUpdate) {
-            this.cleanupAutoUpdate();
-            this.cleanupAutoUpdate = undefined;
-        }
-
-        // find the internal input element inside eui-input
-        const trigger = this.hostEl.querySelector('eui-input input') as HTMLElement | null;
-        if (!trigger) {
-            console.warn('eui-datepicker: trigger input not found, cannot position datepicker.');
-            return;
-        }
+        }, { signal: this.popupScope.reset() });
+        popup.style.display = 'block';
         this.inputEl = trigger;
 
         // start floating-ui auto update
-        this.cleanupAutoUpdate = autoUpdate(trigger, this.datepickerEl!, async () => {
-            const { x, y } = await computePosition(trigger, this.datepickerEl!, {
+        const signal = this.positionScope.reset();
+        this.positionScope.add(autoUpdate(trigger, popup, async () => {
+            if (signal.aborted) return;
+            const { x, y } = await computePosition(trigger, popup, {
                 placement: 'bottom-start',
                 middleware: [offset(6), flip(), shift({ padding: 8 })],
             });
+            if (signal.aborted) return;
 
-            Object.assign(this.datepickerEl!.style, {
+            Object.assign(popup.style, {
                 position: 'absolute',
                 left: `${x}px`,
                 top: `${y}px`,
@@ -110,23 +107,32 @@ export class EUIDatepicker {
                 visibility: 'visible',
                 opacity: '1',
             });
-        });
+        }), signal);
     }
 
     private cleanupDatepicker() {
-        if (this.cleanupAutoUpdate) {
-            this.cleanupAutoUpdate();
-            this.cleanupAutoUpdate = undefined;
-        }
+        this.positionScope.clear();
+        this.popupScope.clear();
+        this.isOpen = false;
+        this.datepickerClicked = false;
         if (this.datepickerEl) {
             this.datepickerEl.style.display = 'none';
-
-            this.hostEl.appendChild(this.datepickerEl)
+            if (this.popupParent) {
+                const next = this.popupNextSibling?.parentNode === this.popupParent
+                    ? this.popupNextSibling : null;
+                this.popupParent.insertBefore(this.datepickerEl, next);
+            } else {
+                this.datepickerEl.remove();
+            }
         }
+        this.datepickerEl = null;
+        this.popupParent = null;
+        this.popupNextSibling = null;
     }
 
     disconnectedCallback() {
-        if (this.cleanupAutoUpdate) this.cleanupAutoUpdate();
+        this.cleanupDatepicker();
+        this.inputEl = undefined;
     }
 
     private handleBlur() {
@@ -323,6 +329,7 @@ export class EUIDatepicker {
                             name="calendar"
                             type="mini"
                             class="menu-opener"
+                            onMouseDown={e => e.preventDefault()}
                             onClick={() => this.openCloseDatepicker()}
                         ></eui-icon>
                     </span>

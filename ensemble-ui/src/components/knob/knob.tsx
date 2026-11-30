@@ -37,6 +37,13 @@ export class EUIKnob {
         this.updateStroke()
     }
 
+    connectedCallback() {
+        if (this.progressPath && this.pathLength > 0) {
+            this.currentPercent = this.percent;
+            this.updateStroke();
+        }
+    }
+
     disconnectedCallback() {
         cancelAnimationFrame(this.animationId);
     }
@@ -45,7 +52,7 @@ export class EUIKnob {
     @Watch("min")
     @Watch("max")
     protected onValueChanged() {
-        if (this.progressPath && this.pathLength > 0) this.animateProgress();
+        if (this.hostEl.isConnected && this.progressPath && this.pathLength > 0) this.animateProgress();
     }
 
     private updateStroke() {

@@ -1,4 +1,5 @@
 import { Component, h, Element, Event, EventEmitter, State, Prop } from "@stencil/core";
+import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { isEventInside } from 'packages/core/utils/helpers/events';
 import { computePosition, autoUpdate, offset, flip, shift } from "@floating-ui/dom";
@@ -35,9 +36,12 @@ export class EUIColorPicker {
     private value = 50;
     private hex = "#000000";
     private popupEl: HTMLDivElement | null = null;
-    private triggerEl?: HTMLElement;
 
-    private cleanupAutoUpdate?: () => void;
+    private readonly positionScope = new CleanupScope();
+    private readonly dragScope = new CleanupScope();
+    private readonly copyScope = new CleanupScope();
+    private readonly popupScope = new CleanupScope();
+    private readonly documentScope = new CleanupScope();
 
     private confirmColor = () => {
         this.changed.emit(this.hex);
@@ -62,15 +66,22 @@ export class EUIColorPicker {
     };
 
     private async copyToClipboard() {
+        if (!this.hostEl.isConnected) return;
+        const signal = this.copyScope.reset();
         this.copyClicked = true;
 
         try { await navigator.clipboard.writeText(this.previousHex); }
         catch (err) { console.error("Failed to copy:", err); }
 
-        setTimeout(() => { this.copyClicked = false; }, 700);
+        if (signal.aborted || !this.hostEl.isConnected) return;
+        const timer = setTimeout(() => { this.copyClicked = false; }, 700);
+        this.copyScope.add(() => clearTimeout(timer), signal);
     }
 
     private showPopup() {
+        if (!this.hostEl.isConnected) return;
+        const trigger = this.hostEl.querySelector<HTMLElement>(".clp");
+        if (!trigger) return;
         this.previousHex = this.hex;
 
         if (!this.popupEl) {
@@ -103,16 +114,16 @@ export class EUIColorPicker {
             this.confirmBtnEl = this.popupEl.querySelector(".confirm") as HTMLButtonElement;
             this.cancelBtnEl = this.popupEl.querySelector(".cancel") as HTMLButtonElement;
 
-            this.confirmBtnEl.addEventListener("click", this.confirmColor);
-            this.cancelBtnEl.addEventListener("click", this.cancelColor);
+            const signal = this.popupScope.reset();
+            this.confirmBtnEl.addEventListener("click", this.confirmColor, { signal });
+            this.cancelBtnEl.addEventListener("click", this.cancelColor, { signal });
 
-            this.colorAreaEl.addEventListener("mousedown", this.handleColorPick);
-            this.hueEl.addEventListener("mousedown", this.handleHuePick);
-            this.hexInputEl.addEventListener("input", this.handleHexInput);
+            this.colorAreaEl.addEventListener("mousedown", this.handleColorPick, { signal });
+            this.hueEl.addEventListener("mousedown", this.handleHuePick, { signal });
+            this.hexInputEl.addEventListener("input", this.handleHexInput, { signal });
 
         }
 
-        this.triggerEl = this.hostEl.querySelector(".clp") as HTMLElement;
         this.popupEl.style.display = "block";
         this.popupEl.style.visibility = "hidden";
 
@@ -121,28 +132,19 @@ export class EUIColorPicker {
         // need their positions/background/value initialized each time.
         this.syncUI();
 
-        this.cleanupAutoUpdate?.();
-
-        this.cleanupAutoUpdate =
-            autoUpdate(
-                this.triggerEl,
-                this.popupEl,
-                async () => {
-
-                    const { x, y } =
-                        await computePosition(
-                            this.triggerEl!,
-                            this.popupEl!,
-                            { placement: "top", middleware: [offset(8), flip(), shift({ padding: 8 })] }
-                        );
-
-                    Object.assign(
-                        this.popupEl!.style, { position: "absolute", left: `${x}px`, top: `${y}px`, zIndex: "9999" }
-                    );
-
-                    requestAnimationFrame(() => { this.popupEl!.style.visibility = "visible"; });
-                }
-            );
+        const popup = this.popupEl;
+        const signal = this.positionScope.reset();
+        this.positionScope.add(autoUpdate(trigger, popup, async () => {
+            if (signal.aborted) return;
+            const { x, y } = await computePosition(trigger, popup, {
+                placement: "top", middleware: [offset(8), flip(), shift({ padding: 8 })]
+            });
+            if (signal.aborted) return;
+            Object.assign(popup.style, {
+                position: "absolute", left: `${x}px`, top: `${y}px`, zIndex: "9999"
+            });
+            popup.style.visibility = "visible";
+        }), signal);
     }
 
     private handleColorPick = (ev: MouseEvent) => {
@@ -163,15 +165,12 @@ export class EUIColorPicker {
             this.updateHex();
         };
 
+        const signal = this.dragScope.reset();
+        const stop = () => this.dragScope.clear();
+        document.addEventListener("mousemove", move, { signal });
+        document.addEventListener("mouseup", stop, { signal });
+        window.addEventListener("blur", stop, { signal });
         move(ev);
-
-        const stop = () => {
-            document.removeEventListener("mousemove", move);
-            document.removeEventListener("mouseup", stop);
-        };
-
-        document.addEventListener("mousemove", move);
-        document.addEventListener("mouseup", stop);
     };
 
     private handleHuePick = (ev: MouseEvent) => {
@@ -192,15 +191,12 @@ export class EUIColorPicker {
             this.updateHex();
         };
 
+        const signal = this.dragScope.reset();
+        const stop = () => this.dragScope.clear();
+        document.addEventListener("mousemove", move, { signal });
+        document.addEventListener("mouseup", stop, { signal });
+        window.addEventListener("blur", stop, { signal });
         move(ev);
-
-        const stop = () => {
-            document.removeEventListener("mousemove", move);
-            document.removeEventListener("mouseup", stop);
-        };
-
-        document.addEventListener("mousemove", move);
-        document.addEventListener("mouseup", stop);
     };
 
     private handleHexInput = (e: Event) => {
@@ -310,30 +306,36 @@ export class EUIColorPicker {
     }
 
     private hidePopup() {
-        this.cleanupAutoUpdate?.();
-
-        if (this.popupEl) {
-            this.popupEl.remove()
-            this.popupEl = null;
-        }
+        this.positionScope.clear();
+        this.dragScope.clear();
+        this.popupScope.clear();
+        this.popupEl?.remove();
+        this.popupEl = null;
+        this.colorAreaEl = undefined;
+        this.selectorEl = undefined;
+        this.hueEl = undefined;
+        this.hueSelectorEl = undefined;
+        this.hexInputEl = undefined;
+        this.confirmBtnEl = undefined;
+        this.cancelBtnEl = undefined;
     }
 
-    componentDidLoad() {
-        document.addEventListener("click", this.handleDocumentClick);
+    connectedCallback() {
+        document.addEventListener("click", this.handleDocumentClick, { signal: this.documentScope.reset() });
     }
 
     private handleDocumentClick = (ev: MouseEvent) => {
-        if (isEventInside(ev, this.hostEl, this.popupEl)) return;
+        if (!this.popupEl || isEventInside(ev, this.hostEl, this.popupEl)) return;
 
         this.hex = this.previousHex.toUpperCase();
         this.hidePopup();
     }
 
     disconnectedCallback() {
-        document.removeEventListener("click", this.handleDocumentClick);
-
-        this.cleanupAutoUpdate?.();
-        this.popupEl?.remove();
+        this.documentScope.clear();
+        this.copyScope.clear();
+        this.copyClicked = false;
+        this.hidePopup();
     }
 
     render() {

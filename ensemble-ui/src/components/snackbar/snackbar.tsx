@@ -45,6 +45,7 @@ export class EUISnackbar {
     dismissing!: EventEmitter<void>;
 
     private timeoutId?: ReturnType<typeof setTimeout>;
+    private loaded = false;
 
     // --------------------------------------------------
     // OPEN CHANGED
@@ -57,7 +58,7 @@ export class EUISnackbar {
         this.clearTimer();
 
         // If snackbar closed, we're done
-        if (!value) {
+        if (!value || !this.hostEl.isConnected) {
             return;
         }
 
@@ -71,9 +72,8 @@ export class EUISnackbar {
 
             // Tell the parent:
             // "Hey, please close me."
+            this.timeoutId = undefined;
             this.dismissing.emit();
-
-            this.clearTimer();
 
         }, this.awakeTime);
     }
@@ -83,7 +83,12 @@ export class EUISnackbar {
     // --------------------------------------------------
 
     componentWillLoad() {
+        this.loaded = true;
         this.handleOpen(this.open);
+    }
+
+    connectedCallback() {
+        if (this.loaded) this.handleOpen(this.open);
     }
 
     // --------------------------------------------------
@@ -103,7 +108,7 @@ export class EUISnackbar {
 
     private clearTimer() {
 
-        if (this.timeoutId) {
+        if (this.timeoutId !== undefined) {
             clearTimeout(this.timeoutId);
             this.timeoutId = undefined;
         }

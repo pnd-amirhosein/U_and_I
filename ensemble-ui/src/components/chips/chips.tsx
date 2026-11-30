@@ -1,4 +1,5 @@
 import { Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
+import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { formatSelectionLabel } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { isEventInside } from 'packages/core/utils/helpers/events';
@@ -33,16 +34,17 @@ export class EUIChips {
 
     private chipsClicked = false;
     private isDropdownOpen = false;
-    private cleanupAutoUpdate?: () => void;
+    private readonly suggestionsScope = new CleanupScope();
+    private readonly menuScope = new CleanupScope();
     public inputEl?: HTMLElement;
     private chipsEl: HTMLUListElement | null = null;
     private chipsMenuEl: HTMLElement | null = null;
     private counterEl?: HTMLSpanElement;
 
-    componentDidLoad() {
-        const input = this.hostEl.querySelector('eui-input input');
-        if (input) {
-            input.addEventListener('click', this.typingModeEnabled.bind(this));
+    @Listen('click')
+    handleInputClick(event: Event) {
+        if (event.target === this.hostEl.querySelector('eui-input input')) {
+            this.typingModeEnabled();
         }
     }
 
@@ -54,7 +56,7 @@ export class EUIChips {
             if (this.suggestions.length) {
                 this.renderChips();
             }
-            this.isDropdownOpen = true
+            this.isDropdownOpen = this.chipsEl !== null;
         } else {
             this.suggestions = []
             this.cleanupChips()
@@ -68,13 +70,9 @@ export class EUIChips {
 
             this.openCloseDropDownMenu(true);
             this.renderChipsMenu();
-            this.isChipsMenuOpen = true
+            this.isChipsMenuOpen = this.chipsMenuEl !== null;
         } else {
-            if (this.chipsMenuEl) {
-                this.chipsMenuEl.remove()
-                this.chipsMenuEl = null;
-            }
-            this.isChipsMenuOpen = false
+            this.cleanupChipsMenu();
         }
 
     }
@@ -126,6 +124,7 @@ export class EUIChips {
     }
 
     private renderChips() {
+        if (!this.hostEl.isConnected) return;
         if (!this.chipsEl) {
             this.chipsEl = document.createElement('ul');
             this.chipsEl.className = 'suggestion-list';
@@ -155,34 +154,35 @@ export class EUIChips {
         });
 
         if (this.suggestions.length === 0) {
-            this.chipsEl.style.display = 'none';
+            this.cleanupChips();
             return;
         }
 
         this.chipsEl.style.display = 'block';
 
-        // cleanup previous autoUpdate
-        if (this.cleanupAutoUpdate) {
-            this.cleanupAutoUpdate();
-            this.cleanupAutoUpdate = undefined;
-        }
-
         // find the internal input element inside eui-input
         const trigger = this.hostEl.querySelector('eui-input input') as HTMLElement | null;
         if (!trigger) {
             console.warn('eui-chips: trigger input not found, cannot position chips.');
+            this.cleanupChips();
             return;
         }
         this.inputEl = trigger;
+        this.isDropdownOpen = true;
 
         // start floating-ui auto update
-        this.cleanupAutoUpdate = autoUpdate(trigger, this.chipsEl, async () => {
-            const { x, y } = await computePosition(trigger, this.chipsEl!, {
+        const popup = this.chipsEl;
+        if (!popup) return;
+        const signal = this.suggestionsScope.reset();
+        this.suggestionsScope.add(autoUpdate(trigger, popup, async () => {
+            if (signal.aborted) return;
+            const { x, y } = await computePosition(trigger, popup, {
                 placement: 'bottom-start',
                 middleware: [offset(6), flip(), shift({ padding: 8 })],
             });
+            if (signal.aborted) return;
 
-            Object.assign(this.chipsEl!.style, {
+            Object.assign(popup.style, {
                 position: 'absolute',
                 left: `${x}px`,
                 top: `${y}px`,
@@ -191,13 +191,13 @@ export class EUIChips {
                 visibility: 'visible',
                 opacity: '1',
             });
-        });
+        }), signal);
     }
 
     private renderChipsMenu = () => {
 
 
-        if (this.selectedChips.length == 0) return;
+        if (!this.hostEl.isConnected || this.selectedChips.length == 0) return;
 
         if (this.isChipsMenuOpen)
             this.openCloseChipsMenu(true);
@@ -240,15 +240,23 @@ export class EUIChips {
 
         const trigger = this.hostEl.querySelector("eui-input input") as HTMLElement | null;
 
-        if (!trigger) return;
+        if (!trigger) {
+            this.cleanupChipsMenu();
+            return;
+        }
 
-        this.cleanupAutoUpdate = autoUpdate(trigger, this.chipsMenuEl, async () => {
-            const { x, y } = await computePosition(trigger, this.chipsMenuEl!, {
+        const popup = this.chipsMenuEl;
+        if (!popup) return;
+        const signal = this.menuScope.reset();
+        this.menuScope.add(autoUpdate(trigger, popup, async () => {
+            if (signal.aborted) return;
+            const { x, y } = await computePosition(trigger, popup, {
                 placement: 'bottom-start',
                 middleware: [offset(6), flip(), shift({ padding: 8 })],
             });
+            if (signal.aborted) return;
 
-            Object.assign(this.chipsMenuEl!.style, {
+            Object.assign(popup.style, {
                 position: 'absolute',
                 left: `${x}px`,
                 top: `${y}px`,
@@ -257,7 +265,7 @@ export class EUIChips {
                 visibility: 'visible',
                 opacity: '1',
             });
-        });
+        }), signal);
     }
 
     private selectItem(element: HTMLLIElement, item: any) {
@@ -278,18 +286,27 @@ export class EUIChips {
     }
 
     private cleanupChips() {
-        if (this.cleanupAutoUpdate) {
-            this.cleanupAutoUpdate();
-            this.cleanupAutoUpdate = undefined;
-        }
+        this.suggestionsScope.clear();
+        this.isDropdownOpen = false;
+        this.chipsClicked = false;
         if (this.chipsEl) {
             this.chipsEl.remove()
             this.chipsEl = null;
         }
     }
 
+    private cleanupChipsMenu() {
+        this.menuScope.clear();
+        this.chipsMenuEl?.remove();
+        this.chipsMenuEl = null;
+        this.isChipsMenuOpen = false;
+    }
+
     disconnectedCallback() {
-        if (this.cleanupAutoUpdate) this.cleanupAutoUpdate();
+        this.cleanupChips();
+        this.cleanupChipsMenu();
+        this.inputEl = undefined;
+        this.typingMode = false;
     }
 
     private handleBlur() {
@@ -373,7 +390,6 @@ export class EUIChips {
                     placeholder={this.placeholder}
                     onInput={(e: any) => this.onInput(e)}
                     onBlur={() => this.handleBlur()}
-                    onClick={() => this.typingModeEnabled}
                     showClear={false}
                     {...attrs} {...this.nativeAttrs}
                 >
@@ -389,6 +405,7 @@ export class EUIChips {
                             name="chevron-down"
                             type="mini"
                             class="menu-opener"
+                            onMouseDown={e => e.preventDefault()}
                             onClick={() => this.openCloseDropDownMenu()}
                         ></eui-icon>
                     </span>

@@ -1,4 +1,4 @@
-import { Component, Prop, h, Host, Element, Event, EventEmitter, Watch } from '@stencil/core';
+import { Component, Prop, h, Host, Element, Event, EventEmitter, Watch, Listen } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
@@ -23,21 +23,13 @@ export class EUIRadioGroup {
     this.updateSelection();
   }
 
-  componentDidLoad() {
-
-    const radios = this.hostEl.querySelectorAll("eui-radio");
-
-    radios.forEach(radio => {
-
-      radio.addEventListener("selected", e => {
-
-        this.selected =
-          (e as CustomEvent<string>).detail;
-
-        this.updateSelection();
-        this.changed.emit(this.selected);
-      });
-    });
+  @Listen('selected')
+  handleRadioSelected(event: CustomEvent<string>) {
+    const radio = event.target as HTMLElement | null;
+    if (radio?.tagName !== 'EUI-RADIO' || radio.closest('eui-radio-group') !== this.hostEl) return;
+    this.selected = event.detail;
+    this.updateSelection();
+    this.changed.emit(this.selected);
   }
 
   private updateSelection() {
@@ -46,6 +38,7 @@ export class EUIRadioGroup {
       this.hostEl.querySelectorAll("eui-radio");
 
     radios.forEach(radio => {
+      if (radio.closest('eui-radio-group') !== this.hostEl) return;
 
       radio.checked =
         radio.value === this.selected;

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.0.12
+
+### EUI-2.05 · Shared DOM and lifecycle utilities
+
+- Added reusable `CleanupScope` for abortable DOM listeners, external disposers and stale async work.
+- Dropdown, Autocomplete, Datepicker, Chips and Color Picker dispose positioning observers and detached overlays; Chips owns independent lifetimes for both popups. Datepicker restores its original DOM position and avoids duplicate listeners.
+- Autocomplete ignores obsolete suggestion results after newer input, close or disconnection. Pending positioning results cannot write into closed or replaced popups.
+- Slider and Color Picker cancel active drags on blur or disconnect; Color Picker also cancels copy feedback and restores its document listener on reconnect.
+- Radio Group and Chips use lifecycle-managed host event delegation; Toggle cancels/coalesces pending frames; Knob and Snackbar restore their visual/timer state on reconnect.
+- Added lifecycle regression tests; no dependency or public prop/event contract changes.
+
 ## 0.0.11
 
 ### EUI-2.04 · Shared value normalization
