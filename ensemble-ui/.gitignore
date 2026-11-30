@@ -28,3 +28,9 @@ UserInterfaceState.xcuserstate
 dist-angular/
 dist-react/
 angular-build/src/generated/
+
+# Additional generated build output
+dist-vue/
+dist-tokens/
+scripts/metadata/generated/
+*.tgz

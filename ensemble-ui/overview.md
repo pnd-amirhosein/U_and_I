@@ -1,55 +1,28 @@
-  EnsembleUI/
-  ├── | .stencil/
-  ├── | dist/
-  ├── | dist-tokens/
-  ├── | loader/
-  ├── | node_modules/
-  ├── packages
-  ├──├── angular/ 
-  ├──├── ├── angular-component-lib/
-  ├──├── ├──├── utils.ts
-  ├──├── ├── components.ts
-  ├──├── core/ 
-  ├──├── ├── theme/
-  ├──├── ├── ├── createTheme.ts
-  ├──├── ├── ├── tokens/
-  ├──├── ├── ├── global.scss/
-  ├──├── ├── ├── defaultTheme.ts/
-  ├──├── ├── tokens/ 
-  ├──├── ├── ├── colors.css.ts
-  ├──├── ├── ├── colors.ts
-  ├──├── ├── ├── generateTokens.ts
-  ├──├── ├── ├── radii.ts
-  ├──├── ├── ├── shadows.ts
-  ├──├── ├── ├── spacing.ts
-  ├──├── ├── ├── tokens.css
-  ├──├── ├── ├── transitions.ts
-  ├──├── ├── ├── typography.ts
-  ├──├── ├── utils/ 
-  ├──├── ├── ├── accessibility.ts
-  ├──├── ├── ├── classNames.ts
-  ├──├── ├── ├── helpers.ts
-  ├──├── icons/ 
-  ├──├── ├── ensemble-icon.tsx
-  ├──├── react/ 
-  ├──├── components.ts
-  ├──├── ensemble-button.ts
-  ├── | src/
-  ├──├── components/ 
-  ├──├── ├── button
-  ├──├── ├── ├── button.scss
-  ├──├── ├── ├── button.tsx
-  ├──├── ├── ├── readme.md
-  ├──├── components.d.ts
-  ├──├── index.html
-  ├──├── index.ts 
-  ├── www/
-  ├── .editorconfig
-  ├── .gitignore
-  ├── .prettierrc.json
-  ├── LICENSE
-  ├── package-lock.json
-  ├── package.json
-  ├── readme.md
-  ├── stencil.config.ts
-  └── tsconfig.json
+# Repository structure
+
+```text
+EUI/
+  ensemble-ui/               Core library and adapter build pipeline
+    src/components/          Handwritten Stencil components and styles
+    src/fonts/               Bundled font assets
+    packages/core/           Design tokens, global theme and utilities
+    packages/icons/          SVG sources and generated icon registry
+    packages/react/          Generated React wrapper source
+    packages/vue/            Generated Vue wrapper source
+    angular-build/           Internal Angular APF build project
+      src/generated/         Generated Angular wrapper source
+    scripts/                 Build, metadata and verification tooling
+    dist/                    Generated core outputs and metadata
+    dist-react/              Compiled React wrappers
+    dist-vue/                Compiled Vue wrappers
+    dist-angular/            Compiled Angular wrappers
+    dist-tokens/             Temporary compiled token generator
+    loader/                  Generated Stencil loader
+    www/                     Generated Stencil development site
+  ensemble-angular/          Angular wrapper showcase
+  ensemble-angular-web/      Angular native Web Component showcase
+  ensemble-react/            React showcase
+  ensemble-vue/              Vue showcase
+```
+
+The core component implementation and design tokens are the source of truth. Build outputs and framework wrapper sources are generated, not edited manually. The sibling showcase applications are independent consumers of the same local package.

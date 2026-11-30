@@ -1,127 +1,118 @@
 {
   "name": "ensemble-ui",
   "version": "0.0.7",
-  "description": "Stencil Component Starter",
-  "types": "dist/types/components.d.ts",
-  "main": "dist/index.cjs.js",
-  "module": "dist/index.mjs",
+  "description": "Framework-independent Ensemble UI component library built with Stencil.",
+  "types": "dist/types/index.d.ts",
+  "main": "dist/cjs/ensemble-ui.cjs.js",
+  "module": "dist/ensemble-ui/ensemble-ui.esm.js",
   "collection": "dist/collection/collection-manifest.json",
   "collection:main": "dist/collection/index.js",
   "unpkg": "dist/ensemble-ui/ensemble-ui.esm.js",
   "private": true,
-  "workspaces": [
-    "packages/*"
-  ],
   "exports": {
     ".": {
-      "import": "./dist/ensemble-ui/ensemble-ui.esm.js",
-      "require": "./dist/ensemble-ui/ensemble-ui.cjs.js",
       "types": "./dist/types/index.d.ts",
-      "default": "./dist/index.js"
+      "import": "./dist/ensemble-ui/ensemble-ui.esm.js",
+      "require": "./dist/cjs/ensemble-ui.cjs.js",
+      "default": "./dist/ensemble-ui/ensemble-ui.esm.js"
     },
     "./components": {
       "types": "./dist/types/components.d.ts"
     },
-    "./components/*": {
-      "import": "./dist/components/*",
-      "types": "./dist/components/*"
+    "./components/*.js": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
     },
-    "./dist/components/*": {
-      "import": "./dist/components/*",
-      "types": "./dist/components/*"
+    "./components/*": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
     },
     "./dist/components": {
       "types": "./dist/types/components.d.ts"
     },
+    "./dist/components/*.js": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
+    },
+    "./dist/components/*": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
+    },
     "./styles.css": "./dist/ensemble-ui/ensemble-ui.css",
-    "./my-component": {
-      "import": "./dist/components/my-component.js",
-      "types": "./dist/components/my-component.d.ts"
+    "./loader": {
+      "types": "./loader/index.d.ts",
+      "import": "./loader/index.js",
+      "require": "./loader/index.cjs.js",
+      "default": "./loader/index.js"
     },
     "./react": {
-      "import": "./dist-react/components.js",
-      "types": "./dist-react/components.d.ts"
+      "types": "./dist-react/components.d.ts",
+      "import": "./dist-react/components.js"
     },
     "./angular": {
       "types": "./dist-angular/index.d.ts",
       "import": "./dist-angular/fesm2022/angular.mjs",
       "default": "./dist-angular/fesm2022/angular.mjs"
     },
-    "./loader": {
-      "import": "./loader/index.js",
-      "require": "./loader/index.cjs",
-      "types": "./loader/index.d.ts"
-    },
     "./vue": {
       "types": "./dist-vue/components.d.ts",
       "import": "./dist-vue/components.js"
     },
-        "./metadata": {
+    "./metadata": {
       "types": "./dist/metadata/index.d.ts"
     },
     "./metadata/manifest.json": {
       "default": "./dist/metadata/manifest.json"
     }
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/stenciljs/component-starter.git"
-  },
   "files": [
     "dist/",
     "loader/",
     "dist-angular/",
     "dist-react/",
-    "dist-vue/"
+    "dist-vue/",
+    "installation.md",
+    "overview.md",
+    "ANGULAR-APF.md"
   ],
   "scripts": {
-    "start": "stencil build --dev --watch --serve",
+    "start": "npm run generate:assets && stencil build --dev --watch --serve",
     "generate": "stencil generate",
-
-    "build": "npm run build:core && npm run build:react && npm run build:vue && npm run build:angular",
-
+    "build": "npm run test:tooling && npm run build:core && npm run build:react && npm run build:vue && npm run build:angular && npm run verify:package",
     "build:core": "npm run build:prepare && stencil build && npm run metadata",
-    "build:prepare": "npm run delete:old && npm run clean:build && npm run generate:assets && npm run prepare:outputs",
-
+    "build:prepare": "npm run clean && npm run generate:assets && npm run prepare:outputs",
     "build:react": "tsc -p react-tsconfig.json && node scripts/verify-react-build.mjs",
     "build:vue": "tsc -p vue-tsconfig.json && node scripts/verify-vue-build.mjs",
     "build:angular": "ng-packagr -p angular-build/ng-package.json --config=angular-build/tsconfig.lib.json && node scripts/verify-angular-apf.mjs",
-
     "generate:assets": "npm run generate:tokens && npm run generate:dist-tokens && npm run generate:icon",
-    "generate:tokens": "npx tsc packages/core/tokens/generate-tokens.ts --outDir dist-tokens",
+    "generate:tokens": "tsc packages/core/tokens/generate-tokens.ts --outDir dist-tokens",
     "generate:dist-tokens": "node dist-tokens/generate-tokens.js",
     "generate:icon": "node scripts/icon-generator.mjs",
-    "generate:font": "node packages/core/tokens/generate-fonts.js",
-
     "prepare:outputs": "npm run prepare:angular-output && npm run prepare:react-output && npm run prepare:vue-output",
     "prepare:angular-output": "node -e \"require('fs').mkdirSync('dist-angular', { recursive: true })\"",
     "prepare:react-output": "node -e \"require('fs').mkdirSync('dist-react', { recursive: true })\"",
     "prepare:vue-output": "node -e \"require('fs').mkdirSync('dist-vue', { recursive: true })\"",
-
     "clean:build": "node scripts/clean-output.mjs",
     "delete:old": "node scripts/delete-old.mjs",
-
     "metadata": "tsx scripts/metadata/index.ts",
-
     "dev:angular:web": "node scripts/angular-web-orchestrator.mjs",
     "dev:angular": "node scripts/angular-orchestrator.mjs",
     "dev:react": "node scripts/react-orchestrator.mjs",
     "dev:vue": "node scripts/vue-orchestrator.mjs",
-
-    "tokens": "ts-node --compiler-options '{\"module\":\"CommonJS\"}' packages/core/tokens/generate-tokens.ts",
-
-    "prepack": "npm run build"
+    "tokens": "npm run generate:tokens && npm run generate:dist-tokens",
+    "prepack": "npm run build",
+    "clean": "npm run delete:old && npm run clean:build",
+    "verify:package": "node scripts/verify-package.mjs",
+    "test:tooling": "node --test scripts/tests/package-exports.test.mjs scripts/tests/cleanup.test.mjs",
+    "pack:check": "node scripts/verify-package.mjs --pack"
   },
   "devDependencies": {
     "@angular/compiler": "^20.3.0",
     "@angular/compiler-cli": "^20.3.0",
     "@angular/core": "^20.3.0",
     "@stencil/angular-output-target": "^1.1.1",
-    "@stencil/core": "^4.37.0",
     "@stencil/postcss": "^2.1.0",
-    "@stencil/react-output-target": "1.6.2",
     "@stencil/sass": "^3.2.2",
-    "@stencil/vue-output-target": "0.14.2",
     "@types/jest": "^29.5.14",
     "@types/node": "^22.18.8",
     "@types/react": "^19.1.13",
@@ -129,7 +120,6 @@
     "autoprefixer": "^10.4.21",
     "chalk": "^4.1.2",
     "cssnano": "^7.1.1",
-    "ensemble-icons": "file:../ensemble-icons",
     "fast-glob": "^3.3.3",
     "fs-extra": "^11.3.2",
     "jest": "^29.7.0",
@@ -149,20 +139,37 @@
   "license": "MIT",
   "dependencies": {
     "@floating-ui/dom": "^1.7.4",
-    "fs": "^0.0.1-security",
+    "@stencil/core": "^4.37.0",
+    "@stencil/react-output-target": "1.6.2",
+    "@stencil/vue-output-target": "0.14.2",
     "jalali-moment": "^3.3.11",
     "tslib": "^2.3.0"
   },
   "peerDependencies": {
     "@angular/core": "^20.0.0",
-    "rxjs": "^7.8.0"
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19",
+    "rxjs": "^7.8.0",
+    "vue": "^3.4.38"
   },
   "peerDependenciesMeta": {
     "@angular/core": {
       "optional": true
     },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
     "rxjs": {
       "optional": true
+    },
+    "vue": {
+      "optional": true
     }
+  },
+  "engines": {
+    "node": "^20.19.0 || ^22.12.0 || >=24.0.0"
   }
 }

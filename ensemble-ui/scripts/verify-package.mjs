@@ -1,0 +1,64 @@
+import { readFile, readdir } from 'node:fs/promises';
+import { relative } from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import assert from 'node:assert/strict';
+
+import { collectPackageFiles } from './_shared/package-exports.mjs';
+import { log, runMain } from './_shared/logger.mjs';
+
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
+const require = createRequire(import.meta.url);
+
+await runMain('Package verification', async () => {
+  log.title('Ensemble UI · Verify Package');
+  const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+
+  log.step('Checking export targets and legacy entry fields');
+  const files = await collectPackageFiles(ROOT, pkg);
+  log.success(`${files.length} unique export targets exist.`);
+
+  log.step('Checking actual package resolution');
+  for (const entry of ['','/loader','/react','/angular','/vue','/styles.css','/metadata/manifest.json',
+    '/components/eui-button.js','/components/eui-button','/dist/components/eui-button.js','/dist/components/eui-button']) {
+    const resolved = import.meta.resolve(`${pkg.name}${entry}`);
+    assert.ok(resolved.startsWith('file:'), `Cannot resolve ${entry}`);
+    assert.ok(files.includes(relative(ROOT, fileURLToPath(resolved)).replaceAll('\\', '/')), `Unexpected target for ${entry}`);
+  }
+  assert.equal(typeof require(pkg.name).setNonce, 'function');
+  assert.equal(typeof require(`${pkg.name}/loader`).defineCustomElements, 'function');
+  const loader = await import(`${pkg.name}/loader`);
+  assert.equal(typeof loader.defineCustomElements, 'function');
+  const root = await import(pkg.name);
+  assert.equal(typeof root.setNonce, 'function');
+  const button = await import(`${pkg.name}/components/eui-button.js`);
+  assert.equal(typeof button.defineCustomElement, 'function');
+  assert.equal(typeof button.EuiButton, 'function');
+
+  const manifest = JSON.parse(await readFile(new URL('../dist/metadata/manifest.json', import.meta.url), 'utf8'));
+  assert.ok(manifest && typeof manifest === 'object', 'Metadata manifest must be a JSON object');
+
+  if (process.argv.includes('--pack')) {
+    log.step('Checking npm tarball contents (dry run; no lifecycle rebuild)');
+    const npm = process.env.npm_execpath;
+    assert.ok(npm, 'Run the pack check with npm run pack:check');
+    const output = execFileSync(process.execPath, [npm, 'pack', '--dry-run', '--ignore-scripts', '--json'], {
+      cwd: ROOT, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024
+    });
+    const [pack] = JSON.parse(output);
+    const packed = new Set(pack.files.map(file => file.path));
+    for (const file of files) assert.ok(packed.has(file), `Missing from npm tarball: ${file}`);
+    const fonts = await readdir(new URL('../src/fonts/', import.meta.url), { withFileTypes: true });
+    const fontFiles = fonts.filter(entry => entry.isFile()).map(entry => `dist/ensemble-ui/fonts/${entry.name}`);
+    for (const file of ['package.json', 'LICENSE', 'readme.md', 'installation.md', 'overview.md', 'ANGULAR-APF.md', ...fontFiles]) {
+      assert.ok(packed.has(file), `Missing from npm tarball: ${file}`);
+    }
+    for (const file of packed) {
+      assert.ok(!/^(src|scripts|packages|angular-build|node_modules)\//.test(file), `Internal file leaked: ${file}`);
+      assert.ok(!file.endsWith('.ts') || file.endsWith('.d.ts'), `Raw TypeScript leaked: ${file}`);
+    }
+    log.success(`${pack.entryCount} files in the dry-run tarball (${pack.size} bytes compressed).`);
+  }
+  log.done('Package verification passed.');
+});

@@ -23,7 +23,7 @@
     "jsxFragmentFactory": "h.Fragment",
     "paths": {
       "ensemble-ui": [
-        "./dist/ensemble-ui/ensemble-ui.js"
+        "./dist/types/index.d.ts"
       ],
       "ensemble-ui/components/*": [
         "./dist/components/*"

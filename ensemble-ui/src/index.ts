@@ -1,12 +1,7 @@
-/**
- * @fileoverview entry point for your component library
- *
- * This is the entry point for your component library. Use this file to export utilities,
- * constants or data structure that accompany your components.
- *
- * DO NOT use this file to export your components. Instead, use the recommended approaches
- * to consume components of this package as outlined in the `README.md`.
- */
+// Public component types. Use the loader or framework-specific entry points
+// to register components at runtime.
+export * from './components';
+export type { Components } from './components';
 
-export * from './components';       // exports all web components
-export type { Components } from './components'; // re-export the Components namespace
+// Stencil's auto-registration bundle provides this function at runtime.
+export declare function setNonce(nonce: string): void;

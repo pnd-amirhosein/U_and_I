@@ -1,7 +1,10 @@
 import { rm } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { log, runMain } from './_shared/logger.mjs';
+
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
 
 const TARGETS = [
   'dist',
@@ -10,8 +13,8 @@ const TARGETS = [
   'dist-vue',
   'www',
   'loader',
-  '../ensemble-angular/.angular',
-  'src/components/icons'
+  'dist-tokens',
+  'scripts/metadata/generated'
 ];
 
 await runMain('Build artifact cleanup', async () => {
@@ -19,7 +22,7 @@ await runMain('Build artifact cleanup', async () => {
 
   for (const target of TARGETS) {
     log.step(`Removing ${target}`);
-    await rm(path.resolve(target), { recursive: true, force: true });
+    await rm(path.resolve(ROOT, target), { recursive: true, force: true });
   }
 
   log.done(`Removed ${TARGETS.length} previous build locations.`);

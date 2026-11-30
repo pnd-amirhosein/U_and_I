@@ -30,7 +30,6 @@ This folder contains the repository's internal build, development, verification,
 
 - `clean-output.mjs`
 - `delete-old.mjs`
-- `fix-angular-export.mjs`
 
 ### Generation
 
@@ -42,6 +41,13 @@ This folder contains the repository's internal build, development, verification,
 - `verify-angular-apf.mjs`
 - `verify-react-build.mjs`
 - `verify-vue-build.mjs`
+- `verify-package.mjs` (all exports, core resolution and optional npm pack check)
+
+### Tooling regression tests
+
+- `npm run test:tooling` runs Node’s built-in test runner.
+- Tests use temporary fixtures and do not delete real source files or build output.
+- `npm run pack:check` verifies the existing artifacts without running prepack or publishing.
 
 ## Shared terminal format
 

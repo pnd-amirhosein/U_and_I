@@ -25,11 +25,7 @@ A verification script fails the build if the FESM/declarations are missing, Angu
 
 ## Consumer usage
 
-Install the same package as every other framework integration:
-
-```bash
-npm install ensemble-ui
-```
+Use the same local package or tarball as every other framework integration. See [installation.md](installation.md) for setup; public publication is not enabled yet.
 
 Then import standalone wrappers from the precompiled Angular subpath:
 

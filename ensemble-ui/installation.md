@@ -1,37 +1,53 @@
-1. npm install ensemble-ui@latest
+# Local installation and integration
 
+Build the library before consuming it:
 
-2. Update your app.config.ts to this:
+```sh
+cd ensemble-ui
+npm ci
+npm run build
+npm run pack:check
+```
 
-// app.config.ts
+In each sibling showcase, run `npm install` to refresh its local `file:../ensemble-ui` dependency and lockfile after package dependency changes. Then use the showcase's existing `npm run build` or development command. For an external local consumer, install a tarball created by `npm pack` in `ensemble-ui/`. The package is currently private and is not assumed to be available from a public registry.
 
-import { ApplicationConfig, APP_INITIALIZER } from '@angular/core';
-import { provideRouter } from '@angular/router';
-import { appRoutes } from './app.routes';
+## Native Web Components
 
-// 1. Import ONLY defineCustomElements
+```ts
 import { defineCustomElements } from 'ensemble-ui/loader';
+import 'ensemble-ui/styles.css';
 
-// 2. Update the factory function
-export function initializeStencil(): () => Promise<void> {
-  // We call the function and wrap it in a resolved promise
-  // so Angular knows the synchronous work is done.
-  return () => Promise.resolve(defineCustomElements(window));
+await defineCustomElements(window);
+```
+
+Use `<eui-button>Save</eui-button>` in the HTML. For selective registration instead, import `defineCustomElement` from `ensemble-ui/components/eui-button.js` and call it. Use one registration approach per application where possible.
+
+## Angular
+
+Import standalone wrappers from `ensemble-ui/angular` as shown in [ANGULAR-APF.md](ANGULAR-APF.md). For direct Web Component integration, call `defineCustomElements` from `ensemble-ui/loader` during application initialization and use `CUSTOM_ELEMENTS_SCHEMA` where needed. Add `ensemble-ui/styles.css` to the application's global styles using the appropriate Angular build configuration (or the existing local CSS path in the showcase).
+
+## React
+
+```tsx
+import { EuiButton } from 'ensemble-ui/react';
+import 'ensemble-ui/styles.css';
+
+export function Example() {
+  return <EuiButton>Save</EuiButton>;
 }
+```
 
-export const appConfig: ApplicationConfig = {
-  providers: [
-    provideRouter(appRoutes),
-    // 3. The provider remains the same
-    {
-      provide: APP_INITIALIZER,
-      useFactory: initializeStencil,
-      multi: true,
-    },
-  ],
-};
+## Vue
 
+```vue
+<script setup lang="ts">
+import { EuiButton } from 'ensemble-ui/vue';
+import 'ensemble-ui/styles.css';
+</script>
 
-3. Add project's style to the angular project:
+<template>
+  <EuiButton>Save</EuiButton>
+</template>
+```
 
-"../ensemble-ui/dist/ensemble-ui/ensemble-ui.css"
+The existing demos use Angular 20, React 19 and Vue 3. The peer dependency ranges in `package.json` express expected compatibility; a complete version-matrix test is still required before release.
