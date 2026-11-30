@@ -17,9 +17,9 @@ export class EUIKnob {
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
-    @Prop() value = 75;
-    @Prop() min = 0;
-    @Prop() max = 100;
+    @Prop() value: number = 75;
+    @Prop() min: number = 0;
+    @Prop() max: number = 100;
     @Prop() isPercent: boolean = false;
 
     private progressPath!: SVGPathElement;

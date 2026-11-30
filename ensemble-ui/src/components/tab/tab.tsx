@@ -1,4 +1,4 @@
-import { Component, Prop, h, Host, Element, State, Event, EventEmitter } from '@stencil/core';
+import { Component, Prop, h, Host, Element, State, Event, EventEmitter, Watch } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { classNames } from 'packages/core/utils/helpers/classNames';
@@ -17,7 +17,10 @@ export class EUITab {
     @Prop() disabled: boolean = false;
     @Prop() collapse: boolean = false;
     @Prop() data: TabData[] = [];
+    /** @deprecated Use value for the selected tab index. */
     @Prop({ attribute: "selectedTab" }) selectedTab: number = 0;
+    /** Zero-based selected tab index. Uses legacy mutable behavior in v0.0.18. */
+    @Prop({ mutable: true }) value?: number;
 
     @State() currentTab: number = 0;
 
@@ -25,17 +28,23 @@ export class EUITab {
 
     private changeSelected = (i: number) => {
         if (this.disabled) return;
+        if (this.value !== undefined) this.value = i;
         this.currentTab = i;
         this.itemSelected?.emit(this.currentTab);
     }
 
     componentWillLoad() {
-        this.currentTab = this.selectedTab
+        this.currentTab = this.value ?? this.selectedTab;
+    }
+
+    @Watch('value')
+    protected valueChanged() {
+        this.currentTab = this.value ?? this.selectedTab;
     }
 
     render() {
 
-        const attrs = getNativeAttributes(this.hostEl.attributes, ['disabled', 'collapse', 'data', 'selectedTab']);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['disabled', 'collapse', 'data', 'selectedTab', 'value']);
 
         return (
             <Host>
@@ -51,11 +60,13 @@ export class EUITab {
                     {this.data && this.data.map((item, i) => {
 
                         const selected = i == this.currentTab;
+                        const title = item.title ?? item.Title;
+                        const icon = item.icon ?? item.Icon;
 
                         return (
                             <div class={classNames("tab-item", selected && "selected-tab")} onClick={() => { this.changeSelected(i) }}>
-                                {item.Icon && (<div class="icon"><eui-icon name={item.Icon} type="outline" class="hydrated" /></div>)}
-                                {item.Title && <div class="title">{item.Title}</div>}
+                                {icon && (<div class="icon"><eui-icon name={icon} type="outline" class="hydrated" /></div>)}
+                                {title && <div class="title">{title}</div>}
                                 {item.badgeCounter && (<div class="badge"><eui-badge type="number" color={selected ? "success" : "pending"}>{item.badgeCounter}</eui-badge></div>)}
                             </div>
                         )

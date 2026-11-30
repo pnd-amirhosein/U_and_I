@@ -1,3 +1,4 @@
+import type { Orientation } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
@@ -13,7 +14,7 @@ export class EUICard {
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
     @Prop() img: string = "";
-    @Prop() orientation: "horizontal" | "vertical" = "vertical";
+    @Prop() orientation: Orientation = "vertical";
     @Prop() mode: "classic" | "belt" | "lollipop" | "gem" | "flag" = 'classic';
 
     componentWillLoad() {

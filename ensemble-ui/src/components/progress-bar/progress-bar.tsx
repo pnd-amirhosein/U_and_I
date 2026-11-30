@@ -1,3 +1,4 @@
+import type { ComponentSize } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element } from '@stencil/core';
 import { clampNumber } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
@@ -13,7 +14,7 @@ export class EUIProgressbar {
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
-    @Prop() size: "sm" | "md" | "lg" = "md";
+    @Prop() size: ComponentSize = "md";
     @Prop() value: number = 0;
 
     render() {

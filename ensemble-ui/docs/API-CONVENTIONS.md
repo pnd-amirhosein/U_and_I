@@ -1,6 +1,6 @@
 # Ensemble UI API conventions
 
-EUI-3.01 | v0.0.17 | Proposed standard, pending maintainer approval
+EUI-3.01 | Approved by maintainer at v0.0.17 | Target standard; phased implementation
 
 This document defines the target public API for new components and subsequent Phase 3 migrations. It is not a description of behavior already implemented. Existing APIs remain in effect until a versioned migration explicitly implements and documents a change. See [the source API audit](API-AUDIT.md) for the v0.0.16 baseline.
 
@@ -95,4 +95,4 @@ For every runtime migration: update the API audit/migration notes, add focused b
 
 ## 9. Approval points
 
-Before implementation, approve the proposed value/event model (including controlled vs existing mutable behavior), null selection policy, naming/alias policy and native event separation. If a component cannot adopt a convention compatibly, retain its existing API and document a migration plan. EUI-3.01 itself changes no component behavior. Version assignments after v0.0.17 are provisional.
+Maintainer approved the proposed value/event model (including controlled vs existing mutable behavior), null selection policy, naming/alias policy and native event separation. If a component cannot adopt a convention compatibly, retain its existing API and document a migration plan. EUI-3.01 itself changed no component behavior. See [v0.0.18 property migration](API-MIGRATION-0.0.18.md) for implemented contracts and temporary legacy-compatible value ownership.

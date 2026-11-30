@@ -7,13 +7,14 @@
 
 ## Properties
 
-| Property      | Attribute      | Description | Type                         | Default        |
-| ------------- | -------------- | ----------- | ---------------------------- | -------------- |
-| `currentStep` | `current-step` |             | `number`                     | `0`            |
-| `nativeAttrs` | --             |             | `any \| string \| undefined` | `undefined`    |
-| `orientation` | `orientation`  |             | `"horizontal" \| "vertical"` | `"horizontal"` |
-| `steps`       | --             |             | `string[]`                   | `[]`           |
-| `styleValue`  | `stylevalue`   |             | `string \| undefined`        | `undefined`    |
+| Property      | Attribute      | Description                                                                                          | Type                         | Default        |
+| ------------- | -------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------- | -------------- |
+| `currentStep` | `current-step` | <span style="color:red">**[DEPRECATED]**</span> Use value for the zero-based current step.<br/><br/> | `number`                     | `0`            |
+| `nativeAttrs` | --             |                                                                                                      | `any \| string \| undefined` | `undefined`    |
+| `orientation` | `orientation`  |                                                                                                      | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `steps`       | --             |                                                                                                      | `string[]`                   | `[]`           |
+| `styleValue`  | `stylevalue`   |                                                                                                      | `string \| undefined`        | `undefined`    |
+| `value`       | `value`        | Zero-based current step; steps.length represents completion.                                         | `number \| undefined`        | `undefined`    |
 
 
 ## Events

@@ -1,3 +1,4 @@
+import type { Orientation } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element, State, Event, EventEmitter } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
@@ -14,9 +15,12 @@ export class EUIStepper {
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
-    @Prop() orientation: "vertical" | "horizontal" = "horizontal";
+    @Prop() orientation: Orientation = "horizontal";
     @Prop() steps: string[] = [];
+    /** @deprecated Use value for the zero-based current step. */
     @Prop() currentStep: number = 0;
+    /** Zero-based current step; steps.length represents completion. */
+    @Prop() value?: number;
 
     @State() localSteps: string[] = [];
 
@@ -25,13 +29,19 @@ export class EUIStepper {
     render() {
         this.localSteps = this.steps;
 
-        if (this.currentStep > this.steps.length) this.currentStep = this.steps.length
-        else if (this.currentStep < 0) this.currentStep = 0
+        const requestedStep = this.value ?? this.currentStep;
+        const currentStep = Math.min(this.steps.length, Math.max(0, requestedStep));
+
+        // Preserve the legacy property's existing normalization behavior.
+        if (this.value === undefined && currentStep !== this.currentStep && !Number.isNaN(currentStep)) {
+            this.currentStep = currentStep;
+        }
 
         const attrs = getNativeAttributes(this.hostEl.attributes, [
             'orientation',
             'steps',
             'currentStep',
+            'value',
             'stepSelect',
         ]);
 
@@ -49,12 +59,12 @@ export class EUIStepper {
                         this.localSteps.map((item, i) => (
                             // currentStep is zero based (start from 0!)
                             <div class="step">
-                                <span class={classNames("top", this.currentStep == (i + 1) ? "in-progress" : (this.currentStep <= (i) ? "pending" : "done"))}>
-                                    {(i) < this.currentStep ?
+                                <span class={classNames("top", currentStep == (i + 1) ? "in-progress" : (currentStep <= (i) ? "pending" : "done"))}>
+                                    {(i) < currentStep ?
                                         (<span class="checkbox-icon">
                                             <eui-icon name='check-circle' />
                                         </span>) :
-                                        (i) == this.currentStep ?
+                                        (i) == currentStep ?
                                             (<span class="in-progress"><span class="inner"></span></span>) :
                                             (<span class="pending"></span>)}
                                 </span>
@@ -64,9 +74,9 @@ export class EUIStepper {
                                         <span class="title">{item}</span>
                                         <span>
                                             <eui-badge type="text"
-                                                color={this.currentStep == (i) ? "primary" :
-                                                    (this.currentStep <= (i) ? "pending" : "success")}>
-                                                {this.currentStep == (i) ? "In progress" : (this.currentStep < (i) ? "Pending" : "Completed")}
+                                                color={currentStep == (i) ? "primary" :
+                                                    (currentStep <= (i) ? "pending" : "success")}>
+                                                {currentStep == (i) ? "In progress" : (currentStep < (i) ? "Pending" : "Completed")}
                                             </eui-badge>
                                         </span>
                                     </span>

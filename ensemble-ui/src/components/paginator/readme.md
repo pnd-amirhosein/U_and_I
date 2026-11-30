@@ -7,13 +7,14 @@
 
 ## Properties
 
-| Property             | Attribute            | Description | Type                         | Default     |
-| -------------------- | -------------------- | ----------- | ---------------------------- | ----------- |
-| `defaultCurrentPage` | `defaultcurrentpage` |             | `number`                     | `1`         |
-| `disabled`           | `disabled`           |             | `boolean`                    | `false`     |
-| `nativeAttrs`        | --                   |             | `any \| string \| undefined` | `undefined` |
-| `styleValue`         | `stylevalue`         |             | `string \| undefined`        | `undefined` |
-| `totalPages`         | `totalpages`         |             | `number`                     | `1`         |
+| Property             | Attribute            | Description                                                                               | Type                         | Default     |
+| -------------------- | -------------------- | ----------------------------------------------------------------------------------------- | ---------------------------- | ----------- |
+| `defaultCurrentPage` | `defaultcurrentpage` | <span style="color:red">**[DEPRECATED]**</span> Use value for the current page.<br/><br/> | `number`                     | `1`         |
+| `disabled`           | `disabled`           |                                                                                           | `boolean`                    | `false`     |
+| `nativeAttrs`        | --                   |                                                                                           | `any \| string \| undefined` | `undefined` |
+| `styleValue`         | `stylevalue`         |                                                                                           | `string \| undefined`        | `undefined` |
+| `totalPages`         | `totalpages`         |                                                                                           | `number`                     | `1`         |
+| `value`              | `value`              | One-based current page. Uses legacy mutable behavior in v0.0.18.                          | `number \| undefined`        | `undefined` |
 
 
 ## Events

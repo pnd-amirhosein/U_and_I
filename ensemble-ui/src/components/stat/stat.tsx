@@ -1,3 +1,4 @@
+import type { Orientation } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element, State } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
@@ -13,7 +14,7 @@ export class EUIStat {
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
     @Prop() data: any;
-    @Prop() orientation?: "vertical" | "horizontal" = "horizontal";
+    @Prop() orientation?: Orientation = "horizontal";
 
     @State() localData: any = {}
 

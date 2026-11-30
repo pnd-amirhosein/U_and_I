@@ -76,13 +76,38 @@ function propConfig(decorator: ts.CallExpression, source: ts.SourceFile): Manife
   return config;
 }
 
-function extractProp(node: ts.PropertyDeclaration, source: ts.SourceFile): RawProp | undefined {
+// Expand shared literal unions so a type-only refactor does not erase the
+// allowed values from the existing public manifest schema.
+function sharedLiteralUnions(source: ts.SourceFile): Map<string, string> {
+  const unions = new Map<string, string>();
+  for (const statement of source.statements) {
+    if (!ts.isTypeAliasDeclaration(statement) || !ts.isUnionTypeNode(statement.type)) continue;
+    if (statement.type.types.every(type => ts.isLiteralTypeNode(type))) {
+      unions.set(statement.name.text, statement.type.getText(source));
+    }
+  }
+  return unions;
+}
+
+function resolvePropType(type: ts.TypeNode | undefined, source: ts.SourceFile, unions: ReadonlyMap<string, string>): string | undefined {
+  if (!type) return undefined;
+  const raw = type.getText(source);
+  if (!ts.isTypeReferenceNode(type) || !ts.isIdentifier(type.typeName)) return raw;
+  if (type.typeName.text === 'Array' && type.typeArguments?.length === 1) {
+    const element = type.typeArguments[0].getText(source);
+    const union = unions.get(element);
+    if (union) return `Array<${union}>`;
+  }
+  return unions.get(raw) ?? raw;
+}
+
+function extractProp(node: ts.PropertyDeclaration, source: ts.SourceFile, unions: ReadonlyMap<string, string>): RawProp | undefined {
   const decorator = findDecorator(node, 'Prop');
   if (!decorator) return undefined;
 
   return {
     name: node.name.getText(source),
-    type: node.type?.getText(source),
+    type: resolvePropType(node.type, source, unions),
     defaultValue: node.initializer?.getText(source),
     optional: Boolean(node.questionToken),
     config: propConfig(decorator, source),
@@ -92,7 +117,7 @@ function extractProp(node: ts.PropertyDeclaration, source: ts.SourceFile): RawPr
   };
 }
 
-async function extractFile(file: string): Promise<RawComponent[]> {
+async function extractFile(file: string, unions: ReadonlyMap<string, string>): Promise<RawComponent[]> {
   const absoluteFile = path.resolve(ROOT, file);
   const source = ts.createSourceFile(
     absoluteFile,
@@ -102,6 +127,17 @@ async function extractFile(file: string): Promise<RawComponent[]> {
     ts.ScriptKind.TSX
   );
 
+  const importedUnions = new Map<string, string>();
+  for (const statement of source.statements) {
+    if (!ts.isImportDeclaration(statement) || !ts.isStringLiteral(statement.moduleSpecifier)) continue;
+    if (statement.moduleSpecifier.text !== 'packages/core/utils/helpers/types') continue;
+    const bindings = statement.importClause?.namedBindings;
+    if (!bindings || !ts.isNamedImports(bindings)) continue;
+    for (const binding of bindings.elements) {
+      const union = unions.get((binding.propertyName ?? binding.name).text);
+      if (union) importedUnions.set(binding.name.text, union);
+    }
+  }
   const components: RawComponent[] = [];
 
   function visit(node: ts.Node): void {
@@ -111,7 +147,7 @@ async function extractFile(file: string): Promise<RawComponent[]> {
       if (tag) {
         const props = node.members
           .filter(ts.isPropertyDeclaration)
-          .map(member => extractProp(member, source))
+          .map(member => extractProp(member, source, importedUnions))
           .filter((prop): prop is RawProp => Boolean(prop));
 
         components.push({
@@ -142,8 +178,11 @@ export async function extractProps(): Promise<void> {
     throw new Error(`No files found matching "${PATHS.componentsGlob}".`);
   }
 
+  const sharedTypesPath = path.resolve(ROOT, 'packages/core/utils/helpers/types.ts');
+  const sharedTypes = ts.createSourceFile(sharedTypesPath, await fs.readFile(sharedTypesPath, 'utf8'), ts.ScriptTarget.Latest, true);
+  const unions = sharedLiteralUnions(sharedTypes);
   const components: RawComponent[] = [];
-  for (const file of files.sort()) components.push(...await extractFile(file));
+  for (const file of files.sort()) components.push(...await extractFile(file, unions));
   components.sort((a, b) => a.tag.localeCompare(b.tag));
 
   await writeJson(PATHS.rawProps, components);

@@ -13,8 +13,8 @@ export class EUIRadio {
   @Prop({ attribute: "styleValue" }) styleValue?: string;
   @Prop() nativeAttrs?: Record<string, any>;
   @Prop() value!: string;
-  @Prop({ mutable: true }) checked = false;
-  @Prop() disabled = false;
+  @Prop({ mutable: true }) checked: boolean = false;
+  @Prop() disabled: boolean = false;
 
   @Event() selected?: EventEmitter<string>;
 

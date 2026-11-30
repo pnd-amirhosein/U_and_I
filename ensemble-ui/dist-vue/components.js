@@ -289,6 +289,7 @@ export const EuiPaginator = /*@__PURE__*/ defineContainer('eui-paginator', defin
     'styleValue',
     'nativeAttrs',
     'defaultCurrentPage',
+    'value',
     'totalPages',
     'disabled',
     'currentPage'
@@ -315,8 +316,10 @@ export const EuiRadioGroup = /*@__PURE__*/ defineContainer('eui-radio-group', de
     'styleValue',
     'nativeAttrs',
     'alignment',
+    'orientation',
     'stacked',
     'selected',
+    'value',
     'changed'
 ], [
     'changed'
@@ -363,6 +366,7 @@ export const EuiStepper = /*@__PURE__*/ defineContainer('eui-stepper', defineEui
     'orientation',
     'steps',
     'currentStep',
+    'value',
     'stepSelect'
 ], [
     'stepSelect'
@@ -374,6 +378,7 @@ export const EuiTab = /*@__PURE__*/ defineContainer('eui-tab', defineEuiTab, [
     'collapse',
     'data',
     'selectedTab',
+    'value',
     'itemSelected'
 ], [
     'itemSelected'

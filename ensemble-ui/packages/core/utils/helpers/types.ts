@@ -3,6 +3,15 @@ import type { IconStyleEnum } from './enums';
 /** String variants accepted by the icon registry. */
 export type IconType = `${IconStyleEnum}`;
 
+/** Shared physical size scale for components that support sm/md/lg. */
+export type ComponentSize = 'sm' | 'md' | 'lg';
+
+/** Axis of a component's layout. */
+export type Orientation = 'horizontal' | 'vertical';
+
+/** Four-state checkbox value; 'null' is a string, not JavaScript null. */
+export type CheckboxValue = 'null' | 'false' | 'partial' | 'true';
+
 export type Alert = {
     message: string,
     type: "danger" | "success"
@@ -63,7 +72,11 @@ export interface CareerData {
 }
 
 export interface TabData {
+    title?: string,
+    icon?: string,
+    /** @deprecated Use title. */
     Title?: string,
+    /** @deprecated Use icon. */
     Icon?: string,
     badgeCounter?: string
 }

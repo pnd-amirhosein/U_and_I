@@ -1,3 +1,4 @@
+import type { ComponentSize, CheckboxValue } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element, State, EventEmitter, Event, Watch } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
@@ -12,9 +13,9 @@ export class EUICheckbox {
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
-    @Prop({ mutable: true }) value: 'null' | 'false' | 'partial' | 'true' = 'null';
-    @Prop() states: Array<'null' | 'false' | 'partial' | 'true'> = ['null', 'false', 'partial', 'true'];
-    @Prop() size: "sm" | "md" | "lg" = "md"
+    @Prop({ mutable: true }) value: CheckboxValue = 'null';
+    @Prop() states: Array<CheckboxValue> = ['null', 'false', 'partial', 'true'];
+    @Prop() size: ComponentSize = "md"
     @Prop() mode: "fill" | "outline" = "fill"
 
     @Event() valueChange!: EventEmitter<'null' | 'false' | 'partial' | 'true'>;

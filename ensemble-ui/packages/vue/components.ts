@@ -341,6 +341,7 @@ export const EuiPaginator: StencilVueComponent<JSX.EuiPaginator> = /*@__PURE__*/
   'styleValue',
   'nativeAttrs',
   'defaultCurrentPage',
+  'value',
   'totalPages',
   'disabled',
   'currentPage'
@@ -373,8 +374,10 @@ export const EuiRadioGroup: StencilVueComponent<JSX.EuiRadioGroup> = /*@__PURE__
   'styleValue',
   'nativeAttrs',
   'alignment',
+  'orientation',
   'stacked',
   'selected',
+  'value',
   'changed'
 ], [
   'changed'
@@ -431,6 +434,7 @@ export const EuiStepper: StencilVueComponent<JSX.EuiStepper> = /*@__PURE__*/ def
   'orientation',
   'steps',
   'currentStep',
+  'value',
   'stepSelect'
 ], [
   'stepSelect'
@@ -444,6 +448,7 @@ export const EuiTab: StencilVueComponent<JSX.EuiTab> = /*@__PURE__*/ defineConta
   'collapse',
   'data',
   'selectedTab',
+  'value',
   'itemSelected'
 ], [
   'itemSelected'

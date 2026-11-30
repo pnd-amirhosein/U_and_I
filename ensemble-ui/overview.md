@@ -49,4 +49,4 @@ For source changes, run `npm run typecheck` with installed dependencies before `
 
 ## Component API standardization (EUI-3.01)
 
-See [API conventions](docs/API-CONVENTIONS.md) for the proposed Phase 3 development standard and [API audit](docs/API-AUDIT.md) for the source baseline inventory and migration risks. The conventions require maintainer approval before runtime migrations. Existing public contracts remain unchanged in v0.0.17.
+See [API conventions](docs/API-CONVENTIONS.md) for the proposed Phase 3 development standard and [API audit](docs/API-AUDIT.md) for the source baseline inventory and migration risks. The maintainer approved the conventions in v0.0.17. See [v0.0.18 property migration](docs/API-MIGRATION-0.0.18.md) for the first additive runtime migrations. Existing legacy property names and event contracts remain supported.

@@ -1,3 +1,4 @@
+import type { ComponentSize } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element, State, Watch, Event, EventEmitter } from '@stencil/core';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { clampNumber, normalizeRatio } from 'packages/core/utils/helpers/values';
@@ -14,7 +15,7 @@ export class EUISlider {
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
-    @Prop() size: "sm" | "md" | "lg" = "md";
+    @Prop() size: ComponentSize = "md";
     @Prop() value: number = 0;
 
     @Event() change!: EventEmitter<number>;

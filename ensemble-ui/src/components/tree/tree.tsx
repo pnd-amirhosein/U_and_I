@@ -14,7 +14,7 @@ export class EUITree {
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
-    @Prop() collapse = false;
+    @Prop() collapse: boolean = false;
     @Prop() data: TreeData[] = [];
 
     @State() private refresh = 0;

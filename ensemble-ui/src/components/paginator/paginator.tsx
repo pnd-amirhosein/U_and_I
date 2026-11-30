@@ -14,7 +14,10 @@ export class EUIPaginator {
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
+    /** @deprecated Use value for the current page. */
     @Prop({ attribute: "defaultCurrentPage" }) defaultCurrentPage: number = 1;
+    /** One-based current page. Uses legacy mutable behavior in v0.0.18. */
+    @Prop({ mutable: true }) value?: number;
     @Prop({ attribute: "totalPages" }) totalPages: number = 1;
     @Prop() disabled: boolean = false;
 
@@ -23,7 +26,7 @@ export class EUIPaginator {
     @Event() currentPage?: EventEmitter<any>;
 
     componentWillLoad() {
-        this.paginatorFormat = this.getPagination(this.totalPages, this.defaultCurrentPage);
+        this.paginatorFormat = this.getPagination(this.totalPages, this.value ?? this.defaultCurrentPage);
         if (this.styleValue) {
             this.hostEl.setAttribute('style', this.styleValue);
         }
@@ -70,14 +73,16 @@ export class EUIPaginator {
         return pages;
     }
 
+    @Watch('value')
     @Watch('defaultCurrentPage')
     @Watch('totalPages')
     nameOrTypeChanged() {
-        this.paginatorFormat = this.getPagination(this.totalPages, this.defaultCurrentPage);
+        this.paginatorFormat = this.getPagination(this.totalPages, this.value ?? this.defaultCurrentPage);
     }
 
     changePage(item: number) {
         if (this.disabled || !Number.isSafeInteger(item) || item < 1 || item > this.pageCount(this.totalPages)) return;
+        if (this.value !== undefined) this.value = item;
         this.defaultCurrentPage = item;
         this.paginatorFormat = this.getPagination(this.totalPages, item);
         this.currentPage?.emit(item)
@@ -95,11 +100,12 @@ export class EUIPaginator {
     }
 
     render() {
-        const page = this.pageNumber(this.defaultCurrentPage, this.totalPages);
+        const page = this.pageNumber(this.value ?? this.defaultCurrentPage, this.totalPages);
         const total = this.pageCount(this.totalPages);
 
         const attrs = getNativeAttributes(this.hostEl.attributes, [
             'defaultCurrentPage',
+            'value',
             'totalPages',
             'disabled',
             'paginatorFormat',

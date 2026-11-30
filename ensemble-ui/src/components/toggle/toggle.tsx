@@ -30,8 +30,8 @@ export class EUIToggle {
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
     @Prop() data: ToggleItem[] = [];
-    @Prop({ mutable: true }) value = 0;
-    @Prop() disabled = false;
+    @Prop({ mutable: true }) value: number = 0;
+    @Prop() disabled: boolean = false;
 
     @State() islandX = 0;
     @State() islandWidth = 0;

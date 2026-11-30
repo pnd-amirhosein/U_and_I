@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.18
+
+### EUI-3.02 · Property names and types
+
+- Add optional canonical `value` to Radio Group, Tab, Stepper and Paginator, plus Radio Group `orientation`; retain the legacy names and event contracts.
+- Accept lowercase Tab `title` and `icon` with legacy field fallback; share equivalent size, orientation and Checkbox value types and make inferred primitive props explicit.
+- Preserve literal-union metadata for shared type aliases; document migration precedence, temporary mutable value behavior and deferred value-domain changes. No dependency changes.
+
 ## 0.0.17
 
 ### EUI-3.01 · Component API conventions and audit

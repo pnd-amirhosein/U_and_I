@@ -1,3 +1,4 @@
+import type { ComponentSize } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
@@ -12,7 +13,7 @@ export class EUIButton {
 
   @Prop({ attribute: "styleValue" }) styleValue?: string;
   @Prop() nativeAttrs?: Record<string, any>;
-  @Prop() size: "sm" | "md" | "lg" = "md";
+  @Prop() size: ComponentSize = "md";
   @Prop() variant: 'primary' | 'danger' | 'success' | 'warning' | 'neutral' | 'info' = 'primary';
   @Prop() mode: "normal" | "outline" | "text-button" = "normal";
 

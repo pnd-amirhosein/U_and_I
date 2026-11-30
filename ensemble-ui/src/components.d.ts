@@ -5,10 +5,10 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { Alert, BreadcrumbData, CalendarEventType, FeedData, HolidayEventType, TabData, TreeData, Validation } from "../packages/core/utils/helpers/types";
+import { Alert, BreadcrumbData, CalendarEventType, CheckboxValue, ComponentSize, FeedData, HolidayEventType, Orientation, TabData, TreeData, Validation } from "../packages/core/utils/helpers/types";
 import { CalendarViewEnum, FeedMode } from "../packages/core/utils/helpers/enums";
 import { ToggleItem } from "./components/toggle/toggle";
-export { Alert, BreadcrumbData, CalendarEventType, FeedData, HolidayEventType, TabData, TreeData, Validation } from "../packages/core/utils/helpers/types";
+export { Alert, BreadcrumbData, CalendarEventType, CheckboxValue, ComponentSize, FeedData, HolidayEventType, Orientation, TabData, TreeData, Validation } from "../packages/core/utils/helpers/types";
 export { CalendarViewEnum, FeedMode } from "../packages/core/utils/helpers/enums";
 export { ToggleItem } from "./components/toggle/toggle";
 export namespace Components {
@@ -51,7 +51,7 @@ export namespace Components {
         /**
           * @default "md"
          */
-        "size": "sm" | "md" | "lg";
+        "size": ComponentSize;
         "styleValue"?: string;
         /**
           * @default 'primary'
@@ -124,7 +124,7 @@ export namespace Components {
         /**
           * @default "vertical"
          */
-        "orientation": "horizontal" | "vertical";
+        "orientation": Orientation;
         "styleValue"?: string;
     }
     interface EuiCheckbox {
@@ -136,16 +136,16 @@ export namespace Components {
         /**
           * @default "md"
          */
-        "size": "sm" | "md" | "lg";
+        "size": ComponentSize;
         /**
           * @default ['null', 'false', 'partial', 'true']
          */
-        "states": Array<'null' | 'false' | 'partial' | 'true'>;
+        "states": Array<CheckboxValue>;
         "styleValue"?: string;
         /**
           * @default 'null'
          */
-        "value": 'null' | 'false' | 'partial' | 'true';
+        "value": CheckboxValue;
     }
     interface EuiChips {
         /**
@@ -412,6 +412,7 @@ export namespace Components {
     }
     interface EuiPaginator {
         /**
+          * @deprecated Use value for the current page.
           * @default 1
          */
         "defaultCurrentPage": number;
@@ -425,13 +426,17 @@ export namespace Components {
           * @default 1
          */
         "totalPages": number;
+        /**
+          * One-based current page. Uses legacy mutable behavior in v0.0.18.
+         */
+        "value"?: number;
     }
     interface EuiProgressbar {
         "nativeAttrs"?: Record<string, any>;
         /**
           * @default "md"
          */
-        "size": "sm" | "md" | "lg";
+        "size": ComponentSize;
         "styleValue"?: string;
         /**
           * @default 0
@@ -453,16 +458,28 @@ export namespace Components {
     }
     interface EuiRadioGroup {
         /**
+          * @deprecated Use orientation.
           * @default "horizontal"
          */
-        "alignment": "horizontal" | "vertical";
+        "alignment": Orientation;
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Axis of the radio group; overrides alignment when supplied.
+         */
+        "orientation"?: Orientation;
+        /**
+          * @deprecated Use value.
+         */
         "selected"?: string;
         /**
           * @default false
          */
         "stacked": boolean;
         "styleValue"?: string;
+        /**
+          * Selected radio value; null means no selection. Uses legacy mutable behavior in v0.0.18.
+         */
+        "value"?: string | null;
     }
     interface EuiSideNav {
         /**
@@ -485,7 +502,7 @@ export namespace Components {
         /**
           * @default "md"
          */
-        "size": "sm" | "md" | "lg";
+        "size": ComponentSize;
         "styleValue"?: string;
         /**
           * @default 0
@@ -524,11 +541,12 @@ export namespace Components {
         /**
           * @default "horizontal"
          */
-        "orientation"?: "vertical" | "horizontal";
+        "orientation"?: Orientation;
         "styleValue"?: string;
     }
     interface EuiStepper {
         /**
+          * @deprecated Use value for the zero-based current step.
           * @default 0
          */
         "currentStep": number;
@@ -536,12 +554,16 @@ export namespace Components {
         /**
           * @default "horizontal"
          */
-        "orientation": "vertical" | "horizontal";
+        "orientation": Orientation;
         /**
           * @default []
          */
         "steps": string[];
         "styleValue"?: string;
+        /**
+          * Zero-based current step; steps.length represents completion.
+         */
+        "value"?: number;
     }
     interface EuiTab {
         /**
@@ -558,10 +580,15 @@ export namespace Components {
         "disabled": boolean;
         "nativeAttrs"?: Record<string, any>;
         /**
+          * @deprecated Use value for the selected tab index.
           * @default 0
          */
         "selectedTab": number;
         "styleValue"?: string;
+        /**
+          * Zero-based selected tab index. Uses legacy mutable behavior in v0.0.18.
+         */
+        "value"?: number;
     }
     interface EuiTextarea {
         /**
@@ -1402,7 +1429,7 @@ declare namespace LocalJSX {
         /**
           * @default "md"
          */
-        "size"?: "sm" | "md" | "lg";
+        "size"?: ComponentSize;
         "styleValue"?: string;
         /**
           * @default 'primary'
@@ -1478,7 +1505,7 @@ declare namespace LocalJSX {
         /**
           * @default "vertical"
          */
-        "orientation"?: "horizontal" | "vertical";
+        "orientation"?: Orientation;
         "styleValue"?: string;
     }
     interface EuiCheckbox {
@@ -1491,16 +1518,16 @@ declare namespace LocalJSX {
         /**
           * @default "md"
          */
-        "size"?: "sm" | "md" | "lg";
+        "size"?: ComponentSize;
         /**
           * @default ['null', 'false', 'partial', 'true']
          */
-        "states"?: Array<'null' | 'false' | 'partial' | 'true'>;
+        "states"?: Array<CheckboxValue>;
         "styleValue"?: string;
         /**
           * @default 'null'
          */
-        "value"?: 'null' | 'false' | 'partial' | 'true';
+        "value"?: CheckboxValue;
     }
     interface EuiChips {
         /**
@@ -1782,6 +1809,7 @@ declare namespace LocalJSX {
     }
     interface EuiPaginator {
         /**
+          * @deprecated Use value for the current page.
           * @default 1
          */
         "defaultCurrentPage"?: number;
@@ -1796,13 +1824,17 @@ declare namespace LocalJSX {
           * @default 1
          */
         "totalPages"?: number;
+        /**
+          * One-based current page. Uses legacy mutable behavior in v0.0.18.
+         */
+        "value"?: number;
     }
     interface EuiProgressbar {
         "nativeAttrs"?: Record<string, any>;
         /**
           * @default "md"
          */
-        "size"?: "sm" | "md" | "lg";
+        "size"?: ComponentSize;
         "styleValue"?: string;
         /**
           * @default 0
@@ -1825,17 +1857,29 @@ declare namespace LocalJSX {
     }
     interface EuiRadioGroup {
         /**
+          * @deprecated Use orientation.
           * @default "horizontal"
          */
-        "alignment"?: "horizontal" | "vertical";
+        "alignment"?: Orientation;
         "nativeAttrs"?: Record<string, any>;
         "onChanged"?: (event: EuiRadioGroupCustomEvent<string>) => void;
+        /**
+          * Axis of the radio group; overrides alignment when supplied.
+         */
+        "orientation"?: Orientation;
+        /**
+          * @deprecated Use value.
+         */
         "selected"?: string;
         /**
           * @default false
          */
         "stacked"?: boolean;
         "styleValue"?: string;
+        /**
+          * Selected radio value; null means no selection. Uses legacy mutable behavior in v0.0.18.
+         */
+        "value"?: string | null;
     }
     interface EuiSideNav {
         /**
@@ -1859,7 +1903,7 @@ declare namespace LocalJSX {
         /**
           * @default "md"
          */
-        "size"?: "sm" | "md" | "lg";
+        "size"?: ComponentSize;
         "styleValue"?: string;
         /**
           * @default 0
@@ -1899,11 +1943,12 @@ declare namespace LocalJSX {
         /**
           * @default "horizontal"
          */
-        "orientation"?: "vertical" | "horizontal";
+        "orientation"?: Orientation;
         "styleValue"?: string;
     }
     interface EuiStepper {
         /**
+          * @deprecated Use value for the zero-based current step.
           * @default 0
          */
         "currentStep"?: number;
@@ -1912,12 +1957,16 @@ declare namespace LocalJSX {
         /**
           * @default "horizontal"
          */
-        "orientation"?: "vertical" | "horizontal";
+        "orientation"?: Orientation;
         /**
           * @default []
          */
         "steps"?: string[];
         "styleValue"?: string;
+        /**
+          * Zero-based current step; steps.length represents completion.
+         */
+        "value"?: number;
     }
     interface EuiTab {
         /**
@@ -1935,10 +1984,15 @@ declare namespace LocalJSX {
         "nativeAttrs"?: Record<string, any>;
         "onItemSelected"?: (event: EuiTabCustomEvent<any>) => void;
         /**
+          * @deprecated Use value for the selected tab index.
           * @default 0
          */
         "selectedTab"?: number;
         "styleValue"?: string;
+        /**
+          * Zero-based selected tab index. Uses legacy mutable behavior in v0.0.18.
+         */
+        "value"?: number;
     }
     interface EuiTextarea {
         /**
@@ -2081,7 +2135,7 @@ declare namespace LocalJSX {
     }
     interface EuiButtonAttributes {
         "styleValue": string;
-        "size": "sm" | "md" | "lg";
+        "size": ComponentSize;
         "variant": 'primary' | 'danger' | 'success' | 'warning' | 'neutral' | 'info';
         "mode": "normal" | "outline" | "text-button";
     }
@@ -2104,13 +2158,13 @@ declare namespace LocalJSX {
     interface EuiCardAttributes {
         "styleValue": string;
         "img": string;
-        "orientation": "horizontal" | "vertical";
+        "orientation": Orientation;
         "mode": "classic" | "belt" | "lollipop" | "gem" | "flag";
     }
     interface EuiCheckboxAttributes {
         "styleValue": string;
-        "value": 'null' | 'false' | 'partial' | 'true';
-        "size": "sm" | "md" | "lg";
+        "value": CheckboxValue;
+        "size": ComponentSize;
         "mode": "fill" | "outline";
     }
     interface EuiChipsAttributes {
@@ -2211,12 +2265,13 @@ declare namespace LocalJSX {
     interface EuiPaginatorAttributes {
         "styleValue": string;
         "defaultCurrentPage": number;
+        "value": number;
         "totalPages": number;
         "disabled": boolean;
     }
     interface EuiProgressbarAttributes {
         "styleValue": string;
-        "size": "sm" | "md" | "lg";
+        "size": ComponentSize;
         "value": number;
     }
     interface EuiRadioAttributes {
@@ -2227,9 +2282,11 @@ declare namespace LocalJSX {
     }
     interface EuiRadioGroupAttributes {
         "styleValue": string;
-        "alignment": "horizontal" | "vertical";
+        "alignment": Orientation;
+        "orientation": Orientation;
         "stacked": boolean;
         "selected": string;
+        "value": string | null;
     }
     interface EuiSideNavAttributes {
         "styleValue": string;
@@ -2239,7 +2296,7 @@ declare namespace LocalJSX {
     }
     interface EuiSliderAttributes {
         "styleValue": string;
-        "size": "sm" | "md" | "lg";
+        "size": ComponentSize;
         "value": number;
     }
     interface EuiSnackbarAttributes {
@@ -2255,18 +2312,20 @@ declare namespace LocalJSX {
     interface EuiStatAttributes {
         "styleValue": string;
         "data": string;
-        "orientation": "vertical" | "horizontal";
+        "orientation": Orientation;
     }
     interface EuiStepperAttributes {
         "styleValue": string;
-        "orientation": "vertical" | "horizontal";
+        "orientation": Orientation;
         "currentStep": number;
+        "value": number;
     }
     interface EuiTabAttributes {
         "styleValue": string;
         "disabled": boolean;
         "collapse": boolean;
         "selectedTab": number;
+        "value": number;
     }
     interface EuiTextareaAttributes {
         "value": string;
