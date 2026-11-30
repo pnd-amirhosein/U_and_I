@@ -53,7 +53,7 @@ export class EUIDecadeCard {
 
         return (
             <div
-                style={this.styleValue ? parseStyleString(this.styleValue) : undefined}
+                style={parseStyleString(this.styleValue)}
                 {...attrs} {...this.nativeAttrs} class="eui--dcdcard">
 
                 <div class="decade-grid">

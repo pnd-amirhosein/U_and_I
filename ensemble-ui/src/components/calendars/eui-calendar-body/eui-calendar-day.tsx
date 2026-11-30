@@ -113,7 +113,7 @@ export class EUIDayView {
 
 
                             return (
-                                <div style={this.styleValue ? parseStyleString(this.styleValue) : undefined}
+                                <div style={parseStyleString(this.styleValue)}
                                     class={{
                                         'day-cell': true,
                                     }}

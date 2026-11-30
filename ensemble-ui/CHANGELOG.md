@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.0.10
+
+### EUI-2.03 · Shared event utilities and icon color fix
+
+- Added `isEventInside()` to centralize composed-path checks for Dropdown, Autocomplete, Datepicker, Chips and Color Picker, including their body-mounted overlays.
+- Fixed Autocomplete treating its own suggestion list as an outside click. Chips now recognizes only its own counter and toggles selection styling on the list item rather than a nested SVG element.
+- Restored inherited monochrome SVG paint: filled paths inherit the SVG fill, outline strokes use the inherited text color, and intentionally colored logos and no-fill regions are preserved. The original SVG files and registry remain unchanged.
+- Added 14 focused tests covering event paths and icon paint, including all bundled SVGs. Updated the library and lockfile versions; no dependency or public event contract changes.
+
+
+## 0.0.9
+
+### EUI-2.02 · Shared class and style utilities
+
+- Added `classNames()` for conditional class fragments, HTML whitespace normalization and stable token deduplication; migrated ten components while retaining native Stencil class objects where appropriate.
+- Fixed month/week calendar weekday headers emitting object text instead of the intended weekend class.
+- Hardened `parseStyleString()` to preserve URLs, quoted values, CSS functions and custom properties, and handle missing values centrally across all 39 existing style consumers.
+- Added 16 focused unit tests. Preserved public props, spread precedence, styling destinations and dependency versions.
+- Synchronized the library and lockfile versions.
+
+The style parser is not a full CSS validator. Stencil style objects still cannot apply `!important` priority separately; arbitrary CSS fallback chains and browser validation remain outside its scope.
+
 ## 0.0.8
 
 ### EUI-2.01 · Shared native attribute forwarding

@@ -53,6 +53,18 @@ See [installation.md](installation.md) for local setup and import examples, and 
 
 See [overview.md](overview.md). In the source repository, `scripts/README.md` documents the tooling. Component contracts, styling and behavior live in the core source. The adapters are generated from that source.
 
+## Shared rendering utilities
+
+Keep static class strings and Stencil class objects when they are the clearest option. Use `classNames()` from `packages/core/utils/helpers/classNames.ts` when joining dynamic string fragments or consumer classes. It skips missing and false fragments, splits on HTML whitespace, and deduplicates class tokens in their original order.
+
+Use `parseStyleString(this.styleValue)` from `packages/core/utils/helpers/parseStyle.ts` for the existing `styleValue` string prop. It returns `undefined` for missing/empty input and a style object otherwise, preserves CSS custom property names and complex declaration values, and leaves value validation to the browser. This utility does not implement the full CSS cascade (including `!important` priority and duplicate fallback declarations); use stylesheets for those cases. Do not change existing `nativeAttrs` spread order or styling targets when adopting these helpers.
+
+## Shared event utilities and icon colors
+
+Use `isEventInside(event, host, overlay)` from `packages/core/utils/helpers/events.ts` during event dispatch to test whether an interaction belongs to a component or its detached overlays. Pass only elements owned by that component; optional overlay references are safe. Do not replace `event.currentTarget` with `event.target` when acting on the element that owns a listener. Existing public event names and payloads remain unchanged.
+
+Monochrome icons follow inherited CSS `color` (or `--icon-color`), and filled icon shapes inherit the SVG fill so existing SVG-level overrides still work. Outline strokes and explicitly filled outline details use `currentColor`; colored Angular, Figma, JavaScript, React, TypeScript and Vue logos keep their original paint. The internal icon paint helper processes trusted bundled SVG strings only.
+
 ## Releases
 
 See [CHANGELOG.md](CHANGELOG.md) for versioned changes.

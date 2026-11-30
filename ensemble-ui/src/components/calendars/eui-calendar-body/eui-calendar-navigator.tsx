@@ -2,6 +2,7 @@ import { Component, EventEmitter, Prop, h, Event, Element, State, Host } from '@
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { CalendarViewEnum } from 'packages/core/utils/helpers/enums'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
+import { classNames } from 'packages/core/utils/helpers/classNames';
 import { monthNumberToText, daysInMonth, weeksInMonth, getWeekOfMonth, getCurrentWeekIndex, getCalendarDays, removeExtraWeek } from 'packages/core/utils/helpers/date/calendar.utils'
 import { NavigatorInfo } from 'packages/core/utils/helpers/types';
 
@@ -140,20 +141,20 @@ export class EUICalendarNavigator {
         return (
             <Host>
                 <div
-                    style={this.styleValue ? parseStyleString(this.styleValue) : undefined}
+                    style={parseStyleString(this.styleValue)}
                     {...attrs} {...this.nativeAttrs}
                     class={{
                         "eui--calendar-navigator": true
                     }}
                 >
-                    <div class={`item previous-button ${+this.currentValue == MinMaxValue.min ? "disable" : ""}`}
+                    <div class={classNames("item previous-button", +this.currentValue == MinMaxValue.min && "disable")}
                         onClick={() => { this.prev(this.calendarViewMode == CalendarViewEnum.week ? 0 : MinMaxValue.value) }}>
                         <eui-icon name="chevron-left" type="mini" />
                     </div>
                     <div class="current-value">
                         <span class="month">{MinMaxValue.text}</span>
                     </div>
-                    <div class={`item next-button ${+this.currentValue == MinMaxValue.max ? "disable" : ""}`}
+                    <div class={classNames("item next-button", +this.currentValue == MinMaxValue.max && "disable")}
                         onClick={() => { this.next(this.calendarViewMode == CalendarViewEnum.week ? 0 : MinMaxValue.value) }}>
                         <eui-icon name="chevron-right" type="mini" />
                     </div>

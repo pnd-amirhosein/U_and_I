@@ -82,7 +82,7 @@ export class EUIToggle {
 
                 <div
                     {...attrs} {...this.nativeAttrs}
-                    style={this.styleValue ? parseStyleString(this.styleValue) : undefined}
+                    style={parseStyleString(this.styleValue)}
                     class={{
                         "tgl": true,
                         "tgl--disabled": this.disabled

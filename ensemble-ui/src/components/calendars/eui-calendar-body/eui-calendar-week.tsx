@@ -8,6 +8,7 @@ import { CalendarEventType, Holiday, HolidayEventType } from 'packages/core/util
 import { isToday } from 'packages/core/utils/helpers/date/isToday';
 import { dayTimeHours } from 'packages/core/utils/helpers/date/holiday.data';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
+import { classNames } from 'packages/core/utils/helpers/classNames';
 
 
 @Component({
@@ -76,7 +77,7 @@ export class EUIWeekView {
 
         return (
             <div
-                style={this.styleValue ? parseStyleString(this.styleValue) : undefined}
+                style={parseStyleString(this.styleValue)}
                 {...attrs} {...this.nativeAttrs} class="eui--wkv">
                 <div class="days-grid">
                     <span class='day-cell'>
@@ -117,7 +118,7 @@ export class EUIWeekView {
                                 onClick={() => this.dayClick?.emit(date)}
                             >
                                 <div class="week-days">
-                                    <div class={`weekday ${{ "weekend": ((i + 1) == 7) }}`}>{weekdays[i]}</div>
+                                    <div class={classNames("weekday", (i + 1) === 7 && "weekend")}>{weekdays[i]}</div>
                                     <span><span class="date-badge">{date.getDate()}</span></span>
                                 </div>
                                 <div class="day-box">

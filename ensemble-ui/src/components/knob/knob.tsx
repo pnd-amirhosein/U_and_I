@@ -86,7 +86,7 @@ export class EUIKnob {
                     <path class="track" d={KNOB_PATH} />
                     <path ref={el => this.progressPath = el as SVGPathElement} class="progress" d={KNOB_PATH} />
                 </svg>
-                <span {...attrs} {...this.nativeAttrs} style={this.styleValue ? parseStyleString(this.styleValue) : undefined}
+                <span {...attrs} {...this.nativeAttrs} style={parseStyleString(this.styleValue)}
                     class="value">{this.value + (this.isPercent ? "%" : "")}</span>
             </Host>
         );

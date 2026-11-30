@@ -3,6 +3,7 @@ import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttribute
 import { getCalendarDays } from 'packages/core/utils/helpers/date/calendar.utils';
 import { HolidayService } from 'packages/core/utils/helpers/date/holiday.service';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
+import { classNames } from 'packages/core/utils/helpers/classNames';
 import { HolidayEventType } from 'packages/core/utils/helpers/types';
 import { Holiday } from 'packages/core/utils/helpers/types';
 
@@ -72,14 +73,14 @@ export class EUIMonthCard {
 
         return (
             <div
-                style={this.styleValue ? parseStyleString(this.styleValue) : undefined}
+                style={parseStyleString(this.styleValue)}
                 {...attrs} {...this.nativeAttrs} class="eui--mntcard">
 
                 {(() => {
                     if (this.showHeader)
                         return (<div class="weekdays">
                             {weekdays.map((day, i) => (
-                                <div class={`weekday ${((i + 1) === 7) ? "weekend" : ""}`}>{day}</div>
+                                <div class={classNames("weekday", (i + 1) === 7 && "weekend")}>{day}</div>
                             ))}
                         </div>)
                     else return (<></>)

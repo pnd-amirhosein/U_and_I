@@ -1,6 +1,7 @@
 import { Component, Prop, h, Host, Element, State, Watch, EventEmitter, Event } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
+import { classNames } from 'packages/core/utils/helpers/classNames';
 import { Alert, Validation } from "packages/core/utils/helpers/types";
 
 @Component({
@@ -117,11 +118,12 @@ export class EUITextarea {
 
     return (
       <Host >
-        <div class={`textarea-wrapper ${this.hostEl.getAttribute("class") ?? ""}`}
-          style={this.styleValue ? parseStyleString(this.styleValue) : undefined}
+        <div class={classNames("textarea-wrapper", this.hostEl.getAttribute("class"))}
+          style={parseStyleString(this.styleValue)}
         >
-          <span class={`textarea ${!this.isValid && this.alert.type == 'danger' ? "danger" : ""} 
-              ${this.isValid && this.alert.type == 'success' ? "success" : ""}`}>
+          <span class={classNames("textarea",
+            !this.isValid && this.alert.type == 'danger' && "danger",
+            this.isValid && this.alert.type == 'success' && "success")}>
 
             <textarea
               ref={el => (this.inputEl = el!)}

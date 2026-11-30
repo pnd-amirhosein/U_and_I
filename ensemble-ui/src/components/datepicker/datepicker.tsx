@@ -1,5 +1,6 @@
 import { Component, h, State, Element, Listen, Prop, EventEmitter, Event, Watch } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
+import { isEventInside } from 'packages/core/utils/helpers/events';
 import { computePosition, autoUpdate, offset, flip, shift } from '@floating-ui/dom';
 // import { deepGet } from '../../../packages/core/utils/helpers/deep'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
@@ -138,12 +139,7 @@ export class EUIDatepicker {
 
     @Listen('click', { target: 'document', capture: true })
     handleOutsideClick(ev: Event) {
-        const path = ev.composedPath();
-        const clickedInsideDatepicker =
-            path.includes(this.hostEl) ||
-            (this.datepickerEl && path.includes(this.datepickerEl));
-
-        if (clickedInsideDatepicker) {
+        if (isEventInside(ev, this.hostEl, this.datepickerEl)) {
             return;
         }
         this.openCloseDatepicker(true);
@@ -227,7 +223,7 @@ export class EUIDatepicker {
 
         return (
             <div class="eui--datepicker"
-                style={this.styleValue ? parseStyleString(this.styleValue) : undefined}
+                style={parseStyleString(this.styleValue)}
             >
                 <span class="date-context-menu">{
                     (() => {

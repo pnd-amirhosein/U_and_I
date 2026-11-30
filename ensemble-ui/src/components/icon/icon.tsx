@@ -2,6 +2,7 @@ import { Component, Element, h, Prop, State, Watch } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { icons } from '../../../packages/icons';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
+import { inheritIconPaint } from './iconPaint';
 
 @Component({ tag: 'eui-icon', shadow: false, styleUrl: "./icon.scss" })
 export class EUIIcon {
@@ -26,7 +27,7 @@ export class EUIIcon {
 
   private updateSvg() {
     const key = `${this.type}/${this.name}`;
-    this.svg = (icons as Record<string, string>)[key] || '';
+    this.svg = inheritIconPaint(icons[key] || '', this.name, this.type);
   }
 
   render() {
@@ -34,7 +35,7 @@ export class EUIIcon {
     const attrs = getNativeAttributes(this.hostEl.attributes, ['name', 'type']);
 
     return this.svg
-      ? <div {...attrs} {...this.nativeAttrs} style={this.styleValue ? parseStyleString(this.styleValue) : undefined} class={`icon-wrapper icon-${this.type}`} innerHTML={this.svg}></div>
+      ? <div {...attrs} {...this.nativeAttrs} style={parseStyleString(this.styleValue)} class={`icon-wrapper icon-${this.type}`} innerHTML={this.svg}></div>
       : <div class={`icon-wrapper icon-${this.type}`} style={{ color: 'gray', fontSize: '0.8em' }}>Icon not found</div>;
   }
 }

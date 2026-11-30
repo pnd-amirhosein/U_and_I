@@ -1,8 +1,10 @@
 import { Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
+import { isEventInside } from 'packages/core/utils/helpers/events';
 import { computePosition, autoUpdate, offset, flip, shift } from '@floating-ui/dom';
 import { deepEqual, deepGet } from '../../../packages/core/utils/helpers/deep'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
+import { classNames } from 'packages/core/utils/helpers/classNames';
 
 @Component({
     tag: 'eui-chips',
@@ -34,6 +36,7 @@ export class EUIChips {
     public inputEl?: HTMLElement;
     private chipsEl: HTMLUListElement | null = null;
     private chipsMenuEl: HTMLElement | null = null;
+    private counterEl?: HTMLSpanElement;
 
     componentDidLoad() {
         const input = this.hostEl.querySelector('eui-input input');
@@ -159,7 +162,7 @@ export class EUIChips {
             if (this.selectedChips.find(x => { if (this.displayField) { return x[this.displayField] == itemContext } else false })) {
                 li.classList.add("selected-item")
             }
-            li.onclick = (e: MouseEvent) => this.selectItem(e, item);
+            li.onclick = () => this.selectItem(li, item);
             this.chipsEl!.appendChild(li);
         });
 
@@ -269,17 +272,17 @@ export class EUIChips {
         });
     }
 
-    private selectItem(e: MouseEvent, item: any) {
+    private selectItem(element: HTMLLIElement, item: any) {
         // this.value = this.getSafeDisplay(item);
         // this.itemSelected?.emit(item);
         this.value = "";
         if (!this.selectedChips.find(x => deepEqual(x, item))) {
 
             this.selectedChips.push(item);
-            (e.target as HTMLElement).classList.add("selected-item");
+            element.classList.add("selected-item");
         }
         else {
-            (e.target as HTMLElement).classList.remove("selected-item");
+            element.classList.remove("selected-item");
             this.selectedChips = this.selectedChips.filter(x => !deepEqual(x, item))
         }
 
@@ -312,16 +315,8 @@ export class EUIChips {
 
     @Listen('click', { target: 'document', capture: true })
     handleOutsideClick(ev: Event) {
-        const path = ev.composedPath();
-        const clickedInsideChips =
-            path.includes(this.hostEl) ||
-            (this.chipsEl && path.includes(this.chipsEl));
-
-
-
-        const clickedInsideChipsMenu =
-            (this.chipsMenuEl && path.includes(this.chipsMenuEl)) || (ev.target as HTMLElement).classList.contains("counter");
-
+        const clickedInsideChips = isEventInside(ev, this.hostEl, this.chipsEl);
+        const clickedInsideChipsMenu = isEventInside(ev, this.chipsMenuEl, this.counterEl);
 
         if (!clickedInsideChips) {
             this.openCloseDropDownMenu(true);
@@ -364,7 +359,7 @@ export class EUIChips {
 
         return (
             <div class="chips"
-                style={this.styleValue ? parseStyleString(this.styleValue) : undefined}
+                style={parseStyleString(this.styleValue)}
             >
                 <span class="chips-cover">
                     <div class="chips-box">
@@ -379,9 +374,11 @@ export class EUIChips {
                         ))}
                     </div>
                     {this.selectedChips.length > 0 &&
-                        <span class={`counter ${this.isChipsMenuOpen ? "active" : ""}`} onClick={() => {
-                            this.openCloseChipsMenu()
-                        }}>{this.selectedChips.length}</span>}
+                        <span
+                            ref={el => { this.counterEl = el; }}
+                            class={classNames("counter", this.isChipsMenuOpen && "active")}
+                            onClick={() => this.openCloseChipsMenu()}
+                        >{this.selectedChips.length}</span>}
                 </span>
                 <eui-input
                     value={this.value}

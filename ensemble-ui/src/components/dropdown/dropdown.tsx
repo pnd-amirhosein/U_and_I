@@ -1,5 +1,6 @@
 import { Component, h, State, Element, Listen, Prop, EventEmitter, Event, Watch } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
+import { isEventInside } from 'packages/core/utils/helpers/events';
 import { computePosition, autoUpdate, offset, flip, shift } from '@floating-ui/dom';
 import { deepGet } from '../../../packages/core/utils/helpers/deep'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
@@ -215,12 +216,7 @@ export class EUIDropdown {
 
     @Listen('click', { target: 'document', capture: true })
     handleOutsideClick(ev: Event) {
-        const path = ev.composedPath();
-        const clickedInsideDropdown =
-            path.includes(this.hostEl) ||
-            (this.dropdownEl && path.includes(this.dropdownEl));
-
-        if (clickedInsideDropdown) {
+        if (isEventInside(ev, this.hostEl, this.dropdownEl)) {
             return;
         }
         this.openCloseDropdown(true);
@@ -252,7 +248,7 @@ export class EUIDropdown {
 
         return (
             <div class="dropdown"
-                style={this.styleValue ? parseStyleString(this.styleValue) : undefined}
+                style={parseStyleString(this.styleValue)}
             >
                 <eui-input
                     compact={this.compact}

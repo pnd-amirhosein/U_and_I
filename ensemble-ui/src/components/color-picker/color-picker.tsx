@@ -1,5 +1,6 @@
 import { Component, h, Element, Event, EventEmitter, State, Prop } from "@stencil/core";
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
+import { isEventInside } from 'packages/core/utils/helpers/events';
 import { computePosition, autoUpdate, offset, flip, shift } from "@floating-ui/dom";
 import { parseStyleString } from "packages/core/utils/helpers/parseStyle";
 
@@ -322,9 +323,7 @@ export class EUIColorPicker {
     }
 
     private handleDocumentClick = (ev: MouseEvent) => {
-        const target = ev.target as Node;
-
-        if (this.hostEl.contains(target) || this.popupEl?.contains(target)) return;
+        if (isEventInside(ev, this.hostEl, this.popupEl)) return;
 
         this.hex = this.previousHex.toUpperCase();
         this.hidePopup();
@@ -345,7 +344,7 @@ export class EUIColorPicker {
             <span
                 {...attrs}
                 {...this.nativeAttrs}
-                style={this.styleValue ? parseStyleString(this.styleValue) : undefined}
+                style={parseStyleString(this.styleValue)}
                 class={{
                     clp: true,
                     [`clp--${this.mode}`]: true

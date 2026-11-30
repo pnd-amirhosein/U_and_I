@@ -92,7 +92,7 @@ export class EUITree {
             <Host>
                 <div
                     {...attrs} {...this.nativeAttrs}
-                    style={this.styleValue ? parseStyleString(this.styleValue) : undefined}
+                    style={parseStyleString(this.styleValue)}
                     class={{
                         tre: true,
                         "tre--collapse": this.collapse

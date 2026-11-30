@@ -1,6 +1,7 @@
 import { Component, Prop, h, Host, Element, State, Event, EventEmitter } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
+import { classNames } from 'packages/core/utils/helpers/classNames';
 import { numberToWords } from 'packages/core/utils/helpers/numberToText'
 
 @Component({
@@ -37,7 +38,7 @@ export class EUIStepper {
         return (
             <Host>
                 <div
-                    style={this.styleValue ? parseStyleString(this.styleValue) : undefined}
+                    style={parseStyleString(this.styleValue)}
                     {...attrs} {...this.nativeAttrs}
                     class={{
                         stp: true,
@@ -48,7 +49,7 @@ export class EUIStepper {
                         this.localSteps.map((item, i) => (
                             // currentStep is zero based (start from 0!)
                             <div class="step">
-                                <span class={`top ${this.currentStep == (i + 1) ? "in-progress" : (this.currentStep <= (i) ? "pending" : "done")}`}>
+                                <span class={classNames("top", this.currentStep == (i + 1) ? "in-progress" : (this.currentStep <= (i) ? "pending" : "done"))}>
                                     {(i) < this.currentStep ?
                                         (<span class="checkbox-icon">
                                             <eui-icon name='check-circle' />

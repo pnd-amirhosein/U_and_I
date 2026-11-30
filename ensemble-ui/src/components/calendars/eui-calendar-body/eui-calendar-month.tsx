@@ -5,6 +5,7 @@ import { HolidayService } from 'packages/core/utils/helpers/date/holiday.service
 import { CalendarEventType, Holiday, HolidayEventType } from 'packages/core/utils/helpers/types';
 import { isToday } from 'packages/core/utils/helpers/date/isToday';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
+import { classNames } from 'packages/core/utils/helpers/classNames';
 
 
 @Component({
@@ -61,12 +62,12 @@ export class EUIMonthView {
 
         return (
             <div
-                style={this.styleValue ? parseStyleString(this.styleValue) : undefined}
+                style={parseStyleString(this.styleValue)}
                 {...attrs} {...this.nativeAttrs} class="eui--mnv">
 
                 <div class="weekdays">
                     {weekdays.map((day, i) => (
-                        <div class={`weekday ${{ "weekend": ((i + 1) == 7) }}`}>{day}</div>
+                        <div class={classNames("weekday", (i + 1) === 7 && "weekend")}>{day}</div>
                     ))}
                 </div>
                 <div class="days-grid">

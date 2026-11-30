@@ -25,7 +25,7 @@ export class EUIRadio {
     return (
       <Host>
         <div
-          style={this.styleValue ? parseStyleString(this.styleValue) : undefined}
+          style={parseStyleString(this.styleValue)}
           {...attrs} {...this.nativeAttrs}
           class={{
             ["rdo"]: true,

@@ -1,6 +1,7 @@
 import { Component, Prop, h, Host, Element, State, Event, EventEmitter } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
+import { classNames } from 'packages/core/utils/helpers/classNames';
 import { TabData } from 'packages/core/utils/helpers/types';
 
 @Component({
@@ -39,7 +40,7 @@ export class EUITab {
         return (
             <Host>
                 <div
-                    style={this.styleValue ? parseStyleString(this.styleValue) : undefined}
+                    style={parseStyleString(this.styleValue)}
                     {...attrs} {...this.nativeAttrs}
                     class={{
                         tb: true,
@@ -52,7 +53,7 @@ export class EUITab {
                         const selected = i == this.currentTab;
 
                         return (
-                            <div class={`tab-item ${selected ? "selected-tab" : ""}`} onClick={() => { this.changeSelected(i) }}>
+                            <div class={classNames("tab-item", selected && "selected-tab")} onClick={() => { this.changeSelected(i) }}>
                                 {item.Icon && (<div class="icon"><eui-icon name={item.Icon} type="outline" class="hydrated" /></div>)}
                                 {item.Title && <div class="title">{item.Title}</div>}
                                 {item.badgeCounter && (<div class="badge"><eui-badge type="number" color={selected ? "success" : "pending"}>{item.badgeCounter}</eui-badge></div>)}

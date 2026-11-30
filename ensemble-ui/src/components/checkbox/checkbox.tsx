@@ -70,7 +70,7 @@ export class EUICheckbox {
         return (
             <Host>
                 <label
-                    style={this.styleValue ? parseStyleString(this.styleValue) : undefined}
+                    style={parseStyleString(this.styleValue)}
                     tabindex={0}
                     class={{
                         chk: true,

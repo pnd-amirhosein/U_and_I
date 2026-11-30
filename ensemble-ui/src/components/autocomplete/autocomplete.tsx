@@ -1,5 +1,6 @@
 import { Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
+import { isEventInside } from 'packages/core/utils/helpers/events';
 import { computePosition, autoUpdate, offset, flip, shift } from '@floating-ui/dom';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
@@ -177,7 +178,7 @@ export class EUIAutoComplete {
 
   @Listen('document:click', { capture: true })
   handleOutsideClick(ev: Event) {
-    if (!this.hostEl.contains(ev.target as Node)) {
+    if (!isEventInside(ev, this.hostEl, this.dropdownEl)) {
       this.cleanupDropdown();
     }
   }
@@ -193,7 +194,7 @@ export class EUIAutoComplete {
 
     return (
       <div class="auto-complete"
-        style={this.styleValue ? parseStyleString(this.styleValue) : undefined}
+        style={parseStyleString(this.styleValue)}
       >
         <eui-input
           value={this.value}

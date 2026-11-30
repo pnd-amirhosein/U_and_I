@@ -1,6 +1,7 @@
 import { Component, Prop, h, Host, Element, Watch, State, Event, EventEmitter } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
+import { classNames } from 'packages/core/utils/helpers/classNames';
 
 @Component({
     tag: 'eui-paginator',
@@ -93,14 +94,14 @@ export class EUIPaginator {
             <Host>
                 {this.paginatorFormat && (
                     <div
-                        style={this.styleValue ? parseStyleString(this.styleValue) : undefined}
+                        style={parseStyleString(this.styleValue)}
                         {...attrs} {...this.nativeAttrs}
                         class={{
                             pg: true,
                             [`pg--disabled`]: this.disabled == true
                         }}
                     >
-                        <div class={`item previous-button ${+this.defaultCurrentPage == 1 ? "disable" : ""}`} onClick={() => { this.previous(+this.defaultCurrentPage) }}>
+                        <div class={classNames("item previous-button", +this.defaultCurrentPage == 1 && "disable")} onClick={() => { this.previous(+this.defaultCurrentPage) }}>
                             <eui-icon name="chevron-left" type="mini" />
                         </div>
 
@@ -115,7 +116,7 @@ export class EUIPaginator {
                             </div>
                         ))}
 
-                        <div class={`item next-button ${+this.defaultCurrentPage == this.totalPages ? "disable" : ""}`} onClick={() => { this.next(+this.defaultCurrentPage) }}>
+                        <div class={classNames("item next-button", +this.defaultCurrentPage == this.totalPages && "disable")} onClick={() => { this.next(+this.defaultCurrentPage) }}>
                             <eui-icon name="chevron-right" type="mini" />
                         </div>
                     </div>
