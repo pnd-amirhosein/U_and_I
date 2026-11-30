@@ -1,3 +1,4 @@
+import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import { Component, h, State, Element, Listen, Prop, EventEmitter, Event, Watch } from '@stencil/core';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
@@ -17,6 +18,24 @@ export class EUIDatepicker {
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Prevent user interaction. */
+    @Prop() disabled: boolean = false;
+    /** Allow reading without user modification. */
+    @Prop() readonly: boolean = false;
+    /** Pending work; does not lock the control. */
+    @Prop() loading: boolean = false;
+
+    private get interactionDisabled() {
+        return this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
+    }
+
+    private get interactionReadonly() {
+        return this.readonly || nativeFlag(this.nativeAttrs, 'readonly');
+    }
+
+    private get interactionLocked() {
+        return this.interactionDisabled || this.interactionReadonly;
+    }
     @Prop({ attribute: "displayField" }) displayField?: string;
     @Prop() placeholder: string = '';
     @Prop() suggestions: any[] = [];
@@ -36,7 +55,6 @@ export class EUIDatepicker {
     @State() currentDate: Date = new Date();
     @State() private dateCleared = false;
     @State() currentViewMode: DatepickerViewEnum = DatepickerViewEnum.day;
-    @State() loading: boolean = false;
     @State() currentDecade: [number, number] = [1900, 1909]
     @State() currentMonth?: number
     @State() currentYear?: number
@@ -59,6 +77,7 @@ export class EUIDatepicker {
 
     // make openCloseDatepicker an arrow so `this` is preserved
     private openCloseDatepicker = (forceClose?: boolean) => {
+        if (this.interactionLocked && !forceClose) return;
         if (forceClose) this.isOpen = true;
         if (!this.isOpen) {
             this.suggestions = [];
@@ -72,6 +91,7 @@ export class EUIDatepicker {
 
     }
     private clear() {
+        if (this.interactionLocked) return;
         const changed = !this.dateCleared;
         if (!this.controlled) this.dateCleared = true;
         if (this.managedSelection) this.syncInputDisplay();
@@ -83,6 +103,7 @@ export class EUIDatepicker {
     }
 
     private renderDatepicker() {
+        if (this.interactionLocked) return;
 
         const popup = this.hostEl.querySelector<HTMLElement>('.date-context-menu');
         const trigger = this.hostEl.querySelector<HTMLElement>('eui-input input');
@@ -119,6 +140,16 @@ export class EUIDatepicker {
         this.datepickerEl = null;
         this.popupParent = null;
         this.popupNextSibling = null;
+    }
+
+    @Watch('disabled')
+    @Watch('readonly')
+    @Watch('nativeAttrs')
+    protected interactionChanged() {
+        if (!this.interactionLocked) return;
+        this.cleanupDatepicker();
+        this.suggestions = [];
+        this.syncInputDisplay();
     }
 
     disconnectedCallback() {
@@ -185,6 +216,7 @@ export class EUIDatepicker {
     }
 
     changeDay = (e: CustomEvent<Date>) => {
+        if (this.interactionLocked) return;
         if (!(e.detail instanceof Date) || !Number.isFinite(e.detail.getTime())) return;
         const next = this.managedSelection
             ? new Date(e.detail.getFullYear(), e.detail.getMonth(), e.detail.getDate())
@@ -207,42 +239,53 @@ export class EUIDatepicker {
         if (changed) this.valueChange?.emit(notification);
     }
     changeMonth = (e: CustomEvent<Date>) => {
+        if (this.interactionLocked) return;
         this.currentMonth = e.detail.getMonth() ?? this.currentDate.getMonth()
         this.changeViewToDay()
     }
     changeYear = (e: CustomEvent<Date>) => {
+        if (this.interactionLocked) return;
         this.currentYear = e.detail.getFullYear() ?? this.currentDate.getFullYear()
         this.changeViewToMonth()
     }
 
     changeViewToDay = () => {
+        if (this.interactionLocked) return;
         this.currentViewMode = DatepickerViewEnum.day;
     }
     changeViewToMonth = () => {
+        if (this.interactionLocked) return;
         this.currentViewMode = DatepickerViewEnum.month;
     }
     changeViewToYear = () => {
+        if (this.interactionLocked) return;
         this.currentViewMode = DatepickerViewEnum.year;
     }
 
     nextDecade = () => {
+        if (this.interactionLocked) return;
         this.currentDecade = [this.currentDecade[0] + 10, this.currentDecade[1] + 10];
     }
     previousDecade = () => {
+        if (this.interactionLocked) return;
         this.currentDecade = [this.currentDecade[0] - 10, this.currentDecade[1] - 10];
     }
 
     nextMonth = () => {
+        if (this.interactionLocked) return;
         this.currentMonth = (this.currentMonth ?? this.currentDate.getMonth()) + 1;
     }
     previousMonth = () => {
+        if (this.interactionLocked) return;
         this.currentMonth = (this.currentMonth ?? this.currentDate.getMonth()) - 1;
     }
 
     nextYear = () => {
+        if (this.interactionLocked) return;
         this.currentYear = (this.currentYear ?? this.currentDate.getFullYear()) + 1;
     }
     previousYear = () => {
+        if (this.interactionLocked) return;
         this.currentYear = (this.currentYear ?? this.currentDate.getFullYear()) - 1;
     }
 
@@ -250,6 +293,7 @@ export class EUIDatepicker {
 
         // Grab all native attributes except props we handle
         const attrs = getNativeAttributes(this.hostEl.attributes, [
+            'disabled', 'readonly', 'loading',
             'displayField',
             'placeholder',
             'suggestions',
@@ -262,6 +306,8 @@ export class EUIDatepicker {
 
         return (
             <div class="eui--datepicker"
+                data-eui-disabled={this.interactionDisabled ? "true" : undefined}
+                data-eui-readonly={this.interactionReadonly ? "true" : undefined}
                 style={parseStyleString(this.styleValue)}
             >
                 <span class="date-context-menu">{
@@ -357,7 +403,8 @@ export class EUIDatepicker {
                     onInput={() => { if (this.managedSelection) this.syncInputDisplay(); }}
                     onBlur={() => this.handleBlur()}
                     noClearButton={this.noClearButton}
-                    {...attrs} {...this.nativeAttrs} {...internalValueChangeListener}
+                    {...attrs} {...withoutInteractionFlags(this.nativeAttrs)} {...internalValueChangeListener}
+                    {...{ disabled: this.interactionDisabled, readonly: this.interactionReadonly, loading: this.loading }}
                 >
                     <span class="icon-end" slot="icon-end">
                         <eui-icon

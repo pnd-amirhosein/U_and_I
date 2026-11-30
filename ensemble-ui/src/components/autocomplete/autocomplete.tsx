@@ -1,3 +1,4 @@
+import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import { Watch, Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { readField } from 'packages/core/utils/helpers/deep';
@@ -20,6 +21,24 @@ export class EUIAutoComplete {
   @Prop({ attribute: "displayField" }) displayField?: string;
   @Prop({ attribute: "styleValue" }) styleValue?: string;
   @Prop() nativeAttrs?: Record<string, any>;
+  /** Prevent user interaction. */
+  @Prop() disabled: boolean = false;
+  /** Allow reading without user modification. */
+  @Prop() readonly: boolean = false;
+  /** Pending work; does not lock editable text/search controls. */
+  @Prop() loading: boolean = false;
+
+  private get interactionDisabled() {
+    return this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
+  }
+
+  private get interactionReadonly() {
+    return this.readonly || nativeFlag(this.nativeAttrs, 'readonly');
+  }
+
+  private get interactionLocked() {
+    return this.interactionDisabled || this.interactionReadonly;
+  }
   /** Selected item; null clears. Set as a DOM property. */
   @Prop() value?: unknown;
   /** Initial uncontrolled selection. */
@@ -32,7 +51,7 @@ export class EUIAutoComplete {
   @Event({ bubbles: true, composed: true, cancelable: false })
   valueChange?: EventEmitter<unknown>;
 
-  @State() loading: boolean = false;
+  @State() fetching: boolean = false;
   @State() query: string = '';
   private selectedItem: unknown = null;
   @State() suggestions: unknown[] = [];
@@ -50,6 +69,7 @@ export class EUIAutoComplete {
   }
 
   private async onInput(e: Event) {
+      if (this.interactionLocked) return;
     if (!this.hostEl.isConnected) return;
     const value = readInputValue(e);
     if (value === undefined) return;
@@ -62,20 +82,20 @@ export class EUIAutoComplete {
       return;
     }
 
-    this.loading = true;
+    this.fetching = true;
     this.suggestions = [];
 
     try {
       const results = await this.fetchSuggestions(this.query);
-      if (signal.aborted || !this.hostEl.isConnected) return;
+      if (signal.aborted || this.interactionLocked || !this.hostEl.isConnected) return;
       this.suggestions = Array.isArray(results) ? results : [];
     } catch (error) {
-      if (signal.aborted || !this.hostEl.isConnected) return;
+      if (signal.aborted || this.interactionLocked || !this.hostEl.isConnected) return;
       console.error('Error fetching suggestions:', error);
       this.suggestions = [];
     } finally {
-      if (!signal.aborted && this.hostEl.isConnected) {
-        this.loading = false;
+      if (!signal.aborted && !this.interactionLocked && this.hostEl.isConnected) {
+        this.fetching = false;
         if (this.suggestions.length > 0) this.renderDropdown();
         else this.cleanupDropdown();
       }
@@ -109,6 +129,7 @@ export class EUIAutoComplete {
   }
 
   private renderDropdown() {
+      if (this.interactionLocked) return;
     if (!this.dropdownEl) {
       this.dropdownEl = document.createElement('ul');
       this.dropdownEl.className = 'suggestion-list';
@@ -148,6 +169,7 @@ export class EUIAutoComplete {
 
 
   private selectItem(item: unknown) {
+      if (this.interactionLocked) return;
     const next = item ?? null;
     const changed = !Object.is(this.selectedItem, next);
     if (!this.controlled) this.syncSelection(next);
@@ -161,12 +183,22 @@ export class EUIAutoComplete {
   private cleanupDropdown() {
     this.requestScope.clear();
     this.positionScope.clear();
-    this.loading = false;
+    this.fetching = false;
     this.dropdownClicked = false;
     if (this.dropdownEl) {
       this.dropdownEl.remove()
       this.dropdownEl = null;
     }
+  }
+
+  @Watch('disabled')
+  @Watch('readonly')
+  @Watch('nativeAttrs')
+  protected interactionChanged() {
+      if (!this.interactionLocked) return;
+      this.cleanupDropdown();
+      this.suggestions = [];
+      if (this.managedSelection) this.syncSelection(this.selectedItem);
   }
 
   disconnectedCallback() {
@@ -194,6 +226,7 @@ export class EUIAutoComplete {
 
   @Listen('clear')
   handleClear() {
+      if (this.interactionLocked) return;
     const changed = this.selectedItem !== null;
     this.syncSelection(this.controlled ? this.value : null);
     this.suggestions = [];
@@ -204,6 +237,7 @@ export class EUIAutoComplete {
   render() {
 
     const attrs = getNativeAttributes(this.hostEl.attributes, [
+      'disabled', 'readonly', 'loading',
       'placeholder',
       'fetchSuggestions',
       'displayField',
@@ -213,6 +247,8 @@ export class EUIAutoComplete {
 
     return (
       <div class="auto-complete"
+        data-eui-disabled={this.interactionDisabled ? "true" : undefined}
+        data-eui-readonly={this.interactionReadonly ? "true" : undefined}
         style={parseStyleString(this.styleValue)}
       >
         <eui-input
@@ -220,18 +256,10 @@ export class EUIAutoComplete {
           placeholder={this.placeholder}
           onInput={e => this.onInput(e)}
           onBlur={() => this.handleBlur()}
-          {...attrs} {...this.nativeAttrs} {...internalValueChangeListener}
+          {...attrs} {...withoutInteractionFlags(this.nativeAttrs)} {...internalValueChangeListener}
+          {...{ disabled: this.interactionDisabled, readonly: this.interactionReadonly, loading: this.loading || this.fetching }}
 
         >
-          <span class="icon-end" slot='icon-end'>
-            {this.loading && (
-              <eui-icon
-                name="third-spinner"
-                type="mini"
-                class="rotate"
-              ></eui-icon>
-            )}
-          </span>
         </eui-input>
       </div>
     );

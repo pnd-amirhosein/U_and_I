@@ -14,6 +14,7 @@
 | `defaultValue` | `default-value` | Initial value for self-managed controls.                                                        | `number \| undefined`                         | `undefined` |
 | `disabled`     | `disabled`      |                                                                                                 | `boolean`                                     | `false`     |
 | `nativeAttrs`  | --              |                                                                                                 | `any \| string \| undefined`                  | `undefined` |
+| `readonly`     | `readonly`      | Allow reading without user modification.                                                        | `boolean`                                     | `false`     |
 | `selectedTab`  | `selectedtab`   | <span style="color:red">**[DEPRECATED]**</span> Use value for the selected tab index.<br/><br/> | `number`                                      | `0`         |
 | `styleValue`   | `stylevalue`    |                                                                                                 | `string \| undefined`                         | `undefined` |
 | `value`        | `value`         | Zero-based selected tab index. Uses legacy mutable behavior in v0.0.18.                         | `number \| undefined`                         | `undefined` |

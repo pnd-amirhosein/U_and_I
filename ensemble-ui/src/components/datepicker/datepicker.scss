@@ -127,3 +127,6 @@
         color: var(--color-neutral-50);
     }
 }
+
+eui-datepicker .eui--datepicker[data-eui-disabled="true"] .menu-opener { cursor: not-allowed; }
+eui-datepicker .eui--datepicker[data-eui-readonly="true"] .menu-opener { cursor: default; }

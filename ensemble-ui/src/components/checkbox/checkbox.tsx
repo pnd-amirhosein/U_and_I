@@ -1,3 +1,4 @@
+import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ValueMode } from 'packages/core/utils/helpers/types';
 import type { ComponentSize, CheckboxValue } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element, State, EventEmitter, Event, Watch } from '@stencil/core';
@@ -14,6 +15,22 @@ export class EUICheckbox {
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Prevent user interaction. */
+    @Prop() disabled: boolean = false;
+    /** Allow reading without user modification. */
+    @Prop() readonly: boolean = false;
+
+    private get interactionDisabled() {
+        return this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
+    }
+
+    private get interactionReadonly() {
+        return this.readonly || nativeFlag(this.nativeAttrs, 'readonly');
+    }
+
+    private get interactionLocked() {
+        return this.interactionDisabled || this.interactionReadonly;
+    }
     @Prop({ mutable: true }) value: CheckboxValue = 'null';
     /** Explicit value ownership; fixed at initialization. */
     @Prop() valueMode?: ValueMode;
@@ -47,6 +64,7 @@ export class EUICheckbox {
 
     /** Cycle to next state on click */
     private toggle = () => {
+        if (this.interactionLocked) return;
         const currentIndex = this.states.indexOf(this.value);
         const nextIndex = (currentIndex + 1) % this.states.length;
         const next = this.states[nextIndex];
@@ -70,7 +88,7 @@ export class EUICheckbox {
 
     render() {
         // Grab all native attributes except props we handle
-        const attrs = getNativeAttributes(this.hostEl.attributes, ['mutable', 'states', 'size', 'mode', 'valueMode', 'defaultValue']);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['disabled', 'readonly', 'mutable', 'states', 'size', 'mode', 'valueMode', 'defaultValue']);
 
         // Map our value to proper aria-checked
         const ariaChecked =
@@ -82,7 +100,9 @@ export class EUICheckbox {
             <Host>
                 <label
                     style={parseStyleString(this.styleValue)}
-                    tabindex={0}
+                    tabindex={this.interactionDisabled ? -1 : 0}
+                    aria-disabled={this.interactionDisabled ? "true" : undefined}
+                    aria-readonly={this.interactionReadonly ? "true" : undefined}
                     class={{
                         chk: true,
                         [`chk--${this.size}`]: true,
@@ -101,9 +121,14 @@ export class EUICheckbox {
                     <input
                         type="checkbox"
                         checked={this.value === 'true'}
-                        {...attrs} {...this.nativeAttrs}
+                        {...attrs} {...withoutInteractionFlags(this.nativeAttrs)}
+                        disabled={this.interactionDisabled}
                         aria-checked={ariaChecked}
                         onClick={event => {
+                            if (this.interactionLocked) {
+                                event.preventDefault();
+                                return;
+                            }
                             this.toggle();
                             if (this.controlled) {
                                 const input = event.currentTarget as HTMLInputElement;

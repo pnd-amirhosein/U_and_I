@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.0.22
+
+### EUI-3.05 · Angular showcase compatibility hotfix
+
+- Bind the new boolean `disabled` property with Angular property binding in both Angular showcases (Button and native Web Component Paginator examples). This fixes the reported strict-template type mismatch without weakening the core API.
+- Document Angular boolean binding and require a showcase compilation when public property types change. No core behavior, event, dependency or generated wrapper changes.
+
+## 0.0.21
+
+### EUI-3.05 · Interaction states
+
+- Standardize additive `disabled`, `readonly` and applicable `loading` properties on 16 interactive components. Preserve existing value ownership and event declarations.
+- Guard clear, step, selection, navigation, password reveal, native activation and drag operations; close detached overlays and invalidate obsolete Autocomplete results when locked.
+- Keep readonly text and hidden Chips selections readable and allow readonly Color Picker copying. Loading text/search controls stay editable; loading Button blocks repeat activation.
+- Add 19 permanent interaction-state tests and document native attribute precedence, compatibility and remaining accessibility work. No dependency changes.
+
 ## 0.0.20
 
 ### EUI-3.04 · Controlled and uncontrolled values

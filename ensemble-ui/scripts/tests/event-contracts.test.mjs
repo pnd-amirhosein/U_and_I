@@ -66,7 +66,7 @@ test('autocomplete: clear invalidates a pending request and clears query without
     await pending;
     assert.deepEqual(control.suggestions, []);
     assert.equal(control.query, '');
-    assert.equal(control.loading, false);
+    assert.equal(control.fetching, false);
     assert.deepEqual(values, ['selected', null]);
 });
 

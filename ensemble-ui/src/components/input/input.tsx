@@ -1,3 +1,4 @@
+import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ValueMode } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element, State, Watch, EventEmitter, Event } from '@stencil/core';
 import { stepNumericValue, toText } from 'packages/core/utils/helpers/values';
@@ -36,6 +37,24 @@ export class EUIInput {
   @Prop({ attribute: "showClear" }) showClear?: boolean = true;
   @Prop({ attribute: "styleValue" }) styleValue?: string;
   @Prop() nativeAttrs?: Record<string, any>;
+  /** Prevent user interaction. */
+  @Prop() disabled: boolean = false;
+  /** Allow reading without user modification. */
+  @Prop() readonly: boolean = false;
+  /** Pending work; does not lock editable text/search controls. */
+  @Prop() loading: boolean = false;
+
+  private get interactionDisabled() {
+    return this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
+  }
+
+  private get interactionReadonly() {
+    return this.readonly || nativeFlag(this.nativeAttrs, 'readonly');
+  }
+
+  private get interactionLocked() {
+    return this.interactionDisabled || this.interactionReadonly;
+  }
   @Prop({ attribute: "noClearButton" }) noClearButton: boolean = false;
 
 
@@ -67,6 +86,7 @@ export class EUIInput {
   }
 
   private resetInput = () => {
+    if (this.interactionLocked) return;
     const changed = toText(this.value) !== '';
     if (!this.controlled) this.value = '';
     if (this.inputEl) this.inputEl.value = toText(this.value);
@@ -88,6 +108,11 @@ export class EUIInput {
   private onInput = (e: Event) => {
     const value = readInputValue(e);
     if (value === undefined) return;
+    if (this.interactionLocked) {
+      const target = e.target as HTMLInputElement | HTMLTextAreaElement;
+      target.value = toText(this.value);
+      return;
+    }
     const changed = toText(this.value) !== value;
     if (!this.controlled) {
       this.value = value;
@@ -105,6 +130,7 @@ export class EUIInput {
   };
 
   private stepValue(direction: 1 | -1) {
+    if (this.interactionLocked) return;
     const next = stepNumericValue(this.value, this.step, direction, this.min, this.max);
     if (next === undefined) return;
     const changed = toText(this.value) !== next;
@@ -121,6 +147,7 @@ export class EUIInput {
     const value = toText(this.value);
 
     const attrs = getNativeAttributes(this.hostEl.attributes, [
+      'disabled', 'readonly', 'loading',
       'value', 'valueMode', 'defaultValue',
       'validation',
       'alert',
@@ -144,6 +171,8 @@ export class EUIInput {
       <Host >
         <div class={classNames("input-wrapper", this.compact && "compact", this.hostEl.getAttribute("class"))}
           style={parseStyleString(this.styleValue)}
+          data-eui-disabled={this.interactionDisabled ? "true" : undefined}
+          data-eui-readonly={this.interactionReadonly ? "true" : undefined}
         >
           <span class={classNames("input",
             !this.isValid && this.alert.type == 'danger' && "danger",
@@ -158,16 +187,19 @@ export class EUIInput {
               class={{
                 [`input--${this.mode}`]: this.mode !== 'normal',
               }}
-              onChange={this.change?.emit}
+              onChange={e => { if (!this.interactionLocked) this.change?.emit(e); }}
               onKeyUp={this.keyUp?.emit}
               onKeyDown={this.keyDown?.emit}
               onKeyPress={this.keyPress?.emit}
-              {...attrs} {...this.nativeAttrs}
+              {...attrs} {...withoutInteractionFlags(this.nativeAttrs)}
+              disabled={this.interactionDisabled}
+              readOnly={this.interactionReadonly}
+              {...(this.loading ? { "aria-busy": "true" } : {})}
             />
 
             <span class="icon-bar">
               {/* Clear button */}
-              {value.length !== 0 && this.showClear && !this.noClearButton && (
+              {!this.interactionLocked && value.length !== 0 && this.showClear && !this.noClearButton && (
                 <eui-icon
                   key="x-mark"
                   name='x-mark'
@@ -178,14 +210,14 @@ export class EUIInput {
               )}
 
               {/* Password toggle */}
-              {this.type === "password" && (
+              {!this.interactionDisabled && this.type === "password" && (
                 this.passwordVisible ? (
                   <eui-icon
                     key="eye-slash"
                     name="eye-slash"
                     type="outline"
                     class={"eye-slash"}
-                    onClick={() => (this.passwordVisible = !this.passwordVisible)}
+                    onClick={() => { if (!this.interactionDisabled) this.passwordVisible = !this.passwordVisible; }}
                   ></eui-icon>
                 ) : (
                   <eui-icon
@@ -193,15 +225,16 @@ export class EUIInput {
                     name="eye"
                     type="outline"
                     class={"eye"}
-                    onClick={() => (this.passwordVisible = !this.passwordVisible)}
+                    onClick={() => { if (!this.interactionDisabled) this.passwordVisible = !this.passwordVisible; }}
                   ></eui-icon>
                 )
               )}
 
+              {this.loading && <eui-icon name="third-spinner" type="mini" class="eui-text-loading" aria-hidden="true" />}
               <slot name="icon-end"></slot>
 
               {/* Custom number controls */}
-              {this.type === "number" && (
+              {!this.interactionLocked && this.type === "number" && (
                 <div class="number-controls">
                   <eui-icon
                     key="chevron-up"

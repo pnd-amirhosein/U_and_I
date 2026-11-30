@@ -1,3 +1,4 @@
+import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ValueMode } from 'packages/core/utils/helpers/types';
 import {
     Component,
@@ -30,6 +31,20 @@ export class EUIToggle {
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Allow reading without user modification. */
+    @Prop() readonly: boolean = false;
+
+    private get interactionDisabled() {
+        return this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
+    }
+
+    private get interactionReadonly() {
+        return this.readonly || nativeFlag(this.nativeAttrs, 'readonly');
+    }
+
+    private get interactionLocked() {
+        return this.interactionDisabled || this.interactionReadonly;
+    }
     @Prop() data: ToggleItem[] = [];
     @Prop({ mutable: true }) value: number = 0;
     /** Explicit value ownership; fixed at initialization. */
@@ -103,7 +118,7 @@ export class EUIToggle {
 
     private select(index: number) {
 
-        if (this.disabled) return;
+        if (this.interactionLocked) return;
         if (!this.data[index] || this.data[index].disabled) return;
 
         const changed = this.value !== index;
@@ -126,18 +141,20 @@ export class EUIToggle {
 
     render() {
 
-        const attrs = getNativeAttributes(this.hostEl.attributes, ['data', 'value', 'valueMode', 'defaultValue', 'disabled', 'valueChange']);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['disabled', 'readonly', 'data', 'value', 'valueMode', 'defaultValue', 'valueChange']);
 
         return (
 
             <Host>
 
                 <div
-                    {...attrs} {...this.nativeAttrs}
+                    {...attrs} {...withoutInteractionFlags(this.nativeAttrs)}
+                    data-eui-disabled={this.interactionDisabled ? "true" : undefined}
+                    data-eui-readonly={this.interactionReadonly ? "true" : undefined}
                     style={parseStyleString(this.styleValue)}
                     class={{
                         "tgl": true,
-                        "tgl--disabled": this.disabled
+                        "tgl--disabled": this.interactionDisabled
                     }}
                 >
 

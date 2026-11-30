@@ -1,3 +1,4 @@
+import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ValueMode } from 'packages/core/utils/helpers/types';
 import type { Orientation } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element, State, Event, EventEmitter } from '@stencil/core';
@@ -16,6 +17,22 @@ export class EUIStepper {
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Prevent user interaction. */
+    @Prop() disabled: boolean = false;
+    /** Allow reading without user modification. */
+    @Prop() readonly: boolean = false;
+
+    private get interactionDisabled() {
+        return this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
+    }
+
+    private get interactionReadonly() {
+        return this.readonly || nativeFlag(this.nativeAttrs, 'readonly');
+    }
+
+    private get interactionLocked() {
+        return this.interactionDisabled || this.interactionReadonly;
+    }
     @Prop() orientation: Orientation = "horizontal";
     @Prop() steps: string[] = [];
     /** @deprecated Use value for the zero-based current step. */
@@ -54,6 +71,7 @@ export class EUIStepper {
         }
 
         const attrs = getNativeAttributes(this.hostEl.attributes, [
+            'disabled', 'readonly',
             'orientation',
             'steps',
             'currentStep',
@@ -66,7 +84,9 @@ export class EUIStepper {
             <Host>
                 <div
                     style={parseStyleString(this.styleValue)}
-                    {...attrs} {...this.nativeAttrs}
+                    {...attrs} {...withoutInteractionFlags(this.nativeAttrs)}
+                    data-eui-disabled={this.interactionDisabled ? "true" : undefined}
+                    data-eui-readonly={this.interactionReadonly ? "true" : undefined}
                     class={{
                         stp: true,
                         [`stp--${this.orientation}`]: true,
@@ -87,6 +107,7 @@ export class EUIStepper {
                                 </span>
                                 <span class="bottom-wrapper">
                                     <span class="bottom" onClick={() => {
+                                        if (this.interactionLocked) return;
                                         if (this.selfManaged) this.localValue = i;
                                         this.stepSelect.emit(i);
                                         if (i !== currentStep) this.valueChange?.emit(i);

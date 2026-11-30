@@ -81,6 +81,8 @@ See [v0.0.19 event migration](API-MIGRATION-0.0.19.md) for event contracts and [
 - `loading` signals pending work, with documented interaction policy. For asynchronous search, keep typing available and disregard obsolete results; a pending submit may block repeated activation. Do not assume loading always equals disabled.
 - Use real semantic attributes and accessible names; define focus treatment and ARIA by component. Full form participation, labels, keyboard behavior and WCAG evaluation are Phase 6 work, not claimed by adding flags.
 
+See [v0.0.21 interaction state migration](API-MIGRATION-0.0.21.md) for the implemented component matrix and precedence rules. A true canonical or legacy native lock cannot be overridden by a false value in the other channel. State changes never constitute domain value changes.
+
 ## 6. Validation (EUI-3.06)
 
 Retain current `Validation` rules (`required`, `minLength`, `maxLength`, `pattern`, synchronous `custom`) and `Alert` API during migration. `validateText()` is the common evaluation path for text controls. Define a typed result separating validity from an optional error message; internal validation must not overwrite consumer-owned configuration. Validate on documented triggers (proposed input/clear/step/external value updates with separate display policy); don't emit value events solely because validation changes. Keep error text separate from the domain value. Later align externally supplied invalid state, native constraints and form adapters; async validation is not part of this proposal.

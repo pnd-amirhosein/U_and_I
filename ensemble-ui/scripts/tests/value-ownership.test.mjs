@@ -304,7 +304,7 @@ test('autocomplete: external controlled selection invalidates obsolete async res
     await pending;
     assert.deepEqual(control.suggestions, []);
     assert.equal(control.query, 'external');
-    assert.equal(control.loading, false);
+    assert.equal(control.fetching, false);
     assert.deepEqual(values, []);
 });
 

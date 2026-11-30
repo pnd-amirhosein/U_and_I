@@ -58,3 +58,9 @@ Canonical `valueChange` events carry domain values. Existing events remain uncha
 ## Value ownership (EUI-3.04)
 
 See [v0.0.20 value ownership migration](docs/API-MIGRATION-0.0.20.md). Existing mutable controls retain legacy behavior unless `valueMode="controlled"` is selected at initial load. Newly introduced selection props infer ownership from the initial `value` (including null or an empty array). One-time defaults are `defaultValue`, except Dropdown and Datepicker use `defaultSelection` to preserve their legacy string props. Keep query and draft state separate from committed values; external writes are silent. Tests use actual handwritten component methods with lightweight fixtures, not compiled custom elements.
+
+### Interaction states (v0.0.21)
+
+See [v0.0.21 interaction state migration](docs/API-MIGRATION-0.0.21.md). Disabled controls block activation and clear/step/selection actions; readonly controls preserve inspection without modifications. Loading Button blocks repeat submission, while text/search controls remain editable. Locking overlays or Slider disposes active resources. Programmatic value updates and existing event payloads remain supported.
+
+For Angular showcases, bind boolean properties with `[disabled]="true"` (or a boolean expression), not `disabled="true"`. After public API changes, build the library and compile both Angular showcases (`npm run build` in each sibling application) with strict template checking; a successful library build alone is insufficient.

@@ -1,3 +1,4 @@
+import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import { Watch, Component, h, Element, Event, EventEmitter, State, Prop } from "@stencil/core";
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
@@ -21,6 +22,22 @@ export class EUIColorPicker {
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Prevent user interaction. */
+    @Prop() disabled: boolean = false;
+    /** Allow reading without user modification. */
+    @Prop() readonly: boolean = false;
+
+    private get interactionDisabled() {
+        return this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
+    }
+
+    private get interactionReadonly() {
+        return this.readonly || nativeFlag(this.nativeAttrs, 'readonly');
+    }
+
+    private get interactionLocked() {
+        return this.interactionDisabled || this.interactionReadonly;
+    }
     @Prop() value?: string;
     @Prop() defaultValue?: string;
     private controlled = false;
@@ -69,6 +86,7 @@ export class EUIColorPicker {
     }
 
     private confirmColor = () => {
+        if (this.interactionLocked) return;
         const next = this.hex;
         const changed = this.previousHex !== next;
         this.changed.emit(this.hex);
@@ -94,6 +112,7 @@ export class EUIColorPicker {
     };
 
     private async copyToClipboard() {
+        if (this.interactionDisabled) return;
         if (!this.hostEl.isConnected) return;
         const signal = this.copyScope.reset();
         this.copyClicked = true;
@@ -107,6 +126,7 @@ export class EUIColorPicker {
     }
 
     private showPopup() {
+        if (this.interactionLocked) return;
         if (!this.hostEl.isConnected) return;
         const trigger = this.hostEl.querySelector<HTMLElement>(".clp");
         if (!trigger) return;
@@ -172,11 +192,13 @@ export class EUIColorPicker {
     }
 
     private handleColorPick = (ev: MouseEvent) => {
+        if (this.interactionLocked) return;
         if (!this.colorAreaEl) return;
 
         const rect = this.colorAreaEl.getBoundingClientRect();
 
         const move = (e: MouseEvent) => {
+            if (this.interactionLocked) return;
             let x = e.clientX - rect.left;
             let y = e.clientY - rect.top;
             x = Math.max(0, Math.min(x, rect.width));
@@ -198,11 +220,13 @@ export class EUIColorPicker {
     };
 
     private handleHuePick = (ev: MouseEvent) => {
+        if (this.interactionLocked) return;
         if (!this.hueEl) return;
 
         const rect = this.hueEl.getBoundingClientRect();
 
         const move = (e: MouseEvent) => {
+            if (this.interactionLocked) return;
             let x = e.clientX - rect.left;
 
             x = Math.max(0, Math.min(x, rect.width));
@@ -224,6 +248,7 @@ export class EUIColorPicker {
     };
 
     private handleHexInput = (e: Event) => {
+        if (this.interactionLocked) return;
         const value = (e.target as HTMLInputElement).value;
 
         if (!this.isValidHex(value)) return;
@@ -355,6 +380,20 @@ export class EUIColorPicker {
         this.hidePopup();
     }
 
+    @Watch('disabled')
+    @Watch('readonly')
+    @Watch('nativeAttrs')
+    protected interactionChanged() {
+        if (this.interactionLocked) {
+            this.hex = this.previousHex;
+            this.hidePopup();
+        }
+        if (this.interactionDisabled) {
+            this.copyScope.clear();
+            this.copyClicked = false;
+        }
+    }
+
     disconnectedCallback() {
         this.documentScope.clear();
         this.copyScope.clear();
@@ -364,12 +403,14 @@ export class EUIColorPicker {
 
     render() {
 
-        const attrs = getNativeAttributes(this.hostEl.attributes, ['changed', 'mode', 'value', 'defaultValue', 'valueChange']);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['disabled', 'readonly', 'changed', 'mode', 'value', 'defaultValue', 'valueChange']);
 
         return (
             <span
                 {...attrs}
-                {...this.nativeAttrs}
+                {...withoutInteractionFlags(this.nativeAttrs)}
+                data-eui-disabled={this.interactionDisabled ? "true" : undefined}
+                data-eui-readonly={this.interactionReadonly ? "true" : undefined}
                 style={parseStyleString(this.styleValue)}
                 class={{
                     clp: true,

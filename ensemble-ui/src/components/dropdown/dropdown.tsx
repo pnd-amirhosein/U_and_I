@@ -1,3 +1,4 @@
+import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import { Component, h, State, Element, Listen, Prop, EventEmitter, Event, Watch } from '@stencil/core';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { formatSelectionLabel, toText } from 'packages/core/utils/helpers/values';
@@ -17,6 +18,24 @@ export class EUIDropdown {
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Prevent user interaction. */
+    @Prop() disabled: boolean = false;
+    /** Allow reading without user modification. */
+    @Prop() readonly: boolean = false;
+    /** Pending work; does not lock editable text/search controls. */
+    @Prop() loading: boolean = false;
+
+    private get interactionDisabled() {
+        return this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
+    }
+
+    private get interactionReadonly() {
+        return this.readonly || nativeFlag(this.nativeAttrs, 'readonly');
+    }
+
+    private get interactionLocked() {
+        return this.interactionDisabled || this.interactionReadonly;
+    }
     /** Selected item; null clears. Set as a DOM property. */
     @Prop() value?: unknown;
     /** Initial uncontrolled selection. */
@@ -36,7 +55,7 @@ export class EUIDropdown {
     @Event({ bubbles: true, composed: true, cancelable: false })
     valueChange?: EventEmitter<unknown>;
 
-    @State() loading: boolean = false;
+    @State() fetching: boolean = false;
     @State() query: string = '';
     private selectedItem: unknown = null;
 
@@ -55,6 +74,7 @@ export class EUIDropdown {
 
     // make openCloseDropdown an arrow so `this` is preserved
     private openCloseDropdown = (forceClose?: boolean) => {
+        if (this.interactionLocked && !forceClose) return;
         if (forceClose) this.isOpen = true;
         if (!this.isOpen) {
             this.suggestions = Array.isArray(this.data) ? this.data : [];
@@ -71,6 +91,7 @@ export class EUIDropdown {
 
     }
     private clear() {
+        if (this.interactionLocked) return;
         const changed = this.selectedItem !== null;
         this.syncSelection(this.controlled ? this.value : null);
         this.suggestions = [];
@@ -81,11 +102,12 @@ export class EUIDropdown {
     }
 
     private async onInput(e: Event) {
+        if (this.interactionLocked) return;
         const value = readInputValue(e);
         if (value === undefined) return;
         this.query = value;
         this.suggestions = [];
-        this.loading = true;
+        this.fetching = true;
 
         try {
             const field = this.displayField;
@@ -98,7 +120,7 @@ export class EUIDropdown {
             console.error('Error fetching suggestions:', error);
             this.suggestions = [];
         } finally {
-            this.loading = false;
+            this.fetching = false;
             if (this.suggestions.length > 0) {
                 this.renderDropdown();
             } else {
@@ -133,6 +155,7 @@ export class EUIDropdown {
     }
 
     private renderDropdown() {
+        if (this.interactionLocked) return;
         if (!this.hostEl.isConnected) return;
         if (!this.dropdownEl) {
             this.dropdownEl = document.createElement('ul');
@@ -184,6 +207,7 @@ export class EUIDropdown {
     }
 
     private selectItem(item: unknown) {
+        if (this.interactionLocked) return;
         const next = item ?? null;
         const changed = !Object.is(this.selectedItem, next);
         if (!this.controlled) this.syncSelection(next);
@@ -202,6 +226,16 @@ export class EUIDropdown {
             this.dropdownEl.remove()
             this.dropdownEl = null;
         }
+    }
+
+    @Watch('disabled')
+    @Watch('readonly')
+    @Watch('nativeAttrs')
+    protected interactionChanged() {
+        if (!this.interactionLocked) return;
+        this.cleanupDropdown();
+        this.suggestions = [];
+        if (this.managedSelection) this.syncSelection(this.selectedItem);
     }
 
     disconnectedCallback() {
@@ -243,6 +277,7 @@ export class EUIDropdown {
 
         // Grab all native attributes except props we handle
         const attrs = getNativeAttributes(this.hostEl.attributes, [
+            'disabled', 'readonly', 'loading',
             'displayField',
             'placeholder',
             'data',
@@ -255,6 +290,8 @@ export class EUIDropdown {
 
         return (
             <div class="dropdown"
+                data-eui-disabled={this.interactionDisabled ? "true" : undefined}
+                data-eui-readonly={this.interactionReadonly ? "true" : undefined}
                 style={parseStyleString(this.styleValue)}
             >
                 <eui-input
@@ -264,16 +301,10 @@ export class EUIDropdown {
                     onInput={e => this.onInput(e)}
                     onBlur={() => this.handleBlur()}
                     noClearButton={this.noClearButton}
-                    {...attrs} {...this.nativeAttrs} {...internalValueChangeListener}
+                    {...attrs} {...withoutInteractionFlags(this.nativeAttrs)} {...internalValueChangeListener}
+                    {...{ disabled: this.interactionDisabled, readonly: this.interactionReadonly, loading: this.loading || this.fetching }}
                 >
                     <span class="icon-end" slot="icon-end">
-                        {this.loading && (
-                            <eui-icon
-                                name="third-spinner"
-                                type="mini"
-                                class="rotate"
-                            ></eui-icon>
-                        )}
                         <eui-icon
                             name="chevron-down"
                             type={this.compact ? "micro" : "mini"}

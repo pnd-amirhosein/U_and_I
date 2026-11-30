@@ -115,9 +115,9 @@ import { EuiButton } from "ensemble-ui/angular";
           <span class="divider"></span>
           <span class="flex">
         <h4 class="title">primary - text-button buttons:</h4>
-        <eui-button disabled="true">Small Primary</eui-button>
-        <eui-button disabled="true">Medium Primary</eui-button>
-        <eui-button disabled="true">large Primary</eui-button>
+        <eui-button [disabled]="true">Small Primary</eui-button>
+        <eui-button [disabled]="true">Medium Primary</eui-button>
+        <eui-button [disabled]="true">large Primary</eui-button>
           </span>
 
     </div>

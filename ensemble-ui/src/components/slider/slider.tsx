@@ -1,3 +1,4 @@
+import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ValueMode } from 'packages/core/utils/helpers/types';
 import type { ComponentSize } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element, State, Watch, Event, EventEmitter } from '@stencil/core';
@@ -16,6 +17,22 @@ export class EUISlider {
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Prevent user interaction. */
+    @Prop() disabled: boolean = false;
+    /** Allow reading without user modification. */
+    @Prop() readonly: boolean = false;
+
+    private get interactionDisabled() {
+        return this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
+    }
+
+    private get interactionReadonly() {
+        return this.readonly || nativeFlag(this.nativeAttrs, 'readonly');
+    }
+
+    private get interactionLocked() {
+        return this.interactionDisabled || this.interactionReadonly;
+    }
     @Prop() size: ComponentSize = "md";
     @Prop() value: number = 0;
     /** Explicit value ownership; fixed at initialization. */
@@ -49,6 +66,7 @@ export class EUISlider {
     }
 
     updateValueFromEvent(ev: MouseEvent) {
+        if (this.interactionLocked) return;
         const bar = this.hostEl.querySelector(".sld") as HTMLElement;
         if (!bar) return;
 
@@ -65,7 +83,7 @@ export class EUISlider {
     }
 
     onMouseDown = (ev: MouseEvent) => {
-        if (!this.hostEl.isConnected) return;
+        if (!this.hostEl.isConnected || this.interactionLocked) return;
         const signal = this.dragScope.reset();
         this.dragging = true;
         window.addEventListener("mousemove", this.onMouseMove, { signal });
@@ -83,18 +101,27 @@ export class EUISlider {
         this.dragScope.clear();
     }
 
+    @Watch('disabled')
+    @Watch('readonly')
+    @Watch('nativeAttrs')
+    protected interactionChanged() {
+        if (this.interactionLocked) this.onMouseUp();
+    }
+
     disconnectedCallback() {
         this.onMouseUp();
     }
 
     render() {
-        const attrs = getNativeAttributes(this.hostEl.attributes, ['size', 'value', 'valueMode', 'defaultValue', 'valueChange']);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['disabled', 'readonly', 'size', 'value', 'valueMode', 'defaultValue', 'valueChange']);
 
         return (
             <Host>
                 <div
                     style={parseStyleString(this.styleValue)}
-                    {...attrs} {...this.nativeAttrs}
+                    {...attrs} {...withoutInteractionFlags(this.nativeAttrs)}
+                    data-eui-disabled={this.interactionDisabled ? "true" : undefined}
+                    data-eui-readonly={this.interactionReadonly ? "true" : undefined}
                     class={{
                         sld: true,
                         [`sld--${this.size}`]: true,

@@ -336,3 +336,15 @@ button:disabled {
     color: var(--color-neutral-500);
   }
 }
+
+eui-button .btn > eui-icon.eui-button-loading {
+  width: var(--space-xl);
+  height: var(--space-xl);
+  flex: 0 0 auto;
+  margin-inline-end: var(--space-sm);
+  animation: eui-button-spin 1s linear infinite;
+}
+@keyframes eui-button-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  eui-button .btn > eui-icon.eui-button-loading { animation: none; }
+}

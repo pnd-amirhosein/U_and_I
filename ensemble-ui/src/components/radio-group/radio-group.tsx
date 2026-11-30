@@ -1,3 +1,4 @@
+import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ValueMode } from 'packages/core/utils/helpers/types';
 import type { Orientation } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element, Event, EventEmitter, Watch, Listen } from '@stencil/core';
@@ -14,6 +15,22 @@ export class EUIRadioGroup {
 
   @Prop({ attribute: "styleValue" }) styleValue?: string;
   @Prop() nativeAttrs?: Record<string, any>;
+  /** Prevent user interaction. */
+  @Prop() disabled: boolean = false;
+  /** Allow reading without user modification. */
+  @Prop() readonly: boolean = false;
+
+  private get interactionDisabled() {
+    return this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
+  }
+
+  private get interactionReadonly() {
+    return this.readonly || nativeFlag(this.nativeAttrs, 'readonly');
+  }
+
+  private get interactionLocked() {
+    return this.interactionDisabled || this.interactionReadonly;
+  }
   /** @deprecated Use orientation. */
   @Prop() alignment: Orientation = "horizontal"
   /** Axis of the radio group; overrides alignment when supplied. */
@@ -53,6 +70,14 @@ export class EUIRadioGroup {
   handleRadioSelected(event: CustomEvent<string>) {
     const radio = event.target as HTMLElement | null;
     if (radio?.tagName !== 'EUI-RADIO' || radio.closest('eui-radio-group') !== this.hostEl) return;
+    if (this.interactionLocked) {
+      this.hostEl.querySelectorAll('eui-radio').forEach(child => {
+        if (child.closest('eui-radio-group') !== this.hostEl) return;
+        const input = child.querySelector?.<HTMLInputElement>('input[type="radio"]');
+        if (input) input.checked = child.checked;
+      });
+      return;
+    }
     const next = event.detail;
     const changed = this.effectiveValue() !== next;
     if (!this.controlled) {
@@ -88,13 +113,15 @@ export class EUIRadioGroup {
 
   render() {
 
-    const attrs = getNativeAttributes(this.hostEl.attributes, ['alignment', 'orientation', 'stacked', 'selected', 'value', 'valueMode', 'defaultValue', 'valueChange']);
+    const attrs = getNativeAttributes(this.hostEl.attributes, ['disabled', 'readonly', 'alignment', 'orientation', 'stacked', 'selected', 'value', 'valueMode', 'defaultValue', 'valueChange']);
 
     return (
       <Host>
-        <div
+        <fieldset
           style={parseStyleString(this.styleValue)}
-          {...attrs} {...this.nativeAttrs}
+          {...attrs} {...withoutInteractionFlags(this.nativeAttrs)}
+          disabled={this.interactionDisabled}
+          data-eui-readonly={this.interactionReadonly ? "true" : undefined}
           class={{
             ["rdo--group"]: true,
             [`rdo--${this.orientation ?? this.alignment}`]: true,
@@ -103,7 +130,7 @@ export class EUIRadioGroup {
           }}
         >
           <slot />
-        </div>
+        </fieldset>
       </Host>
     );
   }

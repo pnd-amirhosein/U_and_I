@@ -97,3 +97,14 @@
         }
     }
 }
+
+/* Keep the prior group layout while using native fieldset disabled semantics. */
+fieldset.rdo--group { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+fieldset.rdo--group:disabled { opacity: .6; }
+fieldset.rdo--group:disabled eui-radio,
+fieldset.rdo--group:disabled .rdo label,
+.rdo--disabled label { cursor: not-allowed; }
+.rdo--disabled { opacity: .6; }
+fieldset.rdo--group[data-eui-readonly="true"] eui-radio,
+fieldset.rdo--group[data-eui-readonly="true"] .rdo label,
+.rdo[data-eui-readonly="true"] label { cursor: default; }

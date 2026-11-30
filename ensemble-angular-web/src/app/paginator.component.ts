@@ -14,7 +14,7 @@ import { Component, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
       </span>
       <span class="flex">
         <h4 class="title">Simple Input</h4>
-        <eui-paginator [totalPages]="10" [defaultCurrentPage]="currentPage" disabled=true/>
+        <eui-paginator [totalPages]="10" [defaultCurrentPage]="currentPage" [disabled]="true"/>
       </span>
     </div>
     `

@@ -10,8 +10,10 @@
 | Property       | Attribute       | Description                                        | Type                                                    | Default                                |
 | -------------- | --------------- | -------------------------------------------------- | ------------------------------------------------------- | -------------------------------------- |
 | `defaultValue` | `default-value` | Initial value for self-managed controls.           | `"false" \| "null" \| "partial" \| "true" \| undefined` | `undefined`                            |
+| `disabled`     | `disabled`      | Prevent user interaction.                          | `boolean`                                               | `false`                                |
 | `mode`         | `mode`          |                                                    | `"fill" \| "outline"`                                   | `"fill"`                               |
 | `nativeAttrs`  | --              |                                                    | `any \| string \| undefined`                            | `undefined`                            |
+| `readonly`     | `readonly`      | Allow reading without user modification.           | `boolean`                                               | `false`                                |
 | `size`         | `size`          |                                                    | `"lg" \| "md" \| "sm"`                                  | `"md"`                                 |
 | `states`       | --              |                                                    | `CheckboxValue[]`                                       | `['null', 'false', 'partial', 'true']` |
 | `styleValue`   | `stylevalue`    |                                                    | `string \| undefined`                                   | `undefined`                            |

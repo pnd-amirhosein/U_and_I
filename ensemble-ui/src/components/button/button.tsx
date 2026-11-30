@@ -1,5 +1,6 @@
+import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ComponentSize } from 'packages/core/utils/helpers/types';
-import { Component, Prop, h, Host, Element } from '@stencil/core';
+import { Component, Prop, h, Host, Element, Listen } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
@@ -13,19 +14,36 @@ export class EUIButton {
 
   @Prop({ attribute: "styleValue" }) styleValue?: string;
   @Prop() nativeAttrs?: Record<string, any>;
+  /** Prevent user interaction. */
+  @Prop() disabled: boolean = false;
+  /** Pending action; blocks repeat activation. */
+  @Prop() loading: boolean = false;
+
+  private get interactionDisabled() {
+    return this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
+  }
   @Prop() size: ComponentSize = "md";
   @Prop() variant: 'primary' | 'danger' | 'success' | 'warning' | 'neutral' | 'info' = 'primary';
   @Prop() mode: "normal" | "outline" | "text-button" = "normal";
 
+  @Listen('click', { capture: true })
+  protected preventLockedActivation(event: Event) {
+    if (!this.interactionDisabled && !this.loading) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+
   render() {
 
-    const attrs = getNativeAttributes(this.hostEl.attributes, ['size', 'variant', 'mode']);
+    const attrs = getNativeAttributes(this.hostEl.attributes, ['disabled', 'loading', 'size', 'variant', 'mode']);
 
     return (
       <Host>
         <button
           style={parseStyleString(this.styleValue)}
-          {...attrs} {...this.nativeAttrs}
+          {...attrs} {...withoutInteractionFlags(this.nativeAttrs)}
+          disabled={this.interactionDisabled || this.loading}
+          {...(this.loading ? { "aria-busy": "true" } : {})}
 
           class={{
             btn: true,
@@ -34,6 +52,7 @@ export class EUIButton {
             [`btn--${this.mode}`]: true,
           }}
         >
+          {this.loading && <eui-icon name="third-spinner" type="mini" class="eui-button-loading" aria-hidden="true" />}
           <slot />
         </button>
       </Host>

@@ -1,3 +1,4 @@
+import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ValueMode } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element, Watch, State, Event, EventEmitter } from '@stencil/core';
 import { clampNumber } from 'packages/core/utils/helpers/values';
@@ -15,6 +16,20 @@ export class EUIPaginator {
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Allow reading without user modification. */
+    @Prop() readonly: boolean = false;
+
+    private get interactionDisabled() {
+        return this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
+    }
+
+    private get interactionReadonly() {
+        return this.readonly || nativeFlag(this.nativeAttrs, 'readonly');
+    }
+
+    private get interactionLocked() {
+        return this.interactionDisabled || this.interactionReadonly;
+    }
     /** @deprecated Use value for the current page. */
     @Prop({ attribute: "defaultCurrentPage" }) defaultCurrentPage: number = 1;
     /** One-based current page. Uses legacy mutable behavior in v0.0.18. */
@@ -92,7 +107,7 @@ export class EUIPaginator {
     }
 
     changePage(item: number) {
-        if (this.disabled || !Number.isSafeInteger(item) || item < 1 || item > this.pageCount(this.totalPages)) return;
+        if (this.interactionLocked || !Number.isSafeInteger(item) || item < 1 || item > this.pageCount(this.totalPages)) return;
         const changed = this.pageNumber(this.value ?? this.defaultCurrentPage, this.totalPages) !== item;
         if (!this.controlled) {
             if (this.value !== undefined) this.value = item;
@@ -119,10 +134,10 @@ export class EUIPaginator {
         const total = this.pageCount(this.totalPages);
 
         const attrs = getNativeAttributes(this.hostEl.attributes, [
+            'disabled', 'readonly',
             'defaultCurrentPage',
             'value', 'valueMode', 'defaultValue',
             'totalPages',
-            'disabled',
             'paginatorFormat',
             'valueChange',
         ]);
@@ -132,10 +147,12 @@ export class EUIPaginator {
                 {this.paginatorFormat && (
                     <div
                         style={parseStyleString(this.styleValue)}
-                        {...attrs} {...this.nativeAttrs}
+                        {...attrs} {...withoutInteractionFlags(this.nativeAttrs)}
+                        data-eui-disabled={this.interactionDisabled ? "true" : undefined}
+                        data-eui-readonly={this.interactionReadonly ? "true" : undefined}
                         class={{
                             pg: true,
-                            [`pg--disabled`]: this.disabled == true
+                            [`pg--disabled`]: this.interactionDisabled
                         }}
                     >
                         <div class={classNames("item previous-button", page === 1 && "disable")} onClick={() => { this.previous(page) }}>

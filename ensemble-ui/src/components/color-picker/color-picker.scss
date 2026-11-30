@@ -156,3 +156,7 @@
     }
   }
 }
+
+eui-color-picker .clp[data-eui-disabled="true"] { opacity: .6; }
+eui-color-picker .clp[data-eui-disabled="true"] > * { cursor: not-allowed; }
+eui-color-picker .clp[data-eui-readonly="true"] .preview { cursor: default; }

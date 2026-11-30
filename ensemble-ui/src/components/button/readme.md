@@ -14,13 +14,15 @@ examples:
 
 ## Properties
 
-| Property      | Attribute    | Description | Type                                                                     | Default     |
-| ------------- | ------------ | ----------- | ------------------------------------------------------------------------ | ----------- |
-| `mode`        | `mode`       |             | `"normal" \| "outline" \| "text-button"`                                 | `"normal"`  |
-| `nativeAttrs` | --           |             | `any \| string \| undefined`                                             | `undefined` |
-| `size`        | `size`       |             | `"lg" \| "md" \| "sm"`                                                   | `"md"`      |
-| `styleValue`  | `stylevalue` |             | `string \| undefined`                                                    | `undefined` |
-| `variant`     | `variant`    |             | `"danger" \| "info" \| "neutral" \| "primary" \| "success" \| "warning"` | `'primary'` |
+| Property      | Attribute    | Description                               | Type                                                                     | Default     |
+| ------------- | ------------ | ----------------------------------------- | ------------------------------------------------------------------------ | ----------- |
+| `disabled`    | `disabled`   | Prevent user interaction.                 | `boolean`                                                                | `false`     |
+| `loading`     | `loading`    | Pending action; blocks repeat activation. | `boolean`                                                                | `false`     |
+| `mode`        | `mode`       |                                           | `"normal" \| "outline" \| "text-button"`                                 | `"normal"`  |
+| `nativeAttrs` | --           |                                           | `any \| string \| undefined`                                             | `undefined` |
+| `size`        | `size`       |                                           | `"lg" \| "md" \| "sm"`                                                   | `"md"`      |
+| `styleValue`  | `stylevalue` |                                           | `string \| undefined`                                                    | `undefined` |
+| `variant`     | `variant`    |                                           | `"danger" \| "info" \| "neutral" \| "primary" \| "success" \| "warning"` | `'primary'` |
 
 
 ## Slots
@@ -37,9 +39,14 @@ examples:
  - [eui-empty-state](../empty-state)
  - [eui-snackbar](../snackbar)
 
+### Depends on
+
+- [eui-icon](../icon)
+
 ### Graph
 ```mermaid
 graph TD;
+  eui-button --> eui-icon
   eui-empty-state --> eui-button
   eui-snackbar --> eui-button
   style eui-button fill:#f9f,stroke:#333,stroke-width:4px

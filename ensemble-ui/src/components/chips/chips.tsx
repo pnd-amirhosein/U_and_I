@@ -1,3 +1,4 @@
+import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import { Watch, Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { formatSelectionLabel } from 'packages/core/utils/helpers/values';
@@ -18,6 +19,24 @@ export class EUIChips {
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Prevent user interaction. */
+    @Prop() disabled: boolean = false;
+    /** Allow reading without user modification. */
+    @Prop() readonly: boolean = false;
+    /** Pending work; does not lock editable text/search controls. */
+    @Prop() loading: boolean = false;
+
+    private get interactionDisabled() {
+        return this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
+    }
+
+    private get interactionReadonly() {
+        return this.readonly || nativeFlag(this.nativeAttrs, 'readonly');
+    }
+
+    private get interactionLocked() {
+        return this.interactionDisabled || this.interactionReadonly;
+    }
     @Prop({ attribute: "displayField" }) displayField?: string;
     @Prop() placeholder: string = '';
     @Prop() data: any[] = [];
@@ -31,7 +50,7 @@ export class EUIChips {
     @Event({ bubbles: true, composed: true, cancelable: false })
     valueChange?: EventEmitter<unknown[]>;
 
-    @State() loading: boolean = false;
+    @State() fetching: boolean = false;
     @State() query: string = '';
     @State() selectedChips: unknown[] = []
     @State() typingMode: boolean = false;
@@ -73,6 +92,7 @@ export class EUIChips {
 
     // make openCloseDropDownMenu an arrow so `this` is preserved
     private openCloseDropDownMenu = (forceClose?: boolean) => {
+        if (this.interactionLocked && !forceClose) return;
         if (forceClose) this.isDropdownOpen = true;
         if (!this.isDropdownOpen) {
             this.suggestions = Array.isArray(this.data) ? this.data : [];
@@ -88,6 +108,7 @@ export class EUIChips {
 
     }
     private openCloseChipsMenu = (forceClose: boolean = false) => {
+        if (this.interactionDisabled && !forceClose) return;
         if (forceClose) this.isChipsMenuOpen = true;
         if (!this.isChipsMenuOpen) {
 
@@ -101,6 +122,7 @@ export class EUIChips {
     }
 
     private clear() {
+        if (this.interactionLocked) return;
         this.query = ''
         this.suggestions = [];
         this.openCloseDropDownMenu();
@@ -108,11 +130,12 @@ export class EUIChips {
     }
 
     private async onInput(e: Event) {
+        if (this.interactionLocked) return;
         const value = readInputValue(e);
         if (value === undefined) return;
         this.query = value;
         this.suggestions = [];
-        this.loading = true;
+        this.fetching = true;
 
         try {
             const field = this.displayField;
@@ -125,7 +148,7 @@ export class EUIChips {
             console.error('Error fetching suggestions:', error);
             this.suggestions = [];
         } finally {
-            this.loading = false;
+            this.fetching = false;
             if (this.suggestions.length > 0) {
                 this.renderChips();
             } else {
@@ -139,6 +162,7 @@ export class EUIChips {
     }
 
     private renderChips() {
+        if (this.interactionLocked) return;
         if (!this.hostEl.isConnected) return;
         if (!this.chipsEl) {
             this.chipsEl = document.createElement('ul');
@@ -193,7 +217,7 @@ export class EUIChips {
     private renderChipsMenu = () => {
 
 
-        if (!this.hostEl.isConnected || this.selectedChips.length == 0) return;
+        if (this.interactionDisabled || !this.hostEl.isConnected || this.selectedChips.length == 0) return;
 
         if (this.isChipsMenuOpen)
             this.openCloseChipsMenu(true);
@@ -220,12 +244,11 @@ export class EUIChips {
             icon.type = "mini";
             icon.name = "x-mark"
             icon.addEventListener("click", () => this.deleteChip(chipItem, contanier))
-            chip.appendChild(icon);
+            if (!this.interactionReadonly) chip.appendChild(icon);
 
             const content = document.createElement("span");
             content.textContent = this.getSafeDisplay(chipItem);
 
-            chip.appendChild(icon);
             chip.appendChild(content);
 
             contanier.appendChild(chip);
@@ -247,6 +270,7 @@ export class EUIChips {
     }
 
     private selectItem(element: HTMLLIElement, item: unknown) {
+        if (this.interactionLocked) return;
         this.query = '';
         const selected = this.selectedChips.some(x => deepEqual(x, item));
         const next = selected ? this.selectedChips.filter(x => !deepEqual(x, item)) : [...this.selectedChips, item];
@@ -274,6 +298,17 @@ export class EUIChips {
         this.chipsMenuEl?.remove();
         this.chipsMenuEl = null;
         this.isChipsMenuOpen = false;
+    }
+
+    @Watch('disabled')
+    @Watch('readonly')
+    @Watch('nativeAttrs')
+    protected interactionChanged() {
+        if (!this.interactionLocked) return;
+        this.cleanupChips();
+        this.suggestions = [];
+        this.cleanupChipsMenu();
+        this.typingMode = false;
     }
 
     disconnectedCallback() {
@@ -312,11 +347,13 @@ export class EUIChips {
     }
 
     typingModeEnabled() {
+        if (this.interactionLocked) return;
         this.typingMode = true;
 
     }
 
     deleteChip = (chip: unknown, chipElement?: HTMLElement) => {
+        if (this.interactionLocked) return;
         const next = this.selectedChips.filter(x => !deepEqual(x, chip));
         const changed = next.length !== this.selectedChips.length;
         if (!this.controlled) this.selectedChips = next;
@@ -332,6 +369,7 @@ export class EUIChips {
     render() {
 
         const attrs = getNativeAttributes(this.hostEl.attributes, [
+            'disabled', 'readonly', 'loading',
             'displayField',
             'placeholder',
             'data',
@@ -342,6 +380,8 @@ export class EUIChips {
 
         return (
             <div class="chips"
+                data-eui-disabled={this.interactionDisabled ? "true" : undefined}
+                data-eui-readonly={this.interactionReadonly ? "true" : undefined}
                 style={parseStyleString(this.styleValue)}
             >
                 <span class="chips-cover">
@@ -350,7 +390,7 @@ export class EUIChips {
                         (
                             <div class="chip-container">
                                 <div class={"chip"}>
-                                    <eui-icon name="x-mark" type='solid' onClick={() => this.deleteChip(chip)} />
+                                    {!this.interactionLocked && <eui-icon name="x-mark" type='solid' onClick={() => this.deleteChip(chip)} />}
                                     <span>{this.getSafeDisplay(chip)}</span>
                                 </div>
                             </div>
@@ -369,16 +409,10 @@ export class EUIChips {
                     onInput={e => this.onInput(e)}
                     onBlur={() => this.handleBlur()}
                     showClear={false}
-                    {...attrs} {...this.nativeAttrs} {...internalValueChangeListener}
+                    {...attrs} {...withoutInteractionFlags(this.nativeAttrs)} {...internalValueChangeListener}
+                    {...{ disabled: this.interactionDisabled, readonly: this.interactionReadonly, loading: this.loading || this.fetching }}
                 >
                     <span class="icon-end" slot="icon-end">
-                        {this.loading && (
-                            <eui-icon
-                                name="third-spinner"
-                                type="mini"
-                                class="rotate"
-                            ></eui-icon>
-                        )}
                         <eui-icon
                             name="chevron-down"
                             type="mini"

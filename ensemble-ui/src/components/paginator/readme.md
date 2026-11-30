@@ -13,6 +13,7 @@
 | `defaultValue`       | `default-value`      | Initial value for self-managed controls.                                                  | `number \| undefined`                         | `undefined` |
 | `disabled`           | `disabled`           |                                                                                           | `boolean`                                     | `false`     |
 | `nativeAttrs`        | --                   |                                                                                           | `any \| string \| undefined`                  | `undefined` |
+| `readonly`           | `readonly`           | Allow reading without user modification.                                                  | `boolean`                                     | `false`     |
 | `styleValue`         | `stylevalue`         |                                                                                           | `string \| undefined`                         | `undefined` |
 | `totalPages`         | `totalpages`         |                                                                                           | `number`                                      | `1`         |
 | `value`              | `value`              | One-based current page. Uses legacy mutable behavior in v0.0.18.                          | `number \| undefined`                         | `undefined` |

@@ -7,13 +7,15 @@
 
 ## Properties
 
-| Property       | Attribute       | Description | Type                                | Default     |
-| -------------- | --------------- | ----------- | ----------------------------------- | ----------- |
-| `defaultValue` | `default-value` |             | `string \| undefined`               | `undefined` |
-| `mode`         | `mode`          |             | `"compact" \| "full" \| "standard"` | `"compact"` |
-| `nativeAttrs`  | --              |             | `any \| string \| undefined`        | `undefined` |
-| `styleValue`   | `stylevalue`    |             | `string \| undefined`               | `undefined` |
-| `value`        | `value`         |             | `string \| undefined`               | `undefined` |
+| Property       | Attribute       | Description                              | Type                                | Default     |
+| -------------- | --------------- | ---------------------------------------- | ----------------------------------- | ----------- |
+| `defaultValue` | `default-value` |                                          | `string \| undefined`               | `undefined` |
+| `disabled`     | `disabled`      | Prevent user interaction.                | `boolean`                           | `false`     |
+| `mode`         | `mode`          |                                          | `"compact" \| "full" \| "standard"` | `"compact"` |
+| `nativeAttrs`  | --              |                                          | `any \| string \| undefined`        | `undefined` |
+| `readonly`     | `readonly`      | Allow reading without user modification. | `boolean`                           | `false`     |
+| `styleValue`   | `stylevalue`    |                                          | `string \| undefined`               | `undefined` |
+| `value`        | `value`         |                                          | `string \| undefined`               | `undefined` |
 
 
 ## Events

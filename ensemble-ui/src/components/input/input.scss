@@ -182,3 +182,18 @@
         }
     }
 }
+
+.input-wrapper[data-eui-disabled="true"] { opacity: .6; cursor: not-allowed; }
+.input-wrapper[data-eui-disabled="true"] input { cursor: not-allowed; }
+.input-wrapper .input .icon-bar > eui-icon.eui-text-loading {
+    flex: 0 0 auto;
+    width: var(--space-3xl);
+    height: var(--space-3xl);
+    padding: var(--space-xs);
+    cursor: default;
+    animation: eui-input-spin 1s linear infinite;
+}
+@keyframes eui-input-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+    .input-wrapper .input .icon-bar > eui-icon.eui-text-loading { animation: none; }
+}

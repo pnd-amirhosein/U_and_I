@@ -19,8 +19,8 @@
 
 ### Used by
 
- - [eui-auto-complete](../autocomplete)
  - [eui-breadcrumb](../breadcrumb)
+ - [eui-button](../button)
  - [eui-calendar-navigator](../calendars/eui-calendar-body)
  - [eui-checkbox](../checkbox)
  - [eui-chips](../chips)
@@ -43,8 +43,8 @@
 ### Graph
 ```mermaid
 graph TD;
-  eui-auto-complete --> eui-icon
   eui-breadcrumb --> eui-icon
+  eui-button --> eui-icon
   eui-calendar-navigator --> eui-icon
   eui-checkbox --> eui-icon
   eui-chips --> eui-icon

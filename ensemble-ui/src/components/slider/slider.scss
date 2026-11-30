@@ -45,3 +45,6 @@ eui-slider {
         transition: unset !important;
     }
 }
+
+eui-slider .sld[data-eui-disabled="true"] { opacity: .6; cursor: not-allowed; }
+eui-slider .sld[data-eui-readonly="true"] { cursor: default; }

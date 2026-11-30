@@ -10,7 +10,9 @@
 | Property       | Attribute       | Description                                        | Type                                          | Default     |
 | -------------- | --------------- | -------------------------------------------------- | --------------------------------------------- | ----------- |
 | `defaultValue` | `default-value` | Initial value for self-managed controls.           | `number \| undefined`                         | `undefined` |
+| `disabled`     | `disabled`      | Prevent user interaction.                          | `boolean`                                     | `false`     |
 | `nativeAttrs`  | --              |                                                    | `any \| string \| undefined`                  | `undefined` |
+| `readonly`     | `readonly`      | Allow reading without user modification.           | `boolean`                                     | `false`     |
 | `size`         | `size`          |                                                    | `"lg" \| "md" \| "sm"`                        | `"md"`      |
 | `styleValue`   | `stylevalue`    |                                                    | `string \| undefined`                         | `undefined` |
 | `value`        | `value`         |                                                    | `number`                                      | `0`         |

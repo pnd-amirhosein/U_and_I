@@ -1,3 +1,4 @@
+import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ValueMode } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element, State, Event, EventEmitter, Watch } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
@@ -15,6 +16,20 @@ export class EUITab {
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Allow reading without user modification. */
+    @Prop() readonly: boolean = false;
+
+    private get interactionDisabled() {
+        return this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
+    }
+
+    private get interactionReadonly() {
+        return this.readonly || nativeFlag(this.nativeAttrs, 'readonly');
+    }
+
+    private get interactionLocked() {
+        return this.interactionDisabled || this.interactionReadonly;
+    }
     @Prop() disabled: boolean = false;
     @Prop() collapse: boolean = false;
     @Prop() data: TabData[] = [];
@@ -36,7 +51,7 @@ export class EUITab {
     valueChange?: EventEmitter<number>;
 
     private changeSelected = (i: number) => {
-        if (this.disabled) return;
+        if (this.interactionLocked) return;
         const changed = this.currentTab !== i;
         if (!this.controlled) {
             if (this.value !== undefined) this.value = i;
@@ -59,16 +74,18 @@ export class EUITab {
 
     render() {
 
-        const attrs = getNativeAttributes(this.hostEl.attributes, ['disabled', 'collapse', 'data', 'selectedTab', 'value', 'valueMode', 'defaultValue', 'valueChange']);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['disabled', 'readonly', 'disabled', 'collapse', 'data', 'selectedTab', 'value', 'valueMode', 'defaultValue', 'valueChange']);
 
         return (
             <Host>
                 <div
                     style={parseStyleString(this.styleValue)}
-                    {...attrs} {...this.nativeAttrs}
+                    {...attrs} {...withoutInteractionFlags(this.nativeAttrs)}
+                    data-eui-disabled={this.interactionDisabled ? "true" : undefined}
+                    data-eui-readonly={this.interactionReadonly ? "true" : undefined}
                     class={{
                         tb: true,
-                        [`tb--disabled`]: this.disabled,
+                        [`tb--disabled`]: this.interactionDisabled,
                         [`tb--collapse`]: this.collapse,
                     }}
                 >

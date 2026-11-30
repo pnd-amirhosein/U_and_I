@@ -94,3 +94,6 @@ input {
         }
     }
 }
+
+.chk[aria-disabled="true"] { opacity: .6; cursor: not-allowed; }
+.chk[aria-readonly="true"] { cursor: default; }

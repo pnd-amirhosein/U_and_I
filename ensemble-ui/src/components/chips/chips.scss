@@ -191,3 +191,8 @@
         max-width: unset;
     }
 }
+
+eui-chips .chips[data-eui-disabled="true"] .chips-cover { opacity: .6; }
+eui-chips .chips[data-eui-disabled="true"] .counter,
+eui-chips .chips[data-eui-disabled="true"] .menu-opener { cursor: not-allowed; }
+eui-chips .chips[data-eui-readonly="true"] .menu-opener { cursor: default; }

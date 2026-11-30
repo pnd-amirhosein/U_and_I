@@ -155,3 +155,7 @@ eui-stepper {
         }
     }
 }
+
+eui-stepper .stp[data-eui-disabled="true"] { opacity: .6; }
+eui-stepper .stp[data-eui-disabled="true"] .bottom { cursor: not-allowed; }
+eui-stepper .stp[data-eui-readonly="true"] .bottom { cursor: default; }

@@ -43,6 +43,7 @@
 graph TD;
   eui-empty-state --> eui-icon
   eui-empty-state --> eui-button
+  eui-button --> eui-icon
   style eui-empty-state fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

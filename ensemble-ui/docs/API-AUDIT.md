@@ -2,7 +2,7 @@
 
 EUI-3.01 | source baseline v0.0.16 | included in v0.0.17
 
-See [v0.0.18 property migration](API-MIGRATION-0.0.18.md) and [v0.0.19 event migration](API-MIGRATION-0.0.19.md) and [v0.0.20 value ownership migration](API-MIGRATION-0.0.20.md) for changes since this historical snapshot.
+See [v0.0.18 property migration](API-MIGRATION-0.0.18.md) and [v0.0.19 event migration](API-MIGRATION-0.0.19.md) and [v0.0.20 value ownership migration](API-MIGRATION-0.0.20.md) and [v0.0.21 interaction state migration](API-MIGRATION-0.0.21.md) for changes since this historical snapshot.
 
 ## Scope and method
 

@@ -7,16 +7,19 @@
 
 ## Properties
 
-| Property       | Attribute      | Description | Type                         | Default     |
-| -------------- | -------------- | ----------- | ---------------------------- | ----------- |
-| `data`         | --             |             | `any[]`                      | `[]`        |
-| `defaultValue` | --             |             | `undefined \| unknown[]`     | `undefined` |
-| `displayField` | `displayfield` |             | `string \| undefined`        | `undefined` |
-| `nativeAttrs`  | --             |             | `any \| string \| undefined` | `undefined` |
-| `placeholder`  | `placeholder`  |             | `string`                     | `''`        |
-| `styleValue`   | `stylevalue`   |             | `string \| undefined`        | `undefined` |
-| `suggestions`  | --             |             | `any[]`                      | `[]`        |
-| `value`        | --             |             | `undefined \| unknown[]`     | `undefined` |
+| Property       | Attribute      | Description                                                | Type                         | Default     |
+| -------------- | -------------- | ---------------------------------------------------------- | ---------------------------- | ----------- |
+| `data`         | --             |                                                            | `any[]`                      | `[]`        |
+| `defaultValue` | --             |                                                            | `undefined \| unknown[]`     | `undefined` |
+| `disabled`     | `disabled`     | Prevent user interaction.                                  | `boolean`                    | `false`     |
+| `displayField` | `displayfield` |                                                            | `string \| undefined`        | `undefined` |
+| `loading`      | `loading`      | Pending work; does not lock editable text/search controls. | `boolean`                    | `false`     |
+| `nativeAttrs`  | --             |                                                            | `any \| string \| undefined` | `undefined` |
+| `placeholder`  | `placeholder`  |                                                            | `string`                     | `''`        |
+| `readonly`     | `readonly`     | Allow reading without user modification.                   | `boolean`                    | `false`     |
+| `styleValue`   | `stylevalue`   |                                                            | `string \| undefined`        | `undefined` |
+| `suggestions`  | --             |                                                            | `any[]`                      | `[]`        |
+| `value`        | --             |                                                            | `undefined \| unknown[]`     | `undefined` |
 
 
 ## Events

@@ -17,13 +17,28 @@ export namespace Components {
           * Initial uncontrolled selection.
          */
         "defaultValue"?: unknown;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
         "displayField"?: string;
         "fetchSuggestions"?: (query: string) => Promise<any[]>;
+        /**
+          * Pending work; does not lock editable text/search controls.
+          * @default false
+         */
+        "loading": boolean;
         "nativeAttrs"?: Record<string, any>;
         /**
           * @default ''
          */
         "placeholder": string;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
         "styleValue"?: string;
         /**
           * Selected item; null clears. Set as a DOM property.
@@ -51,6 +66,16 @@ export namespace Components {
         "styleValue"?: string;
     }
     interface EuiButton {
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Pending action; blocks repeat activation.
+          * @default false
+         */
+        "loading": boolean;
         /**
           * @default "normal"
          */
@@ -141,10 +166,20 @@ export namespace Components {
          */
         "defaultValue"?: CheckboxValue;
         /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
           * @default "fill"
          */
         "mode": "fill" | "outline";
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
         /**
           * @default "md"
          */
@@ -169,12 +204,27 @@ export namespace Components {
          */
         "data": any[];
         "defaultValue"?: unknown[];
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
         "displayField"?: string;
+        /**
+          * Pending work; does not lock editable text/search controls.
+          * @default false
+         */
+        "loading": boolean;
         "nativeAttrs"?: Record<string, any>;
         /**
           * @default ''
          */
         "placeholder": string;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
         "styleValue"?: string;
         /**
           * @default []
@@ -185,10 +235,20 @@ export namespace Components {
     interface EuiColorPicker {
         "defaultValue"?: string;
         /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
           * @default "compact"
          */
         "mode": "compact" | "standard" | "full";
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
         "styleValue"?: string;
         "value"?: string;
     }
@@ -202,7 +262,17 @@ export namespace Components {
           * @default ''
          */
         "defaultValue": string;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
         "displayField"?: string;
+        /**
+          * Pending work; does not lock the control.
+          * @default false
+         */
+        "loading": boolean;
         "nativeAttrs"?: Record<string, any>;
         /**
           * @default false
@@ -212,6 +282,11 @@ export namespace Components {
           * @default ''
          */
         "placeholder": string;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
         "styleValue"?: string;
         /**
           * @default []
@@ -287,7 +362,17 @@ export namespace Components {
           * @default ''
          */
         "defaultValue": string;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
         "displayField"?: string;
+        /**
+          * Pending work; does not lock editable text/search controls.
+          * @default false
+         */
+        "loading": boolean;
         "nativeAttrs"?: Record<string, any>;
         /**
           * @default false
@@ -297,6 +382,11 @@ export namespace Components {
           * @default ''
          */
         "placeholder": string;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
         "styleValue"?: string;
         /**
           * @default []
@@ -351,6 +441,16 @@ export namespace Components {
           * Initial value for self-managed controls.
          */
         "defaultValue"?: string;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Pending work; does not lock editable text/search controls.
+          * @default false
+         */
+        "loading": boolean;
         "max"?: number;
         "min"?: number;
         /**
@@ -366,6 +466,11 @@ export namespace Components {
           * @default ''
          */
         "placeholder": string;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
         /**
           * @default true
          */
@@ -468,6 +573,11 @@ export namespace Components {
          */
         "disabled": boolean;
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
         "styleValue"?: string;
         /**
           * @default 1
@@ -504,6 +614,11 @@ export namespace Components {
          */
         "disabled": boolean;
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
         "styleValue"?: string;
         "value": string;
     }
@@ -517,11 +632,21 @@ export namespace Components {
           * Initial value for self-managed controls.
          */
         "defaultValue"?: string | null;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
         "nativeAttrs"?: Record<string, any>;
         /**
           * Axis of the radio group; overrides alignment when supplied.
          */
         "orientation"?: Orientation;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
         /**
           * @deprecated Use value.
          */
@@ -561,7 +686,17 @@ export namespace Components {
           * Initial value for self-managed controls.
          */
         "defaultValue"?: number;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
         /**
           * @default "md"
          */
@@ -621,11 +756,21 @@ export namespace Components {
           * Initial value for self-managed controls.
          */
         "defaultValue"?: number;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
         "nativeAttrs"?: Record<string, any>;
         /**
           * @default "horizontal"
          */
         "orientation": Orientation;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
         /**
           * @default []
          */
@@ -659,6 +804,11 @@ export namespace Components {
         "disabled": boolean;
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
           * @deprecated Use value for the selected tab index.
           * @default 0
          */
@@ -682,6 +832,16 @@ export namespace Components {
           * Initial value for self-managed controls.
          */
         "defaultValue"?: string;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Pending work; does not lock editable text/search controls.
+          * @default false
+         */
+        "loading": boolean;
         "max"?: number;
         "min"?: number;
         /**
@@ -697,6 +857,11 @@ export namespace Components {
           * @default ''
          */
         "placeholder": string;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
         /**
           * @default true
          */
@@ -735,6 +900,11 @@ export namespace Components {
          */
         "disabled": boolean;
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
         "styleValue"?: string;
         /**
           * @default 0
@@ -1505,8 +1675,18 @@ declare namespace LocalJSX {
           * Initial uncontrolled selection.
          */
         "defaultValue"?: unknown;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
         "displayField"?: string;
         "fetchSuggestions"?: (query: string) => Promise<any[]>;
+        /**
+          * Pending work; does not lock editable text/search controls.
+          * @default false
+         */
+        "loading"?: boolean;
         "nativeAttrs"?: Record<string, any>;
         "onItemSelected"?: (event: EuiAutoCompleteCustomEvent<any>) => void;
         /**
@@ -1517,6 +1697,11 @@ declare namespace LocalJSX {
           * @default ''
          */
         "placeholder"?: string;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
         "styleValue"?: string;
         /**
           * Selected item; null clears. Set as a DOM property.
@@ -1545,6 +1730,16 @@ declare namespace LocalJSX {
         "styleValue"?: string;
     }
     interface EuiButton {
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Pending action; blocks repeat activation.
+          * @default false
+         */
+        "loading"?: boolean;
         /**
           * @default "normal"
          */
@@ -1638,11 +1833,21 @@ declare namespace LocalJSX {
          */
         "defaultValue"?: CheckboxValue;
         /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
           * @default "fill"
          */
         "mode"?: "fill" | "outline";
         "nativeAttrs"?: Record<string, any>;
         "onValueChange"?: (event: EuiCheckboxCustomEvent<'null' | 'false' | 'partial' | 'true'>) => void;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
         /**
           * @default "md"
          */
@@ -1667,7 +1872,17 @@ declare namespace LocalJSX {
          */
         "data"?: any[];
         "defaultValue"?: unknown[];
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
         "displayField"?: string;
+        /**
+          * Pending work; does not lock editable text/search controls.
+          * @default false
+         */
+        "loading"?: boolean;
         "nativeAttrs"?: Record<string, any>;
         "onItemSelected"?: (event: EuiChipsCustomEvent<any>) => void;
         /**
@@ -1678,6 +1893,11 @@ declare namespace LocalJSX {
           * @default ''
          */
         "placeholder"?: string;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
         "styleValue"?: string;
         /**
           * @default []
@@ -1688,6 +1908,11 @@ declare namespace LocalJSX {
     interface EuiColorPicker {
         "defaultValue"?: string;
         /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
           * @default "compact"
          */
         "mode"?: "compact" | "standard" | "full";
@@ -1697,6 +1922,11 @@ declare namespace LocalJSX {
           * User-originated change to the domain value.
          */
         "onValueChange"?: (event: EuiColorPickerCustomEvent<string>) => void;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
         "styleValue"?: string;
         "value"?: string;
     }
@@ -1710,7 +1940,17 @@ declare namespace LocalJSX {
           * @default ''
          */
         "defaultValue"?: string;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
         "displayField"?: string;
+        /**
+          * Pending work; does not lock the control.
+          * @default false
+         */
+        "loading"?: boolean;
         "nativeAttrs"?: Record<string, any>;
         /**
           * @default false
@@ -1725,6 +1965,11 @@ declare namespace LocalJSX {
           * @default ''
          */
         "placeholder"?: string;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
         "styleValue"?: string;
         /**
           * @default []
@@ -1802,7 +2047,17 @@ declare namespace LocalJSX {
           * @default ''
          */
         "defaultValue"?: string;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
         "displayField"?: string;
+        /**
+          * Pending work; does not lock editable text/search controls.
+          * @default false
+         */
+        "loading"?: boolean;
         "nativeAttrs"?: Record<string, any>;
         /**
           * @default false
@@ -1817,6 +2072,11 @@ declare namespace LocalJSX {
           * @default ''
          */
         "placeholder"?: string;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
         "styleValue"?: string;
         /**
           * @default []
@@ -1873,6 +2133,16 @@ declare namespace LocalJSX {
           * Initial value for self-managed controls.
          */
         "defaultValue"?: string;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Pending work; does not lock editable text/search controls.
+          * @default false
+         */
+        "loading"?: boolean;
         "max"?: number;
         "min"?: number;
         /**
@@ -1897,6 +2167,11 @@ declare namespace LocalJSX {
           * @default ''
          */
         "placeholder"?: string;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
         /**
           * @default true
          */
@@ -2006,6 +2281,11 @@ declare namespace LocalJSX {
           * User-originated change to the domain value.
          */
         "onValueChange"?: (event: EuiPaginatorCustomEvent<number>) => void;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
         "styleValue"?: string;
         /**
           * @default 1
@@ -2043,6 +2323,11 @@ declare namespace LocalJSX {
         "disabled"?: boolean;
         "nativeAttrs"?: Record<string, any>;
         "onSelected"?: (event: EuiRadioCustomEvent<string>) => void;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
         "styleValue"?: string;
         "value": string;
     }
@@ -2056,6 +2341,11 @@ declare namespace LocalJSX {
           * Initial value for self-managed controls.
          */
         "defaultValue"?: string | null;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
         "nativeAttrs"?: Record<string, any>;
         "onChanged"?: (event: EuiRadioGroupCustomEvent<string>) => void;
         /**
@@ -2066,6 +2356,11 @@ declare namespace LocalJSX {
           * Axis of the radio group; overrides alignment when supplied.
          */
         "orientation"?: Orientation;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
         /**
           * @deprecated Use value.
          */
@@ -2105,12 +2400,22 @@ declare namespace LocalJSX {
           * Initial value for self-managed controls.
          */
         "defaultValue"?: number;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
         "nativeAttrs"?: Record<string, any>;
         "onChange"?: (event: EuiSliderCustomEvent<number>) => void;
         /**
           * User-originated change to the domain value.
          */
         "onValueChange"?: (event: EuiSliderCustomEvent<number>) => void;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
         /**
           * @default "md"
          */
@@ -2171,6 +2476,11 @@ declare namespace LocalJSX {
           * Initial value for self-managed controls.
          */
         "defaultValue"?: number;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
         "nativeAttrs"?: Record<string, any>;
         "onStepSelect"?: (event: EuiStepperCustomEvent<number>) => void;
         /**
@@ -2181,6 +2491,11 @@ declare namespace LocalJSX {
           * @default "horizontal"
          */
         "orientation"?: Orientation;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
         /**
           * @default []
          */
@@ -2219,6 +2534,11 @@ declare namespace LocalJSX {
          */
         "onValueChange"?: (event: EuiTabCustomEvent<number>) => void;
         /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
           * @deprecated Use value for the selected tab index.
           * @default 0
          */
@@ -2242,6 +2562,16 @@ declare namespace LocalJSX {
           * Initial value for self-managed controls.
          */
         "defaultValue"?: string;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Pending work; does not lock editable text/search controls.
+          * @default false
+         */
+        "loading"?: boolean;
         "max"?: number;
         "min"?: number;
         /**
@@ -2266,6 +2596,11 @@ declare namespace LocalJSX {
           * @default ''
          */
         "placeholder"?: string;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
         /**
           * @default true
          */
@@ -2309,6 +2644,11 @@ declare namespace LocalJSX {
          */
         "onValueChange"?: (event: EuiToggleCustomEvent<number>) => void;
         "onValueChanged"?: (event: EuiToggleCustomEvent<number>) => void;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
         "styleValue"?: string;
         /**
           * @default 0
@@ -2387,6 +2727,9 @@ declare namespace LocalJSX {
         "placeholder": string;
         "displayField": string;
         "styleValue": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "loading": boolean;
     }
     interface EuiBadgeAttributes {
         "styleValue": string;
@@ -2398,6 +2741,8 @@ declare namespace LocalJSX {
     }
     interface EuiButtonAttributes {
         "styleValue": string;
+        "disabled": boolean;
+        "loading": boolean;
         "size": ComponentSize;
         "variant": 'primary' | 'danger' | 'success' | 'warning' | 'neutral' | 'info';
         "mode": "normal" | "outline" | "text-button";
@@ -2426,6 +2771,8 @@ declare namespace LocalJSX {
     }
     interface EuiCheckboxAttributes {
         "styleValue": string;
+        "disabled": boolean;
+        "readonly": boolean;
         "value": CheckboxValue;
         "valueMode": ValueMode;
         "defaultValue": CheckboxValue;
@@ -2434,17 +2781,25 @@ declare namespace LocalJSX {
     }
     interface EuiChipsAttributes {
         "styleValue": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "loading": boolean;
         "displayField": string;
         "placeholder": string;
     }
     interface EuiColorPickerAttributes {
         "styleValue": string;
+        "disabled": boolean;
+        "readonly": boolean;
         "value": string;
         "defaultValue": string;
         "mode": "compact" | "standard" | "full";
     }
     interface EuiDatepickerAttributes {
         "styleValue": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "loading": boolean;
         "displayField": string;
         "placeholder": string;
         "defaultValue": string;
@@ -2473,6 +2828,9 @@ declare namespace LocalJSX {
     }
     interface EuiDropdownAttributes {
         "styleValue": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "loading": boolean;
         "displayField": string;
         "placeholder": string;
         "defaultValue": string;
@@ -2507,6 +2865,9 @@ declare namespace LocalJSX {
         "compact": boolean;
         "showClear": boolean;
         "styleValue": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "loading": boolean;
         "noClearButton": boolean;
     }
     interface EuiKnobAttributes {
@@ -2534,6 +2895,7 @@ declare namespace LocalJSX {
     }
     interface EuiPaginatorAttributes {
         "styleValue": string;
+        "readonly": boolean;
         "defaultCurrentPage": number;
         "value": number;
         "valueMode": ValueMode;
@@ -2548,12 +2910,15 @@ declare namespace LocalJSX {
     }
     interface EuiRadioAttributes {
         "styleValue": string;
+        "readonly": boolean;
         "value": string;
         "checked": boolean;
         "disabled": boolean;
     }
     interface EuiRadioGroupAttributes {
         "styleValue": string;
+        "disabled": boolean;
+        "readonly": boolean;
         "alignment": Orientation;
         "orientation": Orientation;
         "stacked": boolean;
@@ -2570,6 +2935,8 @@ declare namespace LocalJSX {
     }
     interface EuiSliderAttributes {
         "styleValue": string;
+        "disabled": boolean;
+        "readonly": boolean;
         "size": ComponentSize;
         "value": number;
         "valueMode": ValueMode;
@@ -2592,6 +2959,8 @@ declare namespace LocalJSX {
     }
     interface EuiStepperAttributes {
         "styleValue": string;
+        "disabled": boolean;
+        "readonly": boolean;
         "orientation": Orientation;
         "currentStep": number;
         "value": number;
@@ -2600,6 +2969,7 @@ declare namespace LocalJSX {
     }
     interface EuiTabAttributes {
         "styleValue": string;
+        "readonly": boolean;
         "disabled": boolean;
         "collapse": boolean;
         "selectedTab": number;
@@ -2619,10 +2989,14 @@ declare namespace LocalJSX {
         "max": number;
         "showClear": boolean;
         "styleValue": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "loading": boolean;
         "noClearButton": boolean;
     }
     interface EuiToggleAttributes {
         "styleValue": string;
+        "readonly": boolean;
         "value": number;
         "valueMode": ValueMode;
         "defaultValue": number;

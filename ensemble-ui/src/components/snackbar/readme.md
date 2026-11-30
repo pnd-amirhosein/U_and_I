@@ -39,6 +39,7 @@
 graph TD;
   eui-snackbar --> eui-icon
   eui-snackbar --> eui-button
+  eui-button --> eui-icon
   style eui-snackbar fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
