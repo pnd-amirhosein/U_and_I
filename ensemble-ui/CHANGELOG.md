@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.25
+
+### EUI-3.08 · Backward compatibility and final public API audit
+
+- Compare Phase 3 source contracts against v0.0.16 and record retained declarations, approved type changes, additive APIs and behavioral migration exceptions.
+- Freeze the approved v0.0.24 public source declaration baseline and add `npm run verify:api` plus nine regression tests to the existing build test gate. Changes to protected contracts require review; additions are allowed and must be included in the next approved snapshot.
+- Consolidate migration guidance and release policy. No runtime, style, generated output, showcase or dependency changes.
+
 ## 0.0.24
 
 ### EUI-3.07 · Public component methods

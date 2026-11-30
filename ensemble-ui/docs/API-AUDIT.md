@@ -4,6 +4,8 @@ EUI-3.01 | source baseline v0.0.16 | included in v0.0.17
 
 See [v0.0.18 property migration](API-MIGRATION-0.0.18.md) and [v0.0.19 event migration](API-MIGRATION-0.0.19.md) and [v0.0.20 value ownership migration](API-MIGRATION-0.0.20.md) and [v0.0.21 interaction state migration](API-MIGRATION-0.0.21.md) and [v0.0.23 validation migration](API-MIGRATION-0.0.23.md) and [v0.0.24 public methods migration](API-MIGRATION-0.0.24.md) for changes since this historical snapshot.
 
+For the final Phase 3 comparison and current declaration counts, see [v0.0.25 compatibility review](API-MIGRATION-0.0.25.md). This historical inventory is intentionally not rewritten.
+
 ## Scope and method
 
 Reconstructed the supplied original archive plus the delivered patches through v0.0.16. Parsed handwritten TSX with the TypeScript AST to inventory `@Component`, `@Prop`, `@Event`, `@Method`, literal JSX slots and explicit `new CustomEvent(...)` expressions. The following is a source declaration snapshot, not compiled runtime metadata. Types omitted in source are shown as inferred declarations, not resolved type-checker results. `!` is a definite assignment assertion, not a claim of runtime requiredness. Defaults are source expressions, not evaluated values. The audit includes calendar building blocks because they are registered custom elements; it does not assert every tag is intended as a primary end-user component. Native bubbled events, delegated child events, DOM inherited APIs and dynamic slots are not exhaustively represented. No `@Method` declarations were found. Existing built declarations may be stale and were not used as authority.

@@ -72,3 +72,7 @@ See [v0.0.23 validation migration](docs/API-MIGRATION-0.0.23.md). Use `evaluateT
 ### Public component methods (v0.0.24)
 
 See [v0.0.24 method migration](docs/API-MIGRATION-0.0.24.md). Public Stencil methods are asynchronous, use `setFocus()` and `clearValue()` rather than colliding names, and respect ownership and interaction locks. Popup open/close operations are idempotent; close always releases resources. Text `validate()` returns effective validity and reveals feedback without changing the value. Rebuild the library and validate native element refs and all wrapper outputs; do not edit generated declarations manually.
+
+### Compatibility review (v0.0.25)
+
+See [Phase 3 final API audit and migration guide](docs/API-MIGRATION-0.0.25.md). Run `npm run verify:api` to compare source contracts against `scripts/api-baseline.json`, the approved v0.0.24 declaration snapshot. The compatibility tests also run before builds through `test:unit`. Review any changes to the baseline explicitly; regenerate wrappers and validate actual framework consumers for runtime changes. Phase 3 intentionally retains legacy contracts and documented behavior exceptions.

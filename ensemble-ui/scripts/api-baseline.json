@@ -1,0 +1,741 @@
+{
+  "schemaVersion": 1,
+  "components": {
+    "eui-auto-complete": {
+      "members": {
+        "Event:itemSelected": "@Event()\nitemSelected?: EventEmitter<any>;",
+        "Event:valueChange": "@Event({ bubbles: true, composed: true, cancelable: false })\nvalueChange?: EventEmitter<unknown>;",
+        "Method:clearValue": "@Method()\nasync clearValue(): Promise<void>;",
+        "Method:close": "@Method()\nasync close(): Promise<void>;",
+        "Method:open": "@Method()\nasync open(): Promise<void>;",
+        "Method:setFocus": "@Method()\nasync setFocus(): Promise<void>;",
+        "Prop:defaultValue": "@Prop()\ndefaultValue?: unknown;",
+        "Prop:disabled": "@Prop()\ndisabled: boolean = false;",
+        "Prop:displayField": "@Prop({ attribute: \"displayField\" })\ndisplayField?: string;",
+        "Prop:fetchSuggestions": "@Prop({ attribute: \"fetchSuggestions\" })\nfetchSuggestions?: (query: string) => Promise<any[]>;",
+        "Prop:loading": "@Prop()\nloading: boolean = false;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:placeholder": "@Prop()\nplaceholder: string = '';",
+        "Prop:readonly": "@Prop()\nreadonly: boolean = false;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:value": "@Prop()\nvalue?: unknown;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-badge": {
+      "members": {
+        "Prop:color": "@Prop()\ncolor: 'primary' | 'success' | 'warning' | 'danger' | 'outline' | 'outline-filled' | 'pending' = 'primary';",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:type": "@Prop()\ntype: 'blank' | 'icon' | 'number' | 'text-icon' | 'text' = 'blank';"
+      },
+      "slots": [
+        "(default)"
+      ],
+      "customEvents": []
+    },
+    "eui-breadcrumb": {
+      "members": {
+        "Event:itemClick": "@Event()\nitemClick?: EventEmitter<BreadcrumbData>;",
+        "Prop:data": "@Prop()\ndata?: BreadcrumbData[] = undefined;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-button": {
+      "members": {
+        "Prop:disabled": "@Prop()\ndisabled: boolean = false;",
+        "Prop:loading": "@Prop()\nloading: boolean = false;",
+        "Prop:mode": "@Prop()\nmode: \"normal\" | \"outline\" | \"text-button\" = \"normal\";",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:size": "@Prop()\nsize: ComponentSize = \"md\";",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:variant": "@Prop()\nvariant: 'primary' | 'danger' | 'success' | 'warning' | 'neutral' | 'info' = 'primary';"
+      },
+      "slots": [
+        "(default)"
+      ],
+      "customEvents": []
+    },
+    "eui-calendar": {
+      "members": {
+        "Prop:calendarEvents": "@Prop({ attribute: \"calendarEvents\" })\ncalendarEvents: CalendarEventType[] = [];",
+        "Prop:calendarViewMode": "@Prop({ attribute: \"calendarViewMode\" })\ncalendarViewMode: CalendarViewEnum = CalendarViewEnum.year;",
+        "Prop:holidayEventType": "@Prop({ attribute: \"holidayEventType\" })\nholidayEventType: HolidayEventType = \"none\";",
+        "Prop:interactive": "@Prop()\ninteractive: boolean = true;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:selectedDate": "@Prop({ attribute: \"selectedDate\" })\nselectedDate: Date = new Date();",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-calendar-header": {
+      "members": {
+        "Event:dateChange": "@Event()\ndateChange?: EventEmitter<Date>;",
+        "Event:viewChange": "@Event()\nviewChange?: EventEmitter<CalendarViewEnum>;",
+        "Prop:calendarViewMode": "@Prop({ attribute: \"calendarViewMode\" })\ncalendarViewMode: CalendarViewEnum = CalendarViewEnum.year;",
+        "Prop:interactive": "@Prop()\ninteractive: boolean = true;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:selectedDate": "@Prop({ attribute: \"selectedDate\" })\nselectedDate?: Date;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-calendar-navigator": {
+      "members": {
+        "Event:dateChange": "@Event()\ndateChange?: EventEmitter<Date>;",
+        "Prop:calendarViewMode": "@Prop({ attribute: \"calendarViewMode\" })\ncalendarViewMode: CalendarViewEnum = CalendarViewEnum.year;",
+        "Prop:interactive": "@Prop()\ninteractive: boolean = true;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:selectedDate": "@Prop({ attribute: \"selectedDate\" })\nselectedDate: Date = new Date();",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-card": {
+      "members": {
+        "Prop:img": "@Prop()\nimg: string = \"\";",
+        "Prop:mode": "@Prop()\nmode: \"classic\" | \"belt\" | \"lollipop\" | \"gem\" | \"flag\" = 'classic';",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:orientation": "@Prop()\norientation: Orientation = \"vertical\";",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;"
+      },
+      "slots": [
+        "(default)"
+      ],
+      "customEvents": []
+    },
+    "eui-checkbox": {
+      "members": {
+        "Event:valueChange": "@Event()\nvalueChange!: EventEmitter<'null' | 'false' | 'partial' | 'true'>;",
+        "Prop:defaultValue": "@Prop()\ndefaultValue?: CheckboxValue;",
+        "Prop:disabled": "@Prop()\ndisabled: boolean = false;",
+        "Prop:mode": "@Prop()\nmode: \"fill\" | \"outline\" = \"fill\";",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:readonly": "@Prop()\nreadonly: boolean = false;",
+        "Prop:size": "@Prop()\nsize: ComponentSize = \"md\";",
+        "Prop:states": "@Prop()\nstates: Array<CheckboxValue> = ['null', 'false', 'partial', 'true'];",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:value": "@Prop({ mutable: true })\nvalue: CheckboxValue = 'null';",
+        "Prop:valueMode": "@Prop()\nvalueMode?: ValueMode;"
+      },
+      "slots": [
+        "(default)"
+      ],
+      "customEvents": [
+        "change"
+      ]
+    },
+    "eui-chips": {
+      "members": {
+        "Event:itemSelected": "@Event()\nitemSelected?: EventEmitter<any>;",
+        "Event:valueChange": "@Event({ bubbles: true, composed: true, cancelable: false })\nvalueChange?: EventEmitter<unknown[]>;",
+        "Method:clearValue": "@Method()\nasync clearValue(): Promise<void>;",
+        "Method:close": "@Method()\nasync close(): Promise<void>;",
+        "Method:open": "@Method()\nasync open(): Promise<void>;",
+        "Method:setFocus": "@Method()\nasync setFocus(): Promise<void>;",
+        "Prop:data": "@Prop()\ndata: any[] = [];",
+        "Prop:defaultValue": "@Prop()\ndefaultValue?: unknown[];",
+        "Prop:disabled": "@Prop()\ndisabled: boolean = false;",
+        "Prop:displayField": "@Prop({ attribute: \"displayField\" })\ndisplayField?: string;",
+        "Prop:loading": "@Prop()\nloading: boolean = false;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:placeholder": "@Prop()\nplaceholder: string = '';",
+        "Prop:readonly": "@Prop()\nreadonly: boolean = false;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:suggestions": "@Prop()\nsuggestions: any[] = [];",
+        "Prop:value": "@Prop()\nvalue?: unknown[];"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-color-picker": {
+      "members": {
+        "Event:changed": "@Event()\nchanged!: EventEmitter<string>;",
+        "Event:valueChange": "@Event({ bubbles: true, composed: true, cancelable: false })\nvalueChange?: EventEmitter<string>;",
+        "Method:close": "@Method()\nasync close(): Promise<void>;",
+        "Method:open": "@Method()\nasync open(): Promise<void>;",
+        "Prop:defaultValue": "@Prop()\ndefaultValue?: string;",
+        "Prop:disabled": "@Prop()\ndisabled: boolean = false;",
+        "Prop:mode": "@Prop()\nmode: \"compact\" | \"standard\" | \"full\" = \"compact\";",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:readonly": "@Prop()\nreadonly: boolean = false;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:value": "@Prop()\nvalue?: string;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-datepicker": {
+      "members": {
+        "Event:dateChanged": "@Event()\ndateChanged?: EventEmitter<Date>;",
+        "Event:valueChange": "@Event({ bubbles: true, composed: true, cancelable: false })\nvalueChange?: EventEmitter<Date | null>;",
+        "Method:clearValue": "@Method()\nasync clearValue(): Promise<void>;",
+        "Method:close": "@Method()\nasync close(): Promise<void>;",
+        "Method:open": "@Method()\nasync open(): Promise<void>;",
+        "Method:setFocus": "@Method()\nasync setFocus(): Promise<void>;",
+        "Prop:date": "@Prop()\ndate: Date = new Date();",
+        "Prop:defaultSelection": "@Prop()\ndefaultSelection?: Date | null;",
+        "Prop:defaultValue": "@Prop({ attribute: \"defaultValue\" })\ndefaultValue: string = '';",
+        "Prop:disabled": "@Prop()\ndisabled: boolean = false;",
+        "Prop:displayField": "@Prop({ attribute: \"displayField\" })\ndisplayField?: string;",
+        "Prop:loading": "@Prop()\nloading: boolean = false;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:noClearButton": "@Prop({ attribute: \"noClearButton\" })\nnoClearButton: boolean = false;",
+        "Prop:placeholder": "@Prop()\nplaceholder: string = '';",
+        "Prop:readonly": "@Prop()\nreadonly: boolean = false;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:suggestions": "@Prop()\nsuggestions: any[] = [];",
+        "Prop:value": "@Prop()\nvalue?: Date | null;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-day-view": {
+      "members": {
+        "Event:dayClick": "@Event()\ndayClick?: EventEmitter<Date>;",
+        "Prop:calendarEvents": "@Prop({ attribute: \"calendarEvents\" })\ncalendarEvents: CalendarEventType[] = [];",
+        "Prop:day": "@Prop()\nday!: number;",
+        "Prop:holidayEventType": "@Prop({ attribute: \"holidayEventType\" })\nholidayEventType: HolidayEventType = \"none\";",
+        "Prop:interactive": "@Prop()\ninteractive: boolean = true;",
+        "Prop:month": "@Prop()\nmonth!: number;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:selectedDate": "@Prop({ attribute: \"selectedDate\" })\nselectedDate!: Date;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:week": "@Prop()\nweek!: number;",
+        "Prop:year": "@Prop()\nyear!: number;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-decade-card": {
+      "members": {
+        "Event:yearClick": "@Event()\nyearClick?: EventEmitter<Date>;",
+        "Prop:holidayEventType": "@Prop({ attribute: \"holidayEventType\" })\nholidayEventType: HolidayEventType = \"none\";",
+        "Prop:interactive": "@Prop()\ninteractive: boolean = true;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:selectedDate": "@Prop({ attribute: \"selectedDate\" })\nselectedDate?: Date;",
+        "Prop:showHeader": "@Prop()\nshowHeader: boolean = true;",
+        "Prop:startingYear": "@Prop({ attribute: \"startingYear\" })\nstartingYear?: number;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-dialogue": {
+      "members": {
+        "Prop:headerMessage": "@Prop({ attribute: 'headerMessage' })\nheaderMessage: string = \"MESSAGE!\";",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:variant": "@Prop()\nvariant: 'primary' | 'danger' | 'success' | 'warning' | 'info' = 'primary';"
+      },
+      "slots": [
+        "body",
+        "footer"
+      ],
+      "customEvents": []
+    },
+    "eui-dropdown": {
+      "members": {
+        "Event:itemSelected": "@Event()\nitemSelected?: EventEmitter<any>;",
+        "Event:valueChange": "@Event({ bubbles: true, composed: true, cancelable: false })\nvalueChange?: EventEmitter<unknown>;",
+        "Method:clearValue": "@Method()\nasync clearValue(): Promise<void>;",
+        "Method:close": "@Method()\nasync close(): Promise<void>;",
+        "Method:open": "@Method()\nasync open(): Promise<void>;",
+        "Method:setFocus": "@Method()\nasync setFocus(): Promise<void>;",
+        "Prop:compact": "@Prop()\ncompact?: boolean = false;",
+        "Prop:data": "@Prop()\ndata: any[] = [];",
+        "Prop:defaultSelection": "@Prop()\ndefaultSelection?: unknown;",
+        "Prop:defaultValue": "@Prop({ attribute: \"defaultValue\" })\ndefaultValue: string = '';",
+        "Prop:disabled": "@Prop()\ndisabled: boolean = false;",
+        "Prop:displayField": "@Prop({ attribute: \"displayField\" })\ndisplayField?: string;",
+        "Prop:loading": "@Prop()\nloading: boolean = false;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:noClearButton": "@Prop({ attribute: \"noClearButton\" })\nnoClearButton: boolean = false;",
+        "Prop:placeholder": "@Prop()\nplaceholder: string = '';",
+        "Prop:readonly": "@Prop()\nreadonly: boolean = false;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:suggestions": "@Prop()\nsuggestions: any[] = [];",
+        "Prop:value": "@Prop()\nvalue?: unknown;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-empty-state": {
+      "members": {
+        "Event:primaryClick": "@Event()\nprimaryClick?: EventEmitter;",
+        "Event:secondaryClick": "@Event()\nsecondaryClick?: EventEmitter;",
+        "Prop:icon": "@Prop()\nicon?: string;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:primaryAction": "@Prop({ attribute: \"primaryAction\" })\nprimaryAction?: string;",
+        "Prop:secondaryAction": "@Prop({ attribute: \"secondaryAction\" })\nsecondaryAction?: string;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;"
+      },
+      "slots": [
+        "(default)"
+      ],
+      "customEvents": []
+    },
+    "eui-feed": {
+      "members": {
+        "Prop:data": "@Prop()\ndata: FeedData[] = [{ Title: \"placeholder\", description: \"A placeholder description for\" }];",
+        "Prop:mode": "@Prop()\nmode: FeedMode = FeedMode.timeLine;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-icon": {
+      "members": {
+        "Prop:name": "@Prop()\nname: string = '';",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:type": "@Prop()\ntype: 'solid' | 'outline' | 'mini' | 'micro' = 'micro';"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-input": {
+      "members": {
+        "Event:change": "@Event()\nchange?: EventEmitter<any>;",
+        "Event:clear": "@Event()\nclear?: EventEmitter<any>;",
+        "Event:keyDown": "@Event()\nkeyDown?: EventEmitter<any>;",
+        "Event:keyPress": "@Event()\nkeyPress?: EventEmitter<any>;",
+        "Event:keyUp": "@Event()\nkeyUp?: EventEmitter<any>;",
+        "Event:valueChange": "@Event({ bubbles: true, composed: true, cancelable: false })\nvalueChange?: EventEmitter<string>;",
+        "Method:clearValue": "@Method()\nasync clearValue(): Promise<void>;",
+        "Method:setFocus": "@Method()\nasync setFocus(): Promise<void>;",
+        "Method:validate": "@Method()\nasync validate(): Promise<ValidationResult>;",
+        "Prop:alert": "@Prop()\nalert: Alert = { message: \"There's an error!\", type: \"danger\" };",
+        "Prop:compact": "@Prop()\ncompact?: boolean = false;",
+        "Prop:defaultValue": "@Prop()\ndefaultValue?: string;",
+        "Prop:disabled": "@Prop()\ndisabled: boolean = false;",
+        "Prop:errorMessage": "@Prop()\nerrorMessage?: string;",
+        "Prop:invalid": "@Prop()\ninvalid: boolean = false;",
+        "Prop:loading": "@Prop()\nloading: boolean = false;",
+        "Prop:max": "@Prop()\nmax?: number;",
+        "Prop:min": "@Prop()\nmin?: number;",
+        "Prop:mode": "@Prop()\nmode: 'normal' | 'outline' | 'text-input' = 'normal';",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:noClearButton": "@Prop({ attribute: \"noClearButton\" })\nnoClearButton: boolean = false;",
+        "Prop:placeholder": "@Prop()\nplaceholder: string = '';",
+        "Prop:readonly": "@Prop()\nreadonly: boolean = false;",
+        "Prop:showClear": "@Prop({ attribute: \"showClear\" })\nshowClear?: boolean = true;",
+        "Prop:step": "@Prop()\nstep: number = 1;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:type": "@Prop()\ntype: HTMLInputElement['type'] = 'text';",
+        "Prop:validation": "@Prop()\nvalidation?: Validation;",
+        "Prop:validationDisplay": "@Prop()\nvalidationDisplay: ValidationDisplay = 'immediate';",
+        "Prop:value": "@Prop({ mutable: true })\nvalue: string = '';",
+        "Prop:valueMode": "@Prop()\nvalueMode?: ValueMode;"
+      },
+      "slots": [
+        "icon-end"
+      ],
+      "customEvents": [
+        "blur"
+      ]
+    },
+    "eui-knob": {
+      "members": {
+        "Prop:isPercent": "@Prop()\nisPercent: boolean = false;",
+        "Prop:max": "@Prop()\nmax: number = 100;",
+        "Prop:min": "@Prop()\nmin: number = 0;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:value": "@Prop()\nvalue: number = 75;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-month-card": {
+      "members": {
+        "Event:dayClick": "@Event()\ndayClick?: EventEmitter<Date>;",
+        "Prop:holidayEventType": "@Prop({ attribute: \"holidayEventType\" })\nholidayEventType: HolidayEventType = \"none\";",
+        "Prop:interactive": "@Prop()\ninteractive: boolean = true;",
+        "Prop:month": "@Prop()\nmonth!: number;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:selectedDate": "@Prop({ attribute: \"selectedDate\" })\nselectedDate?: Date;",
+        "Prop:selectionControlled": "@Prop()\nselectionControlled: boolean = false;",
+        "Prop:showHeader": "@Prop()\nshowHeader: boolean = true;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:year": "@Prop()\nyear!: number;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-month-view": {
+      "members": {
+        "Event:dayClick": "@Event()\ndayClick?: EventEmitter<Date>;",
+        "Prop:calendarEvents": "@Prop({ attribute: \"calendarEvents\" })\ncalendarEvents: CalendarEventType[] = [];",
+        "Prop:holidayEventType": "@Prop({ attribute: \"holidayEventType\" })\nholidayEventType: HolidayEventType = \"none\";",
+        "Prop:interactive": "@Prop()\ninteractive: boolean = true;",
+        "Prop:month": "@Prop()\nmonth!: number;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:selectedDate": "@Prop({ attribute: \"selectedDate\" })\nselectedDate?: Date;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:year": "@Prop()\nyear!: number;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-paginator": {
+      "members": {
+        "Event:currentPage": "@Event()\ncurrentPage?: EventEmitter<any>;",
+        "Event:valueChange": "@Event({ bubbles: true, composed: true, cancelable: false })\nvalueChange?: EventEmitter<number>;",
+        "Prop:defaultCurrentPage": "@Prop({ attribute: \"defaultCurrentPage\" })\ndefaultCurrentPage: number = 1;",
+        "Prop:defaultValue": "@Prop()\ndefaultValue?: number;",
+        "Prop:disabled": "@Prop()\ndisabled: boolean = false;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:readonly": "@Prop()\nreadonly: boolean = false;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:totalPages": "@Prop({ attribute: \"totalPages\" })\ntotalPages: number = 1;",
+        "Prop:value": "@Prop({ mutable: true })\nvalue?: number;",
+        "Prop:valueMode": "@Prop()\nvalueMode?: ValueMode;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-progressbar": {
+      "members": {
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:size": "@Prop()\nsize: ComponentSize = \"md\";",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:value": "@Prop()\nvalue: number = 0;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-radio": {
+      "members": {
+        "Event:selected": "@Event()\nselected?: EventEmitter<string>;",
+        "Prop:checked": "@Prop({ mutable: true })\nchecked: boolean = false;",
+        "Prop:disabled": "@Prop()\ndisabled: boolean = false;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:readonly": "@Prop()\nreadonly: boolean = false;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:value": "@Prop()\nvalue!: string;"
+      },
+      "slots": [
+        "(default)"
+      ],
+      "customEvents": []
+    },
+    "eui-radio-group": {
+      "members": {
+        "Event:changed": "@Event()\nchanged!: EventEmitter<string>;",
+        "Event:valueChange": "@Event({ bubbles: true, composed: true, cancelable: false })\nvalueChange?: EventEmitter<string | null>;",
+        "Prop:alignment": "@Prop()\nalignment: Orientation = \"horizontal\";",
+        "Prop:defaultValue": "@Prop()\ndefaultValue?: string | null;",
+        "Prop:disabled": "@Prop()\ndisabled: boolean = false;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:orientation": "@Prop()\norientation?: Orientation;",
+        "Prop:readonly": "@Prop()\nreadonly: boolean = false;",
+        "Prop:selected": "@Prop({ mutable: true })\nselected?: string;",
+        "Prop:stacked": "@Prop()\nstacked: boolean = false;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:value": "@Prop({ mutable: true })\nvalue?: string | null;",
+        "Prop:valueMode": "@Prop()\nvalueMode?: ValueMode;"
+      },
+      "slots": [
+        "(default)"
+      ],
+      "customEvents": []
+    },
+    "eui-side-nav": {
+      "members": {
+        "Prop:direction": "@Prop()\ndirection: \"rtl\" | \"ltr\" = \"ltr\";",
+        "Prop:mode": "@Prop()\nmode: \"middle\" | \"start\" = \"middle\";",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:size": "@Prop()\nsize: \"full\" | \"compact\" = \"full\";",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;"
+      },
+      "slots": [
+        "bottom",
+        "middle",
+        "top"
+      ],
+      "customEvents": []
+    },
+    "eui-slider": {
+      "members": {
+        "Event:change": "@Event()\nchange!: EventEmitter<number>;",
+        "Event:valueChange": "@Event({ bubbles: true, composed: true, cancelable: false })\nvalueChange?: EventEmitter<number>;",
+        "Prop:defaultValue": "@Prop()\ndefaultValue?: number;",
+        "Prop:disabled": "@Prop()\ndisabled: boolean = false;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:readonly": "@Prop()\nreadonly: boolean = false;",
+        "Prop:size": "@Prop()\nsize: ComponentSize = \"md\";",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:value": "@Prop()\nvalue: number = 0;",
+        "Prop:valueMode": "@Prop()\nvalueMode?: ValueMode;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-snackbar": {
+      "members": {
+        "Event:dismissing": "@Event()\ndismissing!: EventEmitter<void>;",
+        "Prop:awakeTime": "@Prop({ attribute: 'awakeTime' })\nawakeTime: number = 1000;",
+        "Prop:dismiss": "@Prop()\ndismiss: boolean = false;",
+        "Prop:header": "@Prop()\nheader?: string;",
+        "Prop:icon": "@Prop()\nicon?: string;",
+        "Prop:message": "@Prop()\nmessage: string = 'Placeholder for message';",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:open": "@Prop()\nopen: boolean = false;",
+        "Prop:styleValue": "@Prop({ attribute: 'styleValue' })\nstyleValue?: string;",
+        "Prop:variant": "@Prop()\nvariant: 'danger' | 'success' | 'warning' | 'neutral' | 'info' = 'info';"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-stat": {
+      "members": {
+        "Prop:data": "@Prop()\ndata: any;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:orientation": "@Prop()\norientation?: Orientation = \"horizontal\";",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-stepper": {
+      "members": {
+        "Event:stepSelect": "@Event()\nstepSelect!: EventEmitter<number>;",
+        "Event:valueChange": "@Event({ bubbles: true, composed: true, cancelable: false })\nvalueChange?: EventEmitter<number>;",
+        "Prop:currentStep": "@Prop()\ncurrentStep: number = 0;",
+        "Prop:defaultValue": "@Prop()\ndefaultValue?: number;",
+        "Prop:disabled": "@Prop()\ndisabled: boolean = false;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:orientation": "@Prop()\norientation: Orientation = \"horizontal\";",
+        "Prop:readonly": "@Prop()\nreadonly: boolean = false;",
+        "Prop:steps": "@Prop()\nsteps: string[] = [];",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:value": "@Prop()\nvalue?: number;",
+        "Prop:valueMode": "@Prop()\nvalueMode?: ValueMode;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-tab": {
+      "members": {
+        "Event:itemSelected": "@Event()\nitemSelected?: EventEmitter<any>;",
+        "Event:valueChange": "@Event({ bubbles: true, composed: true, cancelable: false })\nvalueChange?: EventEmitter<number>;",
+        "Prop:collapse": "@Prop()\ncollapse: boolean = false;",
+        "Prop:data": "@Prop()\ndata: TabData[] = [];",
+        "Prop:defaultValue": "@Prop()\ndefaultValue?: number;",
+        "Prop:disabled": "@Prop()\ndisabled: boolean = false;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:readonly": "@Prop()\nreadonly: boolean = false;",
+        "Prop:selectedTab": "@Prop({ attribute: \"selectedTab\" })\nselectedTab: number = 0;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:value": "@Prop({ mutable: true })\nvalue?: number;",
+        "Prop:valueMode": "@Prop()\nvalueMode?: ValueMode;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-textarea": {
+      "members": {
+        "Event:change": "@Event()\nchange?: EventEmitter<any>;",
+        "Event:clear": "@Event()\nclear?: EventEmitter<any>;",
+        "Event:keyDown": "@Event()\nkeyDown?: EventEmitter<any>;",
+        "Event:keyPress": "@Event()\nkeyPress?: EventEmitter<any>;",
+        "Event:keyUp": "@Event()\nkeyUp?: EventEmitter<any>;",
+        "Event:valueChange": "@Event({ bubbles: true, composed: true, cancelable: false })\nvalueChange?: EventEmitter<string>;",
+        "Method:clearValue": "@Method()\nasync clearValue(): Promise<void>;",
+        "Method:setFocus": "@Method()\nasync setFocus(): Promise<void>;",
+        "Method:validate": "@Method()\nasync validate(): Promise<ValidationResult>;",
+        "Prop:alert": "@Prop()\nalert: Alert = { message: \"There's an error!\", type: \"danger\" };",
+        "Prop:defaultValue": "@Prop()\ndefaultValue?: string;",
+        "Prop:disabled": "@Prop()\ndisabled: boolean = false;",
+        "Prop:errorMessage": "@Prop()\nerrorMessage?: string;",
+        "Prop:invalid": "@Prop()\ninvalid: boolean = false;",
+        "Prop:loading": "@Prop()\nloading: boolean = false;",
+        "Prop:max": "@Prop()\nmax?: number;",
+        "Prop:min": "@Prop()\nmin?: number;",
+        "Prop:mode": "@Prop()\nmode: 'normal' | 'outline' | 'text-textarea' = 'normal';",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:noClearButton": "@Prop({ attribute: \"noClearButton\" })\nnoClearButton: boolean = false;",
+        "Prop:placeholder": "@Prop()\nplaceholder: string = '';",
+        "Prop:readonly": "@Prop()\nreadonly: boolean = false;",
+        "Prop:showClear": "@Prop({ attribute: \"showClear\" })\nshowClear?: boolean = true;",
+        "Prop:step": "@Prop()\nstep: number = 1;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:type": "@Prop()\ntype: HTMLTextAreaElement['type'] = 'text';",
+        "Prop:validation": "@Prop()\nvalidation?: Validation;",
+        "Prop:validationDisplay": "@Prop()\nvalidationDisplay: ValidationDisplay = 'immediate';",
+        "Prop:value": "@Prop({ mutable: true })\nvalue: string = '';",
+        "Prop:valueMode": "@Prop()\nvalueMode?: ValueMode;"
+      },
+      "slots": [
+        "icon-end"
+      ],
+      "customEvents": [
+        "blur"
+      ]
+    },
+    "eui-toggle": {
+      "members": {
+        "Event:valueChange": "@Event({ bubbles: true, composed: true, cancelable: false })\nvalueChange?: EventEmitter<number>;",
+        "Event:valueChanged": "@Event()\nvalueChanged!: EventEmitter<number>;",
+        "Prop:data": "@Prop()\ndata: ToggleItem[] = [];",
+        "Prop:defaultValue": "@Prop()\ndefaultValue?: number;",
+        "Prop:disabled": "@Prop()\ndisabled: boolean = false;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:readonly": "@Prop()\nreadonly: boolean = false;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:value": "@Prop({ mutable: true })\nvalue: number = 0;",
+        "Prop:valueMode": "@Prop()\nvalueMode?: ValueMode;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-tree": {
+      "members": {
+        "Prop:collapse": "@Prop()\ncollapse: boolean = false;",
+        "Prop:data": "@Prop()\ndata: TreeData[] = [];",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-week-view": {
+      "members": {
+        "Event:dayClick": "@Event()\ndayClick?: EventEmitter<Date>;",
+        "Prop:calendarEvents": "@Prop({ attribute: \"calendarEvents\" })\ncalendarEvents: CalendarEventType[] = [];",
+        "Prop:holidayEventType": "@Prop({ attribute: \"holidayEventType\" })\nholidayEventType: HolidayEventType = \"none\";",
+        "Prop:interactive": "@Prop()\ninteractive: boolean = true;",
+        "Prop:month": "@Prop()\nmonth!: number;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:selectedDate": "@Prop({ attribute: \"selectedDate\" })\nselectedDate?: Date;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:week": "@Prop()\nweek!: number;",
+        "Prop:year": "@Prop()\nyear!: number;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-year": {
+      "members": {
+        "Prop:holidayEventType": "@Prop({ attribute: \"holidayEventType\" })\nholidayEventType: HolidayEventType = \"none\";",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;",
+        "Prop:year": "@Prop()\nyear: number | string = 2000;"
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    "eui-year-card": {
+      "members": {
+        "Event:monthClick": "@Event()\nmonthClick?: EventEmitter<Date>;",
+        "Prop:holidayEventType": "@Prop({ attribute: \"holidayEventType\" })\nholidayEventType: HolidayEventType = \"none\";",
+        "Prop:interactive": "@Prop()\ninteractive: boolean = true;",
+        "Prop:nativeAttrs": "@Prop()\nnativeAttrs?: Record<string, any>;",
+        "Prop:selectedDate": "@Prop({ attribute: \"selectedDate\" })\nselectedDate?: Date;",
+        "Prop:showHeader": "@Prop()\nshowHeader: boolean = true;",
+        "Prop:styleValue": "@Prop({ attribute: \"styleValue\" })\nstyleValue?: string;"
+      },
+      "slots": [],
+      "customEvents": []
+    }
+  },
+  "sharedTypes": {
+    "enums.ts:CalendarViewEnum": "export enum CalendarViewEnum {\n    year = \"year\",\n    month = \"month\",\n    week = \"week\",\n    day = \"day\"\n}",
+    "enums.ts:DatepickerViewEnum": "export enum DatepickerViewEnum {\n    year = \"year\",\n    month = \"month\",\n    day = \"day\"\n}",
+    "enums.ts:FeedMode": "export enum FeedMode {\n    timeLine = \"timeLine\",\n    events = \"events\",\n    comment = \"comment\",\n    career = \"career\"\n}",
+    "enums.ts:IconStyleEnum": "export enum IconStyleEnum {\n    solid = \"solid\",\n    outline = \"outline\",\n    mini = \"mini\",\n    micro = \"micro\"\n}",
+    "types.ts:Alert": "export type Alert = {\n    message: string;\n    type: \"danger\" | \"success\";\n};",
+    "types.ts:BreadcrumbData": "export interface BreadcrumbData {\n    id: number;\n    icon?: string;\n    title: string;\n    action?: () => void;\n}",
+    "types.ts:CalendarEventPackType": "export type CalendarEventPackType = {\n    startDate: Date;\n    dueDate: Date;\n    calendarEvents: CalendarEventType[];\n};",
+    "types.ts:CalendarEventType": "export type CalendarEventType = {\n    startDate: Date;\n    dueDate: Date;\n    title: string;\n};",
+    "types.ts:CareerData": "export interface CareerData {\n    Title: string;\n    start: Date | string;\n    end: Date | string;\n}",
+    "types.ts:CheckboxValue": "export type CheckboxValue = 'null' | 'false' | 'partial' | 'true';",
+    "types.ts:ComponentSize": "export type ComponentSize = 'sm' | 'md' | 'lg';",
+    "types.ts:FeedData": "export interface FeedData {\n    Title: string;\n    description: string;\n    icon?: string;\n    iconColor?: string;\n    avatar?: string;\n    date?: Date | string;\n    dueDate?: Date | string;\n    jobType?: string;\n    careerData?: CareerData[];\n}",
+    "types.ts:Holiday": "export type Holiday = {\n    month: number;\n    day: number;\n    name: string;\n    isHoliday?: boolean;\n};",
+    "types.ts:HolidayEventType": "export type HolidayEventType = \"none\" | \"international\" | \"persian\" | \"both\";",
+    "types.ts:IconType": "export type IconType = `${IconStyleEnum}`;",
+    "types.ts:NavigatorInfo": "export interface NavigatorInfo {\n    min: number;\n    max: number;\n    value: number;\n    text: string;\n}",
+    "types.ts:Orientation": "export type Orientation = 'horizontal' | 'vertical';",
+    "types.ts:TabData": "export interface TabData {\n    title?: string;\n    icon?: string;\n    Title?: string;\n    Icon?: string;\n    badgeCounter?: string;\n}",
+    "types.ts:TreeData": "export interface TreeData {\n    id?: string;\n    Title: string;\n    Action?: () => void;\n    Children?: TreeData[];\n}",
+    "types.ts:Validation": "export type Validation = {\n    required?: boolean;\n    minLength?: number;\n    maxLength?: number;\n    pattern?: RegExp;\n    custom?: (value: string) => boolean | string;\n};",
+    "types.ts:ValidationDisplay": "export type ValidationDisplay = 'immediate' | 'blur';",
+    "types.ts:ValidationResult": "export type ValidationResult = {\n    valid: true;\n} | {\n    valid: false;\n    message?: string;\n};",
+    "types.ts:ValueMode": "export type ValueMode = 'controlled' | 'uncontrolled';"
+  },
+  "entryFields": {
+    "name": "ensemble-ui",
+    "types": "dist/types/index.d.ts",
+    "main": "dist/cjs/ensemble-ui.cjs.js",
+    "module": "dist/ensemble-ui/ensemble-ui.esm.js",
+    "collection": "dist/collection/collection-manifest.json",
+    "collection:main": "dist/collection/index.js",
+    "unpkg": "dist/ensemble-ui/ensemble-ui.esm.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/ensemble-ui/ensemble-ui.esm.js",
+      "require": "./dist/cjs/ensemble-ui.cjs.js",
+      "default": "./dist/ensemble-ui/ensemble-ui.esm.js"
+    },
+    "./components": {
+      "types": "./dist/types/components.d.ts"
+    },
+    "./components/*.js": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
+    },
+    "./components/*": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
+    },
+    "./dist/components": {
+      "types": "./dist/types/components.d.ts"
+    },
+    "./dist/components/*.js": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
+    },
+    "./dist/components/*": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
+    },
+    "./styles.css": "./dist/ensemble-ui/ensemble-ui.css",
+    "./loader": {
+      "types": "./loader/index.d.ts",
+      "import": "./loader/index.js",
+      "require": "./loader/index.cjs.js",
+      "default": "./loader/index.js"
+    },
+    "./react": {
+      "types": "./dist-react/components.d.ts",
+      "import": "./dist-react/components.js"
+    },
+    "./angular": {
+      "types": "./dist-angular/index.d.ts",
+      "import": "./dist-angular/fesm2022/angular.mjs",
+      "default": "./dist-angular/fesm2022/angular.mjs"
+    },
+    "./vue": {
+      "types": "./dist-vue/components.d.ts",
+      "import": "./dist-vue/components.js"
+    },
+    "./metadata": {
+      "types": "./dist/metadata/index.d.ts"
+    },
+    "./metadata/manifest.json": {
+      "default": "./dist/metadata/manifest.json"
+    }
+  }
+}

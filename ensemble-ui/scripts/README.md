@@ -42,6 +42,7 @@ This folder contains the repository's internal build, development, verification,
 - `verify-react-build.mjs`
 - `verify-vue-build.mjs`
 - `verify-package.mjs` (all exports, core resolution and optional npm pack check)
+- `verify-api.mjs` (conservative public source API check against `api-baseline.json`)
 
 ### Tooling regression tests
 
@@ -49,6 +50,10 @@ This folder contains the repository's internal build, development, verification,
 - `npm run test:unit` runs shared library unit tests with the existing `tsx` dependency and Node’s test runner. Both test commands run before compilation in `npm run build`.
 - Tests use temporary fixtures and do not delete real source files or build output.
 - `npm run pack:check` verifies the existing artifacts without running prepack or publishing.
+
+## API compatibility gate
+
+Run `npm run verify:api` for a standalone source declaration check. It uses the existing TypeScript dependency and does not require generated bundles. `test:unit` includes the compatibility tests. To produce a candidate for a reviewed release, run `node scripts/verify-api.mjs --snapshot > api-candidate.json` from the package root, compare with `scripts/api-baseline.json`, then explicitly update the baseline after review. Do not commit the temporary candidate or refresh the baseline to bypass a failure. See `docs/API-MIGRATION-0.0.25.md` for scope and limitations.
 
 ## Shared terminal format
 

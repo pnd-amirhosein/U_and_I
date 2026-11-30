@@ -1,8 +1,8 @@
 # Ensemble UI API conventions
 
-EUI-3.01 | Approved by maintainer at v0.0.17 | Target standard; phased implementation
+EUI-3.01–3.08 | Approved by maintainer at v0.0.17 | Final Phase 3 review at v0.0.25
 
-This document defines the target public API for new components and subsequent Phase 3 migrations. It is not a description of behavior already implemented. Existing APIs remain in effect until a versioned migration explicitly implements and documents a change. See [the source API audit](API-AUDIT.md) for the v0.0.16 baseline.
+This document defines the public API standard for new components and future migrations. Some target conventions are intentionally not implemented for all existing components; the versioned migration guides specify actual behavior and exceptions. See [the historical source API audit](API-AUDIT.md) for v0.0.16 and [the final Phase 3 compatibility review](API-MIGRATION-0.0.25.md) for the current inventory, compatibility policy and release gate.
 
 ## 1. Principles
 
@@ -95,7 +95,7 @@ Use `@Method()` with explicit Promise return types, and only expose consumer-fac
 
 Apply compatibility rules throughout Phase 3, not only in its last task. Add aliases only for equivalent contracts; define precedence when both names are set (canonical explicitly supplied value wins; legacy defaults must not override it). Preserve old attribute aliases, payload shapes, data fields, import paths and default behavior. Type narrowing, value ownership, event timing, newly emitted events, disabled semantics and default changes all count as potential compatibility changes even in 0.x. Deprecation means documented alternative, examples, and removal only in a separately approved breaking release. Maintain migration notes per version. Do not silently drop aliases or use console warnings on every render.
 
-For every runtime migration: update the API audit/migration notes, add focused behavior tests, run `npm run typecheck`, `npm run test:tooling`, `npm run test:unit`, `npm run build`, `npm run pack:check`, compare freshly generated declarations and wrapper output, and verify all affected framework showcases. Include negative tests and actual public event observations, not just syntax or helper tests. Clearly label checks blocked in the implementation environment. Maintainer approval is the final gate.
+For every runtime migration: run `npm run verify:api` and review the candidate snapshot against the approved baseline; update the API audit/migration notes, add focused behavior tests, run `npm run typecheck`, `npm run test:tooling`, `npm run test:unit`, `npm run build`, `npm run pack:check`, compare freshly generated declarations and wrapper output, and verify all affected framework showcases. Include negative tests and actual public event observations, not just syntax or helper tests. Clearly label checks blocked in the implementation environment. Maintainer approval is the final gate. The source compatibility test runs automatically in `test:unit` and therefore in `build`. The gate is conservative: signature changes (including equivalent type rewrites or printer differences) require review, not automatic acceptance. Never regenerate the baseline just to silence a failure. Additions must be captured in an explicitly reviewed baseline update for each release. Runtime behavior, native/legacy event payloads, generated declarations, shared types outside the inventoried helper files and framework bindings still need separate tests.
 
 ## 9. Approval points
 
