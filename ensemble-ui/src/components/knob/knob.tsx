@@ -1,4 +1,5 @@
 import { Component, Element, Host, Prop, Watch, h } from "@stencil/core";
+import { normalizeRatio } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from "packages/core/utils/helpers/parseStyle";
 
@@ -27,8 +28,7 @@ export class EUIKnob {
     private animationId = 0;
 
     private get percent() {
-        const p = (this.value - this.min) / (this.max - this.min);
-        return Math.max(0, Math.min(1, p));
+        return normalizeRatio(this.value, this.min, this.max);
     }
 
     componentDidLoad() {
@@ -42,8 +42,10 @@ export class EUIKnob {
     }
 
     @Watch("value")
+    @Watch("min")
+    @Watch("max")
     protected onValueChanged() {
-        this.animateProgress();
+        if (this.progressPath && this.pathLength > 0) this.animateProgress();
     }
 
     private updateStroke() {

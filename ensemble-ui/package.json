@@ -1,6 +1,6 @@
 {
   "name": "ensemble-ui",
-  "version": "0.0.10",
+  "version": "0.0.11",
   "description": "Framework-independent Ensemble UI component library built with Stencil.",
   "types": "dist/types/index.d.ts",
   "main": "dist/cjs/ensemble-ui.cjs.js",
@@ -105,7 +105,7 @@
     "verify:package": "node scripts/verify-package.mjs",
     "test:tooling": "node --test scripts/tests/package-exports.test.mjs scripts/tests/cleanup.test.mjs",
     "pack:check": "node scripts/verify-package.mjs --pack",
-    "test:unit": "tsx --test scripts/tests/native-attributes.test.ts scripts/tests/class-names.test.ts scripts/tests/parse-style.test.ts scripts/tests/events.test.ts scripts/tests/icon-paint.test.ts"
+    "test:unit": "tsx --test scripts/tests/native-attributes.test.ts scripts/tests/class-names.test.ts scripts/tests/parse-style.test.ts scripts/tests/events.test.ts scripts/tests/icon-paint.test.ts scripts/tests/values.test.ts"
   },
   "devDependencies": {
     "@angular/compiler": "^20.3.0",

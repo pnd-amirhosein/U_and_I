@@ -1,4 +1,5 @@
 import { Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
+import { formatSelectionLabel } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { isEventInside } from 'packages/core/utils/helpers/events';
 import { computePosition, autoUpdate, offset, flip, shift } from '@floating-ui/dom';
@@ -121,20 +122,7 @@ export class EUIChips {
     }
 
     private getSafeDisplay(item: any): string {
-        if (typeof item !== 'object' || item === null) return String(item);
-
-        if (this.displayField) {
-            const values = deepGet(item, this.displayField);
-            if (Array.isArray(values)) {
-                return String(values.slice(0, 3).join(' | ') ?? '');
-            } else if (values !== undefined && values !== null) {
-                return String(values);
-            }
-        }
-
-        const displayValue = item.title ?? item.name ?? `Item (ID: ${item.id})`;
-        if (!displayValue) console.warn(`eui-chips: Could not resolve displayField "${this.displayField}" in:`, item);
-        return displayValue || JSON.stringify(item);
+        return formatSelectionLabel(item, this.displayField ? deepGet(item, this.displayField) : []);
     }
 
     private renderChips() {
@@ -159,7 +147,7 @@ export class EUIChips {
             icon.name = "check"
 
             li.appendChild(icon);
-            if (this.selectedChips.find(x => { if (this.displayField) { return x[this.displayField] == itemContext } else false })) {
+            if (this.selectedChips.some(x => deepEqual(x, item))) {
                 li.classList.add("selected-item")
             }
             li.onclick = () => this.selectItem(li, item);
@@ -239,7 +227,7 @@ export class EUIChips {
             chip.appendChild(icon);
 
             const content = document.createElement("span");
-            content.textContent = chipItem.title;
+            content.textContent = this.getSafeDisplay(chipItem);
 
             chip.appendChild(icon);
             chip.appendChild(content);
@@ -276,9 +264,9 @@ export class EUIChips {
         // this.value = this.getSafeDisplay(item);
         // this.itemSelected?.emit(item);
         this.value = "";
-        if (!this.selectedChips.find(x => deepEqual(x, item))) {
+        if (!this.selectedChips.some(x => deepEqual(x, item))) {
 
-            this.selectedChips.push(item);
+            this.selectedChips = [...this.selectedChips, item];
             element.classList.add("selected-item");
         }
         else {
@@ -368,7 +356,7 @@ export class EUIChips {
                             <div class="chip-container">
                                 <div class={"chip"}>
                                     <eui-icon name="x-mark" type='solid' onClick={() => this.deleteChip(chip)} />
-                                    <span>{chip.title}</span>
+                                    <span>{this.getSafeDisplay(chip)}</span>
                                 </div>
                             </div>
                         ))}

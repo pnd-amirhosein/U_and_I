@@ -1,4 +1,5 @@
 import { Component, Prop, h, Host, Element, State, Watch, EventEmitter, Event } from '@stencil/core';
+import { stepNumericValue, toText } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { classNames } from 'packages/core/utils/helpers/classNames';
@@ -42,8 +43,9 @@ export class EUITextarea {
   /** Watch for external value changes */
   @Watch('value')
   valueChanged(newValue: string) {
-    this.isValid = this.validate(newValue);
-    if (this.inputEl) this.inputEl.value = newValue;
+    const value = toText(newValue);
+    this.isValid = this.validate(value);
+    if (this.inputEl) this.inputEl.value = value;
   }
 
   private resetInput = () => {
@@ -79,23 +81,18 @@ export class EUITextarea {
     this.isValid = this.validate(this.value);
   };
 
-  private increment = () => {
-    const current = parseFloat(this.value) || 0;
-    let next = current + this.step;
-    if (this.max !== undefined && next > this.max) next = this.max;
-    this.value = next.toString();
+  private stepValue(direction: 1 | -1) {
+    const next = stepNumericValue(this.value, this.step, direction, this.min, this.max);
+    if (next === undefined) return;
+    this.value = next;
     this.change?.emit({ value: this.value });
-  };
+  }
 
-  private decrement = () => {
-    const current = parseFloat(this.value) || 0;
-    let next = current - this.step;
-    if (this.min !== undefined && next < this.min) next = this.min;
-    this.value = next.toString();
-    this.change?.emit({ value: this.value });
-  };
+  private increment = () => this.stepValue(1);
+  private decrement = () => this.stepValue(-1);
 
   render() {
+    const value = toText(this.value);
 
     const attrs = getNativeAttributes(this.hostEl.attributes, [
       'value',
@@ -127,7 +124,7 @@ export class EUITextarea {
 
             <textarea
               ref={el => (this.inputEl = el!)}
-              value={this.value}
+              value={value}
               onInput={this.onInput}
               onBlur={(e) => this.hostEl.dispatchEvent(new CustomEvent('blur', { detail: e, bubbles: true }))}
               class={{
@@ -142,7 +139,7 @@ export class EUITextarea {
 
             <span class="icon-bar">
               {/* Clear button */}
-              {this.value.length !== 0 && this.showClear && !this.noClearButton && (
+              {value.length !== 0 && this.showClear && !this.noClearButton && (
                 <eui-icon
                   key="x-mark"
                   name='x-mark'

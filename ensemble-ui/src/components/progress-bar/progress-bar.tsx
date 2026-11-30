@@ -1,4 +1,5 @@
-import { Component, Prop, h, Host, Element, State } from '@stencil/core';
+import { Component, Prop, h, Host, Element } from '@stencil/core';
+import { clampNumber } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
@@ -15,11 +16,8 @@ export class EUIProgressbar {
     @Prop() size: "sm" | "md" | "lg" = "md";
     @Prop() value: number = 0;
 
-    @State() value_state: number = 0
-
     render() {
-        if (0 > this.value || this.value > 1) throw "Value must be between 0 and 1!"
-        else this.value_state = this.value;
+        const value = clampNumber(this.value, 0, 1);
 
         const attrs = getNativeAttributes(this.hostEl.attributes, ['size', 'value']);
 
@@ -33,7 +31,7 @@ export class EUIProgressbar {
                         [`prg--${this.size}`]: true,
                         'prg--bar': true
                     }}>
-                    <div class="prg--value" style={{ "width": this.value_state * 100 + "%" }}></div>
+                    <div class="prg--value" style={{ "width": value * 100 + "%" }}></div>
                 </div>
             </Host>
         );

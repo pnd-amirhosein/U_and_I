@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.0.11
+
+### EUI-2.04 · Shared value normalization
+
+- Added dependency-free text, numeric range, decimal step and selection label helpers.
+- Input and Textarea preserve nullable text rendering and finite decimal steps; invalid step configurations do not emit changes.
+- Slider and Progress Bar clamp displayed ratios; Slider responds to external value updates and ignores zero-width pointer calculations. Knob handles invalid ranges and reacts to bound changes.
+- Paginator normalizes page bounds and rejects invalid page requests, including ellipsis clicks.
+- Dropdown, Chips and Autocomplete preserve meaningful falsy labels. Chips uses item equality rather than truthiness or label equality for selection.
+- Added focused regression tests; no dependency, public prop type or event payload changes.
+
 ## 0.0.10
 
 ### EUI-2.03 · Shared event utilities and icon color fix

@@ -1,4 +1,5 @@
-import { Component, Prop, h, Host, Element, State, Event, EventEmitter } from '@stencil/core';
+import { Component, Prop, h, Host, Element, State, Watch, Event, EventEmitter } from '@stencil/core';
+import { clampNumber, normalizeRatio } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
@@ -21,11 +22,16 @@ export class EUISlider {
     @State() dragging: boolean = false;
 
     componentWillLoad() {
+        this.syncValue();
+    }
+
+    @Watch("value")
+    syncValue() {
         this.value_state = this.clamp(this.value);
     }
 
     clamp(v: number) {
-        return Math.min(1, Math.max(0, v));
+        return clampNumber(v, 0, 1);
     }
 
     updateValueFromEvent(ev: MouseEvent) {
@@ -33,12 +39,12 @@ export class EUISlider {
         if (!bar) return;
 
         const rect = bar.getBoundingClientRect();
-        const x = ev.clientX - rect.left;
-        const percent = this.clamp(x / rect.width);
+        if (!Number.isFinite(rect.width) || rect.width <= 0 || !Number.isFinite(ev.clientX)) return;
+        const percent = normalizeRatio(ev.clientX - rect.left, 0, rect.width);
 
         this.value_state = percent;        
 
-        this.change.emit(Number((+percent).toFixed(2)));
+        this.change.emit(Number(percent.toFixed(2)));
     }
 
     onMouseDown = (ev: MouseEvent) => {
@@ -60,11 +66,6 @@ export class EUISlider {
     }
 
     render() {
-        if (this.value < 0 || this.value > 1)
-            throw "Value must be between 0 and 1!";
-        else
-            this.value_state = this.value_state;
-
         const attrs = getNativeAttributes(this.hostEl.attributes, ['size', 'value', 'valueChange']);
 
         return (

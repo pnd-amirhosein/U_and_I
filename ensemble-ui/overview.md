@@ -26,3 +26,5 @@ EUI/
 ```
 
 The core component implementation and design tokens are the source of truth. Build outputs and framework wrapper sources are generated, not edited manually. The sibling showcase applications are independent consumers of the same local package.
+
+Shared value helpers live in `packages/core/utils/helpers/values.ts`. Text conversion, numeric stepping, ratio normalization and selection labels are independently tested. Public component values and event payload types remain component-owned; normalize at the point of use rather than coercing arbitrary props globally.

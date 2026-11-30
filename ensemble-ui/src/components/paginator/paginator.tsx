@@ -1,4 +1,5 @@
 import { Component, Prop, h, Host, Element, Watch, State, Event, EventEmitter } from '@stencil/core';
+import { clampNumber } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { classNames } from 'packages/core/utils/helpers/classNames';
@@ -28,13 +29,22 @@ export class EUIPaginator {
         }
     }
 
+    private pageCount(total: number): number {
+        return clampNumber(Math.trunc(total), 1, Number.MAX_SAFE_INTEGER);
+    }
+
+    private pageNumber(page: number, total: number): number {
+        return clampNumber(Math.trunc(page), 1, this.pageCount(total));
+    }
+
     getPagination(
         totalPages: number,
         defaultCurrentPage: number
     ): (number | "...")[] {
 
-        if (totalPages <= 1) return [1];
-        defaultCurrentPage = Math.max(1, Math.min(defaultCurrentPage, totalPages));
+        totalPages = this.pageCount(totalPages);
+        if (totalPages === 1) return [1];
+        defaultCurrentPage = this.pageNumber(defaultCurrentPage, totalPages);
 
         const pages: (number | "...")[] = [];
 
@@ -67,21 +77,26 @@ export class EUIPaginator {
     }
 
     changePage(item: number) {
-        if (this.disabled) return;
+        if (this.disabled || !Number.isSafeInteger(item) || item < 1 || item > this.pageCount(this.totalPages)) return;
         this.defaultCurrentPage = item;
+        this.paginatorFormat = this.getPagination(this.totalPages, item);
         this.currentPage?.emit(item)
     }
 
     previous(item: number) {
-        if (item == 1) return;
-        this.changePage(item - 1)
+        const page = this.pageNumber(item, this.totalPages);
+        if (page === 1) return;
+        this.changePage(page - 1)
     }
     next(item: number) {
-        if (item == this.totalPages) return
-        this.changePage(item + 1)
+        const page = this.pageNumber(item, this.totalPages);
+        if (page === this.pageCount(this.totalPages)) return;
+        this.changePage(page + 1)
     }
 
     render() {
+        const page = this.pageNumber(this.defaultCurrentPage, this.totalPages);
+        const total = this.pageCount(this.totalPages);
 
         const attrs = getNativeAttributes(this.hostEl.attributes, [
             'defaultCurrentPage',
@@ -101,13 +116,13 @@ export class EUIPaginator {
                             [`pg--disabled`]: this.disabled == true
                         }}
                     >
-                        <div class={classNames("item previous-button", +this.defaultCurrentPage == 1 && "disable")} onClick={() => { this.previous(+this.defaultCurrentPage) }}>
+                        <div class={classNames("item previous-button", page === 1 && "disable")} onClick={() => { this.previous(page) }}>
                             <eui-icon name="chevron-left" type="mini" />
                         </div>
 
                         {this.paginatorFormat.map(item => (
-                            <div class={item === "..." ? "item separator" : `item number ${item == this.defaultCurrentPage ? "active" : ""}`}
-                                onClick={() => { this.changePage(+item) }}>
+                            <div class={item === "..." ? "item separator" : `item number ${item === page ? "active" : ""}`}
+                                onClick={typeof item === "number" ? () => this.changePage(item) : undefined}>
                                 {item === "..." ?
                                     <span class="separator-box"><span></span><span></span><span></span></span>
                                     :
@@ -116,7 +131,7 @@ export class EUIPaginator {
                             </div>
                         ))}
 
-                        <div class={classNames("item next-button", +this.defaultCurrentPage == this.totalPages && "disable")} onClick={() => { this.next(+this.defaultCurrentPage) }}>
+                        <div class={classNames("item next-button", page === total && "disable")} onClick={() => { this.next(page) }}>
                             <eui-icon name="chevron-right" type="mini" />
                         </div>
                     </div>

@@ -1,4 +1,5 @@
 import { Component, h, State, Element, Listen, Prop, EventEmitter, Event, Watch } from '@stencil/core';
+import { formatSelectionLabel, toText } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { isEventInside } from 'packages/core/utils/helpers/events';
 import { computePosition, autoUpdate, offset, flip, shift } from '@floating-ui/dom';
@@ -36,9 +37,7 @@ export class EUIDropdown {
 
     @Watch('defaultValue')
     defaultValueChanged(newValue: string) {
-        if (newValue !== undefined) {
-            this.value = newValue;
-        }
+        this.value = toText(newValue);
     }
 
     // make openCloseDropdown an arrow so `this` is preserved
@@ -100,20 +99,7 @@ export class EUIDropdown {
     }
 
     private getSafeDisplay(item: any): string {
-        if (typeof item !== 'object' || item === null) return String(item);
-
-        if (this.displayField) {
-            const values = deepGet(item, this.displayField);
-            if (Array.isArray(values)) {
-                return String(values.slice(0, 3).join(' | ') ?? '');
-            } else if (values !== undefined && values !== null) {
-                return String(values);
-            }
-        }
-
-        const displayValue = item.title ?? item.name ?? `Item (ID: ${item.id})`;
-        if (!displayValue) console.warn(`eui-dropdown: Could not resolve displayField "${this.displayField}" in:`, item);
-        return displayValue || JSON.stringify(item);
+        return formatSelectionLabel(item, this.displayField ? deepGet(item, this.displayField) : []);
     }
 
     private renderDropdown() {
@@ -228,9 +214,7 @@ export class EUIDropdown {
     }
 
     componentWillLoad() {
-        if (this.defaultValue !== undefined && this.defaultValue !== '') {
-            this.value = this.defaultValue;
-        }
+        this.value = toText(this.defaultValue);
     }
 
     render() {

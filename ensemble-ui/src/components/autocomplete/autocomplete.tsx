@@ -1,4 +1,5 @@
 import { Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
+import { formatSelectionLabel } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { isEventInside } from 'packages/core/utils/helpers/events';
 import { computePosition, autoUpdate, offset, flip, shift } from '@floating-ui/dom';
@@ -44,7 +45,7 @@ export class EUIAutoComplete {
     try {
       // This promise now resolves with any[]
       const results = await this.fetchSuggestions(this.value);
-      this.suggestions = results;
+      this.suggestions = Array.isArray(results) ? results : [];
     } catch (error) {
       console.error('Error fetching suggestions:', error);
       this.suggestions = [];
@@ -59,32 +60,8 @@ export class EUIAutoComplete {
   }
 
   private getSafeDisplay(item: any): string {
-    // 1. If it's a primitive (like a string), return it directly.
-    if (typeof item !== 'object' || item === null) {
-      return String(item);
-    }
-
-    // 2. If displayField is specified, try to use it.
-    if (this.displayField && item[this.displayField]) {
-      return String(item[this.displayField]);
-    }
-
-    // 3. Fallback: If no displayField or the field is missing, 
-    //    we return a placeholder string instead of the whole JSON.
-    //    We can still log the warning if you want, but this prevents the ugly input value.
-    const displayValue = item.title || item.name || `Item (ID: ${item.id})`; // Try common fields
-
-    if (!this.displayField) {
-      console.warn("eui-auto-complete: No 'displayField' prop provided. Using best guess or JSON string.");
-    }
-
-    // Only warn about missing field if displayField *was* set.
-    if (this.displayField && !item[this.displayField]) {
-      console.warn(`displayField "${this.displayField}" not found in item.`, item);
-    }
-
-    // Use a reasonable fallback display value
-    return displayValue || JSON.stringify(item);
+    const value = item != null && this.displayField ? item[this.displayField] : undefined;
+    return formatSelectionLabel(item, [value]);
   }
 
   private renderDropdown() {
