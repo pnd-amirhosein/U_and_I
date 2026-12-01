@@ -31,7 +31,8 @@ function fixture() {
             const inline = node.style.getPropertyValue(name);
             if (inline !== '') return inline === 'initial' ? '' : inline;
             if (node.css.has(name)) return node.css.get(name);
-            return node.parentElement ? document.defaultView.getComputedStyle(node.parentElement).getPropertyValue(name) : '';
+            if (name === 'direction' && ['ltr', 'rtl'].includes(node.getAttribute('dir'))) return node.getAttribute('dir');
+            return node.parentElement ? document.defaultView.getComputedStyle(node.parentElement).getPropertyValue(name) : name === 'direction' ? 'ltr' : '';
         },
     }) };
     function element(parentElement = null) {
@@ -336,4 +337,61 @@ test('new popup and field roles are registered, scoped, mirrored and restored wi
     controller.reset();
     for (const name of Object.keys(overrides)) assert.equal(f.computed(f.popup, name), f.computed(f.body, name));
     scope.clear(); controller.dispose();
+});
+
+
+test('detached direction is synchronized before measurement, follows scoped dir changes and restores on close', () => {
+    const f = fixture(); const scope = new CleanupScope();
+    const observed = []; let changed; let disconnected = 0;
+    f.document.defaultView.MutationObserver = class {
+        constructor(callback) { changed = callback; }
+        observe(node, options) { observed.push([node, options]); }
+        disconnect() { disconnected++; }
+    };
+    f.panel.setAttribute('dir', 'rtl');
+    const measured = [];
+    const position = createOverlayPositioner((_anchor, _popup, update) => { update(); return () => {}; }, async () => {
+        measured.push([f.computed(f.popup, 'direction'), f.popup.getAttribute('dir')]);
+        return { x: 1, y: 2 };
+    }, bindOverlayTheme);
+    position(scope, f.trigger, f.popup);
+    assert.deepEqual(measured, [['rtl', 'rtl']]);
+    assert.deepEqual(new Set(observed.map(([node]) => node)), new Set([f.trigger, f.panel, f.body, f.html]));
+    assert.equal(observed.length, 4);
+    assert.ok(observed.every(([, options]) => options.attributes && options.attributeFilter.join() === 'dir' && !options.subtree));
+    f.panel.setAttribute('dir', 'ltr'); changed();
+    assert.deepEqual(measured.at(-1), ['ltr', 'ltr']);
+    f.html.setAttribute('dir', 'rtl'); changed();
+    assert.deepEqual(measured.at(-1), ['ltr', 'ltr']);
+    f.panel.removeAttribute('dir'); changed();
+    assert.deepEqual(measured.at(-1), ['rtl', 'rtl']);
+    scope.clear(); assert.equal(disconnected, 1);
+    assert.equal(f.popup.getAttribute('dir'), null);
+    assert.equal(f.popup.style.getPropertyValue('direction'), '');
+    const count = measured.length; changed(); assert.equal(measured.length, count);
+});
+
+test('popup direction respects local attributes and CSS, and explicit refresh supports CSS-only scopes', () => {
+    const f = fixture(); const scope = new CleanupScope(); const theme = createThemeController(f.panel);
+    f.panel.css.set('direction', 'rtl');
+    f.popup.setAttribute('dir', 'ltr');
+    bindOverlayTheme(scope, f.trigger, f.popup, () => {});
+    assert.equal(f.computed(f.popup, 'direction'), 'ltr');
+    scope.clear(); assert.equal(f.popup.getAttribute('dir'), 'ltr');
+    f.popup.removeAttribute('dir');
+    f.popup.style.setProperty('direction', 'ltr', 'important');
+    bindOverlayTheme(scope, f.trigger, f.popup, () => {});
+    assert.equal(f.popup.getAttribute('dir'), 'ltr');
+    scope.clear(); assert.equal(f.popup.style.getPropertyPriority('direction'), 'important');
+    f.popup.style.removeProperty('direction');
+    bindOverlayTheme(scope, f.trigger, f.popup, () => {});
+    assert.equal(f.popup.getAttribute('dir'), 'rtl');
+    f.panel.css.set('direction', 'ltr'); theme.refresh();
+    assert.equal(f.popup.getAttribute('dir'), 'ltr');
+    f.popup.setAttribute('dir', 'rtl'); f.popup.style.setProperty('direction', 'rtl', 'important');
+    theme.refresh(); scope.clear();
+    assert.equal(f.popup.getAttribute('dir'), 'rtl');
+    assert.equal(f.popup.style.getPropertyValue('direction'), 'rtl');
+    assert.equal(f.popup.style.getPropertyPriority('direction'), 'important');
+    theme.dispose();
 });

@@ -20,11 +20,11 @@ eui-stat {
             align-items: center;
             justify-content: center;
             padding: var(--space-xl) var(--space-3xl);
-            border-left: 1px solid var(--eui-stat-border, var(--eui-border, var(--color-neutral-200)));
+            border-inline-start: 1px solid var(--eui-stat-border, var(--eui-border, var(--color-neutral-200)));
             gap: var(--space-lg);
 
             @include scheme.dark {
-                border-left: 1px solid var(--eui-stat-border, var(--eui-border, var(--color-neutral-500)));
+                border-inline-start: 1px solid var(--eui-stat-border, var(--eui-border, var(--color-neutral-500)));
             }
 
 
@@ -47,7 +47,7 @@ eui-stat {
             flex-direction: column;
 
             .stat--item {
-                border-left: unset;
+                border-inline-start: unset;
                 border-top: 1px solid var(--eui-stat-border, var(--eui-border, var(--color-neutral-200)));
                 padding: var(--space-3xl) var(--space-xl);
 

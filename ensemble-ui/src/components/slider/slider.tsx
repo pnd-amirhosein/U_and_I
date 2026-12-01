@@ -72,7 +72,10 @@ export class EUISlider {
 
         const rect = bar.getBoundingClientRect();
         if (!Number.isFinite(rect.width) || rect.width <= 0 || !Number.isFinite(ev.clientX)) return;
-        const percent = normalizeRatio(ev.clientX - rect.left, 0, rect.width);
+        // Flex starts at the inline start; pointer coordinates remain physical.
+        const rtl = this.hostEl.ownerDocument?.defaultView?.getComputedStyle(bar).direction === 'rtl';
+        const distance = ev.clientX - rect.left;
+        const percent = normalizeRatio(rtl ? rect.width - distance : distance, 0, rect.width);
 
         const previous = Number(this.value_state.toFixed(2));
         const next = Number(percent.toFixed(2));

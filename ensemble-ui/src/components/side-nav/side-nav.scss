@@ -16,7 +16,7 @@ eui-side-nav {
         --snv-available-width: 100vw;
         position: absolute;
         top: 0;
-        left: 0;
+        inset-inline-start: 0;
         height: 100%;
         width: 100%;
         z-index: 5;
@@ -29,37 +29,23 @@ eui-side-nav {
             align-items: flex-start;
             justify-content: space-between;
 
-            &.snv--ltr {
-                border-right: 1px solid var(--eui-side-nav-border, var(--eui-border-subtle, var(--color-neutral-200)));
-            }
-
-            &.snv--rtl {
-                border-left: 1px solid var(--eui-side-nav-border, var(--eui-border-subtle, var(--color-neutral-200)));
-            }
+            border-inline-end: 1px solid var(--eui-side-nav-border, var(--eui-border-subtle, var(--color-neutral-200)));
         }
 
         &.snv--compact {
             top: 50%;
             transform: translateY(-50%);
-            left: calc(var(--space-2xl)/2);
+            inset-inline-start: calc(var(--space-2xl)/2);
             height: fit-content;
             max-height: 100%;
             align-items: flex-start;
             justify-content: center;
-            border-right: unset;
             border: 1px solid var(--eui-side-nav-border, var(--eui-border-subtle, var(--color-neutral-200)));
             border-radius: var(--eui-side-nav-compact-radius, var(--radius-5xl));
         }
 
-        &.snv--rtl {
-            direction: rtl;
-            left: unset;
-            right: 0;
-
-            &.snv--compact {
-                right: calc(var(--space-2xl)/2);
-            }
-        }
+        &.snv--ltr { direction: ltr; }
+        &.snv--rtl { direction: rtl; }
 
         &.snv--start {
             justify-content: flex-start !important;
@@ -134,8 +120,6 @@ eui-side-nav {
 
         @include scheme.dark {
             border-color: var(--eui-side-nav-border, var(--eui-border-subtle, var(--color-neutral-600))) !important;
-            border-right-color: var(--eui-side-nav-border, var(--eui-border-subtle, var(--color-neutral-600))) !important;
-            border-left-color: var(--eui-side-nav-border, var(--eui-border-subtle, var(--color-neutral-600))) !important;
             background-color: var(--eui-side-nav-background, var(--eui-surface, var(--color-neutral-900)));
             color: var(--eui-side-nav-text, var(--eui-text, var(--color-neutral-50)));
         }

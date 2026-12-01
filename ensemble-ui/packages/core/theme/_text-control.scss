@@ -17,7 +17,7 @@
 @mixin alert {
     position: absolute;
     top: calc(100% + var(--space-sm));
-    left: var(--space-sm);
+    inset-inline-start: var(--space-sm);
     display: inline-flex;
     align-items: center;
     gap: var(--space-md);

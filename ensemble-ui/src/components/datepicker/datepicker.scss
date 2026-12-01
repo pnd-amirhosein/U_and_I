@@ -133,3 +133,6 @@
 
 eui-datepicker .eui--datepicker[data-eui-disabled="true"] .menu-opener { cursor: not-allowed; }
 eui-datepicker .eui--datepicker[data-eui-readonly="true"] .menu-opener { cursor: default; }
+
+
+.eui-datepicker-menu:dir(rtl) .topbar > eui-icon.menu-opener { scale: -1 1; }

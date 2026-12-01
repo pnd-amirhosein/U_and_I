@@ -141,3 +141,8 @@ See [CSS token adoption](docs/CSS-TOKEN-ADOPTION.md). Runtime customization now 
 ## Responsive layout and sizing (EUI-5.06)
 
 See [responsive CSS layout](docs/CSS-RESPONSIVE.md). Side Nav reserves its collapsed icon rail and expands to viewport-bounded content width; Tree branches use intrinsic height. Input, Textarea and Chips use normal-flow actions; long navigation labels wrap or scroll in their own containers. Native-input popup geometry follows the full field while theme inheritance remains tied to the native input. The six popup identities, public component APIs, 264 registered customization names and all four showcase playgrounds are unchanged.
+
+
+## RTL and detached overlay consistency (EUI-5.07)
+
+See [RTL and detached overlays](docs/CSS-RTL.md). Prefer HTML `dir` on the document or a local subtree. Logical separators, corners, connectors and navigation arrows follow direction; Slider maps physical pointer coordinates to its inline-start-relative fill. Side Nav retains its explicit direction prop. The six detached popup paths synchronize computed direction and semantic `dir` before Floating UI measures, observe ancestor `dir` changes while open, and restore owned styles/attributes on cleanup. CSS-only changes still use `refresh()` or reopening. Physical Color Picker/Toggle geometry remains unchanged. All 264 registered names and existing component APIs are preserved.

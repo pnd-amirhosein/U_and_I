@@ -39,7 +39,7 @@ eui-stepper .stp .step .top {
         width: 100%;
         position: absolute;
         top: calc(50% - 1px);
-        left: calc(var(--space-3xl) + 1px + var(--space-lg));
+        inset-inline-start: calc(var(--space-3xl) + 1px + var(--space-lg));
         height: 1px;
         background: red;
     }

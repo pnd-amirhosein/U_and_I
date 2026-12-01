@@ -31,7 +31,7 @@
             content: '';
             position: absolute;
             bottom: 0px;
-            right: -1px;
+            inset-inline-end: -1px;
             height: 1px;
             width: calc(100% + 2px);
             background: var(--color-neutral-200);
@@ -52,7 +52,7 @@
                 content: '';
                 position: absolute;
                 bottom: 0px;
-                right: -1px;
+                inset-inline-end: -1px;
                 height: 1px;
                 width: calc(100% + 2px);
                 background: var(--color-neutral-200);
@@ -74,7 +74,7 @@
                 content: '';
                 position: absolute;
                 bottom: 0px;
-                right: -1px;
+                inset-inline-end: -1px;
                 height: 1px;
                 width: calc(100% + 2px);
                 background: var(--color-neutral-200);
@@ -95,7 +95,7 @@
                     content: '';
                     position: absolute;
                     bottom: -1px;
-                    right: 0px;
+                    inset-inline-end: 0px;
                     width: 1px;
                     height: calc(100% + 2px);
                     background: var(--color-neutral-200);
@@ -116,7 +116,7 @@
                 content: '';
                 position: absolute;
                 bottom: 0px;
-                right: -1px;
+                inset-inline-end: -1px;
                 height: 1px;
                 width: calc(100% + 2px);
                 background: var(--color-neutral-100);

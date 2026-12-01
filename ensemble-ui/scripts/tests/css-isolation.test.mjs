@@ -33,7 +33,7 @@ test('Tree scopes both bare list states and generic classes without increasing s
     assert.ok(selectors.includes(':where(eui-tree .tree) li:hover'));
     assert.ok(selectors.includes(':where(eui-tree .tree) li:has(.selected):not(:has(> .children))'));
     assert.ok(selectors.every(selector => selector.startsWith(':where(eui-tree')));
-    assert.equal(selectors.length, 15);
+    assert.equal(selectors.length, 16);
     assert.ok(selectors.includes(':where(eui-tree) .tree-item > .title'));
 });
 

@@ -67,8 +67,9 @@
                 background: var(--color-secondary-400);
                 position: absolute;
                 top: -12px;
-                right: 0;
-                border-radius: var(--eui-card-radius, var(--radius-lg)) var(--radius-lg) 0 0;
+                inset-inline-end: 0;
+                border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+                border-start-start-radius: var(--eui-card-radius, var(--radius-lg));
                 z-index: 1;
             }
         }

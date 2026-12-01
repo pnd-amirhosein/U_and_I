@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.43
+
+### EUI-5.07 · RTL and detached overlay consistency
+
+- Convert direction-sensitive separators, corners, anchors and horizontal connectors to logical CSS properties. Mirror directional navigation artwork, preserve physical geometry, and correct Slider's RTL pointer mapping and Side Nav's explicit LTR direction.
+- Synchronize computed direction and semantic `dir` across all six detached popup paths before positioning; observe ancestor `dir` changes while open, preserve popup-local overrides and restore owned writes on cleanup.
+- Add six regression groups; preserve public APIs, tokens and dependencies. See `docs/CSS-RTL.md`.
+
 ## 0.0.42
 
 ### EUI-5.06 · Responsive layout and sizing

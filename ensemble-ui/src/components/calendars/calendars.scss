@@ -348,19 +348,19 @@ eui-month-view {
             line-height: 1.5;
             height: calc(1.5em * 4);
             border-radius: 0 !important;
-            border-right: 1px solid var(--eui-border, var(--color-neutral-200));
+            border-inline-end: 1px solid var(--eui-border, var(--color-neutral-200));
             border-bottom: 1px solid var(--eui-border, var(--color-neutral-200));
             display: flex;
             flex-direction: column;
             overflow: hidden;
 
             @include scheme.dark {
-                border-right: 1px solid var(--eui-border, var(--color-neutral-500));
+                border-inline-end: 1px solid var(--eui-border, var(--color-neutral-500));
                 border-bottom: 1px solid var(--eui-border, var(--color-neutral-500));
             }
 
             &:nth-child(7n) {
-                border-right: unset;
+                border-inline-end: unset;
             }
 
             &:nth-last-child(-n + 7) {
@@ -474,7 +474,7 @@ eui-week-view {
             line-height: 1.5;
             // height: calc(1.5em * 4);
             border-radius: 0 !important;
-            border-right: 1px solid var(--color-neutral-100);
+            border-inline-end: 1px solid var(--color-neutral-100);
             border-bottom: 1px solid var(--color-neutral-100);
             display: flex;
             flex-direction: column;
@@ -482,12 +482,12 @@ eui-week-view {
             // overflow: hidden;`
 
             @include scheme.dark {
-                border-right: 1px solid var(--color-neutral-600);
+                border-inline-end: 1px solid var(--color-neutral-600);
                 border-bottom: 1px solid var(--color-neutral-600);
             }
 
             &:nth-child(8n) {
-                border-right: unset;
+                border-inline-end: unset;
             }
 
             &:nth-last-child(-n + 8) {
@@ -606,7 +606,7 @@ eui-week-view {
                 z-index: 1;
                 position: absolute;
                 top: 0;
-                right: 0;
+                inset-inline-end: 0;
                 width: 100%;
                 height: 100%;
                 pointer-events: none;
@@ -628,7 +628,7 @@ eui-week-view {
                 display: flex;
                 width: 100%;
                 position: absolute;
-                right: 0;
+                inset-inline-end: 0;
                 align-items: center;
                 gap: var(--space-3xl);
                 font-size: var(--font-caption-fontSize);
@@ -787,7 +787,7 @@ eui-day-view {
             line-height: 1.5;
             // height: calc(1.5em * 4);
             border-radius: 0 !important;
-            border-right: 1px solid var(--color-neutral-100);
+            border-inline-end: 1px solid var(--color-neutral-100);
             border-bottom: 1px solid var(--color-neutral-100);
             display: flex;
             flex-direction: column;
@@ -795,12 +795,12 @@ eui-day-view {
             // overflow: hidden;`
 
             @include scheme.dark {
-                border-right: 1px solid var(--color-neutral-600);
+                border-inline-end: 1px solid var(--color-neutral-600);
                 border-bottom: 1px solid var(--color-neutral-600);
             }
 
             &:nth-child(8n) {
-                border-right: unset;
+                border-inline-end: unset;
             }
 
             &:nth-last-child(-n + 8) {
@@ -919,7 +919,7 @@ eui-day-view {
                 z-index: 1;
                 position: absolute;
                 top: 0;
-                right: 0;
+                inset-inline-end: 0;
                 width: 100%;
                 height: 100%;
                 pointer-events: none;
@@ -941,7 +941,7 @@ eui-day-view {
                 display: flex;
                 width: 100%;
                 position: absolute;
-                right: 0;
+                inset-inline-end: 0;
                 align-items: center;
                 gap: var(--space-3xl);
                 font-size: var(--font-caption-fontSize);
@@ -1154,3 +1154,4 @@ eui-calendar {
     display: flex;
     flex-direction: column;
 }
+:where(eui-calendar-navigator) > .eui--calendar-navigator:dir(rtl) :is(.previous-button, .next-button) > eui-icon { scale: -1 1; }

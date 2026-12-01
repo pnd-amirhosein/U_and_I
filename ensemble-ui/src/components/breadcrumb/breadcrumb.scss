@@ -43,3 +43,5 @@
         }
     }
 }
+
+:where(eui-breadcrumb) > .brd:dir(rtl) .brd--item > .icon > eui-icon { scale: -1 1; }

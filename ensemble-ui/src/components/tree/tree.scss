@@ -55,7 +55,7 @@
 
 :where(eui-tree) .tree li {
     padding: 0 var(--space-2xl);
-    border-left: 1px solid var(--color-neutral-100);
+    border-inline-start: 1px solid var(--color-neutral-100);
     color: var(--eui-tree-muted-text, var(--eui-text-muted, var(--color-neutral-300)));
 
     @include scheme.dark {
@@ -110,3 +110,6 @@
         transition: none;
     }
 }
+
+// Mirror the collapsed arrow; expanded branches point down in both directions.
+:where(eui-tree) .chevron:dir(rtl):not(.expanded) { transform: scaleX(-1); }

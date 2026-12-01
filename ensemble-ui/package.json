@@ -1,6 +1,6 @@
 {
   "name": "ensemble-ui",
-  "version": "0.0.42",
+  "version": "0.0.43",
   "description": "Framework-independent Ensemble UI component library built with Stencil.",
   "types": "dist/types/index.d.ts",
   "main": "dist/cjs/ensemble-ui.cjs.js",
@@ -134,7 +134,7 @@
     "test:tooling": "node --test scripts/tests/package-exports.test.mjs scripts/tests/cleanup.test.mjs",
     "pack:check": "node scripts/verify-package.mjs --pack",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test:unit": "tsx --test scripts/tests/native-attributes.test.ts scripts/tests/class-names.test.ts scripts/tests/parse-style.test.ts scripts/tests/events.test.ts scripts/tests/icon-paint.test.ts scripts/tests/values.test.ts scripts/tests/lifecycle.test.ts scripts/tests/overlay-position.test.ts scripts/tests/type-contracts.test.ts scripts/tests/shared-architecture.test.ts scripts/tests/property-contracts.test.mjs scripts/tests/event-contracts.test.mjs scripts/tests/value-ownership.test.mjs scripts/tests/interaction-states.test.mjs scripts/tests/validation-contracts.test.mjs scripts/tests/public-methods.test.mjs scripts/tests/api-compatibility.test.mjs scripts/tests/token-audit.test.mjs scripts/tests/token-references.test.mjs scripts/tests/semantic-tokens.test.mjs scripts/tests/component-tokens.test.mjs scripts/tests/runtime-theme.test.mjs scripts/tests/color-scheme.test.mjs scripts/tests/custom-branding.test.mjs scripts/tests/typography-theme.test.mjs scripts/tests/token-generation.test.mjs scripts/tests/css-audit.test.mjs scripts/tests/css-isolation.test.mjs scripts/tests/css-specificity.test.mjs scripts/tests/css-foundations.test.mjs scripts/tests/token-adoption.test.mjs scripts/tests/css-responsive.test.mjs",
+    "test:unit": "tsx --test scripts/tests/native-attributes.test.ts scripts/tests/class-names.test.ts scripts/tests/parse-style.test.ts scripts/tests/events.test.ts scripts/tests/icon-paint.test.ts scripts/tests/values.test.ts scripts/tests/lifecycle.test.ts scripts/tests/overlay-position.test.ts scripts/tests/type-contracts.test.ts scripts/tests/shared-architecture.test.ts scripts/tests/property-contracts.test.mjs scripts/tests/event-contracts.test.mjs scripts/tests/value-ownership.test.mjs scripts/tests/interaction-states.test.mjs scripts/tests/validation-contracts.test.mjs scripts/tests/public-methods.test.mjs scripts/tests/api-compatibility.test.mjs scripts/tests/token-audit.test.mjs scripts/tests/token-references.test.mjs scripts/tests/semantic-tokens.test.mjs scripts/tests/component-tokens.test.mjs scripts/tests/runtime-theme.test.mjs scripts/tests/color-scheme.test.mjs scripts/tests/custom-branding.test.mjs scripts/tests/typography-theme.test.mjs scripts/tests/token-generation.test.mjs scripts/tests/css-audit.test.mjs scripts/tests/css-isolation.test.mjs scripts/tests/css-specificity.test.mjs scripts/tests/css-foundations.test.mjs scripts/tests/token-adoption.test.mjs scripts/tests/css-responsive.test.mjs scripts/tests/css-rtl.test.mjs",
     "verify:api": "node scripts/verify-api.mjs",
     "audit:tokens": "node scripts/audit-tokens.mjs",
     "build:theme": "tsc -p theme-tsconfig.json && node scripts/finalize-theme-build.mjs",
