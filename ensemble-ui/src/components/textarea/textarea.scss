@@ -1,3 +1,5 @@
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
 :host {
 
     .textarea,
@@ -147,7 +149,7 @@
         }
     }
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.dark {
         .textarea {
             background-color: var(--color-neutral-900);
             color: var(--color-neutral-100);

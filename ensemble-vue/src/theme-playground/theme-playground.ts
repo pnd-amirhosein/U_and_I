@@ -1,4 +1,10 @@
-import { createThemeController, type ThemeOverrides, type ThemeTokenName } from 'ensemble-ui/theme';
+import { createThemeController, type ThemeOverrides, type ThemeTokenName, type ThemeScheme } from 'ensemble-ui/theme';
+
+export const schemeOptions = [
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+  { value: 'system', label: 'System' },
+] as const satisfies ReadonlyArray<{ value: ThemeScheme; label: string }>;
 
 // Showcase-only presets. These are examples, not library defaults.
 export const themePresets = [
@@ -42,6 +48,7 @@ export const defaultToken = tokenOptions[0].name;
 export const tokenHint = (name: string) => tokenOptions.find(token => token.name === name)?.example ?? '';
 
 export interface PlaygroundState {
+  readonly scheme: ThemeScheme;
   readonly preset: string;
   readonly overrides: ThemeOverrides;
   readonly message: string;
@@ -49,7 +56,7 @@ export interface PlaygroundState {
 }
 
 export const initialState: PlaygroundState = {
-  preset: 'Ensemble', overrides: {}, message: 'Using existing EUI defaults.', error: false,
+  scheme: 'system', preset: 'Ensemble', overrides: {}, message: 'Using existing EUI defaults.', error: false,
 };
 
 export function overrideValue(state: PlaygroundState, name: string): string {
@@ -59,7 +66,7 @@ export function overrideValue(state: PlaygroundState, name: string): string {
 
 export function createThemePlayground(target: HTMLElement) {
   const controller = createThemeController(target);
-  let state = initialState;
+  let state: PlaygroundState = { ...initialState, scheme: controller.getScheme() };
 
   function fail(message: string): PlaygroundState {
     state = { ...state, message, error: true };
@@ -69,7 +76,7 @@ export function createThemePlayground(target: HTMLElement) {
   function apply(overrides: ThemeOverrides, preset: string, message: string): PlaygroundState {
     try {
       controller.apply(overrides);
-      state = { preset, overrides: { ...overrides }, message, error: false };
+      state = { ...state, preset, overrides: { ...overrides }, message, error: false };
       return state;
     } catch (error) {
       return fail(error instanceof Error ? error.message : 'Unable to apply theme.');
@@ -85,6 +92,16 @@ export function createThemePlayground(target: HTMLElement) {
   }
 
   return {
+    getState(): PlaygroundState { return state; },
+    selectScheme(mode: ThemeScheme): PlaygroundState {
+      try {
+        controller.setScheme(mode);
+        state = { ...state, scheme: controller.getScheme(), message: `${mode === 'system' ? 'System' : mode === 'dark' ? 'Dark' : 'Light'} appearance selected.`, error: false };
+        return state;
+      } catch (error) {
+        return fail(error instanceof Error ? error.message : 'Unable to select appearance.');
+      }
+    },
     selectPreset(name: string): PlaygroundState {
       const preset = themePresets.find(option => option.name === name);
       if (!preset) return fail('Select a known preset.');
@@ -104,7 +121,8 @@ export function createThemePlayground(target: HTMLElement) {
     remove,
     reset(): PlaygroundState {
       controller.reset();
-      state = initialState;
+      controller.resetScheme();
+      state = { ...initialState, scheme: controller.getScheme() };
       return state;
     },
     dispose(): void { controller.dispose(); },

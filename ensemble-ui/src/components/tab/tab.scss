@@ -1,3 +1,5 @@
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
 .tb {
     display: flex;
     gap: 20px;
@@ -5,7 +7,7 @@
     border: 1px solid var(--eui-tab-border, var(--eui-border, var(--color-neutral-200)));
     border-radius: var(--eui-tab-radius, var(--radius-lg));
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.dark {
         border: 1px solid var(--eui-tab-border, var(--eui-border, var(--color-neutral-500)));
     }
 
@@ -21,7 +23,7 @@
             cursor: pointer;
             background-color: var(--eui-tab-hover-background, var(--eui-surface-hover, var(--color-neutral-100)));
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.dark {
                 background-color: var(--eui-tab-hover-background, var(--eui-surface-hover, var(--color-neutral-600)));
             }
         }
@@ -31,7 +33,7 @@
             background-color: var(--eui-tab-selected-background, var(--eui-selection-surface, var(--color-secondary-100)));
             color: var(--eui-tab-selected-text, var(--eui-selection-text, var(--color-secondary-400)));
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.dark {
                 background-color: var(--eui-tab-selected-background, var(--eui-selection-surface, var(--color-secondary-400)));
                 color: var(--eui-tab-selected-text, var(--eui-selection-text, var(--color-secondary-100)));
             }
@@ -39,7 +41,7 @@
             &:hover {
                 filter: brightness(0.9);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     filter: brightness(1.1);
                 }
             }
@@ -74,7 +76,7 @@
         .tab-item {
             color: var(--eui-tab-disabled-text, var(--eui-text-disabled, var(--color-neutral-300)));
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.dark {
                 color: var(--eui-tab-disabled-text, var(--eui-text-disabled, var(--color-neutral-500)));
             }
 
@@ -86,7 +88,7 @@
             &.selected-tab {
                 background-color: var(--eui-tab-disabled-selected-background, var(--eui-selection-disabled-surface, var(--color-neutral-100)));
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     background-color: var(--eui-tab-disabled-selected-background, var(--eui-selection-disabled-surface, var(--color-neutral-600)));
                 }
             }

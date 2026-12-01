@@ -1,3 +1,5 @@
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
 //********************** month-card
 //********************** month-card
 //********************** month-card
@@ -13,7 +15,7 @@
     border: 1px solid var(--color-neutral-200);
     border-radius: var(--radius-lg);
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.dark {
         border: 1px solid var(--color-neutral-500);
         background-color: var(--color-neutral-700);
     }
@@ -26,7 +28,7 @@
         border-bottom: 1px solid var(--color-neutral-200);
         padding: var(--space-2xl) var(--space-3xl);
 
-        @media (prefers-color-scheme: dark) {
+        @include scheme.dark {
             border-bottom: 1px solid var(--color-neutral-500);
         }
 
@@ -34,7 +36,7 @@
         &.weekend {
             color: var(--color-success-400);
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.dark {
                 color: var(--color-success-300);
             }
         }
@@ -56,7 +58,7 @@
                 cursor: pointer;
                 background-color: var(--color-neutral-100);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     background-color: var(--color-neutral-800);
                 }
             }
@@ -65,7 +67,7 @@
             &.is-next {
                 color: var(--color-neutral-300);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     color: var(--color-neutral-500);
                 }
             }
@@ -79,7 +81,7 @@
                     color: var(--color-success-200);
                 }
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     color: var(--color-success-300);
 
                     &.is-prev,
@@ -111,7 +113,7 @@
     background-color: var(--color-neutral-50);
     border-radius: var(--radius-lg);
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.dark {
         background-color: var(--color-neutral-900);
     }
 
@@ -131,7 +133,7 @@
                 cursor: pointer;
                 background-color: var(--color-neutral-100);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     background-color: var(--color-neutral-700);
                 }
             }
@@ -140,7 +142,7 @@
             &.is-next {
                 color: var(--color-neutral-300);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     color: var(--color-neutral-500);
                 }
             }
@@ -154,7 +156,7 @@
                     color: var(--color-success-200);
                 }
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     color: var(--color-success-300);
 
                     &.is-prev,
@@ -187,7 +189,7 @@
     background-color: var(--color-neutral-50);
     border-radius: var(--radius-lg);
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.dark {
         background-color: var(--color-neutral-900);
     }
 
@@ -207,7 +209,7 @@
                 cursor: pointer;
                 background-color: var(--color-neutral-100);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     background-color: var(--color-neutral-700);
                 }
             }
@@ -216,7 +218,7 @@
             &.is-next {
                 color: var(--color-neutral-300);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     color: var(--color-neutral-500);
                 }
             }
@@ -230,7 +232,7 @@
                     color: var(--color-success-200);
                 }
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     color: var(--color-success-300);
 
                     &.is-prev,
@@ -266,7 +268,7 @@
     border: 1px solid var(--color-neutral-200);
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.dark {
         border: 1px solid var(--color-neutral-500);
         background-color: var(--color-neutral-900);
     }
@@ -306,7 +308,7 @@ eui-month-view {
     border: 1px solid var(--color-neutral-200);
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.dark {
         border: 1px solid var(--color-neutral-500);
         background-color: var(--color-neutral-900);
     }
@@ -319,7 +321,7 @@ eui-month-view {
         border-bottom: 1px solid var(--color-neutral-200);
         padding: var(--space-2xl) var(--space-3xl);
 
-        @media (prefers-color-scheme: dark) {
+        @include scheme.dark {
             border-bottom: 1px solid var(--color-neutral-500);
         }
 
@@ -327,7 +329,7 @@ eui-month-view {
         &.weekend {
             color: var(--color-success-400);
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.dark {
                 color: var(--color-success-300);
             }
         }
@@ -352,7 +354,7 @@ eui-month-view {
             flex-direction: column;
             overflow: hidden;
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.dark {
                 border-right: 1px solid var(--color-neutral-500);
                 border-bottom: 1px solid var(--color-neutral-500);
             }
@@ -369,7 +371,7 @@ eui-month-view {
                 cursor: pointer;
                 background-color: var(--color-neutral-100);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     background-color: var(--color-neutral-800);
                 }
             }
@@ -378,7 +380,7 @@ eui-month-view {
             &.is-next {
                 color: var(--color-neutral-300);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     color: var(--color-neutral-500);
                 }
             }
@@ -392,7 +394,7 @@ eui-month-view {
                     color: var(--color-success-200);
                 }
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     color: var(--color-success-300);
 
                     &.is-prev,
@@ -408,7 +410,7 @@ eui-month-view {
                 color: var(--color-neutral-100);
                 padding: var(--space-sm);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     color: var(--color-neutral-600);
                 }
             }
@@ -453,7 +455,7 @@ eui-week-view {
     border: 1px solid var(--color-neutral-200);
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.dark {
         border: 1px solid var(--color-neutral-500);
         background-color: var(--color-neutral-900);
     }
@@ -479,7 +481,7 @@ eui-week-view {
 
             // overflow: hidden;`
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.dark {
                 border-right: 1px solid var(--color-neutral-600);
                 border-bottom: 1px solid var(--color-neutral-600);
             }
@@ -525,7 +527,7 @@ eui-week-view {
             &.is-next {
                 color: var(--color-neutral-300);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     color: var(--color-neutral-500);
                 }
             }
@@ -539,7 +541,7 @@ eui-week-view {
                     color: var(--color-success-200);
                 }
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     color: var(--color-success-300);
 
                     &.is-prev,
@@ -555,7 +557,7 @@ eui-week-view {
                 color: var(--color-neutral-100);
                 padding: var(--space-sm);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     color: var(--color-neutral-600);
                 }
             }
@@ -581,13 +583,13 @@ eui-week-view {
                     border-color: var(--color-neutral-100);
                     backdrop-filter: opacity(50%);
 
-                    @media (prefers-color-scheme: dark) {
+                    @include scheme.dark {
                         border-color: var(--color-neutral-500);
 
                     }
                 }
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     color: var(--color-neutral-500);
                 }
 
@@ -697,7 +699,7 @@ eui-week-view {
                         background-color: color-mix(in srgb, var(--color-primary-300) 20%, transparent);
                     }
 
-                    @media (prefers-color-scheme: dark) {
+                    @include scheme.dark {
                         background-color: color-mix(in srgb, var(--color-primary-300) 5%, transparent);
 
                         &:hover {
@@ -714,7 +716,7 @@ eui-week-view {
                         background-color: color-mix(in srgb, var(--color-secondary-300) 20%, transparent);
                     }
 
-                    @media (prefers-color-scheme: dark) {
+                    @include scheme.dark {
                         background-color: color-mix(in srgb, var(--color-secondary-300) 5%, transparent);
 
                         &:hover {
@@ -756,7 +758,7 @@ eui-day-view {
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
     gap: var(--space-lg);
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.dark {
         border: 1px solid var(--color-neutral-500);
         background-color: var(--color-neutral-900);
     }
@@ -792,7 +794,7 @@ eui-day-view {
 
             // overflow: hidden;`
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.dark {
                 border-right: 1px solid var(--color-neutral-600);
                 border-bottom: 1px solid var(--color-neutral-600);
             }
@@ -838,7 +840,7 @@ eui-day-view {
             &.is-next {
                 color: var(--color-neutral-300);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     color: var(--color-neutral-500);
                 }
             }
@@ -852,7 +854,7 @@ eui-day-view {
                     color: var(--color-success-200);
                 }
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     color: var(--color-success-300);
 
                     &.is-prev,
@@ -868,7 +870,7 @@ eui-day-view {
                 color: var(--color-neutral-100);
                 padding: var(--space-sm);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     color: var(--color-neutral-600);
                 }
             }
@@ -894,13 +896,13 @@ eui-day-view {
                     border-color: var(--color-neutral-100);
                     backdrop-filter: opacity(50%);
 
-                    @media (prefers-color-scheme: dark) {
+                    @include scheme.dark {
                         border-color: var(--color-neutral-500);
 
                     }
                 }
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     color: var(--color-neutral-500);
                 }
 
@@ -1010,7 +1012,7 @@ eui-day-view {
                         background-color: color-mix(in srgb, var(--color-primary-300) 20%, transparent);
                     }
 
-                    @media (prefers-color-scheme: dark) {
+                    @include scheme.dark {
                         background-color: color-mix(in srgb, var(--color-primary-300) 5%, transparent);
 
                         &:hover {
@@ -1027,7 +1029,7 @@ eui-day-view {
                         background-color: color-mix(in srgb, var(--color-secondary-300) 20%, transparent);
                     }
 
-                    @media (prefers-color-scheme: dark) {
+                    @include scheme.dark {
                         background-color: color-mix(in srgb, var(--color-secondary-300) 5%, transparent);
 
                         &:hover {
@@ -1075,7 +1077,7 @@ eui-calendar-header {
         border: 1px solid var(--color-neutral-200);
         border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 
-        @media (prefers-color-scheme: dark) {
+        @include scheme.dark {
             border: 1px solid var(--color-neutral-500);
             background-color: var(--color-neutral-700);
         }
@@ -1114,7 +1116,7 @@ eui-calendar-navigator {
     border-radius: var(--radius-lg);
     border: 1px solid var(--color-neutral-200);
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.dark {
         border: 1px solid var(--color-neutral-500);
     }
 
@@ -1129,7 +1131,7 @@ eui-calendar-navigator {
         align-items: center;
         justify-content: center;
 
-        @media (prefers-color-scheme: dark) {
+        @include scheme.dark {
             border: 1px solid var(--color-neutral-500);
         }
 

@@ -1,3 +1,5 @@
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
 .crd {
     display: grid;
     grid-template-rows: 1fr fit-content(0px);
@@ -148,7 +150,7 @@
         }
     }
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.dark {
         background-color: var(--color-secondary-400);
 
         .content {

@@ -13,19 +13,31 @@ h6 {
 }
 
 @media (prefers-color-scheme: dark) {
-
-  body {
+  :where(:root:not([data-eui-scheme="light"], [data-eui-scheme="dark"])) body {
     background-color: var(--color-neutral-900);
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
+  :where(:root:not([data-eui-scheme="light"], [data-eui-scheme="dark"])) h1,
+  :where(:root:not([data-eui-scheme="light"], [data-eui-scheme="dark"])) h2,
+  :where(:root:not([data-eui-scheme="light"], [data-eui-scheme="dark"])) h3,
+  :where(:root:not([data-eui-scheme="light"], [data-eui-scheme="dark"])) h4,
+  :where(:root:not([data-eui-scheme="light"], [data-eui-scheme="dark"])) h5,
+  :where(:root:not([data-eui-scheme="light"], [data-eui-scheme="dark"])) h6 {
     color: var(--color-neutral-50);
   }
+}
+
+:where(:root[data-eui-scheme="dark"]) body {
+  background-color: var(--color-neutral-900);
+}
+
+:where(:root[data-eui-scheme="dark"]) h1,
+:where(:root[data-eui-scheme="dark"]) h2,
+:where(:root[data-eui-scheme="dark"]) h3,
+:where(:root[data-eui-scheme="dark"]) h4,
+:where(:root[data-eui-scheme="dark"]) h5,
+:where(:root[data-eui-scheme="dark"]) h6 {
+  color: var(--color-neutral-50);
 }
 
 .flex-col {
@@ -37,10 +49,15 @@ h6 {
 }
 
 @media (prefers-color-scheme: dark) {
-  body {
+  :where(:root:not([data-eui-scheme="light"], [data-eui-scheme="dark"])) body {
     background-color: var(--color-neutral-900);
     color: white;
   }
+}
+
+:where(:root[data-eui-scheme="dark"]) body {
+  background-color: var(--color-neutral-900);
+  color: white;
 }
 
 main,
@@ -105,9 +122,13 @@ main,
 
 
 @media (prefers-color-scheme: dark) {
-  .simulator .header {
+  :where(:root:not([data-eui-scheme="light"], [data-eui-scheme="dark"])) .simulator .header {
     border: 1px solid var(--color-neutral-600);
   }
+}
+
+:where(:root[data-eui-scheme="dark"]) .simulator .header {
+  border: 1px solid var(--color-neutral-600);
 }
 
 .simulator .header .user {
@@ -131,10 +152,15 @@ main,
 }
 
 @media (prefers-color-scheme: dark) {
-  .simulator .body {
+  :where(:root:not([data-eui-scheme="light"], [data-eui-scheme="dark"])) .simulator .body {
 
     border: 1px solid var(--color-neutral-600);
   }
+}
+
+:where(:root[data-eui-scheme="dark"]) .simulator .body {
+
+  border: 1px solid var(--color-neutral-600);
 }
 
 .simulator .body>span:nth-child(1) {

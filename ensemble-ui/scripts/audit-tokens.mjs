@@ -47,7 +47,8 @@ export function scanTokenSource(text) {
   const typographyMismatches = [...source.matchAll(/\bfont-family\s*:\s*var\(\s*(--font-[\w-]+-fontSize)\s*\)/g)]
     .map(match => ({ name: match[1], line: line(match.index) }));
   const darkQueries = [...source.matchAll(/@media\s*\(\s*prefers-color-scheme\s*:\s*dark\s*\)/g)].length;
-  return { references, definitions, typographyMismatches, darkQueries };
+  const schemeBlocks = [...source.matchAll(/@include\s+scheme\.(?:dark|shadow-dark)\s*\{/g)].length;
+  return { references, definitions, typographyMismatches, darkQueries, schemeBlocks };
 }
 
 function walk(directory) {
@@ -109,7 +110,7 @@ export function auditTokens(root) {
     optionalExternal: external.filter(ref => ref.fallback),
     missingRequired: [...external.filter(ref => !ref.fallback), ...semanticReferences.filter(ref => !ref.fallback), ...componentReferences.filter(ref => !ref.fallback)],
     typographyMismatches: files.flatMap(file => file.typographyMismatches.map(ref => ({ file: file.file, ...ref }))),
-    files: files.map(file => ({ file: file.file, references: file.references.length, uniqueNames: new Set(file.references.map(ref => ref.name)).size, darkQueries: file.darkQueries })),
+    files: files.map(file => ({ file: file.file, references: file.references.length, uniqueNames: new Set(file.references.map(ref => ref.name)).size, darkQueries: file.darkQueries, schemeBlocks: file.schemeBlocks })),
     referenceCount: references.length,
     uniqueReferencedNames: used.size,
     referencedGeneratedNames: [...names].filter(name => used.has(name)).length,

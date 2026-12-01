@@ -3,7 +3,7 @@ import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue'
 import { EuiButton, EuiProgressbar } from 'ensemble-ui/vue'
 import {
   createThemePlayground, defaultToken, initialState, overrideValue,
-  themePresets, tokenHint, tokenOptions,
+  schemeOptions, themePresets, tokenHint, tokenOptions,
 } from './theme-playground'
 
 let playground: ReturnType<typeof createThemePlayground> | undefined
@@ -12,7 +12,10 @@ const token = ref<string>(defaultToken)
 const draft = ref('')
 const entries = computed(() => Object.entries(state.value.overrides))
 
-onMounted(() => { playground = createThemePlayground(document.documentElement) })
+onMounted(() => {
+  playground = createThemePlayground(document.documentElement)
+  state.value = playground.getState()
+})
 onUnmounted(() => { playground?.dispose(); playground = undefined })
 
 function update(next: typeof initialState | undefined) {
@@ -21,6 +24,7 @@ function update(next: typeof initialState | undefined) {
   if (!next.error) draft.value = overrideValue(next, token.value)
 }
 function changeToken() { draft.value = overrideValue(state.value, token.value) }
+function selectScheme(mode: typeof schemeOptions[number]['value']) { update(playground?.selectScheme(mode)) }
 function selectPreset(name: string) { update(playground?.selectPreset(name)) }
 function applyOverride() { update(playground?.setOverride(token.value, draft.value)) }
 function removeOverride(name: string) { update(playground?.remove(name)) }
@@ -30,9 +34,17 @@ function reset() { update(playground?.reset()) }
 <template>
   <aside class="theme-playground" aria-labelledby="theme-playground-title">
     <div class="playground-group">
-      <p class="playground-kicker">Runtime tokens · v0.0.30</p>
+      <p class="playground-kicker">Runtime themes · v0.0.31</p>
       <h2 id="theme-playground-title">Theme playground</h2>
       <p class="playground-note">Changes apply to the entire showcase and remain active when you navigate.</p>
+    </div>
+    <div class="playground-group">
+      <span class="playground-heading">Appearance</span>
+      <div class="playground-schemes" role="group" aria-label="Color scheme">
+        <button class="playground-control" v-for="scheme in schemeOptions" :key="scheme.value" type="button"
+          :aria-pressed="state.scheme === scheme.value" @click="selectScheme(scheme.value)">{{ scheme.label }}</button>
+      </div>
+      <p class="playground-note">System follows your OS preference. Switching appearance keeps all token overrides.</p>
     </div>
     <div class="playground-group">
       <span class="playground-heading">Presets</span>
@@ -73,9 +85,9 @@ function reset() { update(playground?.reset()) }
       <span class="playground-heading">Live EUI preview</span>
       <EuiButton variant="primary" size="md">Primary action</EuiButton>
       <EuiProgressbar size="md" :value="0.65" styleValue="width:100%;" />
-      <p class="playground-note">Light/dark appearance still follows your system preference.</p>
+      <p class="playground-note">Appearance and token overrides are independent.</p>
     </div>
   </aside>
 </template>
 
-<style src="./theme-playground.css" scoped></style>
+<style src="./theme-playground.css"></style>

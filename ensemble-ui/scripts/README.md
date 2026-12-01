@@ -85,3 +85,7 @@ Run `npm run audit:tokens` (or `node scripts/audit-tokens.mjs` for JSON without 
 ## Runtime theme build
 
 `npm run build:theme` compiles the independent ESM entry into `dist/theme`, including declaration files and module-format descriptor. The core build invokes it after Stencil. `npm run tokens` regenerates `packages/core/theme/tokenNames.ts` through `generate-theme-token-names.mjs` after the primitive stylesheet. The runtime regression suite verifies that the generated name list matches all canonical registries. `verify:package` imports the theme entry without DOM globals and checks supporting files; `pack:check` includes them. See `docs/RUNTIME-THEMES.md`.
+
+## Color-scheme regression checks
+
+`audit:tokens` reports shared `schemeBlocks` separately from raw `darkQueries`. `test:unit` verifies the 123 migrated branches, the runtime ownership/overlay behavior, and compiles every scheme consumer with the existing Dart Sass dependency. The Sass compilation test is explicitly skipped only when that dependency is absent in a source-only test environment. A normal developer install should run it without skips. See `docs/COLOR-SCHEMES.md`.

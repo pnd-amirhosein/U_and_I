@@ -1,9 +1,10 @@
 import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ValueMode } from 'packages/core/utils/helpers/types';
 import type { ComponentSize, CheckboxValue } from 'packages/core/utils/helpers/types';
-import { Component, Prop, h, Host, Element, State, EventEmitter, Event, Watch } from '@stencil/core';
+import { Component, Prop, h, Host, Element, State, EventEmitter, Event, Watch, Listen } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
+import { getThemeScheme } from 'packages/core/theme/themeScheme';
 
 @Component({
     tag: 'eui-checkbox',
@@ -80,6 +81,21 @@ export class EUICheckbox {
         );
     };
 
+    connectedCallback() {
+        this.syncColorScheme();
+    }
+
+    // Shadow CSS cannot select the document root. Mirror explicit modes only;
+    // the absent attribute keeps the original OS media-query behavior.
+    @Listen('eui:theme-change', { target: 'document' })
+    syncColorScheme() {
+        const document = this.hostEl.ownerDocument;
+        if (!document) return;
+        const mode = getThemeScheme(document);
+        if (mode === 'system') this.hostEl.removeAttribute('data-eui-checkbox-scheme');
+        else this.hostEl.setAttribute('data-eui-checkbox-scheme', mode);
+    }
+
     componentWillLoad() {
         this.controlled = this.valueMode === 'controlled';
         if (!this.controlled && this.defaultValue !== undefined) this.value = this.defaultValue;
@@ -88,7 +104,7 @@ export class EUICheckbox {
 
     render() {
         // Grab all native attributes except props we handle
-        const attrs = getNativeAttributes(this.hostEl.attributes, ['disabled', 'readonly', 'mutable', 'states', 'size', 'mode', 'valueMode', 'defaultValue']);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['disabled', 'readonly', 'mutable', 'states', 'size', 'mode', 'valueMode', 'defaultValue', 'data-eui-checkbox-scheme']);
 
         // Map our value to proper aria-checked
         const ariaChecked =

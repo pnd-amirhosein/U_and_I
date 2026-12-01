@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { root, evaluateSource } from './helpers/component-source.mjs';
+import { root, evaluateSource, component as sourceComponent } from './helpers/component-source.mjs';
 import { renderThemeTokenNames } from '../generate-theme-token-names.mjs';
 
 // Exercise the actual TS source without requiring a Stencil build or a browser.
@@ -23,7 +23,10 @@ const component = '--eui-button-primary-color';
 const eventName = 'eui:theme-change';
 function fixture() {
     const document = new EventTarget();
-    document.defaultView = { Event, getComputedStyle: node => ({
+    const media = new EventTarget();
+    media.matches = false;
+    media.setDark = dark => { media.matches = dark; media.dispatchEvent(new Event('change')); };
+    document.defaultView = { Event, matchMedia: () => media, getComputedStyle: node => ({
         getPropertyValue(name) {
             const inline = node.style.getPropertyValue(name);
             if (inline !== '') return inline === 'initial' ? '' : inline;
@@ -33,18 +36,24 @@ function fixture() {
     }) };
     function element(parentElement = null) {
         const values = new Map();
+        const attrs = new Map();
         const style = {
             getPropertyValue: name => values.get(name)?.value ?? '',
             getPropertyPriority: name => values.get(name)?.priority ?? '',
             setProperty(name, value, priority = '') { values.set(name, { value, priority }); },
             removeProperty(name) { values.delete(name); },
         };
-        return { ownerDocument: document, parentElement, isConnected: true, offsetWidth: 100, style, css: new Map() };
+        return { ownerDocument: document, parentElement, isConnected: true, offsetWidth: 100, style, css: new Map(),
+            getAttribute: name => attrs.get(name) ?? null,
+            setAttribute: (name, value) => attrs.set(name, value),
+            removeAttribute: name => attrs.delete(name),
+        };
     }
-    const body = element(); body.css.set(primitive, 'blue');
+    const html = element(); document.documentElement = html;
+    const body = element(html); body.css.set(primitive, 'blue');
     const panel = element(body), trigger = element(panel), popup = element(body);
     const computed = (node, name) => document.defaultView.getComputedStyle(node).getPropertyValue(name);
-    return { document, body, panel, trigger, popup, computed, element };
+    return { document, html, body, panel, trigger, popup, computed, element, media };
 }
 
 test('generated runtime token names match all canonical registries and optional icon hook', () => {
@@ -177,4 +186,80 @@ test('repositioning a reused popup releases the previous mirror and listener', (
     position(scope, f.trigger, f.popup); theme.apply({ [primitive]: 'green' });
     assert.deepEqual(measured, ['red', 'red', 'green']); scope.clear();
     assert.equal(f.popup.style.getPropertyValue(primitive), ''); theme.dispose();
+});
+
+const schemeAttr = 'data-eui-scheme';
+
+test('document appearance is independent of override maps and system mode follows OS preference', () => {
+    const f = fixture(); const theme = createThemeController(f.html);
+    assert.equal(theme.getScheme(), 'system'); assert.equal(theme.getResolvedScheme(), 'light');
+    assert.equal(f.html.getAttribute(schemeAttr), null);
+    f.media.setDark(true); assert.equal(theme.getResolvedScheme(), 'dark');
+    theme.setScheme('light'); assert.equal(theme.getResolvedScheme(), 'light');
+    theme.apply({ [primitive]: 'red' }); assert.equal(theme.getScheme(), 'light');
+    theme.setScheme('dark'); assert.equal(f.computed(f.html, primitive), 'red');
+    theme.reset(); assert.equal(theme.getScheme(), 'dark'); assert.equal(f.computed(f.html, primitive), '');
+    theme.setScheme('system'); assert.equal(theme.getResolvedScheme(), 'dark');
+    f.media.setDark(false); assert.equal(theme.getResolvedScheme(), 'light');
+    theme.resetScheme(); assert.equal(f.html.getAttribute(schemeAttr), null); theme.dispose();
+});
+
+test('scheme ownership restores original attributes and preserves external edits', () => {
+    const f = fixture(); f.html.setAttribute(schemeAttr, 'light');
+    const theme = createThemeController(f.html);
+    theme.setScheme('dark'); theme.setScheme('system'); theme.resetScheme();
+    assert.equal(f.html.getAttribute(schemeAttr), 'light');
+    theme.setScheme('dark'); f.html.setAttribute(schemeAttr, 'system'); theme.resetScheme();
+    assert.equal(f.html.getAttribute(schemeAttr), 'system');
+    theme.setScheme('dark'); f.html.setAttribute(schemeAttr, 'light'); theme.setScheme('system'); theme.dispose();
+    assert.equal(f.html.getAttribute(schemeAttr), 'light');
+});
+
+test('invalid schemes, non-root setters and disposed operations reject without writes or events', () => {
+    const f = fixture(); const theme = createThemeController(f.html), local = createThemeController(f.panel);
+    let events = 0; f.document.addEventListener(eventName, () => events++);
+    for (const bad of ['auto', '', null, 1, undefined]) assert.throws(() => theme.setScheme(bad), TypeError);
+    assert.throws(() => local.setScheme('dark'), /document.documentElement/);
+    assert.throws(() => local.resetScheme(), /document.documentElement/);
+    assert.equal(events, 0); assert.equal(f.html.getAttribute(schemeAttr), null);
+    theme.setScheme('dark'); assert.equal(local.getResolvedScheme(), 'dark');
+    local.dispose(); theme.dispose(); assert.equal(f.html.getAttribute(schemeAttr), null);
+    for (const action of [() => theme.setScheme('light'), theme.resetScheme, theme.getScheme, theme.getResolvedScheme]) assert.throws(action, /disposed/);
+});
+
+test('OS changes refresh actual scoped tokens without changing explicit scheme; closed popups ignore them', () => {
+    const f = fixture(); const theme = createThemeController(f.html), scope = new CleanupScope();
+    let updates = 0; f.panel.css.set(primitive, 'red');
+    bindOverlayTheme(scope, f.trigger, f.popup, () => updates++);
+    assert.equal(f.computed(f.popup, primitive), 'red');
+    f.panel.css.set(primitive, 'green'); f.media.setDark(true);
+    assert.equal(f.computed(f.popup, primitive), 'green'); assert.equal(updates, 1);
+    theme.setScheme('light'); assert.equal(updates, 2);
+    f.panel.css.set(primitive, 'purple'); f.media.setDark(false); assert.equal(updates, 3);
+    assert.equal(theme.getResolvedScheme(), 'light'); assert.equal(f.computed(f.popup, primitive), 'purple');
+    theme.setScheme('system'); assert.equal(updates, 4);
+    f.panel.css.set(primitive, 'orange'); f.media.setDark(true);
+    assert.equal(f.computed(f.popup, primitive), 'orange'); assert.equal(updates, 5);
+    scope.clear(); f.media.setDark(false); assert.equal(updates, 5);
+    assert.equal(f.computed(f.popup, primitive), 'blue'); theme.dispose();
+});
+
+test('checkbox mirrors explicit document mode on connection and refresh, not its own token scope', () => {
+    const f = fixture(); const theme = createThemeController(f.html);
+    const checkbox = sourceComponent('checkbox', 'EUICheckbox');
+    checkbox.hostEl = f.element(f.panel);
+    theme.setScheme('dark'); checkbox.connectedCallback();
+    assert.equal(checkbox.hostEl.getAttribute('data-eui-checkbox-scheme'), 'dark');
+    theme.setScheme('light'); checkbox.syncColorScheme();
+    assert.equal(checkbox.hostEl.getAttribute('data-eui-checkbox-scheme'), 'light');
+    theme.setScheme('system'); checkbox.syncColorScheme();
+    assert.equal(checkbox.hostEl.getAttribute('data-eui-checkbox-scheme'), null);
+    theme.dispose();
+});
+
+test('scheme resolution works without a window or matchMedia', () => {
+    const f = fixture(); f.document.defaultView = undefined;
+    const theme = createThemeController(f.html);
+    assert.equal(theme.getResolvedScheme(), 'light');
+    theme.setScheme('dark'); assert.equal(theme.getResolvedScheme(), 'dark'); theme.dispose();
 });

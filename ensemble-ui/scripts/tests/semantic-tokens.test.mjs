@@ -34,7 +34,8 @@ test('all migrated declarations use the registered fallback for their actual col
     postcss.parse(css, { from: file }).walkDecls(declaration => {
       let scheme = 'light';
       for (let parent = declaration.parent; parent; parent = parent.parent) {
-        if (parent.type === 'atrule' && parent.name === 'media' && /prefers-color-scheme\s*:\s*dark/.test(parent.params)) scheme = 'dark';
+        if (parent.type === 'atrule' && ((parent.name === 'media' && /prefers-color-scheme\s*:\s*dark/.test(parent.params)) ||
+            (parent.name === 'include' && ['scheme.dark', 'scheme.shadow-dark'].includes(parent.params)))) scheme = 'dark';
       }
       for (const ref of scanTokenSource(declaration.value).references.filter(ref => Object.hasOwn(registry, ref.name))) {
         assert.equal(ref.primitiveFallback, registry[ref.name][scheme], `${file}:${declaration.source.start.line} ${ref.name}`);

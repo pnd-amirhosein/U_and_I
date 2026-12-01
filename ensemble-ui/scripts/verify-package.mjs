@@ -39,7 +39,7 @@ await runMain('Package verification', async () => {
   const theme = await import(`${pkg.name}/theme`);
   assert.equal(typeof theme.createThemeController, 'function');
   const themeFiles = ['dist/theme/package.json', 'dist/theme/themeStyle.js', 'dist/theme/themeStyle.d.ts',
-    'dist/theme/tokenNames.js', 'dist/theme/tokenNames.d.ts'];
+    'dist/theme/tokenNames.js', 'dist/theme/tokenNames.d.ts', 'dist/theme/themeScheme.js', 'dist/theme/themeScheme.d.ts'];
   for (const file of themeFiles) await readFile(new URL(`../${file}`, import.meta.url));
 
   const manifest = JSON.parse(await readFile(new URL('../dist/metadata/manifest.json', import.meta.url), 'utf8'));

@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.0.32
+
+### EUI-4.06 hotfix · Sass selector comparison
+
+- Normalize quoted and unquoted scheme attribute selectors in the compiled-CSS regression test. Keep the system/explicit declaration and priority comparison, and add an independent fixture regression covering both document and shadow-host selectors. No runtime, stylesheet or dependency changes.
+
+## 0.0.31
+
+### EUI-4.06 · Light, dark and system themes
+
+- Add document-level `ThemeController.setScheme()`, `resetScheme()`, `getScheme()` and `getResolvedScheme()` independently of reversible token overrides. Preserve existing default OS-driven appearance when no scheme is selected.
+- Centralize all 123 dark branches across 29 core stylesheets in shared Sass mixins with zero-specificity document gates, including the shadow-DOM Checkbox. Keep all original palette values, semantic mappings, component fallbacks and existing state rules.
+- Refresh open detached overlays on OS preference changes and release media listeners with their positioning lifetime. Explicit EUI schemes stay fixed; application-owned media-dependent overrides still synchronize.
+- Add Light/Dark/System controls to all four theme showcase panels and align their page chrome with the chosen scheme. No dependency or public component API changes.
+- Add nine regression tests, including actual Dart Sass compilation of every migrated stylesheet. See `docs/COLOR-SCHEMES.md`.
+
 ## 0.0.30
 
 ### EUI-4.05 · Runtime theme switching

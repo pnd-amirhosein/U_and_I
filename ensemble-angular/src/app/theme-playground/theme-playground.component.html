@@ -1,8 +1,18 @@
 <aside class="theme-playground" aria-labelledby="theme-playground-title">
   <div class="playground-group">
-    <p class="playground-kicker">Runtime tokens · v0.0.30</p>
+    <p class="playground-kicker">Runtime themes · v0.0.31</p>
     <h2 id="theme-playground-title">Theme playground</h2>
     <p class="playground-note">Changes apply to the entire showcase and remain active when you navigate.</p>
+  </div>
+  <div class="playground-group">
+    <span class="playground-heading">Appearance</span>
+    <div class="playground-schemes" role="group" aria-label="Color scheme">
+      @for (scheme of schemes; track scheme.value) {
+        <button class="playground-control" type="button" [attr.aria-pressed]="state.scheme === scheme.value"
+          (click)="selectScheme(scheme.value)">{{ scheme.label }}</button>
+      }
+    </div>
+    <p class="playground-note">System follows your OS preference. Switching appearance keeps all token overrides.</p>
   </div>
   <div class="playground-group">
     <span class="playground-heading">Presets</span>
@@ -52,6 +62,6 @@
     <span class="playground-heading">Live EUI preview</span>
     <eui-button variant="primary" size="md">Primary action</eui-button>
     <eui-progressbar size="md" [value]="0.65" styleValue="width:100%;"></eui-progressbar>
-    <p class="playground-note">Light/dark appearance still follows your system preference.</p>
+    <p class="playground-note">Appearance and token overrides are independent.</p>
   </div>
 </aside>

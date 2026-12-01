@@ -1,3 +1,5 @@
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
 .tgl {
     position: relative;
     display: inline-flex;
@@ -6,7 +8,7 @@
     border-radius: var(--radius-full);
     background: var(--color-primary-300);
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.dark {
         background-color: var(--color-primary-300);
     }
 
@@ -23,7 +25,7 @@
             width .28s cubic-bezier(.22, .8, .2, 1);
         z-index: 0;
 
-        @media (prefers-color-scheme: dark) {
+        @include scheme.dark {
             background-color: var(--color-neutral-700);
         }
     }
@@ -43,7 +45,7 @@
         transition: color .25s ease;
         color: var(--color-neutral-100);
 
-        @media (prefers-color-scheme: dark) {
+        @include scheme.dark {
             color: var(--color-neutral-700);
         }
 
@@ -56,14 +58,14 @@
     &.tgl--disabled {
         background-color: var(--color-neutral-300);
 
-        @media (prefers-color-scheme: dark) {
+        @include scheme.dark {
             background-color: var(--color-neutral-700);
         }
 
         .island {
             background-color: var(--color-neutral-200);
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.dark {
                 background-color: var(--color-neutral-600);
             }
         }
@@ -71,7 +73,7 @@
         .item {
             color: var(--color-neutral-200);
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.dark {
                 color: var(--color-neutral-900);
             }
 
@@ -82,7 +84,7 @@
             &.selected {
                 color: var(--color-neutral-300);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     color: var(--color-neutral-500);
                 }
             }

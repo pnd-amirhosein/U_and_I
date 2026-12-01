@@ -1,10 +1,12 @@
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
 .dlg {
     border: 1px solid var(--eui-dialogue-border, var(--eui-border, var(--color-neutral-200)));
     border-radius: var(--eui-dialogue-radius, var(--radius-lg));
     display: flex;
     flex-direction: column;
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.dark {
         border-color: var(--eui-dialogue-border, var(--eui-border, var(--color-neutral-500)));
     }
 

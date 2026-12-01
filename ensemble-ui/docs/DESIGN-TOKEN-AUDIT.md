@@ -284,3 +284,7 @@ See [COMPONENT-TOKENS.md](COMPONENT-TOKENS.md) for all 67 new hooks, ownership, 
 ## 11. Runtime theme switching (v0.0.30)
 
 See [RUNTIME-THEMES.md](RUNTIME-THEMES.md). The new independent ESM entry supports switching scoped override maps and restoring prior inline declarations. All six body-mounted popup paths now bridge registered token inheritance differences using the shared positioning lifetime. The runtime token name inventory contains 198 design tokens/hooks and `--icon-color`. Original primitives, semantic/component registries, 1,378 literal source references and 123 dark media blocks are unchanged; explicit scheme selection remains 4.06.
+
+### EUI-4.06 · v0.0.31 color schemes
+
+All 123 existing dark branches across 29 stylesheets are migrated to the shared `packages/core/theme/color-scheme.scss` policy. `audit:tokens` reports these through `files[].schemeBlocks`; three raw OS-dark media templates remain in that shared mixin module (nested, top-level and shadow). All 1,378 literal token references and original registry entries are unchanged. See [COLOR-SCHEMES.md](COLOR-SCHEMES.md) for mode ownership, scheme gates, overlay media listeners and showcase integration.

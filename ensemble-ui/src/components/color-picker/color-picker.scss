@@ -1,3 +1,5 @@
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
 .color-picker-popup {
   display: none;
   visibility: hidden;
@@ -19,7 +21,7 @@
     transform: translateY(0);
   }
 
-  @media (prefers-color-scheme: dark) {
+  @include scheme.dark {
     background: var(--color-neutral-900);
     color: var(--color-neutral-50);
     border: 1px solid var(--color-neutral-500);
@@ -118,7 +120,7 @@
   gap: var(--space-lg);
   border: 1px solid var(--color-neutral-200);
 
-  @media (prefers-color-scheme: dark) {
+  @include scheme.dark {
     border: 1px solid var(--color-neutral-500);
   }
 

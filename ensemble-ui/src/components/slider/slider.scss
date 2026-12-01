@@ -1,3 +1,5 @@
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
 eui-slider {
     display: contents;
 }
@@ -11,7 +13,7 @@ eui-slider {
         transition: all 0.1s cubic-bezier(0.4, 0, 1, 1) !important;
     }
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.dark {
         background-color: var(--eui-slider-track, var(--eui-track, var(--color-neutral-600)));
     }
 

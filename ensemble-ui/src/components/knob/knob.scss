@@ -1,3 +1,5 @@
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
 eui-knob {
     position: relative;
 
@@ -17,7 +19,7 @@ eui-knob {
         .track {
             stroke: var(--eui-knob-track, var(--eui-track, var(--color-neutral-100)));
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.dark {
                 stroke: var(--eui-knob-track, var(--eui-track, var(--color-neutral-600)));
             }
         }

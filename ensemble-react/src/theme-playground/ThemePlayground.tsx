@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { EuiButton, EuiProgressbar } from 'ensemble-ui/react'
 import {
   createThemePlayground, defaultToken, initialState, overrideValue,
-  themePresets, tokenHint, tokenOptions,
+  schemeOptions, themePresets, tokenHint, tokenOptions,
 } from './theme-playground'
 import './theme-playground.css'
 
@@ -15,6 +15,7 @@ export default function ThemePlayground() {
   useEffect(() => {
     const instance = createThemePlayground(document.documentElement)
     playground.current = instance
+    setState(instance.getState())
     return () => {
       instance.dispose()
       playground.current = null
@@ -31,9 +32,19 @@ export default function ThemePlayground() {
   return (
     <aside className="theme-playground" aria-labelledby="theme-playground-title">
       <div className="playground-group">
-        <p className="playground-kicker">Runtime tokens · v0.0.30</p>
+        <p className="playground-kicker">Runtime themes · v0.0.31</p>
         <h2 id="theme-playground-title">Theme playground</h2>
         <p className="playground-note">Changes apply to the entire showcase and remain active when you navigate.</p>
+      </div>
+      <div className="playground-group">
+        <span className="playground-heading">Appearance</span>
+        <div className="playground-schemes" role="group" aria-label="Color scheme">
+          {schemeOptions.map(scheme => (
+            <button className="playground-control" type="button" key={scheme.value} aria-pressed={state.scheme === scheme.value}
+              onClick={() => update(playground.current?.selectScheme(scheme.value))}>{scheme.label}</button>
+          ))}
+        </div>
+        <p className="playground-note">System follows your OS preference. Switching appearance keeps all token overrides.</p>
       </div>
       <div className="playground-group">
         <span className="playground-heading">Presets</span>
@@ -77,7 +88,7 @@ export default function ThemePlayground() {
         <span className="playground-heading">Live EUI preview</span>
         <EuiButton variant="primary" size="md">Primary action</EuiButton>
         <EuiProgressbar size="md" value={0.65} styleValue="width:100%;" />
-        <p className="playground-note">Light/dark appearance still follows your system preference.</p>
+        <p className="playground-note">Appearance and token overrides are independent.</p>
       </div>
     </aside>
   )

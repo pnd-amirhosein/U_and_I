@@ -1,3 +1,5 @@
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
 :host {
 
     .input,
@@ -140,7 +142,7 @@
         }
     }
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.dark {
         .input {
             border-color: var(--color-neutral-500);
             background-color: var(--color-neutral-900);

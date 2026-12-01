@@ -1,7 +1,7 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA, OnDestroy, OnInit } from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, OnDestroy, OnInit, ViewEncapsulation } from '@angular/core';
 import {
   createThemePlayground, defaultToken, initialState, overrideValue,
-  themePresets, tokenHint, tokenOptions,
+  schemeOptions, themePresets, tokenHint, tokenOptions,
 } from './theme-playground';
 
 @Component({
@@ -9,8 +9,11 @@ import {
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './theme-playground.component.html',
   styleUrl: './theme-playground.css',
+  // The document-level scheme selector must not be rewritten by emulated encapsulation.
+  encapsulation: ViewEncapsulation.None,
 })
 export class ThemePlaygroundComponent implements OnInit, OnDestroy {
+  readonly schemes = schemeOptions;
   readonly presets = themePresets;
   readonly options = tokenOptions;
   readonly tokenHint = tokenHint;
@@ -21,7 +24,10 @@ export class ThemePlaygroundComponent implements OnInit, OnDestroy {
 
   get entries() { return Object.entries(this.state.overrides); }
 
-  ngOnInit(): void { this.playground = createThemePlayground(document.documentElement); }
+  ngOnInit(): void {
+    this.playground = createThemePlayground(document.documentElement);
+    this.state = this.playground.getState();
+  }
   ngOnDestroy(): void { this.playground?.dispose(); }
 
   private update(next: typeof initialState | undefined): void {
@@ -34,6 +40,7 @@ export class ThemePlaygroundComponent implements OnInit, OnDestroy {
     this.token = name;
     this.draft = overrideValue(this.state, name);
   }
+  selectScheme(mode: typeof schemeOptions[number]['value']): void { this.update(this.playground?.selectScheme(mode)); }
   selectPreset(name: string): void { this.update(this.playground?.selectPreset(name)); }
   applyOverride(event: Event): void {
     event.preventDefault();

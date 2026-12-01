@@ -1,3 +1,5 @@
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
 .rotate {
     animation: spin 1s linear infinite;
 }
@@ -53,7 +55,7 @@
             svg {
                 fill: var(--color-neutral-900) !important;
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     fill: var(--color-neutral-50) !important;
                 }
             }
@@ -65,7 +67,7 @@
     display: flex;
 }
 
-@media (prefers-color-scheme: dark) {
+@include scheme.dark {
     .suggestion-list {
         background: var(--color-neutral-900);
         color: var(--color-neutral-50);

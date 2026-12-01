@@ -1,6 +1,13 @@
+@use "./color-scheme" as scheme;
+
 @use './tokens.scss';
 @use './fonts.scss';
 @use './table.scss';
+
+// Only explicit application selection opts native browser controls into a scheme.
+:root[data-eui-scheme="light"] { color-scheme: light; }
+:root[data-eui-scheme="dark"] { color-scheme: dark; }
+:root[data-eui-scheme="system"] { color-scheme: light dark; }
 
 body {
     font-family: var(--font-all-fontFamily);
@@ -30,7 +37,7 @@ input:-webkit-autofill:active {
     font-family: inherit !important;
     -webkit-text-fill-color: var(--color-neutral-800) !important;
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.dark {
         -webkit-text-fill-color: #fff !important;
     }
 }

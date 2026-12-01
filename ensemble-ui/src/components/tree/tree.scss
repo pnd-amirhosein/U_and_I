@@ -1,3 +1,5 @@
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
 .tree {
     list-style: none;
     padding: 0;
@@ -54,7 +56,7 @@
     border-left: 1px solid var(--color-neutral-100);
     color: var(--color-neutral-300);
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.dark {
         color: var(--color-neutral-500);
         border-color: var(--color-neutral-700);
     }
@@ -64,7 +66,7 @@
 .tree>li {
     color: var(--color-neutral-800);
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.dark {
         color: var(--color-neutral-100);
     }
 }
@@ -78,7 +80,7 @@ li:has(.selected):not(:has(> .children)) {
     color: var(--color-secondary-300);
     border-color: var(--color-secondary-300);
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.dark {
         color: var(--color-secondary-400);
         border-color: var(--color-secondary-400);
     }
@@ -89,7 +91,7 @@ li:hover {
     color: var(--color-neutral-400);
     border-color: var(--color-neutral-400);
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.dark {
         color: var(--color-neutral-300);
         border-color: var(--color-neutral-300);
     }

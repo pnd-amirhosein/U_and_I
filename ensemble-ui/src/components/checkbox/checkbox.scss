@@ -1,3 +1,5 @@
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
 input {
     visibility: hidden;
     user-select: none;
@@ -17,7 +19,7 @@ input {
         transition: unset !important;
     }
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.shadow-dark {
         border-color: var(--color-neutral-500);
     }
 
@@ -25,7 +27,7 @@ input {
         fill: var(--color-neutral-50) !important;
 
 
-        @media (prefers-color-scheme: dark) {
+        @include scheme.shadow-dark {
             fill: var(--color-neutral-900) !important;
         }
     }
@@ -72,7 +74,7 @@ input {
         &:hover {
             background-color: var(--color-secondary-50);
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.shadow-dark {
                 background-color: var(--color-secondary-500);
             }
         }
@@ -88,7 +90,7 @@ input {
         &:hover {
             background-color: var(--color-secondary-50);
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.shadow-dark {
                 background-color: var(--color-secondary-500);
             }
         }

@@ -1,3 +1,5 @@
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -121,7 +123,7 @@ button[variant="neutral"] {
     border-color: var(--eui-button-neutral-border, var(--eui-action-neutral-border, var(--color-neutral-300)));
   }
 
-  @media (prefers-color-scheme: dark) {
+  @include scheme.dark {
     color: var(--eui-button-neutral-text, var(--eui-action-neutral-text, var(--color-neutral-200)));
 
     &:hover:not(:disabled) {
@@ -331,7 +333,7 @@ button:disabled {
   cursor: not-allowed;
   opacity: 1;
 
-  @media (prefers-color-scheme: dark) {
+  @include scheme.dark {
     background-color: var(--eui-button-disabled-background, var(--eui-surface-disabled, var(--color-neutral-800)));
     color: var(--eui-button-disabled-text, var(--eui-text-disabled, var(--color-neutral-500)));
   }

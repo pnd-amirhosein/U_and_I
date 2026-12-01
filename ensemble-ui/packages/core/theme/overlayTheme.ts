@@ -1,6 +1,7 @@
 import type { CleanupScope } from '../utils/helpers/lifecycle';
 import { themeTokenNames } from './tokenNames';
 import { ThemeStyle, themeChangeEvent } from './themeStyle';
+import { darkSchemeQuery } from './themeScheme';
 
 /** Body-mounted overlays inherit the trigger's registered token context while open.
  * Keep explicit popup-local overrides and restore our own writes before DOM restoration.
@@ -32,5 +33,19 @@ export function bindOverlayTheme(scope: CleanupScope, trigger: HTMLElement, popu
     };
     scope.add(() => style.reset(), signal);
     sync();
-    document.addEventListener(themeChangeEvent, () => { sync(); if (!signal.aborted) update(); }, { signal });
+    const refresh = () => { sync(); if (!signal.aborted) update(); };
+    document.addEventListener(themeChangeEvent, refresh, { signal });
+    // CSS follows OS changes natively, but a detached popup can contain mirrored
+    // values from media-dependent scoped CSS, even when EUI uses an explicit mode.
+    const media = view.matchMedia?.(darkSchemeQuery);
+    if (media) {
+        const changed = refresh;
+        if (typeof media.addEventListener === 'function') {
+            media.addEventListener('change', changed);
+            scope.add(() => media.removeEventListener('change', changed), signal);
+        } else if (typeof media.addListener === 'function') {
+            media.addListener(changed);
+            scope.add(() => media.removeListener(changed), signal);
+        }
+    }
 }

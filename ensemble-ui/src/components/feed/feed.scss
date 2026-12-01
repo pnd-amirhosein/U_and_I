@@ -1,3 +1,5 @@
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
 .fd {
     display: flex;
     flex-direction: column;
@@ -14,7 +16,7 @@
             border-radius: var(--radius-full);
             background: var(--color-neutral-200);
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.dark {
                 background: var(--color-neutral-600);
             }
         }
@@ -22,7 +24,7 @@
         &>.description {
             color: var(--color-neutral-300);
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.dark {
                 color: var(--color-neutral-500);
             }
         }
@@ -37,7 +39,7 @@
             padding: var(--space-sm);
             box-sizing: border-box;
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.dark {
                 background: var(--color-neutral-600);
             }
         }
@@ -76,7 +78,7 @@
             .Title-bar .pre {
                 color: var(--color-neutral-300);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     color: var(--color-neutral-500);
                 }
             }
@@ -117,7 +119,7 @@
                 font-weight: var(--font-caption-fontWeight);
                 color: var(--color-neutral-300);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     color: var(--color-neutral-500);
                 }
             }
@@ -137,7 +139,7 @@
                 border-radius: var(--radius-full);
                 background: var(--color-neutral-200);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     background: var(--color-neutral-600);
                 }
             }
@@ -150,7 +152,7 @@
                 .for {
                     color: var(--color-neutral-300);
 
-                    @media (prefers-color-scheme: dark) {
+                    @include scheme.dark {
                         color: var(--color-neutral-500);
                     }
                 }

@@ -1,3 +1,5 @@
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
 eui-stat {
     display: contents;
 
@@ -7,7 +9,7 @@ eui-stat {
         border-radius: var(--eui-stat-radius, var(--radius-lg));
         border: 1px solid var(--eui-stat-border, var(--eui-border, var(--color-neutral-200)));
 
-        @media (prefers-color-scheme: dark) {
+        @include scheme.dark {
             border: 1px solid var(--eui-stat-border, var(--eui-border, var(--color-neutral-500)));
         }
 
@@ -21,7 +23,7 @@ eui-stat {
             border-left: 1px solid var(--eui-stat-border, var(--eui-border, var(--color-neutral-200)));
             gap: var(--space-lg);
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.dark {
                 border-left: 1px solid var(--eui-stat-border, var(--eui-border, var(--color-neutral-500)));
             }
 
@@ -49,7 +51,7 @@ eui-stat {
                 border-top: 1px solid var(--eui-stat-border, var(--eui-border, var(--color-neutral-200)));
                 padding: var(--space-3xl) var(--space-xl);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     border-top: 1px solid var(--eui-stat-border, var(--eui-border, var(--color-neutral-500)));
                 }
             }

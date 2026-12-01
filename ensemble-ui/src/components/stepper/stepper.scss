@@ -1,3 +1,5 @@
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
 eui-stepper {
     display: contents;
 
@@ -125,7 +127,7 @@ eui-stepper {
                     cursor: pointer;
                     background-color: var(--color-neutral-100);
 
-                    @media (prefers-color-scheme: dark) {
+                    @include scheme.dark {
                         background-color: var(--color-neutral-700);
                     }
                 }

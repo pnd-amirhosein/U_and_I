@@ -97,4 +97,10 @@ See [component token conventions](docs/COMPONENT-TOKENS.md). The source registry
 
 ### Runtime theme switching (v0.0.30)
 
-See [runtime theme contracts](docs/RUNTIME-THEMES.md). Import `createThemeController` and `ThemeOverrides` from `ensemble-ui/theme` after rebuilding. Apply whole token override maps to the document root or a mounted subtree; reset/dispose restores owned inline styles. The shared positioning adapter mirrors registered token inheritance differences before first measurement and refreshes on runtime changes. Call `refresh()` after manual scoped CSS changes while overlays are open. Explicit light/dark/system selection remains 4.06.
+See [runtime theme contracts](docs/RUNTIME-THEMES.md). Import `createThemeController` and `ThemeOverrides` from `ensemble-ui/theme` after rebuilding. Apply whole token override maps to the document root or a mounted subtree; reset/dispose restores owned inline styles. The shared positioning adapter mirrors registered token inheritance differences before first measurement and refreshes on runtime changes. Call `refresh()` after manual scoped CSS changes while overlays are open. Explicit light/dark/system selection is available from v0.0.31.
+
+### Light, dark and system themes (v0.0.31)
+
+See [color scheme contracts](docs/COLOR-SCHEMES.md). Call `setScheme('light' | 'dark' | 'system')` on the document-root theme controller. Mode selection and token overrides are independent. `resetScheme()` restores the previous document mode; `dispose()` restores both. All 123 core dark branches use the shared Sass scheme policy, preserving original state rules and local primitive fallbacks. All four showcases expose the scheme selector alongside the existing token editor. Scoped controllers continue to apply token maps but do not select separate color schemes.
+
+The v0.0.32 test-only hotfix normalizes equivalent quoted and unquoted scheme attribute selectors in the Dart Sass regression; it does not change the color-scheme policy.
