@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { EuiButton, EuiProgressbar } from 'ensemble-ui/react'
 import {
   createThemePlayground, defaultToken, initialState, overrideValue,
-  schemeOptions, themePresets, tokenHint, tokenOptions, readBrandForm,
+  schemeOptions, themePresets, tokenHint, tokenOptions, readBrandForm, readTypographyForm,
 } from './theme-playground'
 import './theme-playground.css'
 
@@ -32,7 +32,7 @@ export default function ThemePlayground() {
   return (
     <aside className="theme-playground" aria-labelledby="theme-playground-title">
       <div className="playground-group">
-        <p className="playground-kicker">Runtime themes · v0.0.33</p>
+        <p className="playground-kicker">Runtime themes · v0.0.34</p>
         <h2 id="theme-playground-title">Theme playground</h2>
         <p className="playground-note">Changes apply to the entire showcase and remain active when you navigate.</p>
       </div>
@@ -69,6 +69,22 @@ export default function ThemePlayground() {
         <button type="submit" className="playground-control playground-apply">Generate &amp; apply brand</button>
         <p className="playground-note">Replaces token overrides, keeps appearance. Status colors stay independent unless linked. Edit generated shades below; contrast feedback appears in the status message.</p>
       </form>
+      <form className="playground-group" onSubmit={event => { event.preventDefault(); update(playground.current?.applyTypography(readTypographyForm(event.currentTarget))) }}>
+        <span className="playground-heading">Typography</span>
+        <div className="playground-fields">
+          <label htmlFor="playground-font-family">Font family stack</label>
+          <input className="playground-control" id="playground-font-family" name="fontFamily" placeholder="system-ui, sans-serif (blank = default)" />
+          <label htmlFor="playground-font-scale">Size scale (%)</label>
+          <input className="playground-control" id="playground-font-scale" name="scale" type="number" min="75" max="150" step="5" defaultValue="100" required />
+          <label htmlFor="playground-font-weight">Weight offset</label>
+          <input className="playground-control" id="playground-font-weight" name="weightOffset" type="number" min="-200" max="200" step="100" defaultValue="0" required />
+        </div>
+        <div className="playground-actions">
+          <button type="submit" className="playground-control playground-apply">Apply typography</button>
+          <button type="button" className="playground-control" onClick={() => update(playground.current?.resetTypography())}>Reset typography</button>
+        </div>
+        <p className="playground-note">Uses the existing font scale. Other color and radius overrides remain active.</p>
+      </form>
       <form className="playground-group" onSubmit={event => { event.preventDefault(); update(playground.current?.setOverride(token, draft)) }}>
         <span className="playground-heading">Token override</span>
         <div className="playground-fields">
@@ -99,6 +115,11 @@ export default function ThemePlayground() {
       </div>
       <div className="playground-preview">
         <span className="playground-heading">Live EUI preview</span>
+        <div className="playground-type-preview">
+          <span className="playground-type-title">Design system</span>
+          <span>Typography and visual identity</span>
+          <span lang="fa" dir="rtl">تایپوگرافی و طراحی رابط کاربری</span>
+        </div>
         <EuiButton variant="primary" size="md">Primary action</EuiButton>
         <EuiProgressbar size="md" value={0.65} styleValue="width:100%;" />
         <p className="playground-note">Appearance and token overrides are independent.</p>

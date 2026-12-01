@@ -2,6 +2,8 @@ import { themeTokenNames, type ThemeTokenName } from './tokenNames.js';
 import { ThemeStyle, notifyThemeChange } from './themeStyle.js';
 import { ThemeSchemeStyle, getThemeScheme, resolveThemeScheme, type ThemeScheme, type ResolvedThemeScheme } from './themeScheme.js';
 
+export { createTypographyTheme, type TypographyOptions } from './typographyTheme.js';
+
 export { createBrandTheme, getColorContrast, type BrandOptions } from './branding.js';
 
 export type { ThemeScheme, ResolvedThemeScheme } from './themeScheme.js';
@@ -58,6 +60,11 @@ export function createThemeController(target: HTMLElement): ThemeController {
                     throw new TypeError(`Invalid EUI theme value: ${name}`);
                 }
                 next.set(name, value);
+            }
+            // A scoped custom property alone cannot change an inherited font-family.
+            // Own the corresponding CSS declaration only while this override is active.
+            if (target !== target.ownerDocument.documentElement && next.has('--font-all-fontFamily')) {
+                next.set('font-family', 'var(--font-all-fontFamily)');
             }
             style.replace(next);
             refresh();

@@ -201,3 +201,30 @@ export const themeTokenNames = [
     "--transition-slow"
 ] as const;
 export type ThemeTokenName = typeof themeTokenNames[number];
+export const typographyDefaults = {
+    "--font-all-fontFamily": "\"Hubot Sans\", \"Yekan Bakh\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+    "--font-h1-fontSize": "48px",
+    "--font-h1-fontWeight": "700",
+    "--font-h2-fontSize": "36px",
+    "--font-h2-fontWeight": "600",
+    "--font-h3-fontSize": "24px",
+    "--font-h3-fontWeight": "600",
+    "--font-h4-fontSize": "20px",
+    "--font-h4-fontWeight": "600",
+    "--font-h5-fontSize": "16px",
+    "--font-h5-fontWeight": "500",
+    "--font-h6-fontSize": "14px",
+    "--font-h6-fontWeight": "500",
+    "--font-paragraph-fontSize": "14px",
+    "--font-paragraph-fontWeight": "400",
+    "--font-form-fontSize": "16px",
+    "--font-form-fontWeight": "400",
+    "--font-caption-fontSize": "12px",
+    "--font-caption-fontWeight": "400",
+    "--font-button-fontSize": "14px",
+    "--font-button-fontWeight": "600",
+    "--font-smallButton-fontSize": "12px",
+    "--font-smallButton-fontWeight": "300",
+    "--font-nav-fontSize": "14px",
+    "--font-nav-fontWeight": "500"
+} as const;

@@ -1,4 +1,4 @@
-import { createBrandTheme, getColorContrast, createThemeController, type BrandOptions, type ThemeOverrides, type ThemeTokenName, type ThemeScheme } from 'ensemble-ui/theme';
+import { createTypographyTheme, type TypographyOptions, createBrandTheme, getColorContrast, createThemeController, type BrandOptions, type ThemeOverrides, type ThemeTokenName, type ThemeScheme } from 'ensemble-ui/theme';
 
 export const schemeOptions = [
   { value: 'light', label: 'Light' },
@@ -25,6 +25,31 @@ export const themePresets = [
 
 // A small, typed selection of tokens that demonstrate each layer of the cascade.
 export const tokenOptions = [
+  { name: '--font-all-fontFamily', layer: 'Typography', property: 'font-family', example: 'system-ui, sans-serif' },
+  { name: '--font-h1-fontSize', layer: 'Typography', property: 'font-size', example: '48px' },
+  { name: '--font-h1-fontWeight', layer: 'Typography', property: 'font-weight', example: '700' },
+  { name: '--font-h2-fontSize', layer: 'Typography', property: 'font-size', example: '36px' },
+  { name: '--font-h2-fontWeight', layer: 'Typography', property: 'font-weight', example: '600' },
+  { name: '--font-h3-fontSize', layer: 'Typography', property: 'font-size', example: '24px' },
+  { name: '--font-h3-fontWeight', layer: 'Typography', property: 'font-weight', example: '600' },
+  { name: '--font-h4-fontSize', layer: 'Typography', property: 'font-size', example: '20px' },
+  { name: '--font-h4-fontWeight', layer: 'Typography', property: 'font-weight', example: '600' },
+  { name: '--font-h5-fontSize', layer: 'Typography', property: 'font-size', example: '16px' },
+  { name: '--font-h5-fontWeight', layer: 'Typography', property: 'font-weight', example: '500' },
+  { name: '--font-h6-fontSize', layer: 'Typography', property: 'font-size', example: '14px' },
+  { name: '--font-h6-fontWeight', layer: 'Typography', property: 'font-weight', example: '500' },
+  { name: '--font-paragraph-fontSize', layer: 'Typography', property: 'font-size', example: '14px' },
+  { name: '--font-paragraph-fontWeight', layer: 'Typography', property: 'font-weight', example: '400' },
+  { name: '--font-form-fontSize', layer: 'Typography', property: 'font-size', example: '16px' },
+  { name: '--font-form-fontWeight', layer: 'Typography', property: 'font-weight', example: '400' },
+  { name: '--font-caption-fontSize', layer: 'Typography', property: 'font-size', example: '12px' },
+  { name: '--font-caption-fontWeight', layer: 'Typography', property: 'font-weight', example: '400' },
+  { name: '--font-button-fontSize', layer: 'Typography', property: 'font-size', example: '14px' },
+  { name: '--font-button-fontWeight', layer: 'Typography', property: 'font-weight', example: '600' },
+  { name: '--font-smallButton-fontSize', layer: 'Typography', property: 'font-size', example: '12px' },
+  { name: '--font-smallButton-fontWeight', layer: 'Typography', property: 'font-weight', example: '300' },
+  { name: '--font-nav-fontSize', layer: 'Typography', property: 'font-size', example: '14px' },
+  { name: '--font-nav-fontWeight', layer: 'Typography', property: 'font-weight', example: '500' },
   { name: '--color-primary-300', layer: 'Primitive', property: 'color', example: '#0066FF' },
   { name: '--color-secondary-300', layer: 'Primitive', property: 'color', example: '#5FBE71' },
   { name: '--color-primary-100', layer: 'Primitive', property: 'color', example: '#123456' },
@@ -62,7 +87,7 @@ export const tokenOptions = [
   { name: '--icon-color', layer: 'External hook', property: 'color', example: '#A855F7' },
 ] as const satisfies ReadonlyArray<{ name: ThemeTokenName; layer: string; property: string; example: string }>;
 
-export const defaultToken = tokenOptions[0].name;
+export const defaultToken = '--color-primary-300';
 export const tokenHint = (name: string) => tokenOptions.find(token => token.name === name)?.example ?? '';
 
 export interface PlaygroundState {
@@ -89,6 +114,15 @@ export function readBrandForm(form: HTMLFormElement): BrandOptions {
     primary: String(data.get('primary') ?? ''), secondary: String(data.get('secondary') ?? ''),
     linkInfo: data.has('linkInfo'), linkSuccess: data.has('linkSuccess'),
   };
+}
+
+export function readTypographyForm(form: HTMLFormElement): TypographyOptions {
+  const data = new FormData(form);
+  const fontFamily = String(data.get('fontFamily') ?? '').trim();
+  const scale = Number(data.get('scale')) / 100;
+  const weightOffset = Number(data.get('weightOffset'));
+  return { fontFamily: fontFamily || undefined, scale: scale === 1 ? undefined : scale,
+    weightOffset: weightOffset === 0 ? undefined : weightOffset };
 }
 
 export function createThemePlayground(target: HTMLElement) {
@@ -145,6 +179,23 @@ export function createThemePlayground(target: HTMLElement) {
       } catch (error) {
         return fail(error instanceof Error ? error.message : 'Unable to generate brand.');
       }
+    },
+    applyTypography(options: TypographyOptions): PlaygroundState {
+      try {
+        const overrides = createTypographyTheme(options);
+        const css = target.ownerDocument.defaultView?.CSS;
+        if (options.fontFamily !== undefined && css && !css.supports('font-family', options.fontFamily)) {
+          return fail('Invalid font family stack. Try system-ui, sans-serif.');
+        }
+        const next = Object.fromEntries(Object.entries(state.overrides).filter(([name]) => !name.startsWith('--font-'))) as ThemeOverrides;
+        return apply({ ...next, ...overrides }, 'Custom', 'Typography applied; other overrides retained.');
+      } catch (error) {
+        return fail(error instanceof Error ? error.message : 'Unable to apply typography.');
+      }
+    },
+    resetTypography(): PlaygroundState {
+      const next = Object.fromEntries(Object.entries(state.overrides).filter(([name]) => !name.startsWith('--font-'))) as ThemeOverrides;
+      return apply(next, 'Custom', 'Typography defaults restored; other overrides retained.');
     },
     setOverride(name: string, rawValue: string): PlaygroundState {
       const token = tokenOptions.find(option => option.name === name);

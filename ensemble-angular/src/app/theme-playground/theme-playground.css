@@ -99,3 +99,15 @@ app-theme-playground { display: block; min-width: 0; }
 }
 .theme-playground .playground-brand-colors input[type="color"] { width: 100%; height: 2.25rem; padding: .25rem; cursor: pointer; }
 .theme-playground .playground-brand-link { display: flex; align-items: center; gap: .5rem; font-size: .8125rem; }
+
+.theme-playground .playground-type-preview {
+  display: grid;
+  gap: .375rem;
+  overflow-wrap: anywhere;
+  font-size: var(--font-paragraph-fontSize);
+  font-weight: var(--font-paragraph-fontWeight);
+}
+.theme-playground .playground-type-title {
+  font-size: var(--font-h4-fontSize);
+  font-weight: var(--font-h4-fontWeight);
+}

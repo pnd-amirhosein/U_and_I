@@ -285,3 +285,34 @@ test('generated branding applies through the controller, unlinks aliases and res
     assert.equal(theme.getScheme(), 'dark');
     theme.dispose(); assert.equal(f.html.getAttribute('data-eui-scheme'), null);
 });
+
+test('scoped font family owns and restores only its inline declaration and token', () => {
+    const f = fixture(); const family = '--font-all-fontFamily';
+    f.panel.style.setProperty('font-family', 'serif', 'important');
+    const theme = createThemeController(f.panel);
+    theme.apply({ [family]: 'monospace' });
+    assert.equal(f.panel.style.getPropertyValue('font-family'), `var(${family})`);
+    assert.equal(f.panel.style.getPropertyValue(family), 'monospace');
+    theme.apply({ [primitive]: 'red' });
+    assert.equal(f.panel.style.getPropertyValue('font-family'), 'serif');
+    assert.equal(f.panel.style.getPropertyPriority('font-family'), 'important');
+    theme.apply({ [family]: 'sans-serif' });
+    f.panel.style.setProperty('font-family', 'fantasy'); theme.dispose();
+    assert.equal(f.panel.style.getPropertyValue('font-family'), 'fantasy');
+    const global = createThemeController(f.html); global.apply({ [family]: 'monospace' });
+    assert.equal(f.html.style.getPropertyValue('font-family'), ''); global.dispose();
+});
+
+test('detached overlay mirrors actual computed family while preserving popup-local overrides and restoring on close', () => {
+    const f = fixture(); const scope = new CleanupScope(); const theme = createThemeController(f.panel);
+    f.body.css.set('font-family', 'sans-serif'); f.panel.css.set('font-family', 'serif');
+    bindOverlayTheme(scope, f.trigger, f.popup, () => {});
+    assert.equal(f.computed(f.popup, 'font-family'), 'serif');
+    f.panel.css.set('font-family', 'monospace'); theme.refresh();
+    assert.equal(f.computed(f.popup, 'font-family'), 'monospace');
+    scope.clear(); assert.equal(f.computed(f.popup, 'font-family'), 'sans-serif');
+    f.popup.css.set('font-family', 'fantasy');
+    bindOverlayTheme(scope, f.trigger, f.popup, () => {});
+    assert.equal(f.computed(f.popup, 'font-family'), 'fantasy');
+    scope.clear(); theme.dispose();
+});

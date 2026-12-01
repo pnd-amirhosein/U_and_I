@@ -58,10 +58,14 @@ Controller apply/reset/dispose/refresh notify the owning document synchronously 
 
 ## Scope and next steps
 
-v0.0.30 introduced token-map switching. v0.0.31 adds explicit document color schemes and centralizes the 123 dark branches; see [COLOR-SCHEMES.md](COLOR-SCHEMES.md). v0.0.33 adds pure custom palette generation and a contrast helper; see [CUSTOM-BRANDING.md](CUSTOM-BRANDING.md). Typography and geometry-sensitive runtime updates, such as Calendar event positioning after a font-size change, still require separate validation/reflow work. All 91 generated primitive values, 40 semantic roles, 67 component hooks and existing component declarations remain unchanged.
+v0.0.30 introduced token-map switching. v0.0.31 adds explicit document color schemes and centralizes the 123 dark branches; see [COLOR-SCHEMES.md](COLOR-SCHEMES.md). v0.0.33 adds pure custom palette generation and a contrast helper; see [CUSTOM-BRANDING.md](CUSTOM-BRANDING.md). v0.0.34 adds typography generation, scoped font-family ownership, popup font inheritance and Day/Week Calendar geometry updates. Other fixed-size component layouts still require manual validation. All 91 generated primitive values, 40 semantic roles, 67 component hooks and existing component declarations remain unchanged.
 
 ## Build and verification
 
 `npm run build:theme` compiles the standalone ESM entry, declarations and module-format descriptor into `dist/theme`. The normal core build runs it after Stencil and before metadata. `npm run tokens` and asset generation synchronize `packages/core/theme/tokenNames.ts` from the generated CSS and the two canonical JSON registries. `npm run verify:package` checks the entry, importability without DOM globals and supporting files; `pack:check` checks the new files in the distribution. No new dependencies are required. The source API gate allows the new additive export; preserve the prior approved baseline until review.
 
 Run `npm run audit:tokens`, `npm run verify:api`, `npm run typecheck`, `npm run test:tooling`, `npm run test:unit`, `npm run build`, and `npm run pack:check`. Confirm native/framework builds and manually switch theme maps with all six popup paths open, reopen/close them, reset overrides, and test nested scopes and both operating-system color schemes. Local source tests use CSSStyleDeclaration/DOM fixtures. Local Chromium tests use actual compiled standalone module, separately compiled overlay helper and representative DOM with actual SCSS source (native CSS nesting), not freshly built Stencil components.
+
+### Typography (v0.0.34)
+
+Compose `createTypographyTheme()` with brand and component overrides before `apply()`. A scoped `--font-all-fontFamily` override also owns the target inline `font-family` declaration while active. Detached overlays bridge the computed font family as well as registered tokens. See [Typography](TYPOGRAPHY.md) for limitations and reset rules.

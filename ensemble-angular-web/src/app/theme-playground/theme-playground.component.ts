@@ -1,7 +1,7 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA, OnDestroy, OnInit, ViewEncapsulation } from '@angular/core';
 import {
   createThemePlayground, defaultToken, initialState, overrideValue,
-  schemeOptions, themePresets, tokenHint, tokenOptions, readBrandForm,
+  schemeOptions, themePresets, tokenHint, tokenOptions, readBrandForm, readTypographyForm,
 } from './theme-playground';
 
 @Component({
@@ -46,6 +46,11 @@ export class ThemePlaygroundComponent implements OnInit, OnDestroy {
     event.preventDefault();
     this.update(this.playground?.applyBrand(readBrandForm(event.currentTarget as HTMLFormElement)));
   }
+  applyTypography(event: Event): void {
+    event.preventDefault();
+    this.update(this.playground?.applyTypography(readTypographyForm(event.currentTarget as HTMLFormElement)));
+  }
+  resetTypography(): void { this.update(this.playground?.resetTypography()); }
   applyOverride(event: Event): void {
     event.preventDefault();
     this.update(this.playground?.setOverride(this.token, this.draft));

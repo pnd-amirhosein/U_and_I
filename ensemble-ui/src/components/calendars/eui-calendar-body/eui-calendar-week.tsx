@@ -1,3 +1,5 @@
+import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
+import { observeCalendarGeometry } from 'packages/core/utils/helpers/date/calendarGeometry';
 import { Component, EventEmitter, Prop, h, Event, Element, State } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { formatHour12, getCalendarDays, removeExtraWeek } from 'packages/core/utils/helpers/date/calendar.utils';
@@ -34,10 +36,27 @@ export class EUIWeekView {
     @State() pxPerHour: number = 0;
     @State() pxPerMinute: number = 0;
 
+    private geometryScope = new CleanupScope();
+    private geometryLoaded = false;
+
     componentDidLoad() {
-        const day = this.hostEl.querySelector(".day-time");
-        this.pxPerHour = +(getComputedStyle(day!).height.replace("px", ""))
-        this.pxPerMinute = this.pxPerHour / (60)
+        this.geometryLoaded = true;
+        this.observeGeometry();
+    }
+
+    connectedCallback() {
+        if (this.geometryLoaded) this.observeGeometry();
+    }
+
+    disconnectedCallback() { this.geometryScope.clear(); }
+
+    private observeGeometry() {
+        observeCalendarGeometry(this.hostEl, this.geometryScope, (hour) => {
+            if (this.pxPerHour !== hour) {
+                this.pxPerHour = hour;
+                this.pxPerMinute = hour / 60;
+            }
+        });
     }
 
     render() {

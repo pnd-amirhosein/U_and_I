@@ -3,7 +3,7 @@ import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue'
 import { EuiButton, EuiProgressbar } from 'ensemble-ui/vue'
 import {
   createThemePlayground, defaultToken, initialState, overrideValue,
-  schemeOptions, themePresets, tokenHint, tokenOptions, readBrandForm,
+  schemeOptions, themePresets, tokenHint, tokenOptions, readBrandForm, readTypographyForm,
 } from './theme-playground'
 
 let playground: ReturnType<typeof createThemePlayground> | undefined
@@ -27,6 +27,8 @@ function changeToken() { draft.value = overrideValue(state.value, token.value) }
 function selectScheme(mode: typeof schemeOptions[number]['value']) { update(playground?.selectScheme(mode)) }
 function selectPreset(name: string) { update(playground?.selectPreset(name)) }
 function applyBrand(event: Event) { update(playground?.applyBrand(readBrandForm(event.currentTarget as HTMLFormElement))) }
+function applyTypography(event: Event) { update(playground?.applyTypography(readTypographyForm(event.currentTarget as HTMLFormElement))) }
+function resetTypography() { update(playground?.resetTypography()) }
 function applyOverride() { update(playground?.setOverride(token.value, draft.value)) }
 function removeOverride(name: string) { update(playground?.remove(name)) }
 function reset() { update(playground?.reset()) }
@@ -35,7 +37,7 @@ function reset() { update(playground?.reset()) }
 <template>
   <aside class="theme-playground" aria-labelledby="theme-playground-title">
     <div class="playground-group">
-      <p class="playground-kicker">Runtime themes · v0.0.33</p>
+      <p class="playground-kicker">Runtime themes · v0.0.34</p>
       <h2 id="theme-playground-title">Theme playground</h2>
       <p class="playground-note">Changes apply to the entire showcase and remain active when you navigate.</p>
     </div>
@@ -68,6 +70,22 @@ function reset() { update(playground?.reset()) }
       <button type="submit" class="playground-control playground-apply">Generate &amp; apply brand</button>
       <p class="playground-note">Replaces token overrides, keeps appearance. Status colors stay independent unless linked. Edit generated shades below; contrast feedback appears in the status message.</p>
     </form>
+    <form class="playground-group" @submit.prevent="applyTypography">
+      <span class="playground-heading">Typography</span>
+      <div class="playground-fields">
+        <label for="playground-font-family">Font family stack</label>
+        <input class="playground-control" id="playground-font-family" name="fontFamily" placeholder="system-ui, sans-serif (blank = default)" />
+        <label for="playground-font-scale">Size scale (%)</label>
+        <input class="playground-control" id="playground-font-scale" name="scale" type="number" min="75" max="150" step="5" value="100" required />
+        <label for="playground-font-weight">Weight offset</label>
+        <input class="playground-control" id="playground-font-weight" name="weightOffset" type="number" min="-200" max="200" step="100" value="0" required />
+      </div>
+      <div class="playground-actions">
+        <button type="submit" class="playground-control playground-apply">Apply typography</button>
+        <button type="button" class="playground-control" @click="resetTypography">Reset typography</button>
+      </div>
+      <p class="playground-note">Uses the existing font scale. Other color and radius overrides remain active.</p>
+    </form>
     <form class="playground-group" @submit.prevent="applyOverride">
       <span class="playground-heading">Token override</span>
       <div class="playground-fields">
@@ -97,6 +115,11 @@ function reset() { update(playground?.reset()) }
     </div>
     <div class="playground-preview">
       <span class="playground-heading">Live EUI preview</span>
+      <div class="playground-type-preview">
+        <span class="playground-type-title">Design system</span>
+        <span>Typography and visual identity</span>
+        <span lang="fa" dir="rtl">تایپوگرافی و طراحی رابط کاربری</span>
+      </div>
       <EuiButton variant="primary" size="md">Primary action</EuiButton>
       <EuiProgressbar size="md" :value="0.65" styleValue="width:100%;" />
       <p class="playground-note">Appearance and token overrides are independent.</p>

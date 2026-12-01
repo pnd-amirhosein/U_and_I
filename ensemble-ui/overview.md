@@ -108,3 +108,7 @@ The v0.0.32 test-only hotfix normalizes equivalent quoted and unquoted scheme at
 ### Custom branding (v0.0.33)
 
 See [custom branding](docs/CUSTOM-BRANDING.md). Compose a pure `createBrandTheme({ primary, secondary })` override map with application-specific tokens and pass it to the existing controller. Explicitly link Info or Success only when intended. Use `getColorContrast()` to review opaque hex pairs; generated palettes do not guarantee accessible component states. All four playgrounds include brand generation.
+
+### Typography (v0.0.34)
+
+Typography configuration is available through `createTypographyTheme()` from `ensemble-ui/theme`. It composes with brand maps and individual overrides, uses generated defaults, and does not change root rem units. See `docs/TYPOGRAPHY.md` for scoped font inheritance, Calendar geometry and font licensing considerations.

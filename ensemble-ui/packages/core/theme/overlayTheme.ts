@@ -20,7 +20,9 @@ export function bindOverlayTheme(scope: CleanupScope, trigger: HTMLElement, popu
         const parent = view.getComputedStyle(popup.parentElement);
         const destination = view.getComputedStyle(popup);
         const next = new Map<string, string>();
-        for (const name of themeTokenNames) {
+        // font-family is computed where it is declared, not where the token is inherited.
+        // Bridge the actual inherited family as well as registered custom properties.
+        for (const name of [...themeTokenNames, 'font-family']) {
             if (popup.style.getPropertyValue(name) !== '') continue;
             const value = source.getPropertyValue(name);
             const inherited = parent.getPropertyValue(name);

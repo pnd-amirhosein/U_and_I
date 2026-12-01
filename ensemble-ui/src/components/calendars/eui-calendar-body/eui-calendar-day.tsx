@@ -1,3 +1,5 @@
+import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
+import { observeCalendarGeometry } from 'packages/core/utils/helpers/date/calendarGeometry';
 import { Component, EventEmitter, Prop, h, Event, Element, State } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { formatHour12 } from 'packages/core/utils/helpers/date/calendar.utils';
@@ -35,25 +37,32 @@ export class EUIDayView {
 
     @State() currentDay: number = 0;
 
+    private geometryScope = new CleanupScope();
+    private geometryLoaded = false;
+
     componentDidLoad() {
-        const day = this.hostEl.querySelector(".day-time");
-        this.pxPerHour = +(getComputedStyle(day!).height.replace("px", ""))
-        this.pxPerMinute = this.pxPerHour / (60);
+        this.geometryLoaded = true;
+        this.observeGeometry();
+    }
 
+    connectedCallback() {
+        if (this.geometryLoaded) this.observeGeometry();
+    }
 
+    disconnectedCallback() { this.geometryScope.clear(); }
 
-        const card = this.hostEl.querySelector(".month-card-container");
-
-        if (card) {
-            const height = card.getBoundingClientRect().height;
-
-            const grid = this.hostEl.querySelector(".days-grid") as HTMLElement;
-
-            if (grid) {
-                grid.style.height = `${height}px`;
-                grid.style.overflowY = "auto";
+    private observeGeometry() {
+        observeCalendarGeometry(this.hostEl, this.geometryScope, (hour, cardHeight) => {
+            if (this.pxPerHour !== hour) {
+                this.pxPerHour = hour;
+                this.pxPerMinute = hour / 60;
             }
-        }
+            const grid = this.hostEl.querySelector<HTMLElement>('.days-grid');
+            if (grid && cardHeight !== undefined && grid.style.height !== `${cardHeight}px`) {
+                grid.style.height = `${cardHeight}px`;
+                grid.style.overflowY = 'auto';
+            }
+        });
     }
 
     componentWillLoad() {

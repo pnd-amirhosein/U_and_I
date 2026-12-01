@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.34
+
+### EUI-4.08 · Typography and font configuration
+
+- Add `createTypographyTheme()` for a custom font stack, size scale and weight offset, using generated defaults from the existing registry. Preserve all original token values and names.
+- Apply scoped font families reversibly and bridge computed font families to detached popups. Remeasure Day/Week Calendar geometry during mounted lifetimes.
+- Extend all four playgrounds with typography controls, independent typography reset, all 25 typography tokens and English/Persian preview text. Document font ownership and constraints in `docs/TYPOGRAPHY.md`.
+
 ## 0.0.33
 
 ### EUI-4.07 · Custom branding
