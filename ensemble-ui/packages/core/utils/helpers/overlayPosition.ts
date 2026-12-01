@@ -22,6 +22,7 @@ export function createOverlayPositioner(
         trigger: HTMLElement,
         popup: HTMLElement,
         options: OverlayPositionOptions = {},
+        anchor: HTMLElement = trigger,
     ): void {
         const settings = {
             placement: options.placement ?? 'bottom-start',
@@ -31,7 +32,7 @@ export function createOverlayPositioner(
         } satisfies Required<OverlayPositionOptions>;
         const signal = scope.reset();
         let latest = 0;
-        const active = () => !signal.aborted && trigger.isConnected && popup.isConnected;
+        const active = () => !signal.aborted && trigger.isConnected && anchor.isConnected && popup.isConnected;
 
         // Establish the actual layout before Floating UI measures it.
         popup.style.position = 'absolute';
@@ -41,9 +42,9 @@ export function createOverlayPositioner(
         const update = async () => {
             const request = ++latest;
             if (!active()) return;
-            if (settings.matchWidth) popup.style.width = `${trigger.offsetWidth}px`;
+            if (settings.matchWidth) popup.style.width = `${anchor.offsetWidth}px`;
             try {
-                const { x, y } = await measure(trigger, popup, settings);
+                const { x, y } = await measure(anchor, popup, settings);
                 if (!active() || request !== latest || !Number.isFinite(x) || !Number.isFinite(y)) return;
                 Object.assign(popup.style, {
                     left: `${x}px`,
@@ -55,7 +56,8 @@ export function createOverlayPositioner(
             }
         };
 
+        // Geometry may belong to the full visible field; keep native input theme inheritance.
         prepare?.(scope, trigger, popup, update);
-        scope.add(observe(trigger, popup, update), signal);
+        scope.add(observe(anchor, popup, update), signal);
     };
 }

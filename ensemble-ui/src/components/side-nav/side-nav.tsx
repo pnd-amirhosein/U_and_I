@@ -1,4 +1,4 @@
-import { Component, Prop, h, Host, Element } from '@stencil/core';
+import { Component, Prop, h, Host, Element, Listen } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
@@ -17,45 +17,61 @@ export class EUISidenav {
     @Prop() direction: "rtl" | "ltr" = "ltr";
 
     componentDidLoad() {
-        const icons = Array.from(
-            this.hostEl.querySelectorAll('eui-icon')
-        );
-
-        const items = Array.from(
-            this.hostEl.querySelectorAll('.item')
-        );
-
-        if (icons) {
-            const widths = icons.map(
-                icon => icon.getBoundingClientRect().width
-            );
-
-            if (widths) {
-                const maxWidth = Math.max(...widths);
-
-                const padding = Number.parseInt(getComputedStyle(items[0]).paddingRight.replace("px", "")) * 2
-
-                this.hostEl.style.width = `calc(${maxWidth}px + ${padding}px + var(--space-2xl))`
-            }
-        }
-
-        if (items) {
-            const widths = items.map(
-                icon => icon.getBoundingClientRect().width
-            );
-
-            if (widths) {
-                const maxWidth = Math.max(...widths);
-
-                const snv = this.hostEl.querySelector(".snv");
-
-                if (snv)
-                    (snv as HTMLElement).style.maxWidth = `calc(${maxWidth}px + var(--space-2xl)*2)`
-
-            }
-        }
-
+        this.measureRail();
     }
+
+    componentDidUpdate() {
+        this.measureRail();
+    }
+
+    @Listen('resize', { target: 'window' })
+    onViewportResize() { this.measureRail(); }
+
+    @Listen('eui:theme-change', { target: 'document' })
+    onThemeChange() { this.measureRail(); }
+
+    @Listen('pointerenter')
+    onRailEnter() { this.updateAvailableWidth(); }
+
+    @Listen('focusin')
+    onRailFocus() { this.updateAvailableWidth(); }
+
+    private measureRail() {
+        // Measure the icon rail, not the (possibly expanded) label layout.
+        const view = this.hostEl.ownerDocument.defaultView;
+        if (!view) return;
+        const items = Array.from(this.hostEl.querySelectorAll<HTMLElement>('.item'))
+            .filter(item => item.closest('eui-side-nav') === this.hostEl);
+        let width = 0;
+        for (const item of items) {
+            const icon = item.querySelector('eui-icon');
+            if (!icon) continue;
+            const iconWidth = icon.getBoundingClientRect().width;
+            if (!Number.isFinite(iconWidth) || iconWidth <= 0) continue;
+            const style = view.getComputedStyle(item);
+            const padding = (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0);
+            width = Math.max(width, iconWidth + padding);
+        }
+        if (width > 0) {
+            const next = `calc(${width}px + var(--space-2xl))`;
+            if (this.hostEl.style.getPropertyValue('--snv-rail-width') !== next) {
+                this.hostEl.style.setProperty('--snv-rail-width', next);
+            }
+        } else {
+            this.hostEl.style.removeProperty('--snv-rail-width');
+        }
+        this.updateAvailableWidth();
+    }
+
+    private updateAvailableWidth = () => {
+        const nav = this.hostEl.querySelector<HTMLElement>(':scope > .snv');
+        if (!nav) return;
+        const viewport = this.hostEl.ownerDocument.documentElement.clientWidth;
+        const rect = nav.getBoundingClientRect();
+        const available = this.direction === 'rtl' ? rect.right : viewport - rect.left;
+        // Use the physical anchor, not the current expanded width.
+        nav.style.setProperty('--snv-available-width', `${Math.max(0, Math.min(viewport, available))}px`);
+    };
 
     render() {
 

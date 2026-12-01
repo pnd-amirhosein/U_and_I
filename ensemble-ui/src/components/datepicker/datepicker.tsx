@@ -3,7 +3,7 @@ import { Method, Component, h, State, Element, Listen, Prop, EventEmitter, Event
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { isEventInside, internalValueChangeListener } from 'packages/core/utils/helpers/events';
-import { positionOverlay } from 'packages/core/utils/helpers/floatingOverlay';
+import { positionInputOverlay } from 'packages/core/utils/helpers/floatingOverlay';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { DatepickerViewEnum } from 'packages/core/utils/helpers/enums';
 import { monthNumberToText } from 'packages/core/utils/helpers/date/calendar.utils';
@@ -119,7 +119,7 @@ export class EUIDatepicker {
         popup.style.display = 'block';
         this.inputEl = trigger;
 
-        positionOverlay(this.positionScope, trigger, popup);
+        positionInputOverlay(this.positionScope, trigger, popup);
     }
 
     private cleanupDatepicker() {

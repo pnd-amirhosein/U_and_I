@@ -64,12 +64,12 @@ test('popup shells share ordered declarations without imposing selection-row geo
     const trees = components.slice(0, 3).map(n => ast(expanded(n)));
     const rules = trees.map((tree, i) => findRule(tree, i === 2 ? '.eui-chips-suggestions,\n.eui-chips-selected-menu' : `.eui-${components[i]}-suggestions`)[0]);
     const shell = declarations(rules[0]);
-    assert.equal(shell.length, 15);
+    assert.equal(shell.length, 17);
     assert.deepEqual(declarations(rules[1]), shell);
     assert.deepEqual(declarations(rules[2]), shell);
     const rows = rules.map(rule => declarations(rule.nodes.find(n => n.type === 'rule' && n.selector === '& li')));
     assert.deepEqual(rows[1], rows[2]);
-    assert.deepEqual(rows[0], rows[1].slice(0, 2));
+    assert.deepEqual(rows[0], rows[1].slice(0, rows[0].length));
     assert.ok(!rows[0].some(([name]) => name === 'display'));
     assert.ok(rows[1].some(([name, value]) => name === 'flex-direction' && value === 'row-reverse'));
 });
@@ -77,7 +77,10 @@ test('popup shells share ordered declarations without imposing selection-row geo
 test('Input and Textarea share actions, number controls and alerts while retaining compact and resize variations', () => {
     const input = ast(expanded('input')), textarea = ast(expanded('textarea'));
     const icon = tree => findRule(tree, 'eui-icon').find(n => n.parent.selector === '.icon-bar' && declarations(n).some(([p]) => p === 'padding'));
-    assert.deepEqual(declarations(icon(input)), declarations(icon(textarea)));
+    // The common declarations remain identical; responsive icon dimensions are component-owned.
+    const sharedAction = tree => declarations(icon(tree)).slice(0, 5);
+    assert.deepEqual(sharedAction(input), sharedAction(textarea));
+    assert.equal(sharedAction(input).length, 5);
     assert.deepEqual(declarations(findRule(input, '.number-controls')[0]), declarations(findRule(textarea, '.number-controls')[0]));
     assert.deepEqual(declarations(findRule(input, '.alert')[0]), declarations(findRule(textarea, '.alert')[0]));
     assert.ok(findRule(input, '.input :where(.icon-bar) > eui-icon.clear-button').length === 1);

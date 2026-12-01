@@ -1,14 +1,20 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
 @use "../../../packages/core/theme/text-control" as textControl;
 
+:where(eui-input) {
+    min-width: 0;
+    max-width: 100%;
+}
+
 :where(eui-input) > .input-wrapper {
     position: relative;
 
     .input {
         position: relative;
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        justify-content: center;
+        justify-content: flex-start;
         gap: var(--space-sm);
         border: 1px solid var(--eui-input-border, var(--eui-border, var(--color-neutral-200)));
         border-radius: var(--eui-input-radius, var(--radius-lg));
@@ -17,20 +23,19 @@
         color: var(--eui-input-text, var(--eui-text-secondary, var(--color-neutral-800)));
         transition: all 0.2s ease;
 
-        $icon-min-width: var(--space-5xl);
-        $icon-padding: var(--space-lg);
-        $input-right-padding: calc(#{$icon-min-width} + (2 * #{$icon-padding}) + 2px);
-
         input {
             font-size: var(--font-form-fontSize);
             font-weight: var(--font-form-fontWeight);
             font-family: inherit;
             background-color: transparent;
             padding: var(--space-xl) var(--space-2xl);
-            // padding-right: $input-right-padding;
             border: none;
             color: inherit;
             width: 100%;
+            min-width: 0;
+            max-width: 100%;
+            flex: 1 1 4ch;
+            box-sizing: border-box;
 
             &:focus-visible {
                 outline: none !important;
@@ -62,19 +67,28 @@
         }
 
         .icon-bar {
-            position: absolute;
-            top: 2px;
-            right: 2px;
-            height: calc(100% - 4px);
+            // Reserve actual action space instead of covering the native field.
             display: flex;
+            flex-wrap: wrap;
+            flex: 0 1 auto;
+            min-width: 0;
+            max-width: 100%;
+            box-sizing: border-box;
             align-items: center;
             background-color: inherit;
             color: inherit;
-            padding-right: var(--space-lg);
+            padding-inline-end: var(--space-lg);
             background-color: inherit;
+
+            &:not(:has(> *)) {
+                display: none;
+            }
 
             eui-icon {
                 @include textControl.icon-action;
+                flex: 0 0 auto;
+                width: calc(var(--font-form-fontSize) + var(--space-xl) * 2 - 4px);
+                height: calc(var(--font-form-fontSize) + var(--space-xl) * 2 - 4px);
 
                 &:hover {
                     color: var(--eui-input-text, var(--eui-text-secondary, var(--color-neutral-800)));
@@ -92,6 +106,8 @@
                 @include textControl.number-controls;
 
                 eui-icon {
+                    width: var(--space-3xl);
+                    height: calc(var(--space-3xl) / 2);
                     padding: unset;
                 }
             }
@@ -100,6 +116,8 @@
 
     .alert {
         @include textControl.alert;
+        max-width: calc(100% - var(--space-sm) * 2);
+        overflow-wrap: anywhere;
 
         &.danger {
             color: var(--eui-input-invalid-color, var(--eui-field-invalid, var(--color-danger-300)));
@@ -147,8 +165,15 @@
             font-weight: var(--font-caption-fontWeight);
         }
 
-        eui-icon {
+        .input .icon-bar eui-icon {
+            width: var(--space-3xl);
+            height: var(--space-3xl);
             padding: var(--space-sm);
+        }
+
+        .input .icon-bar .number-controls eui-icon {
+            height: calc(var(--space-3xl) / 2);
+            padding: unset;
         }
 
         // The clear action must not inherit the full-size icon-bar padding.

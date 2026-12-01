@@ -9,6 +9,8 @@ eui-stepper .stp {
     display: flex;
     justify-content: space-between;
     width: 100%;
+    min-width: 0;
+    overflow-x: auto;
 }
 
 eui-stepper .stp .stp--horizontal {
@@ -20,6 +22,7 @@ eui-stepper .stp .step {
     flex-direction: column;
     gap: var(--space-lg);
     flex-grow: 1;
+    min-width: calc(var(--space-3xl) + 2px + var(--space-2xl));
 }
 
 eui-stepper .stp .step .top {
@@ -88,7 +91,12 @@ eui-stepper .stp .step .top :where(.checkbox-icon eui-icon) svg {
 eui-stepper .stp .step:last-child {
     flex-grow: unset;
 
+    .top { width: 100%; }
     .top::after { display: none; }
+}
+
+eui-stepper .stp .step .bottom-wrapper {
+    min-width: 0;
 }
 
 eui-stepper .stp .step .bottom {
@@ -98,17 +106,19 @@ eui-stepper .stp .step .bottom {
     padding: var(--space-lg);
     border-radius: var(--eui-stepper-radius, var(--radius-lg));
     width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
 
     .step-counter {
         font-size: var(--font-caption-fontSize);
         font-weight: var(--font-caption-fontWeight);
-        text-wrap-mode: nowrap;
+        overflow-wrap: anywhere;
     }
 
     .title {
         font-size: var(--font-h4-fontSize);
         font-weight: var(--font-h4-fontWeight);
-        text-wrap-mode: nowrap;
+        overflow-wrap: anywhere;
     }
 
     &:hover {
@@ -124,16 +134,19 @@ eui-stepper .stp .step .bottom {
 eui-stepper .stp.stp--vertical {
     flex-direction: column;
     width: fit-content;
+    max-width: 100%;
 
     .step {
         flex-direction: row;
         width: fit-content;
+        max-width: 100%;
         gap: var(--space-3xl);
     }
 }
 
 eui-stepper .stp.stp--vertical .step .top {
     height: calc(100% + var(--space-lg));
+    flex: 0 0 calc(var(--space-3xl) + 2px + var(--space-2xl));
 
     &::after {
         width: 1px;

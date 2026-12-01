@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.42
+
+### EUI-5.06 · Responsive layout and sizing
+
+- Replace Side Nav's fixed expanded width with viewport-bounded intrinsic sizing, safely measure its collapsed rail and allow long labels and scrolling. Remove Tree's fixed branch height cap with an intrinsic-height animation fallback.
+- Reserve real layout space for Input/Textarea actions and Chips pills/counter; wrap labels and constrain Stepper, Tab, Paginator and Breadcrumb. Preserve the compact clear action and vertical textarea resize. Bound detached menu and Color Picker dimensions.
+- Separate the native-input theme source from the full-field geometry anchor for five popup paths. Preserve public APIs, canonical tokens and dependencies. Add eight regression groups. See `docs/CSS-RESPONSIVE.md`.
+
 ## 0.0.41
 
 ### EUI-5.05 · Token adoption and CSS consistency

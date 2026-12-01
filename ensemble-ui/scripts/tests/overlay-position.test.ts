@@ -137,3 +137,36 @@ test('handles current measurement rejection and permits a later successful updat
     assert.equal(f.popup.style.left, '12px');
     f.scope.clear();
 });
+
+test('a full-field geometry anchor preserves native input theme inheritance and stale-result guards', async () => {
+    const scope = new CleanupScope();
+    const input = { isConnected: true, offsetWidth: 120 } as HTMLElement;
+    const anchor = { isConnected: true, offsetWidth: 240 } as HTMLElement;
+    const popup = { isConnected: true, style: {} } as HTMLElement;
+    let update!: () => void;
+    let resolve!: (point: { x: number; y: number }) => void;
+    let prepared = false;
+    const position = createOverlayPositioner((observed, _, next) => {
+        assert.equal(observed, anchor);
+        update = next;
+        return () => {};
+    }, measured => {
+        assert.equal(measured, anchor);
+        return new Promise(next => { resolve = next; });
+    }, (_, themed) => {
+        assert.equal(themed, input);
+        prepared = true;
+    });
+    position(scope, input, popup, {}, anchor);
+    assert.ok(prepared);
+    update();
+    assert.equal(popup.style.width, '240px');
+    Object.defineProperty(anchor, 'offsetWidth', { value: 180, configurable: true });
+    update();
+    assert.equal(popup.style.width, '180px');
+    Object.defineProperty(anchor, 'isConnected', { value: false, configurable: true });
+    resolve({ x: 25, y: 30 });
+    await settle();
+    assert.equal(popup.style.left, undefined);
+    scope.clear();
+});

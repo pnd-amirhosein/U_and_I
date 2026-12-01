@@ -1,7 +1,14 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
 
+:where(eui-paginator) {
+    min-width: 0;
+    max-width: 100%;
+}
+
 :where(eui-paginator) > .pg {
     display: flex;
+    min-width: 0;
+    overflow-x: auto;
     border-radius: var(--eui-paginator-radius, var(--radius-lg));
     gap: var(--space-md);
     border: 1px solid var(--eui-paginator-border, var(--eui-border, var(--color-neutral-200)));
@@ -23,6 +30,7 @@
     .item {
         border-radius: var(--radius-md);
         padding: var(--space-lg);
+        flex-shrink: 0;
         position: relative;
         z-index: 2;
 

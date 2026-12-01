@@ -44,7 +44,7 @@ function rootKind(selector, shadow, scoped) {
   if (/^eui-[\w-]+(?=$|[^\w-])/i.test(selector)) return 'element-anchor';
   // Recognize the deliberately narrow zero-specificity owner guards used by
   // EUI. Mixed or arbitrary functional selectors remain review candidates.
-  const guard = /^:where\(([^()]*)\)(?:\s|>)/i.exec(selector);
+  const guard = /^:where\(([^()]*)\)(?:$|\s|>)/i.exec(selector);
   if (guard && splitSelectors(guard[1]).length && splitSelectors(guard[1]).every(part => /^(?:eui-|\.eui-)[\w-]+(?:\s+\.[\w-]+)?$/i.test(part))) return 'element-anchor';
   if (/^\.eui-/.test(selector)) return 'prefixed-class';
   if (/^\./.test(selector)) return 'generic-class';

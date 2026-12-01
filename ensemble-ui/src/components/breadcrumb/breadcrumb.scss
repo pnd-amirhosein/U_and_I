@@ -1,7 +1,14 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
 
+:where(eui-breadcrumb) {
+    min-width: 0;
+    max-width: 100%;
+}
+
 :where(eui-breadcrumb) > .brd {
     display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
     gap: var(--space-lg);
 
     .brd--item {
@@ -10,6 +17,16 @@
         padding: var(--space-sm);
         border-radius: var(--eui-breadcrumb-radius, var(--radius-md));
         align-items: center;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+
+        .brd--title {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .icon { flex-shrink: 0; }
         justify-content: center;
 
         &:last-of-type {

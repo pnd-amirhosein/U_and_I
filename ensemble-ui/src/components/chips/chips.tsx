@@ -4,7 +4,7 @@ import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { formatSelectionLabel } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { isEventInside, readInputValue, internalValueChangeListener } from 'packages/core/utils/helpers/events';
-import { positionOverlay } from 'packages/core/utils/helpers/floatingOverlay';
+import { positionInputOverlay } from 'packages/core/utils/helpers/floatingOverlay';
 import { deepEqual, deepGet, filterByDisplayField } from '../../../packages/core/utils/helpers/deep'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { classNames } from 'packages/core/utils/helpers/classNames';
@@ -211,7 +211,7 @@ export class EUIChips {
 
         const popup = this.chipsEl;
         if (!popup) return;
-        positionOverlay(this.suggestionsScope, trigger, popup);
+        positionInputOverlay(this.suggestionsScope, trigger, popup);
     }
 
     private renderChipsMenu = () => {
@@ -266,7 +266,7 @@ export class EUIChips {
 
         const popup = this.chipsMenuEl;
         if (!popup) return;
-        positionOverlay(this.menuScope, trigger, popup);
+        positionInputOverlay(this.menuScope, trigger, popup);
     }
 
     private selectItem(element: HTMLLIElement, item: unknown) {
@@ -425,35 +425,37 @@ export class EUIChips {
                 data-eui-readonly={this.interactionReadonly ? "true" : undefined}
                 style={parseStyleString(this.styleValue)}
             >
-                <span class="chips-cover">
-                    <div class="chips-box">
-                        {!this.typingMode && this.selectedChips.map(chip =>
-                        (
-                            <div class="chip-container">
-                                <div class={"chip"}>
-                                    {!this.interactionLocked && <eui-icon name="x-mark" type='solid' onClick={() => this.deleteChip(chip)} />}
-                                    <span>{this.getSafeDisplay(chip)}</span>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                    {this.selectedChips.length > 0 &&
-                        <span
-                            ref={el => { this.counterEl = el; }}
-                            class={classNames("counter", this.isChipsMenuOpen && "active")}
-                            onClick={() => this.openCloseChipsMenu()}
-                        >{this.selectedChips.length}</span>}
-                </span>
                 <eui-input
                     value={this.query}
-                    placeholder={this.placeholder}
+                    placeholder={this.typingMode || !this.selectedChips.length ? this.placeholder : ""}
                     onInput={e => this.onInput(e)}
                     onBlur={() => this.handleBlur()}
                     showClear={false}
                     {...attrs} {...withoutInteractionFlags(this.nativeAttrs)} {...internalValueChangeListener}
                     {...{ disabled: this.interactionDisabled, readonly: this.interactionReadonly, loading: this.loading || this.fetching }}
                 >
+                    {!this.typingMode && this.selectedChips.length > 0 && (
+                        <span class="chips-cover" slot="icon-end">
+                            <span class="chips-box">
+                                {this.selectedChips.map(chip => (
+                                    <span class="chip-container">
+                                        <span class="chip">
+                                            {!this.interactionLocked && <eui-icon name="x-mark" type='solid' onClick={() => this.deleteChip(chip)} />}
+                                            <span>{this.getSafeDisplay(chip)}</span>
+                                        </span>
+                                    </span>
+                                ))}
+                            </span>
+                        </span>
+                    )}
                     <span class="icon-end" slot="icon-end">
+                        {this.selectedChips.length > 0 && (
+                            <span
+                                ref={el => { this.counterEl = el; }}
+                                class={classNames("counter", this.isChipsMenuOpen && "active")}
+                                onClick={() => this.openCloseChipsMenu()}
+                            >{this.selectedChips.length}</span>
+                        )}
                         <eui-icon
                             name="chevron-down"
                             type="mini"

@@ -5,7 +5,7 @@ import { readField } from 'packages/core/utils/helpers/deep';
 import { formatSelectionLabel } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { isEventInside, readInputValue, internalValueChangeListener } from 'packages/core/utils/helpers/events';
-import { positionOverlay } from 'packages/core/utils/helpers/floatingOverlay';
+import { positionInputOverlay } from 'packages/core/utils/helpers/floatingOverlay';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
 @Component({
@@ -167,7 +167,7 @@ export class EUIAutoComplete {
 
     const popup = this.dropdownEl;
     if (!popup) return;
-    positionOverlay(this.positionScope, trigger, popup);
+    positionInputOverlay(this.positionScope, trigger, popup);
   }
 
 

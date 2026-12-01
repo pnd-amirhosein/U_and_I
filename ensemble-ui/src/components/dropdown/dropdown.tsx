@@ -4,7 +4,7 @@ import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { formatSelectionLabel, toText } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { isEventInside, readInputValue, internalValueChangeListener } from 'packages/core/utils/helpers/events';
-import { positionOverlay } from 'packages/core/utils/helpers/floatingOverlay';
+import { positionInputOverlay } from 'packages/core/utils/helpers/floatingOverlay';
 import { deepGet, filterByDisplayField } from '../../../packages/core/utils/helpers/deep'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
@@ -203,7 +203,7 @@ export class EUIDropdown {
 
         const popup = this.dropdownEl;
         if (!popup) return;
-        positionOverlay(this.positionScope, trigger, popup);
+        positionInputOverlay(this.positionScope, trigger, popup);
     }
 
     private selectItem(item: unknown) {

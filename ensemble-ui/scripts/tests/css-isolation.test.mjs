@@ -33,12 +33,13 @@ test('Tree scopes both bare list states and generic classes without increasing s
     assert.ok(selectors.includes(':where(eui-tree .tree) li:hover'));
     assert.ok(selectors.includes(':where(eui-tree .tree) li:has(.selected):not(:has(> .children))'));
     assert.ok(selectors.every(selector => selector.startsWith(':where(eui-tree')));
-    assert.equal(selectors.length, 12);
+    assert.equal(selectors.length, 15);
+    assert.ok(selectors.includes(':where(eui-tree) .tree-item > .title'));
 });
 
 test('zero-specificity owner guards are recognized but arbitrary or mixed branches are not', () => {
-    const r = inspectStylesheet('fixture.scss', ':where(eui-card) > .crd, :where(eui-tree .tree) li, :where(eui-chips, .eui-chips-selected-menu) .chip, :where(eui-card, .foreign) .crd, :where(:root) .crd {color:red}');
-    assert.deepEqual(r.roots.map(rule => rule.kind), ['element-anchor', 'element-anchor', 'element-anchor', 'other', 'other']);
+    const r = inspectStylesheet('fixture.scss', ':where(eui-card), :where(eui-card) > .crd, :where(eui-tree .tree) li, :where(eui-chips, .eui-chips-selected-menu) .chip, :where(eui-card, .foreign) .crd, :where(:root) .crd {color:red}');
+    assert.deepEqual(r.roots.map(rule => rule.kind), ['element-anchor', 'element-anchor', 'element-anchor', 'element-anchor', 'other', 'other']);
 });
 
 test('all six portal selectors are independently namespaced and generic animation names are gone', () => {

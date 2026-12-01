@@ -71,3 +71,8 @@ Run `npm run audit:tokens`, `npm run verify:api`, `npm run typecheck`, `npm run 
 Compose `createTypographyTheme()` with brand and component overrides before `apply()`. A scoped `--font-all-fontFamily` override also owns the target inline `font-family` declaration while active. Detached overlays bridge the computed font family as well as registered tokens. See [Typography](TYPOGRAPHY.md) for limitations and reset rules.
 
 EUI-5.05 expands the token registry and adds rem-preserving Button variant typography. See [CSS token adoption](CSS-TOKEN-ADOPTION.md) for the new role mappings and shared popup behavior. All previously registered names remain valid.
+
+
+### EUI-5.06 geometry anchor
+
+The five native-input popup paths position against the full visible Input field, not just its newly constrained text area. The native input remains the source of registered token and computed font inheritance. The existing positioning scope owns observation and cleanup; Color Picker still uses natural-width positioning. See `CSS-RESPONSIVE.md`.

@@ -10,7 +10,11 @@
   color: var(--eui-color-picker-popup-text, var(--eui-text, var(--color-neutral-900)));
   border-radius: var(--eui-color-picker-popup-radius, var(--radius-lg));
   padding: var(--space-xl);
-  min-width: 220px;
+  box-sizing: border-box;
+  width: min(calc(220px + var(--space-xl) * 2 + 2px), calc(100vw - 16px));
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
   box-shadow: var(--shadow-lg);
   transition:
     opacity var(--transition-fast),
@@ -30,7 +34,7 @@
 
   .color-area {
     position: relative;
-    width: 220px;
+    width: 100%;
     height: 160px;
     border-radius: var(--radius-md);
     overflow: hidden;
@@ -107,6 +111,7 @@
     margin-top: var(--space-lg);
     display: flex;
     justify-content: flex-end;
+    flex-wrap: wrap;
     gap: var(--space-md);
   }
 }

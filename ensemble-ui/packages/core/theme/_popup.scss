@@ -8,7 +8,9 @@
     list-style: none;
     margin: 0;
     padding: 0;
-    max-height: 200px;
+    max-height: min(200px, calc(100vh - 16px));
+    max-width: calc(100vw - 16px);
+    box-sizing: border-box;
     overflow-y: auto;
     font-size: var(--font-paragraph-fontSize);
     font-weight: var(--font-paragraph-fontWeight);
@@ -26,6 +28,7 @@
 @mixin item {
     padding: var(--space-lg) var(--space-xl);
     cursor: pointer;
+    overflow-wrap: anywhere;
 }
 
 @mixin selection-row {

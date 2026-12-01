@@ -25,6 +25,7 @@
 }
 
 :where(eui-tree) .chevron {
+    flex-shrink: 0;
     transition: transform .25s cubic-bezier(.2, .8, .2, 1);
 }
 
@@ -34,19 +35,20 @@
 
 :where(eui-tree) .children {
     overflow: hidden;
-    max-height: 0;
+    height: 0;
+    interpolate-size: allow-keywords;
     opacity: 0;
     transform: translateY(-6px) scaleY(.97);
     transform-origin: top;
 
     transition:
-        max-height .28s cubic-bezier(.2, .8, .2, 1),
+        height .28s cubic-bezier(.2, .8, .2, 1),
         opacity .18s ease,
         transform .28s cubic-bezier(.2, .8, .2, 1);
 }
 
 :where(eui-tree) .children.expanded {
-    max-height: 999px;
+    height: auto;
     opacity: 1;
     transform: translateY(0)scaleY(1);
 }
@@ -94,5 +96,17 @@
     @include scheme.dark {
         color: var(--color-neutral-300);
         border-color: var(--color-neutral-300);
+    }
+}
+
+:where(eui-tree) .tree-item > .title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(eui-tree) .children,
+    :where(eui-tree) .chevron {
+        transition: none;
     }
 }

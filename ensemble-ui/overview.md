@@ -31,7 +31,7 @@ Shared value helpers live in `packages/core/utils/helpers/values.ts`. Text conve
 
 `packages/core/utils/helpers/lifecycle.ts` provides `CleanupScope` for a resource lifetime. Use independent scopes for independent resources; `reset()` cancels the previous lifetime and returns an abort signal for native listeners and asynchronous guards. Register external cleanup functions with `add()` and call `clear()` when the resource closes or the host disconnects. Stencil `@Listen` remains preferred for host/document listeners where suitable.
 
-Use `positionOverlay()` from `packages/core/utils/helpers/floatingOverlay.ts` for body-mounted popups. Pass the existing positioning `CleanupScope`; the helper starts a new lifetime, measures after applying layout styles, and ignores stale results. Components still create, restore and remove their own popup elements. The default is bottom-start with a 6px gap, 8px shift padding and trigger-matched width; Color Picker retains top placement, an 8px gap and natural width.
+Use `positionOverlay()` from `packages/core/utils/helpers/floatingOverlay.ts` for body-mounted popups. Pass the existing positioning `CleanupScope`; the helper starts a new lifetime, measures after applying layout styles, and ignores stale results. Components still create, restore and remove their own popup elements. The default is bottom-start with a 6px gap, 8px shift padding and anchor-matched width; use `positionInputOverlay()` for native-input-based popups (full-field geometry, native-input theme source). Color Picker retains top placement, an 8px gap and natural width.
 
 Internal data from flexible selection APIs stays `unknown` until inspected. Use `readField()` / `deepGet()` for dynamic fields, `readInputValue()` for native text input events, and `CustomEvent<T>` when only the event detail is needed. Keep consumer-facing `any` prop/event declarations unchanged until the API standardization phase. `isCalendarView()` validates unknown view selections against the existing enum.
 
@@ -136,3 +136,8 @@ Use the declaration-only Sass modules `packages/core/theme/_popup.scss` and `_te
 ## Token adoption and CSS consistency (EUI-5.05)
 
 See [CSS token adoption](docs/CSS-TOKEN-ADOPTION.md). Runtime customization now covers 264 registered names; 28 of 29 component stylesheets use semantic/component hooks after explicit mixin expansion. Icon retains its external inherited hook. The three Button variant size primitives retain their rem units and follow typography scaling. Semantic roles in shared declarations are checked in their actual consumer scheme contexts; component hooks remain local. The four collapsed playgrounds expose 87 selected token options.
+
+
+## Responsive layout and sizing (EUI-5.06)
+
+See [responsive CSS layout](docs/CSS-RESPONSIVE.md). Side Nav reserves its collapsed icon rail and expands to viewport-bounded content width; Tree branches use intrinsic height. Input, Textarea and Chips use normal-flow actions; long navigation labels wrap or scroll in their own containers. Native-input popup geometry follows the full field while theme inheritance remains tied to the native input. The six popup identities, public component APIs, 264 registered customization names and all four showcase playgrounds are unchanged.
