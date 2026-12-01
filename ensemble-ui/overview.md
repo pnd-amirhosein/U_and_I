@@ -151,3 +151,7 @@ See [RTL and detached overlays](docs/CSS-RTL.md). Prefer HTML `dir` on the docum
 ## CSS validation and compatibility review (EUI-5.08)
 
 See [CSS compatibility and Phase 5 completion](docs/CSS-COMPATIBILITY.md). `npm run verify:css` protects actual host and popup ownership, enumerated global/native contracts, reviewed overrides, physical geometry exceptions, and per-sheet nesting budgets before build cleanup. Textarea resizing belongs to the entire bordered field; actions retain their reserved space. All six detached popup paths use thin native scheme-aware scrollbars with transparent tracks. Autocomplete host guards match `eui-auto-complete`. Public APIs, 264 registered customization names and dependencies remain unchanged.
+
+## Accessibility and forms audit (EUI-6.01)
+
+Run `npm run audit:accessibility -- --summary` for source evidence counts, or `node scripts/audit-accessibility.mjs` for the line-level JSON inventory. See [the accessibility and forms audit](docs/ACCESSIBILITY-FORMS-AUDIT.md) for all 39 registrations, prioritized findings, representative browser reproductions and the approved Phase 6 sequence. This is informational, not an accessibility score or WCAG conformance gate. Prefer native semantics, preserve existing value ownership and avoid duplicate form entries. No runtime or style changes in v0.0.45.

@@ -111,3 +111,7 @@ The token gate validates the two declaration-only shared styling modules and the
 ### CSS architecture verification
 
 Run `npm run verify:css` to check the authored core SCSS against `scripts/css-baseline.json`. The gate runs before build cleanup. `npm run audit:css -- --summary` is informational; `node scripts/verify-css.mjs --snapshot` prints a candidate baseline for explicit review only. See `docs/CSS-COMPATIBILITY.md` for exceptions, limitations and the Phase 5 review.
+
+## Accessibility and forms inventory
+
+`npm run audit:accessibility -- --summary` prints source evidence counts; `node scripts/audit-accessibility.mjs` emits the full line-level report. The read-only audit uses the existing TypeScript and PostCSS dependencies, scans all registered TSX components recursively, records explicit JSX and imperative evidence separately, and reviews authored SCSS and Angular integration. It does not resolve arbitrary spreads/HTML, compiled DOM, transitive behavior, computed styles or assistive technology semantics. No build gate is added. See `docs/ACCESSIBILITY-FORMS-AUDIT.md`.

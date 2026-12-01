@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.45
+
+### EUI-6.01 · Accessibility and forms audit
+
+- Add read-only TypeScript/SCSS accessibility evidence inventory across all 39 registrations and authored Angular integration.
+- Document component-level findings, browser reproduction recipes, contrast screening and the ten-mission Phase 6 plan. Add six audit regression groups. No component, stylesheet, API, token or dependency changes. See `docs/ACCESSIBILITY-FORMS-AUDIT.md`.
+
 ## 0.0.44
 
 ### EUI-5.08 · CSS validation and compatibility review
