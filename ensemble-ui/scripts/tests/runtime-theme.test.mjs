@@ -57,7 +57,7 @@ function fixture() {
 }
 
 test('generated runtime token names match all canonical registries and optional icon hook', () => {
-    assert.equal(readFileSync(join(root, 'packages/core/theme/tokenNames.ts'), 'utf8'), renderThemeTokenNames(root));
+    assert.equal(readFileSync(join(root, 'packages/core/theme/tokenNames.ts'), 'utf8').replace(/\r\n/g, '\n'), renderThemeTokenNames(root));
     assert.equal(themeTokenNames.length, 199);
     assert.equal(new Set(themeTokenNames).size, themeTokenNames.length);
     assert.ok(themeTokenNames.includes('--icon-color'));

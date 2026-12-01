@@ -1,9 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import ts from 'typescript';
 import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { auditTokens, readComponentTokens, readSemanticTokens, scanTokenSource } from '../audit-tokens.mjs';
+import { auditTokens, readComponentTokens, readSemanticTokens, scanTokenSource, tokenMetadataDefinitions } from '../audit-tokens.mjs';
 import { root, evaluateSource } from './helpers/component-source.mjs';
 
 test('core token references have no missing required names or known typography mismatches', () => {
@@ -52,14 +53,15 @@ test('metadata keeps external tokens in the manifest but only warns about unback
     writeFileSync(tokens, ':root { --known: 12px; }');
     writeFileSync(first, 'a { color: var(--hook, inherit); width: var(--mixed, 1px); height: var(--known); /* color: var(--comment); */ }');
     writeFileSync(second, 'b { width: var(--mixed); color: var(--missing); }');
-    const components = [{ sourceFile: 'demo/component.tsx' }];
+    writeFileSync(join(styles, 'component.tsx'), `@Component({ tag: 'eui-demo', styleUrls: ['./one.scss', './two.scss'] }) class Demo {}`);
+    const components = [{ tag: 'eui-demo', sourceFile: 'demo/component.tsx' }];
     const warnings = [], infos = [];
     let written;
     const mocks = {
       'node:fs/promises': await import('node:fs/promises'),
       'node:path': await import('node:path'),
-      'fast-glob': async () => [first, second],
-      '../../audit-tokens.mjs': { readComponentTokens, readSemanticTokens, scanTokenSource },
+      'typescript': ts,
+      '../../audit-tokens.mjs': { readComponentTokens, readSemanticTokens, scanTokenSource, tokenMetadataDefinitions },
       '../../_shared/logger.mjs': { log: { step() {}, success() {}, warn: value => warnings.push(value), info: value => infos.push(value) } },
       '../config': { ROOT: fixture, PATHS: { normalizedProps: 'unused', tokenSource: tokens } },
       '../utils/json': { readJson: async () => components, writeJson: async (_path, rows) => { written = rows; } },

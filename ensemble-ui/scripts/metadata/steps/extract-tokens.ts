@@ -1,37 +1,60 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import fg from 'fast-glob';
+import ts from 'typescript';
 
 import { log } from '../../_shared/logger.mjs';
-import { readComponentTokens, readSemanticTokens, scanTokenSource } from '../../audit-tokens.mjs';
+import { tokenMetadataDefinitions, scanTokenSource } from '../../audit-tokens.mjs';
 import { PATHS, ROOT } from '../config';
 import type { ManifestToken } from '../types/manifest';
 import type { NormalizedComponent } from '../types/pipeline';
 import { readJson, writeJson } from '../utils/json';
 
-function tokenDefinitions(scss: string): Map<string, string> {
-  const definitions = new Map<string, string>();
-  const regex = /(--[A-Za-z0-9_-]+)\s*:\s*([^;]+);/g;
-
-  for (const match of scss.matchAll(regex)) {
-    definitions.set(match[1].trim(), match[2].trim().replace(/\s+/g, ' '));
+// Follow the literal Stencil style associations, including shared ../ styles.
+// This is not a recursive Sass import graph or a selector ownership analysis.
+function declaredStyles(source: ts.SourceFile, tag: string): string[] {
+  const paths = new Set<string>();
+  function collect(value: ts.Expression): void {
+    if (ts.isStringLiteralLike(value)) paths.add(value.text);
+    else if (ts.isArrayLiteralExpression(value)) value.elements.forEach(collect);
+    else if (ts.isObjectLiteralExpression(value)) {
+      for (const property of value.properties) {
+        if (!ts.isPropertyAssignment(property)) throw new Error(`Unsupported styleUrls entry in ${source.fileName}`);
+        collect(property.initializer);
+      }
+    } else throw new Error(`Unsupported styleUrl expression in ${source.fileName}`);
   }
-
-  return definitions;
+  for (const statement of source.statements) {
+    if (!ts.isClassDeclaration(statement)) continue;
+    for (const decorator of ts.getDecorators(statement) ?? []) {
+      const call = decorator.expression;
+      if (!ts.isCallExpression(call) || !ts.isIdentifier(call.expression) || call.expression.text !== 'Component') continue;
+      const argument = call.arguments[0];
+      if (!argument || !ts.isObjectLiteralExpression(argument)) continue;
+      const properties = argument.properties.filter(ts.isPropertyAssignment);
+      const key = (property: ts.PropertyAssignment) => property.name.getText(source).replace(/^['"]|['"]$/g, '');
+      const tagValue = properties.find(property => key(property) === 'tag')?.initializer;
+      if (!tagValue || !ts.isStringLiteralLike(tagValue) || tagValue.text !== tag) continue;
+      for (const property of properties) {
+        if (['styleUrl', 'styleUrls'].includes(key(property))) collect(property.initializer);
+      }
+    }
+  }
+  return [...paths];
 }
 
 async function componentTokens(
   component: NormalizedComponent,
   definitions: Map<string, string>
 ): Promise<{ tokens: ManifestToken[]; required: number; fallback: number }> {
-  const directory = path.dirname(path.resolve(ROOT, component.sourceFile));
-  const files = await fg('**/*.scss', { cwd: directory, absolute: true, onlyFiles: true });
+  const sourcePath = path.resolve(ROOT, component.sourceFile);
+  const sourceText = await fs.readFile(sourcePath, 'utf8');
+  const source = ts.createSourceFile(sourcePath, sourceText, ts.ScriptTarget.Latest, true);
+  const files = declaredStyles(source, component.tag).map(file => path.resolve(path.dirname(sourcePath), file));
   // A token is fallback-backed only if every occurrence has a fallback.
   const names = new Map<string, boolean>();
 
-  for (const file of files) {
-    const scss = await fs.readFile(file, 'utf8');
-    for (const { name, fallback } of scanTokenSource(scss).references) {
+  for (const text of [sourceText, ...await Promise.all(files.map(file => fs.readFile(file, 'utf8')))]) {
+    for (const { name, fallback } of scanTokenSource(text).references) {
       names.set(name, (names.get(name) ?? true) && fallback);
     }
   }
@@ -48,23 +71,7 @@ export async function extractTokens(): Promise<void> {
   log.step('Resolving component token usage');
 
   const components = await readJson<NormalizedComponent[]>(PATHS.normalizedProps);
-  const definitions = tokenDefinitions(await fs.readFile(PATHS.tokenSource, 'utf8'));
-  // The manifest's value remains a string. For semantic hooks, report the
-  // documented light fallback expression, not a purported computed value.
-  const semantic = readSemanticTokens(ROOT) as Record<string, { light: string; dark: string }>;
-  for (const [name, role] of Object.entries(semantic)) {
-    if (definitions.has(role.light)) definitions.set(name, `var(${role.light})`);
-  }
-
-  const componentRoles = readComponentTokens(ROOT) as Record<string, { component: string; fallback: string }>;
-  for (const [name, role] of Object.entries(componentRoles)) {
-    if (!definitions.has(name) && definitions.has(role.fallback)) {
-      const fallback = semantic[role.fallback];
-      definitions.set(name, fallback
-        ? `var(${role.fallback}, var(${fallback.light}))`
-        : `var(${role.fallback})`);
-    }
-  }
+  const definitions: Map<string, string> = tokenMetadataDefinitions(ROOT, await fs.readFile(PATHS.tokenSource, 'utf8'));
 
   let usages = 0;
   let unresolved = 0;

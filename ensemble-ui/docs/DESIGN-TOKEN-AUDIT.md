@@ -288,3 +288,7 @@ See [RUNTIME-THEMES.md](RUNTIME-THEMES.md). The new independent ESM entry suppor
 ### EUI-4.06 · v0.0.31 color schemes
 
 All 123 existing dark branches across 29 stylesheets are migrated to the shared `packages/core/theme/color-scheme.scss` policy. `audit:tokens` reports these through `files[].schemeBlocks`; three raw OS-dark media templates remain in that shared mixin module (nested, top-level and shadow). All 1,378 literal token references and original registry entries are unchanged. See [COLOR-SCHEMES.md](COLOR-SCHEMES.md) for mode ownership, scheme gates, overlay media listeners and showcase integration.
+
+### EUI-4.09 follow-up (v0.0.35)
+
+The strict `verify:tokens` gate is now separate from this historical read-only audit. The unified generator verifies the original primitive CSS and runtime names/defaults from freshly compiled canonical sources, including registry collisions, invalid reference chains and actual scheme-specific fallbacks. All 91 primitives (including 23 unused), 40 semantic roles and 67 component hooks remain unchanged. Metadata uses shared fallback definitions and declared stylesheet associations plus literal TSX references. Full nested-component discovery, recursive Sass import graphs and schema expansion remain Phase 10 work. See `TOKEN-GENERATION.md`.

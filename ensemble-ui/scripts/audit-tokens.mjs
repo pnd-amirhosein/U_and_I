@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 // Static inventory only: not a Sass parser, CSS cascade evaluator or build gate.
 // Keep quoted strings (including TS template literals) and preserve line numbers.
-function withoutComments(text) {
+export function withoutComments(text) {
   return text.replace(/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|(\/\*[\s\S]*?\*\/|(?<!:)\/\/[^\n]*)/g,
     (match, quoted) => quoted ?? match.replace(/[^\n]/g, ' '));
 }
@@ -58,9 +58,27 @@ function walk(directory) {
   }).sort();
 }
 
-export function auditTokens(root) {
+export const externalThemeTokenNames = Object.freeze(['--icon-color']);
+
+// Shared metadata values are documented light fallbacks, not computed colors.
+export function tokenMetadataDefinitions(root, css) {
+  const definitions = new Map(scanTokenSource(css).definitions.map(({ name, value }) => [name, value.replace(/\s+/g, ' ')]));
+  const semantic = readSemanticTokens(root);
+  for (const [name, role] of Object.entries(semantic)) {
+    if (definitions.has(role.light)) definitions.set(name, `var(${role.light})`);
+  }
+  for (const [name, role] of Object.entries(readComponentTokens(root))) {
+    if (!definitions.has(name) && definitions.has(role.fallback)) {
+      const fallback = semantic[role.fallback];
+      definitions.set(name, fallback ? `var(${role.fallback}, var(${fallback.light}))` : `var(${role.fallback})`);
+    }
+  }
+  return definitions;
+}
+
+export function auditTokens(root, primitiveCss) {
   const generated = join(root, 'packages/core/theme/tokens.scss');
-  const definitions = scanTokenSource(readFileSync(generated, 'utf8')).definitions;
+  const definitions = scanTokenSource(primitiveCss ?? readFileSync(generated, 'utf8')).definitions;
   const names = new Set(definitions.map(token => token.name));
   const semantic = readSemanticTokens(root);
   const component = readComponentTokens(root);

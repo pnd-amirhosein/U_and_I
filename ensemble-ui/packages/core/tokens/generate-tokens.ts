@@ -1,46 +1,41 @@
-// @ts-nocheck
-import { writeFileSync } from "fs";
-import { colors } from "./colors";
-import { spacing } from "./spacing";
-import { radii } from "./radii";
-import { shadows } from "./shadows";
-import { typography } from "./typography";
-import { transitions } from "./transitions";
+import { colors } from './colors';
+import { spacing } from './spacing';
+import { radii } from './radii';
+import { shadows } from './shadows';
+import { typography } from './typography';
+import { transitions } from './transitions';
 
-
-const chalk = require("chalk");
-
-function getClock() {
-    const now = new Date();
-    const h = now.getHours().toString().padStart(2, '0');
-    const m = now.getMinutes().toString().padStart(2, '0');
-    return `[${h}:${m}.0]`;
-}
-
-function objectToCSSVars(obj: Record<string, any>, prefix: string): string {
-  let css = "";
-  for (const [key, value] of Object.entries(obj)) {
-    if (typeof value === "object") {
-      css += objectToCSSVars(value as Record<string, any>, `${prefix}-${key}`);
-    } else {
-      css += `  --${prefix}-${key}: ${value};\n`;
+// Keep case, insertion order and values of the original public CSS names.
+export function flattenTokens(families: Record<string, unknown>): Map<string, string> {
+    const result = new Map<string, string>();
+    const active = new Set<object>();
+    function visit(value: unknown, path: string): void {
+        if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
+            if (active.has(value)) throw new Error(`Cyclic token object: ${path}`);
+            active.add(value);
+            const entries = Object.entries(value);
+            if (!entries.length) throw new Error(`Empty token group: ${path}`);
+            for (const [key, child] of entries) {
+                if (!/^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/.test(key)) throw new Error(`Invalid token key: ${key}`);
+                visit(child, path ? `${path}-${key}` : key);
+            }
+            active.delete(value);
+            return;
+        }
+        const name = `--${path}`;
+        if (typeof value !== 'string' && !(typeof value === 'number' && Number.isFinite(value))) {
+            throw new Error(`Invalid token value: ${name}`);
+        }
+        const text = String(value);
+        if (!text.trim() || /[;{}\r\n]/.test(text) || /!important/i.test(text)) throw new Error(`Invalid token value: ${name}`);
+        if (result.has(name)) throw new Error(`Duplicate flattened token: ${name}`);
+        result.set(name, text);
     }
-  }
-  return css;
+    visit(families, '');
+    return result;
 }
 
-
-const css = `:root {\n${objectToCSSVars(colors, "color") +
-  objectToCSSVars(spacing, "space") +
-  objectToCSSVars(radii, "radius") +
-  objectToCSSVars(shadows, "shadow") +
-  objectToCSSVars(typography, "font") +
-  objectToCSSVars(transitions, "transition")
-  }}\n`;
-
-writeFileSync("packages/core/theme/tokens.scss", css);
-console.log(`${ chalk.green(getClock())}  tokens.css generated!`);
-
-// run these:
-// 1> npx tsc packages/core/tokens/generate-tokens.ts --outDir dist-tokens
-// 2> node dist-tokens/generate-tokens.js
+export function renderPrimitiveTokens(): string {
+    const tokens = flattenTokens({ color: colors, space: spacing, radius: radii, shadow: shadows, font: typography, transition: transitions });
+    return `:root {\n${Array.from(tokens, ([name, value]) => `  ${name}: ${value};\n`).join('')}}\n`;
+}

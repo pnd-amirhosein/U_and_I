@@ -1,10 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import ts from 'typescript';
 import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import postcss from 'postcss';
-import { auditTokens, readComponentTokens, readSemanticTokens, scanTokenSource } from '../audit-tokens.mjs';
+import { auditTokens, readComponentTokens, readSemanticTokens, scanTokenSource, tokenMetadataDefinitions } from '../audit-tokens.mjs';
 import { root, evaluateSource } from './helpers/component-source.mjs';
 
 const registry = readSemanticTokens(root);
@@ -93,13 +94,14 @@ test('metadata exposes semantic light fallback expressions and retains primitive
     const style = join(fixture, 'demo.scss'), tokens = join(fixture, 'tokens.scss');
     writeFileSync(tokens, ':root { --color-a: red; --color-b: blue; }');
     writeFileSync(style, 'a { color: var(--eui-role, var(--color-a)); } @media (prefers-color-scheme: dark) { a { color: var(--eui-role, var(--color-b)); } }');
-    const rows = [{ sourceFile: 'demo.tsx' }];
+    writeFileSync(join(fixture, 'demo.tsx'), `@Component({ tag: 'eui-demo', styleUrl: './demo.scss' }) class Demo {}`);
+    const rows = [{ tag: 'eui-demo', sourceFile: 'demo.tsx' }];
     const warnings = [], infos = [];
     const mocks = {
       'node:fs/promises': await import('node:fs/promises'),
       'node:path': await import('node:path'),
-      'fast-glob': async () => [style],
-      '../../audit-tokens.mjs': { readComponentTokens, readSemanticTokens, scanTokenSource },
+      'typescript': ts,
+      '../../audit-tokens.mjs': { readComponentTokens, readSemanticTokens, scanTokenSource, tokenMetadataDefinitions },
       '../../_shared/logger.mjs': { log: { step() {}, success() {}, warn: value => warnings.push(value), info: value => infos.push(value) } },
       '../config': { ROOT: fixture, PATHS: { normalizedProps: 'unused', tokenSource: tokens } },
       '../utils/json': { readJson: async () => rows, writeJson: async () => {} },

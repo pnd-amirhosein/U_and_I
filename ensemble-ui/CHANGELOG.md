@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.0.36
+
+### EUI-5.01 · CSS architecture audit
+
+- Add read-only `audit:css` with declared stylesheet ownership, selector roots, nesting, important declarations, directional and layout candidates, token adoption and exact repeated groups.
+- Record the current CSS baseline, prioritized compatibility risks and Phase 5 migration conventions in `docs/CSS-ARCHITECTURE-AUDIT.md`. Add six source/fixture regression tests. No component, stylesheet, token or dependency changes.
+
+## 0.0.35
+
+### EUI-4.09 · Token generation and validation
+
+- Unify deterministic primitive CSS and runtime name/default generation with fresh temporary compilation and validation before writing. Retain all original values, names and local fallback behavior.
+- Add `npm run verify:tokens` and the pre-clean build gate for registry structure, collisions, reference integrity, scheme-specific fallback correctness and generated output drift. Retain unused primitives and the intentional Icon hook.
+- Share metadata fallback definitions and follow declared component styles and literal TSX references without changing the manifest schema. Add permanent positive and negative regression coverage. See `docs/TOKEN-GENERATION.md`.
+
 ## 0.0.34
 
 ### EUI-4.08 · Typography and font configuration

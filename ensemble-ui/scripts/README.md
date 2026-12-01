@@ -84,8 +84,16 @@ Run `npm run audit:tokens` (or `node scripts/audit-tokens.mjs` for JSON without 
 
 ## Runtime theme build
 
-`npm run build:theme` compiles the independent ESM entry into `dist/theme`, including declaration files and module-format descriptor. The core build invokes it after Stencil. `npm run tokens` regenerates `packages/core/theme/tokenNames.ts` through `generate-theme-token-names.mjs` after the primitive stylesheet. The runtime regression suite verifies that the generated name list matches all canonical registries. `verify:package` imports the theme entry without DOM globals and checks supporting files; `pack:check` includes them. See `docs/RUNTIME-THEMES.md`.
+`npm run build:theme` compiles the independent ESM entry into `dist/theme`, including declaration files and module-format descriptor. The core build invokes it after Stencil. `npm run tokens` regenerates both token outputs through `generate-design-tokens.mjs` using fresh temporary TypeScript compilation. The runtime regression suite verifies that the generated name list matches all canonical registries. `verify:package` imports the theme entry without DOM globals and checks supporting files; `pack:check` includes them. See `docs/RUNTIME-THEMES.md`.
 
 ## Color-scheme regression checks
 
 `audit:tokens` reports shared `schemeBlocks` separately from raw `darkQueries`. `test:unit` verifies the 123 migrated branches, the runtime ownership/overlay behavior, and compiles every scheme consumer with the existing Dart Sass dependency. The Sass compilation test is explicitly skipped only when that dependency is absent in a source-only test environment. A normal developer install should run it without skips. See `docs/COLOR-SCHEMES.md`.
+
+## Strict token generation gate
+
+`npm run tokens` validates canonical sources before writing either checked-in token output. `npm run verify:tokens` uses the same pipeline in read-only check mode and fails on stale output or invalid registries/references. It runs before `build:prepare` cleanup. No dependencies are added; TypeScript and PostCSS are existing build dependencies. The inventory command `audit:tokens` remains non-failing. Metadata extraction follows literal Stencil style associations and inline TSX references; the public schema remains unchanged. See `docs/TOKEN-GENERATION.md`.
+
+## CSS architecture audit
+
+`npm run audit:css -- --summary` prints aggregate source measurements; `node scripts/audit-css.mjs > css-audit.json` writes the full read-only report. The audit uses existing PostCSS and TypeScript dependencies; it inventories declared owners and unencapsulated selector roots, selector nesting, important declarations, layout/direction/literal candidates, token adoption and exact repeated groups. It is not a Sass compiler, computed specificity calculation or strict gate. Six fixture/source regressions are included in `test:unit`. See `docs/CSS-ARCHITECTURE-AUDIT.md` for definitions, exclusions and the Phase 5 migration plan.

@@ -16,7 +16,7 @@ EUI/
     dist-react/              Compiled React wrappers
     dist-vue/                Compiled Vue wrappers
     dist-angular/            Compiled Angular wrappers
-    dist-tokens/             Temporary compiled token generator
+    dist-tokens/             Optional legacy intermediate output (ignored)
     loader/                  Generated Stencil loader
     www/                     Generated Stencil development site
   ensemble-angular/          Angular wrapper showcase
@@ -112,3 +112,11 @@ See [custom branding](docs/CUSTOM-BRANDING.md). Compose a pure `createBrandTheme
 ### Typography (v0.0.34)
 
 Typography configuration is available through `createTypographyTheme()` from `ensemble-ui/theme`. It composes with brand maps and individual overrides, uses generated defaults, and does not change root rem units. See `docs/TYPOGRAPHY.md` for scoped font inheritance, Calendar geometry and font licensing considerations.
+
+### Token generation and validation (v0.0.35)
+
+Run `npm run tokens` to regenerate the two checked-in token outputs from canonical sources and `npm run verify:tokens` to validate them without modifying repository files. The strict gate runs before build cleanup. All 199 customization names and the existing token values are preserved. Metadata now follows declared stylesheet associations and literal component TSX references. See [token generation and validation](docs/TOKEN-GENERATION.md).
+
+## CSS architecture audit (EUI-5.01)
+
+Run `npm run audit:css -- --summary` for source inventory totals or `node scripts/audit-css.mjs` for line-level JSON. The audit follows literal Stencil stylesheet declarations and distinguishes light DOM, shadow DOM, root selector shapes, nesting, literal and token-backed declarations, physical horizontal properties and repeated groups. It is informational, not a Sass/cascade evaluator. See `docs/CSS-ARCHITECTURE-AUDIT.md` for the v0.0.35 baseline and approved Phase 5 sequence. Preserve native Button/Badge contracts, global theme utilities, shared Calendar sheets and detached popup ownership during later changes.
