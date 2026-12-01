@@ -1,16 +1,16 @@
 .dlg {
-    border: 1px solid var(--eui-border, var(--color-neutral-200));
-    border-radius: var(--radius-lg);
+    border: 1px solid var(--eui-dialogue-border, var(--eui-border, var(--color-neutral-200)));
+    border-radius: var(--eui-dialogue-radius, var(--radius-lg));
     display: flex;
     flex-direction: column;
 
     @media (prefers-color-scheme: dark) {
-        border-color: var(--eui-border, var(--color-neutral-500));
+        border-color: var(--eui-dialogue-border, var(--eui-border, var(--color-neutral-500)));
     }
 
     .dlg--header {
         padding: var(--space-2xl) var(--space-3xl);
-        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        border-radius: var(--eui-dialogue-radius, var(--radius-lg)) var(--eui-dialogue-radius, var(--radius-lg)) 0 0;
         font-size: var(--font-h3-fontSize);
         font-weight: var(--font-h3-fontWeight);
         font-family: inherit;

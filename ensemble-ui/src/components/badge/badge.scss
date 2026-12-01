@@ -16,30 +16,30 @@
 
 .bdg--primary,
 .bdg[color="primary"] {
-    background-color: var(--eui-status-primary-surface, var(--color-primary-100));
-    border-color: var(--eui-status-primary-surface, var(--color-primary-100));
-    color: var(--eui-status-primary-text, var(--color-primary-400));
+    background-color: var(--eui-badge-primary-background, var(--eui-status-primary-surface, var(--color-primary-100)));
+    border-color: var(--eui-badge-primary-background, var(--eui-status-primary-surface, var(--color-primary-100)));
+    color: var(--eui-badge-primary-text, var(--eui-status-primary-text, var(--color-primary-400)));
 }
 
 .bdg--success,
 .bdg[color="success"] {
-    background-color: var(--eui-status-success-surface, var(--color-success-100));
-    border-color: var(--eui-status-success-surface, var(--color-success-100));
-    color: var(--eui-status-success-text, var(--color-success-400));
+    background-color: var(--eui-badge-success-background, var(--eui-status-success-surface, var(--color-success-100)));
+    border-color: var(--eui-badge-success-background, var(--eui-status-success-surface, var(--color-success-100)));
+    color: var(--eui-badge-success-text, var(--eui-status-success-text, var(--color-success-400)));
 }
 
 .bdg--warning,
 .bdg[color="warning"] {
-    background-color: var(--eui-status-warning-surface, var(--color-warning-100));
-    border-color: var(--eui-status-warning-surface, var(--color-warning-100));
-    color: var(--eui-status-warning-text, var(--color-warning-400));
+    background-color: var(--eui-badge-warning-background, var(--eui-status-warning-surface, var(--color-warning-100)));
+    border-color: var(--eui-badge-warning-background, var(--eui-status-warning-surface, var(--color-warning-100)));
+    color: var(--eui-badge-warning-text, var(--eui-status-warning-text, var(--color-warning-400)));
 }
 
 .bdg--danger,
 .bdg[color="danger"] {
-    background-color: var(--eui-status-danger-surface, var(--color-danger-100));
-    border-color: var(--eui-status-danger-surface, var(--color-danger-100));
-    color: var(--eui-status-danger-text, var(--color-danger-400));
+    background-color: var(--eui-badge-danger-background, var(--eui-status-danger-surface, var(--color-danger-100)));
+    border-color: var(--eui-badge-danger-background, var(--eui-status-danger-surface, var(--color-danger-100)));
+    color: var(--eui-badge-danger-text, var(--eui-status-danger-text, var(--color-danger-400)));
 }
 
 .bdg--outline,
@@ -52,9 +52,9 @@
 
 .bdg--pending,
 .bdg[color="pending"] {
-    background-color: var(--eui-status-pending-surface, var(--color-neutral-200));
-    border-color: var(--eui-status-pending-surface, var(--color-neutral-200));
-    color: var(--eui-status-pending-text, var(--color-neutral-400));
+    background-color: var(--eui-badge-pending-background, var(--eui-status-pending-surface, var(--color-neutral-200)));
+    border-color: var(--eui-badge-pending-background, var(--eui-status-pending-surface, var(--color-neutral-200)));
+    color: var(--eui-badge-pending-text, var(--eui-status-pending-text, var(--color-neutral-400)));
 }
 
 .bdg--outline-filled,
@@ -69,7 +69,7 @@
     display: flex;
     gap: var(--space-sm);
     text-wrap-mode: nowrap;
-    border-radius: var(--radius-lg) !important;
+    border-radius: var(--eui-badge-text-radius, var(--radius-lg)) !important;
     padding: 0 var(--space-md);
 
     &>* {
@@ -86,7 +86,7 @@
 .bdg--text,
 .bdg[type="text"] {
     text-wrap-mode: nowrap;
-    border-radius: var(--radius-lg) !important;
+    border-radius: var(--eui-badge-text-radius, var(--radius-lg)) !important;
     padding: 0 var(--space-md);
 }
 
@@ -94,37 +94,37 @@
 
     .bdg--primary,
     .bdg[color="primary"] {
-        background-color: var(--eui-status-primary-surface, var(--color-primary-400));
-        border-color: var(--eui-status-primary-surface, var(--color-primary-400));
-        color: var(--eui-status-primary-text, var(--color-primary-100));
+        background-color: var(--eui-badge-primary-background, var(--eui-status-primary-surface, var(--color-primary-400)));
+        border-color: var(--eui-badge-primary-background, var(--eui-status-primary-surface, var(--color-primary-400)));
+        color: var(--eui-badge-primary-text, var(--eui-status-primary-text, var(--color-primary-100)));
     }
 
     .bdg--success,
     .bdg[color="success"] {
-        background-color: var(--eui-status-success-surface, var(--color-success-400));
-        border-color: var(--eui-status-success-surface, var(--color-success-400));
-        color: var(--eui-status-success-text, var(--color-success-100));
+        background-color: var(--eui-badge-success-background, var(--eui-status-success-surface, var(--color-success-400)));
+        border-color: var(--eui-badge-success-background, var(--eui-status-success-surface, var(--color-success-400)));
+        color: var(--eui-badge-success-text, var(--eui-status-success-text, var(--color-success-100)));
     }
 
     .bdg--warning,
     .bdg[color="warning"] {
-        background-color: var(--eui-status-warning-surface, var(--color-warning-400));
-        border-color: var(--eui-status-warning-surface, var(--color-warning-400));
-        color: var(--eui-status-warning-text, var(--color-warning-100));
+        background-color: var(--eui-badge-warning-background, var(--eui-status-warning-surface, var(--color-warning-400)));
+        border-color: var(--eui-badge-warning-background, var(--eui-status-warning-surface, var(--color-warning-400)));
+        color: var(--eui-badge-warning-text, var(--eui-status-warning-text, var(--color-warning-100)));
     }
 
     .bdg--danger,
     .bdg[color="danger"] {
-        background-color: var(--eui-status-danger-surface, var(--color-danger-400));
-        border-color: var(--eui-status-danger-surface, var(--color-danger-400));
-        color: var(--eui-status-danger-text, var(--color-danger-100));
+        background-color: var(--eui-badge-danger-background, var(--eui-status-danger-surface, var(--color-danger-400)));
+        border-color: var(--eui-badge-danger-background, var(--eui-status-danger-surface, var(--color-danger-400)));
+        color: var(--eui-badge-danger-text, var(--eui-status-danger-text, var(--color-danger-100)));
     }
 
     .bdg--pending,
     .bdg[color="pending"] {
-        background-color: var(--eui-status-pending-surface, var(--color-neutral-400));
-        border-color: var(--eui-status-pending-surface, var(--color-neutral-400));
-        color: var(--eui-status-pending-text, var(--color-neutral-200));
+        background-color: var(--eui-badge-pending-background, var(--eui-status-pending-surface, var(--color-neutral-400)));
+        border-color: var(--eui-badge-pending-background, var(--eui-status-pending-surface, var(--color-neutral-400)));
+        color: var(--eui-badge-pending-text, var(--eui-status-pending-text, var(--color-neutral-200)));
     }
 
     .bdg--outline-filled,

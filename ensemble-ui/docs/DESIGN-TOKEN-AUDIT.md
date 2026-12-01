@@ -276,3 +276,7 @@ Five new permanent regression cases cover classification, zero known core mismat
 ## 9. Semantic role introduction (v0.0.28)
 
 See [SEMANTIC-TOKENS.md](SEMANTIC-TOKENS.md) for the 40-role registry, 11 pilot stylesheets, usage rules and migration boundaries. All 91 generated primitive definitions and 68 referenced primitive names remain intact; all 23 previously unused names are retained. The source now has 1,188 literal references (173 new semantic references), with 123 dark queries unchanged. The static report distinguishes registered semantic hooks from external hooks and checks their primitive defaults. No unconditional root alias is introduced, preserving scoped legacy primitive overrides.
+
+## 10. Component token introduction (v0.0.29)
+
+See [COMPONENT-TOKENS.md](COMPONENT-TOKENS.md) for all 67 new hooks, ownership, usage and fallback contracts. The same 11 pilot stylesheets now contain 190 component references, retaining their 173 semantic references, all 91 original primitives, 68 referenced primitive names and 23 unused primitives. Total literal references: 1,378. The 123 dark media blocks and all original selector and declaration defaults remain unchanged. The audit separately reports component definitions, usages, owner/fallback mismatches, unknown targets and collisions.

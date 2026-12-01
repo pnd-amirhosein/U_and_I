@@ -11,13 +11,21 @@ function withoutComments(text) {
 
 // Semantic roles are override hooks with local primitive fallbacks, not root aliases.
 // A root alias would resolve its primitive at the root and mask descendant overrides.
-export function readSemanticTokens(root) {
+function readTokenRegistry(root, filename) {
   try {
-    return JSON.parse(readFileSync(join(root, 'packages/core/tokens/semantic.json'), 'utf8'));
+    return JSON.parse(readFileSync(join(root, 'packages/core/tokens', filename), 'utf8'));
   } catch (error) {
     if (error.code === 'ENOENT') return {};
     throw error;
   }
+}
+
+export function readSemanticTokens(root) {
+  return readTokenRegistry(root, 'semantic.json');
+}
+
+export function readComponentTokens(root) {
+  return readTokenRegistry(root, 'component.json');
 }
 
 export function scanTokenSource(text) {
@@ -29,6 +37,8 @@ export function scanTokenSource(text) {
       if (ref.name.startsWith('--eui-') && ref.fallback) {
         const primitive = source.slice(match.index + match[0].length).match(/^\s*var\(\s*(--[\w-]+)\s*\)\s*\)/);
         if (primitive) ref.primitiveFallback = primitive[1];
+        const semantic = source.slice(match.index + match[0].length).match(/^\s*var\(\s*(--[\w-]+)\s*,\s*var\(\s*--[\w-]+\s*\)\s*\)\s*\)/);
+        if (semantic) ref.semanticFallback = semantic[1];
       }
       return ref;
     });
@@ -52,6 +62,8 @@ export function auditTokens(root) {
   const definitions = scanTokenSource(readFileSync(generated, 'utf8')).definitions;
   const names = new Set(definitions.map(token => token.name));
   const semantic = readSemanticTokens(root);
+  const component = readComponentTokens(root);
+  const registered = name => Object.hasOwn(semantic, name) || Object.hasOwn(component, name);
   const paths = [...walk(join(root, 'src/components')), ...walk(join(root, 'packages/core/theme'))]
     .filter(path => path !== generated && /\.(scss|tsx)$/.test(path));
   const files = paths.map(path => ({ file: relative(root, path).replaceAll('\\', '/'), ...scanTokenSource(readFileSync(path, 'utf8')) }));
@@ -61,7 +73,17 @@ export function auditTokens(root) {
   // A local definition is only evidence of a declaration, not of cascade availability.
   const localNames = new Set(files.flatMap(file => file.definitions.map(token => token.name)));
   const semanticReferences = outsideGenerated.filter(ref => Object.hasOwn(semantic, ref.name));
-  const external = outsideGenerated.filter(ref => !localNames.has(ref.name) && !Object.hasOwn(semantic, ref.name));
+  const componentReferences = outsideGenerated.filter(ref => Object.hasOwn(component, ref.name));
+  const external = outsideGenerated.filter(ref => !localNames.has(ref.name) && !registered(ref.name));
+  const componentMismatches = componentReferences.filter(ref => {
+    const role = component[ref.name];
+    const fallback = Object.hasOwn(semantic, role.fallback) ? ref.semanticFallback : ref.primitiveFallback;
+    return !ref.fallback || fallback !== role.fallback || !ref.file.startsWith(`src/components/${role.component}/`);
+  });
+  const componentMissingFallbacks = Object.entries(component)
+    .filter(([name, role]) => !names.has(role.fallback) && !Object.hasOwn(semantic, role.fallback))
+    .map(([name, role]) => ({ name, fallback: role.fallback }));
+  const componentNameCollisions = Object.keys(component).filter(name => names.has(name) || Object.hasOwn(semantic, name));
   const semanticMismatches = semanticReferences.filter(ref => {
     const role = semantic[ref.name];
     return !ref.fallback || ![role.light, role.dark].includes(ref.primitiveFallback);
@@ -71,6 +93,11 @@ export function auditTokens(root) {
   return {
     definitions: definitions.map(token => ({ ...token, uses: references.filter(ref => ref.name === token.name).length })),
     semanticDefinitions: Object.entries(semantic).map(([name, role]) => ({ name, ...role, uses: semanticReferences.filter(ref => ref.name === name).length })),
+    componentDefinitions: Object.entries(component).map(([name, role]) => ({ name, ...role, uses: componentReferences.filter(ref => ref.name === name).length })),
+    componentReferences,
+    componentMismatches,
+    componentMissingFallbacks,
+    componentNameCollisions,
     semanticReferences,
     semanticMismatches,
     semanticMissingPrimitives,
@@ -78,9 +105,9 @@ export function auditTokens(root) {
     duplicateDefinitions: [...names].filter(name => definitions.filter(token => token.name === name).length > 1),
     unused: [...names].filter(name => !used.has(name)).sort(),
     outsideGenerated,
-    locallyDefinedReferences: outsideGenerated.filter(ref => localNames.has(ref.name) && !Object.hasOwn(semantic, ref.name)),
+    locallyDefinedReferences: outsideGenerated.filter(ref => localNames.has(ref.name) && !registered(ref.name)),
     optionalExternal: external.filter(ref => ref.fallback),
-    missingRequired: [...external.filter(ref => !ref.fallback), ...semanticReferences.filter(ref => !ref.fallback)],
+    missingRequired: [...external.filter(ref => !ref.fallback), ...semanticReferences.filter(ref => !ref.fallback), ...componentReferences.filter(ref => !ref.fallback)],
     typographyMismatches: files.flatMap(file => file.typographyMismatches.map(ref => ({ file: file.file, ...ref }))),
     files: files.map(file => ({ file: file.file, references: file.references.length, uniqueNames: new Set(file.references.map(ref => ref.name)).size, darkQueries: file.darkQueries })),
     referenceCount: references.length,

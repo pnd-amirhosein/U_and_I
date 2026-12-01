@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { auditTokens, readSemanticTokens, scanTokenSource } from '../audit-tokens.mjs';
+import { auditTokens, readComponentTokens, readSemanticTokens, scanTokenSource } from '../audit-tokens.mjs';
 import { root, evaluateSource } from './helpers/component-source.mjs';
 
 test('core token references have no missing required names or known typography mismatches', () => {
@@ -59,7 +59,7 @@ test('metadata keeps external tokens in the manifest but only warns about unback
       'node:fs/promises': await import('node:fs/promises'),
       'node:path': await import('node:path'),
       'fast-glob': async () => [first, second],
-      '../../audit-tokens.mjs': { readSemanticTokens, scanTokenSource },
+      '../../audit-tokens.mjs': { readComponentTokens, readSemanticTokens, scanTokenSource },
       '../../_shared/logger.mjs': { log: { step() {}, success() {}, warn: value => warnings.push(value), info: value => infos.push(value) } },
       '../config': { ROOT: fixture, PATHS: { normalizedProps: 'unused', tokenSource: tokens } },
       '../utils/json': { readJson: async () => components, writeJson: async (_path, rows) => { written = rows; } },

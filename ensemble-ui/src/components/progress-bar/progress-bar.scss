@@ -3,8 +3,8 @@ eui-progressbar {
 }
 
 .prg {
-    background-color: var(--eui-track, var(--color-neutral-100));
-    border-radius: var(--radius-lg);
+    background-color: var(--eui-progressbar-track, var(--eui-track, var(--color-neutral-100)));
+    border-radius: var(--eui-progressbar-radius, var(--radius-lg));
     display: flex;
 
     & {
@@ -12,7 +12,7 @@ eui-progressbar {
     }
 
     @media (prefers-color-scheme: dark) {
-        background-color: var(--eui-track, var(--color-neutral-600));
+        background-color: var(--eui-progressbar-track, var(--eui-track, var(--color-neutral-600)));
     }
 
     &.prg--sm {
@@ -40,7 +40,7 @@ eui-progressbar {
     }
 
     .prg--value {
-        background-color: var(--eui-track-fill, var(--color-secondary-300));
-        border-radius: var(--radius-lg);
+        background-color: var(--eui-progressbar-fill, var(--eui-track-fill, var(--color-secondary-300)));
+        border-radius: var(--eui-progressbar-radius, var(--radius-lg));
     }
 }

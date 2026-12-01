@@ -2,11 +2,11 @@
     display: flex;
     gap: 20px;
     padding: var(--space-lg) var(--space-xl);
-    border: 1px solid var(--eui-border, var(--color-neutral-200));
-    border-radius: var(--radius-lg);
+    border: 1px solid var(--eui-tab-border, var(--eui-border, var(--color-neutral-200)));
+    border-radius: var(--eui-tab-radius, var(--radius-lg));
 
     @media (prefers-color-scheme: dark) {
-        border: 1px solid var(--eui-border, var(--color-neutral-500));
+        border: 1px solid var(--eui-tab-border, var(--eui-border, var(--color-neutral-500)));
     }
 
     .tab-item {
@@ -15,25 +15,25 @@
         width: fit-content;
         gap: var(--space-lg);
         padding: var(--space-lg);
-        border-radius: var(--radius-lg);
+        border-radius: var(--eui-tab-radius, var(--radius-lg));
 
         &:hover {
             cursor: pointer;
-            background-color: var(--eui-surface-hover, var(--color-neutral-100));
+            background-color: var(--eui-tab-hover-background, var(--eui-surface-hover, var(--color-neutral-100)));
 
             @media (prefers-color-scheme: dark) {
-                background-color: var(--eui-surface-hover, var(--color-neutral-600));
+                background-color: var(--eui-tab-hover-background, var(--eui-surface-hover, var(--color-neutral-600)));
             }
         }
 
         &.selected-tab {
             width: 100%;
-            background-color: var(--eui-selection-surface, var(--color-secondary-100));
-            color: var(--eui-selection-text, var(--color-secondary-400));
+            background-color: var(--eui-tab-selected-background, var(--eui-selection-surface, var(--color-secondary-100)));
+            color: var(--eui-tab-selected-text, var(--eui-selection-text, var(--color-secondary-400)));
 
             @media (prefers-color-scheme: dark) {
-                background-color: var(--eui-selection-surface, var(--color-secondary-400));
-                color: var(--eui-selection-text, var(--color-secondary-100));
+                background-color: var(--eui-tab-selected-background, var(--eui-selection-surface, var(--color-secondary-400)));
+                color: var(--eui-tab-selected-text, var(--eui-selection-text, var(--color-secondary-100)));
             }
 
             &:hover {
@@ -72,10 +72,10 @@
 
     &.tb--disabled {
         .tab-item {
-            color: var(--eui-text-disabled, var(--color-neutral-300));
+            color: var(--eui-tab-disabled-text, var(--eui-text-disabled, var(--color-neutral-300)));
 
             @media (prefers-color-scheme: dark) {
-                color: var(--eui-text-disabled, var(--color-neutral-500));
+                color: var(--eui-tab-disabled-text, var(--eui-text-disabled, var(--color-neutral-500)));
             }
 
             &:hover {
@@ -84,10 +84,10 @@
             }
 
             &.selected-tab {
-                background-color: var(--eui-selection-disabled-surface, var(--color-neutral-100));
+                background-color: var(--eui-tab-disabled-selected-background, var(--eui-selection-disabled-surface, var(--color-neutral-100)));
 
                 @media (prefers-color-scheme: dark) {
-                    background-color: var(--eui-selection-disabled-surface, var(--color-neutral-600));
+                    background-color: var(--eui-tab-disabled-selected-background, var(--eui-selection-disabled-surface, var(--color-neutral-600)));
                 }
             }
         }

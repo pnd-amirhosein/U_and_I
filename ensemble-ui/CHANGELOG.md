@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.29
+
+### EUI-4.04 · Component-level design tokens
+
+- Add 67 component-specific CSS hooks (56 semantic-backed colors and 11 primitive-backed radii), used 190 times in the 11 pilot stylesheets. Preserve original fallbacks, selectors, palette values and default appearance.
+- Extend token audit diagnostics with registered component hooks, owner and fallback checks, missing targets and name collisions. Metadata retains the existing schema and reports complete light fallback expressions.
+- Add six regression tests. No TSX, generated assets, public component API or dependency changes. See `docs/COMPONENT-TOKENS.md`.
+
 ## 0.0.28
 
 ### EUI-4.03 · Semantic design tokens

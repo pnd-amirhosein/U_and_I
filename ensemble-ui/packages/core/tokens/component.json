@@ -1,0 +1,270 @@
+{
+  "--eui-badge-danger-background": {
+    "component": "badge",
+    "fallback": "--eui-status-danger-surface"
+  },
+  "--eui-badge-danger-text": {
+    "component": "badge",
+    "fallback": "--eui-status-danger-text"
+  },
+  "--eui-badge-pending-background": {
+    "component": "badge",
+    "fallback": "--eui-status-pending-surface"
+  },
+  "--eui-badge-pending-text": {
+    "component": "badge",
+    "fallback": "--eui-status-pending-text"
+  },
+  "--eui-badge-primary-background": {
+    "component": "badge",
+    "fallback": "--eui-status-primary-surface"
+  },
+  "--eui-badge-primary-text": {
+    "component": "badge",
+    "fallback": "--eui-status-primary-text"
+  },
+  "--eui-badge-success-background": {
+    "component": "badge",
+    "fallback": "--eui-status-success-surface"
+  },
+  "--eui-badge-success-text": {
+    "component": "badge",
+    "fallback": "--eui-status-success-text"
+  },
+  "--eui-badge-text-radius": {
+    "component": "badge",
+    "fallback": "--radius-lg"
+  },
+  "--eui-badge-warning-background": {
+    "component": "badge",
+    "fallback": "--eui-status-warning-surface"
+  },
+  "--eui-badge-warning-text": {
+    "component": "badge",
+    "fallback": "--eui-status-warning-text"
+  },
+  "--eui-breadcrumb-current-text": {
+    "component": "breadcrumb",
+    "fallback": "--eui-text-accent"
+  },
+  "--eui-breadcrumb-hover-background": {
+    "component": "breadcrumb",
+    "fallback": "--eui-surface-hover"
+  },
+  "--eui-breadcrumb-radius": {
+    "component": "breadcrumb",
+    "fallback": "--radius-md"
+  },
+  "--eui-button-active-text": {
+    "component": "button",
+    "fallback": "--eui-action-active-text"
+  },
+  "--eui-button-danger-color": {
+    "component": "button",
+    "fallback": "--eui-action-danger"
+  },
+  "--eui-button-danger-hover": {
+    "component": "button",
+    "fallback": "--eui-action-danger-hover"
+  },
+  "--eui-button-disabled-background": {
+    "component": "button",
+    "fallback": "--eui-surface-disabled"
+  },
+  "--eui-button-disabled-text": {
+    "component": "button",
+    "fallback": "--eui-text-disabled"
+  },
+  "--eui-button-info-color": {
+    "component": "button",
+    "fallback": "--eui-action-info"
+  },
+  "--eui-button-info-hover": {
+    "component": "button",
+    "fallback": "--eui-action-info-hover"
+  },
+  "--eui-button-neutral-active": {
+    "component": "button",
+    "fallback": "--eui-action-neutral-active"
+  },
+  "--eui-button-neutral-border": {
+    "component": "button",
+    "fallback": "--eui-action-neutral-border"
+  },
+  "--eui-button-neutral-hover": {
+    "component": "button",
+    "fallback": "--eui-action-neutral-hover"
+  },
+  "--eui-button-neutral-text": {
+    "component": "button",
+    "fallback": "--eui-action-neutral-text"
+  },
+  "--eui-button-primary-color": {
+    "component": "button",
+    "fallback": "--eui-action-primary"
+  },
+  "--eui-button-primary-hover": {
+    "component": "button",
+    "fallback": "--eui-action-primary-hover"
+  },
+  "--eui-button-radius": {
+    "component": "button",
+    "fallback": "--radius-lg"
+  },
+  "--eui-button-success-color": {
+    "component": "button",
+    "fallback": "--eui-action-success"
+  },
+  "--eui-button-success-hover": {
+    "component": "button",
+    "fallback": "--eui-action-success-hover"
+  },
+  "--eui-button-warning-color": {
+    "component": "button",
+    "fallback": "--eui-action-warning"
+  },
+  "--eui-button-warning-hover": {
+    "component": "button",
+    "fallback": "--eui-action-warning-hover"
+  },
+  "--eui-dialogue-border": {
+    "component": "dialogue",
+    "fallback": "--eui-border"
+  },
+  "--eui-dialogue-radius": {
+    "component": "dialogue",
+    "fallback": "--radius-lg"
+  },
+  "--eui-knob-fill": {
+    "component": "knob",
+    "fallback": "--eui-track-fill"
+  },
+  "--eui-knob-track": {
+    "component": "knob",
+    "fallback": "--eui-track"
+  },
+  "--eui-knob-value-text": {
+    "component": "knob",
+    "fallback": "--eui-text-accent"
+  },
+  "--eui-progressbar-fill": {
+    "component": "progress-bar",
+    "fallback": "--eui-track-fill"
+  },
+  "--eui-progressbar-radius": {
+    "component": "progress-bar",
+    "fallback": "--radius-lg"
+  },
+  "--eui-progressbar-track": {
+    "component": "progress-bar",
+    "fallback": "--eui-track"
+  },
+  "--eui-side-nav-background": {
+    "component": "side-nav",
+    "fallback": "--eui-surface"
+  },
+  "--eui-side-nav-border": {
+    "component": "side-nav",
+    "fallback": "--eui-border-subtle"
+  },
+  "--eui-side-nav-compact-radius": {
+    "component": "side-nav",
+    "fallback": "--radius-5xl"
+  },
+  "--eui-side-nav-item-radius": {
+    "component": "side-nav",
+    "fallback": "--radius-lg"
+  },
+  "--eui-side-nav-text": {
+    "component": "side-nav",
+    "fallback": "--eui-text"
+  },
+  "--eui-slider-fill": {
+    "component": "slider",
+    "fallback": "--eui-track-fill"
+  },
+  "--eui-slider-radius": {
+    "component": "slider",
+    "fallback": "--radius-lg"
+  },
+  "--eui-slider-track": {
+    "component": "slider",
+    "fallback": "--eui-track"
+  },
+  "--eui-snackbar-danger-background": {
+    "component": "snackbar",
+    "fallback": "--eui-status-danger-surface"
+  },
+  "--eui-snackbar-danger-text": {
+    "component": "snackbar",
+    "fallback": "--eui-status-danger-text"
+  },
+  "--eui-snackbar-info-background": {
+    "component": "snackbar",
+    "fallback": "--eui-status-info-surface"
+  },
+  "--eui-snackbar-info-text": {
+    "component": "snackbar",
+    "fallback": "--eui-status-info-text"
+  },
+  "--eui-snackbar-radius": {
+    "component": "snackbar",
+    "fallback": "--radius-lg"
+  },
+  "--eui-snackbar-success-background": {
+    "component": "snackbar",
+    "fallback": "--eui-status-success-surface"
+  },
+  "--eui-snackbar-success-text": {
+    "component": "snackbar",
+    "fallback": "--eui-status-success-text"
+  },
+  "--eui-snackbar-warning-background": {
+    "component": "snackbar",
+    "fallback": "--eui-status-warning-surface"
+  },
+  "--eui-snackbar-warning-text": {
+    "component": "snackbar",
+    "fallback": "--eui-status-warning-text"
+  },
+  "--eui-stat-border": {
+    "component": "stat",
+    "fallback": "--eui-border"
+  },
+  "--eui-stat-radius": {
+    "component": "stat",
+    "fallback": "--radius-lg"
+  },
+  "--eui-stat-value-text": {
+    "component": "stat",
+    "fallback": "--eui-text-accent"
+  },
+  "--eui-tab-border": {
+    "component": "tab",
+    "fallback": "--eui-border"
+  },
+  "--eui-tab-disabled-selected-background": {
+    "component": "tab",
+    "fallback": "--eui-selection-disabled-surface"
+  },
+  "--eui-tab-disabled-text": {
+    "component": "tab",
+    "fallback": "--eui-text-disabled"
+  },
+  "--eui-tab-hover-background": {
+    "component": "tab",
+    "fallback": "--eui-surface-hover"
+  },
+  "--eui-tab-radius": {
+    "component": "tab",
+    "fallback": "--radius-lg"
+  },
+  "--eui-tab-selected-background": {
+    "component": "tab",
+    "fallback": "--eui-selection-surface"
+  },
+  "--eui-tab-selected-text": {
+    "component": "tab",
+    "fallback": "--eui-selection-text"
+  }
+}

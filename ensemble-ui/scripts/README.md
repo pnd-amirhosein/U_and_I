@@ -77,3 +77,7 @@ Run `npm run audit:tokens` (or `node scripts/audit-tokens.mjs` for JSON without 
 ## Semantic role registry
 
 `packages/core/tokens/semantic.json` is the canonical light/dark role mapping. `audit:tokens` reports `semanticDefinitions`, `semanticReferences`, `semanticMismatches`, `semanticMissingPrimitives` and `unregisteredSemanticReferences` separately from generated primitive definitions. The static audit checks fallback membership, not media-query scope; the semantic regression suite uses the existing PostCSS dependency to verify the correct fallback for each pilot declaration in its actual dark/light context. Metadata values for registered roles are light fallback expressions (`var(--color-…)`), not computed colors. Preserve nested primitive fallbacks at the consuming declaration. See `docs/SEMANTIC-TOKENS.md`.
+
+## Component token registry
+
+`packages/core/tokens/component.json` defines component owner directories and fallback targets. `audit:tokens` reports `componentDefinitions`, `componentReferences`, `componentMismatches`, `componentMissingFallbacks` and `componentNameCollisions`. These checks are static; the existing semantic scheme tests still verify the inner color fallback. Component metadata values preserve the complete light fallback expression; the manifest shape is unchanged. See `docs/COMPONENT-TOKENS.md`.

@@ -3,8 +3,8 @@ eui-slider {
 }
 
 .sld {
-    background-color: var(--eui-track, var(--color-neutral-100));
-    border-radius: var(--radius-lg);
+    background-color: var(--eui-slider-track, var(--eui-track, var(--color-neutral-100)));
+    border-radius: var(--eui-slider-radius, var(--radius-lg));
     display: flex;
 
     & {
@@ -12,7 +12,7 @@ eui-slider {
     }
 
     @media (prefers-color-scheme: dark) {
-        background-color: var(--eui-track, var(--color-neutral-600));
+        background-color: var(--eui-slider-track, var(--eui-track, var(--color-neutral-600)));
     }
 
     &.sld--sm {
@@ -40,8 +40,8 @@ eui-slider {
     }
 
     .sld--value {
-        background-color: var(--eui-track-fill, var(--color-secondary-300));
-        border-radius: var(--radius-lg);
+        background-color: var(--eui-slider-fill, var(--eui-track-fill, var(--color-secondary-300)));
+        border-radius: var(--eui-slider-radius, var(--radius-lg));
         transition: unset !important;
     }
 }

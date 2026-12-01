@@ -89,3 +89,7 @@ See the [4.02 follow-up](docs/DESIGN-TOKEN-AUDIT.md#8-token-reference-correction
 ### Semantic design tokens (v0.0.28)
 
 See [semantic token conventions](docs/SEMANTIC-TOKENS.md). The source registry `packages/core/tokens/semantic.json` records light/dark primitive mappings for 40 semantic roles. Use `var(--eui-role, var(--color-primitive))` at the consuming declaration, with its scheme-specific primitive fallback. Do not bind these aliases unconditionally on `:root`: computed custom-property inheritance would mask existing descendant primitive overrides. Eleven pilot components consume the new hooks; remaining raw references and media queries are retained for incremental migration. `audit:tokens` distinguishes the roles from optional external hooks; metadata includes the documented light fallback expression. Runtime theme switching and overlay theme inheritance remain later Phase 4 work.
+
+### Component-level design tokens (v0.0.29)
+
+See [component token conventions](docs/COMPONENT-TOKENS.md). The source registry `packages/core/tokens/component.json` records 67 component override hooks across the 11 semantic-pilot stylesheets. Use `var(--eui-component-role, var(--eui-role, var(--color-primitive)))` or a direct primitive fallback for selected radii. Existing semantic and primitive customization remains valid. No unconditional global aliases, API changes or runtime theme switching are introduced.

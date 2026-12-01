@@ -7,45 +7,45 @@ eui-snackbar {
         align-items: flex-end;
         flex-direction: row;
         padding: var(--space-xl) var(--space-2xl);
-        border-radius: var(--radius-lg);
+        border-radius: var(--eui-snackbar-radius, var(--radius-lg));
 
         &.snck--success {
-            color: var(--eui-status-success-text, var(--color-success-400));
-            background-color: var(--eui-status-success-surface, var(--color-success-100));
+            color: var(--eui-snackbar-success-text, var(--eui-status-success-text, var(--color-success-400)));
+            background-color: var(--eui-snackbar-success-background, var(--eui-status-success-surface, var(--color-success-100)));
 
             @media (prefers-color-scheme: dark) {
-                background-color: var(--eui-status-success-surface, var(--color-success-400));
-                color: var(--eui-status-success-text, var(--color-success-100));
+                background-color: var(--eui-snackbar-success-background, var(--eui-status-success-surface, var(--color-success-400)));
+                color: var(--eui-snackbar-success-text, var(--eui-status-success-text, var(--color-success-100)));
             }
         }
 
         &.snck--info {
-            color: var(--eui-status-info-text, var(--color-info-400));
-            background-color: var(--eui-status-info-surface, var(--color-info-100));
+            color: var(--eui-snackbar-info-text, var(--eui-status-info-text, var(--color-info-400)));
+            background-color: var(--eui-snackbar-info-background, var(--eui-status-info-surface, var(--color-info-100)));
 
             @media (prefers-color-scheme: dark) {
-                background-color: var(--eui-status-info-surface, var(--color-info-400));
-                color: var(--eui-status-info-text, var(--color-info-100));
+                background-color: var(--eui-snackbar-info-background, var(--eui-status-info-surface, var(--color-info-400)));
+                color: var(--eui-snackbar-info-text, var(--eui-status-info-text, var(--color-info-100)));
             }
         }
 
         &.snck--warning {
-            color: var(--eui-status-warning-text, var(--color-warning-400));
-            background-color: var(--eui-status-warning-surface, var(--color-warning-100));
+            color: var(--eui-snackbar-warning-text, var(--eui-status-warning-text, var(--color-warning-400)));
+            background-color: var(--eui-snackbar-warning-background, var(--eui-status-warning-surface, var(--color-warning-100)));
 
             @media (prefers-color-scheme: dark) {
-                background-color: var(--eui-status-warning-surface, var(--color-warning-400));
-                color: var(--eui-status-warning-text, var(--color-warning-100));
+                background-color: var(--eui-snackbar-warning-background, var(--eui-status-warning-surface, var(--color-warning-400)));
+                color: var(--eui-snackbar-warning-text, var(--eui-status-warning-text, var(--color-warning-100)));
             }
         }
 
         &.snck--danger {
-            color: var(--eui-status-danger-text, var(--color-danger-400));
-            background-color: var(--eui-status-danger-surface, var(--color-danger-100));
+            color: var(--eui-snackbar-danger-text, var(--eui-status-danger-text, var(--color-danger-400)));
+            background-color: var(--eui-snackbar-danger-background, var(--eui-status-danger-surface, var(--color-danger-100)));
 
             @media (prefers-color-scheme: dark) {
-                background-color: var(--eui-status-danger-surface, var(--color-danger-400));
-                color: var(--eui-status-danger-text, var(--color-danger-100));
+                background-color: var(--eui-snackbar-danger-background, var(--eui-status-danger-surface, var(--color-danger-400)));
+                color: var(--eui-snackbar-danger-text, var(--eui-status-danger-text, var(--color-danger-100)));
             }
         }
 

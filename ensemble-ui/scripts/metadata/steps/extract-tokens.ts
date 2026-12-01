@@ -3,7 +3,7 @@ import path from 'node:path';
 import fg from 'fast-glob';
 
 import { log } from '../../_shared/logger.mjs';
-import { readSemanticTokens, scanTokenSource } from '../../audit-tokens.mjs';
+import { readComponentTokens, readSemanticTokens, scanTokenSource } from '../../audit-tokens.mjs';
 import { PATHS, ROOT } from '../config';
 import type { ManifestToken } from '../types/manifest';
 import type { NormalizedComponent } from '../types/pipeline';
@@ -54,6 +54,16 @@ export async function extractTokens(): Promise<void> {
   const semantic = readSemanticTokens(ROOT) as Record<string, { light: string; dark: string }>;
   for (const [name, role] of Object.entries(semantic)) {
     if (definitions.has(role.light)) definitions.set(name, `var(${role.light})`);
+  }
+
+  const componentRoles = readComponentTokens(ROOT) as Record<string, { component: string; fallback: string }>;
+  for (const [name, role] of Object.entries(componentRoles)) {
+    if (!definitions.has(name) && definitions.has(role.fallback)) {
+      const fallback = semantic[role.fallback];
+      definitions.set(name, fallback
+        ? `var(${role.fallback}, var(${fallback.light}))`
+        : `var(${role.fallback})`);
+    }
   }
 
   let usages = 0;
