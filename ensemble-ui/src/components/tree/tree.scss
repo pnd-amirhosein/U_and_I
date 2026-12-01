@@ -19,7 +19,7 @@
     min-height: 34px;
     cursor: pointer;
     user-select: none;
-    border-radius: var(--radius-md);
+    border-radius: var(--eui-tree-radius, var(--radius-md));
     transition: background-color .2s, color .2s;
 
 }
@@ -54,20 +54,20 @@
 :where(eui-tree) .tree li {
     padding: 0 var(--space-2xl);
     border-left: 1px solid var(--color-neutral-100);
-    color: var(--color-neutral-300);
+    color: var(--eui-tree-muted-text, var(--eui-text-muted, var(--color-neutral-300)));
 
     @include scheme.dark {
-        color: var(--color-neutral-500);
+        color: var(--eui-tree-muted-text, var(--eui-text-muted, var(--color-neutral-500)));
         border-color: var(--color-neutral-700);
     }
 }
 
 :where(eui-tree) .tree li:has(.children),
 :where(eui-tree) .tree>li {
-    color: var(--color-neutral-800);
+    color: var(--eui-tree-text, var(--eui-text-secondary, var(--color-neutral-800)));
 
     @include scheme.dark {
-        color: var(--color-neutral-100);
+        color: var(--eui-tree-text, var(--eui-text-secondary, var(--color-neutral-100)));
     }
 }
 

@@ -22,16 +22,20 @@ test('semantic role registry is additive and every default resolves to an existi
     for (const scheme of schemes) assert.ok(primitives.has(role[scheme]), `${name}: ${scheme}`);
   }
   assert.deepEqual(report.semanticMissingPrimitives, []);
-  assert.equal(report.definitions.length, 91);
+  assert.equal(report.definitions.length, 94);
 });
 
 test('all migrated declarations use the registered fallback for their actual color scheme', () => {
-  const files = new Set(report.semanticReferences.map(ref => ref.file));
-  assert.ok(files.size >= 11);
+  const files = report.files.filter(({ file }) => file.endsWith('.scss') && !/\/_(?:popup|text-control)\.scss$/.test(file));
   let count = 0;
-  for (const file of files) {
-    // These pilot stylesheets use native-compatible nesting and SCSS line comments.
-    const css = readFileSync(join(root, file), 'utf8').replace(/\/\/[^\n]*/g, '');
+  let owners = 0;
+  for (const { file } of files) {
+    const path = join(root, file);
+    const css = expandSharedStyles(root, path, readFileSync(path, 'utf8')).replace(/\/\/[^\n]*/g, '');
+    const refs = scanTokenSource(css).references.filter(ref => Object.hasOwn(registry, ref.name));
+    if (!refs.length) continue;
+    owners++;
+    let actual = 0;
     postcss.parse(css, { from: file }).walkDecls(declaration => {
       let scheme = 'light';
       for (let parent = declaration.parent; parent; parent = parent.parent) {
@@ -40,11 +44,14 @@ test('all migrated declarations use the registered fallback for their actual col
       }
       for (const ref of scanTokenSource(declaration.value).references.filter(ref => Object.hasOwn(registry, ref.name))) {
         assert.equal(ref.primitiveFallback, registry[ref.name][scheme], `${file}:${declaration.source.start.line} ${ref.name}`);
-        count++;
+        actual++;
       }
     });
+    assert.equal(actual, refs.length, file);
+    count += actual;
   }
-  assert.equal(count, report.semanticReferences.length);
+  assert.ok(owners >= 26);
+  assert.ok(count >= report.semanticReferences.length);
   assert.deepEqual(report.semanticMismatches, []);
   assert.deepEqual(report.unregisteredSemanticReferences, []);
 });

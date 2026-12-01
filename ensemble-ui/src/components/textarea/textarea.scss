@@ -14,11 +14,11 @@
         align-items: flex-start;
         justify-content: center;
         gap: var(--space-sm);
-        border: 1px solid var(--color-neutral-500);
-        border-radius: var(--radius-lg);
+        border: 1px solid var(--eui-textarea-border, var(--color-neutral-500));
+        border-radius: var(--eui-textarea-radius, var(--radius-lg));
         background-color: var(--color-neutral-50);
         background-color: inherit;
-        color: var(--color-neutral-800);
+        color: var(--eui-textarea-text, var(--eui-text-secondary, var(--color-neutral-800)));
         transition: all 0.2s ease;
 
         textarea {
@@ -37,7 +37,7 @@
 
             &:focus-visible {
                 outline: none !important;
-                caret-color: var(--color-primary-300);
+                caret-color: var(--eui-focus-border, var(--color-primary-300));
             }
 
             /* Hide default number arrows */
@@ -55,15 +55,15 @@
         }
 
         &:has(textarea:focus-visible) {
-            border-color: var(--color-primary-300);
+            border-color: var(--eui-textarea-focus-border, var(--eui-focus-border, var(--color-primary-300)));
         }
 
         &.danger {
-            border-color: var(--color-danger-300);
+            border-color: var(--eui-textarea-invalid-color, var(--eui-field-invalid, var(--color-danger-300)));
         }
 
         &.success {
-            border-color: var(--color-success-300);
+            border-color: var(--eui-textarea-valid-color, var(--eui-field-valid, var(--color-success-300)));
         }
 
         .icon-bar {
@@ -84,7 +84,7 @@
                 @include textControl.icon-action;
 
                 &:hover {
-                    color: var(--color-neutral-800);
+                    color: var(--eui-textarea-text, var(--eui-text-secondary, var(--color-neutral-800)));
                 }
             }
 
@@ -109,11 +109,11 @@
         @include textControl.alert;
 
         &.danger {
-            color: var(--color-danger-300);
+            color: var(--eui-textarea-invalid-color, var(--eui-field-invalid, var(--color-danger-300)));
         }
 
         &.success {
-            color: var(--color-success-300);
+            color: var(--eui-textarea-valid-color, var(--eui-field-valid, var(--color-success-300)));
         }
 
         .alert-text {
@@ -128,8 +128,8 @@
 
     @include scheme.dark {
         .textarea {
-            background-color: var(--color-neutral-900);
-            color: var(--color-neutral-100);
+            background-color: var(--eui-surface, var(--color-neutral-900));
+            color: var(--eui-textarea-text, var(--eui-text-secondary, var(--color-neutral-100)));
 
             .icon-bar {
                 background-color: inherit;
@@ -139,7 +139,7 @@
                     color: var(--color-neutral-300);
 
                     &:hover {
-                        color: var(--color-neutral-100);
+                        color: var(--eui-textarea-text, var(--eui-text-secondary, var(--color-neutral-100)));
                     }
                 }
             }

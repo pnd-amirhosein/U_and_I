@@ -78,9 +78,9 @@
             z-index: 1;
             margin: var(--space-sm);
             margin-right: 3rem;
-            color: var(--color-primary-400);
-            background-color: var(--color-primary-100);
-            border-radius: var(--radius-md);
+            color: var(--eui-chips-counter-text, var(--eui-status-primary-text, var(--color-primary-400)));
+            background-color: var(--eui-chips-counter-background, var(--eui-status-primary-surface, var(--color-primary-100)));
+            border-radius: var(--eui-chips-radius, var(--radius-md));
             aspect-ratio: 1 / 1.2;
             height: 100%;
             display: flex;
@@ -90,15 +90,15 @@
             box-sizing: border-box;
 
             &.active {
-                border: 1px solid var(--color-primary-400);
+                border: 1px solid var(--eui-chips-counter-text, var(--eui-status-primary-text, var(--color-primary-400)));
             }
 
             @include scheme.dark {
-                background-color: var(--color-primary-400);
-                color: var(--color-primary-100);
+                background-color: var(--eui-chips-counter-background, var(--eui-status-primary-surface, var(--color-primary-400)));
+                color: var(--eui-chips-counter-text, var(--eui-status-primary-text, var(--color-primary-100)));
 
                 &.active {
-                    border: 1px solid var(--color-primary-100);
+                    border: 1px solid var(--eui-chips-counter-text, var(--eui-status-primary-text, var(--color-primary-100)));
                 }
             }
 
@@ -131,10 +131,10 @@
     display: flex;
     align-items: center;
     height: 100%;
-    background-color: var(--color-secondary-100);
-    color: var(--color-secondary-400);
+    background-color: var(--eui-chips-chip-background, var(--eui-selection-surface, var(--color-secondary-100)));
+    color: var(--eui-chips-chip-text, var(--eui-selection-text, var(--color-secondary-400)));
     padding: var(--space-sm);
-    border-radius: var(--radius-md);
+    border-radius: var(--eui-chips-radius, var(--radius-md));
     cursor: pointer;
 
     eui-icon {
@@ -146,17 +146,17 @@
             aspect-ratio: 1 / 1;
 
             svg path {
-                stroke: var(--color-secondary-400);
+                stroke: var(--eui-chips-chip-text, var(--eui-selection-text, var(--color-secondary-400)));
             }
         }
     }
 
     @include scheme.dark {
-        background-color: var(--color-secondary-400);
-        color: var(--color-secondary-100);
+        background-color: var(--eui-chips-chip-background, var(--eui-selection-surface, var(--color-secondary-400)));
+        color: var(--eui-chips-chip-text, var(--eui-selection-text, var(--color-secondary-100)));
 
         svg path {
-            stroke: var(--color-secondary-100);
+            stroke: var(--eui-chips-chip-text, var(--eui-selection-text, var(--color-secondary-100)));
         }
     }
 }

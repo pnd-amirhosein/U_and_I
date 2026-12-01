@@ -135,3 +135,7 @@ Local browser verification: 16 before/after configurations (light/dark × LTR/RT
 ## Runtime application (v0.0.30)
 
 Use the independent `ensemble-ui/theme` controller to apply and restore component hooks at runtime. Existing direct CSS usage and fallback precedence remain valid. See [RUNTIME-THEMES.md](RUNTIME-THEMES.md).
+
+## Expanded adoption (EUI-5.05)
+
+The original pilot inventory above remains historical. See [CSS token adoption](CSS-TOKEN-ADOPTION.md) and the canonical JSON registries for the current additive inventory of 52 semantic roles and 117 component hooks. Existing fallback mappings and primitive values are retained.

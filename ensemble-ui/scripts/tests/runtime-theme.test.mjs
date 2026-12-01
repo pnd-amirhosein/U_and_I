@@ -58,7 +58,7 @@ function fixture() {
 
 test('generated runtime token names match all canonical registries and optional icon hook', () => {
     assert.equal(readFileSync(join(root, 'packages/core/theme/tokenNames.ts'), 'utf8').replace(/\r\n/g, '\n'), renderThemeTokenNames(root));
-    assert.equal(themeTokenNames.length, 199);
+    assert.equal(themeTokenNames.length, 264);
     assert.equal(new Set(themeTokenNames).size, themeTokenNames.length);
     assert.ok(themeTokenNames.includes('--icon-color'));
 });
@@ -315,4 +315,25 @@ test('detached overlay mirrors actual computed family while preserving popup-loc
     bindOverlayTheme(scope, f.trigger, f.popup, () => {});
     assert.equal(f.computed(f.popup, 'font-family'), 'fantasy');
     scope.clear(); theme.dispose();
+});
+
+test('new popup and field roles are registered, scoped, mirrored and restored without losing legacy tokens', () => {
+    const f = fixture();
+    const scope = new CleanupScope();
+    const controller = createThemeController(f.panel);
+    const overrides = {
+        '--eui-popup-border': 'purple', '--eui-popup-hover-background': 'teal',
+        '--eui-input-radius': '16px', '--font-buttonMd-fontSize': '1rem',
+        [primitive]: 'red',
+    };
+    controller.apply(overrides);
+    bindOverlayTheme(scope, f.trigger, f.popup, () => {});
+    for (const [name, value] of Object.entries(overrides)) {
+        assert.equal(f.computed(f.trigger, name), value);
+        assert.equal(f.computed(f.popup, name), value);
+        assert.notEqual(f.computed(f.body, name), value);
+    }
+    controller.reset();
+    for (const name of Object.keys(overrides)) assert.equal(f.computed(f.popup, name), f.computed(f.body, name));
+    scope.clear(); controller.dispose();
 });

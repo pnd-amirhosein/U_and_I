@@ -4,7 +4,7 @@ import type { ThemeOverrides, ThemeTokenName } from './themeRuntime.js';
 /** Scale the existing EUI typography roles, without changing root rem units. */
 export interface TypographyOptions {
     readonly fontFamily?: string;
-    /** Multiplier for all twelve font-size tokens (0.75–1.5). */
+    /** Multiplier for all fifteen font-size tokens (0.75–1.5). */
     readonly scale?: number;
     /** Add to all twelve weights (-200–200); clamp results to 100–900. */
     readonly weightOffset?: number;
@@ -28,7 +28,10 @@ export function createTypographyTheme(options: TypographyOptions): ThemeOverride
     for (const [name, value] of Object.entries(typographyDefaults)) {
         const token = name as ThemeTokenName;
         if (name.endsWith('-fontSize') && scale !== undefined) {
-            result[token] = `${Math.round(parseFloat(value) * scale * 100) / 100}px`;
+            // Preserve legacy rem-based Button sizes, including their root-size dependence.
+            const unit = value.endsWith('rem') ? 'rem' : 'px';
+            const precision = unit === 'rem' ? 1000000 : 100;
+            result[token] = `${Math.round(parseFloat(value) * scale * precision) / precision}${unit}`;
         } else if (name.endsWith('-fontWeight') && weightOffset !== undefined) {
             result[token] = String(Math.max(100, Math.min(900, Number(value) + weightOffset)));
         }

@@ -20,19 +20,19 @@
 .btn--sm,
 button[size="sm"] {
   padding: var(--space-lg) var(--space-xl);
-  font-size: 0.6rem;
+  font-size: var(--font-buttonSm-fontSize);
 }
 
 .btn--md,
 button[size="md"] {
   padding: var(--space-lg) var(--space-2xl);
-  font-size: 0.875rem;
+  font-size: var(--font-buttonMd-fontSize);
 }
 
 .btn--lg,
 button[size="lg"] {
   padding: var(--space-xl) var(--space-3xl);
-  font-size: 1.1rem;
+  font-size: var(--font-buttonLg-fontSize);
 }
 
 

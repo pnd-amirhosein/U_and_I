@@ -111,3 +111,7 @@ Local verification: 12 isolated Chromium before/after configurations (light/dark
 ## 4.04 follow-up (v0.0.29)
 
 The eleven pilot stylesheets now layer registered component hooks over their original semantic expressions, or directly over selected radius primitives. The original 40-role registry is unchanged. See [COMPONENT-TOKENS.md](COMPONENT-TOKENS.md) for the complete component registry and precedence. All original semantic-only overrides remain valid when no component override is supplied.
+
+## Expanded adoption (EUI-5.05)
+
+The original pilot inventory above remains historical. See [CSS token adoption](CSS-TOKEN-ADOPTION.md) and the canonical JSON registries for the current additive inventory of 52 semantic roles and 117 component hooks. Existing fallback mappings and primitive values are retained.

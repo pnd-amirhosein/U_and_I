@@ -6,15 +6,15 @@
     grid-template-columns: fit-content(0px);
     align-items: center;
     width: fit-content;
-    background-color: var(--color-secondary-100);
-    border-radius: var(--radius-lg);
+    background-color: var(--eui-card-background, var(--eui-surface-accent, var(--color-secondary-100)));
+    border-radius: var(--eui-card-radius, var(--radius-lg));
     position: relative;
 
     .content {
         display: flex;
         flex-direction: column;
         text-wrap-mode: nowrap;
-        color: var(--color-neutral-900);
+        color: var(--eui-card-text, var(--eui-text, var(--color-neutral-900)));
         padding: var(--space-3xl);
 
         .quote {
@@ -40,7 +40,7 @@
     .image {
         width: 100%;
         aspect-ratio: 1 / 1;
-        border-radius: var(--radius-lg);
+        border-radius: var(--eui-card-radius, var(--radius-lg));
         background-repeat: no-repeat;
         background-size: cover;
         background-position: center;
@@ -68,7 +68,7 @@
                 position: absolute;
                 top: -12px;
                 right: 0;
-                border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+                border-radius: var(--eui-card-radius, var(--radius-lg)) var(--radius-lg) 0 0;
                 z-index: 1;
             }
         }
@@ -151,10 +151,10 @@
     }
 
     @include scheme.dark {
-        background-color: var(--color-secondary-400);
+        background-color: var(--eui-card-background, var(--eui-surface-accent, var(--color-secondary-400)));
 
         .content {
-            color: var(--color-neutral-50);
+            color: var(--eui-card-text, var(--eui-text, var(--color-neutral-50)));
         }
     }
 

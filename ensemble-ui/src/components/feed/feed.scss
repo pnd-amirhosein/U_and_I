@@ -14,18 +14,18 @@
             height: 10px;
             aspect-ratio: 1 / 1;
             border-radius: var(--radius-full);
-            background: var(--color-neutral-200);
+            background: var(--eui-feed-marker-background, var(--eui-surface-muted, var(--color-neutral-200)));
 
             @include scheme.dark {
-                background: var(--color-neutral-600);
+                background: var(--eui-feed-marker-background, var(--eui-surface-muted, var(--color-neutral-600)));
             }
         }
 
         &>.description {
-            color: var(--color-neutral-300);
+            color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-300)));
 
             @include scheme.dark {
-                color: var(--color-neutral-500);
+                color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-500)));
             }
         }
     }
@@ -34,13 +34,13 @@
         .icon {
             height: 25px;
             aspect-ratio: 1/1;
-            background: var(--color-neutral-200);
+            background: var(--eui-feed-marker-background, var(--eui-surface-muted, var(--color-neutral-200)));
             border-radius: var(--radius-full);
             padding: var(--space-sm);
             box-sizing: border-box;
 
             @include scheme.dark {
-                background: var(--color-neutral-600);
+                background: var(--eui-feed-marker-background, var(--eui-surface-muted, var(--color-neutral-600)));
             }
         }
     }
@@ -76,10 +76,10 @@
 
             .date,
             .Title-bar .pre {
-                color: var(--color-neutral-300);
+                color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-300)));
 
                 @include scheme.dark {
-                    color: var(--color-neutral-500);
+                    color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-500)));
                 }
             }
 
@@ -117,10 +117,10 @@
             .time-length {
                 font-size: var(--font-caption-fontSize);
                 font-weight: var(--font-caption-fontWeight);
-                color: var(--color-neutral-300);
+                color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-300)));
 
                 @include scheme.dark {
-                    color: var(--color-neutral-500);
+                    color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-500)));
                 }
             }
 
@@ -137,10 +137,10 @@
                 width: 25px;
                 aspect-ratio: 1 / 1;
                 border-radius: var(--radius-full);
-                background: var(--color-neutral-200);
+                background: var(--eui-feed-marker-background, var(--eui-surface-muted, var(--color-neutral-200)));
 
                 @include scheme.dark {
-                    background: var(--color-neutral-600);
+                    background: var(--eui-feed-marker-background, var(--eui-surface-muted, var(--color-neutral-600)));
                 }
             }
 
@@ -150,10 +150,10 @@
                 width: 100%;
 
                 .for {
-                    color: var(--color-neutral-300);
+                    color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-300)));
 
                     @include scheme.dark {
-                        color: var(--color-neutral-500);
+                        color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-500)));
                     }
                 }
             }

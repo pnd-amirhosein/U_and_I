@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.41
+
+### EUI-5.05 · Token adoption and CSS consistency
+
+- Expand the local-fallback registry to 94 primitives, 52 semantic roles and 117 component hooks (264 runtime names including the external Icon hook); retain every existing token value and name. Effective adoption covers 28 of 29 component stylesheets.
+- Add three rem-based Button variant size primitives to runtime typography scaling, retaining native and custom Button defaults at arbitrary root sizes. Extend all four collapsed theme playground token editors.
+- Validate shared semantic fallback mappings at actual mixin inclusion sites while retaining component ownership; preserve metadata schema. Add five permanent regression groups. See `docs/CSS-TOKEN-ADOPTION.md`.
+
 ## 0.0.40
 
 ### EUI-5.04 · Compiled CSS comparison hotfix

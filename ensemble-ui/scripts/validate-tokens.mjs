@@ -50,7 +50,10 @@ export function validateTokenSources(root, css) {
     if (scanTokenSource(css).references.length) errors.push('Primitive values must not reference other custom properties');
     for (const t of primitives) {
         if (!/^--(?:color|space|radius|shadow|font|transition)-[\w-]+$/.test(t.name)) errors.push(`Invalid primitive name ${t.name}`);
-        if (t.name.endsWith('-fontSize') && (!/^(?:\d+(?:\.\d+)?)px$/.test(t.value) || parseFloat(t.value) <= 0)) errors.push(`Expected px typography size: ${t.name}`);
+        if (t.name.endsWith('-fontSize')) {
+            const unit = /^--font-button(?:Sm|Md|Lg)-fontSize$/.test(t.name) ? 'rem' : 'px';
+            if (!new RegExp(`^\\d+(?:\\.\\d+)?${unit}$`).test(t.value) || parseFloat(t.value) <= 0) errors.push(`Expected ${unit} typography size: ${t.name}`);
+        }
         if (t.name.endsWith('-fontWeight') && (!/^\d+$/.test(t.value) || Number(t.value) < 100 || Number(t.value) > 900)) errors.push(`Expected 100–900 typography weight: ${t.name}`);
     }
     for (const [layer, entries] of [['semantic', semantic], ['component', component]]) {
@@ -81,43 +84,44 @@ export function validateTokenSources(root, css) {
     for (const ref of report.optionalExternal) {
         if (!externalThemeTokenNames.includes(ref.name)) errors.push(`Unregistered external hook: ${ref.file}:${ref.line} ${ref.name}`);
     }
-    const seen = new Map();
-    // Validate the actual scheme context, not merely membership of either fallback.
-    for (const file of new Set(report.semanticReferences.map(ref => ref.file))) {
-        const source = withoutComments(readFileSync(join(root, file), 'utf8'));
-        const cssAst = postcss.parse(source, { from: file });
-        cssAst.walkDecls(declaration => {
-            let scheme = 'light';
-            for (let parent = declaration.parent; parent; parent = parent.parent) {
-                if (parent.type === 'atrule' && ((parent.name === 'media' && /prefers-color-scheme\s*:\s*dark/.test(parent.params)) ||
-                    (parent.name === 'include' && ['scheme.dark', 'scheme.shadow-dark'].includes(parent.params)))) scheme = 'dark';
-            }
-            for (const ref of scanTokenSource(declaration.value).references.filter(ref => Object.hasOwn(semantic, ref.name))) {
-                const line = declaration.source.start.line + ref.line - 1;
-                const key = `${file}:${ref.name}`;
-                seen.set(key, (seen.get(key) ?? 0) + 1);
-                if (ref.primitiveFallback !== semantic[ref.name][scheme]) errors.push(`${file}:${line} ${ref.name}: expected ${scheme} fallback ${semantic[ref.name][scheme]}`);
-            }
-        });
-    }
-    // No silent loss of references outside the declaration parser's supported scope.
-    for (const ref of report.semanticReferences) {
-        const key = `${ref.file}:${ref.name}`;
-        const count = seen.get(key) ?? 0;
-        if (count === 0) errors.push(`Unsupported semantic reference context: ${ref.file}:${ref.line} ${ref.name}`);
-        else seen.set(key, count - 1);
-    }
+    // Shared roles are checked at each inclusion site, not at their definition.
+    // Component hooks must remain local to their owner; shared declarations may
+    // consume primitives or registered semantic roles only.
     for (const { file } of report.files) {
         const source = readFileSync(join(root, file), 'utf8');
+        const shared = /^packages\/core\/theme\/_(?:popup|text-control)\.scss$/.test(file);
+        let expanded = source;
         if (file.endsWith('.scss')) {
-            try { expandSharedStyles(root, join(root, file), source); }
+            try { expanded = expandSharedStyles(root, join(root, file), source); }
             catch (error) { errors.push(error.message); }
         }
-        // Keep shared declarations primitive-only until semantic/component roles
-        // can be validated against each consumer's scheme and ownership context.
-        if (/^packages\/core\/theme\/_(?:popup|text-control)\.scss$/.test(file)) {
+        if (shared) {
             for (const ref of scanTokenSource(source).references) {
-                if (!names.has(ref.name)) errors.push(`${file}:${ref.line} shared mixins require primitive references: ${ref.name}`);
+                if (!names.has(ref.name) && !Object.hasOwn(semantic, ref.name)) errors.push(`${file}:${ref.line} shared mixins require primitive or semantic references: ${ref.name}`);
+            }
+        } else {
+            const refs = scanTokenSource(expanded).references.filter(ref => Object.hasOwn(semantic, ref.name));
+            if (refs.length) {
+                const seen = new Map();
+                if (file.endsWith('.scss')) {
+                    const cssAst = postcss.parse(withoutComments(expanded), { from: file });
+                    cssAst.walkDecls(declaration => {
+                        let scheme = 'light';
+                        for (let parent = declaration.parent; parent; parent = parent.parent) {
+                            if (parent.type === 'atrule' && ((parent.name === 'media' && /prefers-color-scheme\s*:\s*dark/.test(parent.params)) ||
+                                (parent.name === 'include' && ['scheme.dark', 'scheme.shadow-dark'].includes(parent.params)))) scheme = 'dark';
+                        }
+                        for (const ref of scanTokenSource(declaration.value).references.filter(ref => Object.hasOwn(semantic, ref.name))) {
+                            seen.set(ref.name, (seen.get(ref.name) ?? 0) + 1);
+                            if (ref.primitiveFallback !== semantic[ref.name][scheme]) errors.push(`${file}:${declaration.source.start.line + ref.line - 1} ${ref.name}: expected ${scheme} fallback ${semantic[ref.name][scheme]}`);
+                        }
+                    });
+                }
+                for (const ref of refs) {
+                    const count = seen.get(ref.name) ?? 0;
+                    if (count === 0) errors.push(`Unsupported semantic reference context: ${file}:${ref.line} ${ref.name}`);
+                    else seen.set(ref.name, count - 1);
+                }
             }
         }
         for (const def of scanTokenSource(source).definitions) {

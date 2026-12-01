@@ -42,8 +42,8 @@ eui-stepper .stp .step .top {
     }
 
     &.pending::after { background: var(--color-neutral-300); }
-    &.in-progress::after { background: var(--color-primary-300); }
-    &.done::after { background: var(--color-secondary-300); }
+    &.in-progress::after { background: var(--eui-stepper-progress-color, var(--eui-action-primary, var(--color-primary-300))); }
+    &.done::after { background: var(--eui-stepper-done-color, var(--eui-selection-accent, var(--color-secondary-300))); }
 
     .pending,
     .in-progress {
@@ -55,13 +55,13 @@ eui-stepper .stp .step .top {
         justify-content: center;
     }
 
-    .in-progress { border: 1px solid var(--color-primary-300); }
+    .in-progress { border: 1px solid var(--eui-stepper-progress-color, var(--eui-action-primary, var(--color-primary-300))); }
     .pending { border: 1px solid var(--color-neutral-300); }
 }
 
 eui-stepper .stp .step .top .in-progress .inner {
     border-radius: 9999999px;
-    background-color: var(--color-primary-300);
+    background-color: var(--eui-stepper-progress-color, var(--eui-action-primary, var(--color-primary-300)));
     height: var(--space-lg);
     aspect-ratio: 1/1;
 }
@@ -71,7 +71,7 @@ eui-stepper .stp .step .top .checkbox-icon {
     height: var(--space-3xl);
     aspect-ratio: 1 / 1;
     display: block;
-    border: 1px solid var(--color-secondary-300);
+    border: 1px solid var(--eui-stepper-done-color, var(--eui-selection-accent, var(--color-secondary-300)));
     border-radius: 99999px;
 
     eui-icon {
@@ -82,7 +82,7 @@ eui-stepper .stp .step .top .checkbox-icon {
 
 // Keep the same ancestry, but allow targeted consumer artwork overrides.
 eui-stepper .stp .step .top :where(.checkbox-icon eui-icon) svg {
-    fill: var(--color-secondary-300);
+    fill: var(--eui-stepper-done-color, var(--eui-selection-accent, var(--color-secondary-300)));
 }
 
 eui-stepper .stp .step:last-child {
@@ -96,7 +96,7 @@ eui-stepper .stp .step .bottom {
     flex-direction: column;
     gap: var(--space-lg);
     padding: var(--space-lg);
-    border-radius: var(--radius-lg);
+    border-radius: var(--eui-stepper-radius, var(--radius-lg));
     width: fit-content;
 
     .step-counter {
@@ -113,10 +113,10 @@ eui-stepper .stp .step .bottom {
 
     &:hover {
         cursor: pointer;
-        background-color: var(--color-neutral-100);
+        background-color: var(--eui-surface-hover-strong, var(--color-neutral-100));
 
         @include scheme.dark {
-            background-color: var(--color-neutral-700);
+            background-color: var(--eui-surface-hover-strong, var(--color-neutral-700));
         }
     }
 }

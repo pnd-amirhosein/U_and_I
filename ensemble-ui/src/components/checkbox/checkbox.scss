@@ -7,9 +7,9 @@ input {
 }
 
 .chk {
-    border: 1px solid var(--color-neutral-200);
-    border-radius: var(--radius-md);
-    background-color: var(--color-secondary-300);
+    border: 1px solid var(--eui-checkbox-border, var(--eui-border, var(--color-neutral-200)));
+    border-radius: var(--eui-checkbox-radius, var(--radius-md));
+    background-color: var(--eui-checkbox-selected-color, var(--eui-selection-accent, var(--color-secondary-300)));
     display: block;
     font-size: var(--font-form-fontSize);
     font-weight: var(--font-form-fontWeight);
@@ -20,7 +20,7 @@ input {
     }
 
     @include scheme.shadow-dark {
-        border-color: var(--color-neutral-500);
+        border-color: var(--eui-checkbox-border, var(--eui-border, var(--color-neutral-500)));
     }
 
     svg {
@@ -33,21 +33,21 @@ input {
     }
 
     &:hover {
-        border-color: var(--color-secondary-300);
+        border-color: var(--eui-checkbox-selected-color, var(--eui-selection-accent, var(--color-secondary-300)));
     }
 
     &:focus-visible,
     &:focus {
         outline: none;
-        border-color: var(--color-primary-300);
+        border-color: var(--eui-checkbox-focus-color, var(--eui-focus-border, var(--color-primary-300)));
     }
 
     &:active {
         outline: none;
-        border-color: var(--color-primary-300);
+        border-color: var(--eui-checkbox-focus-color, var(--eui-focus-border, var(--color-primary-300)));
 
         svg {
-            fill: var(--color-primary-300) !important;
+            fill: var(--eui-checkbox-focus-color, var(--eui-focus-border, var(--color-primary-300))) !important;
         }
     }
 
@@ -84,7 +84,7 @@ input {
         background-color: unset;
 
         svg {
-            fill: var(--color-secondary-300) !important;
+            fill: var(--eui-checkbox-selected-color, var(--eui-selection-accent, var(--color-secondary-300))) !important;
         }
 
         &:hover {

@@ -15,6 +15,9 @@ export const typography = {
   form: { fontSize: '16px', fontWeight: 400 },
   caption: { fontSize: '12px', fontWeight: 400 },
   button: { fontSize: '14px', fontWeight: 600 },
+  buttonSm: { fontSize: '0.6rem' },
+  buttonMd: { fontSize: '0.875rem' },
+  buttonLg: { fontSize: '1.1rem' },
   smallButton: { fontSize: '12px', fontWeight: 300 },
   nav: { fontSize: '14px', fontWeight: 500 },
 };

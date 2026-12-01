@@ -23,7 +23,7 @@ test('component registry has unique names, valid owners and known non-component 
   }
   assert.deepEqual(report.componentNameCollisions, []);
   assert.deepEqual(report.componentMissingFallbacks, []);
-  assert.equal(report.definitions.length, 91);
+  assert.equal(report.definitions.length, 94);
 });
 
 test('every registered component hook has a complete local fallback and belongs to its owner', () => {

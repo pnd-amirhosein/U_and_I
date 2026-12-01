@@ -41,7 +41,7 @@ test('canonical primitive generator and both checked-in outputs are synchronized
     assert.equal(generated, readFileSync(join(root, cssFile), 'utf8').replace(/\r\n/g, '\n'));
     const { changed, report } = synchronizeTokens(root, generated, { check: true });
     assert.deepEqual(changed, []);
-    assert.equal(report.definitions.length, 91);
+    assert.equal(report.definitions.length, 94);
     assert.ok(report.semanticDefinitions.length >= 40);
     assert.ok(report.componentDefinitions.length >= 67);
 });
@@ -140,6 +140,9 @@ test('primitive validation rejects duplicate declarations, references and invali
         ['--color-a: red;', /duplicateDefinitions/],
         ['--color-c: var(--color-a);', /Primitive values must not reference/],
         ['--font-form-fontSize: 1rem;', /Expected px typography size/],
+        ['--font-buttonSm-fontSize: 12px;', /Expected rem typography size/],
+        ['--font-buttonMd-fontSize: 0rem;', /Expected rem typography size/],
+        ['--font-buttonLg-fontSize: -1rem;', /Expected rem typography size/],
         ['--font-form-fontWeight: 50;', /typography weight/],
         ['color: red;', /only literal custom property/],
     ]) {
@@ -191,7 +194,7 @@ test('metadata follows declared shared styles and inline TSX references rather t
 });
 
 
-test('strict token generation rejects invalid shared includes and non-primitive mixin references', t => {
+test('strict token generation rejects invalid shared includes, wrong inclusion contexts and component hooks in shared mixins', t => {
     const f = fixture(t);
     const module = 'packages/core/theme/_popup.scss';
     f.write(module, '@mixin used { color: var(--color-a); }');
@@ -202,7 +205,15 @@ test('strict token generation rejects invalid shared includes and non-primitive 
     assert.match(validateTokenSources(f.dir, css).errors.join('\n'), /unsupported shared style include/);
     f.write(style, source);
     f.write(module, '@mixin used { color: var(--eui-role, var(--color-a)); }');
-    assert.match(validateTokenSources(f.dir, css).errors.join('\n'), /shared mixins require primitive references/);
+    assert.deepEqual(validateTokenSources(f.dir, css).errors, []);
+    f.write(style, source.replace('a { @include popup.used; }', 'a { @include scheme.dark { @include popup.used; } }'));
+    assert.match(validateTokenSources(f.dir, css).errors.join('\n'), /expected dark fallback --color-b/);
+    f.write(module, '@mixin used { color: var(--eui-role, var(--color-b)); }');
+    assert.deepEqual(validateTokenSources(f.dir, css).errors, []);
+    f.write(style, source);
+    assert.match(validateTokenSources(f.dir, css).errors.join('\n'), /expected light fallback --color-a/);
+    f.write(module, '@mixin used { color: var(--eui-demo-color, var(--eui-role, var(--color-a))); }');
+    assert.match(validateTokenSources(f.dir, css).errors.join('\n'), /shared mixins require primitive or semantic references/);
     f.write(module, '@mixin used { color: var(--missing); }');
     assert.match(validateTokenSources(f.dir, css).errors.join('\n'), /missingRequired/);
 });

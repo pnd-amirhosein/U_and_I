@@ -1,6 +1,6 @@
 # Typography and font configuration (EUI-4.08)
 
-The existing 25 typography primitives are unchanged: one font family stack, twelve size tokens and twelve weight tokens. The existing Hubot Sans / Yekan Bakh stack remains the default. The runtime defaults are generated from `tokens.scss` by `generate-theme-token-names.mjs`, rather than maintaining an independent scale.
+The original 25 typography primitives are unchanged. EUI-5.05 adds three Button size-only primitives, bringing the inventory to one font family stack, fifteen size tokens and twelve weight tokens. The existing Hubot Sans / Yekan Bakh stack remains the default. The runtime defaults are generated from `tokens.scss` by `generate-theme-token-names.mjs`, rather than maintaining an independent scale.
 
 ## Runtime configuration
 
@@ -20,7 +20,7 @@ theme.apply({
 theme.setScheme('dark');
 ```
 
-`createTypographyTheme()` returns a fresh `ThemeOverrides` map, not a controller. It does not read DOM globals, load fonts or change document direction. Omitted options produce no override for that category. `scale` accepts finite values from 0.75 to 1.5 and multiplies each canonical pixel size (rounded to two decimal places). `weightOffset` accepts integers from -200 to 200 and shifts each canonical weight, clamped to 100–900. A neutral scale of 1 or offset of 0 explicitly returns the canonical sizes or weights; `{}` returns no overrides. The bounds are design safeguards, not guarantees of layout or accessibility. Raw token overrides remain possible.
+`createTypographyTheme()` returns a fresh `ThemeOverrides` map, not a controller. It does not read DOM globals, load fonts or change document direction. Omitted options produce no override for that category. `scale` accepts finite values from 0.75 to 1.5 and multiplies each canonical size (pixel values rounded to two decimal places, rem values to six decimal places). `weightOffset` accepts integers from -200 to 200 and shifts each canonical weight, clamped to 100–900. A neutral scale of 1 or offset of 0 explicitly returns the canonical sizes or weights; `{}` returns no overrides. The bounds are design safeguards, not guarantees of layout or accessibility. Raw token overrides remain possible.
 
 The family option is a nonempty CSS family stack; the pure helper rejects control characters and declaration delimiters, but cannot fully validate CSS or font availability without a browser. Use valid CSS, and load custom faces in the application. The showcase additionally uses `CSS.supports('font-family', value)`. Retain suitable fallback fonts for the scripts your application displays.
 
@@ -38,10 +38,13 @@ The family option is a nonempty CSS family stack; the pure helper rejects contro
 | form | 16px | 400 |
 | caption | 12px | 400 |
 | button | 14px | 600 |
+| buttonSm | 0.6rem | inherits button weight |
+| buttonMd | 0.875rem | inherits button weight |
+| buttonLg | 1.1rem | inherits button weight |
 | smallButton | 12px | 300 |
 | nav | 14px | 500 |
 
-Use the existing `--font-<role>-fontSize` and `--font-<role>-fontWeight` names for individual overrides. This is a role scale, not a root font-size change; spacing/radii in rem and CSS that does not consume typography tokens are unchanged. Some roles are available for consumer use but not currently referenced by the core.
+Use the existing `--font-<role>-fontSize` and `--font-<role>-fontWeight` names for individual overrides. This is a role scale, not a root font-size change; spacing/radii in rem and CSS that does not consume typography tokens are unchanged. Explicit native/custom Button sizes use the three new size tokens and retain their relative root-size behavior. Some roles are available for consumer use but not currently referenced by the core.
 
 ## Scope and ownership
 
@@ -53,7 +56,7 @@ Day and Week Calendar views observe the first hour label and, in Day view, the m
 
 ## Showcases
 
-Each playground accepts a family stack (blank restores default family), size percentage (75–150), and weight offset (-200–200). Applying replaces only typography overrides, keeping colors, radii, scheme, and other tokens. Reset typography removes the 25 typography keys from the playground map; presets/brand generation still replace the entire map as before. Form fields are draft settings, not live computed-value inspectors; the applied override list is authoritative. All 25 typography names are available in the manual token editor, with an English and Persian preview. Changing typography does not change the document direction. Use `lang` and `dir` appropriately in application markup.
+Each playground accepts a family stack (blank restores default family), size percentage (75–150), and weight offset (-200–200). Applying replaces only typography overrides, keeping colors, radii, scheme, and other tokens. Reset typography removes the 28 typography keys from the playground map; presets/brand generation still replace the entire map as before. Form fields are draft settings, not live computed-value inspectors; the applied override list is authoritative. All 28 typography names are available in the manual token editor, with an English and Persian preview. Changing typography does not change the document direction. Use `lang` and `dir` appropriately in application markup.
 
 ## Font distribution and limitations
 

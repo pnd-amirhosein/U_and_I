@@ -127,6 +127,86 @@
     "component": "button",
     "fallback": "--eui-action-warning-hover"
   },
+  "--eui-card-background": {
+    "component": "card",
+    "fallback": "--eui-surface-accent"
+  },
+  "--eui-card-radius": {
+    "component": "card",
+    "fallback": "--radius-lg"
+  },
+  "--eui-card-text": {
+    "component": "card",
+    "fallback": "--eui-text"
+  },
+  "--eui-checkbox-border": {
+    "component": "checkbox",
+    "fallback": "--eui-border"
+  },
+  "--eui-checkbox-focus-color": {
+    "component": "checkbox",
+    "fallback": "--eui-focus-border"
+  },
+  "--eui-checkbox-radius": {
+    "component": "checkbox",
+    "fallback": "--radius-md"
+  },
+  "--eui-checkbox-selected-color": {
+    "component": "checkbox",
+    "fallback": "--eui-selection-accent"
+  },
+  "--eui-chips-chip-background": {
+    "component": "chips",
+    "fallback": "--eui-selection-surface"
+  },
+  "--eui-chips-chip-text": {
+    "component": "chips",
+    "fallback": "--eui-selection-text"
+  },
+  "--eui-chips-counter-background": {
+    "component": "chips",
+    "fallback": "--eui-status-primary-surface"
+  },
+  "--eui-chips-counter-text": {
+    "component": "chips",
+    "fallback": "--eui-status-primary-text"
+  },
+  "--eui-chips-radius": {
+    "component": "chips",
+    "fallback": "--radius-md"
+  },
+  "--eui-color-picker-border": {
+    "component": "color-picker",
+    "fallback": "--eui-border"
+  },
+  "--eui-color-picker-popup-background": {
+    "component": "color-picker",
+    "fallback": "--eui-surface"
+  },
+  "--eui-color-picker-popup-radius": {
+    "component": "color-picker",
+    "fallback": "--radius-lg"
+  },
+  "--eui-color-picker-popup-text": {
+    "component": "color-picker",
+    "fallback": "--eui-text"
+  },
+  "--eui-datepicker-popup-background": {
+    "component": "datepicker",
+    "fallback": "--eui-surface"
+  },
+  "--eui-datepicker-popup-border": {
+    "component": "datepicker",
+    "fallback": "--eui-popup-border"
+  },
+  "--eui-datepicker-popup-radius": {
+    "component": "datepicker",
+    "fallback": "--radius-lg"
+  },
+  "--eui-datepicker-popup-text": {
+    "component": "datepicker",
+    "fallback": "--eui-text"
+  },
   "--eui-dialogue-border": {
     "component": "dialogue",
     "fallback": "--eui-border"
@@ -134,6 +214,42 @@
   "--eui-dialogue-radius": {
     "component": "dialogue",
     "fallback": "--radius-lg"
+  },
+  "--eui-empty-state-gap": {
+    "component": "empty-state",
+    "fallback": "--space-3xl"
+  },
+  "--eui-feed-description-text": {
+    "component": "feed",
+    "fallback": "--eui-text-muted"
+  },
+  "--eui-feed-marker-background": {
+    "component": "feed",
+    "fallback": "--eui-surface-muted"
+  },
+  "--eui-input-border": {
+    "component": "input",
+    "fallback": "--eui-border"
+  },
+  "--eui-input-focus-border": {
+    "component": "input",
+    "fallback": "--eui-focus-border"
+  },
+  "--eui-input-invalid-color": {
+    "component": "input",
+    "fallback": "--eui-field-invalid"
+  },
+  "--eui-input-radius": {
+    "component": "input",
+    "fallback": "--radius-lg"
+  },
+  "--eui-input-text": {
+    "component": "input",
+    "fallback": "--eui-text-secondary"
+  },
+  "--eui-input-valid-color": {
+    "component": "input",
+    "fallback": "--eui-field-valid"
   },
   "--eui-knob-fill": {
     "component": "knob",
@@ -147,6 +263,22 @@
     "component": "knob",
     "fallback": "--eui-text-accent"
   },
+  "--eui-paginator-active-color": {
+    "component": "paginator",
+    "fallback": "--eui-action-primary"
+  },
+  "--eui-paginator-border": {
+    "component": "paginator",
+    "fallback": "--eui-border"
+  },
+  "--eui-paginator-hover-background": {
+    "component": "paginator",
+    "fallback": "--eui-selection-accent"
+  },
+  "--eui-paginator-radius": {
+    "component": "paginator",
+    "fallback": "--radius-lg"
+  },
   "--eui-progressbar-fill": {
     "component": "progress-bar",
     "fallback": "--eui-track-fill"
@@ -158,6 +290,18 @@
   "--eui-progressbar-track": {
     "component": "progress-bar",
     "fallback": "--eui-track"
+  },
+  "--eui-radio-group-border": {
+    "component": "radio-group",
+    "fallback": "--eui-border"
+  },
+  "--eui-radio-group-radius": {
+    "component": "radio-group",
+    "fallback": "--radius-lg"
+  },
+  "--eui-radio-group-selected-color": {
+    "component": "radio-group",
+    "fallback": "--eui-selection-accent"
   },
   "--eui-side-nav-background": {
     "component": "side-nav",
@@ -239,6 +383,18 @@
     "component": "stat",
     "fallback": "--eui-text-accent"
   },
+  "--eui-stepper-done-color": {
+    "component": "stepper",
+    "fallback": "--eui-selection-accent"
+  },
+  "--eui-stepper-progress-color": {
+    "component": "stepper",
+    "fallback": "--eui-action-primary"
+  },
+  "--eui-stepper-radius": {
+    "component": "stepper",
+    "fallback": "--radius-lg"
+  },
   "--eui-tab-border": {
     "component": "tab",
     "fallback": "--eui-border"
@@ -266,5 +422,49 @@
   "--eui-tab-selected-text": {
     "component": "tab",
     "fallback": "--eui-selection-text"
+  },
+  "--eui-textarea-border": {
+    "component": "textarea",
+    "fallback": "--color-neutral-500"
+  },
+  "--eui-textarea-focus-border": {
+    "component": "textarea",
+    "fallback": "--eui-focus-border"
+  },
+  "--eui-textarea-invalid-color": {
+    "component": "textarea",
+    "fallback": "--eui-field-invalid"
+  },
+  "--eui-textarea-radius": {
+    "component": "textarea",
+    "fallback": "--radius-lg"
+  },
+  "--eui-textarea-text": {
+    "component": "textarea",
+    "fallback": "--eui-text-secondary"
+  },
+  "--eui-textarea-valid-color": {
+    "component": "textarea",
+    "fallback": "--eui-field-valid"
+  },
+  "--eui-toggle-active-color": {
+    "component": "toggle",
+    "fallback": "--eui-action-primary"
+  },
+  "--eui-toggle-radius": {
+    "component": "toggle",
+    "fallback": "--radius-full"
+  },
+  "--eui-tree-muted-text": {
+    "component": "tree",
+    "fallback": "--eui-text-muted"
+  },
+  "--eui-tree-radius": {
+    "component": "tree",
+    "fallback": "--radius-md"
+  },
+  "--eui-tree-text": {
+    "component": "tree",
+    "fallback": "--eui-text-secondary"
   }
 }

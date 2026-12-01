@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import postcss from 'postcss';
-import { expandSharedStyles, scanTokenSource, withoutComments } from '../audit-tokens.mjs';
+import { expandSharedStyles, scanTokenSource, withoutComments, readSemanticTokens } from '../audit-tokens.mjs';
 import { root } from './helpers/component-source.mjs';
 
 const components = ['autocomplete', 'dropdown', 'chips', 'input', 'textarea'];
@@ -48,7 +48,7 @@ test('shared foundations emit declarations only and keep all selector and scheme
         for (const mixin of source.nodes) {
             assert.equal(mixin.name, 'mixin');
             assert.ok(mixin.nodes.every(n => n.type === 'decl' && !n.important));
-            assert.ok(scanTokenSource(mixin.toString()).references.every(r => !r.name.startsWith('--eui-')));
+            assert.ok(scanTokenSource(mixin.toString()).references.every(r => !r.name.startsWith('--eui-') || Object.hasOwn(readSemanticTokens(root), r.name)));
         }
     }
     for (const name of components) {

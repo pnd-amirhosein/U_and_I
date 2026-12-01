@@ -2,21 +2,21 @@
 
 :where(eui-paginator) > .pg {
     display: flex;
-    border-radius: var(--radius-lg);
+    border-radius: var(--eui-paginator-radius, var(--radius-lg));
     gap: var(--space-md);
-    border: 1px solid var(--color-neutral-200);
+    border: 1px solid var(--eui-paginator-border, var(--eui-border, var(--color-neutral-200)));
 
     & * {
         transition-duration: 100ms !important;
     }
 
     @include scheme.dark {
-        border: 1px solid var(--color-neutral-500);
+        border: 1px solid var(--eui-paginator-border, var(--eui-border, var(--color-neutral-500)));
     }
 
     // Locked paginators and boundary arrows must not enter the interactive hover state.
     &:where(:not(.pg--disabled, :disabled, [data-eui-readonly="true"])) .item:not(.separator, .disable):hover {
-        background-color: var(--color-secondary-300);
+        background-color: var(--eui-paginator-hover-background, var(--eui-selection-accent, var(--color-secondary-300)));
         cursor: pointer;
     }
 
@@ -41,10 +41,10 @@
         transform: scalePx(2);
 
         &.active {
-            color: var(--color-primary-300);
+            color: var(--eui-paginator-active-color, var(--eui-action-primary, var(--color-primary-300)));
 
             &::after {
-                border-color: var(--color-primary-300);
+                border-color: var(--eui-paginator-active-color, var(--eui-action-primary, var(--color-primary-300)));
             }
         }
 
@@ -53,16 +53,16 @@
             outline: none;
 
             &::after {
-                border-color: var(--color-primary-300);
+                border-color: var(--eui-paginator-active-color, var(--eui-action-primary, var(--color-primary-300)));
             }
         }
 
         &:active {
             outline: none;
-            color: var(--color-primary-300);
+            color: var(--eui-paginator-active-color, var(--eui-action-primary, var(--color-primary-300)));
 
             &::after {
-                border-color: var(--color-primary-300);
+                border-color: var(--eui-paginator-active-color, var(--eui-action-primary, var(--color-primary-300)));
             }
         }
 
@@ -91,19 +91,19 @@
 
         &.previous-button {
             border-radius: var(--radius-md) 0 0 var(--radius-md);
-            border-right: 1px solid var(--color-neutral-200);
+            border-right: 1px solid var(--eui-paginator-border, var(--eui-border, var(--color-neutral-200)));
 
             &::after {
                 border-radius: var(--radius-md) 0 0 var(--radius-md);
             }
 
             @include scheme.dark {
-                border-right: 1px solid var(--color-neutral-500);
+                border-right: 1px solid var(--eui-paginator-border, var(--eui-border, var(--color-neutral-500)));
             }
         }
 
         &.next-button {
-            border-left: 1px solid var(--color-neutral-200);
+            border-left: 1px solid var(--eui-paginator-border, var(--eui-border, var(--color-neutral-200)));
             border-radius: 0 var(--radius-md) var(--radius-md) 0;
 
             &::after {
@@ -111,7 +111,7 @@
             }
 
             @include scheme.dark {
-                border-left: 1px solid var(--color-neutral-500);
+                border-left: 1px solid var(--eui-paginator-border, var(--eui-border, var(--color-neutral-500)));
             }
         }
 

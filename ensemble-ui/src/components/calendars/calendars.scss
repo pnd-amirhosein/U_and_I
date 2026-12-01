@@ -12,11 +12,11 @@
     font-size: var(--font-form-fontSize);
     font-weight: var(--font-form-fontWeight);
     background-color: var(--color-neutral-50);
-    border: 1px solid var(--color-neutral-200);
+    border: 1px solid var(--eui-border, var(--color-neutral-200));
     border-radius: var(--radius-lg);
 
     @include scheme.dark {
-        border: 1px solid var(--color-neutral-500);
+        border: 1px solid var(--eui-border, var(--color-neutral-500));
         background-color: var(--color-neutral-700);
     }
 
@@ -25,11 +25,11 @@
         grid-template-columns: repeat(7, 1fr);
         justify-items: center;
         gap: var(--space-2xl);
-        border-bottom: 1px solid var(--color-neutral-200);
+        border-bottom: 1px solid var(--eui-border, var(--color-neutral-200));
         padding: var(--space-2xl) var(--space-3xl);
 
         @include scheme.dark {
-            border-bottom: 1px solid var(--color-neutral-500);
+            border-bottom: 1px solid var(--eui-border, var(--color-neutral-500));
         }
 
 
@@ -110,11 +110,11 @@
     flex-direction: column;
     font-size: var(--font-form-fontSize);
     font-weight: var(--font-form-fontWeight);
-    background-color: var(--color-neutral-50);
+    background-color: var(--eui-surface, var(--color-neutral-50));
     border-radius: var(--radius-lg);
 
     @include scheme.dark {
-        background-color: var(--color-neutral-900);
+        background-color: var(--eui-surface, var(--color-neutral-900));
     }
 
     .months-grid {
@@ -186,11 +186,11 @@
     flex-direction: column;
     font-size: var(--font-form-fontSize);
     font-weight: var(--font-form-fontWeight);
-    background-color: var(--color-neutral-50);
+    background-color: var(--eui-surface, var(--color-neutral-50));
     border-radius: var(--radius-lg);
 
     @include scheme.dark {
-        background-color: var(--color-neutral-900);
+        background-color: var(--eui-surface, var(--color-neutral-900));
     }
 
     .decade-grid {
@@ -265,11 +265,11 @@
     padding: var(--space-3xl);
 
     background-color: var(--color-neutral-100);
-    border: 1px solid var(--color-neutral-200);
+    border: 1px solid var(--eui-border, var(--color-neutral-200));
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 
     @include scheme.dark {
-        border: 1px solid var(--color-neutral-500);
+        border: 1px solid var(--eui-border, var(--color-neutral-500));
         background-color: var(--color-neutral-900);
     }
 
@@ -304,13 +304,13 @@ eui-month-view {
     flex-direction: column;
     font-size: var(--font-form-fontSize);
     font-weight: var(--font-form-fontWeight);
-    background-color: var(--color-neutral-50);
-    border: 1px solid var(--color-neutral-200);
+    background-color: var(--eui-surface, var(--color-neutral-50));
+    border: 1px solid var(--eui-border, var(--color-neutral-200));
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 
     @include scheme.dark {
-        border: 1px solid var(--color-neutral-500);
-        background-color: var(--color-neutral-900);
+        border: 1px solid var(--eui-border, var(--color-neutral-500));
+        background-color: var(--eui-surface, var(--color-neutral-900));
     }
 
     .weekdays {
@@ -318,11 +318,11 @@ eui-month-view {
         grid-template-columns: repeat(7, 1fr);
         justify-items: center;
         gap: var(--space-2xl);
-        border-bottom: 1px solid var(--color-neutral-200);
+        border-bottom: 1px solid var(--eui-border, var(--color-neutral-200));
         padding: var(--space-2xl) var(--space-3xl);
 
         @include scheme.dark {
-            border-bottom: 1px solid var(--color-neutral-500);
+            border-bottom: 1px solid var(--eui-border, var(--color-neutral-500));
         }
 
 
@@ -348,15 +348,15 @@ eui-month-view {
             line-height: 1.5;
             height: calc(1.5em * 4);
             border-radius: 0 !important;
-            border-right: 1px solid var(--color-neutral-200);
-            border-bottom: 1px solid var(--color-neutral-200);
+            border-right: 1px solid var(--eui-border, var(--color-neutral-200));
+            border-bottom: 1px solid var(--eui-border, var(--color-neutral-200));
             display: flex;
             flex-direction: column;
             overflow: hidden;
 
             @include scheme.dark {
-                border-right: 1px solid var(--color-neutral-500);
-                border-bottom: 1px solid var(--color-neutral-500);
+                border-right: 1px solid var(--eui-border, var(--color-neutral-500));
+                border-bottom: 1px solid var(--eui-border, var(--color-neutral-500));
             }
 
             &:nth-child(7n) {
@@ -451,13 +451,13 @@ eui-week-view {
     flex-direction: column;
     font-size: var(--font-form-fontSize);
     font-weight: var(--font-form-fontWeight);
-    background-color: var(--color-neutral-50);
-    border: 1px solid var(--color-neutral-200);
+    background-color: var(--eui-surface, var(--color-neutral-50));
+    border: 1px solid var(--eui-border, var(--color-neutral-200));
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 
     @include scheme.dark {
-        border: 1px solid var(--color-neutral-500);
-        background-color: var(--color-neutral-900);
+        border: 1px solid var(--eui-border, var(--color-neutral-500));
+        background-color: var(--eui-surface, var(--color-neutral-900));
     }
 
     .days-grid {
@@ -753,14 +753,14 @@ eui-day-view {
     flex-direction: row;
     font-size: var(--font-form-fontSize);
     font-weight: var(--font-form-fontWeight);
-    background-color: var(--color-neutral-50);
-    border: 1px solid var(--color-neutral-200);
+    background-color: var(--eui-surface, var(--color-neutral-50));
+    border: 1px solid var(--eui-border, var(--color-neutral-200));
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
     gap: var(--space-lg);
 
     @include scheme.dark {
-        border: 1px solid var(--color-neutral-500);
-        background-color: var(--color-neutral-900);
+        border: 1px solid var(--eui-border, var(--color-neutral-500));
+        background-color: var(--eui-surface, var(--color-neutral-900));
     }
 
     .month-card-container {
@@ -1074,11 +1074,11 @@ eui-calendar-header {
         padding: var(--space-3xl);
 
         background-color: var(--color-neutral-100);
-        border: 1px solid var(--color-neutral-200);
+        border: 1px solid var(--eui-border, var(--color-neutral-200));
         border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 
         @include scheme.dark {
-            border: 1px solid var(--color-neutral-500);
+            border: 1px solid var(--eui-border, var(--color-neutral-500));
             background-color: var(--color-neutral-700);
         }
 
@@ -1114,10 +1114,10 @@ eui-calendar-navigator {
 :where(eui-calendar-navigator) > .eui--calendar-navigator {
     display: flex;
     border-radius: var(--radius-lg);
-    border: 1px solid var(--color-neutral-200);
+    border: 1px solid var(--eui-border, var(--color-neutral-200));
 
     @include scheme.dark {
-        border: 1px solid var(--color-neutral-500);
+        border: 1px solid var(--eui-border, var(--color-neutral-500));
     }
 
     &>* {
@@ -1126,13 +1126,13 @@ eui-calendar-navigator {
 
     .current-value {
         flex-grow: 1;
-        border: 1px solid var(--color-neutral-200);
+        border: 1px solid var(--eui-border, var(--color-neutral-200));
         display: flex;
         align-items: center;
         justify-content: center;
 
         @include scheme.dark {
-            border: 1px solid var(--color-neutral-500);
+            border: 1px solid var(--eui-border, var(--color-neutral-500));
         }
 
         border-top: unset;

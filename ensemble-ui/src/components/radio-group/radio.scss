@@ -2,7 +2,7 @@
 
 :where(eui-radio-group) > .rdo--group {
     display: flex;
-    border-radius: var(--radius-lg);
+    border-radius: var(--eui-radio-group-radius, var(--radius-lg));
 
     &.rdo--horizontal {
         flex-direction: row;
@@ -26,21 +26,21 @@
         }
 
         eui-radio:last-of-type .rdo {
-            border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+            border-radius: 0 var(--eui-radio-group-radius, var(--radius-lg)) var(--radius-lg) 0;
         }
 
         eui-radio:first-of-type .rdo {
-            border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+            border-radius: var(--eui-radio-group-radius, var(--radius-lg)) 0 0 var(--radius-lg);
         }
     }
 
     &.rdo--stacked.rdo--vertical {
         eui-radio:last-of-type .rdo {
-            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            border-radius: 0 0 var(--eui-radio-group-radius, var(--radius-lg)) var(--radius-lg);
         }
         
         eui-radio:first-of-type .rdo {
-            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            border-radius: var(--eui-radio-group-radius, var(--radius-lg)) var(--radius-lg) 0 0;
         }
     }
 
@@ -48,30 +48,30 @@
         gap: var(--space-lg);
 
         .rdo {
-            border-radius: var(--radius-lg);
+            border-radius: var(--eui-radio-group-radius, var(--radius-lg));
         }
     }
 
     .rdo {
         flex-grow: 1;
-        border: 1px solid var(--color-neutral-200);
+        border: 1px solid var(--eui-radio-group-border, var(--eui-border, var(--color-neutral-200)));
 
         @include scheme.dark {
-            border: 1px solid var(--color-neutral-500);
+            border: 1px solid var(--eui-radio-group-border, var(--eui-border, var(--color-neutral-500)));
         }
 
         &:hover {
             border: 1px solid var(--color-neutral-300);
-            background-color: var(--color-neutral-100);
+            background-color: var(--eui-surface-hover-strong, var(--color-neutral-100));
 
             @include scheme.dark {
                 border: 1px solid var(--color-neutral-400);
-                background-color: var(--color-neutral-700);
+                background-color: var(--eui-surface-hover-strong, var(--color-neutral-700));
             }
         }
 
         &.rdo--selected {
-            border: 1px solid var(--color-secondary-300);
+            border: 1px solid var(--eui-radio-group-selected-color, var(--eui-selection-accent, var(--color-secondary-300)));
         }
 
         label {
@@ -89,7 +89,7 @@
         }
 
         .icon {
-            color: var(--color-secondary-300);
+            color: var(--eui-radio-group-selected-color, var(--eui-selection-accent, var(--color-secondary-300)));
         }
 
         &:not(.rdo--selected) {

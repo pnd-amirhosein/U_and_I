@@ -2,7 +2,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--space-3xl);
+    gap: var(--eui-empty-state-gap, var(--space-3xl));
 
     .icon {
         width: fit-content;

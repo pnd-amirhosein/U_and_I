@@ -25,11 +25,11 @@ The 91 primitive definitions, 40 semantic roles, 67 component hooks and one exte
 | Check | Policy |
 | --- | --- |
 | Primitive source | Reject malformed leaf values, empty groups, cycles, duplicate flattened names and invalid keys; preserve the case and insertion order of existing names. |
-| Generated primitive CSS | Only literal custom-property declarations in `:root`; no duplicate names, `var()` dependencies or `!important`. Typography sizes must be positive px values and weights integer 100–900. |
+| Generated primitive CSS | Only literal custom-property declarations in `:root`; no duplicate names, `var()` dependencies or `!important`. Typography sizes must be positive px values, except the three rem-based Button size primitives added in EUI-5.05; weights are integers 100–900. |
 | Registry structure | Both JSON registries must exist and be nonempty; reject duplicate JSON keys (including escaped equivalents), malformed entries, invalid names and collisions across layers. |
 | Fallback graph | Semantic roles point to primitives. Component roles point to primitives or semantic roles, not other component roles. Owner names and references must match. |
 | Reference integrity | Reject missing required names, undeclared external fallback hooks and unregistered `--eui-*` roles. The explicit `--icon-color` hook requires a fallback. |
-| Scheme correctness | Verify the actual light/dark fallback of every literal semantic reference in supported stylesheet declarations using the existing PostCSS parser. |
+| Scheme correctness | Verify the actual light/dark fallback of every literal semantic reference in supported stylesheet declarations using the existing PostCSS parser. As of EUI-5.05, shared semantic roles are verified after explicit declaration-mixin expansion in each consumer context. |
 | CSS ownership | Registered semantic and component hooks remain unset by library defaults; no unconditional aliases may mask local overrides. |
 | Typography | Detect the known font-size-as-font-family mistake. |
 | Generated output drift | Compare freshly rendered primitive CSS and runtime names/typography defaults with both checked-in files. |

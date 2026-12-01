@@ -5,11 +5,11 @@
     display: inline-flex;
     padding: var(--space-sm);
     gap: var(--space-sm);
-    border-radius: var(--radius-full);
-    background: var(--color-primary-300);
+    border-radius: var(--eui-toggle-radius, var(--radius-full));
+    background: var(--eui-toggle-active-color, var(--eui-action-primary, var(--color-primary-300)));
 
     @include scheme.dark {
-        background-color: var(--color-primary-300);
+        background-color: var(--eui-toggle-active-color, var(--eui-action-primary, var(--color-primary-300)));
     }
 
     .island {
@@ -50,7 +50,7 @@
         }
 
         &.selected {
-            color: var(--color-primary-300);
+            color: var(--eui-toggle-active-color, var(--eui-action-primary, var(--color-primary-300)));
         }
 
     }

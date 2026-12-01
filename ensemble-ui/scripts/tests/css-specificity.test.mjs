@@ -35,7 +35,7 @@ test('Stepper artwork uses a zero-specificity inner path and locked cursors foll
     const path = file('stepper');
     const artwork = find(path, 'eui-stepper .stp .step .top :where(.checkbox-icon eui-icon) svg');
     assert.equal(artwork.length, 1);
-    assert.equal(declaration(artwork[0], 'fill').value, 'var(--color-secondary-300)');
+    assert.equal(declaration(artwork[0], 'fill').value, 'var(--eui-stepper-done-color, var(--eui-selection-accent, var(--color-secondary-300)))');
     const hover = find(path, '&:hover')[0];
     assert.equal(hover.parent.selector, 'eui-stepper .stp .step .bottom');
     assert.equal(declaration(hover, 'cursor').value, 'pointer');
@@ -70,7 +70,7 @@ test('Paginator hover excludes locked roots, separators and disabled arrows with
     const path = file('paginator');
     const interactive = find(path, '&:where(:not(.pg--disabled, :disabled, [data-eui-readonly="true"])) .item:not(.separator, .disable):hover')[0];
     assert.equal(interactive.parent.selector, ':where(eui-paginator) > .pg');
-    assert.equal(declaration(interactive, 'background-color').value, 'var(--color-secondary-300)');
+    assert.equal(declaration(interactive, 'background-color').value, 'var(--eui-paginator-hover-background, var(--eui-selection-accent, var(--color-secondary-300)))');
     const boundary = find(path, '&:hover').find(rule => rule.parent.selector === '&.disable');
     for (const prop of ['cursor', 'background-color']) assert.ok(!declaration(boundary, prop).important);
     const locked = find(path, '.item').find(rule => rule.parent.selector?.includes('&.pg--disabled'));

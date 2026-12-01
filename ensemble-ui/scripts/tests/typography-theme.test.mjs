@@ -9,22 +9,25 @@ const { createTypographyTheme } = evaluateSource(join(root, 'packages/core/theme
     assert.equal(id, './tokenNames.js'); return { typographyDefaults: defaults };
 });
 
-test('generated typography defaults match all 25 existing primitive declarations', () => {
+test('generated typography defaults match all 28 primitive declarations', () => {
     const expected = Object.fromEntries(auditTokens(root).definitions.filter(t => t.name.startsWith('--font-')).map(t => [t.name, t.value]));
-    assert.equal(Object.keys(defaults).length, 25);
+    assert.equal(Object.keys(defaults).length, 28);
     assert.deepEqual(defaults, expected);
     assert.deepEqual(createTypographyTheme({ fontFamily: defaults['--font-all-fontFamily'], scale: 1, weightOffset: 0 }), defaults);
 });
 
-test('typography generation scales all twelve roles and preserves unrelated token families', () => {
+test('typography generation scales all fifteen sizes and twelve weights and preserves unrelated token families', () => {
     const result = createTypographyTheme({ scale: 1.25, weightOffset: 100 });
-    assert.equal(Object.keys(result).length, 24);
+    assert.equal(Object.keys(result).length, 27);
     assert.equal(result['--font-form-fontSize'], '20px');
     assert.equal(result['--font-caption-fontSize'], '15px');
     assert.equal(result['--font-button-fontWeight'], '700');
     for (const [name, value] of Object.entries(result)) {
         assert.ok(Object.hasOwn(defaults, name));
-        if (name.endsWith('fontSize')) assert.equal(parseFloat(value), parseFloat(defaults[name]) * 1.25);
+        if (name.endsWith('fontSize')) {
+            assert.ok(Math.abs(parseFloat(value) - parseFloat(defaults[name]) * 1.25) < 1e-9, name);
+            assert.equal(value.endsWith('rem'), defaults[name].endsWith('rem'), name);
+        }
         else assert.equal(Number(value), Number(defaults[name]) + 100);
     }
 });
