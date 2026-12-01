@@ -81,3 +81,7 @@ Run `npm run audit:tokens` (or `node scripts/audit-tokens.mjs` for JSON without 
 ## Component token registry
 
 `packages/core/tokens/component.json` defines component owner directories and fallback targets. `audit:tokens` reports `componentDefinitions`, `componentReferences`, `componentMismatches`, `componentMissingFallbacks` and `componentNameCollisions`. These checks are static; the existing semantic scheme tests still verify the inner color fallback. Component metadata values preserve the complete light fallback expression; the manifest shape is unchanged. See `docs/COMPONENT-TOKENS.md`.
+
+## Runtime theme build
+
+`npm run build:theme` compiles the independent ESM entry into `dist/theme`, including declaration files and module-format descriptor. The core build invokes it after Stencil. `npm run tokens` regenerates `packages/core/theme/tokenNames.ts` through `generate-theme-token-names.mjs` after the primitive stylesheet. The runtime regression suite verifies that the generated name list matches all canonical registries. `verify:package` imports the theme entry without DOM globals and checks supporting files; `pack:check` includes them. See `docs/RUNTIME-THEMES.md`.

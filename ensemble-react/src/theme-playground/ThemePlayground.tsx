@@ -1,0 +1,84 @@
+import { useEffect, useRef, useState } from 'react'
+import { EuiButton, EuiProgressbar } from 'ensemble-ui/react'
+import {
+  createThemePlayground, defaultToken, initialState, overrideValue,
+  themePresets, tokenHint, tokenOptions,
+} from './theme-playground'
+import './theme-playground.css'
+
+export default function ThemePlayground() {
+  const playground = useRef<ReturnType<typeof createThemePlayground> | null>(null)
+  const [state, setState] = useState(initialState)
+  const [token, setToken] = useState<string>(defaultToken)
+  const [draft, setDraft] = useState('')
+
+  useEffect(() => {
+    const instance = createThemePlayground(document.documentElement)
+    playground.current = instance
+    return () => {
+      instance.dispose()
+      playground.current = null
+    }
+  }, [])
+
+  function update(next: typeof initialState | undefined) {
+    if (!next) return
+    setState(next)
+    if (!next.error) setDraft(overrideValue(next, token))
+  }
+
+  const entries = Object.entries(state.overrides)
+  return (
+    <aside className="theme-playground" aria-labelledby="theme-playground-title">
+      <div className="playground-group">
+        <p className="playground-kicker">Runtime tokens · v0.0.30</p>
+        <h2 id="theme-playground-title">Theme playground</h2>
+        <p className="playground-note">Changes apply to the entire showcase and remain active when you navigate.</p>
+      </div>
+      <div className="playground-group">
+        <span className="playground-heading">Presets</span>
+        <div className="playground-presets">
+          {themePresets.map(preset => (
+            <button className="playground-control" type="button" key={preset.name} aria-pressed={state.preset === preset.name}
+              onClick={() => update(playground.current?.selectPreset(preset.name))}>{preset.name}</button>
+          ))}
+        </div>
+        <p className="playground-note">Selecting a preset replaces the current overrides.</p>
+      </div>
+      <form className="playground-group" onSubmit={event => { event.preventDefault(); update(playground.current?.setOverride(token, draft)) }}>
+        <span className="playground-heading">Token override</span>
+        <div className="playground-fields">
+          <label htmlFor="playground-token">Token</label>
+          <select className="playground-control" id="playground-token" value={token} onChange={event => {
+            setToken(event.target.value); setDraft(overrideValue(state, event.target.value))
+          }}>
+            {tokenOptions.map(option => <option key={option.name} value={option.name}>{option.layer} · {option.name}</option>)}
+          </select>
+          <label htmlFor="playground-value">CSS value</label>
+          <input className="playground-control" id="playground-value" value={draft} placeholder={tokenHint(token)} onChange={event => setDraft(event.target.value)} />
+        </div>
+        <div className="playground-actions">
+          <button type="submit" className="playground-control playground-apply">Apply override</button>
+          <button className="playground-control" type="button" onClick={() => update(playground.current?.reset())}>Reset all</button>
+        </div>
+        <p className="playground-note">Blank removes the token override. Component → semantic → primitive.</p>
+        <p className={`playground-status${state.error ? ' is-error' : ''}`} role="status">{state.message}</p>
+      </form>
+      <div className="playground-group">
+        <span className="playground-heading">Applied overrides ({entries.length})</span>
+        {entries.length ? <ul className="playground-overrides">
+          {entries.map(([name, value]) => <li key={name}>
+            <div><code>{name}</code><code>{value}</code></div>
+            <button className="playground-control" type="button" aria-label={`Remove ${name}`} onClick={() => update(playground.current?.remove(name))}>Remove</button>
+          </li>)}
+        </ul> : <p className="playground-note">No overrides. Library defaults are in use.</p>}
+      </div>
+      <div className="playground-preview">
+        <span className="playground-heading">Live EUI preview</span>
+        <EuiButton variant="primary" size="md">Primary action</EuiButton>
+        <EuiProgressbar size="md" value={0.65} styleValue="width:100%;" />
+        <p className="playground-note">Light/dark appearance still follows your system preference.</p>
+      </div>
+    </aside>
+  )
+}

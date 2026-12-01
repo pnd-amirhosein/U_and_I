@@ -5,9 +5,11 @@ import { filter } from 'rxjs';
 import { FakeDataService } from './fake.api.service';
 import { HttpClient } from '@angular/common/http';
 
+import { ThemePlaygroundComponent } from './theme-playground/theme-playground.component';
+
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, ThemePlaygroundComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

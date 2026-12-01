@@ -1,0 +1,57 @@
+<aside class="theme-playground" aria-labelledby="theme-playground-title">
+  <div class="playground-group">
+    <p class="playground-kicker">Runtime tokens · v0.0.30</p>
+    <h2 id="theme-playground-title">Theme playground</h2>
+    <p class="playground-note">Changes apply to the entire showcase and remain active when you navigate.</p>
+  </div>
+  <div class="playground-group">
+    <span class="playground-heading">Presets</span>
+    <div class="playground-presets">
+      @for (preset of presets; track preset.name) {
+        <button class="playground-control" type="button" [attr.aria-pressed]="state.preset === preset.name"
+          (click)="selectPreset(preset.name)">{{ preset.name }}</button>
+      }
+    </div>
+    <p class="playground-note">Selecting a preset replaces the current overrides.</p>
+  </div>
+  <form class="playground-group" (submit)="applyOverride($event)">
+    <span class="playground-heading">Token override</span>
+    <div class="playground-fields">
+      <label for="playground-token">Token</label>
+      <select class="playground-control" id="playground-token" #tokenField [value]="token" (change)="changeToken(tokenField.value)">
+        @for (option of options; track option.name) {
+          <option [value]="option.name">{{ option.layer }} · {{ option.name }}</option>
+        }
+      </select>
+      <label for="playground-value">CSS value</label>
+      <input class="playground-control" id="playground-value" #valueField [value]="draft" [placeholder]="tokenHint(token)" (input)="draft = valueField.value" />
+    </div>
+    <div class="playground-actions">
+      <button type="submit" class="playground-control playground-apply">Apply override</button>
+      <button class="playground-control" type="button" (click)="reset()">Reset all</button>
+    </div>
+    <p class="playground-note">Blank removes the token override. Component → semantic → primitive.</p>
+    <p class="playground-status" [class.is-error]="state.error" role="status">{{ state.message }}</p>
+  </form>
+  <div class="playground-group">
+    <span class="playground-heading">Applied overrides ({{ entries.length }})</span>
+    @if (entries.length) {
+      <ul class="playground-overrides">
+        @for (entry of entries; track entry[0]) {
+          <li>
+            <div><code>{{ entry[0] }}</code><code>{{ entry[1] }}</code></div>
+            <button class="playground-control" type="button" [attr.aria-label]="'Remove ' + entry[0]" (click)="removeOverride(entry[0])">Remove</button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="playground-note">No overrides. Library defaults are in use.</p>
+    }
+  </div>
+  <div class="playground-preview">
+    <span class="playground-heading">Live EUI preview</span>
+    <eui-button variant="primary" size="md">Primary action</eui-button>
+    <eui-progressbar size="md" [value]="0.65" styleValue="width:100%;"></eui-progressbar>
+    <p class="playground-note">Light/dark appearance still follows your system preference.</p>
+  </div>
+</aside>

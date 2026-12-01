@@ -93,3 +93,8 @@ See [semantic token conventions](docs/SEMANTIC-TOKENS.md). The source registry `
 ### Component-level design tokens (v0.0.29)
 
 See [component token conventions](docs/COMPONENT-TOKENS.md). The source registry `packages/core/tokens/component.json` records 67 component override hooks across the 11 semantic-pilot stylesheets. Use `var(--eui-component-role, var(--eui-role, var(--color-primitive)))` or a direct primitive fallback for selected radii. Existing semantic and primitive customization remains valid. No unconditional global aliases, API changes or runtime theme switching are introduced.
+
+
+### Runtime theme switching (v0.0.30)
+
+See [runtime theme contracts](docs/RUNTIME-THEMES.md). Import `createThemeController` and `ThemeOverrides` from `ensemble-ui/theme` after rebuilding. Apply whole token override maps to the document root or a mounted subtree; reset/dispose restores owned inline styles. The shared positioning adapter mirrors registered token inheritance differences before first measurement and refreshes on runtime changes. Call `refresh()` after manual scoped CSS changes while overlays are open. Explicit light/dark/system selection remains 4.06.

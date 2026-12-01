@@ -1,0 +1,81 @@
+<script setup lang="ts">
+import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue'
+import { EuiButton, EuiProgressbar } from 'ensemble-ui/vue'
+import {
+  createThemePlayground, defaultToken, initialState, overrideValue,
+  themePresets, tokenHint, tokenOptions,
+} from './theme-playground'
+
+let playground: ReturnType<typeof createThemePlayground> | undefined
+const state = shallowRef(initialState)
+const token = ref<string>(defaultToken)
+const draft = ref('')
+const entries = computed(() => Object.entries(state.value.overrides))
+
+onMounted(() => { playground = createThemePlayground(document.documentElement) })
+onUnmounted(() => { playground?.dispose(); playground = undefined })
+
+function update(next: typeof initialState | undefined) {
+  if (!next) return
+  state.value = next
+  if (!next.error) draft.value = overrideValue(next, token.value)
+}
+function changeToken() { draft.value = overrideValue(state.value, token.value) }
+function selectPreset(name: string) { update(playground?.selectPreset(name)) }
+function applyOverride() { update(playground?.setOverride(token.value, draft.value)) }
+function removeOverride(name: string) { update(playground?.remove(name)) }
+function reset() { update(playground?.reset()) }
+</script>
+
+<template>
+  <aside class="theme-playground" aria-labelledby="theme-playground-title">
+    <div class="playground-group">
+      <p class="playground-kicker">Runtime tokens · v0.0.30</p>
+      <h2 id="theme-playground-title">Theme playground</h2>
+      <p class="playground-note">Changes apply to the entire showcase and remain active when you navigate.</p>
+    </div>
+    <div class="playground-group">
+      <span class="playground-heading">Presets</span>
+      <div class="playground-presets">
+        <button class="playground-control" v-for="preset in themePresets" :key="preset.name" type="button"
+          :aria-pressed="state.preset === preset.name" @click="selectPreset(preset.name)">{{ preset.name }}</button>
+      </div>
+      <p class="playground-note">Selecting a preset replaces the current overrides.</p>
+    </div>
+    <form class="playground-group" @submit.prevent="applyOverride">
+      <span class="playground-heading">Token override</span>
+      <div class="playground-fields">
+        <label for="playground-token">Token</label>
+        <select class="playground-control" id="playground-token" v-model="token" @change="changeToken">
+          <option v-for="option in tokenOptions" :key="option.name" :value="option.name">{{ option.layer }} · {{ option.name }}</option>
+        </select>
+        <label for="playground-value">CSS value</label>
+        <input class="playground-control" id="playground-value" v-model="draft" :placeholder="tokenHint(token)" />
+      </div>
+      <div class="playground-actions">
+        <button type="submit" class="playground-control playground-apply">Apply override</button>
+        <button class="playground-control" type="button" @click="reset">Reset all</button>
+      </div>
+      <p class="playground-note">Blank removes the token override. Component → semantic → primitive.</p>
+      <p class="playground-status" :class="{ 'is-error': state.error }" role="status">{{ state.message }}</p>
+    </form>
+    <div class="playground-group">
+      <span class="playground-heading">Applied overrides ({{ entries.length }})</span>
+      <ul v-if="entries.length" class="playground-overrides">
+        <li v-for="[name, value] in entries" :key="name">
+          <div><code>{{ name }}</code><code>{{ value }}</code></div>
+          <button class="playground-control" type="button" :aria-label="`Remove ${name}`" @click="removeOverride(name)">Remove</button>
+        </li>
+      </ul>
+      <p v-else class="playground-note">No overrides. Library defaults are in use.</p>
+    </div>
+    <div class="playground-preview">
+      <span class="playground-heading">Live EUI preview</span>
+      <EuiButton variant="primary" size="md">Primary action</EuiButton>
+      <EuiProgressbar size="md" :value="0.65" styleValue="width:100%;" />
+      <p class="playground-note">Light/dark appearance still follows your system preference.</p>
+    </div>
+  </aside>
+</template>
+
+<style src="./theme-playground.css" scoped></style>

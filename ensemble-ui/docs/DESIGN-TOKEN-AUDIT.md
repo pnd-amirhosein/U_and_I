@@ -280,3 +280,7 @@ See [SEMANTIC-TOKENS.md](SEMANTIC-TOKENS.md) for the 40-role registry, 11 pilot 
 ## 10. Component token introduction (v0.0.29)
 
 See [COMPONENT-TOKENS.md](COMPONENT-TOKENS.md) for all 67 new hooks, ownership, usage and fallback contracts. The same 11 pilot stylesheets now contain 190 component references, retaining their 173 semantic references, all 91 original primitives, 68 referenced primitive names and 23 unused primitives. Total literal references: 1,378. The 123 dark media blocks and all original selector and declaration defaults remain unchanged. The audit separately reports component definitions, usages, owner/fallback mismatches, unknown targets and collisions.
+
+## 11. Runtime theme switching (v0.0.30)
+
+See [RUNTIME-THEMES.md](RUNTIME-THEMES.md). The new independent ESM entry supports switching scoped override maps and restoring prior inline declarations. All six body-mounted popup paths now bridge registered token inheritance differences using the shared positioning lifetime. The runtime token name inventory contains 198 design tokens/hooks and `--icon-color`. Original primitives, semantic/component registries, 1,378 literal source references and 123 dark media blocks are unchanged; explicit scheme selection remains 4.06.

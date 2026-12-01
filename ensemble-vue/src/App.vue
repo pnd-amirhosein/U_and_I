@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { EuiButton } from 'ensemble-ui/vue'
 
 import { docs } from './docs'
+import ThemePlayground from './theme-playground/ThemePlayground.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -24,10 +25,16 @@ function closeDoc() {
     <section class="home">
       <h1>Welcome to EUI's very first documentation page!</h1>
 
-      <div class="links" aria-label="Documentation pages">
-        <EuiButton v-for="doc in docs" :key="doc.path" size="md" :variant="doc.variant" @click="openDoc(doc.path)">
-          {{ doc.label }}
-        </EuiButton>
+      <div class="showcase-layout">
+        <section class="showcase-navigation" aria-labelledby="showcase-links-title">
+          <h2 id="showcase-links-title">Explore components</h2>
+          <nav class="links" aria-label="Documentation pages">
+            <EuiButton v-for="doc in docs" :key="doc.path" size="md" :variant="doc.variant" @click="openDoc(doc.path)">
+              {{ doc.label }}
+            </EuiButton>
+          </nav>
+        </section>
+        <ThemePlayground />
       </div>
     </section>
 
@@ -57,27 +64,38 @@ function closeDoc() {
 .home {
   width: 100%;
   min-height: 50vh;
-  padding: 2rem;
+  height: auto;
+  padding: 2rem clamp(1rem, 3vw, 3rem);
   box-sizing: border-box;
   box-shadow: 0 1px 7px 7px #00000010;
   display: flex;
   align-items: center;
-  justify-content: center;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 1.5rem;
 }
-
-.home h1 {
-  margin: 0;
-  text-align: center;
+.home h1 { margin: 0; text-align: center; }
+.showcase-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  align-items: start;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 80rem;
+  min-width: 0;
 }
-
-.links {
+.showcase-navigation { min-width: 0; display: grid; gap: 1rem; }
+.showcase-navigation h2 { font-size: 1.125rem; margin: 0; }
+.home .links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  max-width: 50rem;
+  justify-content: flex-start;
+  align-content: flex-start;
+  gap: .5rem;
+  max-width: none;
+  min-width: 0;
+}
+@media (max-width: 840px) {
+  .showcase-layout { grid-template-columns: minmax(0, 1fr); }
 }
 
 .closer {

@@ -12,7 +12,11 @@ type Observe = (trigger: HTMLElement, popup: HTMLElement, update: () => void) =>
 type Measure = (trigger: HTMLElement, popup: HTMLElement, options: Required<OverlayPositionOptions>) => Promise<{ x: number; y: number }>;
 
 /** Own positioning updates within the caller's existing popup lifetime. */
-export function createOverlayPositioner(observe: Observe, measure: Measure) {
+export function createOverlayPositioner(
+    observe: Observe,
+    measure: Measure,
+    prepare?: (scope: CleanupScope, trigger: HTMLElement, popup: HTMLElement, update: () => void) => void,
+) {
     return function positionOverlay(
         scope: CleanupScope,
         trigger: HTMLElement,
@@ -51,6 +55,7 @@ export function createOverlayPositioner(observe: Observe, measure: Measure) {
             }
         };
 
+        prepare?.(scope, trigger, popup, update);
         scope.add(observe(trigger, popup, update), signal);
     };
 }

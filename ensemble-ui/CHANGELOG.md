@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.30
+
+### EUI-4.05 · Runtime theme switching
+
+- Add the framework-independent `ensemble-ui/theme` ESM entry with typed `createThemeController()` and reversible scoped token-map switching. Preserve previous inline values, priorities and later external edits; no default CSS changes.
+- Synchronize 199 supported token names (198 design tokens/hooks plus the optional Icon hook) with existing registries. Compile the independent entry in the core build and verify its distribution.
+- Bridge registered token inheritance for all six body-mounted popup paths, refresh positioning on theme changes and restore mirrored declarations within the existing positioning lifetime.
+- Add 12 regression tests. Explicit light/dark/system selection remains EUI-4.06. See `docs/RUNTIME-THEMES.md`.
+
 ## 0.0.29
 
 ### EUI-4.04 · Component-level design tokens

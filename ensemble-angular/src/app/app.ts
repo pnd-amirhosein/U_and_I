@@ -5,9 +5,11 @@ import { filter } from 'rxjs';
 import { FakeDataService } from './fake.api.service';
 import { EuiButton } from 'ensemble-ui/angular';
 
+import { ThemePlaygroundComponent } from './theme-playground/theme-playground.component';
+
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, EuiButton],
+  imports: [RouterOutlet, EuiButton, ThemePlaygroundComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

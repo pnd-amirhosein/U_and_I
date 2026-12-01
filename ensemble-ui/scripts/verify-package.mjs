@@ -21,7 +21,7 @@ await runMain('Package verification', async () => {
 
   log.step('Checking actual package resolution');
   for (const entry of ['','/loader','/react','/angular','/vue','/styles.css','/metadata/manifest.json',
-    '/components/eui-button.js','/components/eui-button','/dist/components/eui-button.js','/dist/components/eui-button']) {
+    '/theme','/components/eui-button.js','/components/eui-button','/dist/components/eui-button.js','/dist/components/eui-button']) {
     const resolved = import.meta.resolve(`${pkg.name}${entry}`);
     assert.ok(resolved.startsWith('file:'), `Cannot resolve ${entry}`);
     assert.ok(files.includes(relative(ROOT, fileURLToPath(resolved)).replaceAll('\\', '/')), `Unexpected target for ${entry}`);
@@ -36,6 +36,12 @@ await runMain('Package verification', async () => {
   assert.equal(typeof button.defineCustomElement, 'function');
   assert.equal(typeof button.EuiButton, 'function');
 
+  const theme = await import(`${pkg.name}/theme`);
+  assert.equal(typeof theme.createThemeController, 'function');
+  const themeFiles = ['dist/theme/package.json', 'dist/theme/themeStyle.js', 'dist/theme/themeStyle.d.ts',
+    'dist/theme/tokenNames.js', 'dist/theme/tokenNames.d.ts'];
+  for (const file of themeFiles) await readFile(new URL(`../${file}`, import.meta.url));
+
   const manifest = JSON.parse(await readFile(new URL('../dist/metadata/manifest.json', import.meta.url), 'utf8'));
   assert.ok(manifest && typeof manifest === 'object', 'Metadata manifest must be a JSON object');
 
@@ -48,7 +54,7 @@ await runMain('Package verification', async () => {
     });
     const [pack] = JSON.parse(output);
     const packed = new Set(pack.files.map(file => file.path));
-    for (const file of files) assert.ok(packed.has(file), `Missing from npm tarball: ${file}`);
+    for (const file of [...files, ...themeFiles]) assert.ok(packed.has(file), `Missing from npm tarball: ${file}`);
     const fonts = await readdir(new URL('../src/fonts/', import.meta.url), { withFileTypes: true });
     const fontFiles = fonts.filter(entry => entry.isFile()).map(entry => `dist/ensemble-ui/fonts/${entry.name}`);
     for (const file of ['package.json', 'LICENSE', 'readme.md', 'installation.md', 'overview.md', 'ANGULAR-APF.md', ...fontFiles]) {

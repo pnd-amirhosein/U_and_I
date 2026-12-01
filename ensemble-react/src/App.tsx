@@ -11,6 +11,7 @@ import { docs } from './docs'
 
 
 import './App.css'
+import ThemePlayground from './theme-playground/ThemePlayground'
 import ButtonPage from './pages/button'
 import AutoCompletePage from './pages/autocomplete'
 import BadgePage from './pages/badge'
@@ -58,17 +59,23 @@ function App() {
           Welcome to EUI's very first React documentation page!
         </h1>
 
-        <div className="links">
-          {docs.map((doc) => (
-            <EuiButton
-              key={doc.path}
-              size="md"
-              variant={doc.variant}
-              onClick={() => navigate(doc.path)}
-            >
-              {doc.label}
-            </EuiButton>
-          ))}
+        <div className="showcase-layout">
+          <section className="showcase-navigation" aria-labelledby="showcase-links-title">
+            <h2 id="showcase-links-title">Explore components</h2>
+            <nav className="links" aria-label="Documentation pages">
+              {docs.map((doc) => (
+                <EuiButton
+                  key={doc.path}
+                  size="md"
+                  variant={doc.variant}
+                  onClick={() => navigate(doc.path)}
+                >
+                  {doc.label}
+                </EuiButton>
+              ))}
+            </nav>
+          </section>
+          <ThemePlayground />
         </div>
       </section>
 

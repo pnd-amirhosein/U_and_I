@@ -39,7 +39,7 @@ export async function collectPackageFiles(root, pkg) {
   const exports = pkg.exports ?? {};
   const requiredEntries = [
     '.', './loader', './styles.css', './react', './angular', './vue',
-    './metadata', './metadata/manifest.json', './components', './components/*.js',
+    './metadata', './metadata/manifest.json', './theme', './components', './components/*.js',
     './components/*', './dist/components', './dist/components/*.js', './dist/components/*'
   ];
   for (const entry of requiredEntries) {
