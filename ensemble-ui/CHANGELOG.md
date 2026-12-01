@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.33
+
+### EUI-4.07 · Custom branding
+
+- Add pure `createBrandTheme()` and `getColorContrast()` exports to `ensemble-ui/theme`. Generate Primary and Secondary shade maps, link Info and Success only when explicitly requested, and keep scheme selection independent.
+- Add a brand form to all four playgrounds, expose all generated shade tokens for editing/removal, and report white primary Button contrast without changing chosen colors. No default token or component stylesheet changes.
+- Verify the new package exports and add branding regression coverage. See `docs/CUSTOM-BRANDING.md`.
+
 ## 0.0.32
 
 ### EUI-4.06 hotfix · Sass selector comparison

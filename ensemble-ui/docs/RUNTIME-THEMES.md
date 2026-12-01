@@ -58,7 +58,7 @@ Controller apply/reset/dispose/refresh notify the owning document synchronously 
 
 ## Scope and next steps
 
-v0.0.30 introduced token-map switching. v0.0.31 adds explicit document color schemes and centralizes the 123 dark branches; see [COLOR-SCHEMES.md](COLOR-SCHEMES.md). Palette generation and deeper branding convenience APIs follow in EUI-4.07. Typography and geometry-sensitive runtime updates, such as Calendar event positioning after a font-size change, still require separate validation/reflow work. All 91 generated primitive values, 40 semantic roles, 67 component hooks and existing component declarations remain unchanged.
+v0.0.30 introduced token-map switching. v0.0.31 adds explicit document color schemes and centralizes the 123 dark branches; see [COLOR-SCHEMES.md](COLOR-SCHEMES.md). v0.0.33 adds pure custom palette generation and a contrast helper; see [CUSTOM-BRANDING.md](CUSTOM-BRANDING.md). Typography and geometry-sensitive runtime updates, such as Calendar event positioning after a font-size change, still require separate validation/reflow work. All 91 generated primitive values, 40 semantic roles, 67 component hooks and existing component declarations remain unchanged.
 
 ## Build and verification
 

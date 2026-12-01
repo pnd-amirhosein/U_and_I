@@ -263,3 +263,25 @@ test('scheme resolution works without a window or matchMedia', () => {
     assert.equal(theme.getResolvedScheme(), 'light');
     theme.setScheme('dark'); assert.equal(theme.getResolvedScheme(), 'dark'); theme.dispose();
 });
+
+test('generated branding applies through the controller, unlinks aliases and restores owned declarations independently of scheme', () => {
+    const { createBrandTheme } = load(join(root, 'packages/core/theme/themeRuntime.ts'));
+    const f = fixture();
+    f.body.css.delete(primitive);
+    f.html.style.setProperty('--color-info-300', '#112233', 'important');
+    const theme = createThemeController(f.html);
+    theme.setScheme('dark');
+    theme.apply({ ...createBrandTheme({ primary: '#6750A4', secondary: '#0D9488', linkInfo: true, linkSuccess: true }), [component]: '#FF00FF' });
+    assert.equal(f.computed(f.trigger, '--color-primary-300'), '#6750A4');
+    assert.equal(f.computed(f.trigger, '--color-success-300'), '#0D9488');
+    assert.equal(f.computed(f.trigger, component), '#FF00FF');
+    assert.equal(theme.getScheme(), 'dark');
+    theme.apply(createBrandTheme({ primary: '#123' }));
+    assert.equal(f.html.style.getPropertyValue('--color-info-300'), '#112233');
+    assert.equal(f.html.style.getPropertyPriority('--color-info-300'), 'important');
+    assert.equal(f.computed(f.trigger, '--color-success-300'), '');
+    assert.equal(f.computed(f.trigger, component), '');
+    theme.reset(); assert.equal(f.html.style.getPropertyValue(primitive), '');
+    assert.equal(theme.getScheme(), 'dark');
+    theme.dispose(); assert.equal(f.html.getAttribute('data-eui-scheme'), null);
+});

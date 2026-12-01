@@ -1,4 +1,4 @@
-import { createThemeController, type ThemeOverrides, type ThemeTokenName, type ThemeScheme } from 'ensemble-ui/theme';
+import { createBrandTheme, getColorContrast, createThemeController, type BrandOptions, type ThemeOverrides, type ThemeTokenName, type ThemeScheme } from 'ensemble-ui/theme';
 
 export const schemeOptions = [
   { value: 'light', label: 'Light' },
@@ -27,6 +27,24 @@ export const themePresets = [
 export const tokenOptions = [
   { name: '--color-primary-300', layer: 'Primitive', property: 'color', example: '#0066FF' },
   { name: '--color-secondary-300', layer: 'Primitive', property: 'color', example: '#5FBE71' },
+  { name: '--color-primary-100', layer: 'Primitive', property: 'color', example: '#123456' },
+  { name: '--color-primary-200', layer: 'Primitive', property: 'color', example: '#123456' },
+  { name: '--color-primary-400', layer: 'Primitive', property: 'color', example: '#123456' },
+  { name: '--color-secondary-50', layer: 'Primitive', property: 'color', example: '#123456' },
+  { name: '--color-secondary-100', layer: 'Primitive', property: 'color', example: '#123456' },
+  { name: '--color-secondary-200', layer: 'Primitive', property: 'color', example: '#123456' },
+  { name: '--color-secondary-400', layer: 'Primitive', property: 'color', example: '#123456' },
+  { name: '--color-secondary-500', layer: 'Primitive', property: 'color', example: '#123456' },
+  { name: '--color-info-100', layer: 'Primitive', property: 'color', example: '#123456' },
+  { name: '--color-info-200', layer: 'Primitive', property: 'color', example: '#123456' },
+  { name: '--color-info-300', layer: 'Primitive', property: 'color', example: '#123456' },
+  { name: '--color-info-400', layer: 'Primitive', property: 'color', example: '#123456' },
+  { name: '--color-success-50', layer: 'Primitive', property: 'color', example: '#123456' },
+  { name: '--color-success-100', layer: 'Primitive', property: 'color', example: '#123456' },
+  { name: '--color-success-200', layer: 'Primitive', property: 'color', example: '#123456' },
+  { name: '--color-success-300', layer: 'Primitive', property: 'color', example: '#123456' },
+  { name: '--color-success-400', layer: 'Primitive', property: 'color', example: '#123456' },
+  { name: '--color-success-500', layer: 'Primitive', property: 'color', example: '#123456' },
   { name: '--color-neutral-50', layer: 'Primitive', property: 'color', example: '#FFFFFF' },
   { name: '--color-neutral-900', layer: 'Primitive', property: 'color', example: '#1E1E1E' },
   { name: '--radius-lg', layer: 'Primitive', property: 'border-radius', example: '8px' },
@@ -62,6 +80,15 @@ export const initialState: PlaygroundState = {
 export function overrideValue(state: PlaygroundState, name: string): string {
   const token = tokenOptions.find(option => option.name === name);
   return token ? state.overrides[token.name] ?? '' : '';
+}
+
+// Read native form controls identically in all four showcase adapters.
+export function readBrandForm(form: HTMLFormElement): BrandOptions {
+  const data = new FormData(form);
+  return {
+    primary: String(data.get('primary') ?? ''), secondary: String(data.get('secondary') ?? ''),
+    linkInfo: data.has('linkInfo'), linkSuccess: data.has('linkSuccess'),
+  };
 }
 
 export function createThemePlayground(target: HTMLElement) {
@@ -106,6 +133,18 @@ export function createThemePlayground(target: HTMLElement) {
       const preset = themePresets.find(option => option.name === name);
       if (!preset) return fail('Select a known preset.');
       return apply(preset.overrides, preset.name, `${preset.name} preset applied.`);
+    },
+    applyBrand(options: BrandOptions): PlaygroundState {
+      try {
+        const overrides = createBrandTheme(options);
+        const base = overrides['--color-primary-300'];
+        const hover = overrides['--eui-action-primary-hover'];
+        const ratio = base && hover ? Math.min(getColorContrast('#fff', base), getColorContrast('#fff', hover)) : undefined;
+        const contrast = ratio === undefined ? '' : ` White primary Button text: minimum ${ratio.toFixed(2)}:1 (base/hover).${ratio < 4.5 ? ' Below 4.5:1; review contrast.' : ''}`;
+        return apply(overrides, 'Custom', `Brand palette applied.${contrast}`);
+      } catch (error) {
+        return fail(error instanceof Error ? error.message : 'Unable to generate brand.');
+      }
     },
     setOverride(name: string, rawValue: string): PlaygroundState {
       const token = tokenOptions.find(option => option.name === name);

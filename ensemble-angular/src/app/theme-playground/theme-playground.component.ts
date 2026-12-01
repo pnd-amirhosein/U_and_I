@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, ViewEncapsulation } from '@angular/core';
 import { EuiButton, EuiProgressbar } from 'ensemble-ui/angular';
 import {
   createThemePlayground, defaultToken, initialState, overrideValue,
-  schemeOptions, themePresets, tokenHint, tokenOptions,
+  schemeOptions, themePresets, tokenHint, tokenOptions, readBrandForm,
 } from './theme-playground';
 
 @Component({
@@ -43,6 +43,10 @@ export class ThemePlaygroundComponent implements OnInit, OnDestroy {
   }
   selectScheme(mode: typeof schemeOptions[number]['value']): void { this.update(this.playground?.selectScheme(mode)); }
   selectPreset(name: string): void { this.update(this.playground?.selectPreset(name)); }
+  applyBrand(event: Event): void {
+    event.preventDefault();
+    this.update(this.playground?.applyBrand(readBrandForm(event.currentTarget as HTMLFormElement)));
+  }
   applyOverride(event: Event): void {
     event.preventDefault();
     this.update(this.playground?.setOverride(this.token, this.draft));

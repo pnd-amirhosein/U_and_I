@@ -3,7 +3,7 @@ import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue'
 import { EuiButton, EuiProgressbar } from 'ensemble-ui/vue'
 import {
   createThemePlayground, defaultToken, initialState, overrideValue,
-  schemeOptions, themePresets, tokenHint, tokenOptions,
+  schemeOptions, themePresets, tokenHint, tokenOptions, readBrandForm,
 } from './theme-playground'
 
 let playground: ReturnType<typeof createThemePlayground> | undefined
@@ -26,6 +26,7 @@ function update(next: typeof initialState | undefined) {
 function changeToken() { draft.value = overrideValue(state.value, token.value) }
 function selectScheme(mode: typeof schemeOptions[number]['value']) { update(playground?.selectScheme(mode)) }
 function selectPreset(name: string) { update(playground?.selectPreset(name)) }
+function applyBrand(event: Event) { update(playground?.applyBrand(readBrandForm(event.currentTarget as HTMLFormElement))) }
 function applyOverride() { update(playground?.setOverride(token.value, draft.value)) }
 function removeOverride(name: string) { update(playground?.remove(name)) }
 function reset() { update(playground?.reset()) }
@@ -34,7 +35,7 @@ function reset() { update(playground?.reset()) }
 <template>
   <aside class="theme-playground" aria-labelledby="theme-playground-title">
     <div class="playground-group">
-      <p class="playground-kicker">Runtime themes · v0.0.31</p>
+      <p class="playground-kicker">Runtime themes · v0.0.33</p>
       <h2 id="theme-playground-title">Theme playground</h2>
       <p class="playground-note">Changes apply to the entire showcase and remain active when you navigate.</p>
     </div>
@@ -54,6 +55,19 @@ function reset() { update(playground?.reset()) }
       </div>
       <p class="playground-note">Selecting a preset replaces the current overrides.</p>
     </div>
+    <form class="playground-group" @submit.prevent="applyBrand">
+      <span class="playground-heading">Custom branding</span>
+      <div class="playground-brand-colors">
+        <label for="playground-primary">Primary</label>
+        <input class="playground-control" type="color" id="playground-primary" name="primary" value="#0066ff" />
+        <label for="playground-secondary">Secondary</label>
+        <input class="playground-control" type="color" id="playground-secondary" name="secondary" value="#5fbe71" />
+      </div>
+      <label class="playground-brand-link"><input type="checkbox" name="linkInfo" /> Link Info to Primary</label>
+      <label class="playground-brand-link"><input type="checkbox" name="linkSuccess" /> Link Success to Secondary</label>
+      <button type="submit" class="playground-control playground-apply">Generate &amp; apply brand</button>
+      <p class="playground-note">Replaces token overrides, keeps appearance. Status colors stay independent unless linked. Edit generated shades below; contrast feedback appears in the status message.</p>
+    </form>
     <form class="playground-group" @submit.prevent="applyOverride">
       <span class="playground-heading">Token override</span>
       <div class="playground-fields">

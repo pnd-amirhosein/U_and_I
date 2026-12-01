@@ -104,3 +104,7 @@ See [runtime theme contracts](docs/RUNTIME-THEMES.md). Import `createThemeContro
 See [color scheme contracts](docs/COLOR-SCHEMES.md). Call `setScheme('light' | 'dark' | 'system')` on the document-root theme controller. Mode selection and token overrides are independent. `resetScheme()` restores the previous document mode; `dispose()` restores both. All 123 core dark branches use the shared Sass scheme policy, preserving original state rules and local primitive fallbacks. All four showcases expose the scheme selector alongside the existing token editor. Scoped controllers continue to apply token maps but do not select separate color schemes.
 
 The v0.0.32 test-only hotfix normalizes equivalent quoted and unquoted scheme attribute selectors in the Dart Sass regression; it does not change the color-scheme policy.
+
+### Custom branding (v0.0.33)
+
+See [custom branding](docs/CUSTOM-BRANDING.md). Compose a pure `createBrandTheme({ primary, secondary })` override map with application-specific tokens and pass it to the existing controller. Explicitly link Info or Success only when intended. Use `getColorContrast()` to review opaque hex pairs; generated palettes do not guarantee accessible component states. All four playgrounds include brand generation.

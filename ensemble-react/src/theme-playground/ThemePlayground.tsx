@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { EuiButton, EuiProgressbar } from 'ensemble-ui/react'
 import {
   createThemePlayground, defaultToken, initialState, overrideValue,
-  schemeOptions, themePresets, tokenHint, tokenOptions,
+  schemeOptions, themePresets, tokenHint, tokenOptions, readBrandForm,
 } from './theme-playground'
 import './theme-playground.css'
 
@@ -32,7 +32,7 @@ export default function ThemePlayground() {
   return (
     <aside className="theme-playground" aria-labelledby="theme-playground-title">
       <div className="playground-group">
-        <p className="playground-kicker">Runtime themes · v0.0.31</p>
+        <p className="playground-kicker">Runtime themes · v0.0.33</p>
         <h2 id="theme-playground-title">Theme playground</h2>
         <p className="playground-note">Changes apply to the entire showcase and remain active when you navigate.</p>
       </div>
@@ -56,6 +56,19 @@ export default function ThemePlayground() {
         </div>
         <p className="playground-note">Selecting a preset replaces the current overrides.</p>
       </div>
+      <form className="playground-group" onSubmit={event => { event.preventDefault(); update(playground.current?.applyBrand(readBrandForm(event.currentTarget))) }}>
+        <span className="playground-heading">Custom branding</span>
+        <div className="playground-brand-colors">
+          <label htmlFor="playground-primary">Primary</label>
+          <input className="playground-control" type="color" id="playground-primary" name="primary" defaultValue="#0066ff" />
+          <label htmlFor="playground-secondary">Secondary</label>
+          <input className="playground-control" type="color" id="playground-secondary" name="secondary" defaultValue="#5fbe71" />
+        </div>
+        <label className="playground-brand-link"><input type="checkbox" name="linkInfo" /> Link Info to Primary</label>
+        <label className="playground-brand-link"><input type="checkbox" name="linkSuccess" /> Link Success to Secondary</label>
+        <button type="submit" className="playground-control playground-apply">Generate &amp; apply brand</button>
+        <p className="playground-note">Replaces token overrides, keeps appearance. Status colors stay independent unless linked. Edit generated shades below; contrast feedback appears in the status message.</p>
+      </form>
       <form className="playground-group" onSubmit={event => { event.preventDefault(); update(playground.current?.setOverride(token, draft)) }}>
         <span className="playground-heading">Token override</span>
         <div className="playground-fields">

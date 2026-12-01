@@ -2,6 +2,8 @@ import { themeTokenNames, type ThemeTokenName } from './tokenNames.js';
 import { ThemeStyle, notifyThemeChange } from './themeStyle.js';
 import { ThemeSchemeStyle, getThemeScheme, resolveThemeScheme, type ThemeScheme, type ResolvedThemeScheme } from './themeScheme.js';
 
+export { createBrandTheme, getColorContrast, type BrandOptions } from './branding.js';
+
 export type { ThemeScheme, ResolvedThemeScheme } from './themeScheme.js';
 
 export type { ThemeTokenName } from './tokenNames.js';
