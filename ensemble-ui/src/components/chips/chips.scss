@@ -1,17 +1,17 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
 
-.rotate {
-    animation: spin 1s linear infinite;
+:where(eui-chips) .rotate {
+    animation: eui-chips-spin 1s linear infinite;
 }
 
-@keyframes spin {
+@keyframes eui-chips-spin {
     to {
         transform: rotate(360deg);
     }
 }
 
-.suggestion-list,
-.chips-menu {
+.eui-chips-suggestions,
+.eui-chips-selected-menu {
     background: var(--color-neutral-50);
     color: var(--color-neutral-900);
     border: 1px solid var(--color-neutral-500);
@@ -69,18 +69,18 @@
     }
 }
 
-.icon-end {
+:where(eui-chips) .icon-end {
     display: flex;
 }
 
 @include scheme.dark {
-    .suggestion-list {
+    .eui-chips-suggestions {
         background: var(--color-neutral-900);
         color: var(--color-neutral-50);
     }
 }
 
-.chips {
+:where(eui-chips) .chips {
     position: relative;
 
     .chips-cover {
@@ -127,7 +127,7 @@
     }
 }
 
-.chips-box {
+:where(eui-chips) .chips-box {
     display: flex;
     overflow: hidden;
     max-width: 60%;
@@ -136,13 +136,13 @@
     gap: var(--space-lg);
 }
 
-.chip-container {
+:where(eui-chips, .eui-chips-selected-menu) .chip-container {
     display: flex;
     align-items: center;
     height: 100%;
 }
 
-.chip {
+:where(eui-chips, .eui-chips-selected-menu) .chip {
     z-index: 3;
     box-sizing: border-box;
     max-width: 9ch;
@@ -182,7 +182,7 @@
     }
 }
 
-.chips-menu {
+.eui-chips-selected-menu {
     display: flex;
     padding: var(--space-lg) var(--space-xl);
     box-sizing: border-box;

@@ -140,7 +140,7 @@ export class EUIColorPicker {
                 this.brightness = hsv.v;
             }
             this.popupEl = document.createElement("div");
-            this.popupEl.className = "color-picker-popup";
+            this.popupEl.className = "color-picker-popup eui-color-picker-popup";
 
             this.popupEl.innerHTML = `
                 <div class="color-area">

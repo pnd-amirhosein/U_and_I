@@ -4,7 +4,7 @@ eui-slider {
     display: contents;
 }
 
-.sld {
+:where(eui-slider) > .sld {
     background-color: var(--eui-slider-track, var(--eui-track, var(--color-neutral-100)));
     border-radius: var(--eui-slider-radius, var(--radius-lg));
     display: flex;

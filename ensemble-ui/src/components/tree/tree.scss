@@ -1,6 +1,6 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
 
-.tree {
+:where(eui-tree) .tree {
     list-style: none;
     padding: 0;
     margin: 0;
@@ -12,7 +12,7 @@
     }
 }
 
-.tree-item {
+:where(eui-tree) .tree-item {
     display: flex;
     align-items: center;
     gap: var(--space-lg);
@@ -24,15 +24,15 @@
 
 }
 
-.chevron {
+:where(eui-tree) .chevron {
     transition: transform .25s cubic-bezier(.2, .8, .2, 1);
 }
 
-.chevron.expanded {
+:where(eui-tree) .chevron.expanded {
     transform: rotate(90deg);
 }
 
-.children {
+:where(eui-tree) .children {
     overflow: hidden;
     max-height: 0;
     opacity: 0;
@@ -45,13 +45,13 @@
         transform .28s cubic-bezier(.2, .8, .2, 1);
 }
 
-.children.expanded {
+:where(eui-tree) .children.expanded {
     max-height: 999px;
     opacity: 1;
     transform: translateY(0)scaleY(1);
 }
 
-.tree li {
+:where(eui-tree) .tree li {
     padding: 0 var(--space-2xl);
     border-left: 1px solid var(--color-neutral-100);
     color: var(--color-neutral-300);
@@ -62,8 +62,8 @@
     }
 }
 
-.tree li:has(.children),
-.tree>li {
+:where(eui-tree) .tree li:has(.children),
+:where(eui-tree) .tree>li {
     color: var(--color-neutral-800);
 
     @include scheme.dark {
@@ -71,12 +71,12 @@
     }
 }
 
-.tree>li {
+:where(eui-tree) .tree>li {
     border: unset;
     padding: unset;
 }
 
-li:has(.selected):not(:has(> .children)) {
+:where(eui-tree .tree) li:has(.selected):not(:has(> .children)) {
     color: var(--color-secondary-300);
     border-color: var(--color-secondary-300);
 
@@ -86,7 +86,7 @@ li:has(.selected):not(:has(> .children)) {
     }
 }
 
-li:hover {
+:where(eui-tree .tree) li:hover {
     cursor: pointer;
     color: var(--color-neutral-400);
     border-color: var(--color-neutral-400);

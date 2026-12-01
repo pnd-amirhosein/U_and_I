@@ -1,6 +1,6 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
 
-.fd {
+:where(eui-feed) > .fd {
     display: flex;
     flex-direction: column;
     gap: var(--space-lg);

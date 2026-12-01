@@ -1,16 +1,16 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
 
-.rotate {
-    animation: spin 1s linear infinite;
+:where(eui-dropdown) .rotate {
+    animation: eui-dropdown-spin 1s linear infinite;
 }
 
-@keyframes spin {
+@keyframes eui-dropdown-spin {
     to {
         transform: rotate(360deg);
     }
 }
 
-.suggestion-list {
+.eui-dropdown-suggestions {
     background: var(--color-neutral-50);
     color: var(--color-neutral-900);
     border: 1px solid var(--color-neutral-500);
@@ -63,12 +63,12 @@
     }
 }
 
-.icon-end {
+:where(eui-dropdown) .icon-end {
     display: flex;
 }
 
 @include scheme.dark {
-    .suggestion-list {
+    .eui-dropdown-suggestions {
         background: var(--color-neutral-900);
         color: var(--color-neutral-50);
     }

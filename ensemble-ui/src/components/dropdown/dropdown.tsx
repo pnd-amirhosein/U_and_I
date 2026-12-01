@@ -159,7 +159,7 @@ export class EUIDropdown {
         if (!this.hostEl.isConnected) return;
         if (!this.dropdownEl) {
             this.dropdownEl = document.createElement('ul');
-            this.dropdownEl.className = 'suggestion-list';
+            this.dropdownEl.className = 'suggestion-list eui-dropdown-suggestions';
             document.body.appendChild(this.dropdownEl);
             // use mousedown so clicks on the list don't blur the input before click
             this.dropdownEl.addEventListener('mousedown', () => {

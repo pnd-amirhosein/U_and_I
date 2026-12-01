@@ -1,6 +1,6 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
 
-.date-context-menu {
+.eui-datepicker-menu {
     background: var(--color-neutral-50);
     color: var(--color-neutral-900);
     border: 1px solid var(--color-neutral-500);
@@ -119,12 +119,12 @@
     }
 }
 
-.icon-end {
+:where(eui-datepicker) .icon-end {
     display: flex;
 }
 
 @include scheme.dark {
-    .date-context-menu {
+    .eui-datepicker-menu {
         background: var(--color-neutral-900);
         color: var(--color-neutral-50);
     }

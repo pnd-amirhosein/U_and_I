@@ -1,6 +1,6 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
 
-.color-picker-popup {
+.eui-color-picker-popup {
   display: none;
   visibility: hidden;
   opacity: 0;
@@ -111,7 +111,7 @@
   }
 }
 
-.clp {
+:where(eui-color-picker) > .clp {
   display: inline-flex;
   border-radius: var(--radius-md);
   padding: var(--space-xs);

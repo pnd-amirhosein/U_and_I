@@ -6,7 +6,7 @@
 //********************** month-card
 //********************** month-card
 
-.eui--mntcard {
+:where(eui-month-card) > .eui--mntcard {
     display: flex;
     flex-direction: column;
     font-size: var(--font-form-fontSize);
@@ -105,7 +105,7 @@
 //********************** year-card
 //********************** year-card
 
-.eui--yrcard {
+:where(eui-year-card) > .eui--yrcard {
     display: flex;
     flex-direction: column;
     font-size: var(--font-form-fontSize);
@@ -181,7 +181,7 @@
 //********************** decade-card
 //********************** decade-card
 
-.eui--dcdcard {
+:where(eui-decade-card) > .eui--dcdcard {
     display: flex;
     flex-direction: column;
     font-size: var(--font-form-fontSize);
@@ -256,7 +256,7 @@
 //********************** year-view
 //********************** year-view
 
-.eui--yrv {
+:where(eui-year) > .eui--yrv {
     display: grid;
     // grid-template-columns: repeat(3, 1fr);
     grid-template-columns: repeat(auto-fit,
@@ -299,7 +299,7 @@ eui-month-view {
     width: 100%;
 }
 
-.eui--mnv {
+:where(eui-month-view) > .eui--mnv {
     display: flex;
     flex-direction: column;
     font-size: var(--font-form-fontSize);
@@ -446,7 +446,7 @@ eui-week-view {
     width: 100%;
 }
 
-.eui--wkv {
+:where(eui-week-view) > .eui--wkv {
     display: flex;
     flex-direction: column;
     font-size: var(--font-form-fontSize);
@@ -748,7 +748,7 @@ eui-day-view {
     width: 100%;
 }
 
-.eui--day {
+:where(eui-day-view) > .eui--day {
     display: flex;
     flex-direction: row;
     font-size: var(--font-form-fontSize);
@@ -1061,7 +1061,7 @@ eui-calendar-header {
     width: 100%;
 }
 
-.eui--calendar-header {
+:where(eui-calendar-header) > .eui--calendar-header {
     display: flex;
     flex-direction: row;
 
@@ -1111,7 +1111,7 @@ eui-calendar-navigator {
     width: 100%;
 }
 
-.eui--calendar-navigator {
+:where(eui-calendar-navigator) > .eui--calendar-navigator {
     display: flex;
     border-radius: var(--radius-lg);
     border: 1px solid var(--color-neutral-200);
@@ -1150,7 +1150,7 @@ eui-calendar {
     width: 100%;
 }
 
-.eui--calendar {
+:where(eui-calendar) > .eui--calendar {
     display: flex;
     flex-direction: column;
 }

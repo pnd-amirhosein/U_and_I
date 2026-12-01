@@ -190,3 +190,7 @@ Versions are provisional if hotfixes are needed. Full accessibility, form behavi
 ## 8. Verification and limitations
 
 The audit is informational: findings intentionally do not fail the build. Six permanent tests verify selector list splitting, source nesting/counting, token and literal detection, encapsulation separation, shared/missing association and repetition fixtures, and real-source inventory. The source-only report cannot prove runtime leakage, actual compiled specificity, CSS validity or visual differences. No browser test or fresh Sass/Stencil build was used for this audit release. Full compilation and the existing real Sass regression require the installed developer toolchain. The original component and theme styles are unchanged, so the current approved appearance remains the baseline for the next task.
+
+## Follow-up: EUI-5.02
+
+The v0.0.37 isolation work is recorded in `CSS-ISOLATION.md`; this document remains the historical v0.0.36 audit baseline.

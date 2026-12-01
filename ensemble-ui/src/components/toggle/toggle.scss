@@ -1,6 +1,6 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
 
-.tgl {
+:where(eui-toggle) > .tgl {
     position: relative;
     display: inline-flex;
     padding: var(--space-sm);

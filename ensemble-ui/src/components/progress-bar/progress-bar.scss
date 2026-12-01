@@ -4,7 +4,7 @@ eui-progressbar {
     display: contents;
 }
 
-.prg {
+:where(eui-progressbar) > .prg {
     background-color: var(--eui-progressbar-track, var(--eui-track, var(--color-neutral-100)));
     border-radius: var(--eui-progressbar-radius, var(--radius-lg));
     display: flex;

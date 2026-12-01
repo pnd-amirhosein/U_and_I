@@ -1,6 +1,6 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
 
-.tb {
+:where(eui-tab) > .tb {
     display: flex;
     gap: 20px;
     padding: var(--space-lg) var(--space-xl);

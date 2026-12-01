@@ -105,7 +105,7 @@ export class EUIDatepicker {
     private renderDatepicker() {
         if (this.interactionLocked) return;
 
-        const popup = this.hostEl.querySelector<HTMLElement>('.date-context-menu');
+        const popup = this.hostEl.querySelector<HTMLElement>('.eui-datepicker-menu');
         const trigger = this.hostEl.querySelector<HTMLElement>('eui-input input');
         if (!this.hostEl.isConnected || !popup || !trigger) return;
 
@@ -338,7 +338,7 @@ export class EUIDatepicker {
                 data-eui-readonly={this.interactionReadonly ? "true" : undefined}
                 style={parseStyleString(this.styleValue)}
             >
-                <span class="date-context-menu">{
+                <span class="date-context-menu eui-datepicker-menu">{
                     (() => {
 
                         const year = this.currentYear ?? new Date(this.currentDate).getFullYear();

@@ -97,3 +97,5 @@ Run `npm run audit:tokens` (or `node scripts/audit-tokens.mjs` for JSON without 
 ## CSS architecture audit
 
 `npm run audit:css -- --summary` prints aggregate source measurements; `node scripts/audit-css.mjs > css-audit.json` writes the full read-only report. The audit uses existing PostCSS and TypeScript dependencies; it inventories declared owners and unencapsulated selector roots, selector nesting, important declarations, layout/direction/literal candidates, token adoption and exact repeated groups. It is not a Sass compiler, computed specificity calculation or strict gate. Six fixture/source regressions are included in `test:unit`. See `docs/CSS-ARCHITECTURE-AUDIT.md` for definitions, exclusions and the Phase 5 migration plan.
+
+The EUI-5.02 audit recognizes narrow `:where(eui-...)` owner guards and includes nine additional source/DOM-fixture tests in `css-isolation.test.mjs`. See `docs/CSS-ISOLATION.md` for the owner map and migration boundaries.

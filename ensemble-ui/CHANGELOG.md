@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.37
+
+### EUI-5.02 · Selector isolation and namespacing
+
+- Scope internal light-DOM root selectors with zero-specificity owner guards; isolate Tree list states, Radio, text controls and each shared Calendar card/view. Remove ineffective light-DOM `:host` rules without activating their layout declarations.
+- Assign six distinct body-mounted popup identities while retaining legacy DOM classes, namespaced animation identifiers and existing positioning/cleanup. Autocomplete items no longer inherit unrelated Dropdown/Chips layout rules.
+- Preserve native Button/Badge and global theme/table contracts; limit disabled Button treatment to supported EUI markers. Add nine permanent ownership and portal regressions and document migration boundaries in `docs/CSS-ISOLATION.md`.
+
 ## 0.0.36
 
 ### EUI-5.01 · CSS architecture audit

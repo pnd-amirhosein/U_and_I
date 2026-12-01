@@ -327,7 +327,15 @@ button[mode="text-button"] {
   }
 }
 
-button:disabled {
+button:disabled:where(
+  .btn, .btn--sm, .btn--md, .btn--lg,
+  .btn--primary, .btn--info, .btn--success, .btn--warning, .btn--danger, .btn--neutral,
+  .btn--outline, .btn--text-button,
+  [size="sm"], [size="md"], [size="lg"],
+  [variant="primary"], [variant="info"], [variant="success"],
+  [variant="warning"], [variant="danger"], [variant="neutral"],
+  [mode="outline"], [mode="text-button"]
+) {
   background-color: var(--eui-button-disabled-background, var(--eui-surface-disabled, var(--color-neutral-200)));
   color: var(--eui-button-disabled-text, var(--eui-text-disabled, var(--color-neutral-300)));
   cursor: not-allowed;

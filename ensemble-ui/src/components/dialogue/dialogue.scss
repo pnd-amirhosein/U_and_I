@@ -1,6 +1,6 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
 
-.dlg {
+:where(eui-dialogue) > .dlg {
     border: 1px solid var(--eui-dialogue-border, var(--eui-border, var(--color-neutral-200)));
     border-radius: var(--eui-dialogue-radius, var(--radius-lg));
     display: flex;

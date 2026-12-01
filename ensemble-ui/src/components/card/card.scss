@@ -1,6 +1,6 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
 
-.crd {
+:where(eui-card) > .crd {
     display: grid;
     grid-template-rows: 1fr fit-content(0px);
     grid-template-columns: fit-content(0px);

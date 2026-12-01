@@ -1,6 +1,6 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
 
-.pg {
+:where(eui-paginator) > .pg {
     display: flex;
     border-radius: var(--radius-lg);
     gap: var(--space-md);

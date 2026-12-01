@@ -1,16 +1,6 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
 
-:host {
-
-    .input,
-    .icon-bar {
-        display: block;
-        background-color: inherit;
-        color: inherit;
-    }
-}
-
-.input-wrapper {
+:where(eui-input) > .input-wrapper {
     position: relative;
 
     .input {
@@ -185,9 +175,9 @@
     }
 }
 
-.input-wrapper[data-eui-disabled="true"] { opacity: .6; cursor: not-allowed; }
-.input-wrapper[data-eui-disabled="true"] input { cursor: not-allowed; }
-.input-wrapper .input .icon-bar > eui-icon.eui-text-loading {
+:where(eui-input) > .input-wrapper[data-eui-disabled="true"] { opacity: .6; cursor: not-allowed; }
+:where(eui-input) > .input-wrapper[data-eui-disabled="true"] input { cursor: not-allowed; }
+:where(eui-input) > .input-wrapper .input .icon-bar > eui-icon.eui-text-loading {
     flex: 0 0 auto;
     width: var(--space-3xl);
     height: var(--space-3xl);
@@ -197,5 +187,5 @@
 }
 @keyframes eui-input-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
-    .input-wrapper .input .icon-bar > eui-icon.eui-text-loading { animation: none; }
+    :where(eui-input) > .input-wrapper .input .icon-bar > eui-icon.eui-text-loading { animation: none; }
 }

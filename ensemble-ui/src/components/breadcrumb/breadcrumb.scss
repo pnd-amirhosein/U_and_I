@@ -1,6 +1,6 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
 
-.brd {
+:where(eui-breadcrumb) > .brd {
     display: flex;
     gap: var(--space-lg);
 

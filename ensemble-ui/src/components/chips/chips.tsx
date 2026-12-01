@@ -166,7 +166,7 @@ export class EUIChips {
         if (!this.hostEl.isConnected) return;
         if (!this.chipsEl) {
             this.chipsEl = document.createElement('ul');
-            this.chipsEl.className = 'suggestion-list';
+            this.chipsEl.className = 'suggestion-list eui-chips-suggestions';
             document.body.appendChild(this.chipsEl);
             // use mousedown so clicks on the list don't blur the input before click
             this.chipsEl.addEventListener('mousedown', () => {
@@ -226,7 +226,7 @@ export class EUIChips {
 
         if (!this.chipsMenuEl) {
             this.chipsMenuEl = document.createElement('div');
-            this.chipsMenuEl.classList.add("chips-menu");
+            this.chipsMenuEl.classList.add("chips-menu", "eui-chips-selected-menu");
             document.body.appendChild(this.chipsMenuEl);
         } else {
             this.chipsMenuEl.style.display = "flex"

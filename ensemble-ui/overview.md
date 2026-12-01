@@ -120,3 +120,7 @@ Run `npm run tokens` to regenerate the two checked-in token outputs from canonic
 ## CSS architecture audit (EUI-5.01)
 
 Run `npm run audit:css -- --summary` for source inventory totals or `node scripts/audit-css.mjs` for line-level JSON. The audit follows literal Stencil stylesheet declarations and distinguishes light DOM, shadow DOM, root selector shapes, nesting, literal and token-backed declarations, physical horizontal properties and repeated groups. It is informational, not a Sass/cascade evaluator. See `docs/CSS-ARCHITECTURE-AUDIT.md` for the v0.0.35 baseline and approved Phase 5 sequence. Preserve native Button/Badge contracts, global theme utilities, shared Calendar sheets and detached popup ownership during later changes.
+
+## CSS selector ownership (EUI-5.02)
+
+Use zero-specificity `:where(eui-...)` guards for internal light-DOM roots, direct children where render structure permits, and explicit namespaced classes for detached popups. Retain legacy DOM class names and intentional native Button/Badge and table styling contracts. Plain disabled buttons are no longer styled by EUI unless they carry a recognized EUI marker. See `docs/CSS-ISOLATION.md` for portal identities, compatibility boundaries and verification.

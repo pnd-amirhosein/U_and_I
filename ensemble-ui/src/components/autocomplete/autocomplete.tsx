@@ -135,7 +135,7 @@ export class EUIAutoComplete {
       if (this.interactionLocked) return;
     if (!this.dropdownEl) {
       this.dropdownEl = document.createElement('ul');
-      this.dropdownEl.className = 'suggestion-list';
+      this.dropdownEl.className = 'suggestion-list eui-autocomplete-suggestions';
       document.body.appendChild(this.dropdownEl);
       this.dropdownEl.addEventListener('mousedown', () => {
         this.dropdownClicked = true;

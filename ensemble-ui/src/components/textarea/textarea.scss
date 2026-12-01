@@ -1,16 +1,6 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
 
-:host {
-
-    .textarea,
-    .icon-bar {
-        display: block;
-        background-color: inherit;
-        color: inherit;
-    }
-}
-
-.textarea-wrapper {
+:where(eui-textarea) > .textarea-wrapper {
     position: relative;
 
     $icon-height: var(--space-5xl);
@@ -170,9 +160,9 @@
     }
 }
 
-.textarea-wrapper[data-eui-disabled="true"] { opacity: .6; cursor: not-allowed; }
-.textarea-wrapper[data-eui-disabled="true"] textarea { cursor: not-allowed; }
-.textarea-wrapper .textarea .icon-bar > eui-icon.eui-text-loading {
+:where(eui-textarea) > .textarea-wrapper[data-eui-disabled="true"] { opacity: .6; cursor: not-allowed; }
+:where(eui-textarea) > .textarea-wrapper[data-eui-disabled="true"] textarea { cursor: not-allowed; }
+:where(eui-textarea) > .textarea-wrapper .textarea .icon-bar > eui-icon.eui-text-loading {
     flex: 0 0 auto;
     width: var(--space-3xl);
     height: var(--space-3xl);
@@ -182,5 +172,5 @@
 }
 @keyframes eui-textarea-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
-    .textarea-wrapper .textarea .icon-bar > eui-icon.eui-text-loading { animation: none; }
+    :where(eui-textarea) > .textarea-wrapper .textarea .icon-bar > eui-icon.eui-text-loading { animation: none; }
 }
