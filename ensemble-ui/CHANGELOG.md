@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.38
+
+### EUI-5.03 · Specificity and nesting cleanup
+
+- Flatten Stepper roles and Calendar Day/Week event rules; reduce Stepper artwork and compact Input clear-action selector specificity while preserving existing class identities and visual defaults.
+- Make Stepper disabled/readonly cursors win over hover (disabled wins compound states); keep Paginator locked items and boundary arrows out of interactive hover rules. Remove two redundant boundary-arrow important overrides.
+- Restrict global autofill treatment to EUI Input's native field and explicit native `input.eui-autofill` opt-in. Remove a redundant text-fill declaration, preserve scheme and browser-priority handling.
+- Add six source/fixture regression groups and a real Dart Sass emitted-selector regression. See `docs/CSS-SPECIFICITY.md` for compatibility details, measured changes and remaining review areas.
+
 ## 0.0.37
 
 ### EUI-5.02 · Selector isolation and namespacing

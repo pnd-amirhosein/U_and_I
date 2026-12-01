@@ -19,15 +19,17 @@ eui-icon {
     justify-content: center;
 }
 
-// force change auto-fill sugly style:
-// somehow it works here not inside the component's style
-// maybe rendering priority!
+// Keep autofill in the global stylesheet for browser rendering priority,
+// but limit it to the actual EUI native input or explicit native opt-in.
 
-input:-webkit-autofill,
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus,
-input:-webkit-autofill:active {
-    -webkit-text-fill-color: inherit !important;
+:where(eui-input > .input-wrapper > .input) > input:-webkit-autofill,
+:where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:hover,
+:where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:focus,
+:where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:active,
+input:where(.eui-autofill):-webkit-autofill,
+input:where(.eui-autofill):-webkit-autofill:hover,
+input:where(.eui-autofill):-webkit-autofill:focus,
+input:where(.eui-autofill):-webkit-autofill:active {
     -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
     box-shadow: 0 0 0 1000px transparent inset !important;
     background-color: transparent !important;

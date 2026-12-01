@@ -14,6 +14,12 @@
         border: 1px solid var(--color-neutral-500);
     }
 
+    // Locked paginators and boundary arrows must not enter the interactive hover state.
+    &:where(:not(.pg--disabled, :disabled, [data-eui-readonly="true"])) .item:not(.separator, .disable):hover {
+        background-color: var(--color-secondary-300);
+        cursor: pointer;
+    }
+
     .item {
         border-radius: var(--radius-md);
         padding: var(--space-lg);
@@ -33,11 +39,6 @@
         }
 
         transform: scalePx(2);
-
-        &:not(.separator):hover {
-            background-color: var(--color-secondary-300);
-            cursor: pointer;
-        }
 
         &.active {
             color: var(--color-primary-300);
@@ -117,8 +118,8 @@
         &.disable {
             
             &:hover{
-                cursor: default !important;
-                background-color: unset  !important;
+                cursor: default;
+                background-color: unset;
             }
 
             svg {
@@ -134,6 +135,8 @@
     &.pg--disabled,
     &:disabled {
         background-color: var(--color-neutral-100);
+
+        .item { cursor: default; }
 
         * {
             color: var(--color-neutral-200);

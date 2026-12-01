@@ -194,3 +194,7 @@ The audit is informational: findings intentionally do not fail the build. Six pe
 ## Follow-up: EUI-5.02
 
 The v0.0.37 isolation work is recorded in `CSS-ISOLATION.md`; this document remains the historical v0.0.36 audit baseline.
+
+## Follow-up: EUI-5.03
+
+See `CSS-SPECIFICITY.md` for the v0.0.38 targeted nesting, state-cascade and autofill changes. The original inventory and source line references above remain the historical v0.0.35 audit baseline.

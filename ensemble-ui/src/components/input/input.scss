@@ -165,8 +165,9 @@
         }
 
         // The clear action must not inherit the full-size icon-bar padding.
+        // One role class is enough to beat the base icon rule without its full ancestry.
         // Keep its artwork and clickable area independent of the input height.
-        .input .icon-bar > eui-icon.clear-button {
+        .input :where(.icon-bar) > eui-icon.clear-button {
             flex: 0 0 auto;
             width: var(--space-3xl);
             height: var(--space-3xl);

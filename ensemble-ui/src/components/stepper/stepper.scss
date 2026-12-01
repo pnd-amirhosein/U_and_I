@@ -1,163 +1,149 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
 
+// Explicit role paths keep the state cascade visible without seven levels of Sass nesting.
 eui-stepper {
     display: contents;
+}
 
-    .stp {
-        display: flex;
-        justify-content: space-between;
+eui-stepper .stp {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+eui-stepper .stp .stp--horizontal {
+    flex-direction: row;
+}
+
+eui-stepper .stp .step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    flex-grow: 1;
+}
+
+eui-stepper .stp .step .top {
+    height: calc(var(--space-3xl) + 2px + var(--space-2xl));
+    display: block;
+    width: calc(100% + var(--space-lg));
+    position: relative;
+    overflow: hidden;
+    padding: var(--space-lg);
+    box-sizing: border-box;
+
+    &::after {
+        content: '';
         width: 100%;
+        position: absolute;
+        top: calc(50% - 1px);
+        left: calc(var(--space-3xl) + 1px + var(--space-lg));
+        height: 1px;
+        background: red;
+    }
 
-        .stp--horizontal {
-            flex-direction: row;
-        }
+    &.pending::after { background: var(--color-neutral-300); }
+    &.in-progress::after { background: var(--color-primary-300); }
+    &.done::after { background: var(--color-secondary-300); }
 
-        .step {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-lg);
-            flex-grow: 1;
+    .pending,
+    .in-progress {
+        border-radius: 9999999px;
+        height: var(--space-3xl);
+        aspect-ratio: 1/1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
 
-            .top {
-                height: calc(var(--space-3xl) + 2px + var(--space-2xl));
-                display: block;
-                width: calc(100% + var(--space-lg));
-                position: relative;
-                overflow: hidden;
-                padding: var(--space-lg);
-                box-sizing: border-box;
+    .in-progress { border: 1px solid var(--color-primary-300); }
+    .pending { border: 1px solid var(--color-neutral-300); }
+}
 
-                .checkbox-icon {
-                    box-sizing: content-box;
-                    height: var(--space-3xl);
-                    aspect-ratio: 1 / 1;
-                    display: block;
-                    border: 1px solid var(--color-secondary-300);
-                    border-radius: 99999px;
+eui-stepper .stp .step .top .in-progress .inner {
+    border-radius: 9999999px;
+    background-color: var(--color-primary-300);
+    height: var(--space-lg);
+    aspect-ratio: 1/1;
+}
 
-                    eui-icon {
-                        height: var(--space-3xl);
-                        aspect-ratio: 1 / 1;
+eui-stepper .stp .step .top .checkbox-icon {
+    box-sizing: content-box;
+    height: var(--space-3xl);
+    aspect-ratio: 1 / 1;
+    display: block;
+    border: 1px solid var(--color-secondary-300);
+    border-radius: 99999px;
 
-                        svg {
-                            fill: var(--color-secondary-300);
-                        }
-                    }
+    eui-icon {
+        height: var(--space-3xl);
+        aspect-ratio: 1 / 1;
+    }
+}
 
-                }
+// Keep the same ancestry, but allow targeted consumer artwork overrides.
+eui-stepper .stp .step .top :where(.checkbox-icon eui-icon) svg {
+    fill: var(--color-secondary-300);
+}
 
-                &::after {
-                    content: '';
-                    width: 100%;
-                    position: absolute;
-                    top: calc(50% - 1px);
-                    left: calc(var(--space-3xl) + 1px + var(--space-lg));
-                    height: 1px;
-                    background: red;
-                }
+eui-stepper .stp .step:last-child {
+    flex-grow: unset;
 
-                &.pending::after {
-                    background: var(--color-neutral-300);
-                }
+    .top::after { display: none; }
+}
 
-                &.in-progress::after {
-                    background: var(--color-primary-300);
-                }
+eui-stepper .stp .step .bottom {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    width: fit-content;
 
-                &.done::after {
-                    background: var(--color-secondary-300);
-                }
+    .step-counter {
+        font-size: var(--font-caption-fontSize);
+        font-weight: var(--font-caption-fontWeight);
+        text-wrap-mode: nowrap;
+    }
 
-                .pending,
-                .in-progress {
-                    border-radius: 9999999px;
-                    height: var(--space-3xl);
-                    aspect-ratio: 1/1;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                }
+    .title {
+        font-size: var(--font-h4-fontSize);
+        font-weight: var(--font-h4-fontWeight);
+        text-wrap-mode: nowrap;
+    }
 
-                .in-progress {
-                    border: 1px solid var(--color-primary-300);
+    &:hover {
+        cursor: pointer;
+        background-color: var(--color-neutral-100);
 
-                    .inner {
-                        border-radius: 9999999px;
-                        background-color: var(--color-primary-300);
-                        height: var(--space-lg);
-                        aspect-ratio: 1/1;
-                    }
-                }
-
-                .pending {
-                    border: 1px solid var(--color-neutral-300);
-                }
-
-            }
-
-            &:last-child {
-                flex-grow: unset;
-
-                .top::after {
-                    display: none;
-                }
-            }
-
-            .bottom {
-                display: flex;
-                flex-direction: column;
-                gap: var(--space-lg);
-                padding: var(--space-lg);
-                border-radius: var(--radius-lg);
-                width: fit-content;
-
-                .step-counter {
-                    font-size: var(--font-caption-fontSize);
-                    font-weight: var(--font-caption-fontWeight);
-                    text-wrap-mode: nowrap;
-                }
-
-                .title {
-                    font-size: var(--font-h4-fontSize);
-                    font-weight: var(--font-h4-fontWeight);
-                    text-wrap-mode: nowrap;
-                }
-
-                &:hover {
-                    cursor: pointer;
-                    background-color: var(--color-neutral-100);
-
-                    @include scheme.dark {
-                        background-color: var(--color-neutral-700);
-                    }
-                }
-            }
-        }
-
-        &.stp--vertical {
-            flex-direction: column;
-            width: fit-content;
-
-            .step {
-                flex-direction: row;
-                width: fit-content;
-                gap: var(--space-3xl);
-
-                .top {
-                    height: calc(100% + var(--space-lg));
-
-                    &::after {
-                        width: 1px;
-                        left: calc(50% - 1px);
-                        top: calc(var(--space-3xl) + 1px + var(--space-lg));
-                        height: 100%;
-                    }
-                }
-            }
+        @include scheme.dark {
+            background-color: var(--color-neutral-700);
         }
     }
 }
 
+eui-stepper .stp.stp--vertical {
+    flex-direction: column;
+    width: fit-content;
+
+    .step {
+        flex-direction: row;
+        width: fit-content;
+        gap: var(--space-3xl);
+    }
+}
+
+eui-stepper .stp.stp--vertical .step .top {
+    height: calc(100% + var(--space-lg));
+
+    &::after {
+        width: 1px;
+        left: calc(50% - 1px);
+        top: calc(var(--space-3xl) + 1px + var(--space-lg));
+        height: 100%;
+    }
+}
+
 eui-stepper .stp[data-eui-disabled="true"] { opacity: .6; }
-eui-stepper .stp[data-eui-disabled="true"] .bottom { cursor: not-allowed; }
-eui-stepper .stp[data-eui-readonly="true"] .bottom { cursor: default; }
+// Match hover specificity; disabled wins when both flags are present.
+eui-stepper .stp[data-eui-readonly="true"] .step .bottom { cursor: default; }
+eui-stepper .stp[data-eui-disabled="true"] .step .bottom { cursor: not-allowed; }

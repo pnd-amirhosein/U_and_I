@@ -124,3 +124,7 @@ Run `npm run audit:css -- --summary` for source inventory totals or `node script
 ## CSS selector ownership (EUI-5.02)
 
 Use zero-specificity `:where(eui-...)` guards for internal light-DOM roots, direct children where render structure permits, and explicit namespaced classes for detached popups. Retain legacy DOM class names and intentional native Button/Badge and table styling contracts. Plain disabled buttons are no longer styled by EUI unless they carry a recognized EUI marker. See `docs/CSS-ISOLATION.md` for portal identities, compatibility boundaries and verification.
+
+## CSS specificity and nesting (EUI-5.03)
+
+See [CSS specificity conventions and migration](docs/CSS-SPECIFICITY.md). Keep state precedence explicit; flatten role/state rules without changing ownership, declaration order or default token values. Stepper and Paginator locked hover states now respect their interaction flags, and the compact Input clear action retains its independent square. Browser autofill styling stays global for load order, but requires the EUI native field or the explicit `eui-autofill` class on a native input. The audit remains informational; targeted tests protect the changed sheets.
