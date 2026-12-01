@@ -85,3 +85,7 @@ See [design token audit](docs/DESIGN-TOKEN-AUDIT.md) for the complete generated 
 ### Token reference corrections (v0.0.27)
 
 See the [4.02 follow-up](docs/DESIGN-TOKEN-AUDIT.md#8-token-reference-corrections-v0027). Use typography tokens with their matching CSS properties. Calendar day/week hour height is based on `--font-form-fontSize` independently of caption labels. Preserve existing generated token names and values even when unused in core source. The audit distinguishes fallback-backed external references, locally declared names and missing required references; these are static classifications, not cascade guarantees. Metadata retains the existing manifest shape and reports external references with explicit fallbacks separately.
+
+### Semantic design tokens (v0.0.28)
+
+See [semantic token conventions](docs/SEMANTIC-TOKENS.md). The source registry `packages/core/tokens/semantic.json` records light/dark primitive mappings for 40 semantic roles. Use `var(--eui-role, var(--color-primitive))` at the consuming declaration, with its scheme-specific primitive fallback. Do not bind these aliases unconditionally on `:root`: computed custom-property inheritance would mask existing descendant primitive overrides. Eleven pilot components consume the new hooks; remaining raw references and media queries are retained for incremental migration. `audit:tokens` distinguishes the roles from optional external hooks; metadata includes the documented light fallback expression. Runtime theme switching and overlay theme inheritance remain later Phase 4 work.

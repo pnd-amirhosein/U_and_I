@@ -3,7 +3,7 @@ import path from 'node:path';
 import fg from 'fast-glob';
 
 import { log } from '../../_shared/logger.mjs';
-import { scanTokenSource } from '../../audit-tokens.mjs';
+import { readSemanticTokens, scanTokenSource } from '../../audit-tokens.mjs';
 import { PATHS, ROOT } from '../config';
 import type { ManifestToken } from '../types/manifest';
 import type { NormalizedComponent } from '../types/pipeline';
@@ -49,6 +49,12 @@ export async function extractTokens(): Promise<void> {
 
   const components = await readJson<NormalizedComponent[]>(PATHS.normalizedProps);
   const definitions = tokenDefinitions(await fs.readFile(PATHS.tokenSource, 'utf8'));
+  // The manifest's value remains a string. For semantic hooks, report the
+  // documented light fallback expression, not a purported computed value.
+  const semantic = readSemanticTokens(ROOT) as Record<string, { light: string; dark: string }>;
+  for (const [name, role] of Object.entries(semantic)) {
+    if (definitions.has(role.light)) definitions.set(name, `var(${role.light})`);
+  }
 
   let usages = 0;
   let unresolved = 0;

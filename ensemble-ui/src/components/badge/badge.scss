@@ -16,30 +16,30 @@
 
 .bdg--primary,
 .bdg[color="primary"] {
-    background-color: var(--color-primary-100);
-    border-color: var(--color-primary-100);
-    color: var(--color-primary-400);
+    background-color: var(--eui-status-primary-surface, var(--color-primary-100));
+    border-color: var(--eui-status-primary-surface, var(--color-primary-100));
+    color: var(--eui-status-primary-text, var(--color-primary-400));
 }
 
 .bdg--success,
 .bdg[color="success"] {
-    background-color: var(--color-success-100);
-    border-color: var(--color-success-100);
-    color: var(--color-success-400);
+    background-color: var(--eui-status-success-surface, var(--color-success-100));
+    border-color: var(--eui-status-success-surface, var(--color-success-100));
+    color: var(--eui-status-success-text, var(--color-success-400));
 }
 
 .bdg--warning,
 .bdg[color="warning"] {
-    background-color: var(--color-warning-100);
-    border-color: var(--color-warning-100);
-    color: var(--color-warning-400);
+    background-color: var(--eui-status-warning-surface, var(--color-warning-100));
+    border-color: var(--eui-status-warning-surface, var(--color-warning-100));
+    color: var(--eui-status-warning-text, var(--color-warning-400));
 }
 
 .bdg--danger,
 .bdg[color="danger"] {
-    background-color: var(--color-danger-100);
-    border-color: var(--color-danger-100);
-    color: var(--color-danger-400);
+    background-color: var(--eui-status-danger-surface, var(--color-danger-100));
+    border-color: var(--eui-status-danger-surface, var(--color-danger-100));
+    color: var(--eui-status-danger-text, var(--color-danger-400));
 }
 
 .bdg--outline,
@@ -52,9 +52,9 @@
 
 .bdg--pending,
 .bdg[color="pending"] {
-    background-color: var(--color-neutral-200);
-    border-color: var(--color-neutral-200);
-    color: var(--color-neutral-400);
+    background-color: var(--eui-status-pending-surface, var(--color-neutral-200));
+    border-color: var(--eui-status-pending-surface, var(--color-neutral-200));
+    color: var(--eui-status-pending-text, var(--color-neutral-400));
 }
 
 .bdg--outline-filled,
@@ -94,37 +94,37 @@
 
     .bdg--primary,
     .bdg[color="primary"] {
-        background-color: var(--color-primary-400);
-        border-color: var(--color-primary-400);
-        color: var(--color-primary-100);
+        background-color: var(--eui-status-primary-surface, var(--color-primary-400));
+        border-color: var(--eui-status-primary-surface, var(--color-primary-400));
+        color: var(--eui-status-primary-text, var(--color-primary-100));
     }
 
     .bdg--success,
     .bdg[color="success"] {
-        background-color: var(--color-success-400);
-        border-color: var(--color-success-400);
-        color: var(--color-success-100);
+        background-color: var(--eui-status-success-surface, var(--color-success-400));
+        border-color: var(--eui-status-success-surface, var(--color-success-400));
+        color: var(--eui-status-success-text, var(--color-success-100));
     }
 
     .bdg--warning,
     .bdg[color="warning"] {
-        background-color: var(--color-warning-400);
-        border-color: var(--color-warning-400);
-        color: var(--color-warning-100);
+        background-color: var(--eui-status-warning-surface, var(--color-warning-400));
+        border-color: var(--eui-status-warning-surface, var(--color-warning-400));
+        color: var(--eui-status-warning-text, var(--color-warning-100));
     }
 
     .bdg--danger,
     .bdg[color="danger"] {
-        background-color: var(--color-danger-400);
-        border-color: var(--color-danger-400);
-        color: var(--color-danger-100);
+        background-color: var(--eui-status-danger-surface, var(--color-danger-400));
+        border-color: var(--eui-status-danger-surface, var(--color-danger-400));
+        color: var(--eui-status-danger-text, var(--color-danger-100));
     }
 
     .bdg--pending,
     .bdg[color="pending"] {
-        background-color: var(--color-neutral-400);
-        border-color: var(--color-neutral-400);
-        color: var(--color-neutral-200);
+        background-color: var(--eui-status-pending-surface, var(--color-neutral-400));
+        border-color: var(--eui-status-pending-surface, var(--color-neutral-400));
+        color: var(--eui-status-pending-text, var(--color-neutral-200));
     }
 
     .bdg--outline-filled,

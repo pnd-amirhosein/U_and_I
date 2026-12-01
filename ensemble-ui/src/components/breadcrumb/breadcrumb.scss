@@ -11,15 +11,15 @@
         justify-content: center;
 
         &:last-of-type {
-            color: var(--color-secondary-300);
+            color: var(--eui-text-accent, var(--color-secondary-300));
         }
 
         &:hover {
             cursor: pointer;
-            background-color: var(--color-neutral-100);
+            background-color: var(--eui-surface-hover, var(--color-neutral-100));
             
             @media (prefers-color-scheme: dark) {
-                background-color: var(--color-neutral-600);
+                background-color: var(--eui-surface-hover, var(--color-neutral-600));
             }
         }
     }

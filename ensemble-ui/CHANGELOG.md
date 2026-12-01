@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.28
+
+### EUI-4.03 · Semantic design tokens
+
+- Establish a 40-role light/dark semantic registry and adopt 173 fallback-backed usages across 11 component stylesheets. Preserve all 91 primitive tokens, independent legacy palette aliases, existing scoped primitive overrides, default appearance and original media queries.
+- Report semantic roles separately in the token audit, including missing primitive mappings, unregistered names and incorrect fallbacks. Expose semantic light fallback expressions alongside primitive dependencies in the existing metadata schema.
+- Add six regression tests covering registry integrity, scheme-specific fallback mappings, alias compatibility, diagnostics and metadata. No runtime component API or dependency changes. See `docs/SEMANTIC-TOKENS.md`.
+
 ## 0.0.27
 
 ### EUI-4.02 · Token reference corrections

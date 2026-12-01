@@ -1,0 +1,162 @@
+{
+  "--eui-action-active-text": {
+    "light": "--color-neutral-800",
+    "dark": "--color-neutral-800"
+  },
+  "--eui-action-danger": {
+    "light": "--color-danger-300",
+    "dark": "--color-danger-300"
+  },
+  "--eui-action-danger-hover": {
+    "light": "--color-danger-400",
+    "dark": "--color-danger-400"
+  },
+  "--eui-action-info": {
+    "light": "--color-info-300",
+    "dark": "--color-info-300"
+  },
+  "--eui-action-info-hover": {
+    "light": "--color-info-400",
+    "dark": "--color-info-400"
+  },
+  "--eui-action-neutral-active": {
+    "light": "--color-neutral-200",
+    "dark": "--color-neutral-500"
+  },
+  "--eui-action-neutral-border": {
+    "light": "--color-neutral-300",
+    "dark": "--color-neutral-400"
+  },
+  "--eui-action-neutral-hover": {
+    "light": "--color-neutral-100",
+    "dark": "--color-neutral-700"
+  },
+  "--eui-action-neutral-text": {
+    "light": "--color-neutral-500",
+    "dark": "--color-neutral-200"
+  },
+  "--eui-action-primary": {
+    "light": "--color-primary-300",
+    "dark": "--color-primary-300"
+  },
+  "--eui-action-primary-hover": {
+    "light": "--color-secondary-300",
+    "dark": "--color-secondary-300"
+  },
+  "--eui-action-success": {
+    "light": "--color-success-300",
+    "dark": "--color-success-300"
+  },
+  "--eui-action-success-hover": {
+    "light": "--color-success-400",
+    "dark": "--color-success-400"
+  },
+  "--eui-action-warning": {
+    "light": "--color-warning-300",
+    "dark": "--color-warning-300"
+  },
+  "--eui-action-warning-hover": {
+    "light": "--color-warning-400",
+    "dark": "--color-warning-400"
+  },
+  "--eui-border": {
+    "light": "--color-neutral-200",
+    "dark": "--color-neutral-500"
+  },
+  "--eui-border-subtle": {
+    "light": "--color-neutral-200",
+    "dark": "--color-neutral-600"
+  },
+  "--eui-selection-disabled-surface": {
+    "light": "--color-neutral-100",
+    "dark": "--color-neutral-600"
+  },
+  "--eui-selection-surface": {
+    "light": "--color-secondary-100",
+    "dark": "--color-secondary-400"
+  },
+  "--eui-selection-text": {
+    "light": "--color-secondary-400",
+    "dark": "--color-secondary-100"
+  },
+  "--eui-status-danger-surface": {
+    "light": "--color-danger-100",
+    "dark": "--color-danger-400"
+  },
+  "--eui-status-danger-text": {
+    "light": "--color-danger-400",
+    "dark": "--color-danger-100"
+  },
+  "--eui-status-info-surface": {
+    "light": "--color-info-100",
+    "dark": "--color-info-400"
+  },
+  "--eui-status-info-text": {
+    "light": "--color-info-400",
+    "dark": "--color-info-100"
+  },
+  "--eui-status-pending-surface": {
+    "light": "--color-neutral-200",
+    "dark": "--color-neutral-400"
+  },
+  "--eui-status-pending-text": {
+    "light": "--color-neutral-400",
+    "dark": "--color-neutral-200"
+  },
+  "--eui-status-primary-surface": {
+    "light": "--color-primary-100",
+    "dark": "--color-primary-400"
+  },
+  "--eui-status-primary-text": {
+    "light": "--color-primary-400",
+    "dark": "--color-primary-100"
+  },
+  "--eui-status-success-surface": {
+    "light": "--color-success-100",
+    "dark": "--color-success-400"
+  },
+  "--eui-status-success-text": {
+    "light": "--color-success-400",
+    "dark": "--color-success-100"
+  },
+  "--eui-status-warning-surface": {
+    "light": "--color-warning-100",
+    "dark": "--color-warning-400"
+  },
+  "--eui-status-warning-text": {
+    "light": "--color-warning-400",
+    "dark": "--color-warning-100"
+  },
+  "--eui-surface": {
+    "light": "--color-neutral-50",
+    "dark": "--color-neutral-900"
+  },
+  "--eui-surface-disabled": {
+    "light": "--color-neutral-200",
+    "dark": "--color-neutral-800"
+  },
+  "--eui-surface-hover": {
+    "light": "--color-neutral-100",
+    "dark": "--color-neutral-600"
+  },
+  "--eui-text": {
+    "light": "--color-neutral-900",
+    "dark": "--color-neutral-50"
+  },
+  "--eui-text-accent": {
+    "light": "--color-secondary-300",
+    "dark": "--color-secondary-300"
+  },
+  "--eui-text-disabled": {
+    "light": "--color-neutral-300",
+    "dark": "--color-neutral-500"
+  },
+  "--eui-track": {
+    "light": "--color-neutral-100",
+    "dark": "--color-neutral-600"
+  },
+  "--eui-track-fill": {
+    "light": "--color-secondary-300",
+    "dark": "--color-secondary-300"
+  }
+}

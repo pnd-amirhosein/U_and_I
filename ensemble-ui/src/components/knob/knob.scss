@@ -15,15 +15,15 @@ eui-knob {
         }
 
         .track {
-            stroke: var(--color-neutral-100);
+            stroke: var(--eui-track, var(--color-neutral-100));
 
             @media (prefers-color-scheme: dark) {
-                stroke: var(--color-neutral-600);
+                stroke: var(--eui-track, var(--color-neutral-600));
             }
         }
 
         .progress {
-            stroke: var(--color-secondary-300);
+            stroke: var(--eui-track-fill, var(--color-secondary-300));
         }
 
         &:hover {
@@ -48,7 +48,7 @@ eui-knob {
         display: flex;
         align-items: center;
         justify-content: center;
-        color: var(--color-secondary-300);
+        color: var(--eui-text-accent, var(--color-secondary-300));
         font-size: var(--font-form-fontSize);
         font-weight: var(--font-form-fontWeight);
     }
