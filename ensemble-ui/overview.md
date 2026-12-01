@@ -76,3 +76,8 @@ See [v0.0.24 method migration](docs/API-MIGRATION-0.0.24.md). Public Stencil met
 ### Compatibility review (v0.0.25)
 
 See [Phase 3 final API audit and migration guide](docs/API-MIGRATION-0.0.25.md). Run `npm run verify:api` to compare source contracts against `scripts/api-baseline.json`, the approved v0.0.24 declaration snapshot. The compatibility tests also run before builds through `test:unit`. Review any changes to the baseline explicitly; regenerate wrappers and validate actual framework consumers for runtime changes. Phase 3 intentionally retains legacy contracts and documented behavior exceptions.
+
+
+## Design tokens and theming (EUI-4.01)
+
+See [design token audit](docs/DESIGN-TOKEN-AUDIT.md) for the complete generated token inventory, source usage and Phase 4 priorities. Run `npm run audit:tokens` for a read-only static report. Existing CSS names and visual defaults are unchanged; the planned semantic/component layers and runtime theme selection are not implemented yet.

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.26
+
+### EUI-4.01 · Design token audit
+
+- Inventory 91 generated CSS tokens, 1,013 source references, 23 unused candidates, 123 dark-mode blocks and 12 Calendar typography misuse locations. Retain all existing names and values; distinguish the intentional `--icon-color` fallback hook.
+- Document generator, runtime theme gaps, overlay inheritance risks, metadata limitations and Phase 4 migration priorities in `docs/DESIGN-TOKEN-AUDIT.md`.
+- Add read-only `npm run audit:tokens` and five regression tests. No runtime, stylesheet, dependency or public API changes.
+
 ## 0.0.25
 
 ### EUI-3.08 · Backward compatibility and final public API audit

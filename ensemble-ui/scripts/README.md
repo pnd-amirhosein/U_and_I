@@ -68,3 +68,8 @@ Scripts use consistent terminal states:
 - `DONE` successful command completion
 
 No external logging package is required by these scripts.
+
+
+## Design token audit
+
+Run `npm run audit:tokens` (or `node scripts/audit-tokens.mjs` for JSON without npm output) to inventory generated tokens and literal SCSS/TSX references, unused candidates, fallback hooks, duplicate definitions, dark-mode queries and font-size/font-family mismatches. This report is read-only, not a Sass parser or failure gate. The five scanner regression tests run with `test:unit`. See `docs/DESIGN-TOKEN-AUDIT.md` for findings and scope.
