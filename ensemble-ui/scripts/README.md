@@ -107,3 +107,7 @@ The EUI-5.02 audit recognizes narrow `:where(eui-...)` owner guards and includes
 ## Shared Sass foundations
 
 The token gate validates the two declaration-only shared styling modules and their explicit `@use` / `@include` calls. `expandSharedStyles()` in `audit-tokens.mjs` supports only these known modules for metadata token usage and tests, not general Sass evaluation. The source CSS/token audits still count physical authored declarations and references (a shared declaration is counted once). `css-foundations.test.mjs` also compares the real Sass output against in-place expansion when Sass is installed. See `docs/CSS-FOUNDATIONS.md`.
+
+### CSS architecture verification
+
+Run `npm run verify:css` to check the authored core SCSS against `scripts/css-baseline.json`. The gate runs before build cleanup. `npm run audit:css -- --summary` is informational; `node scripts/verify-css.mjs --snapshot` prints a candidate baseline for explicit review only. See `docs/CSS-COMPATIBILITY.md` for exceptions, limitations and the Phase 5 review.

@@ -12,6 +12,7 @@
     max-width: calc(100vw - 16px);
     box-sizing: border-box;
     overflow-y: auto;
+    overflow-x: hidden;
     font-size: var(--font-paragraph-fontSize);
     font-weight: var(--font-paragraph-fontWeight);
     font-family: inherit;
@@ -46,4 +47,15 @@
 @mixin dark-surface {
     background: var(--eui-surface, var(--color-neutral-900));
     color: var(--eui-text, var(--color-neutral-50));
+}
+
+// Native scrolling stays available to mouse, touch and keyboard. The
+// transparent track exposes the popup surface instead of a white gutter.
+@mixin scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-neutral-400) transparent;
+}
+
+@mixin dark-scrollbar {
+    scrollbar-color: var(--color-neutral-300) transparent;
 }

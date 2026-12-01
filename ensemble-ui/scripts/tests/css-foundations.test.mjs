@@ -41,7 +41,7 @@ function findRule(tree, selector) {
 }
 
 test('shared foundations emit declarations only and keep all selector and scheme ownership in their consumers', () => {
-    for (const [module, expected] of [['popup', ['shell', 'visible', 'item', 'selection-row', 'item-hover', 'dark-surface']],
+    for (const [module, expected] of [['popup', ['shell', 'visible', 'item', 'selection-row', 'item-hover', 'dark-surface', 'scrollbar', 'dark-scrollbar']],
         ['text-control', ['icon-action', 'number-controls', 'alert']]]) {
         const source = ast(read(join(root, `packages/core/theme/_${module}.scss`)));
         assert.deepEqual(source.nodes.map(n => n.params), expected);
@@ -64,7 +64,7 @@ test('popup shells share ordered declarations without imposing selection-row geo
     const trees = components.slice(0, 3).map(n => ast(expanded(n)));
     const rules = trees.map((tree, i) => findRule(tree, i === 2 ? '.eui-chips-suggestions,\n.eui-chips-selected-menu' : `.eui-${components[i]}-suggestions`)[0]);
     const shell = declarations(rules[0]);
-    assert.equal(shell.length, 17);
+    assert.equal(shell.length, 20);
     assert.deepEqual(declarations(rules[1]), shell);
     assert.deepEqual(declarations(rules[2]), shell);
     const rows = rules.map(rule => declarations(rule.nodes.find(n => n.type === 'rule' && n.selector === '& li')));
@@ -84,7 +84,8 @@ test('Input and Textarea share actions, number controls and alerts while retaini
     assert.deepEqual(declarations(findRule(input, '.number-controls')[0]), declarations(findRule(textarea, '.number-controls')[0]));
     assert.deepEqual(declarations(findRule(input, '.alert')[0]), declarations(findRule(textarea, '.alert')[0]));
     assert.ok(findRule(input, '.input :where(.icon-bar) > eui-icon.clear-button').length === 1);
-    assert.ok(declarations(findRule(textarea, 'textarea')[0]).some(([p, v]) => p === 'resize' && v === 'vertical'));
+    assert.ok(declarations(findRule(textarea, '.textarea')[0]).some(([p, v]) => p === 'resize' && v === 'vertical'));
+    assert.ok(declarations(findRule(textarea, 'textarea')[0]).some(([p, v]) => p === 'resize' && v === 'none'));
 });
 
 test('shared style expansion follows only used declarations, preserves order and rejects missing or unsupported mixins', t => {

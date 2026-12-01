@@ -1,7 +1,7 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
 @use "../../../packages/core/theme/popup" as popup;
 
-:where(eui-autocomplete) .rotate {
+:where(eui-auto-complete) .rotate {
   animation: eui-autocomplete-spin 1s linear infinite;
 }
 
@@ -13,6 +13,7 @@
 
 .eui-autocomplete-suggestions {
   @include popup.shell;
+  @include popup.scrollbar;
 
   &[style*="visibility: visible"] {
     @include popup.visible;
@@ -27,12 +28,13 @@
   }
 }
 
-:where(eui-autocomplete) .icon-end {
+:where(eui-auto-complete) .icon-end {
   display: flex;
 }
 
 @include scheme.dark {
   .eui-autocomplete-suggestions {
     @include popup.dark-surface;
+    @include popup.dark-scrollbar;
   }
 }

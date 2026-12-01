@@ -1,4 +1,5 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
+@use "../../../packages/core/theme/popup" as popup;
 
 .eui-color-picker-popup {
   display: none;
@@ -15,6 +16,7 @@
   max-width: calc(100vw - 16px);
   max-height: calc(100vh - 16px);
   overflow-y: auto;
+  @include popup.scrollbar;
   box-shadow: var(--shadow-lg);
   transition:
     opacity var(--transition-fast),
@@ -26,6 +28,7 @@
   }
 
   @include scheme.dark {
+    @include popup.dark-scrollbar;
     background: var(--eui-color-picker-popup-background, var(--eui-surface, var(--color-neutral-900)));
     color: var(--eui-color-picker-popup-text, var(--eui-text, var(--color-neutral-50)));
     border: 1px solid var(--eui-color-picker-border, var(--eui-border, var(--color-neutral-500)));

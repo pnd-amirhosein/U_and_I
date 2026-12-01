@@ -146,3 +146,8 @@ See [responsive CSS layout](docs/CSS-RESPONSIVE.md). Side Nav reserves its colla
 ## RTL and detached overlay consistency (EUI-5.07)
 
 See [RTL and detached overlays](docs/CSS-RTL.md). Prefer HTML `dir` on the document or a local subtree. Logical separators, corners, connectors and navigation arrows follow direction; Slider maps physical pointer coordinates to its inline-start-relative fill. Side Nav retains its explicit direction prop. The six detached popup paths synchronize computed direction and semantic `dir` before Floating UI measures, observe ancestor `dir` changes while open, and restore owned styles/attributes on cleanup. CSS-only changes still use `refresh()` or reopening. Physical Color Picker/Toggle geometry remains unchanged. All 264 registered names and existing component APIs are preserved.
+
+
+## CSS validation and compatibility review (EUI-5.08)
+
+See [CSS compatibility and Phase 5 completion](docs/CSS-COMPATIBILITY.md). `npm run verify:css` protects actual host and popup ownership, enumerated global/native contracts, reviewed overrides, physical geometry exceptions, and per-sheet nesting budgets before build cleanup. Textarea resizing belongs to the entire bordered field; actions retain their reserved space. All six detached popup paths use thin native scheme-aware scrollbars with transparent tracks. Autocomplete host guards match `eui-auto-complete`. Public APIs, 264 registered customization names and dependencies remain unchanged.

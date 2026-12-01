@@ -1,0 +1,563 @@
+{
+  "schema": 1,
+  "files": {
+    "src/components/autocomplete/autocomplete.scss": {
+      "maxDepth": 3,
+      "deepRules": 0,
+      "important": [],
+      "directional": []
+    },
+    "src/components/badge/badge.scss": {
+      "maxDepth": 2,
+      "deepRules": 0,
+      "important": [
+        {
+          "context": ".bdg--text-icon, .bdg[type=\"text-icon\"]",
+          "property": "border-radius",
+          "value": "var(--eui-badge-text-radius, var(--radius-lg))"
+        },
+        {
+          "context": ".bdg--text, .bdg[type=\"text\"]",
+          "property": "border-radius",
+          "value": "var(--eui-badge-text-radius, var(--radius-lg))"
+        }
+      ],
+      "directional": [],
+      "roots": {
+        "reason": "Native Badge class and attribute API",
+        "selectors": [
+          ".bdg",
+          ".bdg--danger",
+          ".bdg--outline",
+          ".bdg--outline-filled",
+          ".bdg--pending",
+          ".bdg--primary",
+          ".bdg--success",
+          ".bdg--text",
+          ".bdg--text-icon",
+          ".bdg--warning",
+          ".bdg:not(.bdg[type=\"text\"], .bdg[type=\"text-icon\"])",
+          ".bdg[color=\"danger\"]",
+          ".bdg[color=\"outline\"]",
+          ".bdg[color=\"outline-filled\"]",
+          ".bdg[color=\"pending\"]",
+          ".bdg[color=\"primary\"]",
+          ".bdg[color=\"success\"]",
+          ".bdg[color=\"warning\"]",
+          ".bdg[type=\"text\"]",
+          ".bdg[type=\"text-icon\"]"
+        ]
+      }
+    },
+    "src/components/breadcrumb/breadcrumb.scss": {
+      "maxDepth": 3,
+      "deepRules": 0,
+      "important": [],
+      "directional": []
+    },
+    "src/components/button/button.scss": {
+      "maxDepth": 3,
+      "deepRules": 0,
+      "important": [],
+      "directional": [],
+      "roots": {
+        "reason": "Native Button class and attribute API",
+        "selectors": [
+          ".btn",
+          ".btn--danger",
+          ".btn--info",
+          ".btn--lg",
+          ".btn--md",
+          ".btn--neutral",
+          ".btn--outline",
+          ".btn--primary",
+          ".btn--sm",
+          ".btn--success",
+          ".btn--text-button",
+          ".btn--warning",
+          "button:disabled:where( .btn, .btn--sm, .btn--md, .btn--lg, .btn--primary, .btn--info, .btn--success, .btn--warning, .btn--danger, .btn--neutral, .btn--outline, .btn--text-button, [size=\"sm\"], [size=\"md\"], [size=\"lg\"], [variant=\"primary\"], [variant=\"info\"], [variant=\"success\"], [variant=\"warning\"], [variant=\"danger\"], [variant=\"neutral\"], [mode=\"outline\"], [mode=\"text-button\"] )",
+          "button[mode=\"outline\"]",
+          "button[mode=\"text-button\"]",
+          "button[size=\"lg\"]",
+          "button[size=\"md\"]",
+          "button[size=\"sm\"]",
+          "button[variant=\"danger\"]",
+          "button[variant=\"info\"]",
+          "button[variant=\"neutral\"]",
+          "button[variant=\"primary\"]",
+          "button[variant=\"success\"]",
+          "button[variant=\"warning\"]"
+        ]
+      }
+    },
+    "src/components/calendars/calendars.scss": {
+      "maxDepth": 5,
+      "deepRules": 100,
+      "important": [
+        {
+          "context": ":where(eui-month-view) > .eui--mnv / .days-grid / .day-cell",
+          "property": "border-radius",
+          "value": "0"
+        },
+        {
+          "context": ":where(eui-week-view) > .eui--wkv / .days-grid / .day-cell",
+          "property": "border-radius",
+          "value": "0"
+        },
+        {
+          "context": ":where(eui-day-view) > .eui--day / &>.days-grid / .day-cell",
+          "property": "border-radius",
+          "value": "0"
+        }
+      ],
+      "directional": []
+    },
+    "src/components/card/card.scss": {
+      "maxDepth": 4,
+      "deepRules": 11,
+      "important": [],
+      "directional": []
+    },
+    "src/components/checkbox/checkbox.scss": {
+      "maxDepth": 3,
+      "deepRules": 0,
+      "important": [
+        {
+          "context": ".chk / & *",
+          "property": "transition",
+          "value": "unset"
+        },
+        {
+          "context": ".chk / svg",
+          "property": "fill",
+          "value": "var(--color-neutral-50)"
+        },
+        {
+          "context": ".chk / svg / @include scheme.shadow-dark",
+          "property": "fill",
+          "value": "var(--color-neutral-900)"
+        },
+        {
+          "context": ".chk / &:active / svg",
+          "property": "fill",
+          "value": "var(--eui-checkbox-focus-color, var(--eui-focus-border, var(--color-primary-300)))"
+        },
+        {
+          "context": ".chk / &.chk--outline / svg",
+          "property": "fill",
+          "value": "var(--eui-checkbox-selected-color, var(--eui-selection-accent, var(--color-secondary-300)))"
+        }
+      ],
+      "directional": []
+    },
+    "src/components/chips/chips.scss": {
+      "maxDepth": 4,
+      "deepRules": 4,
+      "important": [
+        {
+          "context": ".eui-chips-suggestions, .eui-chips-selected-menu / & li / & svg",
+          "property": "fill",
+          "value": "transparent"
+        },
+        {
+          "context": ".eui-chips-suggestions, .eui-chips-selected-menu / & li / &.selected-item / svg",
+          "property": "fill",
+          "value": "var(--color-neutral-900)"
+        },
+        {
+          "context": ".eui-chips-suggestions, .eui-chips-selected-menu / & li / &.selected-item / svg / @include scheme.dark",
+          "property": "fill",
+          "value": "var(--color-neutral-50)"
+        }
+      ],
+      "directional": []
+    },
+    "src/components/color-picker/color-picker.scss": {
+      "maxDepth": 3,
+      "deepRules": 0,
+      "important": [
+        {
+          "context": ".eui-color-picker-popup / .color-area / .color-selector",
+          "property": "transition",
+          "value": "unset"
+        },
+        {
+          "context": ".eui-color-picker-popup / .hue-slider / .hue-selector",
+          "property": "transition",
+          "value": "unset"
+        },
+        {
+          "context": ".eui-color-picker-popup / .hex-input",
+          "property": "font-size",
+          "value": "var(--font-smallButton-fontSize)"
+        },
+        {
+          "context": ".eui-color-picker-popup / .hex-input",
+          "property": "font-weight",
+          "value": "var(--font-smallButton-fontWeight)"
+        },
+        {
+          "context": ":where(eui-color-picker) > .clp / .copy / eui-icon, .icon-wrapper",
+          "property": "transition",
+          "value": "none 0s ease 0s"
+        }
+      ],
+      "directional": [
+        {
+          "context": ".eui-color-picker-popup / .color-area / .color-selector",
+          "property": "left",
+          "value": "50%"
+        },
+        {
+          "context": ".eui-color-picker-popup / .hue-slider / .hue-selector",
+          "property": "left",
+          "value": "0"
+        }
+      ]
+    },
+    "src/components/datepicker/datepicker.scss": {
+      "maxDepth": 5,
+      "deepRules": 3,
+      "important": [
+        {
+          "context": ".eui-datepicker-menu / .eui--mntcard",
+          "property": "border",
+          "value": "unset"
+        }
+      ],
+      "directional": []
+    },
+    "src/components/dialogue/dialogue.scss": {
+      "maxDepth": 3,
+      "deepRules": 0,
+      "important": [],
+      "directional": []
+    },
+    "src/components/dropdown/dropdown.scss": {
+      "maxDepth": 4,
+      "deepRules": 1,
+      "important": [
+        {
+          "context": ".eui-dropdown-suggestions / & li / & svg",
+          "property": "fill",
+          "value": "transparent"
+        },
+        {
+          "context": ".eui-dropdown-suggestions / & li / &.selected-item / svg",
+          "property": "fill",
+          "value": "var(--color-neutral-900)"
+        },
+        {
+          "context": ".eui-dropdown-suggestions / & li / &.selected-item / svg / @include scheme.dark",
+          "property": "fill",
+          "value": "var(--color-neutral-50)"
+        }
+      ],
+      "directional": []
+    },
+    "src/components/empty-state/empty-state.scss": {
+      "maxDepth": 2,
+      "deepRules": 0,
+      "important": [],
+      "directional": []
+    },
+    "src/components/feed/feed.scss": {
+      "maxDepth": 5,
+      "deepRules": 9,
+      "important": [],
+      "directional": []
+    },
+    "src/components/icon/icon.scss": {
+      "maxDepth": 1,
+      "deepRules": 0,
+      "important": [],
+      "directional": []
+    },
+    "src/components/input/input.scss": {
+      "maxDepth": 5,
+      "deepRules": 12,
+      "important": [
+        {
+          "context": ":where(eui-input) > .input-wrapper / .input / input / &:focus-visible",
+          "property": "outline",
+          "value": "none"
+        }
+      ],
+      "directional": []
+    },
+    "src/components/knob/knob.scss": {
+      "maxDepth": 4,
+      "deepRules": 1,
+      "important": [
+        {
+          "context": "eui-knob / *",
+          "property": "transition-timing-function",
+          "value": "ease-out"
+        }
+      ],
+      "directional": [
+        {
+          "context": "eui-knob / .value",
+          "property": "right",
+          "value": "0"
+        }
+      ]
+    },
+    "src/components/paginator/paginator.scss": {
+      "maxDepth": 5,
+      "deepRules": 12,
+      "important": [
+        {
+          "context": ":where(eui-paginator) > .pg / & *",
+          "property": "transition-duration",
+          "value": "100ms"
+        },
+        {
+          "context": ":where(eui-paginator) > .pg / &.pg--disabled, &:disabled / @include scheme.dark / *",
+          "property": "cursor",
+          "value": "default"
+        },
+        {
+          "context": ":where(eui-paginator) > .pg / &.pg--disabled, &:disabled / @include scheme.dark / * / &.active",
+          "property": "color",
+          "value": "var(--color-neutral-500)"
+        },
+        {
+          "context": ":where(eui-paginator) > .pg / &.pg--disabled, &:disabled / @include scheme.dark / * / &.active / &::after",
+          "property": "border-color",
+          "value": "var(--color-neutral-500)"
+        },
+        {
+          "context": ":where(eui-paginator) > .pg / &.pg--disabled, &:disabled / @include scheme.dark / * / &:hover",
+          "property": "background-color",
+          "value": "unset"
+        }
+      ],
+      "directional": []
+    },
+    "src/components/progress-bar/progress-bar.scss": {
+      "maxDepth": 3,
+      "deepRules": 0,
+      "important": [
+        {
+          "context": ":where(eui-progressbar) > .prg / &",
+          "property": "transition",
+          "value": "all 0.1s cubic-bezier(0.4, 0, 1, 1)"
+        }
+      ],
+      "directional": []
+    },
+    "src/components/radio-group/radio.scss": {
+      "maxDepth": 4,
+      "deepRules": 1,
+      "important": [],
+      "directional": []
+    },
+    "src/components/side-nav/side-nav.scss": {
+      "maxDepth": 5,
+      "deepRules": 8,
+      "important": [
+        {
+          "context": "eui-side-nav / .snv / &.snv--start",
+          "property": "justify-content",
+          "value": "flex-start"
+        },
+        {
+          "context": "eui-side-nav / .snv / @include scheme.dark",
+          "property": "border-color",
+          "value": "var(--eui-side-nav-border, var(--eui-border-subtle, var(--color-neutral-600)))"
+        }
+      ],
+      "directional": []
+    },
+    "src/components/slider/slider.scss": {
+      "maxDepth": 3,
+      "deepRules": 0,
+      "important": [
+        {
+          "context": ":where(eui-slider) > .sld / &",
+          "property": "transition",
+          "value": "all 0.1s cubic-bezier(0.4, 0, 1, 1)"
+        },
+        {
+          "context": ":where(eui-slider) > .sld / .sld--value",
+          "property": "transition",
+          "value": "unset"
+        }
+      ],
+      "directional": []
+    },
+    "src/components/snackbar/snackbar.scss": {
+      "maxDepth": 5,
+      "deepRules": 7,
+      "important": [],
+      "directional": []
+    },
+    "src/components/stat/stat.scss": {
+      "maxDepth": 4,
+      "deepRules": 3,
+      "important": [],
+      "directional": []
+    },
+    "src/components/stepper/stepper.scss": {
+      "maxDepth": 2,
+      "deepRules": 0,
+      "important": [],
+      "directional": [
+        {
+          "context": "eui-stepper .stp.stp--vertical .step .top / &::after",
+          "property": "left",
+          "value": "calc(50% - 1px)"
+        }
+      ]
+    },
+    "src/components/tab/tab.scss": {
+      "maxDepth": 4,
+      "deepRules": 4,
+      "important": [],
+      "directional": []
+    },
+    "src/components/textarea/textarea.scss": {
+      "maxDepth": 5,
+      "deepRules": 12,
+      "important": [
+        {
+          "context": ":where(eui-textarea) > .textarea-wrapper / .textarea / textarea / &:focus-visible",
+          "property": "outline",
+          "value": "none"
+        }
+      ],
+      "directional": []
+    },
+    "src/components/toggle/toggle.scss": {
+      "maxDepth": 4,
+      "deepRules": 2,
+      "important": [],
+      "directional": [
+        {
+          "context": ":where(eui-toggle) > .tgl / .island",
+          "property": "left",
+          "value": "0"
+        }
+      ]
+    },
+    "src/components/tree/tree.scss": {
+      "maxDepth": 2,
+      "deepRules": 0,
+      "important": [],
+      "directional": []
+    },
+    "packages/core/theme/_popup.scss": {
+      "maxDepth": 0,
+      "deepRules": 0,
+      "important": [],
+      "directional": []
+    },
+    "packages/core/theme/_text-control.scss": {
+      "maxDepth": 0,
+      "deepRules": 0,
+      "important": [],
+      "directional": []
+    },
+    "packages/core/theme/color-scheme.scss": {
+      "maxDepth": 1,
+      "deepRules": 0,
+      "important": [],
+      "directional": [],
+      "roots": {
+        "reason": "Reviewed document and Shadow DOM scheme gates",
+        "selectors": [
+          ":where(:host(:not([data-eui-checkbox-scheme=\"light\"], [data-eui-checkbox-scheme=\"dark\"]))) &",
+          ":where(:host([data-eui-checkbox-scheme=\"dark\"])) &",
+          ":where(:root:not([data-eui-scheme=\"light\"], [data-eui-scheme=\"dark\"]))",
+          ":where(:root:not([data-eui-scheme=\"light\"], [data-eui-scheme=\"dark\"])) &",
+          ":where(:root[data-eui-scheme=\"dark\"])",
+          ":where(:root[data-eui-scheme=\"dark\"]) &"
+        ]
+      }
+    },
+    "packages/core/theme/fonts.scss": {
+      "maxDepth": 0,
+      "deepRules": 0,
+      "important": [],
+      "directional": []
+    },
+    "packages/core/theme/global.scss": {
+      "maxDepth": 1,
+      "deepRules": 0,
+      "important": [
+        {
+          "context": ":where(eui-input > .input-wrapper > .input) > input:-webkit-autofill, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:hover, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:focus, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:active, input:where(.eui-autofill):-webkit-autofill, input:where(.eui-autofill):-webkit-autofill:hover, input:where(.eui-autofill):-webkit-autofill:focus, input:where(.eui-autofill):-webkit-autofill:active",
+          "property": "-webkit-box-shadow",
+          "value": "0 0 0 1000px transparent inset"
+        },
+        {
+          "context": ":where(eui-input > .input-wrapper > .input) > input:-webkit-autofill, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:hover, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:focus, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:active, input:where(.eui-autofill):-webkit-autofill, input:where(.eui-autofill):-webkit-autofill:hover, input:where(.eui-autofill):-webkit-autofill:focus, input:where(.eui-autofill):-webkit-autofill:active",
+          "property": "box-shadow",
+          "value": "0 0 0 1000px transparent inset"
+        },
+        {
+          "context": ":where(eui-input > .input-wrapper > .input) > input:-webkit-autofill, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:hover, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:focus, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:active, input:where(.eui-autofill):-webkit-autofill, input:where(.eui-autofill):-webkit-autofill:hover, input:where(.eui-autofill):-webkit-autofill:focus, input:where(.eui-autofill):-webkit-autofill:active",
+          "property": "background-color",
+          "value": "transparent"
+        },
+        {
+          "context": ":where(eui-input > .input-wrapper > .input) > input:-webkit-autofill, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:hover, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:focus, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:active, input:where(.eui-autofill):-webkit-autofill, input:where(.eui-autofill):-webkit-autofill:hover, input:where(.eui-autofill):-webkit-autofill:focus, input:where(.eui-autofill):-webkit-autofill:active",
+          "property": "font-size",
+          "value": "var(--font-form-fontSize)"
+        },
+        {
+          "context": ":where(eui-input > .input-wrapper > .input) > input:-webkit-autofill, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:hover, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:focus, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:active, input:where(.eui-autofill):-webkit-autofill, input:where(.eui-autofill):-webkit-autofill:hover, input:where(.eui-autofill):-webkit-autofill:focus, input:where(.eui-autofill):-webkit-autofill:active",
+          "property": "font-weight",
+          "value": "var(--font-form-fontWeight)"
+        },
+        {
+          "context": ":where(eui-input > .input-wrapper > .input) > input:-webkit-autofill, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:hover, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:focus, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:active, input:where(.eui-autofill):-webkit-autofill, input:where(.eui-autofill):-webkit-autofill:hover, input:where(.eui-autofill):-webkit-autofill:focus, input:where(.eui-autofill):-webkit-autofill:active",
+          "property": "font-family",
+          "value": "inherit"
+        },
+        {
+          "context": ":where(eui-input > .input-wrapper > .input) > input:-webkit-autofill, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:hover, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:focus, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:active, input:where(.eui-autofill):-webkit-autofill, input:where(.eui-autofill):-webkit-autofill:hover, input:where(.eui-autofill):-webkit-autofill:focus, input:where(.eui-autofill):-webkit-autofill:active",
+          "property": "-webkit-text-fill-color",
+          "value": "var(--color-neutral-800)"
+        },
+        {
+          "context": ":where(eui-input > .input-wrapper > .input) > input:-webkit-autofill, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:hover, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:focus, :where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:active, input:where(.eui-autofill):-webkit-autofill, input:where(.eui-autofill):-webkit-autofill:hover, input:where(.eui-autofill):-webkit-autofill:focus, input:where(.eui-autofill):-webkit-autofill:active / @include scheme.dark",
+          "property": "-webkit-text-fill-color",
+          "value": "#fff"
+        }
+      ],
+      "directional": [],
+      "roots": {
+        "reason": "Document scheme, font, icon and opt-in autofill rules",
+        "selectors": [
+          ":root[data-eui-scheme=\"dark\"]",
+          ":root[data-eui-scheme=\"light\"]",
+          ":root[data-eui-scheme=\"system\"]",
+          ":where(eui-input > .input-wrapper > .input) > input:-webkit-autofill",
+          ":where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:active",
+          ":where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:focus",
+          ":where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:hover",
+          "body",
+          "eui-icon",
+          "input:where(.eui-autofill):-webkit-autofill",
+          "input:where(.eui-autofill):-webkit-autofill:active",
+          "input:where(.eui-autofill):-webkit-autofill:focus",
+          "input:where(.eui-autofill):-webkit-autofill:hover"
+        ]
+      }
+    },
+    "packages/core/theme/table.scss": {
+      "maxDepth": 5,
+      "deepRules": 5,
+      "important": [],
+      "directional": [],
+      "roots": {
+        "reason": "Native Table utility API",
+        "selectors": [
+          ".eui--table"
+        ]
+      }
+    }
+  }
+}

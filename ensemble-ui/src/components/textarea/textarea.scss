@@ -16,7 +16,11 @@
         position: relative;
         display: flex;
         flex-wrap: wrap;
-        align-items: flex-start;
+        align-items: stretch;
+        // Resize the entire bordered field, not just the native text column.
+        resize: vertical;
+        overflow: auto;
+        min-height: calc(2 * var(--space-xl) + 1em + 2px);
         justify-content: flex-start;
         gap: var(--space-sm);
         border: 1px solid var(--eui-textarea-border, var(--color-neutral-500));
@@ -40,7 +44,8 @@
             flex: 1 1 4ch;
             box-sizing: border-box;
             transition: none;
-            resize: vertical;
+            min-height: calc(2 * var(--space-xl) + 1em);
+            resize: none;
 
 
             &:focus-visible {
@@ -75,6 +80,7 @@
         }
 
         .icon-bar {
+            align-self: flex-start;
             // Keep the action column in normal flow, including on narrow fields.
             border-radius: var(--radius-full);
             display: flex;

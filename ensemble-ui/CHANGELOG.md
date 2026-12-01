@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.44
+
+### EUI-5.08 · CSS validation and compatibility review
+
+- Add a read-only CSS architecture gate with actual host/popup ownership, explicit native/global exceptions, per-sheet nesting budgets, exact important/physical declaration review and namespaced keyframe checks; run before build cleanup.
+- Fix the Textarea resize grip at the outer field corner, preserving normal-flow action reservation. Style all six detached popup scrollbars with thin native thumbs and transparent tracks in both schemes. Correct Autocomplete host guards to match its registered tag.
+- Add nine regression groups and conclude Phase 5 implementation. No public API, token value or dependency changes. See `docs/CSS-COMPATIBILITY.md`.
+
 ## 0.0.43
 
 ### EUI-5.07 · RTL and detached overlay consistency

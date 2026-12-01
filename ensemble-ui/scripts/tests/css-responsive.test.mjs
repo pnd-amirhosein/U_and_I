@@ -108,7 +108,8 @@ test('text controls reserve normal-flow action space, wrap when constrained, and
     const clear = rule(source('input'), '.input :where(.icon-bar) > eui-icon.clear-button');
     assert.equal(value(clear, 'width'), 'var(--space-3xl)');
     assert.equal(value(clear, 'height'), 'var(--space-3xl)');
-    assert.equal(value(rule(source('textarea'), 'textarea', '.textarea'), 'resize'), 'vertical');
+    assert.equal(value(rule(source('textarea'), '.textarea'), 'resize'), 'vertical');
+    assert.equal(value(rule(source('textarea'), 'textarea', '.textarea'), 'resize'), 'none');
 });
 
 test('navigation controls wrap text or scroll internally without deleting items or reducing icons', () => {

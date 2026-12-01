@@ -13,6 +13,7 @@
 
 .eui-dropdown-suggestions {
     @include popup.shell;
+    @include popup.scrollbar;
 
     &[style*="visibility: visible"] {
         @include popup.visible;
@@ -51,6 +52,7 @@
 @include scheme.dark {
     .eui-dropdown-suggestions {
         @include popup.dark-surface;
+        @include popup.dark-scrollbar;
     }
 }
 
