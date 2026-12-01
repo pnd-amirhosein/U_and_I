@@ -166,7 +166,8 @@ test('metadata follows declared shared styles and inline TSX references rather t
     const f = fixture(t);
     f.write(cssFile, css);
     f.write('src/components/demo/nested/demo.tsx', `@Component({ tag: 'eui-demo', styleUrl: '../demo.scss', styleUrls: { extra: ['./extra.scss'] } }) class Demo { render() { return 'var(--radius-lg)'; } }`);
-    f.write('src/components/demo/nested/extra.scss', 'a { color: var(--color-b); }');
+    f.write('packages/core/theme/_popup.scss', '@mixin used { color: var(--color-b); } @mixin unused { color: var(--unused); }');
+    f.write('src/components/demo/nested/extra.scss', '@use "../../../../packages/core/theme/popup" as popup; a { @include popup.used; }');
     f.write('src/components/demo/nested/unrelated.scss', 'a { color: var(--unrelated); }');
     const rows = [{ tag: 'eui-demo', sourceFile: 'src/components/demo/nested/demo.tsx' }];
     const mocks = {
@@ -187,4 +188,21 @@ test('metadata follows declared shared styles and inline TSX references rather t
         { name: '--eui-demo-color', value: 'var(--eui-role, var(--color-a))' },
         { name: '--eui-role', value: 'var(--color-a)' }, { name: '--radius-lg', value: '8px' },
     ]);
+});
+
+
+test('strict token generation rejects invalid shared includes and non-primitive mixin references', t => {
+    const f = fixture(t);
+    const module = 'packages/core/theme/_popup.scss';
+    f.write(module, '@mixin used { color: var(--color-a); }');
+    const source = '@use "../../../packages/core/theme/popup" as popup; a { @include popup.used; }';
+    f.write(style, source);
+    assert.deepEqual(validateTokenSources(f.dir, css).errors, []);
+    f.write(style, source.replace('popup.used', 'popup.missing'));
+    assert.match(validateTokenSources(f.dir, css).errors.join('\n'), /unsupported shared style include/);
+    f.write(style, source);
+    f.write(module, '@mixin used { color: var(--eui-role, var(--color-a)); }');
+    assert.match(validateTokenSources(f.dir, css).errors.join('\n'), /shared mixins require primitive references/);
+    f.write(module, '@mixin used { color: var(--missing); }');
+    assert.match(validateTokenSources(f.dir, css).errors.join('\n'), /missingRequired/);
 });

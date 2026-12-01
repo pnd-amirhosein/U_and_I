@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
-import { join, relative, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import postcss from 'postcss';
 
 // Static inventory only: not a Sass parser, CSS cascade evaluator or build gate.
 // Keep quoted strings (including TS template literals) and preserve line numbers.
@@ -49,6 +50,56 @@ export function scanTokenSource(text) {
   const darkQueries = [...source.matchAll(/@media\s*\(\s*prefers-color-scheme\s*:\s*dark\s*\)/g)].length;
   const schemeBlocks = [...source.matchAll(/@include\s+scheme\.(?:dark|shadow-dark)\s*\{/g)].length;
   return { references, definitions, typographyMismatches, darkQueries, schemeBlocks };
+}
+
+// Resolve only the two declaration-only EUI styling foundations. This is not a
+// general Sass evaluator: selector/state ownership remains at the include site.
+// Keep metadata precise instead of assigning every token in a module to each owner.
+const sharedStyles = new Map([
+  ['popup', 'popup'], ['textControl', 'text-control'],
+]);
+
+export function expandSharedStyles(root, file, text) {
+  const source = withoutComments(text);
+  if (!/@(?:use|include)\b[^;{}]*\b(?:popup|textControl|text-control)\b/.test(source)) return text;
+  const ast = postcss.parse(source, { from: file });
+  const modules = new Map();
+  ast.walkAtRules('use', use => {
+    const match = /^(["'])([^"']+)\1(?:\s+as\s+([\w*-]+))?(.*)$/.exec(use.params);
+    if (!match) return;
+    const [, , url, alias, rest] = match;
+    const imported = resolve(dirname(file), url);
+    const module = sharedStyles.get(alias);
+    const recognized = [...sharedStyles].some(([, name]) => {
+      const base = resolve(root, 'packages/core/theme', name);
+      return [base, `${base}.scss`, resolve(dirname(base), `_${name}.scss`)].includes(imported);
+    });
+    if (!module && !recognized) return;
+    const expected = module && resolve(root, 'packages/core/theme', module);
+    if (imported !== expected || rest.trim() || modules.has(alias)) {
+      throw new Error(`${file}: unexpected shared style import ${use.params}`);
+    }
+    const moduleFile = resolve(dirname(expected), `_${module}.scss`);
+    const definitions = postcss.parse(withoutComments(readFileSync(moduleFile, 'utf8')), { from: moduleFile });
+    const mixins = new Map();
+    for (const node of definitions.nodes) {
+      if (node.type !== 'atrule' || node.name !== 'mixin' || !/^[\w-]+$/.test(node.params) ||
+          mixins.has(node.params) || !node.nodes?.length || node.nodes.some(n => n.type !== 'decl' || n.prop.startsWith('$') || n.prop.startsWith('--') || /\$|#\{/.test(n.value))) {
+        throw new Error(`${moduleFile}: expected unique, declaration-only mixins without parameters`);
+      }
+      mixins.set(node.params, node.nodes);
+    }
+    modules.set(alias, mixins);
+    use.remove();
+  });
+  ast.walkAtRules('include', include => {
+    const match = /^(popup|textControl)\.([\w-]+)$/.exec(include.params);
+    if (!/^(popup|textControl)\./.test(include.params)) return;
+    const declarations = match && modules.get(match[1])?.get(match[2]);
+    if (!declarations || include.nodes) throw new Error(`${file}: unsupported shared style include ${include.params}`);
+    include.replaceWith(...declarations.map(declaration => declaration.clone()));
+  });
+  return ast.toString();
 }
 
 function walk(directory) {

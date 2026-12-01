@@ -103,3 +103,7 @@ The EUI-5.02 audit recognizes narrow `:where(eui-...)` owner guards and includes
 ## CSS specificity regression checks
 
 `css-specificity.test.mjs` checks the targeted sheets' nesting and important declarations, Stepper state precedence, compact Input geometry declarations, Paginator hover gates, scoped autofill and Calendar event rule ordering. It additionally compiles the changed styles with Dart Sass when installed and checks emitted selector paths. The normal developer installation should execute all Sass tests without skips. See `docs/CSS-SPECIFICITY.md` for manual browser checks and migration details.
+
+## Shared Sass foundations
+
+The token gate validates the two declaration-only shared styling modules and their explicit `@use` / `@include` calls. `expandSharedStyles()` in `audit-tokens.mjs` supports only these known modules for metadata token usage and tests, not general Sass evaluation. The source CSS/token audits still count physical authored declarations and references (a shared declaration is counted once). `css-foundations.test.mjs` also compares the real Sass output against in-place expansion when Sass is installed. See `docs/CSS-FOUNDATIONS.md`.

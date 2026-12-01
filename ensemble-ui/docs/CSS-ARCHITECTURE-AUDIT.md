@@ -198,3 +198,7 @@ The v0.0.37 isolation work is recorded in `CSS-ISOLATION.md`; this document rema
 ## Follow-up: EUI-5.03
 
 See `CSS-SPECIFICITY.md` for the v0.0.38 targeted nesting, state-cascade and autofill changes. The original inventory and source line references above remain the historical v0.0.35 audit baseline.
+
+## Follow-up: EUI-5.04
+
+See `CSS-FOUNDATIONS.md` for the shared menu and text-control declaration mixins, metadata and strict token validation changes. The v0.0.35 inventory above remains the historical baseline. The source audit counts physical declaration definitions rather than expanded Sass copies.

@@ -5,7 +5,7 @@ import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import postcss from 'postcss';
-import { auditTokens, readComponentTokens, readSemanticTokens, scanTokenSource, tokenMetadataDefinitions } from '../audit-tokens.mjs';
+import { auditTokens, readComponentTokens, readSemanticTokens, scanTokenSource, tokenMetadataDefinitions, expandSharedStyles } from '../audit-tokens.mjs';
 import { root, evaluateSource } from './helpers/component-source.mjs';
 
 const registry = readSemanticTokens(root);
@@ -101,7 +101,7 @@ test('metadata exposes semantic light fallback expressions and retains primitive
       'node:fs/promises': await import('node:fs/promises'),
       'node:path': await import('node:path'),
       'typescript': ts,
-      '../../audit-tokens.mjs': { readComponentTokens, readSemanticTokens, scanTokenSource, tokenMetadataDefinitions },
+      '../../audit-tokens.mjs': { readComponentTokens, readSemanticTokens, scanTokenSource, tokenMetadataDefinitions, expandSharedStyles },
       '../../_shared/logger.mjs': { log: { step() {}, success() {}, warn: value => warnings.push(value), info: value => infos.push(value) } },
       '../config': { ROOT: fixture, PATHS: { normalizedProps: 'unused', tokenSource: tokens } },
       '../utils/json': { readJson: async () => rows, writeJson: async () => {} },

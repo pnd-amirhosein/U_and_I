@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import ts from 'typescript';
 import postcss from 'postcss';
-import { auditTokens, scanTokenSource, withoutComments, externalThemeTokenNames, tokenMetadataDefinitions } from './audit-tokens.mjs';
+import { auditTokens, scanTokenSource, withoutComments, externalThemeTokenNames, tokenMetadataDefinitions, expandSharedStyles } from './audit-tokens.mjs';
 
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const hookName = /^--eui-[a-z]+(?:-[a-z]+)*$/;
@@ -108,7 +108,19 @@ export function validateTokenSources(root, css) {
         else seen.set(key, count - 1);
     }
     for (const { file } of report.files) {
-        for (const def of scanTokenSource(readFileSync(join(root, file), 'utf8')).definitions) {
+        const source = readFileSync(join(root, file), 'utf8');
+        if (file.endsWith('.scss')) {
+            try { expandSharedStyles(root, join(root, file), source); }
+            catch (error) { errors.push(error.message); }
+        }
+        // Keep shared declarations primitive-only until semantic/component roles
+        // can be validated against each consumer's scheme and ownership context.
+        if (/^packages\/core\/theme\/_(?:popup|text-control)\.scss$/.test(file)) {
+            for (const ref of scanTokenSource(source).references) {
+                if (!names.has(ref.name)) errors.push(`${file}:${ref.line} shared mixins require primitive references: ${ref.name}`);
+            }
+        }
+        for (const def of scanTokenSource(source).definitions) {
             if (Object.hasOwn(semantic, def.name) || Object.hasOwn(component, def.name)) errors.push(`${file}:${def.line} registered hook must remain unset by library defaults: ${def.name}`);
         }
     }

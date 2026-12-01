@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.0.40
+
+### EUI-5.04 · Compiled CSS comparison hotfix
+
+- Normalize comments and empty style rules in the compiled CSS equivalence test. Preserve nonempty selectors, declarations, priorities, order, at-rules and keyframe structure; add a regression for the reported Input comment-only rule. No runtime, stylesheet or dependency changes.
+
+## 0.0.39
+
+### EUI-5.04 · Shared styling foundations
+
+- Extract nine declaration-only Sass mixins for suggestion shells, selection rows, text-control icon actions, number controls and validation alerts. Keep all existing owner selectors, scheme branches, declaration order and component variations.
+- Expand the explicit shared mixin includes during metadata extraction; validate their import paths and primitive references without changing the manifest schema or token defaults. Add six regression groups, including real Sass output equivalence.
+- Make the runtime Theme Playground a native collapsed-by-default disclosure in all four showcases. Closing the panel preserves applied appearance, branding, typography, overrides and unsubmitted form values. See `docs/CSS-FOUNDATIONS.md`.
+
 ## 0.0.38
 
 ### EUI-5.03 · Specificity and nesting cleanup

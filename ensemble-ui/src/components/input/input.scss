@@ -1,4 +1,5 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
+@use "../../../packages/core/theme/text-control" as textControl;
 
 :where(eui-input) > .input-wrapper {
     position: relative;
@@ -73,11 +74,7 @@
             background-color: inherit;
 
             eui-icon {
-                border-radius: var(--radius-md);
-                cursor: pointer;
-                padding: var(--space-lg);
-                box-sizing: border-box;
-                height: 100%;
+                @include textControl.icon-action;
 
                 &:hover {
                     color: var(--color-neutral-800);
@@ -92,9 +89,7 @@
             }
 
             .number-controls {
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
+                @include textControl.number-controls;
 
                 eui-icon {
                     padding: unset;
@@ -104,15 +99,7 @@
     }
 
     .alert {
-        position: absolute;
-        top: calc(100% + var(--space-sm));
-        left: var(--space-sm);
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-md);
-        font-size: var(--font-caption-fontSize);
-        font-weight: var(--font-caption-fontWeight);
-        font-family: inherit;
+        @include textControl.alert;
 
         &.danger {
             color: var(--color-danger-300);

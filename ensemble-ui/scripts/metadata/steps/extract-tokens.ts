@@ -3,14 +3,14 @@ import path from 'node:path';
 import ts from 'typescript';
 
 import { log } from '../../_shared/logger.mjs';
-import { tokenMetadataDefinitions, scanTokenSource } from '../../audit-tokens.mjs';
+import { tokenMetadataDefinitions, scanTokenSource, expandSharedStyles } from '../../audit-tokens.mjs';
 import { PATHS, ROOT } from '../config';
 import type { ManifestToken } from '../types/manifest';
 import type { NormalizedComponent } from '../types/pipeline';
 import { readJson, writeJson } from '../utils/json';
 
 // Follow the literal Stencil style associations, including shared ../ styles.
-// This is not a recursive Sass import graph or a selector ownership analysis.
+// Expand our declaration-only shared mixins, not arbitrary Sass imports.
 function declaredStyles(source: ts.SourceFile, tag: string): string[] {
   const paths = new Set<string>();
   function collect(value: ts.Expression): void {
@@ -53,7 +53,7 @@ async function componentTokens(
   // A token is fallback-backed only if every occurrence has a fallback.
   const names = new Map<string, boolean>();
 
-  for (const text of [sourceText, ...await Promise.all(files.map(file => fs.readFile(file, 'utf8')))]) {
+  for (const text of [sourceText, ...await Promise.all(files.map(async file => expandSharedStyles(ROOT, file, await fs.readFile(file, 'utf8'))))]) {
     for (const { name, fallback } of scanTokenSource(text).references) {
       names.set(name, (names.get(name) ?? true) && fallback);
     }

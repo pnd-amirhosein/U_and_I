@@ -19,7 +19,7 @@
   color: var(--playground-text);
   color-scheme: light;
 }
-.theme-playground h2 { margin: 0; color: var(--playground-text); font-size: 1.125rem; }
+.theme-playground .playground-title { display: block; color: var(--playground-text); font-size: 1.125rem; font-weight: 600; }
 .theme-playground p { margin: 0; }
 .theme-playground .playground-kicker {
   color: var(--playground-muted);
@@ -111,3 +111,11 @@ app-theme-playground { display: block; min-width: 0; }
   font-size: var(--font-h4-fontSize);
   font-weight: var(--font-h4-fontWeight);
 }
+
+/* Native disclosure keeps the form DOM and theme controller alive when closed. */
+.theme-playground .playground-disclosure { min-width: 0; }
+.theme-playground .playground-summary { cursor: pointer; color: var(--playground-text); }
+.theme-playground .playground-summary:focus-visible { outline: 2px solid var(--playground-accent); outline-offset: 4px; }
+.theme-playground .playground-summary-text { display: inline-block; vertical-align: middle; max-width: calc(100% - 1.5rem); overflow-wrap: anywhere; }
+.theme-playground .playground-summary-text .playground-kicker { display: block; }
+.theme-playground .playground-body { display: grid; min-width: 0; gap: 1rem; padding-top: 1rem; }

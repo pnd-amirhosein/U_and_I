@@ -128,3 +128,7 @@ Use zero-specificity `:where(eui-...)` guards for internal light-DOM roots, dire
 ## CSS specificity and nesting (EUI-5.03)
 
 See [CSS specificity conventions and migration](docs/CSS-SPECIFICITY.md). Keep state precedence explicit; flatten role/state rules without changing ownership, declaration order or default token values. Stepper and Paginator locked hover states now respect their interaction flags, and the compact Input clear action retains its independent square. Browser autofill styling stays global for load order, but requires the EUI native field or the explicit `eui-autofill` class on a native input. The audit remains informational; targeted tests protect the changed sheets.
+
+## Shared styling foundations (EUI-5.04)
+
+Use the declaration-only Sass modules `packages/core/theme/_popup.scss` and `_text-control.scss` with their explicit `popup` and `textControl` aliases. Keep owner selectors, state branches and scheme gates in each component stylesheet. Metadata follows the supported mixin includes; token verification checks their literal primitive references. The compiled CSS equivalence test ignores comments and empty ordinary style rules, retaining declaration order, priorities and at-rule structure (v0.0.40 hotfix). See [shared CSS foundations](docs/CSS-FOUNDATIONS.md). All four showcase playgrounds start collapsed and retain their theme state and form drafts when closed.
