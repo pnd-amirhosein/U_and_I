@@ -81,3 +81,7 @@ See [Phase 3 final API audit and migration guide](docs/API-MIGRATION-0.0.25.md).
 ## Design tokens and theming (EUI-4.01)
 
 See [design token audit](docs/DESIGN-TOKEN-AUDIT.md) for the complete generated token inventory, source usage and Phase 4 priorities. Run `npm run audit:tokens` for a read-only static report. Existing CSS names and visual defaults are unchanged; the planned semantic/component layers and runtime theme selection are not implemented yet.
+
+### Token reference corrections (v0.0.27)
+
+See the [4.02 follow-up](docs/DESIGN-TOKEN-AUDIT.md#8-token-reference-corrections-v0027). Use typography tokens with their matching CSS properties. Calendar day/week hour height is based on `--font-form-fontSize` independently of caption labels. Preserve existing generated token names and values even when unused in core source. The audit distinguishes fallback-backed external references, locally declared names and missing required references; these are static classifications, not cascade guarantees. Metadata retains the existing manifest shape and reports external references with explicit fallbacks separately.

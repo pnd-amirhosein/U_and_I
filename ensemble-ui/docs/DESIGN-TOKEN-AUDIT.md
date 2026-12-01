@@ -2,6 +2,8 @@
 
 EUI-4.01 | v0.0.26 | Baseline: maintainer-approved v0.0.25
 
+The inventory below records the v0.0.26 audit baseline. See section 8 for the v0.0.27 corrections and current counts.
+
 ## Scope and reproduction
 
 This is a source inventory, not a redesign. No token names, values, stylesheet declarations, component behavior or public API contracts change in this release. The inventory includes 32 handwritten SCSS files (excluding generated `tokens.scss`) and 39 component TSX files. Shared styles are counted once, not once per registered tag. Comments are excluded; counts are literal `var()` references, not computed styles. Generated outputs, SVG data and consumer overrides are not part of core usage counts. The four showcase sources were separately spot-scanned for literal references; none added an unresolved name.
@@ -236,3 +238,37 @@ Shared Calendar and Radio stylesheets are counted once. The generated root file 
 ## 7. Acceptance and limitations
 
 The design token audit is complete for the specified literal source scope. The audit command is read-only and its five regression tests cover name casing, fallbacks, comments, inline references, mismatched typography, duplicates and unused classification. It does not assert that all CSS values are valid or that all tokens are applied in every rendered state. No browser-based visual regression or fresh Sass/Stencil build was performed for this documentation/tooling release. Subsequent changes should verify default light/dark parity, RTL/LTR, responsive layouts, overlay scopes and framework consumers. Full native and framework form/accessibility work remains in Phase 6.
+
+
+## 8. Token reference corrections (v0.0.27)
+
+EUI-4.02 resolves findings T01–T03 without removing or renaming tokens. The original inventory and line numbers above are retained as historical evidence.
+
+| Metric | v0.0.26 | v0.0.27 |
+|---|---:|---:|
+| Generated names | 91 | 91 |
+| Referenced generated names | 68 | 68 |
+| Literal references | 1,013 | 1,015 |
+| Names without core references | 23 | 23 |
+| Duplicate generated names | 0 | 0 |
+| Missing required references (static scan) | 0 | 0 |
+| Fallback-backed external references | 1 | 1 |
+| Calendar font-size/font-family mismatches | 12 | 0 |
+
+All generated declarations and token source files are byte-for-byte unchanged. The 23 names without core references remain supported customization tokens, not deprecated or removable dead code. Their values and spelling are unchanged. `--icon-color` remains an external hook with `inherit` fallback; do not add a generated value that overrides inheritance by default.
+
+### Calendar typography and geometry
+
+Correct all twelve `font-family: var(--font-…-fontSize)` declarations to `font-size`. This applies to month event labels, week/day headings, date badges, hour labels and event labels. The default h4 size is 20px, caption and smallButton sizes are 12px. The actual font family now inherits normally, and existing weight declarations are unchanged. Day-view heading rules are corrected even where the current JSX does not render them.
+
+Day/week hour labels previously inherited the form size (16px), making `calc(1.5em * 3)` 72px. Changing the label alone would reduce the row to 54px. Use `calc(var(--font-form-fontSize) * 4.5)` for both hour-slot declarations, preserving 72px by default and 81px at an 18px form token. This intentionally bases schedule geometry on the form token rather than arbitrary inherited inline font-size overrides. The existing runtime measures the hour slot for event positions; no event-positioning logic is changed. Dynamic size changes after initialization are outside this correction.
+
+### Reporting and metadata
+
+The read-only audit retains `outsideGenerated` and adds `locallyDefinedReferences` (a declaration appears elsewhere in scanned source), `optionalExternal` (no scanned declaration, explicit fallback syntax), and `missingRequired` (no scanned declaration and no explicit fallback). These are per-reference static classifications, not a CSS parser or cascade resolver. A fallback can itself contain unresolved references; nested references are scanned individually, even if a particular fallback might not be evaluated. The presence of a local declaration does not prove it is in scope at runtime.
+
+Metadata now shares the literal reference scanner and excludes comments. A component/token usage outside the generated registry is reported as fallback-backed only if every discovered occurrence has a fallback. The manifest continues to contain the existing `{ name, value? }` entries; unresolved hooks are not assigned fake values or removed. Metadata still scans the component source directory's SCSS files; following actual stylesheet associations, local scope resolution and schema expansion remain future tooling work (T11).
+
+### Verification and boundaries
+
+Five new permanent regression cases cover classification, zero known core mismatches or missing names, retaining the previously unused names, independent hour sizing, and metadata diagnostics with fixture I/O. Isolated Chromium measurements used the actual before/after Calendar stylesheet (native CSS nesting with SCSS line comments stripped), generated token declarations and representative month/week/day markup with system font fallback. Across 24 combinations (light/dark, LTR/RTL, 768/1024/1440px viewport widths, 16/18px form token), computed caption and event sizes are 12px, week headings 20px, hour heights remain unchanged, and no horizontal overflow or week-header misalignment was observed. This is not a fresh Sass/Stencil build or full calendar behavior test. Check actual Calendar views, long/localized labels, event packs and Datepicker in the showcases after rebuilding.

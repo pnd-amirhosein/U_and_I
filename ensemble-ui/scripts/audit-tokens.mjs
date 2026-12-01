@@ -38,11 +38,18 @@ export function auditTokens(root) {
   const files = paths.map(path => ({ file: relative(root, path).replaceAll('\\', '/'), ...scanTokenSource(readFileSync(path, 'utf8')) }));
   const references = files.flatMap(file => file.references.map(ref => ({ file: file.file, ...ref })));
   const used = new Set(references.map(ref => ref.name));
+  const outsideGenerated = references.filter(ref => !names.has(ref.name));
+  // A local definition is only evidence of a declaration, not of cascade availability.
+  const localNames = new Set(files.flatMap(file => file.definitions.map(token => token.name)));
+  const external = outsideGenerated.filter(ref => !localNames.has(ref.name));
   return {
     definitions: definitions.map(token => ({ ...token, uses: references.filter(ref => ref.name === token.name).length })),
     duplicateDefinitions: [...names].filter(name => definitions.filter(token => token.name === name).length > 1),
     unused: [...names].filter(name => !used.has(name)).sort(),
-    outsideGenerated: references.filter(ref => !names.has(ref.name)),
+    outsideGenerated,
+    locallyDefinedReferences: outsideGenerated.filter(ref => localNames.has(ref.name)),
+    optionalExternal: external.filter(ref => ref.fallback),
+    missingRequired: external.filter(ref => !ref.fallback),
     typographyMismatches: files.flatMap(file => file.typographyMismatches.map(ref => ({ file: file.file, ...ref }))),
     files: files.map(file => ({ file: file.file, references: file.references.length, uniqueNames: new Set(file.references.map(ref => ref.name)).size, darkQueries: file.darkQueries })),
     referenceCount: references.length,

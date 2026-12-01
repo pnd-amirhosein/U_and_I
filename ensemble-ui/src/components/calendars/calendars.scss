@@ -418,7 +418,7 @@ eui-month-view {
                 justify-content: space-between;
                 align-items: center;
                 gap: var(--space-3xl);
-                font-family: var(--font-caption-fontSize);
+                font-size: var(--font-caption-fontSize);
                 font-weight: var(--font-caption-fontWeight);
 
                 .event-title {
@@ -426,7 +426,7 @@ eui-month-view {
                     text-overflow: ellipsis;
                     width: 100%;
                     overflow: hidden;
-                    font-family: var(--font-smallButton-fontSize);
+                    font-size: var(--font-smallButton-fontSize);
                     font-weight: var(--font-smallButton-fontWeight);
                 }
             }
@@ -504,12 +504,12 @@ eui-week-view {
                 }
 
                 .weekday {
-                    font-family: var(--font-h4-fontSize);
+                    font-size: var(--font-h4-fontSize);
                     font-weight: var(--font-h4-fontWeight);
                 }
 
                 .date-badge {
-                    font-family: var(--font-caption-fontSize);
+                    font-size: var(--font-caption-fontSize);
                     font-weight: var(--font-caption-fontWeight);
                 }
 
@@ -562,10 +562,11 @@ eui-week-view {
 
             .day-time {
                 z-index: 2;
-                font-family: var(--font-caption-fontSize);
+                font-size: var(--font-caption-fontSize);
                 font-weight: var(--font-caption-fontWeight);
                 line-height: 1.5;
-                height: calc(1.5em * 3);
+                // Keep hour geometry independent of the caption label size.
+                height: calc(var(--font-form-fontSize) * 4.5);
                 display: flex;
                 padding: 0 var(--space-sm);
                 align-items: start;
@@ -628,7 +629,7 @@ eui-week-view {
                 right: 0;
                 align-items: center;
                 gap: var(--space-3xl);
-                font-family: var(--font-caption-fontSize);
+                font-size: var(--font-caption-fontSize);
                 font-weight: var(--font-caption-fontWeight);
                 border-radius: var(--radius-lg);
                 margin: 0 var(--space-lg);
@@ -727,7 +728,7 @@ eui-week-view {
                     text-overflow: ellipsis;
                     width: 100%;
                     overflow: hidden;
-                    font-family: var(--font-smallButton-fontSize);
+                    font-size: var(--font-smallButton-fontSize);
                     font-weight: var(--font-smallButton-fontWeight);
                 }
             }
@@ -816,12 +817,12 @@ eui-day-view {
                 }
 
                 .weekday {
-                    font-family: var(--font-h4-fontSize);
+                    font-size: var(--font-h4-fontSize);
                     font-weight: var(--font-h4-fontWeight);
                 }
 
                 .date-badge {
-                    font-family: var(--font-caption-fontSize);
+                    font-size: var(--font-caption-fontSize);
                     font-weight: var(--font-caption-fontWeight);
                 }
 
@@ -874,10 +875,11 @@ eui-day-view {
 
             .day-time {
                 z-index: 2;
-                font-family: var(--font-caption-fontSize);
+                font-size: var(--font-caption-fontSize);
                 font-weight: var(--font-caption-fontWeight);
                 line-height: 1.5;
-                height: calc(1.5em * 3);
+                // Keep hour geometry independent of the caption label size.
+                height: calc(var(--font-form-fontSize) * 4.5);
                 display: flex;
                 padding: 0 var(--space-sm);
                 align-items: start;
@@ -940,7 +942,7 @@ eui-day-view {
                 right: 0;
                 align-items: center;
                 gap: var(--space-3xl);
-                font-family: var(--font-caption-fontSize);
+                font-size: var(--font-caption-fontSize);
                 font-weight: var(--font-caption-fontWeight);
                 border-radius: var(--radius-lg);
                 margin: 0 var(--space-lg);
@@ -1039,7 +1041,7 @@ eui-day-view {
                     text-overflow: ellipsis;
                     width: 100%;
                     overflow: hidden;
-                    font-family: var(--font-smallButton-fontSize);
+                    font-size: var(--font-smallButton-fontSize);
                     font-weight: var(--font-smallButton-fontWeight);
                 }
             }

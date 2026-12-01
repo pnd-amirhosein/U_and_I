@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.27
+
+### EUI-4.02 · Token reference corrections
+
+- Correct twelve Calendar declarations that used font-size tokens as font-family values. Preserve day/week hour-slot geometry using the existing form font-size token independently of caption text size.
+- Classify fallback-backed external references, locally declared references and missing required names in the read-only audit. Preserve all 91 generated tokens and their values, including the 23 without core references.
+- Reuse the token scanner in metadata extraction; retain the manifest schema and optional Icon hook while distinguishing fallback-backed usages from unresolved usages without fallbacks.
+- Add five regression tests covering classification, current core references, compatibility of previously unused tokens, Calendar hour sizing and metadata diagnostics. No component API or dependency changes.
+
 ## 0.0.26
 
 ### EUI-4.01 · Design token audit

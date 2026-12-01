@@ -3,6 +3,7 @@ import path from 'node:path';
 import fg from 'fast-glob';
 
 import { log } from '../../_shared/logger.mjs';
+import { scanTokenSource } from '../../audit-tokens.mjs';
 import { PATHS, ROOT } from '../config';
 import type { ManifestToken } from '../types/manifest';
 import type { NormalizedComponent } from '../types/pipeline';
@@ -19,30 +20,28 @@ function tokenDefinitions(scss: string): Map<string, string> {
   return definitions;
 }
 
-function usedTokenNames(scss: string): string[] {
-  const names = new Set<string>();
-  const regex = /var\(\s*(--[A-Za-z0-9_-]+)/g;
-
-  for (const match of scss.matchAll(regex)) names.add(match[1]);
-  return [...names];
-}
-
 async function componentTokens(
   component: NormalizedComponent,
   definitions: Map<string, string>
-): Promise<ManifestToken[]> {
+): Promise<{ tokens: ManifestToken[]; required: number; fallback: number }> {
   const directory = path.dirname(path.resolve(ROOT, component.sourceFile));
   const files = await fg('**/*.scss', { cwd: directory, absolute: true, onlyFiles: true });
-  const names = new Set<string>();
+  // A token is fallback-backed only if every occurrence has a fallback.
+  const names = new Map<string, boolean>();
 
   for (const file of files) {
     const scss = await fs.readFile(file, 'utf8');
-    for (const name of usedTokenNames(scss)) names.add(name);
+    for (const { name, fallback } of scanTokenSource(scss).references) {
+      names.set(name, (names.get(name) ?? true) && fallback);
+    }
   }
 
-  return [...names]
+  const tokens = [...names.keys()]
     .sort((a, b) => a.localeCompare(b))
     .map(name => ({ name, value: definitions.get(name) }));
+  const unresolved = tokens.filter(token => token.value === undefined);
+  const fallback = unresolved.filter(token => names.get(token.name)).length;
+  return { tokens, required: unresolved.length - fallback, fallback };
 }
 
 export async function extractTokens(): Promise<void> {
@@ -53,15 +52,19 @@ export async function extractTokens(): Promise<void> {
 
   let usages = 0;
   let unresolved = 0;
+  let fallbackBacked = 0;
 
   for (const component of components) {
-    component.tokens = await componentTokens(component, definitions);
-    usages += component.tokens.length;
-    unresolved += component.tokens.filter(token => token.value === undefined).length;
+    const result = await componentTokens(component, definitions);
+    component.tokens = result.tokens;
+    usages += result.tokens.length;
+    unresolved += result.required;
+    fallbackBacked += result.fallback;
   }
 
   await writeJson(PATHS.normalizedProps, components);
 
   log.success(`Resolved ${usages} token usages from ${definitions.size} definitions.`);
-  if (unresolved) log.warn(`${unresolved} token usages could not be resolved.`);
+  if (fallbackBacked) log.info(`${fallbackBacked} token usages outside the generated registry have explicit fallbacks.`);
+  if (unresolved) log.warn(`${unresolved} token usages outside the generated registry lack a fallback.`);
 }

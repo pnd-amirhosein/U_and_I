@@ -44,3 +44,25 @@ test('read-only audit distinguishes unused, repeated, duplicate and external tok
     assert.equal(report.files.length, 1);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
+
+test('classify external hooks, missing references and local declarations independently', () => {
+  const root = mkdtempSync(join(tmpdir(), 'eui-token-audit-'));
+  try {
+    mkdirSync(join(root, 'packages/core/theme'), { recursive: true });
+    mkdirSync(join(root, 'src/components'), { recursive: true });
+    writeFileSync(join(root, 'packages/core/theme/tokens.scss'), ':root { --known: 1px; }');
+    writeFileSync(join(root, 'src/components/demo.scss'), `a {
+      --local: red;
+      color: var(--local);
+      background: var(--hook, inherit);
+      width: var(--missing);
+      height: var(--mixed, var(--nested));
+      border-width: var(--mixed);
+    }`);
+    const report = auditTokens(root);
+    assert.deepEqual(report.locallyDefinedReferences.map(ref => ref.name), ['--local']);
+    assert.deepEqual(report.optionalExternal.map(ref => ref.name), ['--hook', '--mixed']);
+    assert.deepEqual(report.missingRequired.map(ref => ref.name), ['--missing', '--nested', '--mixed']);
+    assert.equal(report.outsideGenerated.length, 6);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
