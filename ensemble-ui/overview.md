@@ -169,3 +169,8 @@ Vertical Stepper grows with its contents; horizontal Stepper and Paginator scrol
 ## Focus management, keyboard interaction and Calendar consistency (EUI-6.03)
 
 See [keyboard and Calendar contracts](docs/KEYBOARD-AND-CALENDAR.md). Slider supports arrows, Home/End and Page keys, Toggle and Radio groups support roving focus and directional selection, and basic controls expose focus indicators without altering ordinary visual defaults. Existing value ownership and interaction locks remain authoritative. Side Nav labels retain stable single-line geometry through the width animation. Month, Week and Day share full-date overlap filtering; timed views clip and pack events on a fixed 24-hour wall-clock grid. Date changes synchronize the navigator and Day card. Native form participation and composite selection keyboard behavior remain separate Phase 6 tasks.
+
+
+## Accessible selection controls (EUI-6.04)
+
+See [accessible selection contracts](docs/ACCESSIBLE-SELECTION.md). Dropdown, Autocomplete and Chips retain focus at their native text input while keyboard arrows navigate the independently identified detached listbox. Enter uses the original commit handlers, Escape and Tab dismiss without committing, and active option state never replaces controlled selection. Autocomplete invalidates pending results on dismissal or replacement. The Chips selected-items counter opens a named group of removal actions with independent focus restoration. Existing direction, theme and layout contracts remain intact. Native forms and Calendar/navigation accessibility remain scheduled separately.

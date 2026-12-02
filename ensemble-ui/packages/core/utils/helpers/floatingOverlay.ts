@@ -14,8 +14,8 @@ export const positionOverlay = createOverlayPositioner(autoUpdate, (trigger, pop
 );
 
 /** The native input owns focus and inherited tokens; its border wrapper owns geometry. */
-export function positionInputOverlay(scope: CleanupScope, input: HTMLElement, popup: HTMLElement): void {
+export function positionInputOverlay(scope: CleanupScope, input: HTMLElement, popup: HTMLElement, onFirstPosition?: () => void): void {
     const field = input.parentElement;
     const anchor = field?.matches('eui-input > .input-wrapper > .input') ? field : input;
-    positionOverlay(scope, input, popup, {}, anchor);
+    positionOverlay(scope, input, popup, {}, anchor, onFirstPosition);
 }

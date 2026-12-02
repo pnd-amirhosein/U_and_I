@@ -180,6 +180,9 @@ const actionNames = {
     progress: ['Progress', 'پیشرفت'],
     measurement: ['Value', 'مقدار'],
     choice: ['Options', 'گزینه‌ها'],
+    toggleOptions: ['Toggle options', 'نمایش یا بستن گزینه‌ها'],
+    selectedItems: ['Selected items', 'موارد انتخاب‌شده'],
+    remove: ['Remove', 'حذف'],
 } as const;
 
 export function accessibilityLabel(host: HTMLElement, name: keyof typeof actionNames): string {

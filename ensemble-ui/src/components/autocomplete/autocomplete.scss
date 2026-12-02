@@ -22,7 +22,7 @@
   & li {
     @include popup.item;
 
-    &:hover {
+    &:hover, &.keyboard-active {
       @include popup.item-hover;
     }
   }
@@ -37,4 +37,13 @@
     @include popup.dark-surface;
     @include popup.dark-scrollbar;
   }
+}
+// Live results are announced without adding visible layout or tab stops.
+:where(eui-auto-complete) .selection-status {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }

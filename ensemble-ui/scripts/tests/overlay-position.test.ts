@@ -170,3 +170,19 @@ test('a full-field geometry anchor preserves native input theme inheritance and 
     assert.equal(popup.style.left, undefined);
     scope.clear();
 });
+
+test('first-position callback runs once for the accepted measurement and never after cleanup', async () => {
+    const scope = new CleanupScope();
+    const trigger = { isConnected: true, offsetWidth: 120 } as HTMLElement;
+    const popup = { isConnected: true, style: {} } as HTMLElement;
+    const pending: ((point: { x: number; y: number }) => void)[] = [];
+    let update!: () => void, calls = 0;
+    const position = createOverlayPositioner((_trigger, _popup, callback) => { update = callback; update(); return () => {}; },
+        () => new Promise(resolve => pending.push(resolve)));
+    position(scope, trigger, popup, {}, trigger, () => { calls++; assert.equal(popup.style.visibility, 'visible'); });
+    update(); pending[0]({x:1,y:1}); await settle(); assert.equal(calls,0);
+    pending[1]({x:2,y:2}); await settle(); assert.equal(calls,1);
+    update(); pending[2]({x:3,y:3}); await settle(); assert.equal(calls,1);
+    position(scope, trigger, popup, {}, trigger, () => calls++); scope.clear();
+    pending[3]({x:4,y:4}); await settle(); assert.equal(calls,1);
+});

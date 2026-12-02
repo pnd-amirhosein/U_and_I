@@ -338,7 +338,7 @@ test('chips: uncontrolled default array is copied once, notifications are indepe
     control.componentWillLoad();
     initial.push(1);
     control.defaultValue = [false];
-    const li = { classList: { add() {}, remove() {} } };
+    const li = { setAttribute() {}, classList: { add() {}, remove() {} } };
     control.selectItem(li, false);
     assert.deepEqual(control.selectedChips, [0, false]);
     assert.deepEqual(values, [[0, false]]);

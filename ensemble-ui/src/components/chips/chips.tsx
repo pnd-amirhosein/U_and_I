@@ -1,4 +1,5 @@
-import { withoutId } from 'packages/core/utils/helpers/accessibility';
+import { SelectionNavigation, selectionAttributes, selectionStatus, withoutSelectionAttributes, type SelectionAttributes } from 'packages/core/utils/helpers/selectionNavigation';
+import { accessibleId, accessibilityLabel, iconAction, withoutId } from 'packages/core/utils/helpers/accessibility';
 import { focusNativeControl, nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import { Method, Watch, Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
@@ -58,6 +59,16 @@ export class EUIChips {
     @State() isChipsMenuOpen = false; // why state? cuz it is changing "counter" to "active" mode!
 
 
+    @State() private combobox: SelectionAttributes = { role: 'combobox', 'aria-autocomplete': 'list', 'aria-haspopup': 'listbox', 'aria-expanded': 'false' };
+    @State() private resultCount: number | null = null;
+    private readonly navigation = new SelectionNavigation(attrs => { this.combobox = attrs; });
+
+    @Listen('keydown')
+    handleSelectionKey(event: KeyboardEvent) {
+        if (this.interactionLocked || event.target !== this.hostEl.querySelector('eui-input input')) return;
+        this.navigation.key(event, () => { this.openCloseDropDownMenu(); }, () => { void this.close(); });
+    }
+
     private chipsClicked = false;
     private isDropdownOpen = false;
     private readonly suggestionsScope = new CleanupScope();
@@ -66,6 +77,8 @@ export class EUIChips {
     private chipsEl: HTMLUListElement | null = null;
     private chipsMenuEl: HTMLElement | null = null;
     private counterEl?: HTMLSpanElement;
+    private suggestionRows: { item: unknown; row: HTMLLIElement }[] = [];
+    private selectedMenuRows: { item: unknown; row: HTMLElement }[] = [];
 
     componentWillLoad() {
         this.controlled = this.value !== undefined;
@@ -81,7 +94,7 @@ export class EUIChips {
         if (!this.controlled) return;
         this.selectedChips = this.copySelection(this.value);
         this.cleanupChips();
-        this.cleanupChipsMenu();
+        this.cleanupChipsMenu(true);
     }
 
     @Listen('click')
@@ -96,10 +109,11 @@ export class EUIChips {
         if (this.interactionLocked && !forceClose) return;
         if (forceClose) this.isDropdownOpen = true;
         if (!this.isDropdownOpen) {
+            this.cleanupChipsMenu();
             this.suggestions = Array.isArray(this.data) ? this.data : [];
             if (this.suggestions.length) {
                 this.renderChips();
-            }
+            } else { this.navigation.clear(); this.resultCount = 0; }
             this.isDropdownOpen = this.chipsEl !== null;
         } else {
             this.suggestions = []
@@ -134,6 +148,7 @@ export class EUIChips {
         if (this.interactionLocked) return;
         const value = readInputValue(e);
         if (value === undefined) return;
+        this.typingMode = true;
         this.query = value;
         this.suggestions = [];
         this.fetching = true;
@@ -154,6 +169,7 @@ export class EUIChips {
                 this.renderChips();
             } else {
                 this.cleanupChips();
+                this.resultCount = 0;
             }
         }
     }
@@ -170,13 +186,16 @@ export class EUIChips {
             this.chipsEl.className = 'suggestion-list eui-chips-suggestions';
             document.body.appendChild(this.chipsEl);
             // use mousedown so clicks on the list don't blur the input before click
-            this.chipsEl.addEventListener('mousedown', () => {
+            this.chipsEl.addEventListener('mousedown', event => {
+                if ((event.target as Element | null)?.closest('li')) { event.preventDefault(); return; }
                 this.chipsClicked = true;
             });
         }
 
         // Refresh items
         this.chipsEl.innerHTML = '';
+        this.suggestionRows = [];
+        const options: HTMLLIElement[] = [];
         this.suggestions.forEach(item => {
             const li = document.createElement('li');
             const itemContext = this.getSafeDisplay(item);
@@ -184,13 +203,18 @@ export class EUIChips {
             const icon = document.createElement('eui-icon');
             icon.type = "mini";
             icon.name = "check"
+            icon.setAttribute('aria-hidden', 'true');
 
             li.appendChild(icon);
-            if (this.selectedChips.some(x => deepEqual(x, item))) {
+            const selected = this.selectedChips.some(x => deepEqual(x, item));
+            li.setAttribute('aria-selected', String(selected));
+            if (selected) {
                 li.classList.add("selected-item")
             }
             li.onclick = () => this.selectItem(li, item);
             this.chipsEl!.appendChild(li);
+            options.push(li);
+            this.suggestionRows.push({ item, row: li });
         });
 
         if (this.suggestions.length === 0) {
@@ -208,6 +232,8 @@ export class EUIChips {
             return;
         }
         this.inputEl = trigger;
+        this.navigation.attach(this.hostEl, trigger, this.chipsEl, options, true);
+        this.resultCount = options.length;
         this.isDropdownOpen = true;
 
         const popup = this.chipsEl;
@@ -228,12 +254,23 @@ export class EUIChips {
         if (!this.chipsMenuEl) {
             this.chipsMenuEl = document.createElement('div');
             this.chipsMenuEl.classList.add("chips-menu", "eui-chips-selected-menu");
+            this.chipsMenuEl.id = accessibleId(this.hostEl, 'selected-items');
+            this.chipsMenuEl.setAttribute('role', 'group');
+            this.chipsMenuEl.setAttribute('aria-label', accessibilityLabel(this.hostEl, 'selectedItems'));
+            this.chipsMenuEl.tabIndex = -1;
+            this.chipsMenuEl.addEventListener('keydown', event => this.handleSelectedMenuKey(event));
+            this.chipsMenuEl.addEventListener('focusout', event => {
+                const next = event.relatedTarget as Node | null;
+                if (!this.chipsMenuEl || (next && (this.chipsMenuEl.contains(next) || next === this.counterEl))) return;
+                this.cleanupChipsMenu();
+            });
             document.body.appendChild(this.chipsMenuEl);
         } else {
             this.chipsMenuEl.style.display = "flex"
         }
 
         this.chipsMenuEl.innerHTML = '';
+        this.selectedMenuRows = [];
         this.selectedChips.forEach(chipItem => {
             const contanier = document.createElement("div");
             contanier.classList.add("chip-container");
@@ -244,8 +281,16 @@ export class EUIChips {
             const icon = document.createElement('eui-icon');
             icon.type = "mini";
             icon.name = "x-mark"
-            icon.addEventListener("click", () => this.deleteChip(chipItem, contanier))
-            if (!this.interactionReadonly) chip.appendChild(icon);
+            const remove = () => this.deleteChip(chipItem, contanier);
+            if (!this.interactionReadonly) {
+                icon.setAttribute('role', 'button');
+                icon.setAttribute('aria-label', `${accessibilityLabel(this.hostEl, 'remove')} ${this.getSafeDisplay(chipItem)}`);
+                icon.tabIndex = 0;
+                icon.addEventListener('click', remove);
+                const action = iconAction('', remove);
+                icon.addEventListener('keydown', action.onKeyDown as (event: KeyboardEvent) => void);
+                chip.appendChild(icon);
+            }
 
             const content = document.createElement("span");
             content.textContent = this.getSafeDisplay(chipItem);
@@ -255,6 +300,7 @@ export class EUIChips {
             contanier.appendChild(chip);
 
             this.chipsMenuEl?.appendChild(contanier);
+            this.selectedMenuRows.push({ item: chipItem, row: contanier });
 
         })
 
@@ -267,7 +313,30 @@ export class EUIChips {
 
         const popup = this.chipsMenuEl;
         if (!popup) return;
-        positionInputOverlay(this.menuScope, trigger, popup);
+        const focusedOnOpen = popup.ownerDocument?.activeElement;
+        positionInputOverlay(this.menuScope, trigger, popup, () => {
+            // A late measurement must not steal focus from another control.
+            if (this.chipsMenuEl === popup && popup.ownerDocument.activeElement === focusedOnOpen)
+                (this.menuActions()[0] ?? popup).focus();
+        });
+    }
+
+    private menuActions(): HTMLElement[] {
+        return Array.from(this.chipsMenuEl?.querySelectorAll<HTMLElement>('.chip-container:not([hidden]) eui-icon[role="button"]') ?? []);
+    }
+
+    private handleSelectedMenuKey(event: KeyboardEvent) {
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            event.stopPropagation();
+            this.cleanupChipsMenu(true);
+        } else if (event.key === 'Tab') {
+            const actions = this.menuActions();
+            const boundary = event.shiftKey ? actions[0] : actions[actions.length - 1];
+            // Return to the trigger before the default Tab step, so the body
+            // portal does not create a second, unrelated tab sequence.
+            if (!actions.length || event.target === boundary) this.cleanupChipsMenu(true);
+        }
     }
 
     private selectItem(element: HTMLLIElement, item: unknown) {
@@ -277,14 +346,21 @@ export class EUIChips {
         const next = selected ? this.selectedChips.filter(x => !deepEqual(x, item)) : [...this.selectedChips, item];
         if (!this.controlled) {
             this.selectedChips = next;
-            if (selected) element.classList.remove('selected-item');
-            else element.classList.add('selected-item');
+            const rows = this.suggestionRows.filter(entry => deepEqual(entry.item, item)).map(entry => entry.row);
+            for (const row of rows.length ? rows : [element]) {
+                if (selected) row.classList.remove('selected-item');
+                else row.classList.add('selected-item');
+                row.setAttribute('aria-selected', String(!selected));
+            }
         }
         this.suggestions = [];
         this.valueChange?.emit([...next]);
     }
 
     private cleanupChips() {
+        this.navigation.clear();
+        this.suggestionRows = [];
+        this.resultCount = null;
         this.suggestionsScope.clear();
         this.isDropdownOpen = false;
         this.chipsClicked = false;
@@ -294,11 +370,19 @@ export class EUIChips {
         }
     }
 
-    private cleanupChipsMenu() {
+    private cleanupChipsMenu(restoreFocus = false) {
+        const popup = this.chipsMenuEl;
+        const focused = popup?.ownerDocument?.activeElement;
+        const restore = restoreFocus && !!focused && popup!.contains(focused);
         this.menuScope.clear();
-        this.chipsMenuEl?.remove();
         this.chipsMenuEl = null;
+        this.selectedMenuRows = [];
         this.isChipsMenuOpen = false;
+        popup?.remove();
+        if (restore && !this.interactionDisabled) {
+            if (this.selectedChips.length && this.counterEl?.isConnected) this.counterEl.focus();
+            else void this.setFocus();
+        }
     }
 
     @Watch('disabled')
@@ -342,6 +426,11 @@ export class EUIChips {
         }
     }
 
+    @Listen('focusin', { target: 'document' })
+    handleOutsideFocus(event: FocusEvent) {
+        if ((this.chipsEl || this.chipsMenuEl) && !isEventInside(event, this.hostEl, this.chipsEl, this.chipsMenuEl)) void this.close();
+    }
+
     @Listen('clear')
     handleClear() {
         this.clear();
@@ -358,12 +447,27 @@ export class EUIChips {
         const next = this.selectedChips.filter(x => !deepEqual(x, chip));
         const changed = next.length !== this.selectedChips.length;
         if (!this.controlled) this.selectedChips = next;
-        if (this.selectedChips.length == 0) {
-            this.openCloseChipsMenu(true)
+        if (!this.controlled && chipElement && changed) {
+            const rows = this.selectedMenuRows.filter(entry => deepEqual(entry.item, chip));
+            const removed = rows.length ? rows.map(entry => entry.row) : [chipElement];
+            const active = chipElement.ownerDocument?.activeElement;
+            const actions = this.menuActions();
+            const index = actions.findIndex(action => action === active);
+            if (!this.selectedChips.length) this.cleanupChipsMenu(true);
+            else {
+                if (index >= 0) {
+                    const remaining = actions.filter(action => !removed.some(row => row.contains(action)));
+                    const nextAction = remaining[Math.min(index, remaining.length - 1)];
+                    if (nextAction) nextAction.focus();
+                    else this.cleanupChipsMenu(true);
+                }
+                for (const row of removed) {
+                    row.hidden = true;
+                    row.style.display = 'none';
+                }
+            }
         }
-        if (!this.controlled && chipElement) {
-            chipElement.style.display = "none"
-        }
+        if (this.selectedChips.length === 0) this.cleanupChipsMenu(true);
         if (changed) this.valueChange?.emit([...next]);
     }
 
@@ -404,14 +508,14 @@ export class EUIChips {
     private closePopups() {
         this.suggestions = [];
         this.cleanupChips();
-        this.cleanupChipsMenu();
+        this.cleanupChipsMenu(true);
         this.typingMode = false;
     }
 
     render() {
 
         const attrs = getNativeAttributes(this.hostEl.attributes, [
-            'disabled', 'readonly', 'loading',
+            'disabled', 'readonly', 'loading', ...selectionAttributes,
             'displayField',
             'placeholder',
             'data',
@@ -432,7 +536,7 @@ export class EUIChips {
                     onInput={e => this.onInput(e)}
                     onBlur={() => this.handleBlur()}
                     showClear={false}
-                    {...withoutId(attrs)} {...withoutId(withoutInteractionFlags(this.nativeAttrs))} nativeAttrs={{ id: this.nativeAttrs?.id }} {...internalValueChangeListener}
+                    {...withoutId(attrs)} {...withoutId(withoutSelectionAttributes(withoutInteractionFlags(this.nativeAttrs)))} nativeAttrs={{ id: this.nativeAttrs?.id, ...this.combobox }} {...internalValueChangeListener}
                     {...{ disabled: this.interactionDisabled, readonly: this.interactionReadonly, loading: this.loading || this.fetching }}
                 >
                     {!this.typingMode && this.selectedChips.length > 0 && (
@@ -441,7 +545,7 @@ export class EUIChips {
                                 {this.selectedChips.map(chip => (
                                     <span class="chip-container">
                                         <span class="chip">
-                                            {!this.interactionLocked && <eui-icon name="x-mark" type='solid' onClick={() => this.deleteChip(chip)} />}
+                                            {!this.interactionLocked && <eui-icon name="x-mark" type='solid' aria-hidden="true" onClick={() => this.deleteChip(chip)} />}
                                             <span>{this.getSafeDisplay(chip)}</span>
                                         </span>
                                     </span>
@@ -454,6 +558,9 @@ export class EUIChips {
                             <span
                                 ref={el => { this.counterEl = el; }}
                                 class={classNames("counter", this.isChipsMenuOpen && "active")}
+                                {...(!this.interactionDisabled ? iconAction(`${accessibilityLabel(this.hostEl, 'selectedItems')} (${this.selectedChips.length})`, () => this.openCloseChipsMenu()) : { role: 'button', tabindex: -1, 'aria-disabled': 'true' })}
+                                aria-expanded={String(this.isChipsMenuOpen)}
+                                aria-controls={this.isChipsMenuOpen ? accessibleId(this.hostEl, 'selected-items') : undefined}
                                 onClick={() => this.openCloseChipsMenu()}
                             >{this.selectedChips.length}</span>
                         )}
@@ -461,11 +568,18 @@ export class EUIChips {
                             name="chevron-down"
                             type="mini"
                             class="menu-opener"
+                            role="button"
+                            tabindex={-1}
+                            aria-label={accessibilityLabel(this.hostEl, 'toggleOptions')}
+                            aria-expanded={this.combobox['aria-expanded']}
+                            aria-controls={this.combobox['aria-controls']}
+                            aria-disabled={this.interactionLocked ? 'true' : undefined}
                             onMouseDown={e => e.preventDefault()}
-                            onClick={() => this.openCloseDropDownMenu()}
+                            onClick={() => { if (!this.interactionLocked) { void this.setFocus(); this.openCloseDropDownMenu(); } }}
                         ></eui-icon>
                     </span>
                 </eui-input>
+                <span class="selection-status" role="status" aria-live="polite" aria-atomic="true">{selectionStatus(this.hostEl, this.loading || this.fetching, this.resultCount)}</span>
             </div>
         );
     }

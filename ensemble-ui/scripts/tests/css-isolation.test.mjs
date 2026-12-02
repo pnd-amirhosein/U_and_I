@@ -66,7 +66,11 @@ function domFixture(t) {
     class Element extends EventTarget {
         constructor(tag) { super(); this.tag = tag; }
         className = ''; style = {}; isConnected = true; children = []; parentNode = null; nextSibling = null;
-        classList = { add: (...names) => { this.className = [...new Set([...this.className.split(/\s+/).filter(Boolean), ...names])].join(' '); } };
+        attrs = new Map();
+        setAttribute(name, value) { this.attrs.set(name, String(value)); }
+        getAttribute(name) { return this.attrs.get(name) ?? null; }
+        removeAttribute(name) { this.attrs.delete(name); }
+        classList = { remove: (...names) => { this.className = this.className.split(/\s+/).filter(name => !names.includes(name)).join(' '); }, add: (...names) => { this.className = [...new Set([...this.className.split(/\s+/).filter(Boolean), ...names])].join(' '); } };
         appendChild(child) { this.children.push(child); child.parentNode = this; return child; }
         querySelector() { return new Element('div'); }
         remove() { this.isConnected = false; }

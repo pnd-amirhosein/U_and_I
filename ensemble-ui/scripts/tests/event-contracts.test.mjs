@@ -82,7 +82,7 @@ test('dropdown: external display text changes are silent and do not imply select
 
 test('chips: add, toggle and delete publish fresh selection snapshots, not legacy events', () => {
     const { control, values, legacy } = fixture('chips', 'EUIChips', 'itemSelected');
-    const li = { classList: { add() {}, remove() {} } };
+    const li = { setAttribute() {}, classList: { add() {}, remove() {} } };
     const record = { id: 1 };
     control.selectItem(li, record);
     control.selectItem(li, 0);

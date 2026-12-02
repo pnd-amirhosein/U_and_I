@@ -23,6 +23,7 @@ export function createOverlayPositioner(
         popup: HTMLElement,
         options: OverlayPositionOptions = {},
         anchor: HTMLElement = trigger,
+        onFirstPosition?: () => void,
     ): void {
         const settings = {
             placement: options.placement ?? 'bottom-start',
@@ -32,6 +33,7 @@ export function createOverlayPositioner(
         } satisfies Required<OverlayPositionOptions>;
         const signal = scope.reset();
         let latest = 0;
+        let positioned = false;
         const active = () => !signal.aborted && trigger.isConnected && anchor.isConnected && popup.isConnected;
 
         // Establish the actual layout before Floating UI measures it.
@@ -51,6 +53,10 @@ export function createOverlayPositioner(
                     top: `${y}px`,
                     visibility: 'visible',
                 });
+                if (!positioned) {
+                    positioned = true;
+                    onFirstPosition?.();
+                }
             } catch (error) {
                 if (active() && request === latest) console.warn('EUI: overlay positioning failed.', error);
             }

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.49
+
+### EUI-6.04 · Accessible selection controls
+
+- Give Dropdown, Autocomplete and Chips native-input combobox semantics, independent listbox identities, selected and active option state, arrow navigation, Enter selection, Escape dismissal and keyboard scrolling. Keep native editing keys, IME composition and controlled domain values intact.
+- Cancel obsolete Autocomplete suggestions on new queries or dismissal; announce loading, empty and available result states in English/Persian. Name popup actions and preserve popup styling and direction inheritance.
+- Give the Chips counter a named disclosure, expose all selected-item removal actions in its detached group, and manage focus after positioning, deletion, Escape and boundary Tab navigation. Retain readonly inspection.
+- Add ten regression groups; no public API, design token, dependency or CSS baseline changes. See `docs/ACCESSIBLE-SELECTION.md`.
+
 ## 0.0.48
 
 ### EUI-6.03 · Focus management and basic keyboard interaction

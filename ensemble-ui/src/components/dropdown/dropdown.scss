@@ -23,7 +23,7 @@
         @include popup.item;
         @include popup.selection-row;
 
-        &:hover {
+        &:hover, &.keyboard-active {
             @include popup.item-hover;
         }
 
@@ -58,3 +58,13 @@
 
 eui-dropdown .dropdown[data-eui-disabled="true"] .menu-opener { cursor: not-allowed; }
 eui-dropdown .dropdown[data-eui-readonly="true"] .menu-opener { cursor: default; }
+
+// Live results are announced without adding visible layout or tab stops.
+:where(eui-dropdown) .selection-status {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

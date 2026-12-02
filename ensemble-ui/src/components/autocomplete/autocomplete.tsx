@@ -1,3 +1,4 @@
+import { SelectionNavigation, selectionAttributes, selectionStatus, withoutSelectionAttributes, type SelectionAttributes } from 'packages/core/utils/helpers/selectionNavigation';
 import { withoutId } from 'packages/core/utils/helpers/accessibility';
 import { focusNativeControl, nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import { Method, Watch, Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
@@ -57,6 +58,16 @@ export class EUIAutoComplete {
   private selectedItem: unknown = null;
   @State() suggestions: unknown[] = [];
 
+  @State() private combobox: SelectionAttributes = { role: 'combobox', 'aria-autocomplete': 'list', 'aria-haspopup': 'listbox', 'aria-expanded': 'false' };
+  @State() private resultCount: number | null = null;
+  private readonly navigation = new SelectionNavigation(attrs => { this.combobox = attrs; });
+
+  @Listen('keydown')
+  handleSelectionKey(event: KeyboardEvent) {
+    if (this.interactionLocked || event.target !== this.hostEl.querySelector('eui-input input')) return;
+    this.navigation.key(event, () => { void this.open(); }, () => { void this.close(); }, this.fetching);
+  }
+
   private dropdownClicked = false;
   private readonly positionScope = new CleanupScope();
   private readonly requestScope = new CleanupScope();
@@ -78,11 +89,18 @@ export class EUIAutoComplete {
     await this.loadSuggestions();
   }
 
-  private async loadSuggestions() {
+  private async loadSuggestions(keepKeyboardIntent = false) {
+    this.navigation.clear(keepKeyboardIntent);
+    this.dropdownClicked = false;
+    this.positionScope.clear();
+    this.dropdownEl?.remove();
+    this.dropdownEl = null;
+    this.resultCount = null;
     const signal = this.requestScope.reset();
     if (typeof this.fetchSuggestions !== 'function') {
       console.warn('eui-auto-complete: No fetchSuggestions function provided.');
       this.cleanupDropdown();
+      this.resultCount = 0;
       return;
     }
 
@@ -101,7 +119,7 @@ export class EUIAutoComplete {
       if (!signal.aborted && !this.interactionLocked && this.hostEl.isConnected) {
         this.fetching = false;
         if (this.suggestions.length > 0) this.renderDropdown();
-        else this.cleanupDropdown();
+        else { this.cleanupDropdown(); this.resultCount = 0; }
       }
     }
   }
@@ -138,18 +156,23 @@ export class EUIAutoComplete {
       this.dropdownEl = document.createElement('ul');
       this.dropdownEl.className = 'suggestion-list eui-autocomplete-suggestions';
       document.body.appendChild(this.dropdownEl);
-      this.dropdownEl.addEventListener('mousedown', () => {
-        this.dropdownClicked = true;
+      this.dropdownEl.addEventListener('mousedown', event => {
+        if ((event.target as Element | null)?.closest('li')) { event.preventDefault(); return; }
+              this.dropdownClicked = true;
       });
     }
 
     // Refresh items
     this.dropdownEl.innerHTML = '';
-    this.suggestions.forEach(item => {
+      const options: HTMLLIElement[] = [];
+    const selectedIndex = this.suggestions.findIndex(item => this.selectedItem !== null && Object.is(this.selectedItem, item));
+    this.suggestions.forEach((item, index) => {
       const li = document.createElement('li');
       li.textContent = this.getSafeDisplay(item);
+      li.setAttribute('aria-selected', String(index === selectedIndex));
       li.onclick = () => this.selectItem(item);
       this.dropdownEl!.appendChild(li);
+      options.push(li);
     });
 
     if (this.suggestions.length === 0) {
@@ -165,6 +188,8 @@ export class EUIAutoComplete {
       return;
     }
     this.inputEl = trigger;
+    this.navigation.attach(this.hostEl, trigger, this.dropdownEl, options);
+    this.resultCount = options.length;
 
     const popup = this.dropdownEl;
     if (!popup) return;
@@ -185,6 +210,8 @@ export class EUIAutoComplete {
   }
 
   private cleanupDropdown() {
+    this.navigation.clear();
+    this.resultCount = null;
     this.requestScope.clear();
     this.positionScope.clear();
     this.fetching = false;
@@ -228,6 +255,11 @@ export class EUIAutoComplete {
     }
   }
 
+  @Listen('focusin', { target: 'document' })
+  handleOutsideFocus(event: FocusEvent) {
+      if ((this.dropdownEl || this.fetching) && !isEventInside(event, this.hostEl, this.dropdownEl)) void this.close();
+  }
+
   @Listen('clear')
   handleClear() {
       if (this.interactionLocked) return;
@@ -256,7 +288,7 @@ export class EUIAutoComplete {
   @Method()
   async open(): Promise<void> {
     if (!this.hostEl.isConnected || this.interactionLocked || this.dropdownEl || this.fetching) return;
-    await this.loadSuggestions();
+    await this.loadSuggestions(true);
   }
 
   /** Close suggestions and invalidate any pending fetch. */
@@ -270,7 +302,7 @@ export class EUIAutoComplete {
   render() {
 
     const attrs = getNativeAttributes(this.hostEl.attributes, [
-      'disabled', 'readonly', 'loading',
+      'disabled', 'readonly', 'loading', ...selectionAttributes,
       'placeholder',
       'fetchSuggestions',
       'displayField',
@@ -289,11 +321,12 @@ export class EUIAutoComplete {
           placeholder={this.placeholder}
           onInput={e => this.onInput(e)}
           onBlur={() => this.handleBlur()}
-          {...withoutId(attrs)} {...withoutId(withoutInteractionFlags(this.nativeAttrs))} nativeAttrs={{ id: this.nativeAttrs?.id }} {...internalValueChangeListener}
+          {...withoutId(attrs)} {...withoutId(withoutSelectionAttributes(withoutInteractionFlags(this.nativeAttrs)))} nativeAttrs={{ id: this.nativeAttrs?.id, ...this.combobox }} {...internalValueChangeListener}
           {...{ disabled: this.interactionDisabled, readonly: this.interactionReadonly, loading: this.loading || this.fetching }}
 
         >
         </eui-input>
+      <span class="selection-status" role="status" aria-live="polite" aria-atomic="true">{selectionStatus(this.hostEl, this.loading || this.fetching, this.resultCount)}</span>
       </div>
     );
   }

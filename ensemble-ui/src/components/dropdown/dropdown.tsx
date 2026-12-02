@@ -1,4 +1,5 @@
-import { withoutId } from 'packages/core/utils/helpers/accessibility';
+import { SelectionNavigation, selectionAttributes, selectionStatus, withoutSelectionAttributes, type SelectionAttributes } from 'packages/core/utils/helpers/selectionNavigation';
+import { accessibilityLabel, withoutId } from 'packages/core/utils/helpers/accessibility';
 import { focusNativeControl, nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import { Method, Component, h, State, Element, Listen, Prop, EventEmitter, Event, Watch } from '@stencil/core';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
@@ -60,6 +61,16 @@ export class EUIDropdown {
     @State() query: string = '';
     private selectedItem: unknown = null;
 
+    @State() private combobox: SelectionAttributes = { role: 'combobox', 'aria-autocomplete': 'list', 'aria-haspopup': 'listbox', 'aria-expanded': 'false' };
+    @State() private resultCount: number | null = null;
+    private readonly navigation = new SelectionNavigation(attrs => { this.combobox = attrs; });
+
+    @Listen('keydown')
+    handleSelectionKey(event: KeyboardEvent) {
+        if (this.interactionLocked || event.target !== this.hostEl.querySelector('eui-input input')) return;
+        this.navigation.key(event, () => { this.openCloseDropdown(); }, () => { void this.close(); });
+    }
+
     private dropdownClicked = false;
     private isOpen = false;
     private readonly positionScope = new CleanupScope();
@@ -81,7 +92,7 @@ export class EUIDropdown {
             this.suggestions = Array.isArray(this.data) ? this.data : [];
             if (this.suggestions.length) {
                 this.renderDropdown();
-            }
+            } else { this.navigation.clear(); this.resultCount = 0; }
             this.isOpen = this.dropdownEl !== null;
         } else {
             this.suggestions = []
@@ -126,6 +137,7 @@ export class EUIDropdown {
                 this.renderDropdown();
             } else {
                 this.cleanupDropdown();
+                this.resultCount = 0;
             }
         }
     }
@@ -163,26 +175,33 @@ export class EUIDropdown {
             this.dropdownEl.className = 'suggestion-list eui-dropdown-suggestions';
             document.body.appendChild(this.dropdownEl);
             // use mousedown so clicks on the list don't blur the input before click
-            this.dropdownEl.addEventListener('mousedown', () => {
+            this.dropdownEl.addEventListener('mousedown', event => {
+                if ((event.target as Element | null)?.closest('li')) { event.preventDefault(); return; }
                 this.dropdownClicked = true;
             });
         }
 
         // Refresh items
         this.dropdownEl.innerHTML = '';
-        this.suggestions.forEach(item => {
+        const options: HTMLLIElement[] = [];
+        const selectedIndex = this.suggestions.findIndex(item => this.selectedItem !== null && Object.is(this.selectedItem, item));
+        this.suggestions.forEach((item, index) => {
             const li = document.createElement('li');
             const itemContext = this.getSafeDisplay(item);
             li.textContent = itemContext;
             const icon = document.createElement('eui-icon');
             icon.type = "mini";
             icon.name = "check"
+            icon.setAttribute('aria-hidden', 'true');
             li.appendChild(icon);
-            if (itemContext == this.query) {
+            const selected = index === selectedIndex;
+            li.setAttribute('aria-selected', String(selected));
+            if (selected) {
                 li.classList.add("selected-item")
             }
             li.onclick = () => this.selectItem(item);
             this.dropdownEl!.appendChild(li);
+            options.push(li);
         });
 
         if (this.suggestions.length === 0) {
@@ -200,6 +219,8 @@ export class EUIDropdown {
             return;
         }
         this.inputEl = trigger;
+        this.navigation.attach(this.hostEl, trigger, this.dropdownEl, options);
+        this.resultCount = options.length;
         this.isOpen = true;
 
         const popup = this.dropdownEl;
@@ -220,6 +241,8 @@ export class EUIDropdown {
     }
 
     private cleanupDropdown() {
+        this.navigation.clear();
+        this.resultCount = null;
         this.positionScope.clear();
         this.isOpen = false;
         this.dropdownClicked = false;
@@ -260,6 +283,11 @@ export class EUIDropdown {
         }
         this.openCloseDropdown(true);
         if (this.managedSelection) this.syncSelection(this.selectedItem);
+    }
+
+    @Listen('focusin', { target: 'document' })
+    handleOutsideFocus(event: FocusEvent) {
+        if ((this.dropdownEl) && !isEventInside(event, this.hostEl, this.dropdownEl)) void this.close();
     }
 
     @Listen('clear')
@@ -307,7 +335,7 @@ export class EUIDropdown {
 
         // Grab all native attributes except props we handle
         const attrs = getNativeAttributes(this.hostEl.attributes, [
-            'disabled', 'readonly', 'loading',
+            'disabled', 'readonly', 'loading', ...selectionAttributes,
             'displayField',
             'placeholder',
             'data',
@@ -331,7 +359,7 @@ export class EUIDropdown {
                     onInput={e => this.onInput(e)}
                     onBlur={() => this.handleBlur()}
                     noClearButton={this.noClearButton}
-                    {...withoutId(attrs)} {...withoutId(withoutInteractionFlags(this.nativeAttrs))} nativeAttrs={{ id: this.nativeAttrs?.id }} {...internalValueChangeListener}
+                    {...withoutId(attrs)} {...withoutId(withoutSelectionAttributes(withoutInteractionFlags(this.nativeAttrs)))} nativeAttrs={{ id: this.nativeAttrs?.id, ...this.combobox }} {...internalValueChangeListener}
                     {...{ disabled: this.interactionDisabled, readonly: this.interactionReadonly, loading: this.loading || this.fetching }}
                 >
                     <span class="icon-end" slot="icon-end">
@@ -339,11 +367,18 @@ export class EUIDropdown {
                             name="chevron-down"
                             type={this.compact ? "micro" : "mini"}
                             class="menu-opener"
+                            role="button"
+                            tabindex={-1}
+                            aria-label={accessibilityLabel(this.hostEl, 'toggleOptions')}
+                            aria-expanded={this.combobox['aria-expanded']}
+                            aria-controls={this.combobox['aria-controls']}
+                            aria-disabled={this.interactionLocked ? 'true' : undefined}
                             onMouseDown={e => e.preventDefault()}
-                            onClick={() => this.openCloseDropdown()}
+                            onClick={() => { if (!this.interactionLocked) { void this.setFocus(); this.openCloseDropdown(); } }}
                         ></eui-icon>
                     </span>
                 </eui-input>
+                <span class="selection-status" role="status" aria-live="polite" aria-atomic="true">{selectionStatus(this.hostEl, this.loading || this.fetching, this.resultCount)}</span>
             </div>
         );
     }
