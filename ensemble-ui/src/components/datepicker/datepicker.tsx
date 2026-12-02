@@ -1,7 +1,8 @@
+import { syncCompoundForm, withoutFormAttributes } from 'packages/core/utils/helpers/nativeForms';
 import { navigationAction, navigationName, plainKey } from 'packages/core/utils/helpers/navigationAccessibility';
 import { accessibleId, withoutId } from 'packages/core/utils/helpers/accessibility';
 import { focusNativeControl, nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
-import { Method, Component, h, State, Element, Listen, Prop, EventEmitter, Event, Watch } from '@stencil/core';
+import { AttachInternals, Method, Component, h, State, Element, Listen, Prop, EventEmitter, Event, Watch } from '@stencil/core';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { isEventInside, internalValueChangeListener } from 'packages/core/utils/helpers/events';
@@ -14,9 +15,46 @@ import { monthNumberToText } from 'packages/core/utils/helpers/date/calendar.uti
     tag: 'eui-datepicker',
     styleUrl: './datepicker.scss',
     shadow: false,
+    formAssociated: true,
 })
 export class EUIDatepicker {
     @Element() hostEl!: HTMLElement;
+    /** Native form ownership; the editor itself never submits a query. */
+    @Prop({ reflect: true }) name?: string;
+    @Prop({ reflect: true }) form?: string;
+    @Prop({ reflect: true }) required: boolean = false;
+    @AttachInternals() formInternals!: ElementInternals;
+    @State() private formDisabled = false;
+    private formInitial: unknown;
+    private formReady = false;
+
+
+    @Watch('name')
+    @Watch('form')
+    @Watch('required')
+    @Watch('nativeAttrs')
+    @Watch('disabled')
+    @Watch('readonly')
+    private syncFormValue() {
+        syncCompoundForm(this.formInternals, this.hostEl, this.nativeAttrs, this.dateCleared ? null : this.currentDate,
+            this.required || nativeFlag(this.nativeAttrs, 'required'), this.interactionDisabled,
+            this.interactionReadonly, false, this.hostEl.querySelector?.<HTMLElement>('eui-input input'), this.name, this.form);
+    }
+
+    formDisabledCallback(disabled: boolean) {
+        this.formDisabled = disabled;
+        if (disabled) this.interactionChanged();
+        this.syncFormValue();
+    }
+
+    formResetCallback() {
+        if (!this.formReady) return;
+        this.syncSelection(this.controlled ? this.value : this.formInitial as Date | null);
+        this.cleanupDatepicker();
+        this.suggestions = [];
+        this.syncFormValue();
+    }
+
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
@@ -28,7 +66,7 @@ export class EUIDatepicker {
     @Prop() loading: boolean = false;
 
     private get interactionDisabled() {
-        return this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
+        return this.formDisabled || this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
     }
 
     private get interactionReadonly() {
@@ -100,6 +138,7 @@ export class EUIDatepicker {
         if (this.interactionLocked) return;
         const changed = !this.dateCleared;
         if (!this.controlled) this.dateCleared = true;
+        this.syncFormValue();
         if (closeOnly || this.managedSelection) this.syncInputDisplay();
         this.suggestions = [];
         if (closeOnly || this.managedSelection) this.cleanupDatepicker();
@@ -210,6 +249,7 @@ export class EUIDatepicker {
     }
 
     componentDidRender() {
+        this.syncFormValue();
         if (!this.focusView || !this.datepickerEl) return;
         this.focusView = false;
         this.datepickerEl.querySelector<HTMLElement>('.central-value')?.focus();
@@ -278,6 +318,7 @@ export class EUIDatepicker {
             this.currentDecade = [decade, decade + 9];
         }
         this.syncInputDisplay();
+        this.syncFormValue();
     }
 
     componentWillLoad() {
@@ -293,6 +334,9 @@ export class EUIDatepicker {
         this.controlled = this.value !== undefined;
         this.managedSelection = this.controlled || this.defaultSelection !== undefined;
         if (this.managedSelection) this.syncSelection(this.controlled ? this.value : this.defaultSelection);
+        this.formInitial = this.dateCleared ? null : new Date(this.currentDate.getTime());
+        this.formReady = true;
+        this.syncFormValue();
     }
 
     changeDay = (e: CustomEvent<Date>) => {
@@ -309,6 +353,7 @@ export class EUIDatepicker {
                 this.dateCleared = false;
             }
         }
+        this.syncFormValue();
         const notification = new Date(next.getTime());
         this.dateChanged?.emit(next);
         if (this.managedSelection) {
@@ -515,12 +560,13 @@ export class EUIDatepicker {
                     })()
                 }</span>
                 <eui-input
+                    data-eui-form-editor="true"
                     value={this.dateCleared ? '' : this.currentDate.toDateString()}
                     placeholder={this.placeholder}
                     onInput={() => { if (this.managedSelection) this.syncInputDisplay(); }}
                     onBlur={(event) => this.handleBlur(event)}
                     noClearButton={this.noClearButton}
-                    {...withoutId(attrs)} {...withoutId(withoutInteractionFlags(this.nativeAttrs))} nativeAttrs={{ id: this.nativeAttrs?.id, 'aria-keyshortcuts': 'Alt+ArrowDown' }} {...internalValueChangeListener}
+                    {...withoutId(withoutFormAttributes(attrs))} {...withoutId(withoutFormAttributes(withoutInteractionFlags(this.nativeAttrs)))} nativeAttrs={{ id: this.nativeAttrs?.id, 'aria-keyshortcuts': 'Alt+ArrowDown' }} {...internalValueChangeListener}
                     {...{ disabled: this.interactionDisabled, readonly: this.interactionReadonly, loading: this.loading }}
                 >
                     <span class="icon-end" slot="icon-end">

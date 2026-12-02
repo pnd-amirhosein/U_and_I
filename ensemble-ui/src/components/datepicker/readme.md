@@ -7,21 +7,24 @@
 
 ## Properties
 
-| Property           | Attribute       | Description                              | Type                         | Default      |
-| ------------------ | --------------- | ---------------------------------------- | ---------------------------- | ------------ |
-| `date`             | --              |                                          | `Date`                       | `new Date()` |
-| `defaultSelection` | --              |                                          | `Date \| null \| undefined`  | `undefined`  |
-| `defaultValue`     | `defaultvalue`  |                                          | `string`                     | `''`         |
-| `disabled`         | `disabled`      | Prevent user interaction.                | `boolean`                    | `false`      |
-| `displayField`     | `displayfield`  |                                          | `string \| undefined`        | `undefined`  |
-| `loading`          | `loading`       | Pending work; does not lock the control. | `boolean`                    | `false`      |
-| `nativeAttrs`      | --              |                                          | `any \| string \| undefined` | `undefined`  |
-| `noClearButton`    | `noclearbutton` |                                          | `boolean`                    | `false`      |
-| `placeholder`      | `placeholder`   |                                          | `string`                     | `''`         |
-| `readonly`         | `readonly`      | Allow reading without user modification. | `boolean`                    | `false`      |
-| `styleValue`       | `stylevalue`    |                                          | `string \| undefined`        | `undefined`  |
-| `suggestions`      | --              |                                          | `any[]`                      | `[]`         |
-| `value`            | --              |                                          | `Date \| null \| undefined`  | `undefined`  |
+| Property           | Attribute       | Description                                                     | Type                         | Default      |
+| ------------------ | --------------- | --------------------------------------------------------------- | ---------------------------- | ------------ |
+| `date`             | --              |                                                                 | `Date`                       | `new Date()` |
+| `defaultSelection` | --              |                                                                 | `Date \| null \| undefined`  | `undefined`  |
+| `defaultValue`     | `defaultvalue`  |                                                                 | `string`                     | `''`         |
+| `disabled`         | `disabled`      | Prevent user interaction.                                       | `boolean`                    | `false`      |
+| `displayField`     | `displayfield`  |                                                                 | `string \| undefined`        | `undefined`  |
+| `form`             | `form`          |                                                                 | `string \| undefined`        | `undefined`  |
+| `loading`          | `loading`       | Pending work; does not lock the control.                        | `boolean`                    | `false`      |
+| `name`             | `name`          | Native form ownership; the editor itself never submits a query. | `string \| undefined`        | `undefined`  |
+| `nativeAttrs`      | --              |                                                                 | `any \| string \| undefined` | `undefined`  |
+| `noClearButton`    | `noclearbutton` |                                                                 | `boolean`                    | `false`      |
+| `placeholder`      | `placeholder`   |                                                                 | `string`                     | `''`         |
+| `readonly`         | `readonly`      | Allow reading without user modification.                        | `boolean`                    | `false`      |
+| `required`         | `required`      |                                                                 | `boolean`                    | `false`      |
+| `styleValue`       | `stylevalue`    |                                                                 | `string \| undefined`        | `undefined`  |
+| `suggestions`      | --              |                                                                 | `any[]`                      | `[]`         |
+| `value`            | --              |                                                                 | `Date \| null \| undefined`  | `undefined`  |
 
 
 ## Events

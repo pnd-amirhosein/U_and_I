@@ -1,3 +1,4 @@
+import { disabledByFieldset, NativeResetBridge } from 'packages/core/utils/helpers/nativeForms';
 import { FieldLabelBridge, nativeFieldAttributes, withoutId } from 'packages/core/utils/helpers/accessibility';
 import { radioGroupKey, syncRadioTabStops } from 'packages/core/utils/helpers/radioFocus';
 import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
@@ -19,7 +20,7 @@ export class EUIRadio {
   @Prop() readonly: boolean = false;
 
   private get interactionDisabled() {
-    return this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
+    return disabledByFieldset(this.hostEl) || this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
   }
 
   private get interactionReadonly() {
@@ -42,10 +43,45 @@ export class EUIRadio {
 
   private labelBridge = new FieldLabelBridge();
   private inputEl?: HTMLInputElement;
+  private nativeReset = new NativeResetBridge();
+  private initialChecked = false;
+  private radioRoot?: Document | ShadowRoot;
 
-  connectedCallback() { this.syncLabel(); }
+  componentWillLoad() { this.initialChecked = this.checked; }
 
-  componentDidRender() { this.syncLabel(); }
+  private syncNativeRadio = () => {
+    const input = this.inputEl;
+    if (!input?.getRootNode || this.hostEl.closest?.('eui-radio-group')) {
+      this.clearNativeRadio();
+      return;
+    }
+    input.defaultChecked = this.initialChecked;
+    this.nativeReset.sync(input, () => { this.checked = input.checked; });
+    const root = input.getRootNode() as Document | ShadowRoot;
+    if (this.radioRoot !== root) {
+      this.radioRoot?.removeEventListener('change', this.nativeRadioChange, true);
+      root.addEventListener('change', this.nativeRadioChange, true);
+      this.radioRoot = root;
+    }
+  };
+
+  private nativeRadioChange = (event: Event) => {
+    const input = this.inputEl;
+    const changed = event.target as HTMLInputElement | null;
+    if (input?.name && changed?.type === 'radio' && changed.name === input.name && changed.form === input.form) {
+      this.checked = input.checked;
+    }
+  };
+
+  private clearNativeRadio() {
+    this.nativeReset.clear();
+    this.radioRoot?.removeEventListener('change', this.nativeRadioChange, true);
+    this.radioRoot = undefined;
+  }
+
+  connectedCallback() { this.syncLabel(); this.syncNativeRadio(); }
+
+  componentDidRender() { this.syncLabel(); this.syncNativeRadio(); }
 
   private syncLabel() {
     this.labelBridge.sync(this.hostEl, this.inputEl, () => {
@@ -56,7 +92,7 @@ export class EUIRadio {
     if (group) syncRadioTabStops(group);
   }
 
-  disconnectedCallback() { this.labelBridge.clear(); }
+  disconnectedCallback() { this.labelBridge.clear(); this.clearNativeRadio(); }
 
   render() {
 
@@ -65,6 +101,11 @@ export class EUIRadio {
     const merged = { ...attrs, ...withoutInteractionFlags(this.nativeAttrs) };
     const semantic = Object.fromEntries(Object.entries(merged).filter(([key]) => key.startsWith('aria-') || ['name', 'title', 'tabindex'].includes(key)));
     const field = nativeFieldAttributes(this.hostEl, semantic, { id: this.nativeAttrs?.id });
+    if (this.hostEl.closest?.('eui-radio-group')) delete field.name;
+    else {
+      if (merged.form !== undefined) field.form = merged.form;
+      if (merged.required !== undefined) field.required = merged.required;
+    }
     const visual = Object.fromEntries(Object.entries(withoutId(merged)).filter(([key]) => !key.startsWith('aria-') && !['role', 'name', 'title', 'tabindex'].includes(key)));
     return (
       <Host>
@@ -84,7 +125,7 @@ export class EUIRadio {
               ref={el => { this.inputEl = el; }}
               {...field}
               checked={this.checked}
-              disabled={this.interactionDisabled}
+              disabled={this.disabled || nativeFlag(this.nativeAttrs, 'disabled')}
               onClick={event => { if (this.interactionLocked || this.groupLocked) event.preventDefault(); }}
               onKeyDown={event => {
                 if ((this.interactionLocked || this.groupLocked) &&
@@ -100,6 +141,7 @@ export class EUIRadio {
                   (event.currentTarget as HTMLInputElement).checked = this.checked;
                   return;
                 }
+                if (!this.hostEl.closest?.('eui-radio-group')) this.checked = (event.currentTarget as HTMLInputElement).checked;
                 this.selected?.emit(this.value);
               }}
               value={this.value} />

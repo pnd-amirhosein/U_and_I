@@ -10,7 +10,7 @@ const ts = require('typescript');
 export const root = fileURLToPath(new URL('../../../', import.meta.url));
 const noopDecorator = () => () => {};
 const stencil = {
-    Component: noopDecorator, Element: noopDecorator, Prop: noopDecorator,
+    AttachInternals: noopDecorator, Component: noopDecorator, Element: noopDecorator, Prop: noopDecorator,
     State: noopDecorator, Method: noopDecorator, Event: noopDecorator, Watch: noopDecorator, Listen: noopDecorator,
     Host: 'host', h: (tag, props, ...children) => ({ tag, props: props ?? {}, children: children.flat(Infinity) }),
 };

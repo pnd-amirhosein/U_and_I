@@ -1,8 +1,9 @@
+import { syncCompoundForm, withoutFormAttributes } from 'packages/core/utils/helpers/nativeForms';
 import { FieldLabelBridge, withoutId } from 'packages/core/utils/helpers/accessibility';
 import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ValueMode } from 'packages/core/utils/helpers/types';
 import type { ComponentSize, CheckboxValue } from 'packages/core/utils/helpers/types';
-import { Component, Prop, h, Host, Element, State, EventEmitter, Event, Watch, Listen } from '@stencil/core';
+import { AttachInternals, Component, Prop, h, Host, Element, State, EventEmitter, Event, Watch, Listen } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { getThemeScheme } from 'packages/core/theme/themeScheme';
@@ -11,9 +12,44 @@ import { getThemeScheme } from 'packages/core/theme/themeScheme';
     tag: 'eui-checkbox',
     styleUrl: './checkbox.scss',
     shadow: true,
+    formAssociated: true,
 })
 export class EUICheckbox {
     @Element() hostEl!: HTMLElement;
+    /** Native form ownership; the editor itself never submits a query. */
+    @Prop({ reflect: true }) name?: string;
+    @Prop({ reflect: true }) form?: string;
+    @Prop({ reflect: true }) required: boolean = false;
+    @AttachInternals() formInternals!: ElementInternals;
+    @State() private formDisabled = false;
+    private formInitial: unknown;
+    private formReady = false;
+
+
+    @Watch('name')
+    @Watch('form')
+    @Watch('required')
+    @Watch('nativeAttrs')
+    @Watch('disabled')
+    @Watch('readonly')
+    private syncFormValue() {
+        syncCompoundForm(this.formInternals, this.hostEl, this.nativeAttrs, this.value === "true" ? "true" : null,
+            this.required || nativeFlag(this.nativeAttrs, 'required'), this.interactionDisabled,
+            this.interactionReadonly, false, this.labelEl, this.name, this.form);
+    }
+
+    formDisabledCallback(disabled: boolean) {
+        this.formDisabled = disabled;
+        this.syncFormValue();
+    }
+
+    formResetCallback() {
+        if (!this.formReady) return;
+        if (!this.controlled) this.value = this.formInitial as CheckboxValue;
+        this.updateIcon();
+        this.syncFormValue();
+    }
+
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
@@ -23,7 +59,7 @@ export class EUICheckbox {
     @Prop() readonly: boolean = false;
 
     private get interactionDisabled() {
-        return this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
+        return this.formDisabled || this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
     }
 
     private get interactionReadonly() {
@@ -51,6 +87,7 @@ export class EUICheckbox {
     @Watch('value')
     valueChanged() {
         this.updateIcon();
+        this.syncFormValue();
     }
 
     /** Update icon based on current value */
@@ -73,6 +110,7 @@ export class EUICheckbox {
         if (next === undefined) return;
         if (!this.controlled) this.value = next;
 
+        this.syncFormValue();
         this.valueChange.emit(next);
         this.updateIcon();
 
@@ -91,6 +129,7 @@ export class EUICheckbox {
     }
 
     componentDidRender() {
+        this.syncFormValue();
         this.syncLabel();
     }
 
@@ -121,13 +160,16 @@ export class EUICheckbox {
         this.controlled = this.valueMode === 'controlled';
         if (!this.controlled && this.defaultValue !== undefined) this.value = this.defaultValue;
         this.updateIcon();
+        this.formInitial = this.value;
+        this.formReady = true;
+        this.syncFormValue();
     }
 
     render() {
         // Grab all native attributes except props we handle
         const attrs = getNativeAttributes(this.hostEl.attributes, ['disabled', 'readonly', 'mutable', 'states', 'size', 'mode', 'valueMode', 'defaultValue', 'data-eui-checkbox-scheme']);
 
-        const merged = withoutId({ ...attrs, ...withoutInteractionFlags(this.nativeAttrs) });
+        const merged = withoutId(withoutFormAttributes({ ...attrs, ...withoutInteractionFlags(this.nativeAttrs) }));
         const semantics = Object.fromEntries(Object.entries(merged).filter(([key]) => key.startsWith('aria-') || key === 'title' || key === 'tabindex'));
         const native = Object.fromEntries(Object.entries(merged).filter(([key]) => !key.startsWith('aria-') && !['role', 'tabindex', 'title'].includes(key)));
 

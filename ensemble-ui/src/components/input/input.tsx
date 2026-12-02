@@ -1,3 +1,4 @@
+import { NativeResetBridge, disabledByFieldset } from 'packages/core/utils/helpers/nativeForms';
 import { accessibleId, accessibilityLabel, FieldLabelBridge, iconAction, nativeFieldAttributes } from 'packages/core/utils/helpers/accessibility';
 import { focusNativeControl, nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ValueMode } from 'packages/core/utils/helpers/types';
@@ -52,7 +53,7 @@ export class EUIInput {
   @Prop() loading: boolean = false;
 
   private get interactionDisabled() {
-    return this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
+    return disabledByFieldset(this.hostEl) || this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
   }
 
   private get interactionReadonly() {
@@ -76,17 +77,47 @@ export class EUIInput {
 
   private inputEl!: HTMLInputElement;
   private labelBridge = new FieldLabelBridge();
+  private nativeReset = new NativeResetBridge();
+  private formInitial = '';
+
+  @Watch('invalid')
+  @Watch('errorMessage')
+  @Watch('alert')
+  @Watch('disabled')
+  @Watch('readonly')
+  @Watch('nativeAttrs')
+  private syncNativeValidity() {
+    if (!this.inputEl?.setCustomValidity) return;
+    const alert = resolveValidationAlert(this.validationResult, this.alert, this.invalid, this.errorMessage, true);
+    this.inputEl.setCustomValidity(!this.interactionLocked && alert?.type === 'danger' ? (alert.message || 'Invalid value.') : '');
+  }
+
+  private syncNativeForm() {
+    this.syncNativeValidity();
+    if (this.inputEl) this.inputEl.defaultValue = this.controlled || this.hostEl.getAttribute('data-eui-form-editor') === 'true' ? toText(this.value) : this.formInitial;
+    this.nativeReset.sync(this.inputEl, () => {
+      const editor = this.hostEl.getAttribute('data-eui-form-editor') === 'true';
+      if (!editor && !this.controlled) this.commitText(this.formInitial);
+      if (!editor) this.validationBlurred = false;
+      this.inputEl.value = toText(this.value);
+      this.syncNativeValidity();
+    });
+  }
+
 
   connectedCallback() {
     this.syncLabel();
+    this.syncNativeForm();
   }
 
   componentDidRender() {
     this.syncLabel();
+    this.syncNativeForm();
   }
 
   disconnectedCallback() {
     this.labelBridge.clear();
+    this.nativeReset.clear();
   }
 
   private syncLabel() {
@@ -107,6 +138,7 @@ export class EUIInput {
     } else {
       this.valueChanged(this.value);
     }
+    this.formInitial = toText(this.value);
   }
 
   /** Watch for external value changes */
@@ -115,6 +147,7 @@ export class EUIInput {
     const value = toText(newValue);
     if (!this.committingText) this.updateValidation();
     if (this.inputEl && this.inputEl.value !== value) this.inputEl.value = value;
+    if (this.inputEl && this.controlled) this.inputEl.defaultValue = value;
   }
 
   private resetInput = () => {
@@ -130,6 +163,7 @@ export class EUIInput {
   @Watch('validation')
   protected updateValidation() {
     this.validationResult = evaluateTextValidation(toText(this.value), this.validation);
+    this.syncNativeValidity();
   }
 
   private commitText(value: string) {
@@ -173,6 +207,10 @@ export class EUIInput {
     }
     const changed = toText(this.value) !== value;
     if (!this.controlled) this.commitText(value);
+    // During a form submission initiated by a valueChange listener, submit
+    // the accepted value rather than a rejected controlled draft.
+    const nativeTarget = e.target as HTMLInputElement | HTMLTextAreaElement | null;
+    if (this.controlled && nativeTarget?.form) nativeTarget.value = toText(this.value);
     if (changed) this.valueChange?.emit(value);
     if (this.controlled) {
       // Reconcile after the native event has finished bubbling.
@@ -267,6 +305,9 @@ export class EUIInput {
               placeholder={this.placeholder}
               onInput={this.onInput}
               onBlur={this.onBlur}
+              min={this.type === "number" ? this.min : undefined}
+              max={this.type === "number" ? this.max : undefined}
+              step={this.type === "number" ? this.step : undefined}
               type={this.type === 'password' && this.passwordVisible ? 'text' : this.type}
               class={{
                 [`input--${this.mode}`]: this.mode !== 'normal',
@@ -276,7 +317,7 @@ export class EUIInput {
               onKeyDown={this.keyDown?.emit}
               onKeyPress={this.keyPress?.emit}
               {...fieldAttrs}
-              disabled={this.interactionDisabled}
+              disabled={this.disabled || nativeFlag(this.nativeAttrs, 'disabled')}
               readOnly={this.interactionReadonly}
               {...(alert?.type === 'danger' ? { "aria-invalid": "true" } : {})}
               {...(this.loading ? { "aria-busy": "true" } : {})}

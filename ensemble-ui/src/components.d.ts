@@ -32,11 +32,16 @@ export namespace Components {
         "disabled": boolean;
         "displayField"?: string;
         "fetchSuggestions"?: (query: string) => Promise<any[]>;
+        "form"?: string;
         /**
           * Pending work; does not lock editable text/search controls.
           * @default false
          */
         "loading": boolean;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
         "nativeAttrs"?: Record<string, any>;
         /**
           * Fetch suggestions for the current query unless already open or fetching.
@@ -51,6 +56,10 @@ export namespace Components {
           * @default false
          */
         "readonly": boolean;
+        /**
+          * @default false
+         */
+        "required": boolean;
         /**
           * Focus the internal text control when enabled.
          */
@@ -186,16 +195,25 @@ export namespace Components {
           * @default false
          */
         "disabled": boolean;
+        "form"?: string;
         /**
           * @default "fill"
          */
         "mode": "fill" | "outline";
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
         "nativeAttrs"?: Record<string, any>;
         /**
           * Allow reading without user modification.
           * @default false
          */
         "readonly": boolean;
+        /**
+          * @default false
+         */
+        "required": boolean;
         /**
           * @default "md"
          */
@@ -234,11 +252,16 @@ export namespace Components {
          */
         "disabled": boolean;
         "displayField"?: string;
+        "form"?: string;
         /**
           * Pending work; does not lock editable text/search controls.
           * @default false
          */
         "loading": boolean;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
         "nativeAttrs"?: Record<string, any>;
         /**
           * Open the suggestions list (not the selected-items counter menu).
@@ -253,6 +276,10 @@ export namespace Components {
           * @default false
          */
         "readonly": boolean;
+        /**
+          * @default false
+         */
+        "required": boolean;
         /**
           * Focus the search input when enabled.
          */
@@ -275,10 +302,15 @@ export namespace Components {
           * @default false
          */
         "disabled": boolean;
+        "form"?: string;
         /**
           * @default "compact"
          */
         "mode": "compact" | "standard" | "full";
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
         "nativeAttrs"?: Record<string, any>;
         /**
           * Open the editor using the last confirmed color.
@@ -289,6 +321,10 @@ export namespace Components {
           * @default false
          */
         "readonly": boolean;
+        /**
+          * @default false
+         */
+        "required": boolean;
         "styleValue"?: string;
         "value"?: string;
     }
@@ -316,11 +352,16 @@ export namespace Components {
          */
         "disabled": boolean;
         "displayField"?: string;
+        "form"?: string;
         /**
           * Pending work; does not lock the control.
           * @default false
          */
         "loading": boolean;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
         "nativeAttrs"?: Record<string, any>;
         /**
           * @default false
@@ -339,6 +380,10 @@ export namespace Components {
           * @default false
          */
         "readonly": boolean;
+        /**
+          * @default false
+         */
+        "required": boolean;
         /**
           * Focus the internal text control when enabled.
          */
@@ -432,11 +477,16 @@ export namespace Components {
          */
         "disabled": boolean;
         "displayField"?: string;
+        "form"?: string;
         /**
           * Pending work; does not lock editable text/search controls.
           * @default false
          */
         "loading": boolean;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
         "nativeAttrs"?: Record<string, any>;
         /**
           * @default false
@@ -455,6 +505,10 @@ export namespace Components {
           * @default false
          */
         "readonly": boolean;
+        /**
+          * @default false
+         */
+        "required": boolean;
         /**
           * Focus the internal text control when enabled.
          */
@@ -735,6 +789,11 @@ export namespace Components {
           * @default false
          */
         "disabled": boolean;
+        "form"?: string;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
         "nativeAttrs"?: Record<string, any>;
         /**
           * Axis of the radio group; overrides alignment when supplied.
@@ -745,6 +804,10 @@ export namespace Components {
           * @default false
          */
         "readonly": boolean;
+        /**
+          * @default false
+         */
+        "required": boolean;
         /**
           * @deprecated Use value.
          */
@@ -789,12 +852,21 @@ export namespace Components {
           * @default false
          */
         "disabled": boolean;
+        "form"?: string;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
         "nativeAttrs"?: Record<string, any>;
         /**
           * Allow reading without user modification.
           * @default false
          */
         "readonly": boolean;
+        /**
+          * @default false
+         */
+        "required": boolean;
         /**
           * @default "md"
          */
@@ -1023,12 +1095,21 @@ export namespace Components {
           * @default false
          */
         "disabled": boolean;
+        "form"?: string;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
         "nativeAttrs"?: Record<string, any>;
         /**
           * Allow reading without user modification.
           * @default false
          */
         "readonly": boolean;
+        /**
+          * @default false
+         */
+        "required": boolean;
         "styleValue"?: string;
         /**
           * @default 0
@@ -1810,11 +1891,16 @@ declare namespace LocalJSX {
         "disabled"?: boolean;
         "displayField"?: string;
         "fetchSuggestions"?: (query: string) => Promise<any[]>;
+        "form"?: string;
         /**
           * Pending work; does not lock editable text/search controls.
           * @default false
          */
         "loading"?: boolean;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
         "nativeAttrs"?: Record<string, any>;
         "onItemSelected"?: (event: EuiAutoCompleteCustomEvent<any>) => void;
         /**
@@ -1830,6 +1916,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "readonly"?: boolean;
+        /**
+          * @default false
+         */
+        "required"?: boolean;
         "styleValue"?: string;
         /**
           * Selected item; null clears. Set as a DOM property.
@@ -1965,10 +2055,15 @@ declare namespace LocalJSX {
           * @default false
          */
         "disabled"?: boolean;
+        "form"?: string;
         /**
           * @default "fill"
          */
         "mode"?: "fill" | "outline";
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
         "nativeAttrs"?: Record<string, any>;
         "onValueChange"?: (event: EuiCheckboxCustomEvent<'null' | 'false' | 'partial' | 'true'>) => void;
         /**
@@ -1976,6 +2071,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "readonly"?: boolean;
+        /**
+          * @default false
+         */
+        "required"?: boolean;
         /**
           * @default "md"
          */
@@ -2006,11 +2105,16 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         "displayField"?: string;
+        "form"?: string;
         /**
           * Pending work; does not lock editable text/search controls.
           * @default false
          */
         "loading"?: boolean;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
         "nativeAttrs"?: Record<string, any>;
         "onItemSelected"?: (event: EuiChipsCustomEvent<any>) => void;
         /**
@@ -2026,6 +2130,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "readonly"?: boolean;
+        /**
+          * @default false
+         */
+        "required"?: boolean;
         "styleValue"?: string;
         /**
           * @default []
@@ -2040,10 +2148,15 @@ declare namespace LocalJSX {
           * @default false
          */
         "disabled"?: boolean;
+        "form"?: string;
         /**
           * @default "compact"
          */
         "mode"?: "compact" | "standard" | "full";
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
         "nativeAttrs"?: Record<string, any>;
         "onChanged"?: (event: EuiColorPickerCustomEvent<string>) => void;
         /**
@@ -2055,6 +2168,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "readonly"?: boolean;
+        /**
+          * @default false
+         */
+        "required"?: boolean;
         "styleValue"?: string;
         "value"?: string;
     }
@@ -2074,11 +2191,16 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         "displayField"?: string;
+        "form"?: string;
         /**
           * Pending work; does not lock the control.
           * @default false
          */
         "loading"?: boolean;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
         "nativeAttrs"?: Record<string, any>;
         /**
           * @default false
@@ -2098,6 +2220,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "readonly"?: boolean;
+        /**
+          * @default false
+         */
+        "required"?: boolean;
         "styleValue"?: string;
         /**
           * @default []
@@ -2181,11 +2307,16 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         "displayField"?: string;
+        "form"?: string;
         /**
           * Pending work; does not lock editable text/search controls.
           * @default false
          */
         "loading"?: boolean;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
         "nativeAttrs"?: Record<string, any>;
         /**
           * @default false
@@ -2205,6 +2336,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "readonly"?: boolean;
+        /**
+          * @default false
+         */
+        "required"?: boolean;
         "styleValue"?: string;
         /**
           * @default []
@@ -2488,6 +2623,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "disabled"?: boolean;
+        "form"?: string;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
         "nativeAttrs"?: Record<string, any>;
         "onChanged"?: (event: EuiRadioGroupCustomEvent<string>) => void;
         /**
@@ -2503,6 +2643,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "readonly"?: boolean;
+        /**
+          * @default false
+         */
+        "required"?: boolean;
         /**
           * @deprecated Use value.
          */
@@ -2547,6 +2691,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "disabled"?: boolean;
+        "form"?: string;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
         "nativeAttrs"?: Record<string, any>;
         "onChange"?: (event: EuiSliderCustomEvent<number>) => void;
         /**
@@ -2558,6 +2707,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "readonly"?: boolean;
+        /**
+          * @default false
+         */
+        "required"?: boolean;
         /**
           * @default "md"
          */
@@ -2794,6 +2947,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "disabled"?: boolean;
+        "form"?: string;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
         "nativeAttrs"?: Record<string, any>;
         /**
           * User-originated change to the domain value.
@@ -2805,6 +2963,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "readonly"?: boolean;
+        /**
+          * @default false
+         */
+        "required"?: boolean;
         "styleValue"?: string;
         /**
           * @default 0
@@ -2884,6 +3046,9 @@ declare namespace LocalJSX {
     }
 
     interface EuiAutoCompleteAttributes {
+        "name": string;
+        "form": string;
+        "required": boolean;
         "placeholder": string;
         "displayField": string;
         "styleValue": string;
@@ -2930,6 +3095,9 @@ declare namespace LocalJSX {
         "mode": "classic" | "belt" | "lollipop" | "gem" | "flag";
     }
     interface EuiCheckboxAttributes {
+        "name": string;
+        "form": string;
+        "required": boolean;
         "styleValue": string;
         "disabled": boolean;
         "readonly": boolean;
@@ -2940,6 +3108,9 @@ declare namespace LocalJSX {
         "mode": "fill" | "outline";
     }
     interface EuiChipsAttributes {
+        "name": string;
+        "form": string;
+        "required": boolean;
         "styleValue": string;
         "disabled": boolean;
         "readonly": boolean;
@@ -2948,6 +3119,9 @@ declare namespace LocalJSX {
         "placeholder": string;
     }
     interface EuiColorPickerAttributes {
+        "name": string;
+        "form": string;
+        "required": boolean;
         "styleValue": string;
         "disabled": boolean;
         "readonly": boolean;
@@ -2956,6 +3130,9 @@ declare namespace LocalJSX {
         "mode": "compact" | "standard" | "full";
     }
     interface EuiDatepickerAttributes {
+        "name": string;
+        "form": string;
+        "required": boolean;
         "styleValue": string;
         "disabled": boolean;
         "readonly": boolean;
@@ -2987,6 +3164,9 @@ declare namespace LocalJSX {
         "headerMessage": string;
     }
     interface EuiDropdownAttributes {
+        "name": string;
+        "form": string;
+        "required": boolean;
         "styleValue": string;
         "disabled": boolean;
         "readonly": boolean;
@@ -3079,6 +3259,9 @@ declare namespace LocalJSX {
         "disabled": boolean;
     }
     interface EuiRadioGroupAttributes {
+        "name": string;
+        "form": string;
+        "required": boolean;
         "styleValue": string;
         "disabled": boolean;
         "readonly": boolean;
@@ -3097,6 +3280,9 @@ declare namespace LocalJSX {
         "direction": "rtl" | "ltr";
     }
     interface EuiSliderAttributes {
+        "name": string;
+        "form": string;
+        "required": boolean;
         "styleValue": string;
         "disabled": boolean;
         "readonly": boolean;
@@ -3161,6 +3347,9 @@ declare namespace LocalJSX {
         "noClearButton": boolean;
     }
     interface EuiToggleAttributes {
+        "name": string;
+        "form": string;
+        "required": boolean;
         "styleValue": string;
         "readonly": boolean;
         "value": number;

@@ -1,9 +1,10 @@
+import { syncCompoundForm, withoutFormAttributes } from 'packages/core/utils/helpers/nativeForms';
 import { withoutId } from 'packages/core/utils/helpers/accessibility';
 import { syncRadioTabStops } from 'packages/core/utils/helpers/radioFocus';
 import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ValueMode } from 'packages/core/utils/helpers/types';
 import type { Orientation } from 'packages/core/utils/helpers/types';
-import { Component, Prop, h, Host, Element, Event, EventEmitter, Watch, Listen } from '@stencil/core';
+import { AttachInternals, State, Component, Prop, h, Host, Element, Event, EventEmitter, Watch, Listen } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
@@ -11,9 +12,48 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
   tag: 'eui-radio-group',
   styleUrl: "./radio.scss",
   shadow: false,
+    formAssociated: true,
 })
 export class EUIRadioGroup {
   @Element() hostEl!: HTMLElement;
+  /** Native form ownership; the editor itself never submits a query. */
+  @Prop({ reflect: true }) name?: string;
+  @Prop({ reflect: true }) form?: string;
+  @Prop({ reflect: true }) required: boolean = false;
+  @AttachInternals() formInternals!: ElementInternals;
+  @State() private formDisabled = false;
+  private formInitial: unknown;
+  private formReady = false;
+
+
+  @Watch('name')
+  @Watch('form')
+  @Watch('required')
+  @Watch('nativeAttrs')
+  @Watch('disabled')
+  @Watch('readonly')
+  private syncFormValue() {
+      syncCompoundForm(this.formInternals, this.hostEl, this.nativeAttrs, this.effectiveValue(),
+          this.required || nativeFlag(this.nativeAttrs, 'required'), this.interactionDisabled,
+          this.interactionReadonly, false, this.hostEl.querySelector?.<HTMLElement>('input[type="radio"]:not(:disabled)'), this.name, this.form);
+  }
+
+  formDisabledCallback(disabled: boolean) {
+      this.formDisabled = disabled;
+      this.syncFormValue();
+  }
+
+  formResetCallback() {
+      if (!this.formReady) return;
+      if (!this.controlled) {
+          if (this.value !== undefined) this.value = this.formInitial as string | null;
+          this.selected = this.formInitial == null ? undefined : String(this.formInitial);
+      }
+      this.updateSelection();
+      queueMicrotask(() => { if (this.hostEl.isConnected) this.updateSelection(); });
+      this.syncFormValue();
+  }
+
 
   @Prop({ attribute: "styleValue" }) styleValue?: string;
   @Prop() nativeAttrs?: Record<string, any>;
@@ -23,7 +63,7 @@ export class EUIRadioGroup {
   @Prop() readonly: boolean = false;
 
   private get interactionDisabled() {
-    return this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
+    return this.formDisabled || this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
   }
 
   private get interactionReadonly() {
@@ -56,18 +96,30 @@ export class EUIRadioGroup {
   componentWillLoad() {
     this.controlled = this.valueMode === 'controlled';
     if (!this.controlled && this.defaultValue !== undefined) this.value = this.defaultValue;
+    if (this.effectiveValue() === undefined) {
+      const checked = Array.from(this.hostEl.querySelectorAll("eui-radio")).find(radio => (radio.checked || radio.getAttribute?.("checked") === "" || radio.getAttribute?.("checked") === "true") && radio.closest("eui-radio-group") === this.hostEl);
+      if (checked) this.selected = checked.value;
+    }
+    this.formInitial = this.effectiveValue();
+    this.formReady = true;
+    this.syncFormValue();
   }
 
   componentDidLoad() {
-    if (this.controlled || this.value !== undefined) this.updateSelection();
+    if (this.controlled || this.value !== undefined || this.selected !== undefined) this.updateSelection();
+    this.syncFormValue();
   }
 
-  componentDidRender() { syncRadioTabStops(this.hostEl); }
+  componentDidRender() {
+    this.syncFormValue();
+    syncRadioTabStops(this.hostEl);
+  }
 
   @Watch("value")
   @Watch("selected")
   protected selectedChanged() {
     this.updateSelection();
+    this.syncFormValue();
   }
 
   @Listen('selected')
@@ -89,6 +141,7 @@ export class EUIRadioGroup {
       this.selected = next;
     }
     this.updateSelection();
+    this.syncFormValue();
     this.changed.emit(next);
     if (changed) this.valueChange?.emit(next);
   }
@@ -106,10 +159,8 @@ export class EUIRadioGroup {
       if (radio.closest('eui-radio-group') !== this.hostEl) return;
 
       radio.checked = radio.value === selected;
-      if (this.controlled) {
-        const input = radio.querySelector?.<HTMLInputElement>('input[type="radio"]');
-        if (input) input.checked = radio.checked;
-      }
+      const input = radio.querySelector?.<HTMLInputElement>('input[type="radio"]');
+      if (input) input.checked = radio.checked;
 
     });
 
@@ -123,7 +174,7 @@ export class EUIRadioGroup {
       <Host>
         <fieldset
           style={parseStyleString(this.styleValue)}
-          {...withoutId({ ...attrs, ...withoutInteractionFlags(this.nativeAttrs) })}
+          {...withoutId(withoutFormAttributes({ ...attrs, ...withoutInteractionFlags(this.nativeAttrs) }))}
           role="radiogroup"
           aria-disabled={this.interactionDisabled ? 'true' : undefined}
           aria-readonly={this.interactionReadonly ? 'true' : undefined}

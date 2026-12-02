@@ -1,7 +1,8 @@
+import { syncCompoundForm, withoutFormAttributes } from 'packages/core/utils/helpers/nativeForms';
 import { SelectionNavigation, selectionAttributes, selectionStatus, withoutSelectionAttributes, type SelectionAttributes } from 'packages/core/utils/helpers/selectionNavigation';
 import { withoutId } from 'packages/core/utils/helpers/accessibility';
 import { focusNativeControl, nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
-import { Method, Watch, Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
+import { AttachInternals, Method, Watch, Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { readField } from 'packages/core/utils/helpers/deep';
 import { formatSelectionLabel } from 'packages/core/utils/helpers/values';
@@ -14,9 +15,46 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
   tag: 'eui-auto-complete',
   styleUrl: './autocomplete.scss',
   shadow: false,
+    formAssociated: true,
 })
 export class EUIAutoComplete {
   @Element() hostEl!: HTMLElement;
+    /** Native form ownership; the editor itself never submits a query. */
+    @Prop({ reflect: true }) name?: string;
+    @Prop({ reflect: true }) form?: string;
+    @Prop({ reflect: true }) required: boolean = false;
+    @AttachInternals() formInternals!: ElementInternals;
+    @State() private formDisabled = false;
+    private formInitial: unknown;
+    private formReady = false;
+
+
+    @Watch('name')
+    @Watch('form')
+    @Watch('required')
+    @Watch('nativeAttrs')
+    @Watch('disabled')
+    @Watch('readonly')
+    private syncFormValue() {
+        syncCompoundForm(this.formInternals, this.hostEl, this.nativeAttrs, this.selectedItem,
+            this.required || nativeFlag(this.nativeAttrs, 'required'), this.interactionDisabled,
+            this.interactionReadonly, false, this.hostEl.querySelector?.<HTMLElement>('eui-input input'), this.name, this.form);
+    }
+
+    formDisabledCallback(disabled: boolean) {
+        this.formDisabled = disabled;
+        if (disabled) this.interactionChanged();
+        this.syncFormValue();
+    }
+
+    formResetCallback() {
+        if (!this.formReady) return;
+        this.syncSelection(this.controlled ? this.value : this.formInitial);
+        this.suggestions = [];
+        this.cleanupDropdown();
+        this.syncFormValue();
+    }
+
 
   @Prop() placeholder: string = '';
   @Prop({ attribute: "fetchSuggestions" }) fetchSuggestions?: (query: string) => Promise<any[]>;
@@ -31,7 +69,7 @@ export class EUIAutoComplete {
   @Prop() loading: boolean = false;
 
   private get interactionDisabled() {
-    return this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
+    return this.formDisabled || this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
   }
 
   private get interactionReadonly() {
@@ -78,7 +116,10 @@ export class EUIAutoComplete {
     this.controlled = this.value !== undefined;
     this.managedSelection = this.controlled || this.defaultValue !== undefined;
     if (this.managedSelection) this.syncSelection(this.controlled ? this.value : this.defaultValue);
-  }
+        this.formInitial = this.selectedItem;
+        this.formReady = true;
+        this.syncFormValue();
+    }
 
   private async onInput(e: Event) {
       if (this.interactionLocked) return;
@@ -140,6 +181,7 @@ export class EUIAutoComplete {
 
   private syncSelection(item: unknown) {
     this.selectedItem = item ?? null;
+        this.syncFormValue();
     this.query = this.selectedItem === null ? '' : this.getSafeDisplay(this.selectedItem);
     const input = this.hostEl.querySelector('eui-input');
     if (input) input.value = this.query;
@@ -299,6 +341,8 @@ export class EUIAutoComplete {
     if (this.managedSelection) this.syncSelection(this.selectedItem);
   }
 
+    componentDidRender() { this.syncFormValue(); }
+
   render() {
 
     const attrs = getNativeAttributes(this.hostEl.attributes, [
@@ -317,11 +361,12 @@ export class EUIAutoComplete {
         style={parseStyleString(this.styleValue)}
       >
         <eui-input
+                    data-eui-form-editor="true"
           value={this.query}
           placeholder={this.placeholder}
           onInput={e => this.onInput(e)}
           onBlur={() => this.handleBlur()}
-          {...withoutId(attrs)} {...withoutId(withoutSelectionAttributes(withoutInteractionFlags(this.nativeAttrs)))} nativeAttrs={{ id: this.nativeAttrs?.id, ...this.combobox }} {...internalValueChangeListener}
+          {...withoutId(withoutFormAttributes(attrs))} {...withoutId(withoutSelectionAttributes(withoutFormAttributes(withoutInteractionFlags(this.nativeAttrs))))} nativeAttrs={{ id: this.nativeAttrs?.id, ...this.combobox }} {...internalValueChangeListener}
           {...{ disabled: this.interactionDisabled, readonly: this.interactionReadonly, loading: this.loading || this.fetching }}
 
         >

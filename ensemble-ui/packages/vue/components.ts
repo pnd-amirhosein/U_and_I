@@ -48,6 +48,9 @@ import { defineCustomElement as defineEuiYearCard } from 'ensemble-ui/components
 
 
 export const EuiAutoComplete: StencilVueComponent<JSX.EuiAutoComplete> = /*@__PURE__*/ defineContainer<JSX.EuiAutoComplete>('eui-auto-complete', defineEuiAutoComplete, [
+  'name',
+  'form',
+  'required',
   'placeholder',
   'fetchSuggestions',
   'displayField',
@@ -142,6 +145,9 @@ export const EuiCard: StencilVueComponent<JSX.EuiCard> = /*@__PURE__*/ defineCon
 
 
 export const EuiCheckbox: StencilVueComponent<JSX.EuiCheckbox> = /*@__PURE__*/ defineContainer<JSX.EuiCheckbox>('eui-checkbox', defineEuiCheckbox, [
+  'name',
+  'form',
+  'required',
   'styleValue',
   'nativeAttrs',
   'disabled',
@@ -159,6 +165,9 @@ export const EuiCheckbox: StencilVueComponent<JSX.EuiCheckbox> = /*@__PURE__*/ d
 
 
 export const EuiChips: StencilVueComponent<JSX.EuiChips> = /*@__PURE__*/ defineContainer<JSX.EuiChips>('eui-chips', defineEuiChips, [
+  'name',
+  'form',
+  'required',
   'styleValue',
   'nativeAttrs',
   'disabled',
@@ -179,6 +188,9 @@ export const EuiChips: StencilVueComponent<JSX.EuiChips> = /*@__PURE__*/ defineC
 
 
 export const EuiColorPicker: StencilVueComponent<JSX.EuiColorPicker> = /*@__PURE__*/ defineContainer<JSX.EuiColorPicker>('eui-color-picker', defineEuiColorPicker, [
+  'name',
+  'form',
+  'required',
   'styleValue',
   'nativeAttrs',
   'disabled',
@@ -195,6 +207,9 @@ export const EuiColorPicker: StencilVueComponent<JSX.EuiColorPicker> = /*@__PURE
 
 
 export const EuiDatepicker: StencilVueComponent<JSX.EuiDatepicker> = /*@__PURE__*/ defineContainer<JSX.EuiDatepicker>('eui-datepicker', defineEuiDatepicker, [
+  'name',
+  'form',
+  'required',
   'styleValue',
   'nativeAttrs',
   'disabled',
@@ -256,6 +271,9 @@ export const EuiDialogue: StencilVueComponent<JSX.EuiDialogue> = /*@__PURE__*/ d
 
 
 export const EuiDropdown: StencilVueComponent<JSX.EuiDropdown> = /*@__PURE__*/ defineContainer<JSX.EuiDropdown>('eui-dropdown', defineEuiDropdown, [
+  'name',
+  'form',
+  'required',
   'styleValue',
   'nativeAttrs',
   'disabled',
@@ -428,6 +446,9 @@ export const EuiRadio: StencilVueComponent<JSX.EuiRadio> = /*@__PURE__*/ defineC
 
 
 export const EuiRadioGroup: StencilVueComponent<JSX.EuiRadioGroup> = /*@__PURE__*/ defineContainer<JSX.EuiRadioGroup>('eui-radio-group', defineEuiRadioGroup, [
+  'name',
+  'form',
+  'required',
   'styleValue',
   'nativeAttrs',
   'disabled',
@@ -457,6 +478,9 @@ export const EuiSideNav: StencilVueComponent<JSX.EuiSideNav> = /*@__PURE__*/ def
 
 
 export const EuiSlider: StencilVueComponent<JSX.EuiSlider> = /*@__PURE__*/ defineContainer<JSX.EuiSlider>('eui-slider', defineEuiSlider, [
+  'name',
+  'form',
+  'required',
   'styleValue',
   'nativeAttrs',
   'disabled',
@@ -574,6 +598,9 @@ export const EuiTextarea: StencilVueComponent<JSX.EuiTextarea> = /*@__PURE__*/ d
 
 
 export const EuiToggle: StencilVueComponent<JSX.EuiToggle> = /*@__PURE__*/ defineContainer<JSX.EuiToggle>('eui-toggle', defineEuiToggle, [
+  'name',
+  'form',
+  'required',
   'styleValue',
   'nativeAttrs',
   'readonly',

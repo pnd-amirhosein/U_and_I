@@ -1,8 +1,11 @@
+import { syncCompoundForm, withoutFormAttributes } from 'packages/core/utils/helpers/nativeForms';
 import { withoutId, accessibilityLabel } from 'packages/core/utils/helpers/accessibility';
 import { choiceKeyIndex, isRtl } from 'packages/core/utils/helpers/keyboard';
 import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ValueMode } from 'packages/core/utils/helpers/types';
 import {
+    AttachInternals,
+    Watch,
     Component,
     Prop,
     h,
@@ -26,10 +29,47 @@ export interface ToggleItem {
     tag: 'eui-toggle',
     styleUrl: './toggle.scss',
     shadow: false,
+    formAssociated: true,
 })
 export class EUIToggle {
 
     @Element() hostEl!: HTMLElement;
+    /** Native form ownership; the editor itself never submits a query. */
+    @Prop({ reflect: true }) name?: string;
+    @Prop({ reflect: true }) form?: string;
+    @Prop({ reflect: true }) required: boolean = false;
+    @AttachInternals() formInternals!: ElementInternals;
+    @State() private formDisabled = false;
+    private formInitial: unknown;
+    private formReady = false;
+
+
+    @Watch('value')
+    @Watch('data')
+    @Watch('name')
+    @Watch('form')
+    @Watch('required')
+    @Watch('nativeAttrs')
+    @Watch('disabled')
+    @Watch('readonly')
+    private syncFormValue() {
+        syncCompoundForm(this.formInternals, this.hostEl, this.nativeAttrs, this.data[this.value] ? this.value : null,
+            this.required || nativeFlag(this.nativeAttrs, 'required'), this.interactionDisabled,
+            this.interactionReadonly, false, this.hostEl.querySelector?.<HTMLElement>('[role="radio"][tabindex="0"]'), this.name, this.form);
+    }
+
+    formDisabledCallback(disabled: boolean) {
+        this.formDisabled = disabled;
+        this.syncFormValue();
+    }
+
+    formResetCallback() {
+        if (!this.formReady) return;
+        if (!this.controlled) this.value = this.formInitial as number;
+        this.scheduleMoveIsland();
+        this.syncFormValue();
+    }
+
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
@@ -37,7 +77,7 @@ export class EUIToggle {
     @Prop() readonly: boolean = false;
 
     private get interactionDisabled() {
-        return this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
+        return this.formDisabled || this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
     }
 
     private get interactionReadonly() {
@@ -72,9 +112,13 @@ export class EUIToggle {
     componentWillLoad() {
         this.controlled = this.valueMode === 'controlled';
         if (!this.controlled && this.defaultValue !== undefined) this.value = this.defaultValue;
+        this.formInitial = this.value;
+        this.formReady = true;
+        this.syncFormValue();
     }
 
     componentDidRender() {
+        this.syncFormValue();
         this.scheduleMoveIsland();
     }
 
@@ -126,6 +170,7 @@ export class EUIToggle {
         const changed = this.value !== index;
         if (!this.controlled) this.value = index;
         this.moveIsland();
+        this.syncFormValue();
         this.valueChanged.emit(index);
         if (changed) this.valueChange?.emit(index);
     }
@@ -160,7 +205,7 @@ export class EUIToggle {
 
         const attrs = getNativeAttributes(this.hostEl.attributes, ['disabled', 'readonly', 'data', 'value', 'valueMode', 'defaultValue', 'valueChange']);
 
-        const field = withoutId({ ...attrs, ...withoutInteractionFlags(this.nativeAttrs) });
+        const field = withoutId(withoutFormAttributes({ ...attrs, ...withoutInteractionFlags(this.nativeAttrs) }));
         if (typeof this.nativeAttrs?.id === 'string' && this.nativeAttrs.id !== this.hostEl.id) field.id = this.nativeAttrs.id;
         const tabIndex = this.data[this.value] && !this.data[this.value].disabled ? this.value : this.data.findIndex(item => !item.disabled);
         return (

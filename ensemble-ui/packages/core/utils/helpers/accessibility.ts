@@ -52,9 +52,10 @@ function hostLabels(host: HTMLElement): HTMLLabelElement[] {
     if (!root?.querySelectorAll) return [];
     const owners = labelOwners(host);
     const ids = owners.map(owner => owner.id).filter(id => id && owners.includes(root.getElementById(id) as HTMLElement));
-    if (!ids.length) return [];
-    const explicit = Array.from(root.querySelectorAll<HTMLLabelElement>('label[for]')).filter(label => ids.includes(label.htmlFor) && !label.control);
-    return [...new Set(explicit)];
+    const explicit = ids.length ? Array.from(root.querySelectorAll<HTMLLabelElement>('label[for]')).filter(label => ids.includes(label.htmlFor) && (!label.control || owners.includes(label.control as HTMLElement))) : [];
+    const wrapping = owners.map(owner => owner.closest?.<HTMLLabelElement>('label:not([for])'))
+        .filter((label): label is HTMLLabelElement => !!label && !!label.control && owners.includes(label.control as HTMLElement));
+    return [...new Set([...explicit, ...wrapping])];
 }
 
 /** Bridge external labels targeting a non-labelable custom host. Native field
@@ -83,7 +84,7 @@ export class FieldLabelBridge {
         const labels = hostLabels(host);
         if (shadow) {
             const wrapping = host.closest<HTMLLabelElement>('label:not([for])');
-            if (wrapping && !wrapping.control) labels.push(wrapping);
+            if (wrapping && (!wrapping.control || wrapping.control === host)) labels.push(wrapping);
         }
         const nativeLabels = shadow ? [] : Array.from((target as HTMLInputElement | HTMLTextAreaElement).labels ?? []);
         const allLabels = [...new Set([...labels, ...nativeLabels])];
@@ -106,7 +107,8 @@ export class FieldLabelBridge {
         for (const label of labels) {
             label.addEventListener('click', event => {
                 const clicked = event.target as Element | null;
-                if (event.defaultPrevented || label.control || clicked?.closest?.('a,button,input,textarea,select,[contenteditable]') || clicked && host.contains(clicked)) return;
+                if (event.defaultPrevented || (label.control && !labelOwners(host).includes(label.control as HTMLElement)) || clicked?.closest?.('a,button,input,textarea,select,[contenteditable]') || clicked && host.contains(clicked)) return;
+                if (label.control) event.preventDefault();
                 this.activate?.();
             }, { signal: this.scope.signal });
         }

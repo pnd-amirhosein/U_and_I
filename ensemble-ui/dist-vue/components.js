@@ -42,6 +42,9 @@ import { defineCustomElement as defineEuiWeekView } from 'ensemble-ui/components
 import { defineCustomElement as defineEuiYear } from 'ensemble-ui/components/eui-year.js';
 import { defineCustomElement as defineEuiYearCard } from 'ensemble-ui/components/eui-year-card.js';
 export const EuiAutoComplete = /*@__PURE__*/ defineContainer('eui-auto-complete', defineEuiAutoComplete, [
+    'name',
+    'form',
+    'required',
     'placeholder',
     'fetchSuggestions',
     'displayField',
@@ -120,6 +123,9 @@ export const EuiCard = /*@__PURE__*/ defineContainer('eui-card', defineEuiCard, 
     'mode'
 ]);
 export const EuiCheckbox = /*@__PURE__*/ defineContainer('eui-checkbox', defineEuiCheckbox, [
+    'name',
+    'form',
+    'required',
     'styleValue',
     'nativeAttrs',
     'disabled',
@@ -135,6 +141,9 @@ export const EuiCheckbox = /*@__PURE__*/ defineContainer('eui-checkbox', defineE
     'valueChange'
 ]);
 export const EuiChips = /*@__PURE__*/ defineContainer('eui-chips', defineEuiChips, [
+    'name',
+    'form',
+    'required',
     'styleValue',
     'nativeAttrs',
     'disabled',
@@ -153,6 +162,9 @@ export const EuiChips = /*@__PURE__*/ defineContainer('eui-chips', defineEuiChip
     'valueChange'
 ]);
 export const EuiColorPicker = /*@__PURE__*/ defineContainer('eui-color-picker', defineEuiColorPicker, [
+    'name',
+    'form',
+    'required',
     'styleValue',
     'nativeAttrs',
     'disabled',
@@ -167,6 +179,9 @@ export const EuiColorPicker = /*@__PURE__*/ defineContainer('eui-color-picker', 
     'valueChange'
 ]);
 export const EuiDatepicker = /*@__PURE__*/ defineContainer('eui-datepicker', defineEuiDatepicker, [
+    'name',
+    'form',
+    'required',
     'styleValue',
     'nativeAttrs',
     'disabled',
@@ -220,6 +235,9 @@ export const EuiDialogue = /*@__PURE__*/ defineContainer('eui-dialogue', defineE
     'headerMessage'
 ]);
 export const EuiDropdown = /*@__PURE__*/ defineContainer('eui-dropdown', defineEuiDropdown, [
+    'name',
+    'form',
+    'required',
     'styleValue',
     'nativeAttrs',
     'disabled',
@@ -370,6 +388,9 @@ export const EuiRadio = /*@__PURE__*/ defineContainer('eui-radio', defineEuiRadi
     'selected'
 ]);
 export const EuiRadioGroup = /*@__PURE__*/ defineContainer('eui-radio-group', defineEuiRadioGroup, [
+    'name',
+    'form',
+    'required',
     'styleValue',
     'nativeAttrs',
     'disabled',
@@ -395,6 +416,9 @@ export const EuiSideNav = /*@__PURE__*/ defineContainer('eui-side-nav', defineEu
     'direction'
 ]);
 export const EuiSlider = /*@__PURE__*/ defineContainer('eui-slider', defineEuiSlider, [
+    'name',
+    'form',
+    'required',
     'styleValue',
     'nativeAttrs',
     'disabled',
@@ -500,6 +524,9 @@ export const EuiTextarea = /*@__PURE__*/ defineContainer('eui-textarea', defineE
     'keyPress'
 ]);
 export const EuiToggle = /*@__PURE__*/ defineContainer('eui-toggle', defineEuiToggle, [
+    'name',
+    'form',
+    'required',
     'styleValue',
     'nativeAttrs',
     'readonly',

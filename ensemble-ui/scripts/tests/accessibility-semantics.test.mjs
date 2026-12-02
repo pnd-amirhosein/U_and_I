@@ -83,7 +83,7 @@ test('all four composed text controls keep the outer host ID and forward explici
         c.componentWillLoad?.();
         const input=native(c,'eui-input').props;
         assert.equal(input.id,undefined,folder); assert.equal(input.nativeAttrs.id,'native-field',folder);
-        assert.equal(input['aria-label'],'Selection',folder);assert.equal(input['aria-describedby'],'hint',folder);assert.equal(input.name,'selection',folder);
+        assert.equal(input['aria-label'],'Selection',folder);assert.equal(input['aria-describedby'],'hint',folder);assert.equal(input.name,undefined,folder);
     }
 });
 

@@ -1,7 +1,8 @@
+import { syncCompoundForm, withoutFormAttributes } from 'packages/core/utils/helpers/nativeForms';
 import { SelectionNavigation, selectionAttributes, selectionStatus, withoutSelectionAttributes, type SelectionAttributes } from 'packages/core/utils/helpers/selectionNavigation';
 import { accessibleId, accessibilityLabel, iconAction, withoutId } from 'packages/core/utils/helpers/accessibility';
 import { focusNativeControl, nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
-import { Method, Watch, Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
+import { AttachInternals, Method, Watch, Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { formatSelectionLabel } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
@@ -15,9 +16,48 @@ import { classNames } from 'packages/core/utils/helpers/classNames';
     tag: 'eui-chips',
     styleUrl: './chips.scss',
     shadow: false,
+    formAssociated: true,
 })
 export class EUIChips {
     @Element() hostEl!: HTMLElement;
+    /** Native form ownership; the editor itself never submits a query. */
+    @Prop({ reflect: true }) name?: string;
+    @Prop({ reflect: true }) form?: string;
+    @Prop({ reflect: true }) required: boolean = false;
+    @AttachInternals() formInternals!: ElementInternals;
+    @State() private formDisabled = false;
+    private formInitial: unknown;
+    private formReady = false;
+
+
+    @Watch('name')
+    @Watch('form')
+    @Watch('required')
+    @Watch('nativeAttrs')
+    @Watch('disabled')
+    @Watch('readonly')
+    private syncFormValue() {
+        syncCompoundForm(this.formInternals, this.hostEl, this.nativeAttrs, this.selectedChips,
+            this.required || nativeFlag(this.nativeAttrs, 'required'), this.interactionDisabled,
+            this.interactionReadonly, true, this.hostEl.querySelector?.<HTMLElement>('eui-input input'), this.name, this.form);
+    }
+
+    formDisabledCallback(disabled: boolean) {
+        this.formDisabled = disabled;
+        if (disabled) this.interactionChanged();
+        this.syncFormValue();
+    }
+
+    formResetCallback() {
+        if (!this.formReady) return;
+        this.selectedChips = this.copySelection(this.controlled ? this.value : this.formInitial);
+        this.query = "";
+        const input = this.hostEl.querySelector("eui-input");
+        if (input) input.value = "";
+        this.closePopups();
+        this.syncFormValue();
+    }
+
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
@@ -29,7 +69,7 @@ export class EUIChips {
     @Prop() loading: boolean = false;
 
     private get interactionDisabled() {
-        return this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
+        return this.formDisabled || this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
     }
 
     private get interactionReadonly() {
@@ -83,6 +123,9 @@ export class EUIChips {
     componentWillLoad() {
         this.controlled = this.value !== undefined;
         this.selectedChips = this.copySelection(this.controlled ? this.value : this.defaultValue);
+        this.formInitial = [...this.selectedChips];
+        this.formReady = true;
+        this.syncFormValue();
     }
 
     private copySelection(value: unknown): unknown[] {
@@ -93,6 +136,7 @@ export class EUIChips {
     protected selectionChanged() {
         if (!this.controlled) return;
         this.selectedChips = this.copySelection(this.value);
+        this.syncFormValue();
         this.cleanupChips();
         this.cleanupChipsMenu(true);
     }
@@ -354,6 +398,7 @@ export class EUIChips {
             }
         }
         this.suggestions = [];
+        this.syncFormValue();
         this.valueChange?.emit([...next]);
     }
 
@@ -468,6 +513,7 @@ export class EUIChips {
             }
         }
         if (this.selectedChips.length === 0) this.cleanupChipsMenu(true);
+        this.syncFormValue();
         if (changed) this.valueChange?.emit([...next]);
     }
 
@@ -488,6 +534,7 @@ export class EUIChips {
         const input = this.hostEl.querySelector('eui-input');
         if (input) input.value = '';
         this.closePopups();
+        this.syncFormValue();
         if (changed) this.valueChange?.emit([]);
     }
 
@@ -512,6 +559,8 @@ export class EUIChips {
         this.typingMode = false;
     }
 
+    componentDidRender() { this.syncFormValue(); }
+
     render() {
 
         const attrs = getNativeAttributes(this.hostEl.attributes, [
@@ -531,12 +580,13 @@ export class EUIChips {
                 style={parseStyleString(this.styleValue)}
             >
                 <eui-input
+                    data-eui-form-editor="true"
                     value={this.query}
                     placeholder={this.typingMode || !this.selectedChips.length ? this.placeholder : ""}
                     onInput={e => this.onInput(e)}
                     onBlur={() => this.handleBlur()}
                     showClear={false}
-                    {...withoutId(attrs)} {...withoutId(withoutSelectionAttributes(withoutInteractionFlags(this.nativeAttrs)))} nativeAttrs={{ id: this.nativeAttrs?.id, ...this.combobox }} {...internalValueChangeListener}
+                    {...withoutId(withoutFormAttributes(attrs))} {...withoutId(withoutSelectionAttributes(withoutFormAttributes(withoutInteractionFlags(this.nativeAttrs))))} nativeAttrs={{ id: this.nativeAttrs?.id, ...this.combobox }} {...internalValueChangeListener}
                     {...{ disabled: this.interactionDisabled, readonly: this.interactionReadonly, loading: this.loading || this.fetching }}
                 >
                     {!this.typingMode && this.selectedChips.length > 0 && (

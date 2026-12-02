@@ -183,4 +183,9 @@ See [accessible navigation contracts](docs/ACCESSIBLE-NAVIGATION.md). Tab and Tr
 
 ## Overlay and feedback accessibility (EUI-6.06)
 
-See [accessible overlay contracts](docs/ACCESSIBLE-OVERLAYS.md). Dialogue is a named inline message panel unless the application explicitly owns a dialogue context. Snackbar exposes stable status/alert regions, protects hidden actions and suspends the controlled dismissal request during interaction. Color Picker opens a named nonmodal editor with independent keyboard-adjustable hue, saturation and brightness, editable hex and appropriate focus restoration. Existing popup positioning and controlled values are retained. Native form participation remains a separate mission.
+See [accessible overlay contracts](docs/ACCESSIBLE-OVERLAYS.md). Dialogue is a named inline message panel unless the application explicitly owns a dialogue context. Snackbar exposes stable status/alert regions, protects hidden actions and suspends the controlled dismissal request during interaction. Color Picker opens a named nonmodal editor with independent keyboard-adjustable hue, saturation and brightness, editable hex and appropriate focus restoration. Existing popup positioning and controlled values are retained. Native form participation is covered in EUI-6.07 below.
+
+
+## Native form participation (EUI-6.07)
+
+See [native form contracts](docs/NATIVE-FORMS.md). Nine compound controls use form-associated custom elements to submit accepted values, validate required selections, honor disabled fieldsets and reset without user-originated value notifications. Input, Textarea and standalone Radio continue using native inputs; compound editors never submit their internal query or duplicate the owning selection. Controlled resets preserve the latest parent-accepted value. No Angular forms adapter changes are included.

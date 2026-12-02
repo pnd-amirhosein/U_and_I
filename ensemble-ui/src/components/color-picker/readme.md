@@ -7,15 +7,18 @@
 
 ## Properties
 
-| Property       | Attribute       | Description                              | Type                                | Default     |
-| -------------- | --------------- | ---------------------------------------- | ----------------------------------- | ----------- |
-| `defaultValue` | `default-value` |                                          | `string \| undefined`               | `undefined` |
-| `disabled`     | `disabled`      | Prevent user interaction.                | `boolean`                           | `false`     |
-| `mode`         | `mode`          |                                          | `"compact" \| "full" \| "standard"` | `"compact"` |
-| `nativeAttrs`  | --              |                                          | `any \| string \| undefined`        | `undefined` |
-| `readonly`     | `readonly`      | Allow reading without user modification. | `boolean`                           | `false`     |
-| `styleValue`   | `stylevalue`    |                                          | `string \| undefined`               | `undefined` |
-| `value`        | `value`         |                                          | `string \| undefined`               | `undefined` |
+| Property       | Attribute       | Description                                                     | Type                                | Default     |
+| -------------- | --------------- | --------------------------------------------------------------- | ----------------------------------- | ----------- |
+| `defaultValue` | `default-value` |                                                                 | `string \| undefined`               | `undefined` |
+| `disabled`     | `disabled`      | Prevent user interaction.                                       | `boolean`                           | `false`     |
+| `form`         | `form`          |                                                                 | `string \| undefined`               | `undefined` |
+| `mode`         | `mode`          |                                                                 | `"compact" \| "full" \| "standard"` | `"compact"` |
+| `name`         | `name`          | Native form ownership; the editor itself never submits a query. | `string \| undefined`               | `undefined` |
+| `nativeAttrs`  | --              |                                                                 | `any \| string \| undefined`        | `undefined` |
+| `readonly`     | `readonly`      | Allow reading without user modification.                        | `boolean`                           | `false`     |
+| `required`     | `required`      |                                                                 | `boolean`                           | `false`     |
+| `styleValue`   | `stylevalue`    |                                                                 | `string \| undefined`               | `undefined` |
+| `value`        | `value`         |                                                                 | `string \| undefined`               | `undefined` |
 
 
 ## Events

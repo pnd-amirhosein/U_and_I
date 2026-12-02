@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.52
+
+### EUI-6.07 · Native form participation
+
+- Give nine compound controls native form association using ElementInternals. Submit accepted domain values rather than internal search/display text; support explicit form ownership, required validation, disabled fieldsets and silent reset.
+- Preserve native Input and Textarea constraint validation, bridge custom validation, and reconcile reset with controlled ownership. Keep standalone Radio native and give Radio Group a single successful value.
+- Serialize scalar selections and objects, local civil dates, ordered repeated Chips entries, confirmed colors and normalized Slider values. Prevent duplicate successful inner inputs.
+- Add 16 regression groups and additive name, form and required properties for nine controls. No dependency, CSS or token baseline changes. See `docs/NATIVE-FORMS.md`.
+
 ## 0.0.51
 
 ### EUI-6.06 · Overlay and feedback accessibility
