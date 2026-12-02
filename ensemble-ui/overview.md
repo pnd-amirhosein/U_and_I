@@ -164,3 +164,8 @@ See [accessible semantics](docs/ACCESSIBLE-SEMANTICS.md). Text fields and compos
 ## UI and Calendar regression hotfix (v0.0.47)
 
 Vertical Stepper grows with its contents; horizontal Stepper and Paginator scroll only when constrained, using existing thin scheme-aware scrollbar mixins. Paginator artwork stays within its items. Textarea retains outer-field resizing and themes both native scrollports. Datepicker day/month/year hover uses the existing toolbar semantic role without changing selected borders. Side Nav measures its slotted group widths independently of the collapsed rail, caps the animated width at the viewport and respects reduced motion. Calendar week indices use local calendar days and arrows navigate consecutive Sunday-to-Saturday rows across month/year boundaries. All public API and design-token registrations remain unchanged. This is a dedicated hotfix before EUI-6.03 (v0.0.48).
+
+
+## Focus management, keyboard interaction and Calendar consistency (EUI-6.03)
+
+See [keyboard and Calendar contracts](docs/KEYBOARD-AND-CALENDAR.md). Slider supports arrows, Home/End and Page keys, Toggle and Radio groups support roving focus and directional selection, and basic controls expose focus indicators without altering ordinary visual defaults. Existing value ownership and interaction locks remain authoritative. Side Nav labels retain stable single-line geometry through the width animation. Month, Week and Day share full-date overlap filtering; timed views clip and pack events on a fixed 24-hour wall-clock grid. Date changes synchronize the navigator and Day card. Native form participation and composite selection keyboard behavior remain separate Phase 6 tasks.

@@ -98,6 +98,7 @@ export class EUISidenav {
         const style = view.getComputedStyle(nav);
         const edges = [style.paddingLeft, style.paddingRight, style.borderLeftWidth, style.borderRightWidth]
             .reduce((sum, value) => sum + (parseFloat(value) || 0), 0);
+        nav.style.setProperty('--snv-panel-edges', `${edges}px`);
         if (contentWidth > 0) {
             nav.style.setProperty('--snv-expanded-width', `${Math.ceil(contentWidth + edges)}px`);
         } else {

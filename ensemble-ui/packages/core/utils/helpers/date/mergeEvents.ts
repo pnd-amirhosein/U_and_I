@@ -9,7 +9,8 @@ export function mergeEventsIntoPacks(events: CalendarEventType[]): CalendarEvent
     for (const e of sorted) {
         const lastPack = packs[packs.length - 1];
 
-        if (lastPack && lastPack.dueDate.getTime() >= e.startDate.getTime()) {
+        if (lastPack && (lastPack.dueDate.getTime() > e.startDate.getTime() ||
+            (+lastPack.startDate === +lastPack.dueDate && +lastPack.startDate === +e.startDate))) {
             // merge into last pack
             lastPack.dueDate = new Date(Math.max(lastPack.dueDate.getTime(), e.dueDate.getTime()));
             lastPack.calendarEvents.push(e);

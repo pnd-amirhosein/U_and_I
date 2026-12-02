@@ -179,6 +179,7 @@ const actionNames = {
     decrement: ['Decrease value', 'کاهش مقدار'],
     progress: ['Progress', 'پیشرفت'],
     measurement: ['Value', 'مقدار'],
+    choice: ['Options', 'گزینه‌ها'],
 } as const;
 
 export function accessibilityLabel(host: HTMLElement, name: keyof typeof actionNames): string {

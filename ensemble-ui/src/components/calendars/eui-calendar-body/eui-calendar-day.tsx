@@ -1,10 +1,10 @@
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { observeCalendarGeometry } from 'packages/core/utils/helpers/date/calendarGeometry';
-import { Component, EventEmitter, Prop, h, Event, Element, State } from '@stencil/core';
+import { Component, EventEmitter, Prop, h, Event, Element, State, Watch } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { formatHour12 } from 'packages/core/utils/helpers/date/calendar.utils';
 import { mergeEventsIntoPacks } from 'packages/core/utils/helpers/date/mergeEvents';
-import { getEventsOfTheDay } from 'packages/core/utils/helpers/date/eventsOfTheDay';
+import { eventDayGeometry, getEventsOfTheDay } from 'packages/core/utils/helpers/date/eventsOfTheDay';
 import { HolidayService } from 'packages/core/utils/helpers/date/holiday.service';
 import { CalendarEventType, Holiday, HolidayEventType } from 'packages/core/utils/helpers/types';
 import { dayTimeHours } from 'packages/core/utils/helpers/date/holiday.data';
@@ -36,6 +36,7 @@ export class EUIDayView {
     @State() pxPerMinute: number = 0;
 
     @State() currentDay: number = 0;
+    @State() cardDate?: Date;
 
     private geometryScope = new CleanupScope();
     private geometryLoaded = false;
@@ -66,12 +67,22 @@ export class EUIDayView {
     }
 
     componentWillLoad() {
+        this.syncDay();
+    }
+
+    @Watch('day')
+    @Watch('month')
+    @Watch('year')
+    @Watch('selectedDate')
+    protected syncDay() {
         this.currentDay = this.day;
+        this.cardDate = this.selectedDate instanceof Date && Number.isFinite(+this.selectedDate) ? new Date(this.selectedDate) : undefined;
     }
 
     changeDay = (e: CustomEvent<Date>) => {
-        const newValue = e.detail.getDate() - 1;
-        this.currentDay = newValue;
+        e.stopPropagation?.();
+        this.cardDate = new Date(e.detail);
+        this.dayClick?.emit(new Date(this.cardDate));
     }
 
     render() {
@@ -87,16 +98,17 @@ export class EUIDayView {
             'dayClick',
         ]);
 
+        const date = this.cardDate ?? new Date(this.year, this.month, this.currentDay + 1);
         const holidays = HolidayService.getHolidaysForMonth(
-            this.year,
-            this.month,
+            date.getFullYear(),
+            date.getMonth(),
             this.holidayEventType
         );
 
         const holidayMap = new Map<string, Holiday[]>();
 
         holidays.forEach(h => {
-            const key = `${this.year}-${h.month}-${h.day}`;
+            const key = `${date.getFullYear()}-${h.month}-${h.day}`;
 
             if (!holidayMap.has(key)) {
                 holidayMap.set(key, []);
@@ -114,9 +126,9 @@ export class EUIDayView {
                     </span>
                     {
                         (() => {
-                            const todayEvents = getEventsOfTheDay(this.calendarEvents, new Date(this.year, this.month, this.currentDay + 1))
+                            const todayEvents = getEventsOfTheDay(this.calendarEvents, date)
                             const events = mergeEventsIntoPacks(todayEvents);
-                            const key = `${this.year}-${this.month + 1}-${this.currentDay + 1}`;
+                            const key = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
                             const dayHolidays = holidayMap.get(key) ?? [];
 
 
@@ -126,32 +138,17 @@ export class EUIDayView {
                                         'day-cell': true,
                                     }}
                                     title={dayHolidays.map(h => h.name).join(' • ')}
-                                    onClick={() => this.dayClick?.emit(new Date(this.year, this.month, this.currentDay + 1))}
+                                    onClick={() => this.dayClick?.emit(new Date(date))}
                                 >
                                     <div class="day-box">
                                         <span class="event-box">
                                             {events && events.map(pack => {
-                                                const dayStart = new Date(this.year, this.month, this.currentDay + 1);
-                                                dayStart.setHours(0, 0, 0, 0);
-
-                                                const dayEnd = new Date(this.year, this.month, this.currentDay + 1);
-                                                dayEnd.setHours(23, 59, 59, 999);
-
-                                                const visualStart = pack.startDate < dayStart ? dayStart : pack.startDate;
-
-                                                const visualEnd = pack.dueDate > dayEnd ? dayEnd : pack.dueDate;
-
-                                                const top =
-                                                    this.pxPerHour *
-                                                    ((visualStart.getHours() * 60 + visualStart.getMinutes()) / 60);
-
-                                                const height =
-                                                    this.pxPerHour *
-                                                    ((visualEnd.getTime() - visualStart.getTime()) / (1000 * 60 * 60));
+                                                const { top, height } = eventDayGeometry(pack.startDate, pack.dueDate, date, this.pxPerHour);
 
                                                 return (
                                                     <span
                                                         class="event event-pack random-1"
+                                                        title={pack.calendarEvents.map(e => `${e.title} (${formatHour12(e.startDate)} - ${formatHour12(e.dueDate)})`).join("\n")}
                                                         style={{
                                                             top: top + "px",
                                                             height: height + "px" // precise hours including minutes
@@ -178,7 +175,7 @@ export class EUIDayView {
                     }
                 </div>
                 <span class="month-card-container">
-                    <eui-month-card month={this.month} year={+this.year} onDayClick={this.changeDay} holidayEventType={this.holidayEventType} />
+                    <eui-month-card month={date.getMonth()} year={date.getFullYear()} selectedDate={date} {...{ selectionControlled: true }} onDayClick={this.changeDay} holidayEventType={this.holidayEventType} />
                 </span>
             </div >
         );

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Prop, h, Event, Element, State, Host } from '@stencil/core';
+import { Component, EventEmitter, Prop, h, Event, Element, State, Host, Watch } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { CalendarViewEnum } from 'packages/core/utils/helpers/enums'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
@@ -30,6 +30,12 @@ export class EUICalendarNavigator {
         this.currentDate = new Date(this.selectedDate) ?? new Date();
     }
 
+    @Watch('selectedDate')
+    protected syncSelectedDate() {
+        const date = this.selectedDate && new Date(this.selectedDate);
+        if (date && Number.isFinite(+date)) this.currentDate = date;
+    }
+
     next = (current: number) => {
         this.currentDate = this.createNewDate(current + 1)
         this.dateChange?.emit(this.currentDate);
@@ -47,12 +53,18 @@ export class EUICalendarNavigator {
         switch (this.calendarViewMode) {
 
             case CalendarViewEnum.year: {
+                const day = base.getDate();
+                base.setDate(1);
                 base.setFullYear(value);
+                base.setDate(Math.min(day, daysInMonth(base)));
                 return base;
             }
 
             case CalendarViewEnum.month: {
+                const day = base.getDate();
+                base.setDate(1);
                 base.setMonth(value);
+                base.setDate(Math.min(day, daysInMonth(base)));
                 return base;
             }
 

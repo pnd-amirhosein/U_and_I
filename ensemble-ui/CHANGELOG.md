@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.48
+
+### EUI-6.03 · Focus management and basic keyboard interaction
+
+- Add directional Slider keyboard controls, percentage range semantics, roving Toggle and Radio-group navigation, native Radio naming and focus indicators. Preserve controlled value requests, lock states and existing legacy events. Suppress repeated Checkbox keyboard activation.
+- Stabilize Side Nav group widths through opening and closing transitions, keeping labels single-line and truncating only at the available viewport cap. Genuine vertical overflow remains scrollable.
+- Use consistent local-date event membership in Month, Week and Day; clip at exclusive next midnight, retain zero-duration markers and overlapping-event packs, reject malformed ranges, and show minute-accurate labels. Correct the Day index, date synchronization, adjacent-month selection, hour grid and month/year navigation rollover.
+- Add eleven regression groups. No public API, token registry, dependency or CSS baseline changes. See `docs/KEYBOARD-AND-CALENDAR.md`.
+
 ## 0.0.47
 
 ### EUI-6.02 follow-up · UI and Calendar hotfix

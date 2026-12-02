@@ -73,7 +73,9 @@ test('Side Nav viewport cap follows the physical anchor in both directions and r
     assert.equal(value(expanded, 'width'), 'min(var(--snv-expanded-width, 100%), var(--snv-available-width))');
     assert.equal(value(expanded, 'max-width'), 'var(--snv-available-width)');
     assert.equal(value(expanded, 'overflow-y'), 'auto');
-    assert.equal(value(rule(css, '.item .text'), 'overflow-wrap'), 'anywhere');
+    assert.equal(value(rule(css, '.text'), 'white-space'), 'nowrap');
+    assert.equal(value(rule(css, '.text'), 'text-overflow'), 'ellipsis');
+    assert.equal(value(rule(css, '.item .text'), 'overflow-wrap'), undefined);
 });
 
 test('Tree expanded branches are intrinsically sized without a fixed height ceiling', () => {

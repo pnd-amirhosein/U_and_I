@@ -1,3 +1,5 @@
+import { accessibilityLabel, withoutId } from 'packages/core/utils/helpers/accessibility';
+import { isRtl } from 'packages/core/utils/helpers/keyboard';
 import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ValueMode } from 'packages/core/utils/helpers/types';
 import type { ComponentSize } from 'packages/core/utils/helpers/types';
@@ -77,6 +79,10 @@ export class EUISlider {
         const distance = ev.clientX - rect.left;
         const percent = normalizeRatio(rtl ? rect.width - distance : distance, 0, rect.width);
 
+        this.requestValue(percent);
+    }
+
+    private requestValue(percent: number) {
         const previous = Number(this.value_state.toFixed(2));
         const next = Number(percent.toFixed(2));
         if (!this.controlled) this.value_state = percent;
@@ -85,8 +91,21 @@ export class EUISlider {
         if (next !== previous) this.valueChange?.emit(next);
     }
 
+    private onKeyDown = (event: KeyboardEvent) => {
+        const rtl = isRtl(event.currentTarget as HTMLElement);
+        const step = event.key === 'ArrowRight' ? (rtl ? -.01 : .01) : event.key === 'ArrowLeft' ? (rtl ? .01 : -.01) :
+            event.key === 'ArrowUp' ? .01 : event.key === 'ArrowDown' ? -.01 :
+            event.key === 'PageUp' ? .1 : event.key === 'PageDown' ? -.1 : 0;
+        if (!step && event.key !== 'Home' && event.key !== 'End') return;
+        event.preventDefault();
+        if (this.interactionLocked) return;
+        const value = event.key === 'Home' ? 0 : event.key === 'End' ? 1 : this.clamp(Number((this.value_state + step).toFixed(2)));
+        this.requestValue(value);
+    };
+
     onMouseDown = (ev: MouseEvent) => {
         if (!this.hostEl.isConnected || this.interactionLocked) return;
+        this.hostEl.querySelector<HTMLElement>('.sld')?.focus?.();
         const signal = this.dragScope.reset();
         this.dragging = true;
         window.addEventListener("mousemove", this.onMouseMove, { signal });
@@ -118,11 +137,22 @@ export class EUISlider {
     render() {
         const attrs = getNativeAttributes(this.hostEl.attributes, ['disabled', 'readonly', 'size', 'value', 'valueMode', 'defaultValue', 'valueChange']);
 
+        const field = withoutId({ ...attrs, ...withoutInteractionFlags(this.nativeAttrs) });
+        if (typeof this.nativeAttrs?.id === 'string' && this.nativeAttrs.id !== this.hostEl.id) field.id = this.nativeAttrs.id;
         return (
             <Host>
                 <div
                     style={parseStyleString(this.styleValue)}
-                    {...attrs} {...withoutInteractionFlags(this.nativeAttrs)}
+                    {...field}
+                    role="slider"
+                    tabindex={this.interactionDisabled ? -1 : (field.tabindex as number | string | undefined) ?? 0}
+                    aria-label={field['aria-label'] as string ?? (field['aria-labelledby'] ? undefined : accessibilityLabel(this.hostEl, 'measurement'))}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={Number((this.value_state * 100).toFixed(2))}
+                    aria-disabled={this.interactionDisabled ? 'true' : undefined}
+                    aria-readonly={this.interactionReadonly ? 'true' : undefined}
+                    onKeyDown={this.onKeyDown}
                     data-eui-disabled={this.interactionDisabled ? "true" : undefined}
                     data-eui-readonly={this.interactionReadonly ? "true" : undefined}
                     class={{

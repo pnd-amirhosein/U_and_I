@@ -569,6 +569,7 @@ eui-week-view {
                 line-height: 1.5;
                 // Keep hour geometry independent of the caption label size.
                 height: calc(var(--font-form-fontSize) * 4.5);
+                flex-shrink: 0;
                 display: flex;
                 padding: 0 var(--space-sm);
                 align-items: start;
@@ -620,6 +621,8 @@ eui-week-view {
             .day-box {
                 display: flex;
                 flex-direction: column;
+                flex: 1 0 auto;
+                min-height: calc(var(--font-form-fontSize) * 108);
                 position: relative;
             }
 
@@ -644,6 +647,7 @@ eui-week-view {
             }
 
             .event.event-pack {
+                padding: 0;
                 display: flex;
                 flex-direction: column;
                 gap: var(--space-sm);
@@ -882,6 +886,7 @@ eui-day-view {
                 line-height: 1.5;
                 // Keep hour geometry independent of the caption label size.
                 height: calc(var(--font-form-fontSize) * 4.5);
+                flex-shrink: 0;
                 display: flex;
                 padding: 0 var(--space-sm);
                 align-items: start;
@@ -933,6 +938,8 @@ eui-day-view {
             .day-box {
                 display: flex;
                 flex-direction: column;
+                flex: 1 0 auto;
+                min-height: calc(var(--font-form-fontSize) * 108);
                 position: relative;
             }
 
@@ -957,6 +964,7 @@ eui-day-view {
             }
 
             .event.event-pack {
+                padding: 0;
                 display: flex;
                 flex-direction: column;
                 gap: var(--space-sm);

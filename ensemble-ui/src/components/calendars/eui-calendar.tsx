@@ -1,4 +1,4 @@
-import { Component, Prop, h, Element, State, Host } from '@stencil/core';
+import { Component, Prop, h, Element, State, Host, Watch } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { CalendarViewEnum, isCalendarView } from 'packages/core/utils/helpers/enums'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
@@ -28,6 +28,17 @@ export class EUICalendar {
         this.currentViewMode = this.calendarViewMode ?? CalendarViewEnum.year;
     }
 
+    @Watch('selectedDate')
+    protected syncSelectedDate() {
+        const date = new Date(this.selectedDate);
+        if (Number.isFinite(+date)) this.currentDate = date;
+    }
+
+    @Watch('calendarViewMode')
+    protected syncViewMode() {
+        if (isCalendarView(this.calendarViewMode)) this.currentViewMode = this.calendarViewMode;
+    }
+
     onDateChange = (e: CustomEvent<Date>) => {
         this.currentDate = new Date(e.detail);
     }
@@ -49,7 +60,7 @@ export class EUICalendar {
         const year = new Date(this.currentDate).getFullYear();
         const month = new Date(this.currentDate).getMonth();
         const week = getCurrentWeekIndex(this.currentDate);
-        const day = new Date(this.currentDate).getDate();
+        const day = new Date(this.currentDate).getDate() - 1;
 
         return (
             <Host>
@@ -68,11 +79,11 @@ export class EUICalendar {
                                 case CalendarViewEnum.year:
                                     return (<eui-year holidayEventType={this.holidayEventType} year={year} />);
                                 case CalendarViewEnum.month:
-                                    return (<eui-month-view calendarEvents={this.calendarEvents} holidayEventType={this.holidayEventType} year={year} month={+month} />);
+                                    return (<eui-month-view selectedDate={this.currentDate} calendarEvents={this.calendarEvents} holidayEventType={this.holidayEventType} year={year} month={+month} />);
                                 case CalendarViewEnum.week:
-                                    return (<eui-week-view calendarEvents={this.calendarEvents} holidayEventType={this.holidayEventType} year={year} month={+month} week={week} />)
+                                    return (<eui-week-view selectedDate={this.currentDate} calendarEvents={this.calendarEvents} holidayEventType={this.holidayEventType} year={year} month={+month} week={week} />)
                                 case CalendarViewEnum.day:
-                                    return (<eui-day-view selectedDate={this.currentDate} calendarEvents={this.calendarEvents} holidayEventType={this.holidayEventType} year={year} month={+month} week={week} day={day} />)
+                                    return (<eui-day-view onDayClick={this.onDateChange} selectedDate={this.currentDate} calendarEvents={this.calendarEvents} holidayEventType={this.holidayEventType} year={year} month={+month} week={week} day={day} />)
                                 default:
                                     break;
                             }

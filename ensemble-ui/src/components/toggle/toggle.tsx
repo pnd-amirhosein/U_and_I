@@ -1,3 +1,5 @@
+import { withoutId, accessibilityLabel } from 'packages/core/utils/helpers/accessibility';
+import { choiceKeyIndex, isRtl } from 'packages/core/utils/helpers/keyboard';
 import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ValueMode } from 'packages/core/utils/helpers/types';
 import {
@@ -128,6 +130,21 @@ export class EUIToggle {
         if (changed) this.valueChange?.emit(index);
     }
 
+    private onItemKey(event: KeyboardEvent, index: number) {
+        if (event.key === ' ' || event.key === 'Enter') {
+            event.preventDefault();
+            if (!event.repeat) this.select(index);
+            return;
+        }
+        const enabled = this.data.flatMap((item, i) => item.disabled ? [] : [i]);
+        const next = choiceKeyIndex(event.key, index, enabled, isRtl(event.currentTarget as HTMLElement));
+        if (next === undefined) return;
+        event.preventDefault();
+        if (this.interactionLocked) return;
+        this.select(next);
+        this.hostEl.querySelectorAll<HTMLElement>('.tgl > .item')[next]?.focus?.();
+    }
+
     private moveIsland() {
         const items = this.hostEl.querySelectorAll<HTMLElement>('.tgl > .item');
         const selected = items[this.value];
@@ -143,12 +160,19 @@ export class EUIToggle {
 
         const attrs = getNativeAttributes(this.hostEl.attributes, ['disabled', 'readonly', 'data', 'value', 'valueMode', 'defaultValue', 'valueChange']);
 
+        const field = withoutId({ ...attrs, ...withoutInteractionFlags(this.nativeAttrs) });
+        if (typeof this.nativeAttrs?.id === 'string' && this.nativeAttrs.id !== this.hostEl.id) field.id = this.nativeAttrs.id;
+        const tabIndex = this.data[this.value] && !this.data[this.value].disabled ? this.value : this.data.findIndex(item => !item.disabled);
         return (
 
             <Host>
 
                 <div
-                    {...attrs} {...withoutInteractionFlags(this.nativeAttrs)}
+                    {...Object.fromEntries(Object.entries(field).filter(([key]) => key !== 'tabindex'))}
+                    role="radiogroup"
+                    aria-label={field['aria-label'] as string ?? (field['aria-labelledby'] ? undefined : accessibilityLabel(this.hostEl, 'choice'))}
+                    aria-disabled={this.interactionDisabled ? 'true' : undefined}
+                    aria-readonly={this.interactionReadonly ? 'true' : undefined}
                     data-eui-disabled={this.interactionDisabled ? "true" : undefined}
                     data-eui-readonly={this.interactionReadonly ? "true" : undefined}
                     style={parseStyleString(this.styleValue)}
@@ -173,9 +197,14 @@ export class EUIToggle {
                                 "selected": this.value === index,
                                 "disabled": item.disabled ?? false
                             }}
+                            role="radio"
+                            aria-checked={this.value === index ? 'true' : 'false'}
+                            aria-disabled={this.interactionDisabled || item.disabled ? 'true' : undefined}
+                            tabindex={!this.interactionDisabled && index === tabIndex ? (field.tabindex as number | string | undefined) ?? 0 : -1}
+                            onKeyDown={event => this.onItemKey(event, index)}
                             onClick={() => this.select(index)}>
 
-                            {item.icon && <eui-icon name={item.icon} type="mini" />}
+                            {item.icon && <eui-icon name={item.icon} type="mini" aria-hidden="true" />}
                             <span>{item.text}</span>
                         </div>
                     ))}

@@ -50,3 +50,8 @@ eui-slider {
 
 eui-slider .sld[data-eui-disabled="true"] { opacity: .6; cursor: not-allowed; }
 eui-slider .sld[data-eui-readonly="true"] { cursor: default; }
+
+:where(eui-slider) > .sld:focus-visible {
+    outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
+    outline-offset: 2px;
+}

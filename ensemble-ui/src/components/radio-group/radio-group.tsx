@@ -1,3 +1,5 @@
+import { withoutId } from 'packages/core/utils/helpers/accessibility';
+import { syncRadioTabStops } from 'packages/core/utils/helpers/radioFocus';
 import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ValueMode } from 'packages/core/utils/helpers/types';
 import type { Orientation } from 'packages/core/utils/helpers/types';
@@ -60,6 +62,8 @@ export class EUIRadioGroup {
     if (this.controlled || this.value !== undefined) this.updateSelection();
   }
 
+  componentDidRender() { syncRadioTabStops(this.hostEl); }
+
   @Watch("value")
   @Watch("selected")
   protected selectedChanged() {
@@ -119,7 +123,10 @@ export class EUIRadioGroup {
       <Host>
         <fieldset
           style={parseStyleString(this.styleValue)}
-          {...attrs} {...withoutInteractionFlags(this.nativeAttrs)}
+          {...withoutId({ ...attrs, ...withoutInteractionFlags(this.nativeAttrs) })}
+          role="radiogroup"
+          aria-disabled={this.interactionDisabled ? 'true' : undefined}
+          aria-readonly={this.interactionReadonly ? 'true' : undefined}
           disabled={this.interactionDisabled}
           data-eui-readonly={this.interactionReadonly ? "true" : undefined}
           class={{

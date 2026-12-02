@@ -110,3 +110,8 @@
 :where(eui-radio-group) > fieldset.rdo--group[data-eui-readonly="true"] eui-radio,
 :where(eui-radio-group) > fieldset.rdo--group[data-eui-readonly="true"] .rdo label,
 :where(eui-radio) > .rdo[data-eui-readonly="true"] label { cursor: default; }
+
+:where(eui-radio) > .rdo:has(input:focus-visible) {
+    outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
+    outline-offset: 2px;
+}

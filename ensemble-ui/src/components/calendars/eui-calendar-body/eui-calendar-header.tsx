@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Prop, h, Event, Element, State, Host } from '@stencil/core';
+import { Component, EventEmitter, Prop, h, Event, Element, State, Host, Watch } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { CalendarViewEnum, isCalendarView } from 'packages/core/utils/helpers/enums'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
@@ -31,6 +31,17 @@ export class EUICalendarHeader {
     componentWillLoad() {
         this.currentDate = this.selectedDate ?? new Date();
         this.currentViewMode = this.calendarViewMode ?? CalendarViewEnum.year;
+    }
+
+    @Watch('selectedDate')
+    protected syncSelectedDate() {
+        const date = this.selectedDate && new Date(this.selectedDate);
+        if (date && Number.isFinite(+date)) this.currentDate = date;
+    }
+
+    @Watch('calendarViewMode')
+    protected syncViewMode() {
+        if (isCalendarView(this.calendarViewMode)) this.currentViewMode = this.calendarViewMode;
     }
 
     onViewChange = (event: CustomEvent<unknown>) => {

@@ -157,7 +157,7 @@ export class EUICheckbox {
                     onKeyDown={(e) => {
                         if (e.key === ' ' || e.key === 'Enter') {
                             e.preventDefault();   // prevent page scrolling on space
-                            this.toggle();
+                            if (!e.repeat) this.toggle();
                         }
                     }}
                 >

@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Prop, h, Event, Element } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { formatHour12, getCalendarDays } from 'packages/core/utils/helpers/date/calendar.utils';
+import { getEventsOfTheDay } from 'packages/core/utils/helpers/date/eventsOfTheDay';
 import { HolidayService } from 'packages/core/utils/helpers/date/holiday.service';
 import { CalendarEventType, Holiday, HolidayEventType } from 'packages/core/utils/helpers/types';
 import { isToday } from 'packages/core/utils/helpers/date/isToday';
@@ -42,23 +43,17 @@ export class EUIMonthView {
             'dayClick',
         ]);
 
-        const holidays = HolidayService.getHolidaysForMonth(
-            this.year,
-            this.month,
-            this.holidayEventType
-        );
-
         const holidayMap = new Map<string, Holiday[]>();
-
-        holidays.forEach(h => {
-            const key = `${this.year}-${h.month}-${h.day}`;
-
-            if (!holidayMap.has(key)) {
-                holidayMap.set(key, []);
+        const months = new Map(days.map(date => [`${date.getFullYear()}-${date.getMonth()}`, date]));
+        for (const date of months.values()) {
+            const holidays = HolidayService.getHolidaysForMonth(date.getFullYear(), date.getMonth(), this.holidayEventType);
+            for (const holiday of holidays) {
+                const key = `${date.getFullYear()}-${holiday.month}-${holiday.day}`;
+                const entries = holidayMap.get(key) ?? [];
+                entries.push(holiday);
+                holidayMap.set(key, entries);
             }
-
-            holidayMap.get(key)!.push(h);
-        });
+        }
 
         return (
             <div
@@ -83,7 +78,7 @@ export class EUIMonthView {
                         const key = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
                         const dayHolidays = holidayMap.get(key) ?? [];
 
-                        const events = this.calendarEvents.filter(x => x.startDate.getDate() == date.getDate());
+                        const events = getEventsOfTheDay(this.calendarEvents, date);
 
                         return (
                             <div
@@ -103,7 +98,7 @@ export class EUIMonthView {
                                 <span><span class="date-badge">{date.getDate()}</span></span>
                                 {events && (events.map(event => (<span class="event">
                                     <span class="event-title">{event.title}</span>
-                                    <span>{formatHour12(event.startDate)}</span>
+                                    <span>{event.startDate < date ? "…" : formatHour12(event.startDate)}</span>
                                 </span>)))}
                             </div>
                         );

@@ -4,7 +4,7 @@ import { Component, EventEmitter, Prop, h, Event, Element, State } from '@stenci
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { formatHour12, getCalendarDays, removeExtraWeek } from 'packages/core/utils/helpers/date/calendar.utils';
 import { mergeEventsIntoPacks } from 'packages/core/utils/helpers/date/mergeEvents';
-import { getEventsOfTheDay } from 'packages/core/utils/helpers/date/eventsOfTheDay';
+import { eventDayGeometry, getEventsOfTheDay } from 'packages/core/utils/helpers/date/eventsOfTheDay';
 import { HolidayService } from 'packages/core/utils/helpers/date/holiday.service';
 import { CalendarEventType, Holiday, HolidayEventType } from 'packages/core/utils/helpers/types';
 import { isToday } from 'packages/core/utils/helpers/date/isToday';
@@ -76,23 +76,17 @@ export class EUIWeekView {
             'dayClick',
         ]);
 
-        const holidays = HolidayService.getHolidaysForMonth(
-            this.year,
-            this.month,
-            this.holidayEventType
-        );
-
         const holidayMap = new Map<string, Holiday[]>();
-
-        holidays.forEach(h => {
-            const key = `${this.year}-${h.month}-${h.day}`;
-
-            if (!holidayMap.has(key)) {
-                holidayMap.set(key, []);
+        const months = new Map(selectedWeek.map(date => [`${date.getFullYear()}-${date.getMonth()}`, date]));
+        for (const date of months.values()) {
+            const holidays = HolidayService.getHolidaysForMonth(date.getFullYear(), date.getMonth(), this.holidayEventType);
+            for (const holiday of holidays) {
+                const key = `${date.getFullYear()}-${holiday.month}-${holiday.day}`;
+                const entries = holidayMap.get(key) ?? [];
+                entries.push(holiday);
+                holidayMap.set(key, entries);
             }
-
-            holidayMap.get(key)!.push(h);
-        });
+        }
 
         return (
             <div
@@ -143,27 +137,12 @@ export class EUIWeekView {
                                 <div class="day-box">
                                     <span class="event-box">
                                         {events && events.map(pack => {
-                                            const dayStart = new Date(date);
-                                            dayStart.setHours(0, 0, 0, 0);
-
-                                            const dayEnd = new Date(date);
-                                            dayEnd.setHours(23, 59, 59, 999);
-
-                                            const visualStart = pack.startDate < dayStart ? dayStart : pack.startDate;
-
-                                            const visualEnd = pack.dueDate > dayEnd ? dayEnd : pack.dueDate;
-
-                                            const top =
-                                                this.pxPerHour *
-                                                ((visualStart.getHours() * 60 + visualStart.getMinutes()) / 60);
-
-                                            const height =
-                                                this.pxPerHour *
-                                                ((visualEnd.getTime() - visualStart.getTime()) / (1000 * 60 * 60));
+                                            const { top, height } = eventDayGeometry(pack.startDate, pack.dueDate, date, this.pxPerHour);
 
                                             return (
                                                 <span
                                                     class="event event-pack random-1"
+                                                    title={pack.calendarEvents.map(e => `${e.title} (${formatHour12(e.startDate)} - ${formatHour12(e.dueDate)})`).join("\n")}
                                                     style={{
                                                         top: top + "px",
                                                         height: height + "px" // precise hours including minutes

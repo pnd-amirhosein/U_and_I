@@ -50,7 +50,8 @@ export function formatHour12(date: Date): string {
 
     const paddedHour = hours12.toString().padStart(2, '0');
 
-    return `${paddedHour}${period}`;
+    const minutes = date.getMinutes().toString().padStart(2, '0');
+    return `${paddedHour}:${minutes}${period}`;
 }
 
 export function weeksInMonth(date: Date) {

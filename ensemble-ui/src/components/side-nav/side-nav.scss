@@ -16,6 +16,7 @@ eui-side-nav {
         overflow: hidden;
         --snv-available-width: 100vw;
         --snv-expanded-width: 100%;
+        --snv-panel-edges: 0px;
         position: absolute;
         top: 0;
         inset-inline-start: 0;
@@ -58,6 +59,8 @@ eui-side-nav {
         .snv--middle,
         .snv--top,
         .snv--bottom {
+            width: max(0px, calc(min(var(--snv-expanded-width), var(--snv-available-width)) - var(--snv-panel-edges)));
+            flex-shrink: 0;
 
             &>* {
                 display: flex;
@@ -90,6 +93,9 @@ eui-side-nav {
 
                 .text {
                     white-space: nowrap;
+                    min-width: 0;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
                     opacity: 0;
                     transition: opacity var(--transition-fast);
                     font-size: var(--font-form-fontSize);
@@ -110,15 +116,8 @@ eui-side-nav {
             .snv--middle,
             .snv--top,
             .snv--bottom {
-                min-width: 0;
-                max-width: 100%;
-                flex-shrink: 0;
-
                 .item .text {
                     opacity: 1;
-                    min-width: 0;
-                    white-space: normal;
-                    overflow-wrap: anywhere;
                 }
             }
         }

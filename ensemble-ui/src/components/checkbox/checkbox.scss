@@ -99,3 +99,8 @@ input {
 
 .chk[aria-disabled="true"] { opacity: .6; cursor: not-allowed; }
 .chk[aria-readonly="true"] { cursor: default; }
+
+.chk:focus-visible {
+    outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
+    outline-offset: 2px;
+}

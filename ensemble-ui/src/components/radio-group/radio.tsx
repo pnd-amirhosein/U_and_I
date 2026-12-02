@@ -1,3 +1,5 @@
+import { FieldLabelBridge, nativeFieldAttributes, withoutId } from 'packages/core/utils/helpers/accessibility';
+import { radioGroupKey, syncRadioTabStops } from 'packages/core/utils/helpers/radioFocus';
 import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import { Component, Prop, h, Host, Element, Event, EventEmitter } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
@@ -38,15 +40,37 @@ export class EUIRadio {
     return !!group && (group.disabled || group.readonly || nativeFlag(group.nativeAttrs, 'disabled') || nativeFlag(group.nativeAttrs, 'readonly'));
   }
 
+  private labelBridge = new FieldLabelBridge();
+  private inputEl?: HTMLInputElement;
+
+  connectedCallback() { this.syncLabel(); }
+
+  componentDidRender() { this.syncLabel(); }
+
+  private syncLabel() {
+    this.labelBridge.sync(this.hostEl, this.inputEl, () => {
+      if (!this.interactionDisabled) this.inputEl?.focus();
+      if (!this.interactionLocked && !this.groupLocked) this.inputEl?.click();
+    });
+    const group = this.hostEl.closest?.<HTMLElement>('eui-radio-group');
+    if (group) syncRadioTabStops(group);
+  }
+
+  disconnectedCallback() { this.labelBridge.clear(); }
+
   render() {
 
     const attrs = getNativeAttributes(this.hostEl.attributes, ['disabled', 'readonly', 'value', 'checked', 'selected']);
 
+    const merged = { ...attrs, ...withoutInteractionFlags(this.nativeAttrs) };
+    const semantic = Object.fromEntries(Object.entries(merged).filter(([key]) => key.startsWith('aria-') || ['name', 'title', 'tabindex'].includes(key)));
+    const field = nativeFieldAttributes(this.hostEl, semantic, { id: this.nativeAttrs?.id });
+    const visual = Object.fromEntries(Object.entries(withoutId(merged)).filter(([key]) => !key.startsWith('aria-') && !['role', 'name', 'title', 'tabindex'].includes(key)));
     return (
       <Host>
         <div
           style={parseStyleString(this.styleValue)}
-          {...attrs} {...withoutInteractionFlags(this.nativeAttrs)}
+          {...visual}
           data-eui-readonly={this.interactionReadonly ? "true" : undefined}
           class={{
             ["rdo"]: true,
@@ -57,12 +81,19 @@ export class EUIRadio {
           <label>
 
             <input type="radio"
+              ref={el => { this.inputEl = el; }}
+              {...field}
               checked={this.checked}
               disabled={this.interactionDisabled}
               onClick={event => { if (this.interactionLocked || this.groupLocked) event.preventDefault(); }}
               onKeyDown={event => {
                 if ((this.interactionLocked || this.groupLocked) &&
-                    [' ', 'Enter', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) event.preventDefault();
+                    [' ', 'Enter', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+                  event.preventDefault();
+                  return;
+                }
+                const group = this.hostEl.closest?.<HTMLElement>('eui-radio-group');
+                if (group && !this.interactionLocked && !this.groupLocked) radioGroupKey(group, event);
               }}
               onChange={event => {
                 if (this.interactionLocked || this.groupLocked) {
@@ -76,7 +107,7 @@ export class EUIRadio {
             <span class="content">
               <slot />
             </span>
-            <eui-icon key="check-circle" name='check-circle' type='micro' class="icon"></eui-icon>
+            <eui-icon key="check-circle" name='check-circle' type='micro' class="icon" aria-hidden="true"></eui-icon>
           </label>
         </div>
       </Host>
