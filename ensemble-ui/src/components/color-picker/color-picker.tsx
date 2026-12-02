@@ -1,5 +1,7 @@
 import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import { Method, Watch, Component, h, Element, Event, EventEmitter, State, Prop } from "@stencil/core";
+import { accessibleId, withoutId } from 'packages/core/utils/helpers/accessibility';
+import { navigationAction, navigationName, plainKey } from 'packages/core/utils/helpers/navigationAccessibility';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { isEventInside, internalValueChangeListener } from 'packages/core/utils/helpers/events';
@@ -47,18 +49,25 @@ export class EUIColorPicker {
     @State() private previousHex = "#000000";
     @State() private copyClicked: boolean = false;
 
-    private confirmBtnEl?: HTMLButtonElement;
-    private cancelBtnEl?: HTMLButtonElement;
+    private confirmBtnEl?: HTMLElement;
+    private cancelBtnEl?: HTMLElement;
     private colorAreaEl?: HTMLElement;
     private selectorEl?: HTMLElement;
     private hueEl?: HTMLElement;
     private hueSelectorEl?: HTMLElement;
-    private hexInputEl?: HTMLInputElement;
+    private hexInputEl?: HTMLEuiInputElement;
     private hue = 0;
     private saturation = 50;
     private brightness = 50;
     private hex = "#000000";
     private popupEl: HTMLDivElement | null = null;
+    private saturationEl?: HTMLInputElement;
+    private brightnessEl?: HTMLInputElement;
+    private returnTarget?: HTMLElement;
+    @State() private expanded = false;
+
+    private name(en: string, fa: string) { return navigationName(this.hostEl, en, fa); }
+    private popupId() { return accessibleId(this.hostEl, 'color-editor'); }
 
     private readonly positionScope = new CleanupScope();
     private readonly dragScope = new CleanupScope();
@@ -75,7 +84,7 @@ export class EUIColorPicker {
     protected valueChanged() {
         if (this.controlled) {
             this.syncColor(this.value);
-            this.hidePopup();
+            this.hidePopup(true);
         }
     }
 
@@ -87,15 +96,17 @@ export class EUIColorPicker {
 
     private confirmColor = () => {
         if (this.interactionLocked) return;
+        const field = this.hexInputEl?.querySelector?.<HTMLInputElement>('input');
+        if (field && !this.isValidHex(field.value)) { field.focus(); return; }
         const next = this.hex;
         const changed = this.previousHex !== next;
-        this.changed.emit(this.hex);
+        this.changed.emit(next);
         if (!this.controlled) this.previousHex = next;
-        this.hidePopup();
+        this.hidePopup(true);
         if (changed) this.valueChange?.emit(next);
     };
 
-    private cancelColor = () => {
+    private cancelColor = (restoreFocus = true) => {
 
         this.hex = this.previousHex.toUpperCase();
 
@@ -108,7 +119,7 @@ export class EUIColorPicker {
         }
 
         this.syncUI();
-        this.hidePopup();
+        this.hidePopup(restoreFocus);
     };
 
     private async copyToClipboard() {
@@ -125,11 +136,13 @@ export class EUIColorPicker {
         this.copyScope.add(() => clearTimeout(timer), signal);
     }
 
-    private showPopup() {
+    private showPopup(keyboard = false) {
         if (this.interactionLocked) return;
         if (!this.hostEl.isConnected) return;
         const trigger = this.hostEl.querySelector<HTMLElement>(".clp");
-        if (!trigger) return;
+        if (!trigger || this.popupEl) return;
+        this.returnTarget = this.hostEl.querySelector<HTMLElement>(".preview") ?? trigger;
+        this.expanded = true;
         if (!this.popupEl) {
             // Start a fresh draft from the last confirmed color.
             this.hex = this.previousHex;
@@ -141,20 +154,30 @@ export class EUIColorPicker {
             }
             this.popupEl = document.createElement("div");
             this.popupEl.className = "color-picker-popup eui-color-picker-popup";
+            this.popupEl.id = this.popupId();
+            this.popupEl.setAttribute('role', 'dialog');
+            this.popupEl.lang = this.hostEl.closest?.('[lang]')?.getAttribute('lang') ?? this.hostEl.ownerDocument?.documentElement.lang ?? '';
+            this.popupEl.setAttribute('aria-label', this.name('Choose color', 'انتخاب رنگ'));
+            this.popupEl.inert = true;
+            this.popupEl.setAttribute('aria-hidden', 'true');
 
             this.popupEl.innerHTML = `
-                <div class="color-area">
+                <div class="color-area" aria-hidden="true">
                     <div class="color-area-white"></div>
                     <div class="color-area-black"></div>
                     <div class="color-selector"></div>
                 </div>
-                <div class="hue-slider">
-                    <div class="hue-selector"></div>
+                <div class="hue-slider" role="slider" tabindex="0" aria-label="${this.name('Hue', 'فام')}" aria-valuemin="0" aria-valuemax="360" aria-orientation="horizontal">
+                    <div class="hue-selector" aria-hidden="true"></div>
                 </div>
-                <eui-input class="hex-input" value="${this.hex}" placeHolder="hex code"></eui-input>
+                <div class="color-channel">
+                    <label>${this.name('Saturation', 'اشباع')} <input class="saturation-input" type="range" min="0" max="100" step="1" /></label>
+                    <label>${this.name('Brightness', 'روشنایی')} <input class="brightness-input" type="range" min="0" max="100" step="1" /></label>
+                </div>
+                <eui-input class="hex-input" aria-label="${this.name('Hex color code', 'کد رنگ هگز')}" value="${this.hex}" placeHolder="hex code"></eui-input>
                 <div class="color-actions">
-                    <eui-button class="confirm" size='sm' variant='primary'>save</eui-button>
-                    <eui-button class="cancel" size='sm' mode='text-button' variant='danger'>cancel</eui-button>
+                    <eui-button class="confirm" size='sm' variant='primary'>${this.name('save', 'ذخیره')}</eui-button>
+                    <eui-button class="cancel" size='sm' mode='text-button' variant='danger'>${this.name('cancel', 'لغو')}</eui-button>
                 </div>
                 `;
 
@@ -164,16 +187,26 @@ export class EUIColorPicker {
             this.selectorEl = this.popupEl.querySelector(".color-selector") as HTMLElement;
             this.hueEl = this.popupEl.querySelector(".hue-slider") as HTMLElement;
             this.hueSelectorEl = this.popupEl.querySelector(".hue-selector") as HTMLElement;
-            this.hexInputEl = this.popupEl.querySelector(".hex-input") as HTMLInputElement;
-            this.confirmBtnEl = this.popupEl.querySelector(".confirm") as HTMLButtonElement;
-            this.cancelBtnEl = this.popupEl.querySelector(".cancel") as HTMLButtonElement;
+            this.hexInputEl = this.popupEl.querySelector(".hex-input") as HTMLEuiInputElement;
+            this.confirmBtnEl = this.popupEl.querySelector(".confirm") as HTMLElement;
+            this.cancelBtnEl = this.popupEl.querySelector(".cancel") as HTMLElement;
 
+            this.saturationEl = this.popupEl.querySelector<HTMLInputElement>('.saturation-input') ?? undefined;
+            this.brightnessEl = this.popupEl.querySelector<HTMLInputElement>('.brightness-input') ?? undefined;
             const signal = this.popupScope.reset();
             this.confirmBtnEl.addEventListener("click", this.confirmColor, { signal });
-            this.cancelBtnEl.addEventListener("click", this.cancelColor, { signal });
+            this.cancelBtnEl.addEventListener("click", () => this.cancelColor(), { signal });
 
             this.colorAreaEl.addEventListener("mousedown", this.handleColorPick, { signal });
             this.hueEl.addEventListener("mousedown", this.handleHuePick, { signal });
+            this.hueEl.addEventListener('keydown', this.handleHueKey, { signal });
+            this.saturationEl?.addEventListener('input', () => this.setChannel('saturation', Number(this.saturationEl?.value)), { signal });
+            this.brightnessEl?.addEventListener('input', () => this.setChannel('brightness', Number(this.brightnessEl?.value)), { signal });
+            this.popupEl.addEventListener('keydown', this.popupKey, { signal });
+            this.popupEl.addEventListener('focusout', event => {
+                const next = event.relatedTarget as Node | null;
+                if (next && this.popupEl && !this.popupEl.contains(next) && !this.hostEl.contains(next)) this.cancelColor(false);
+            }, { signal });
             this.hexInputEl.addEventListener("input", this.handleHexInput, { signal });
             this.hexInputEl.addEventListener("valueChange", internalValueChangeListener.onValueChange, { signal });
 
@@ -188,14 +221,56 @@ export class EUIColorPicker {
         this.syncUI();
 
         const popup = this.popupEl;
-        positionOverlay(this.positionScope, trigger, popup, { placement: "top", gap: 8, matchWidth: false });
+        positionOverlay(this.positionScope, trigger, popup, { placement: "top", gap: 8, matchWidth: false }, trigger, () => {
+            if (this.popupEl !== popup || this.interactionLocked) return;
+            popup.inert = false;
+            popup.removeAttribute('aria-hidden');
+            if (keyboard && popup.ownerDocument.activeElement === this.returnTarget) this.hueEl?.focus();
+        });
     }
+
+    private setChannel(channel: 'saturation' | 'brightness', value: number) {
+        if (this.interactionLocked || !Number.isFinite(value)) return;
+        this[channel] = Math.max(0, Math.min(100, value));
+        this.syncUI();
+    }
+
+    private handleHueKey = (event: KeyboardEvent) => {
+        if (this.interactionLocked || !plainKey(event)) return;
+        // Hue follows the physical left-to-right spectrum in both directions.
+        const delta = event.key === 'ArrowRight' || event.key === 'ArrowUp' ? 1 :
+            event.key === 'ArrowLeft' || event.key === 'ArrowDown' ? -1 :
+            event.key === 'PageUp' ? 15 : event.key === 'PageDown' ? -15 : 0;
+        if (!delta && event.key !== 'Home' && event.key !== 'End') return;
+        event.preventDefault(); event.stopPropagation();
+        this.hue = event.key === 'Home' ? 0 : event.key === 'End' ? 360 : Math.max(0, Math.min(360, Math.round(this.hue) + delta));
+        this.syncUI();
+    };
+
+    private popupKey = (event: KeyboardEvent) => {
+        if (event.key === 'Escape' && plainKey(event)) {
+            event.preventDefault(); event.stopPropagation(); this.cancelColor();
+        } else if (event.key === 'Tab' && !event.defaultPrevented && this.popupEl) {
+            const stops = Array.from(this.popupEl.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]'))
+                .filter(el => el.tabIndex >= 0 && !el.closest('[inert], [hidden]') && el.getClientRects().length > 0);
+            if (event.target === (event.shiftKey ? stops[0] : stops[stops.length - 1])) this.cancelColor();
+        }
+    };
+
+    private triggerKey = (event: KeyboardEvent) => {
+        if (event.key === 'Escape' && plainKey(event) && this.popupEl) {
+            event.preventDefault(); event.stopPropagation(); this.cancelColor();
+        } else if (event.key === 'Tab' && !event.shiftKey && this.popupEl && !this.popupEl.inert && !event.defaultPrevented) {
+            event.preventDefault(); this.hueEl?.focus();
+        }
+    };
 
     private handleColorPick = (ev: MouseEvent) => {
         if (this.interactionLocked) return;
         if (!this.colorAreaEl) return;
 
         const rect = this.colorAreaEl.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
 
         const move = (e: MouseEvent) => {
             if (this.interactionLocked) return;
@@ -224,6 +299,7 @@ export class EUIColorPicker {
         if (!this.hueEl) return;
 
         const rect = this.hueEl.getBoundingClientRect();
+        if (rect.width <= 0) return;
 
         const move = (e: MouseEvent) => {
             if (this.interactionLocked) return;
@@ -249,11 +325,12 @@ export class EUIColorPicker {
 
     private handleHexInput = (e: Event) => {
         if (this.interactionLocked) return;
-        const value = (e.target as HTMLInputElement).value;
+        const field = e.target as HTMLInputElement;
+        const value = field?.value;
+        if (typeof value !== 'string') return;
+        if (!this.isValidHex(value)) { field.setAttribute('aria-invalid', 'true'); return; }
+        field.removeAttribute('aria-invalid');
 
-        if (!this.isValidHex(value)) return;
-
-        this.hex = value.toUpperCase();
         const hsv = this.hexToHsv(value);
 
         if (!hsv) return;
@@ -262,7 +339,7 @@ export class EUIColorPicker {
         this.saturation = hsv.s;
         this.brightness = hsv.v;
 
-        this.syncUI();
+        this.syncUI(false);
     };
 
     private updateHue() {
@@ -270,20 +347,25 @@ export class EUIColorPicker {
             this.colorAreaEl.style.background = `hsl(${this.hue},100%,50%)`;
     }
 
-    private updateHex() {
+    private updateHex(updateField = true) {
         this.hex = this.hsvToHex(this.hue, this.saturation, this.brightness).toUpperCase();
 
-        if (this.hexInputEl)
+        if (updateField && this.hexInputEl) {
             this.hexInputEl.value = this.hex;
+            this.hexInputEl.querySelector?.('input')?.removeAttribute('aria-invalid');
+        }
+        if (this.saturationEl) this.saturationEl.value = String(Math.round(this.saturation));
+        if (this.brightnessEl) this.brightnessEl.value = String(Math.round(this.brightness));
+        this.hueEl?.setAttribute('aria-valuenow', String(Math.round(this.hue)));
     }
 
-    private syncUI() {
+    private syncUI(updateField = true) {
         this.moveHueSelector((this.hue / 360) * 100);
 
         this.moveSelector(this.saturation, 100 - this.brightness);
 
         this.updateHue();
-        this.updateHex();
+        this.updateHex(updateField);
     }
 
     private moveSelector(x: number, y: number) {
@@ -324,6 +406,7 @@ export class EUIColorPicker {
 
     private hexToHsv(hex: string): { h: number; s: number; v: number } | null {
         hex = hex.replace("#", "");
+        if (hex.length === 3) hex = [...hex].map(c => c + c).join('');
 
         if (hex.length !== 6)
             return null;
@@ -354,7 +437,13 @@ export class EUIColorPicker {
         return { h, s: s * 100, v: v * 100 };
     }
 
-    private hidePopup() {
+    private hidePopup(restoreFocus = false) {
+        const popup = this.popupEl;
+        const target = this.returnTarget;
+        const active = popup?.ownerDocument?.activeElement;
+        const restore = restoreFocus && !!active && !!popup?.contains(active);
+        this.returnTarget = undefined;
+        this.expanded = false;
         this.positionScope.clear();
         this.dragScope.clear();
         this.popupScope.clear();
@@ -367,6 +456,9 @@ export class EUIColorPicker {
         this.hexInputEl = undefined;
         this.confirmBtnEl = undefined;
         this.cancelBtnEl = undefined;
+        this.saturationEl = undefined;
+        this.brightnessEl = undefined;
+        if (restore && target?.isConnected && !this.interactionLocked && !target.closest('[inert], [hidden]')) target.focus();
     }
 
     connectedCallback() {
@@ -376,8 +468,7 @@ export class EUIColorPicker {
     private handleDocumentClick = (ev: MouseEvent) => {
         if (!this.popupEl || isEventInside(ev, this.hostEl, this.popupEl)) return;
 
-        this.hex = this.previousHex.toUpperCase();
-        this.hidePopup();
+        this.cancelColor(false);
     }
 
     @Watch('disabled')
@@ -420,8 +511,8 @@ export class EUIColorPicker {
 
         return (
             <span
-                {...attrs}
-                {...withoutInteractionFlags(this.nativeAttrs)}
+                {...withoutId({ ...attrs, ...withoutInteractionFlags(this.nativeAttrs) })}
+                id={this.nativeAttrs?.id !== this.hostEl.id ? this.nativeAttrs?.id : undefined}
                 data-eui-disabled={this.interactionDisabled ? "true" : undefined}
                 data-eui-readonly={this.interactionReadonly ? "true" : undefined}
                 style={parseStyleString(this.styleValue)}
@@ -429,13 +520,24 @@ export class EUIColorPicker {
                     clp: true,
                     [`clp--${this.mode}`]: true
                 }}>
-                <span style={{ "backgroundColor": this.previousHex }} class="preview" onClick={() => this.showPopup()}></span>
-                {this.mode != "compact" && <span class="value" onClick={() => this.copyToClipboard()}>{this.previousHex}</span>}
-                {this.mode == "full" && <span class="copy" onClick={() => this.copyToClipboard()}>
+                <span style={{ "backgroundColor": this.previousHex }} class="preview"
+                    {...navigationAction(() => this.expanded ? this.cancelColor() : this.showPopup(true), `${this.name('Choose color', 'انتخاب رنگ')}: ${this.previousHex}`, this.interactionLocked)}
+                    aria-haspopup="dialog" aria-expanded={String(this.expanded)} aria-controls={this.expanded ? this.popupId() : undefined}
+                    onKeyDown={(event: KeyboardEvent) => {
+                        this.triggerKey(event);
+                        navigationAction(() => this.expanded ? this.cancelColor() : this.showPopup(true), undefined, this.interactionLocked).onKeyDown(event);
+                    }}
+                    onBlur={(event: FocusEvent) => {
+                        const next = event.relatedTarget as Node | null;
+                        if (next && this.popupEl && !this.popupEl.contains(next)) this.cancelColor(false);
+                    }}
+                    onClick={(event: MouseEvent) => { if (!this.interactionLocked) (event.currentTarget as HTMLElement).focus(); this.expanded ? this.cancelColor() : this.showPopup(); }}></span>
+                {this.mode != "compact" && <span class="value" {...(this.mode === "full" ? {} : navigationAction(() => void this.copyToClipboard(), `${this.name('Copy color', 'کپی رنگ')}: ${this.previousHex}`, this.interactionDisabled))} onClick={() => this.copyToClipboard()}>{this.previousHex}</span>}
+                {this.mode == "full" && <span class="copy" {...navigationAction(() => void this.copyToClipboard(), this.name('Copy color', 'کپی رنگ'), this.interactionDisabled)} onClick={() => this.copyToClipboard()}>
                     {this.copyClicked ?
-                        <eui-icon class="clicked" name='check' type="outline" />
+                        <eui-icon aria-hidden="true" class="clicked" name='check' type="outline" />
                         :
-                        <eui-icon name='square-2-stack-outline' type="outline" />}
+                        <eui-icon aria-hidden="true" name='square-2-stack-outline' type="outline" />}
                 </span>}
             </span>
         );

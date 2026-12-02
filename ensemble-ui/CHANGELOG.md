@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.51
+
+### EUI-6.06 · Overlay and feedback accessibility
+
+- Name Dialogue inline panels from their heading and hide decorative icons. Keep consumer-owned modal behavior explicit; do not create an automatic focus trap.
+- Keep Snackbar announcement regions mounted, mark hidden panels inert, pause dismissal during hover or keyboard focus, and restore an available prior focus target when closed. Preserve the controlled open/dismissing contract and default duration.
+- Name Color Picker trigger, copy actions and nonmodal editor; add separate saturation and brightness ranges, keyboard hue adjustment, editable hex validation, guarded initial focus and dismissal/focus restoration. Retain the pointer spectrum, confirmed-value ownership and scoped theme inheritance.
+- Add eight regression groups. No dependencies, public decorated API, token registry or CSS baseline changes. See `docs/ACCESSIBLE-OVERLAYS.md`.
+
 ## 0.0.50
 
 ### EUI-6.05 · Accessible navigation and Calendar controls

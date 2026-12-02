@@ -179,3 +179,8 @@ See [accessible selection contracts](docs/ACCESSIBLE-SELECTION.md). Dropdown, Au
 ## Accessible navigation and Calendar controls (EUI-6.05)
 
 See [accessible navigation contracts](docs/ACCESSIBLE-NAVIGATION.md). Tab and Tree use roving focus; Stepper, Breadcrumb and Paginator expose named keyboard actions and current state. Side Nav retains consumer-owned slots and adds landmark semantics and native-action focus styling. Calendar date/month/year cells expose names and event summaries, use directional keyboard navigation, and honor the interactive flag across child views. Datepicker opens a named nonmodal dialog using keyboard actions, restores focus on dismissal, and normalizes month/year navigation. Calendar event geometry and Side Nav animation remain unchanged. The Year View `interactive` property is additive.
+
+
+## Overlay and feedback accessibility (EUI-6.06)
+
+See [accessible overlay contracts](docs/ACCESSIBLE-OVERLAYS.md). Dialogue is a named inline message panel unless the application explicitly owns a dialogue context. Snackbar exposes stable status/alert regions, protects hidden actions and suspends the controlled dismissal request during interaction. Color Picker opens a named nonmodal editor with independent keyboard-adjustable hue, saturation and brightness, editable hex and appropriate focus restoration. Existing popup positioning and controlled values are retained. Native form participation remains a separate mission.

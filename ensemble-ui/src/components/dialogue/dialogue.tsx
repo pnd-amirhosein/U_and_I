@@ -1,5 +1,7 @@
 import { Component, Prop, h, Host, Element } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
+import { accessibleId, withoutId } from 'packages/core/utils/helpers/accessibility';
+import { navigationName } from 'packages/core/utils/helpers/navigationAccessibility';
 import { parseStyleString } from '../../../packages/core/utils/helpers/parseStyle'
 
 @Component({
@@ -18,20 +20,34 @@ export class EUIDialogue {
     render() {
 
         const variantIcons = {
-            primary: <eui-icon name="exclamation-circle" type="solid" />,
-            info: <eui-icon name="exclamation-circle" type="solid" />,
-            danger: <eui-icon name="x-circle" type="solid" />,
-            success: <eui-icon name="check-circle" type="solid" />,
-            warning: <eui-icon name="exclamation-triangle" type="solid" />,
+            primary: <eui-icon name="exclamation-circle" type="solid" aria-hidden="true" />,
+            info: <eui-icon name="exclamation-circle" type="solid" aria-hidden="true" />,
+            danger: <eui-icon name="x-circle" type="solid" aria-hidden="true" />,
+            success: <eui-icon name="check-circle" type="solid" aria-hidden="true" />,
+            warning: <eui-icon name="exclamation-triangle" type="solid" aria-hidden="true" />,
         };
 
-        const attrs = getNativeAttributes(this.hostEl.attributes, ['variant', 'headerMessage']);
+        const attrs = withoutId({ ...getNativeAttributes(this.hostEl.attributes, ['variant', 'headerMessage']), ...this.nativeAttrs });
+        const headingId = accessibleId(this.hostEl, 'dialogue-heading');
+        const nativeId = this.nativeAttrs?.id !== this.hostEl.id ? this.nativeAttrs?.id : undefined;
+        // This is an inline message panel, not a modal lifecycle owner.
+        // Explicit roles on a consumer-owned host remain on that host.
+        const hostRole = this.hostEl.getAttribute('role');
+        const { role, 'aria-modal': modal, 'aria-label': label, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy, ...panelAttrs } = attrs;
+        const panelRole = hostRole ? undefined : role ?? 'group';
+        const fallbackName = navigationName(this.hostEl, 'Message', 'پیام');
 
         return (
             <Host>
                 <div
                     style={parseStyleString(this.styleValue)}
-                    {...attrs} {...this.nativeAttrs}
+                    {...panelAttrs}
+                    id={nativeId}
+                    role={panelRole as string | undefined}
+                    aria-modal={!hostRole && (role === 'dialog' || role === 'alertdialog') ? modal as string | undefined : undefined}
+                    aria-describedby={!hostRole ? describedBy as string | undefined : undefined}
+                    aria-label={!hostRole ? (label || (!labelledBy && !this.headerMessage ? fallbackName : undefined)) as string | undefined : undefined}
+                    aria-labelledby={!hostRole ? (labelledBy || (!label && this.headerMessage ? headingId : undefined)) as string | undefined : undefined}
                     class={{
                         dlg: true,
                         [`dlg--${this.variant}`]: true,
@@ -39,7 +55,7 @@ export class EUIDialogue {
                 >
                     <header class="dlg--header">
                         {variantIcons[this.variant]}
-                        <span class="header-value">{this.headerMessage}</span>
+                        <span class="header-value" id={headingId}>{this.headerMessage}</span>
                     </header>
 
                     <section class="dlg--body">

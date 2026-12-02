@@ -113,3 +113,14 @@ eui-snackbar {
         }
     }
 }
+
+// Stable, noninteractive live regions; the visual panel can remain animated and inert.
+eui-snackbar > .snck-announcement {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    pointer-events: none;
+}

@@ -6,10 +6,13 @@ import {
     Element,
     Event,
     EventEmitter,
-    Watch
+    Watch,
+    State
 } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 
+import { withoutId } from 'packages/core/utils/helpers/accessibility';
+import { navigationName } from 'packages/core/utils/helpers/navigationAccessibility';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
 @Component({
@@ -46,68 +49,84 @@ export class EUISnackbar {
 
     private timeoutId?: ReturnType<typeof setTimeout>;
     private loaded = false;
-
-    // --------------------------------------------------
-    // OPEN CHANGED
-    // --------------------------------------------------
+    private hovered = false;
+    private focused = false;
+    private requested = false;
+    private returnTarget?: HTMLElement;
+    @State() private announcementsReady = false;
 
     @Watch('open')
     handleOpen(value: boolean) {
-
-        // Always kill previous timer
         this.clearTimer();
-
-        // If snackbar closed, we're done
-        if (!value || !this.hostEl.isConnected) {
+        this.requested = false;
+        if (!value) {
+            this.restoreFocus();
+            this.hovered = false;
+            this.focused = false;
             return;
         }
-
-        // No automatic dismissal
-        if (!this.awakeTime) {
-            return;
-        }
-
-        // Start new timer
-        this.timeoutId = setTimeout(() => {
-
-            // Tell the parent:
-            // "Hey, please close me."
-            this.timeoutId = undefined;
-            this.dismissing.emit();
-
-        }, this.awakeTime);
+        this.startTimer();
     }
 
-    // --------------------------------------------------
-    // INITIAL LOAD
-    // --------------------------------------------------
+    @Watch('awakeTime')
+    timingChanged() { this.startTimer(); }
 
     componentWillLoad() {
         this.loaded = true;
         this.handleOpen(this.open);
     }
 
+    componentDidLoad() { this.announcementsReady = true; }
+
     connectedCallback() {
         if (this.loaded) this.handleOpen(this.open);
     }
 
-    // --------------------------------------------------
-    // MANUAL DISMISS
-    // --------------------------------------------------
+    private startTimer() {
+        this.clearTimer();
+        if (!this.open || !this.hostEl.isConnected || this.requested || this.hovered || this.focused ||
+            !Number.isFinite(this.awakeTime) || this.awakeTime <= 0) return;
+        this.timeoutId = setTimeout(() => {
+            this.timeoutId = undefined;
+            this.handleDismiss();
+        }, this.awakeTime);
+    }
 
     private handleDismiss = () => {
-
+        if (!this.open || this.requested || !this.hostEl.isConnected) return;
         this.clearTimer();
-
+        this.requested = true;
         this.dismissing.emit();
     };
 
-    // --------------------------------------------------
-    // TIMER CLEANUP
-    // --------------------------------------------------
+    private handleFocusIn = (event: FocusEvent) => {
+        if (!this.open) return;
+        if (!this.focused) {
+            const previous = event.relatedTarget as HTMLElement | null;
+            this.returnTarget = previous && !this.hostEl.contains(previous) ? previous : undefined;
+        }
+        this.focused = true;
+        this.clearTimer();
+    };
+
+    private handleFocusOut = (event: FocusEvent) => {
+        if (event.relatedTarget && this.hostEl.contains(event.relatedTarget as Node)) return;
+        this.focused = false;
+        this.returnTarget = undefined;
+        this.startTimer();
+    };
+
+    private restoreFocus() {
+        const active = this.hostEl.ownerDocument?.activeElement as HTMLElement | null;
+        const target = this.returnTarget;
+        this.returnTarget = undefined;
+        if (active && this.hostEl.contains(active)) {
+            if (target?.isConnected && !target.closest('[inert], [hidden]') && !target.matches(':disabled')) target.focus();
+            else active.blur();
+        }
+    }
 
     private clearTimer() {
-
         if (this.timeoutId !== undefined) {
             clearTimeout(this.timeoutId);
             this.timeoutId = undefined;
@@ -116,6 +135,9 @@ export class EUISnackbar {
 
     disconnectedCallback() {
         this.clearTimer();
+        this.returnTarget = undefined;
+        this.hovered = false;
+        this.focused = false;
     }
 
     // --------------------------------------------------
@@ -134,14 +156,23 @@ export class EUISnackbar {
             'open',
         ]);
 
+        const announcement = this.open && this.announcementsReady ? [this.header, this.message].filter(Boolean).join('. ') : '';
         return (
             <Host>
+                <div class="snck-announcement" role="status" aria-atomic="true">{this.variant !== 'danger' ? announcement : ''}</div>
+                <div class="snck-announcement" role="alert" aria-atomic="true">{this.variant === 'danger' ? announcement : ''}</div>
 
                 <div
                     style={parseStyleString(this.styleValue)}
 
-                    {...attrs}
-                    {...this.nativeAttrs}
+                    {...withoutId({ ...attrs, ...this.nativeAttrs })}
+                    id={this.nativeAttrs?.id !== this.hostEl.id ? this.nativeAttrs?.id : undefined}
+                    inert={!this.open ? true : undefined}
+                    aria-hidden={!this.open ? 'true' : undefined}
+                    onMouseEnter={() => { this.hovered = true; this.clearTimer(); }}
+                    onMouseLeave={() => { this.hovered = false; this.startTimer(); }}
+                    onFocusin={this.handleFocusIn}
+                    onFocusout={this.handleFocusOut}
 
                     class={{
                         snck: true,
@@ -152,7 +183,7 @@ export class EUISnackbar {
 
                     <div class="content">
 
-                        <div class="icon">
+                        <div class="icon" aria-hidden="true">
 
                             {(() => {
 
@@ -221,7 +252,7 @@ export class EUISnackbar {
                                 variant={this.variant}
                                 onClick={this.handleDismiss}
                             >
-                                dismiss
+                                {navigationName(this.hostEl, 'dismiss', 'بستن')}
                             </eui-button>
                         )}
 

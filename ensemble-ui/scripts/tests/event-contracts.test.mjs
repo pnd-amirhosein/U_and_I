@@ -227,10 +227,10 @@ test('color picker: reopening restores last confirmed color instead of a discard
     control.brightness = 100;
     control.hostEl.querySelector = () => ({ isConnected: true });
     const children = new Map();
-    const popup = { style: {}, isConnected: true, remove() {}, querySelector(selector) {
-        if (!children.has(selector)) children.set(selector, Object.assign(new EventTarget(), { style: {} }));
+    const popup = Object.assign(new EventTarget(), { style: {}, isConnected: true, setAttribute() {}, removeAttribute() {}, remove() {}, querySelector(selector) {
+        if (!children.has(selector)) children.set(selector, Object.assign(new EventTarget(), { style: {}, setAttribute() {}, removeAttribute() {} }));
         return children.get(selector);
-    }};
+    }});
     const previousDocument = globalThis.document;
     globalThis.document = { createElement: () => popup, body: { appendChild() {} } };
     try {
