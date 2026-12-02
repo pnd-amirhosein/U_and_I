@@ -3,7 +3,7 @@ import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttribute
 import { CalendarViewEnum } from 'packages/core/utils/helpers/enums'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { classNames } from 'packages/core/utils/helpers/classNames';
-import { monthNumberToText, daysInMonth, weeksInMonth, getWeekOfMonth, getCurrentWeekIndex, getCalendarDays, removeExtraWeek } from 'packages/core/utils/helpers/date/calendar.utils'
+import { monthNumberToText, daysInMonth, weeksInMonth, getWeekOfMonth } from 'packages/core/utils/helpers/date/calendar.utils'
 import { NavigatorInfo } from 'packages/core/utils/helpers/types';
 
 @Component({
@@ -63,24 +63,14 @@ export class EUICalendarNavigator {
 
             case CalendarViewEnum.week: {
 
-                const grid = getCalendarDays(base.getFullYear(), base.getMonth());
-
-                const correctGrid = removeExtraWeek(grid, base.getMonth());
-
-                const currentWeek = getCurrentWeekIndex(base, correctGrid)
-
-                if (currentWeek == 0 && value == -1) return base;
-
-                const weekStart = (currentWeek + value) * 7;
-                const weekEnd = weekStart + 7;
-
-                const targetAnchor =
-                    correctGrid
-                        .slice(weekStart, weekEnd)
-                        .find(x => x.getMonth() === base.getMonth())
-                    ?? correctGrid[weekStart];
-
-                return new Date(targetAnchor);
+                // Move between actual Sunday-to-Saturday weeks, including
+                // month/year boundaries. Keep the first in-month day as the
+                // anchor for a row shared by two months.
+                const target = new Date(base.getFullYear(), base.getMonth(), base.getDate() - base.getDay() + value * 7);
+                const monthStart = new Date(base.getFullYear(), base.getMonth(), 1);
+                const weekEnd = new Date(target.getFullYear(), target.getMonth(), target.getDate() + 6);
+                if (target < monthStart && weekEnd >= monthStart) return monthStart;
+                return target;
             }
         }
     };

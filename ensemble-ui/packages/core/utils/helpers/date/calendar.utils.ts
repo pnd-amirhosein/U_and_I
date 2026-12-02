@@ -93,21 +93,14 @@ export function getWeekOfMonth(date: Date) {
 
 export function getCurrentWeekIndex(date: Date, correctGridInput?: Date[]): number {
 
-    let correctGrid;
+    if (!correctGridInput) return getWeekOfMonth(date) - 1;
 
-    if (correctGridInput)
-        correctGrid = correctGridInput
-    else {
-
-        const grid = getCalendarDays(date.getFullYear(), date.getMonth());
-        correctGrid = removeExtraWeek(grid, date.getMonth());
-    }
-
-    const weekAnchor = correctGrid.filter((_, index) => index % 7 === 0);
-
-    const index = weekAnchor.findIndex((_, index) => date <= weekAnchor[index + 1])
-
-    return index;
+    // Compare local calendar days, not instants: midnight and later times on
+    // a Sunday belong to the same (new) row, including the final grid row.
+    const index = correctGridInput.findIndex(day =>
+        day.getFullYear() === date.getFullYear() &&
+        day.getMonth() === date.getMonth() && day.getDate() === date.getDate());
+    return index < 0 ? -1 : Math.floor(index / 7);
 }
 
 export function getRelativeDate(start: Date | string, end?: Date | string | null): string {

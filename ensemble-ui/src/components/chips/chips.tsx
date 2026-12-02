@@ -1,3 +1,4 @@
+import { withoutId } from 'packages/core/utils/helpers/accessibility';
 import { focusNativeControl, nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import { Method, Watch, Component, h, State, Element, Listen, Prop, EventEmitter, Event } from '@stencil/core';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
@@ -431,7 +432,7 @@ export class EUIChips {
                     onInput={e => this.onInput(e)}
                     onBlur={() => this.handleBlur()}
                     showClear={false}
-                    {...attrs} {...withoutInteractionFlags(this.nativeAttrs)} {...internalValueChangeListener}
+                    {...withoutId(attrs)} {...withoutId(withoutInteractionFlags(this.nativeAttrs))} nativeAttrs={{ id: this.nativeAttrs?.id }} {...internalValueChangeListener}
                     {...{ disabled: this.interactionDisabled, readonly: this.interactionReadonly, loading: this.loading || this.fetching }}
                 >
                     {!this.typingMode && this.selectedChips.length > 0 && (

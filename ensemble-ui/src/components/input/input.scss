@@ -202,3 +202,9 @@
 @media (prefers-reduced-motion: reduce) {
     :where(eui-input) > .input-wrapper .input .icon-bar > eui-icon.eui-text-loading { animation: none; }
 }
+
+:where(eui-input) > .input-wrapper .icon-bar eui-icon[role="button"]:focus-visible {
+    outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
+    outline-offset: -2px;
+    border-radius: var(--radius-sm);
+}

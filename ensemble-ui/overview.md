@@ -155,3 +155,12 @@ See [CSS compatibility and Phase 5 completion](docs/CSS-COMPATIBILITY.md). `npm 
 ## Accessibility and forms audit (EUI-6.01)
 
 Run `npm run audit:accessibility -- --summary` for source evidence counts, or `node scripts/audit-accessibility.mjs` for the line-level JSON inventory. See [the accessibility and forms audit](docs/ACCESSIBILITY-FORMS-AUDIT.md) for all 39 registrations, prioritized findings, representative browser reproductions and the approved Phase 6 sequence. This is informational, not an accessibility score or WCAG conformance gate. Prefer native semantics, preserve existing value ownership and avoid duplicate form entries. No runtime or style changes in v0.0.45.
+
+## Accessible names and semantic ownership (EUI-6.02)
+
+See [accessible semantics](docs/ACCESSIBLE-SEMANTICS.md). Text fields and composed selectors retain host IDs, use stable distinct native IDs, bridge external labels and describe visible validation. Existing text icon actions have named keyboard activation. Checkbox owns its name/state at the shadow focus target; Progressbar and Knob expose passive ranges. Native form association and broader focus/keyboard work remain planned; no new dependencies or public API changes.
+
+
+## UI and Calendar regression hotfix (v0.0.47)
+
+Vertical Stepper grows with its contents; horizontal Stepper and Paginator scroll only when constrained, using existing thin scheme-aware scrollbar mixins. Paginator artwork stays within its items. Textarea retains outer-field resizing and themes both native scrollports. Datepicker day/month/year hover uses the existing toolbar semantic role without changing selected borders. Side Nav measures its slotted group widths independently of the collapsed rail, caps the animated width at the viewport and respects reduced motion. Calendar week indices use local calendar days and arrows navigate consecutive Sunday-to-Saturday rows across month/year boundaries. All public API and design-token registrations remain unchanged. This is a dedicated hotfix before EUI-6.03 (v0.0.48).

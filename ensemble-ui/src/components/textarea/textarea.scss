@@ -1,4 +1,5 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
+@use "../../../packages/core/theme/popup" as popup;
 @use "../../../packages/core/theme/text-control" as textControl;
 
 :where(eui-textarea) {
@@ -20,6 +21,7 @@
         // Resize the entire bordered field, not just the native text column.
         resize: vertical;
         overflow: auto;
+        @include popup.scrollbar;
         min-height: calc(2 * var(--space-xl) + 1em + 2px);
         justify-content: flex-start;
         gap: var(--space-sm);
@@ -46,6 +48,7 @@
             transition: none;
             min-height: calc(2 * var(--space-xl) + 1em);
             resize: none;
+            @include popup.scrollbar;
 
 
             &:focus-visible {
@@ -154,6 +157,10 @@
 
     @include scheme.dark {
         .textarea {
+            @include popup.dark-scrollbar;
+
+            textarea { @include popup.dark-scrollbar; }
+
             background-color: var(--eui-surface, var(--color-neutral-900));
             color: var(--eui-textarea-text, var(--eui-text-secondary, var(--color-neutral-100)));
 
@@ -186,4 +193,10 @@
 @keyframes eui-textarea-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
     :where(eui-textarea) > .textarea-wrapper .textarea .icon-bar > eui-icon.eui-text-loading { animation: none; }
+}
+
+:where(eui-textarea) > .textarea-wrapper .icon-bar eui-icon[role="button"]:focus-visible {
+    outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
+    outline-offset: -2px;
+    border-radius: var(--radius-sm);
 }

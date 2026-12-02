@@ -1,4 +1,5 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
+@use "../../../packages/core/theme/popup" as popup;
 
 eui-side-nav {
     --snv-rail-width: auto;
@@ -14,11 +15,14 @@ eui-side-nav {
         flex-direction: column;
         overflow: hidden;
         --snv-available-width: 100vw;
+        --snv-expanded-width: 100%;
         position: absolute;
         top: 0;
         inset-inline-start: 0;
         height: 100%;
         width: 100%;
+        transition: width var(--transition-normal);
+        @include popup.scrollbar;
         z-index: 5;
         padding: var(--space-2xl);
         box-sizing: border-box;
@@ -87,6 +91,7 @@ eui-side-nav {
                 .text {
                     white-space: nowrap;
                     opacity: 0;
+                    transition: opacity var(--transition-fast);
                     font-size: var(--font-form-fontSize);
                     font-weight: var(--font-form-fontWeight);
                     font-family: inherit;
@@ -96,7 +101,7 @@ eui-side-nav {
 
         &:hover,
         &:focus-within {
-            width: max-content;
+            width: min(var(--snv-expanded-width, 100%), var(--snv-available-width));
             min-width: min(100%, var(--snv-available-width));
             max-width: var(--snv-available-width);
             overflow-y: auto;
@@ -119,9 +124,15 @@ eui-side-nav {
         }
 
         @include scheme.dark {
+            @include popup.dark-scrollbar;
             border-color: var(--eui-side-nav-border, var(--eui-border-subtle, var(--color-neutral-600))) !important;
             background-color: var(--eui-side-nav-background, var(--eui-surface, var(--color-neutral-900)));
             color: var(--eui-side-nav-text, var(--eui-text, var(--color-neutral-50)));
         }
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    eui-side-nav .snv,
+    eui-side-nav .snv .item .text { transition: none; }
 }

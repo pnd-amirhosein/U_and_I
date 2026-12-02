@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.0.47
+
+### EUI-6.02 follow-up · UI and Calendar hotfix
+
+- Keep vertical Stepper in normal page flow, theme genuine horizontal overflow, and fit Paginator to its intrinsic content while keeping active-page frames inside their items.
+- Reuse the thin scheme-aware scrollbar treatment on the native Textarea and its resizable field, navigation scrollports and Side Nav. Preserve the outer resize grip and action reservation.
+- Apply the existing Datepicker toolbar hover role to day, month and year cells, including adjacent cells, without altering selected borders.
+- Restore Side Nav opening/closing width transitions with measured intrinsic targets, label fades and reduced-motion support. Correct Calendar week row lookup and navigate distinct seven-day rows across month/year boundaries.
+- Add seven regression groups. No API, registered token, dependency, generated output or CSS baseline changes. EUI-6.03 is deferred to v0.0.48 pending hotfix approval.
+
+## 0.0.46
+
+### EUI-6.02 · Accessible names and ARIA semantics
+
+- Preserve host IDs and assign distinct native text field IDs; bridge host labels across direct and composed Input fields, render placeholders and link visible validation descriptions.
+- Name and keyboard-enable existing text icon actions, retain geometry, prevent duplicate Icon wrapper roles/focus, route Checkbox semantics to its actual focusable role and expose bounded passive range semantics for Progressbar/Knob.
+- Add 12 regression groups; preserve public APIs, tokens, value contracts and dependencies. See `docs/ACCESSIBLE-SEMANTICS.md` for migration details and form/focus limitations.
+
 ## 0.0.45
 
 ### EUI-6.01 · Accessibility and forms audit

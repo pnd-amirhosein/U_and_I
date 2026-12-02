@@ -28,16 +28,17 @@ const value = (r, prop) => r.nodes.filter(n => n.type === 'decl' && n.prop === p
 function railFixture() {
     const nav = component('side-nav', 'EUISidenav');
     const cap = new Map();
-    const panel = { style: { setProperty: (k, v) => cap.set(k, v) }, getBoundingClientRect: () => ({ left: 80, right: 140 }) };
+    const panel = { children: [], style: { setProperty: (k, v) => cap.set(k, v), removeProperty: k => cap.delete(k) }, getBoundingClientRect: () => ({ left: 80, right: 140 }) };
     const items = [];
-    const document = { documentElement: { clientWidth: 320 }, defaultView: { getComputedStyle: item => item.padding } };
+    const document = { documentElement: { clientWidth: 320 }, defaultView: { getComputedStyle: item => item.padding ?? { paddingLeft: '12px', paddingRight: '12px', borderLeftWidth: '0px', borderRightWidth: '1px' } } };
+    panel.ownerDocument = document;
     const rail = new Map();
     const host = Object.assign(nav.hostEl, { ownerDocument: document, style: { getPropertyValue: k => rail.get(k) ?? '', setProperty: (k, v) => rail.set(k, v), removeProperty: k => rail.delete(k) }, querySelectorAll: () => items, querySelector: () => panel });
     const item = (width, left, right, owner = host) => ({
         closest: () => owner, padding: { paddingLeft: `${left}px`, paddingRight: `${right}px` },
         querySelector: () => width === null ? null : { getBoundingClientRect: () => ({ width }) },
     });
-    return { nav, host, cap, rail, items, item, document };
+    return { nav, host, cap, rail, items, item, document, panel };
 }
 
 test('Side Nav handles empty rails and reserves the widest owned icon and its actual item padding', () => {
@@ -69,7 +70,7 @@ test('Side Nav viewport cap follows the physical anchor in both directions and r
     assert.equal(f.cap.get('--snv-available-width'), '140px');
     const css = source('side-nav');
     const expanded = rule(css, '&:hover,\n        &:focus-within', '.snv');
-    assert.equal(value(expanded, 'width'), 'max-content');
+    assert.equal(value(expanded, 'width'), 'min(var(--snv-expanded-width, 100%), var(--snv-available-width))');
     assert.equal(value(expanded, 'max-width'), 'var(--snv-available-width)');
     assert.equal(value(expanded, 'overflow-y'), 'auto');
     assert.equal(value(rule(css, '.item .text'), 'overflow-wrap'), 'anywhere');

@@ -1,3 +1,4 @@
+import { FieldLabelBridge, withoutId } from 'packages/core/utils/helpers/accessibility';
 import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ValueMode } from 'packages/core/utils/helpers/types';
 import type { ComponentSize, CheckboxValue } from 'packages/core/utils/helpers/types';
@@ -81,8 +82,28 @@ export class EUICheckbox {
         );
     };
 
+    private labelBridge = new FieldLabelBridge();
+    private labelEl?: HTMLLabelElement;
+
     connectedCallback() {
         this.syncColorScheme();
+        this.syncLabel();
+    }
+
+    componentDidRender() {
+        this.syncLabel();
+    }
+
+    disconnectedCallback() {
+        this.labelBridge.clear();
+    }
+
+    private syncLabel() {
+        this.labelBridge.sync(this.hostEl, this.labelEl, () => {
+            if (this.interactionDisabled) return;
+            this.labelEl?.focus();
+            this.toggle();
+        }, true);
     }
 
     // Shadow CSS cannot select the document root. Mirror explicit modes only;
@@ -106,6 +127,10 @@ export class EUICheckbox {
         // Grab all native attributes except props we handle
         const attrs = getNativeAttributes(this.hostEl.attributes, ['disabled', 'readonly', 'mutable', 'states', 'size', 'mode', 'valueMode', 'defaultValue', 'data-eui-checkbox-scheme']);
 
+        const merged = withoutId({ ...attrs, ...withoutInteractionFlags(this.nativeAttrs) });
+        const semantics = Object.fromEntries(Object.entries(merged).filter(([key]) => key.startsWith('aria-') || key === 'title' || key === 'tabindex'));
+        const native = Object.fromEntries(Object.entries(merged).filter(([key]) => !key.startsWith('aria-') && !['role', 'tabindex', 'title'].includes(key)));
+
         // Map our value to proper aria-checked
         const ariaChecked =
             this.value === 'true' ? 'true' :
@@ -115,8 +140,10 @@ export class EUICheckbox {
         return (
             <Host>
                 <label
+                    ref={el => { this.labelEl = el; }}
+                    {...semantics}
                     style={parseStyleString(this.styleValue)}
-                    tabindex={this.interactionDisabled ? -1 : 0}
+                    tabindex={this.interactionDisabled ? -1 : (semantics.tabindex as number | string | undefined) ?? 0}
                     aria-disabled={this.interactionDisabled ? "true" : undefined}
                     aria-readonly={this.interactionReadonly ? "true" : undefined}
                     class={{
@@ -126,7 +153,7 @@ export class EUICheckbox {
                         [`chk--${this.mode}`]: true,
                     }}
                     role="checkbox"
-                    aria-checked={this.value === 'true' ? 'true' : this.value === 'false' ? 'false' : 'mixed'}
+                    aria-checked={ariaChecked}
                     onKeyDown={(e) => {
                         if (e.key === ' ' || e.key === 'Enter') {
                             e.preventDefault();   // prevent page scrolling on space
@@ -137,9 +164,10 @@ export class EUICheckbox {
                     <input
                         type="checkbox"
                         checked={this.value === 'true'}
-                        {...attrs} {...withoutInteractionFlags(this.nativeAttrs)}
+                        {...native}
+                        tabindex={-1}
+                        aria-hidden="true"
                         disabled={this.interactionDisabled}
-                        aria-checked={ariaChecked}
                         onClick={event => {
                             if (this.interactionLocked) {
                                 event.preventDefault();
@@ -155,7 +183,7 @@ export class EUICheckbox {
                         }}
                     />
                     <span class="checkbox-custom">
-                        {this.currentIcon && <eui-icon name={this.currentIcon} type="solid" />}
+                        {this.currentIcon && <eui-icon name={this.currentIcon} type="solid" aria-hidden="true" />}
                     </span>
                     <slot></slot>
                 </label>

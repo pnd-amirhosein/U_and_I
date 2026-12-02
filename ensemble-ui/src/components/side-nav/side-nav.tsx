@@ -71,7 +71,39 @@ export class EUISidenav {
         const available = this.direction === 'rtl' ? rect.right : viewport - rect.left;
         // Use the physical anchor, not the current expanded width.
         nav.style.setProperty('--snv-available-width', `${Math.max(0, Math.min(viewport, available))}px`);
+        this.measureExpandedWidth(nav);
     };
+
+    private measureExpandedWidth(nav: HTMLElement) {
+        const view = nav.ownerDocument.defaultView;
+        if (!view) return;
+        let contentWidth = 0;
+        // Measure the actual slotted groups at their intrinsic width without
+        // resizing the animated panel itself. Restore consumer inline styles.
+        for (const group of Array.from(nav.children) as HTMLElement[]) {
+            if (!group.matches('.snv--top, .snv--middle, .snv--bottom')) continue;
+            const properties = ['width', 'max-width'];
+            const previous = properties.map(property => [property, group.style.getPropertyValue(property), group.style.getPropertyPriority(property)] as const);
+            try {
+                group.style.setProperty('width', 'max-content');
+                group.style.setProperty('max-width', 'none');
+                contentWidth = Math.max(contentWidth, group.getBoundingClientRect().width);
+            } finally {
+                for (const [property, value, priority] of previous) {
+                    if (value) group.style.setProperty(property, value, priority);
+                    else group.style.removeProperty(property);
+                }
+            }
+        }
+        const style = view.getComputedStyle(nav);
+        const edges = [style.paddingLeft, style.paddingRight, style.borderLeftWidth, style.borderRightWidth]
+            .reduce((sum, value) => sum + (parseFloat(value) || 0), 0);
+        if (contentWidth > 0) {
+            nav.style.setProperty('--snv-expanded-width', `${Math.ceil(contentWidth + edges)}px`);
+        } else {
+            nav.style.removeProperty('--snv-expanded-width');
+        }
+    }
 
     render() {
 

@@ -1,4 +1,5 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
+@use "../../../packages/core/theme/popup" as popup;
 
 // Explicit role paths keep the state cascade visible without seven levels of Sass nesting.
 eui-stepper {
@@ -11,6 +12,12 @@ eui-stepper .stp {
     width: 100%;
     min-width: 0;
     overflow-x: auto;
+    overflow-y: hidden;
+    @include popup.scrollbar;
+
+    @include scheme.dark {
+        @include popup.dark-scrollbar;
+    }
 }
 
 eui-stepper .stp .stp--horizontal {
@@ -135,6 +142,7 @@ eui-stepper .stp.stp--vertical {
     flex-direction: column;
     width: fit-content;
     max-width: 100%;
+    overflow: visible;
 
     .step {
         flex-direction: row;
@@ -142,6 +150,8 @@ eui-stepper .stp.stp--vertical {
         max-width: 100%;
         gap: var(--space-3xl);
     }
+
+    .step:last-child .top { height: 100%; }
 }
 
 eui-stepper .stp.stp--vertical .step .top {

@@ -1,3 +1,4 @@
+import { accessibleId, accessibilityLabel, FieldLabelBridge, iconAction, nativeFieldAttributes } from 'packages/core/utils/helpers/accessibility';
 import { focusNativeControl, nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ValueMode } from 'packages/core/utils/helpers/types';
 import { Method, Component, Prop, h, Host, Element, State, Watch, EventEmitter, Event } from '@stencil/core';
@@ -73,6 +74,26 @@ export class EUITextarea {
   @Event() keyPress?: EventEmitter<any>;
 
   private inputEl!: HTMLTextAreaElement;
+  private labelBridge = new FieldLabelBridge();
+
+  connectedCallback() {
+    this.syncLabel();
+  }
+
+  componentDidRender() {
+    this.syncLabel();
+  }
+
+  disconnectedCallback() {
+    this.labelBridge.clear();
+  }
+
+  private syncLabel() {
+    this.labelBridge.sync(this.hostEl, this.inputEl, () => {
+      if (!this.interactionDisabled) focusNativeControl(this.hostEl, this.inputEl);
+    });
+  }
+
   @State() validationResult: ValidationResult = { valid: true };
   @State() validationBlurred: boolean = false;
   private committingText = false;
@@ -121,6 +142,17 @@ export class EUITextarea {
     }
     this.updateValidation();
   }
+
+  private clearAction = () => {
+    const focused = (this.hostEl.getRootNode?.() as Document | ShadowRoot | undefined)?.activeElement;
+    const restore = focused?.classList.contains('clear-button') && this.hostEl.contains(focused);
+    this.resetInput();
+    if (restore && !this.interactionDisabled) focusNativeControl(this.hostEl, this.inputEl);
+  };
+
+  private togglePassword = () => {
+    if (!this.interactionDisabled) this.passwordVisible = !this.passwordVisible;
+  };
 
   private onBlur = (e: FocusEvent) => {
     if (!this.interactionDisabled) {
@@ -216,6 +248,9 @@ export class EUITextarea {
       'keyPress',
     ]);
 
+    const description = alert && alert.message !== '' ? accessibleId(this.hostEl, 'message') : undefined;
+    const fieldAttrs = nativeFieldAttributes(this.hostEl, attrs, withoutInteractionFlags(this.nativeAttrs), description);
+
     return (
       <Host >
         <div class={classNames("textarea-wrapper", this.hostEl.getAttribute("class"))}
@@ -228,6 +263,7 @@ export class EUITextarea {
             <textarea
               ref={el => (this.inputEl = el!)}
               value={value}
+              placeholder={this.placeholder}
               onInput={this.onInput}
               onBlur={this.onBlur}
               class={{
@@ -237,7 +273,7 @@ export class EUITextarea {
               onKeyUp={this.keyUp?.emit}
               onKeyDown={this.keyDown?.emit}
               onKeyPress={this.keyPress?.emit}
-              {...attrs} {...withoutInteractionFlags(this.nativeAttrs)}
+              {...fieldAttrs}
               disabled={this.interactionDisabled}
               readOnly={this.interactionReadonly}
               {...(alert?.type === 'danger' ? { "aria-invalid": "true" } : {})}
@@ -250,7 +286,8 @@ export class EUITextarea {
                 <eui-icon
                   key="x-mark"
                   name='x-mark'
-                  onClick={this.resetInput}
+                  onClick={this.clearAction}
+                  {...iconAction(accessibilityLabel(this.hostEl, 'clear'), this.clearAction)}
                   type='solid'
                   class={`clear-button`}
                 ></eui-icon>
@@ -258,23 +295,14 @@ export class EUITextarea {
 
               {/* Password toggle */}
               {!this.interactionDisabled && this.type === "password" && (
-                this.passwordVisible ? (
-                  <eui-icon
-                    key="eye-slash"
-                    name="eye-slash"
-                    type="outline"
-                    class={"eye-slash"}
-                    onClick={() => { if (!this.interactionDisabled) this.passwordVisible = !this.passwordVisible; }}
-                  ></eui-icon>
-                ) : (
-                  <eui-icon
-                    key="eye"
-                    name="eye"
-                    type="outline"
-                    class={"eye"}
-                    onClick={() => { if (!this.interactionDisabled) this.passwordVisible = !this.passwordVisible; }}
-                  ></eui-icon>
-                )
+                <eui-icon
+                  key="password-toggle"
+                  name={this.passwordVisible ? 'eye-slash' : 'eye'}
+                  type="outline"
+                  class={this.passwordVisible ? 'eye-slash' : 'eye'}
+                  onClick={this.togglePassword}
+                  {...iconAction(accessibilityLabel(this.hostEl, this.passwordVisible ? 'hide' : 'show'), this.togglePassword)}
+                ></eui-icon>
               )}
 
               {this.loading && <eui-icon name="third-spinner" type="mini" class="eui-text-loading" aria-hidden="true" />}
@@ -289,6 +317,7 @@ export class EUITextarea {
                     type="mini"
                     class="number-up"
                     onClick={this.increment}
+                    {...iconAction(accessibilityLabel(this.hostEl, 'increment'), this.increment)}
                   ></eui-icon>
                   <eui-icon
                     key="chevron-down"
@@ -296,6 +325,7 @@ export class EUITextarea {
                     type="mini"
                     class="number-down"
                     onClick={this.decrement}
+                    {...iconAction(accessibilityLabel(this.hostEl, 'decrement'), this.decrement)}
                   ></eui-icon>
                 </div>
               )}
@@ -305,14 +335,14 @@ export class EUITextarea {
           {/* Alerts */}
           {alert?.type === 'danger' && alert.message !== '' && (
             <span class="alert danger">
-              <eui-icon name='exclamation-triangle' type='solid'></eui-icon>
-              <p class="alert-text">{alert.message}</p>
+              <eui-icon name='exclamation-triangle' type='solid' aria-hidden="true"></eui-icon>
+              <p class="alert-text" id={description}>{alert.message}</p>
             </span>
           )}
           {alert?.type === 'success' && (
             <span class="alert success">
-              <eui-icon name='check-circle' type='solid'></eui-icon>
-              <p class="alert-text">{alert.message}</p>
+              <eui-icon name='check-circle' type='solid' aria-hidden="true"></eui-icon>
+              <p class="alert-text" id={description}>{alert.message}</p>
             </span>
           )}
         </div>

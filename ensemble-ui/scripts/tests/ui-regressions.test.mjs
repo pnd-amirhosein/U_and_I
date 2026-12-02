@@ -1,0 +1,156 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import postcss from 'postcss';
+import { component, evaluateSource, nodes, root, withClass } from './helpers/component-source.mjs';
+import { expandSharedStyles, withoutComments } from '../audit-tokens.mjs';
+
+const calendar = evaluateSource(join(root, 'packages/core/utils/helpers/date/calendar.utils.ts'), id => { throw new Error(id); });
+const sunday = d => new Date(d.getFullYear(), d.getMonth(), d.getDate() - d.getDay());
+const dateKey = d => [d.getFullYear(), d.getMonth(), d.getDate()].join('-');
+const sheet = name => {
+    const path = join(root, `src/components/${name}/${name}.scss`);
+    return postcss.parse(withoutComments(expandSharedStyles(root, path, readFileSync(path, 'utf8'))));
+};
+function rule(tree, selector, parent) {
+    const found = [];
+    tree.walkRules(r => {
+        if (r.selector.replace(/\s+/g, ' ') === selector.replace(/\s+/g, ' ') && (!parent || r.parent.selector === parent) &&
+            !ancestors(r).some(a => a.type === 'atrule' && a.params === 'scheme.dark')) found.push(r);
+    });
+    assert.equal(found.length, 1, selector);
+    return found[0];
+}
+const ancestors = n => { const result = []; for (let p = n.parent; p; p = p.parent) result.push(p); return result; };
+const value = (r, prop) => r.nodes.filter(n => n.type === 'decl' && n.prop === prop).at(-1)?.value;
+
+test('Week index uses local calendar days, including Sunday midnight and the final row in every month', () => {
+    for (let year = 2023; year <= 2028; year++) for (let month = 0; month < 12; month++) {
+        const grid = calendar.removeExtraWeek(calendar.getCalendarDays(year, month), month);
+        const last = new Date(year, month + 1, 0).getDate();
+        for (let day = 1; day <= last; day++) for (const hour of [0, 12, 23]) {
+            const date = new Date(year, month, day, hour);
+            const expected = Math.floor((new Date(year, month, 1).getDay() + day - 1) / 7);
+            assert.equal(calendar.getCurrentWeekIndex(date), expected, date.toString());
+            assert.equal(calendar.getCurrentWeekIndex(date, grid), expected, date.toString());
+            assert.equal(dateKey(grid[expected * 7]), dateKey(sunday(date)));
+        }
+        assert.equal(calendar.getCurrentWeekIndex(new Date(year - 1, month, 1), grid), -1);
+    }
+});
+
+test('Calendar week arrows advance distinct seven-day rows and reverse across month, year and DST boundaries', () => {
+    const nav = component('calendars/eui-calendar-body/eui-calendar-navigator', 'EUICalendarNavigator');
+    const parent = component('calendars/eui-calendar', 'EUICalendar');
+    nav.calendarViewMode = parent.calendarViewMode = 'week';
+    nav.selectedDate = parent.selectedDate = new Date(2023, 10, 1);
+    nav.componentWillLoad(); parent.componentWillLoad();
+    const events = [];
+    nav.dateChange = { emit: date => { events.push(date); parent.onDateChange({ detail: date }); } };
+    const initial = sunday(nav.currentDate);
+    for (const direction of [1, -1]) for (let i = 0; i < 80; i++) {
+        const expected = sunday(nav.currentDate);
+        expected.setDate(expected.getDate() + 7 * direction);
+        const button = nodes(nav.render(), withClass(direction > 0 ? 'next-button' : 'previous-button'))[0];
+        button.props.onClick();
+        assert.equal(dateKey(sunday(nav.currentDate)), dateKey(expected));
+        assert.equal(nav.getNavigatorInfo(nav.currentDate).value, calendar.getCurrentWeekIndex(nav.currentDate) + 1);
+        const week = nodes(parent.render(), n => n.tag === 'eui-week-view')[0].props;
+        const grid = calendar.removeExtraWeek(calendar.getCalendarDays(week.year, week.month), week.month);
+        assert.equal(dateKey(grid[week.week * 7]), dateKey(expected));
+        assert.equal(grid.slice(week.week * 7, (week.week + 1) * 7).length, 7);
+    }
+    assert.equal(events.length, 160);
+    assert.equal(dateKey(sunday(nav.currentDate)), dateKey(initial));
+});
+
+test('Vertical Stepper does not create a scrollport or extend the last connector; horizontal scrolling stays available', () => {
+    const css = sheet('stepper');
+    const horizontal = rule(css, 'eui-stepper .stp');
+    const vertical = rule(css, 'eui-stepper .stp.stp--vertical');
+    assert.equal(value(horizontal, 'overflow-x'), 'auto');
+    assert.equal(value(horizontal, 'overflow-y'), 'hidden');
+    assert.equal(value(vertical, 'overflow'), 'visible');
+    assert.equal(value(rule(css, '.step:last-child .top', vertical.selector), 'height'), '100%');
+});
+
+test('Paginator fits its intrinsic width and active-page artwork stays within the item bounds', () => {
+    const css = sheet('paginator');
+    const pg = rule(css, ':where(eui-paginator) > .pg');
+    assert.equal(value(pg, 'width'), 'max-content');
+    assert.equal(value(pg, 'max-width'), '100%');
+    assert.equal(value(pg, 'box-sizing'), 'border-box');
+    assert.equal(value(pg, 'overflow-x'), 'auto');
+    assert.equal(value(pg, 'overflow-y'), 'hidden');
+    const frame = rule(css, '&::after', '.item');
+    assert.equal(value(frame, 'inset'), '0');
+    for (const property of ['top', 'inset-inline-end', 'width', 'height']) assert.equal(value(frame, property), undefined);
+});
+
+test('Textarea, navigation scrollports and Side Nav reuse thin scheme-aware native scrollbars', () => {
+    for (const [name, selectors] of [['textarea', ['.textarea', 'textarea']], ['stepper', ['eui-stepper .stp']], ['paginator', [':where(eui-paginator) > .pg']], ['side-nav', ['.snv']]]) {
+        const css = sheet(name);
+        for (const selector of selectors) {
+            const base = [], dark = [];
+            css.walkDecls(/^scrollbar-(?:width|color)$/, d => {
+                // Match the actual receiving rule, rather than a parent that
+                // happens to contain another scrollable child.
+                const chain = ancestors(d);
+                if (chain.find(p => p.type === 'rule')?.selector !== selector) return;
+                (chain.some(a => a.type === 'atrule' && a.params === 'scheme.dark') ? dark : base).push([d.prop, d.value]);
+            });
+            assert.ok(base.some(([p, v]) => p === 'scrollbar-width' && v === 'thin'), `${name} ${selector}`);
+            assert.ok(base.some(([p, v]) => p === 'scrollbar-color' && v === 'var(--color-neutral-400) transparent'), selector);
+            assert.ok(dark.some(([p, v]) => p === 'scrollbar-color' && v === 'var(--color-neutral-300) transparent'), selector);
+        }
+    }
+    const css = sheet('textarea');
+    assert.equal(value(rule(css, '.textarea'), 'resize'), 'vertical');
+    assert.equal(value(rule(css, 'textarea', '.textarea'), 'resize'), 'none');
+});
+
+test('Datepicker day, month and year cells use its existing toolbar semantic hover role in both schemes', () => {
+    const css = sheet('datepicker');
+    const cell = rule(css, '.eui-datepicker-menu .date-container :is(.eui--mntcard, .eui--yrcard, .eui--dcdcard) :is(.days-grid, .months-grid, .decade-grid) :is(.day-cell, .year-cell):hover');
+    assert.equal(value(cell, 'background-color'), 'var(--eui-surface-hover-strong, var(--color-neutral-100))');
+    assert.equal(value(cell.nodes.find(n => n.params === 'scheme.dark'), 'background-color'), 'var(--eui-surface-hover-strong, var(--color-neutral-700))');
+    assert.equal(value(cell, 'color'), undefined);
+    assert.equal(value(cell, 'border'), undefined);
+});
+
+test('Side Nav measures intrinsic group widths, restores inline styles, refreshes the cap and honors reduced motion', () => {
+    const nav = component('side-nav', 'EUISidenav');
+    const style = () => {
+        const values = new Map(), priorities = new Map();
+        return { getPropertyValue: k => values.get(k) ?? '', getPropertyPriority: k => priorities.get(k) ?? '',
+            setProperty: (k, v, p = '') => { values.set(k, v); priorities.set(k, p); }, removeProperty: k => { values.delete(k); priorities.delete(k); } };
+    };
+    const groupStyle = style(); groupStyle.setProperty('width', '50%', 'important'); groupStyle.setProperty('max-width', '100%');
+    let width = 190;
+    const group = { matches: () => true, style: groupStyle, getBoundingClientRect: () => {
+        assert.equal(groupStyle.getPropertyValue('width'), 'max-content');
+        assert.equal(groupStyle.getPropertyValue('max-width'), 'none');
+        return { width };
+    } };
+    const document = { documentElement: { clientWidth: 320 }, defaultView: { getComputedStyle: () => ({ paddingLeft: '12px', paddingRight: '12px', borderLeftWidth: '1px', borderRightWidth: '0px' }) } };
+    const panel = { ownerDocument: document, children: [group], style: style(), getBoundingClientRect: () => ({ left: 70, right: 130 }) };
+    nav.hostEl.ownerDocument = document; nav.hostEl.style = style(); nav.hostEl.querySelector = () => panel;
+    nav.componentDidLoad();
+    assert.equal(panel.style.getPropertyValue('--snv-expanded-width'), '215px');
+    assert.equal(groupStyle.getPropertyValue('width'), '50%');
+    assert.equal(groupStyle.getPropertyPriority('width'), 'important');
+    assert.equal(groupStyle.getPropertyValue('max-width'), '100%');
+    width = 290; nav.onThemeChange();
+    assert.equal(panel.style.getPropertyValue('--snv-expanded-width'), '315px');
+    assert.equal(panel.style.getPropertyValue('--snv-available-width'), '250px');
+    nav.direction = 'rtl'; nav.onRailEnter();
+    assert.equal(panel.style.getPropertyValue('--snv-available-width'), '130px');
+    panel.children = []; nav.onRailFocus();
+    assert.equal(panel.style.getPropertyValue('--snv-expanded-width'), '');
+    const css = sheet('side-nav');
+    assert.equal(value(rule(css, '.snv'), 'transition'), 'width var(--transition-normal)');
+    assert.equal(value(rule(css, '&:hover,\n        &:focus-within', '.snv'), 'width'), 'min(var(--snv-expanded-width, 100%), var(--snv-available-width))');
+    const reduced = css.nodes.find(n => n.params === '(prefers-reduced-motion: reduce)');
+    assert.equal(value(reduced.nodes[0], 'transition'), 'none');
+});

@@ -1,3 +1,4 @@
+import { accessibilityLabel, withoutId } from 'packages/core/utils/helpers/accessibility';
 import { Component, Element, Host, Prop, Watch, h } from "@stencil/core";
 import { normalizeRatio } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
@@ -89,13 +90,24 @@ export class EUIKnob {
 
         const attrs = getNativeAttributes(this.hostEl.attributes, ['value', 'min', 'max', 'isPercent']);
 
+        const validRange = Number.isFinite(this.min) && Number.isFinite(this.max) && this.max > this.min && Number.isFinite(this.max - this.min);
+        const min = validRange ? this.min : 0;
+        const max = validRange ? this.max : 100;
+        const now = min + this.percent * (max - min);
+        const merged = { ...attrs, ...this.nativeAttrs };
+        const semantic = Object.fromEntries(Object.entries(merged).filter(([key]) => key.startsWith('aria-')));
+        const visual = Object.fromEntries(Object.entries(withoutId(merged)).filter(([key]) => !key.startsWith('aria-') && key !== 'role' && key !== 'tabindex'));
+        if (typeof this.nativeAttrs?.id === 'string' && this.nativeAttrs.id !== this.hostEl.id) visual.id = this.nativeAttrs.id;
         return (
-            <Host>
-                <svg viewBox="-4 -4 71 67">
+            <Host {...semantic} role="meter"
+                aria-label={semantic['aria-label'] ?? (semantic['aria-labelledby'] ? undefined : accessibilityLabel(this.hostEl, 'measurement'))}
+                aria-valuemin={min} aria-valuemax={max} aria-valuenow={now}
+                aria-valuetext={semantic['aria-valuetext'] ?? (this.isPercent ? `${now}%` : undefined)}>
+                <svg aria-hidden="true" viewBox="-4 -4 71 67">
                     <path class="track" d={KNOB_PATH} />
                     <path ref={el => this.progressPath = el as SVGPathElement} class="progress" d={KNOB_PATH} />
                 </svg>
-                <span {...attrs} {...this.nativeAttrs} style={parseStyleString(this.styleValue)}
+                <span {...visual} aria-hidden="true" style={parseStyleString(this.styleValue)}
                     class="value">{this.value + (this.isPercent ? "%" : "")}</span>
             </Host>
         );

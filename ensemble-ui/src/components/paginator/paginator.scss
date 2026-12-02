@@ -1,4 +1,5 @@
 @use "../../../packages/core/theme/color-scheme" as scheme;
+@use "../../../packages/core/theme/popup" as popup;
 
 :where(eui-paginator) {
     min-width: 0;
@@ -8,7 +9,12 @@
 :where(eui-paginator) > .pg {
     display: flex;
     min-width: 0;
+    width: max-content;
+    max-width: 100%;
+    box-sizing: border-box;
     overflow-x: auto;
+    overflow-y: hidden;
+    @include popup.scrollbar;
     border-radius: var(--eui-paginator-radius, var(--radius-lg));
     gap: var(--space-md);
     border: 1px solid var(--eui-paginator-border, var(--eui-border, var(--color-neutral-200)));
@@ -18,6 +24,7 @@
     }
 
     @include scheme.dark {
+        @include popup.dark-scrollbar;
         border: 1px solid var(--eui-paginator-border, var(--eui-border, var(--color-neutral-500)));
     }
 
@@ -37,16 +44,11 @@
         &::after {
             content: '';
             position: absolute;
-            top: -1px;
-            inset-inline-end: -1px;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             border: 1px solid transparent;
             border-radius: var(--radius-md);
             z-index: 1;
         }
-
-        transform: scalePx(2);
 
         &.active {
             color: var(--eui-paginator-active-color, var(--eui-action-primary, var(--color-primary-300)));

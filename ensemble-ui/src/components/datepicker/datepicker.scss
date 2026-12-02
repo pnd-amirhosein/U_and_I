@@ -122,6 +122,17 @@
     }
 }
 
+// Match the existing toolbar hover treatment on every selectable date cell,
+// including the adjacent-month days. Keep selected borders and text intact.
+.eui-datepicker-menu .date-container :is(.eui--mntcard, .eui--yrcard, .eui--dcdcard) :is(.days-grid, .months-grid, .decade-grid) :is(.day-cell, .year-cell):hover {
+    cursor: pointer;
+    background-color: var(--eui-surface-hover-strong, var(--color-neutral-100));
+
+    @include scheme.dark {
+        background-color: var(--eui-surface-hover-strong, var(--color-neutral-700));
+    }
+}
+
 :where(eui-datepicker) .icon-end {
     display: flex;
 }
