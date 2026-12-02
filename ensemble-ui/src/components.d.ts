@@ -1076,6 +1076,10 @@ export namespace Components {
           * @default "none"
          */
         "holidayEventType": HolidayEventType;
+        /**
+          * @default true
+         */
+        "interactive": boolean;
         "nativeAttrs"?: Record<string, any>;
         "styleValue"?: string;
         /**
@@ -2849,6 +2853,10 @@ declare namespace LocalJSX {
           * @default "none"
          */
         "holidayEventType"?: HolidayEventType;
+        /**
+          * @default true
+         */
+        "interactive"?: boolean;
         "nativeAttrs"?: Record<string, any>;
         "styleValue"?: string;
         /**
@@ -3174,6 +3182,7 @@ declare namespace LocalJSX {
     }
     interface EuiYearAttributes {
         "styleValue": string;
+        "interactive": boolean;
         "year": string;
         "holidayEventType": HolidayEventType;
     }

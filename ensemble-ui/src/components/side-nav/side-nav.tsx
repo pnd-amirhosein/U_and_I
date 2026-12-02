@@ -1,3 +1,4 @@
+import { navigationName } from 'packages/core/utils/helpers/navigationAccessibility';
 import { Component, Prop, h, Host, Element, Listen } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
@@ -115,6 +116,8 @@ export class EUISidenav {
                 <div
                     style={parseStyleString(this.styleValue)}
                     {...attrs} {...this.nativeAttrs}
+                    role={this.nativeAttrs?.role ?? attrs.role ?? "navigation"}
+                    aria-label={this.nativeAttrs?.['aria-label'] ?? attrs['aria-label'] ?? navigationName(this.hostEl, 'Side navigation', 'ناوبری جانبی')}
                     class={{
                         snv: true,
                         [`snv--${this.size}`]: true,

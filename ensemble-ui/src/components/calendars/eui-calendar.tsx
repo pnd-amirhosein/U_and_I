@@ -72,18 +72,18 @@ export class EUICalendar {
                         "eui--calendar": true
                     }}
                 >
-                    <eui-calendar-header onDateChange={this.onDateChange} onViewChange={this.onViewChange} selectedDate={this.currentDate} calendarViewMode={this.currentViewMode} />
+                    <eui-calendar-header interactive={this.interactive} onDateChange={this.onDateChange} onViewChange={this.onViewChange} selectedDate={this.currentDate} calendarViewMode={this.currentViewMode} />
                     {
                         (() => {
                             switch (this.currentViewMode) {
                                 case CalendarViewEnum.year:
-                                    return (<eui-year holidayEventType={this.holidayEventType} year={year} />);
+                                    return (<eui-year {...{ interactive: this.interactive }} holidayEventType={this.holidayEventType} year={year} />);
                                 case CalendarViewEnum.month:
-                                    return (<eui-month-view selectedDate={this.currentDate} calendarEvents={this.calendarEvents} holidayEventType={this.holidayEventType} year={year} month={+month} />);
+                                    return (<eui-month-view interactive={this.interactive} selectedDate={this.currentDate} calendarEvents={this.calendarEvents} holidayEventType={this.holidayEventType} year={year} month={+month} />);
                                 case CalendarViewEnum.week:
-                                    return (<eui-week-view selectedDate={this.currentDate} calendarEvents={this.calendarEvents} holidayEventType={this.holidayEventType} year={year} month={+month} week={week} />)
+                                    return (<eui-week-view interactive={this.interactive} selectedDate={this.currentDate} calendarEvents={this.calendarEvents} holidayEventType={this.holidayEventType} year={year} month={+month} week={week} />)
                                 case CalendarViewEnum.day:
-                                    return (<eui-day-view onDayClick={this.onDateChange} selectedDate={this.currentDate} calendarEvents={this.calendarEvents} holidayEventType={this.holidayEventType} year={year} month={+month} week={week} day={day} />)
+                                    return (<eui-day-view interactive={this.interactive} onDayClick={this.onDateChange} selectedDate={this.currentDate} calendarEvents={this.calendarEvents} holidayEventType={this.holidayEventType} year={year} month={+month} week={week} day={day} />)
                                 default:
                                     break;
                             }

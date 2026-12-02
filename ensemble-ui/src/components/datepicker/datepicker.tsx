@@ -1,4 +1,5 @@
-import { withoutId } from 'packages/core/utils/helpers/accessibility';
+import { navigationAction, navigationName, plainKey } from 'packages/core/utils/helpers/navigationAccessibility';
+import { accessibleId, withoutId } from 'packages/core/utils/helpers/accessibility';
 import { focusNativeControl, nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import { Method, Component, h, State, Element, Listen, Prop, EventEmitter, Event, Watch } from '@stencil/core';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
@@ -62,6 +63,10 @@ export class EUIDatepicker {
 
     private datepickerClicked = false;
     private isOpen = false;
+    @State() private popupExpanded = false;
+    private keyboardOpen = false;
+    private returnTarget?: HTMLElement;
+    private focusView = false;
     private readonly positionScope = new CleanupScope();
     private readonly popupScope = new CleanupScope();
     private popupParent: Node | null = null;
@@ -108,22 +113,51 @@ export class EUIDatepicker {
 
         const popup = this.hostEl.querySelector<HTMLElement>('.eui-datepicker-menu');
         const trigger = this.hostEl.querySelector<HTMLElement>('eui-input input');
-        if (!this.hostEl.isConnected || !popup || !trigger) return;
+        if (!this.hostEl.isConnected || !popup || !trigger) { this.keyboardOpen = false; return; }
 
         this.datepickerEl = popup;
+        this.popupExpanded = true;
+        const focused = popup.ownerDocument?.activeElement as HTMLElement | null;
+        this.returnTarget = focused && this.hostEl.contains?.(focused) ? focused : trigger;
         this.popupParent = popup.parentNode;
         this.popupNextSibling = popup.nextSibling;
         document.body.appendChild(popup);
+        const signal = this.popupScope.reset();
         popup.addEventListener('mousedown', () => {
             this.datepickerClicked = true;
-        }, { signal: this.popupScope.reset() });
+        }, { signal });
+        popup.addEventListener('keydown', this.popupKey, { signal });
+        popup.addEventListener('focusout', event => {
+            const next = event.relatedTarget as Node | null;
+            if (next && !popup.contains(next) && !this.hostEl.contains(next)) this.cleanupDatepicker();
+        }, { signal });
         popup.style.display = 'block';
         this.inputEl = trigger;
 
-        positionInputOverlay(this.positionScope, trigger, popup);
+        const transfer = this.keyboardOpen;
+        this.keyboardOpen = false;
+        positionInputOverlay(this.positionScope, trigger, popup, () => {
+            if (transfer) this.focusPopupDate(popup);
+        });
     }
 
-    private cleanupDatepicker() {
+    private focusPopupDate(popup: HTMLElement) {
+        if (this.datepickerEl !== popup || this.interactionLocked ||
+            popup.ownerDocument.activeElement !== this.returnTarget) return;
+        (popup.querySelector<HTMLElement>('[data-eui-nav-cell][aria-pressed="true"]') ??
+            popup.querySelector<HTMLElement>('[data-eui-nav-cell][tabindex="0"]') ??
+            popup.querySelector<HTMLElement>('.central-value'))?.focus();
+    }
+
+    private cleanupDatepicker(restoreFocus = false) {
+        const popup = this.datepickerEl;
+        const active = popup?.ownerDocument?.activeElement;
+        const restore = restoreFocus && !!active && !!popup?.contains(active);
+        const target = this.returnTarget;
+        this.popupExpanded = false;
+        this.keyboardOpen = false;
+        this.focusView = false;
+        this.returnTarget = undefined;
         this.positionScope.clear();
         this.popupScope.clear();
         this.isOpen = false;
@@ -141,6 +175,49 @@ export class EUIDatepicker {
         this.datepickerEl = null;
         this.popupParent = null;
         this.popupNextSibling = null;
+        if (restore && !this.interactionDisabled) {
+            if (target?.isConnected) target.focus();
+            else void this.setFocus();
+        }
+    }
+
+    private popupKey = (event: KeyboardEvent) => {
+        if (event.key === 'Escape' && plainKey(event)) {
+            event.preventDefault(); event.stopPropagation();
+            this.cleanupDatepicker(true);
+        } else if (event.key === 'Tab' && !event.defaultPrevented) {
+            const stops = Array.from(this.datepickerEl?.querySelectorAll<HTMLElement>('[tabindex="0"]') ?? []);
+            const edge = event.shiftKey ? stops[0] : stops[stops.length - 1];
+            if (!edge || event.target === edge) this.cleanupDatepicker(true);
+        }
+    };
+
+    private keyboardToggle = () => {
+        if (this.interactionLocked) return;
+        if (this.datepickerEl) this.cleanupDatepicker(true);
+        else { this.keyboardOpen = true; this.openCloseDatepicker(); }
+    };
+
+    @Listen('keydown')
+    onFieldKey(event: KeyboardEvent) {
+        if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.key === 'ArrowDown' && event.altKey && !this.interactionLocked) {
+            event.preventDefault();
+            if (!this.datepickerEl) this.keyboardToggle();
+        } else if (event.key === 'Escape' && !event.altKey && this.datepickerEl) {
+            event.preventDefault(); event.stopPropagation(); this.cleanupDatepicker(true);
+        }
+    }
+
+    componentDidRender() {
+        if (!this.focusView || !this.datepickerEl) return;
+        this.focusView = false;
+        this.datepickerEl.querySelector<HTMLElement>('.central-value')?.focus();
+    }
+
+    private prepareViewFocus() {
+        const active = this.datepickerEl?.ownerDocument?.activeElement;
+        this.focusView = !!active && !!this.datepickerEl?.contains(active);
     }
 
     @Watch('disabled')
@@ -158,8 +235,10 @@ export class EUIDatepicker {
         this.inputEl = undefined;
     }
 
-    private handleBlur() {
-        if (this.datepickerClicked) {
+    private handleBlur(event?: FocusEvent | CustomEvent<FocusEvent>) {
+        const next = event && ('relatedTarget' in event ? event.relatedTarget : event.detail?.relatedTarget) as Node | null | undefined;
+        if (next && (this.datepickerEl?.contains(next) || this.hostEl.contains(next))) { this.datepickerClicked = false; return; }
+        if (this.datepickerClicked && !next) {
             this.datepickerClicked = false;
             return;
         }
@@ -206,7 +285,7 @@ export class EUIDatepicker {
             //this.value = this.defaultValue;
         }
 
-        const startingDecade = Math.floor(this.currentDate.getFullYear() / 10) * 10;
+        const startingDecade = Math.floor(this.date.getFullYear() / 10) * 10;
         const endingDecade = startingDecade + 9;
         this.currentDecade = [startingDecade, endingDecade]
         this.currentMonth = this.date.getMonth();
@@ -219,24 +298,23 @@ export class EUIDatepicker {
     changeDay = (e: CustomEvent<Date>) => {
         if (this.interactionLocked) return;
         if (!(e.detail instanceof Date) || !Number.isFinite(e.detail.getTime())) return;
-        const next = this.managedSelection
-            ? new Date(e.detail.getFullYear(), e.detail.getMonth(), e.detail.getDate())
-            : new Date(this.currentYear ?? this.currentDate.getFullYear(),
-                this.currentMonth ?? this.currentDate.getMonth(), e.detail.getDate());
+        const next = new Date(e.detail.getFullYear(), e.detail.getMonth(), e.detail.getDate());
         const changed = this.dateCleared || next.toDateString() !== this.currentDate.toDateString();
         if (!this.controlled) {
             if (this.managedSelection) this.syncSelection(next);
             else {
                 this.currentDate = next;
+                this.currentMonth = next.getMonth();
+                this.currentYear = next.getFullYear();
                 this.dateCleared = false;
             }
         }
         const notification = new Date(next.getTime());
         this.dateChanged?.emit(next);
         if (this.managedSelection) {
-            this.cleanupDatepicker();
+            this.cleanupDatepicker(true);
             this.syncInputDisplay();
-        } else this.openCloseDatepicker();
+        } else this.cleanupDatepicker(true);
         if (changed) this.valueChange?.emit(notification);
     }
     changeMonth = (e: CustomEvent<Date>) => {
@@ -252,14 +330,20 @@ export class EUIDatepicker {
 
     changeViewToDay = () => {
         if (this.interactionLocked) return;
+        this.prepareViewFocus();
         this.currentViewMode = DatepickerViewEnum.day;
     }
     changeViewToMonth = () => {
         if (this.interactionLocked) return;
+        this.prepareViewFocus();
         this.currentViewMode = DatepickerViewEnum.month;
     }
     changeViewToYear = () => {
         if (this.interactionLocked) return;
+        this.prepareViewFocus();
+        const year = this.currentYear ?? this.currentDate.getFullYear();
+        const decade = Math.floor(year / 10) * 10;
+        this.currentDecade = [decade, decade + 9];
         this.currentViewMode = DatepickerViewEnum.year;
     }
 
@@ -274,11 +358,13 @@ export class EUIDatepicker {
 
     nextMonth = () => {
         if (this.interactionLocked) return;
-        this.currentMonth = (this.currentMonth ?? this.currentDate.getMonth()) + 1;
+        const next = new Date(this.currentYear ?? this.currentDate.getFullYear(), (this.currentMonth ?? this.currentDate.getMonth()) + 1, 1);
+        this.currentMonth = next.getMonth(); this.currentYear = next.getFullYear();
     }
     previousMonth = () => {
         if (this.interactionLocked) return;
-        this.currentMonth = (this.currentMonth ?? this.currentDate.getMonth()) - 1;
+        const next = new Date(this.currentYear ?? this.currentDate.getFullYear(), (this.currentMonth ?? this.currentDate.getMonth()) - 1, 1);
+        this.currentMonth = next.getMonth(); this.currentYear = next.getFullYear();
     }
 
     nextYear = () => {
@@ -315,7 +401,7 @@ export class EUIDatepicker {
     @Method()
     async close(): Promise<void> {
         this.suggestions = [];
-        this.cleanupDatepicker();
+        this.cleanupDatepicker(true);
     }
 
     render() {
@@ -333,13 +419,15 @@ export class EUIDatepicker {
             'value', 'defaultSelection', 'valueChange',
         ]);
 
+        const popupId = accessibleId(this.hostEl, 'datepicker');
+        const name = (en: string, fa: string) => navigationName(this.hostEl, en, fa);
         return (
             <div class="eui--datepicker"
                 data-eui-disabled={this.interactionDisabled ? "true" : undefined}
                 data-eui-readonly={this.interactionReadonly ? "true" : undefined}
                 style={parseStyleString(this.styleValue)}
             >
-                <span class="date-context-menu eui-datepicker-menu">{
+                <span class="date-context-menu eui-datepicker-menu" id={popupId} lang={this.hostEl.closest?.('[lang]')?.getAttribute('lang') ?? undefined} role="dialog" aria-label={name('Choose date', 'انتخاب تاریخ')}>{
                     (() => {
 
                         const year = this.currentYear ?? new Date(this.currentDate).getFullYear();
@@ -355,9 +443,9 @@ export class EUIDatepicker {
                                                 name="arrow-left"
                                                 type="mini"
                                                 class="menu-opener"
-                                                onClick={this.previousDecade}
+                                                {...navigationAction(this.previousDecade, name('Previous decade', 'دهه قبل'), this.interactionLocked)} onClick={this.previousDecade}
                                             ></eui-icon>
-                                            <div class="central-value" onClick={this.changeViewToDay}>
+                                            <div class="central-value" aria-live="polite" aria-atomic="true" {...navigationAction(this.changeViewToDay, `${name('Choose day', 'انتخاب روز')}: ${this.currentDecade[0]}–${this.currentDecade[1]}`, this.interactionLocked)} onClick={this.changeViewToDay}>
                                                 <span class="start">{this.currentDecade[0]}</span>
                                                 <span class="start">-</span>
                                                 <span class="start">{this.currentDecade[1]}</span>
@@ -366,7 +454,7 @@ export class EUIDatepicker {
                                                 name="arrow-right"
                                                 type="mini"
                                                 class="menu-opener"
-                                                onClick={this.nextDecade}
+                                                {...navigationAction(this.nextDecade, name('Next decade', 'دهه بعد'), this.interactionLocked)} onClick={this.nextDecade}
                                             ></eui-icon>
                                         </div>
                                         <eui-decade-card showHeader={false} startingYear={this.currentDecade[0]} selectedDate={this.currentDate} onYearClick={this.changeYear} holidayEventType="both" />
@@ -380,19 +468,19 @@ export class EUIDatepicker {
                                                 name="arrow-left"
                                                 type="mini"
                                                 class="menu-opener"
-                                                onClick={this.previousYear}
+                                                {...navigationAction(this.previousYear, name('Previous year', 'سال قبل'), this.interactionLocked)} onClick={this.previousYear}
                                             ></eui-icon>
-                                            <div class="central-value" onClick={this.changeViewToYear}>
+                                            <div class="central-value" aria-live="polite" aria-atomic="true" {...navigationAction(this.changeViewToYear, `${name('Choose year', 'انتخاب سال')}: ${year}`, this.interactionLocked)} onClick={this.changeViewToYear}>
                                                 <span class="year">{year}</span>
                                             </div>
                                             <eui-icon
                                                 name="arrow-right"
                                                 type="mini"
                                                 class="menu-opener"
-                                                onClick={this.nextYear}
+                                                {...navigationAction(this.nextYear, name('Next year', 'سال بعد'), this.interactionLocked)} onClick={this.nextYear}
                                             ></eui-icon>
                                         </div>
-                                        <eui-year-card showHeader={false} selectedDate={this.currentDate} onMonthClick={this.changeMonth} holidayEventType="both" />
+                                        <eui-year-card showHeader={false} selectedDate={new Date(year, month, 1)} onMonthClick={this.changeMonth} holidayEventType="both" />
                                     </div>
                                 )
                             case DatepickerViewEnum.day:
@@ -404,16 +492,16 @@ export class EUIDatepicker {
                                                 name="arrow-left"
                                                 type="mini"
                                                 class="menu-opener"
-                                                onClick={this.previousMonth}
+                                                {...navigationAction(this.previousMonth, name('Previous month', 'ماه قبل'), this.interactionLocked)} onClick={this.previousMonth}
                                             ></eui-icon>
-                                            <div class="central-value" onClick={this.changeViewToMonth}>
+                                            <div class="central-value" aria-live="polite" aria-atomic="true" {...navigationAction(this.changeViewToMonth, `${name('Choose month', 'انتخاب ماه')}: ${monthNumberToText(month, 'short')} ${year}`, this.interactionLocked)} onClick={this.changeViewToMonth}>
                                                 <span class="year">{year}, {monthNumberToText(month, "short")}</span>
                                             </div>
                                             <eui-icon
                                                 name="arrow-right"
                                                 type="mini"
                                                 class="menu-opener"
-                                                onClick={this.nextMonth}
+                                                {...navigationAction(this.nextMonth, name('Next month', 'ماه بعد'), this.interactionLocked)} onClick={this.nextMonth}
                                             ></eui-icon>
 
                                         </div>
@@ -430,9 +518,9 @@ export class EUIDatepicker {
                     value={this.dateCleared ? '' : this.currentDate.toDateString()}
                     placeholder={this.placeholder}
                     onInput={() => { if (this.managedSelection) this.syncInputDisplay(); }}
-                    onBlur={() => this.handleBlur()}
+                    onBlur={(event) => this.handleBlur(event)}
                     noClearButton={this.noClearButton}
-                    {...withoutId(attrs)} {...withoutId(withoutInteractionFlags(this.nativeAttrs))} nativeAttrs={{ id: this.nativeAttrs?.id }} {...internalValueChangeListener}
+                    {...withoutId(attrs)} {...withoutId(withoutInteractionFlags(this.nativeAttrs))} nativeAttrs={{ id: this.nativeAttrs?.id, 'aria-keyshortcuts': 'Alt+ArrowDown' }} {...internalValueChangeListener}
                     {...{ disabled: this.interactionDisabled, readonly: this.interactionReadonly, loading: this.loading }}
                 >
                     <span class="icon-end" slot="icon-end">
@@ -441,6 +529,8 @@ export class EUIDatepicker {
                             type="mini"
                             class="menu-opener"
                             onMouseDown={e => e.preventDefault()}
+                            {...navigationAction(this.keyboardToggle, name('Open calendar', 'باز کردن تقویم'), this.interactionLocked)}
+                            aria-haspopup="dialog" aria-expanded={String(this.popupExpanded)} aria-controls={this.popupExpanded ? popupId : undefined}
                             onClick={() => this.openCloseDatepicker()}
                         ></eui-icon>
                     </span>

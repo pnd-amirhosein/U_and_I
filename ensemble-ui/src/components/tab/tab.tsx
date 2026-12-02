@@ -1,3 +1,4 @@
+import { NavigationCells, navigationName } from 'packages/core/utils/helpers/navigationAccessibility';
 import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ValueMode } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element, State, Event, EventEmitter, Watch } from '@stencil/core';
@@ -42,6 +43,7 @@ export class EUITab {
     /** Initial value for self-managed controls. */
     @Prop() defaultValue?: number;
     private controlled = false;
+    private navigation = new NavigationCells();
 
     @State() currentTab: number = 0;
 
@@ -76,11 +78,14 @@ export class EUITab {
 
         const attrs = getNativeAttributes(this.hostEl.attributes, ['disabled', 'readonly', 'disabled', 'collapse', 'data', 'selectedTab', 'value', 'valueMode', 'defaultValue', 'valueChange']);
 
+        this.navigation.start(`${this.currentTab}:${this.data?.length}`, this.currentTab, this.data?.length ?? 0);
         return (
             <Host>
                 <div
                     style={parseStyleString(this.styleValue)}
                     {...attrs} {...withoutInteractionFlags(this.nativeAttrs)}
+                    role="tablist" aria-orientation="horizontal"
+                    aria-label={this.nativeAttrs?.['aria-label'] ?? attrs['aria-label'] ?? navigationName(this.hostEl, 'Tabs', 'زبانه‌ها')}
                     data-eui-disabled={this.interactionDisabled ? "true" : undefined}
                     data-eui-readonly={this.interactionReadonly ? "true" : undefined}
                     class={{
@@ -94,9 +99,14 @@ export class EUITab {
                         const selected = i == this.currentTab;
                         const title = item.title ?? item.Title;
                         const icon = item.icon ?? item.Icon;
+                        const label = [title || icon || `${i + 1}`, item.badgeCounter].filter(Boolean).join(', ');
 
                         return (
-                            <div class={classNames("tab-item", selected && "selected-tab")} onClick={() => { this.changeSelected(i) }}>
+                            <div class={classNames("tab-item", selected && "selected-tab")}
+                                {...this.navigation.attributes(i, 1, () => this.changeSelected(i), label, !this.interactionDisabled, 'tab')}
+                                role="tab" aria-label={label} aria-selected={String(selected)} aria-disabled={this.interactionLocked ? 'true' : undefined}
+                                {...(this.interactionDisabled ? { tabindex: -1 } : {})}
+                                onClick={() => { this.changeSelected(i) }}>
                                 {icon && (<div class="icon"><eui-icon name={icon} type="outline" class="hydrated" /></div>)}
                                 {title && <div class="title">{title}</div>}
                                 {item.badgeCounter && (<div class="badge"><eui-badge type="number" color={selected ? "success" : "pending"}>{item.badgeCounter}</eui-badge></div>)}

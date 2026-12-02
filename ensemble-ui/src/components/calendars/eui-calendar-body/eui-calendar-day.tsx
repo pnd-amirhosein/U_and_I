@@ -1,3 +1,4 @@
+import { navigationAction, navigationDate } from 'packages/core/utils/helpers/navigationAccessibility';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { observeCalendarGeometry } from 'packages/core/utils/helpers/date/calendarGeometry';
 import { Component, EventEmitter, Prop, h, Event, Element, State, Watch } from '@stencil/core';
@@ -81,6 +82,7 @@ export class EUIDayView {
 
     changeDay = (e: CustomEvent<Date>) => {
         e.stopPropagation?.();
+        if (!this.interactive) return;
         this.cardDate = new Date(e.detail);
         this.dayClick?.emit(new Date(this.cardDate));
     }
@@ -138,7 +140,8 @@ export class EUIDayView {
                                         'day-cell': true,
                                     }}
                                     title={dayHolidays.map(h => h.name).join(' • ')}
-                                    onClick={() => this.dayClick?.emit(new Date(date))}
+                                    {...(this.interactive ? navigationAction(() => this.dayClick?.emit(new Date(date)), [navigationDate(this.hostEl, date), ...todayEvents.map(event => `${event.title}, ${formatHour12(event.startDate)} - ${formatHour12(event.dueDate)}`)].join(', ')) : { role: 'group', 'aria-label': navigationDate(this.hostEl, date) })}
+                                    onClick={() => { if (this.interactive) this.dayClick?.emit(new Date(date)); }}
                                 >
                                     <div class="day-box">
                                         <span class="event-box">
@@ -175,7 +178,7 @@ export class EUIDayView {
                     }
                 </div>
                 <span class="month-card-container">
-                    <eui-month-card month={date.getMonth()} year={date.getFullYear()} selectedDate={date} {...{ selectionControlled: true }} onDayClick={this.changeDay} holidayEventType={this.holidayEventType} />
+                    <eui-month-card interactive={this.interactive} month={date.getMonth()} year={date.getFullYear()} selectedDate={date} {...{ selectionControlled: true }} onDayClick={this.changeDay} holidayEventType={this.holidayEventType} />
                 </span>
             </div >
         );

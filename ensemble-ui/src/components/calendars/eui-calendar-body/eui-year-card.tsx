@@ -1,4 +1,5 @@
-import { Component, EventEmitter, Prop, h, Event, Element, State } from '@stencil/core';
+import { NavigationCells, navigationName } from 'packages/core/utils/helpers/navigationAccessibility';
+import { Watch, Component, EventEmitter, Prop, h, Event, Element, State } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { monthNumberToText, monthTextToNumber } from 'packages/core/utils/helpers/date/calendar.utils';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
@@ -12,6 +13,7 @@ import { Holiday } from 'packages/core/utils/helpers/types';
 })
 export class EUIYearCard {
     @Element() hostEl!: HTMLElement;
+    private navigation = new NavigationCells();
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
@@ -28,9 +30,15 @@ export class EUIYearCard {
         this.currentDate = this.selectedDate ?? new Date();
     }
 
+    @Watch('selectedDate')
+    protected syncSelectedDate() {
+        if (this.selectedDate && Number.isFinite(+this.selectedDate)) this.currentDate = new Date(this.selectedDate);
+    }
+
     onClickEvent = (month: number) => {
 
-        this.currentDate = new Date(this.currentDate.getFullYear(), month, this.currentDate.getDate());
+        if (!this.interactive) return;
+        this.currentDate = new Date(this.currentDate.getFullYear(), month, Math.min(this.currentDate.getDate(), new Date(this.currentDate.getFullYear(), month + 1, 0).getDate()));
         this.monthClick?.emit(this.currentDate);
     }
 
@@ -38,6 +46,7 @@ export class EUIYearCard {
 
         const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] as const;
 
+        this.navigation.start(`${this.currentDate.getFullYear()}:${this.currentDate.getMonth()}`, this.currentDate.getMonth(), 12);
         const attrs = getNativeAttributes(this.hostEl.attributes, [
             'selectedDate',
             'interactive',
@@ -54,7 +63,7 @@ export class EUIYearCard {
                 style={parseStyleString(this.styleValue)}
                 {...attrs} {...this.nativeAttrs} class="eui--yrcard">
 
-                <div class="months-grid">
+                <div class="months-grid" role="group" aria-label={navigationName(this.hostEl, 'Months', 'ماه‌ها')}>
                     {months.map((month, i) => {
                         const isCurrentMonth = monthNumberToText(this.currentDate.getMonth()) === month;
                         const isWeekend = (i + 1) % 7 === 0;
@@ -71,6 +80,8 @@ export class EUIYearCard {
                                     'is-holiday': dayHolidays.some(x => x.isHoliday) ?? false,
                                 }}
                                 title={dayHolidays.map(h => h.name).join(' • ')}
+                                {...this.navigation.attributes(i, 3, () => this.onClickEvent(i), new Intl.DateTimeFormat(navigationName(this.hostEl, 'en', 'fa'), { calendar: 'gregory', month: 'long', year: 'numeric' }).format(new Date(this.currentDate.getFullYear(), i, 1)), this.interactive)}
+                                aria-pressed={this.interactive ? String(isCurrentMonth) : undefined}
                                 onClick={() => this.onClickEvent(monthTextToNumber(month))}
                             >
                                 {month}

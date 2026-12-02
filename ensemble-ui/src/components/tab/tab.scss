@@ -109,3 +109,9 @@
 }
 
 eui-tab .tb[data-eui-readonly="true"] .tab-item { cursor: default; }
+
+
+:where(eui-tab) .tab-item:focus-visible {
+    outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
+    outline-offset: -2px;
+}

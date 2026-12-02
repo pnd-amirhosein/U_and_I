@@ -1,4 +1,5 @@
-import { Component, EventEmitter, Prop, h, Event, Element, State } from '@stencil/core';
+import { NavigationCells, navigationName } from 'packages/core/utils/helpers/navigationAccessibility';
+import { Watch, Component, EventEmitter, Prop, h, Event, Element, State } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { HolidayEventType } from 'packages/core/utils/helpers/types';
@@ -10,6 +11,7 @@ import { HolidayEventType } from 'packages/core/utils/helpers/types';
 })
 export class EUIDecadeCard {
     @Element() hostEl!: HTMLElement;
+    private navigation = new NavigationCells();
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
@@ -27,8 +29,14 @@ export class EUIDecadeCard {
         this.currentDate = this.selectedDate ?? new Date();
     }
 
+    @Watch('selectedDate')
+    protected syncSelectedDate() {
+        if (this.selectedDate && Number.isFinite(+this.selectedDate)) this.currentDate = new Date(this.selectedDate);
+    }
+
     onClickEvent = (year: number) => {
-        this.currentDate = new Date(year, this.currentDate.getMonth(), this.currentDate.getDate());
+        if (!this.interactive) return;
+        this.currentDate = new Date(year, this.currentDate.getMonth(), Math.min(this.currentDate.getDate(), new Date(year, this.currentDate.getMonth() + 1, 0).getDate()));
         this.yearClick?.emit(this.currentDate);
     }
 
@@ -51,13 +59,14 @@ export class EUIDecadeCard {
             (_, i) => decadeStart - 1 + i
         );
 
+        this.navigation.start(`${decadeStart}:${year}`, Math.max(0, decade.indexOf(year)), decade.length);
         return (
             <div
                 style={parseStyleString(this.styleValue)}
                 {...attrs} {...this.nativeAttrs} class="eui--dcdcard">
 
-                <div class="decade-grid">
-                    {decade.map(year => {
+                <div class="decade-grid" role="group" aria-label={navigationName(this.hostEl, 'Years', 'سال‌ها')}>
+                    {decade.map((year, i) => {
                         const isCurrentYear = this.currentDate.getFullYear() === year;
                         const prepostYear = Math.floor(decadeStart / 10) !== Math.floor(year / 10);
 
@@ -69,6 +78,8 @@ export class EUIDecadeCard {
                                     'is-selected': false,
                                     'is-next': prepostYear
                                 }}
+                                {...this.navigation.attributes(i, 3, () => this.onClickEvent(year), String(year), this.interactive)}
+                                aria-pressed={this.interactive ? String(isCurrentYear) : undefined}
                                 onClick={() => this.onClickEvent(year)}
                             >
                                 {year}

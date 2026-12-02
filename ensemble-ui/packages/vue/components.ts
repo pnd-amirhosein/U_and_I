@@ -617,6 +617,7 @@ export const EuiWeekView: StencilVueComponent<JSX.EuiWeekView> = /*@__PURE__*/ d
 export const EuiYear: StencilVueComponent<JSX.EuiYear> = /*@__PURE__*/ defineContainer<JSX.EuiYear>('eui-year', defineEuiYear, [
   'styleValue',
   'nativeAttrs',
+  'interactive',
   'year',
   'holidayEventType'
 ]);

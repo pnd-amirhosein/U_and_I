@@ -188,3 +188,9 @@
 eui-paginator .pg[data-eui-readonly="true"] .item { cursor: default; }
 
 :where(eui-paginator) > .pg:dir(rtl) :is(.previous-button, .next-button) > eui-icon { scale: -1 1; }
+
+
+:where(eui-paginator) > .pg .item[role="button"]:focus-visible {
+    outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
+    outline-offset: -2px;
+}

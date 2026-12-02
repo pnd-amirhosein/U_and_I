@@ -1,3 +1,4 @@
+import { NavigationCells, navigationDate, navigationName } from 'packages/core/utils/helpers/navigationAccessibility';
 import { Watch, Component, EventEmitter, Prop, h, Event, Element, State } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { getCalendarDays } from 'packages/core/utils/helpers/date/calendar.utils';
@@ -14,6 +15,7 @@ import { Holiday } from 'packages/core/utils/helpers/types';
 })
 export class EUIMonthCard {
     @Element() hostEl!: HTMLElement;
+    private navigation = new NavigationCells();
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
@@ -41,6 +43,7 @@ export class EUIMonthCard {
     }
 
     onClickEvent = (date: Date) => {
+        if (!this.interactive) return;
         this.dayClick?.emit(date);
         if (!this.selectionControlled) this.selectedDay = date;
     }
@@ -49,6 +52,9 @@ export class EUIMonthCard {
 
         const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
         const days = getCalendarDays(this.year, this.month);
+
+        const selectedIndex = days.findIndex(date => date.toDateString() === this.selectedDay?.toDateString());
+        this.navigation.start(`${this.year}:${this.month}::${this.selectedDay?.toDateString()}`, selectedIndex < 0 ? Math.max(0, days.findIndex(date => date.getMonth() === this.month)) : selectedIndex, days.length);
 
         const attrs = getNativeAttributes(this.hostEl.attributes, [
             'year',
@@ -94,7 +100,7 @@ export class EUIMonthCard {
                     else return (<></>)
                 })()}
 
-                <div class="days-grid">
+                <div class="days-grid" role="group" aria-label={navigationName(this.hostEl, 'Dates', 'تاریخ‌ها')}>
                     {days.map((date, i) => {
                         const isCurrentMonth = date.getMonth() === this.month;
                         const isPrevMonth = date < new Date(this.year, this.month, 1);
@@ -118,7 +124,10 @@ export class EUIMonthCard {
                                     'is-holiday': dayHolidays.some(x => x.isHoliday) ?? false,
                                 }}
                                 title={dayHolidays.map(h => h.name).join(' • ')}
-                                onClick={() => this.onClickEvent(date)}
+                                {...this.navigation.attributes(i, 7, () => this.onClickEvent(date), [navigationDate(this.hostEl, date), dayHolidays.map(h => h.name).join('; ')].filter(Boolean).join(', '), this.interactive)}
+                                aria-pressed={this.interactive ? String(!!isSelected) : undefined}
+                                aria-current={date.toDateString() === new Date().toDateString() ? 'date' : undefined}
+                                onClick={() => { if (this.interactive) this.onClickEvent(date); }}
                             >
                                 {date.getDate()}
                             </div>

@@ -170,3 +170,9 @@ eui-stepper .stp[data-eui-disabled="true"] { opacity: .6; }
 // Match hover specificity; disabled wins when both flags are present.
 eui-stepper .stp[data-eui-readonly="true"] .step .bottom { cursor: default; }
 eui-stepper .stp[data-eui-disabled="true"] .step .bottom { cursor: not-allowed; }
+
+
+eui-stepper .stp .bottom:focus-visible {
+    outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
+    outline-offset: -2px;
+}

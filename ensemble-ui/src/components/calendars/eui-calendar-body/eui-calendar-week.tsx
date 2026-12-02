@@ -1,3 +1,4 @@
+import { NavigationCells, navigationDate, navigationName } from 'packages/core/utils/helpers/navigationAccessibility';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { observeCalendarGeometry } from 'packages/core/utils/helpers/date/calendarGeometry';
 import { Component, EventEmitter, Prop, h, Event, Element, State } from '@stencil/core';
@@ -20,6 +21,7 @@ import { classNames } from 'packages/core/utils/helpers/classNames';
 })
 export class EUIWeekView {
     @Element() hostEl!: HTMLElement;
+    private navigation = new NavigationCells();
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
@@ -65,6 +67,9 @@ export class EUIWeekView {
         const trimmedDays = removeExtraWeek(days, this.month);
         const selectedWeek = trimmedDays.slice(this.week * 7, (this.week + 1) * 7);
 
+        const selectedIndex = selectedWeek.findIndex(date => date.toDateString() === this.selectedDate?.toDateString());
+        this.navigation.start(`${this.year}:${this.month}:${this.week}:${this.selectedDate?.toDateString()}`, selectedIndex < 0 ? Math.max(0, selectedWeek.findIndex(date => date.getMonth() === this.month)) : selectedIndex, selectedWeek.length);
+
         const attrs = getNativeAttributes(this.hostEl.attributes, [
             'year',
             'month',
@@ -92,7 +97,7 @@ export class EUIWeekView {
             <div
                 style={parseStyleString(this.styleValue)}
                 {...attrs} {...this.nativeAttrs} class="eui--wkv">
-                <div class="days-grid">
+                <div class="days-grid" role="group" aria-label={navigationName(this.hostEl, 'Dates', 'تاریخ‌ها')}>
                     <span class='day-cell'>
                         <div class="week-days hide">
                             <div class="weekday">/</div>
@@ -128,7 +133,10 @@ export class EUIWeekView {
                                     'is-holiday': dayHolidays.some(x => x.isHoliday) ?? false,
                                 }}
                                 title={dayHolidays.map(h => h.name).join(' • ')}
-                                onClick={() => this.dayClick?.emit(date)}
+                                {...this.navigation.attributes(i, 7, () => this.dayClick?.emit(date), [navigationDate(this.hostEl, date), dayHolidays.map(h => h.name).join('; '), todayEvents.map(event => `${event.title}, ${formatHour12(event.startDate)} - ${formatHour12(event.dueDate)}`).join("; ")].filter(Boolean).join(', '), this.interactive)}
+                                aria-pressed={this.interactive ? String(!!isSelected) : undefined}
+                                aria-current={date.toDateString() === new Date().toDateString() ? 'date' : undefined}
+                                onClick={() => { if (this.interactive) this.dayClick?.emit(date); }}
                             >
                                 <div class="week-days">
                                     <div class={classNames("weekday", (i + 1) === 7 && "weekend")}>{weekdays[i]}</div>

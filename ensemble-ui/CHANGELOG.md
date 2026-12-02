@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.0.50
+
+### EUI-6.05 · Accessible navigation and Calendar controls
+
+- Give Tab a named tablist, manual arrow focus and selected state; preserve controlled values and consumer-owned panels. Add Tree hierarchy semantics, mirrored expansion keys, roving focus and inert collapsed groups.
+- Name Stepper, Paginator and Breadcrumb actions, expose current steps/pages and add keyboard activation and scoped focus indicators. Side Nav exposes a named navigation landmark without rewriting consumer slots.
+- Name date cells and event summaries, add roving date/month/year focus and keyboard toolbar actions, honor Calendar interactive flags (including an additive Year View flag). Normalize Datepicker browsing dates and clamp month/year selection; preserve existing Calendar geometry and event packs.
+- Give Datepicker an independently named nonmodal dialog, keyboard shortcut, guarded initial focus, Escape/Tab dismissal and focus restoration. Preserve controlled selection and body portal ownership.
+- Add ten regression groups. No dependencies, token registry or CSS baseline changes. See `docs/ACCESSIBLE-NAVIGATION.md`.
+
 ## 0.0.49
 
 ### EUI-6.04 · Accessible selection controls

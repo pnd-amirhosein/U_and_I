@@ -150,3 +150,10 @@ eui-datepicker .eui--datepicker[data-eui-readonly="true"] .menu-opener { cursor:
 
 
 .eui-datepicker-menu:dir(rtl) .topbar > eui-icon.menu-opener { scale: -1 1; }
+
+
+:where(eui-datepicker) .menu-opener:focus-visible,
+.eui-datepicker-menu :is(.menu-opener, .central-value):focus-visible {
+    outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
+    outline-offset: -2px;
+}

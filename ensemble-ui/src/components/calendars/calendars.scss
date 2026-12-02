@@ -1163,3 +1163,15 @@ eui-calendar {
     flex-direction: column;
 }
 :where(eui-calendar-navigator) > .eui--calendar-navigator:dir(rtl) :is(.previous-button, .next-button) > eui-icon { scale: -1 1; }
+
+
+:where(eui-month-card) .day-cell[role="button"]:focus-visible,
+:where(eui-year-card) .day-cell[role="button"]:focus-visible,
+:where(eui-decade-card) .year-cell[role="button"]:focus-visible,
+:where(eui-month-view) .day-cell[role="button"]:focus-visible,
+:where(eui-week-view) .day-cell[role="button"]:focus-visible,
+:where(eui-day-view) .day-cell[role="button"]:focus-visible,
+:where(eui-calendar-navigator) .item:focus-visible {
+    outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
+    outline-offset: -2px;
+}

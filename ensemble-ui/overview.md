@@ -174,3 +174,8 @@ See [keyboard and Calendar contracts](docs/KEYBOARD-AND-CALENDAR.md). Slider sup
 ## Accessible selection controls (EUI-6.04)
 
 See [accessible selection contracts](docs/ACCESSIBLE-SELECTION.md). Dropdown, Autocomplete and Chips retain focus at their native text input while keyboard arrows navigate the independently identified detached listbox. Enter uses the original commit handlers, Escape and Tab dismiss without committing, and active option state never replaces controlled selection. Autocomplete invalidates pending results on dismissal or replacement. The Chips selected-items counter opens a named group of removal actions with independent focus restoration. Existing direction, theme and layout contracts remain intact. Native forms and Calendar/navigation accessibility remain scheduled separately.
+
+
+## Accessible navigation and Calendar controls (EUI-6.05)
+
+See [accessible navigation contracts](docs/ACCESSIBLE-NAVIGATION.md). Tab and Tree use roving focus; Stepper, Breadcrumb and Paginator expose named keyboard actions and current state. Side Nav retains consumer-owned slots and adds landmark semantics and native-action focus styling. Calendar date/month/year cells expose names and event summaries, use directional keyboard navigation, and honor the interactive flag across child views. Datepicker opens a named nonmodal dialog using keyboard actions, restores focus on dismissal, and normalizes month/year navigation. Calendar event geometry and Side Nav animation remain unchanged. The Year View `interactive` property is additive.

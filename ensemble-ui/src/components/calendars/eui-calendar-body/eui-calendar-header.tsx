@@ -1,3 +1,4 @@
+import { navigationName } from 'packages/core/utils/helpers/navigationAccessibility';
 import { Component, EventEmitter, Prop, h, Event, Element, State, Host, Watch } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { CalendarViewEnum, isCalendarView } from 'packages/core/utils/helpers/enums'
@@ -46,6 +47,7 @@ export class EUICalendarHeader {
 
     onViewChange = (event: CustomEvent<unknown>) => {
 
+        if (!this.interactive) return;
         const newView = readField(event.detail, "name");
         if (!isCalendarView(newView)) return;
 
@@ -55,6 +57,7 @@ export class EUICalendarHeader {
     }
 
     changeDate = (e: CustomEvent<Date>) => {
+        if (!this.interactive) return;
         this.currentDate = new Date(e.detail);
         this.dateChange?.emit(this.currentDate)
     }
@@ -92,9 +95,12 @@ export class EUICalendarHeader {
                             <span class="year">{year}</span>
                         </div>
                         <span class="left-bar">
-                            <eui-calendar-navigator onDateChange={this.changeDate} selectedDate={this.currentDate} calendarViewMode={this.currentViewMode} />
+                            <eui-calendar-navigator interactive={this.interactive} onDateChange={this.changeDate} selectedDate={this.currentDate} calendarViewMode={this.currentViewMode} />
                             <eui-dropdown
                                 data={data}
+                                {...{ disabled: !this.interactive }}
+                                aria-label={navigationName(this.hostEl, 'Calendar view', 'نمای تقویم')}
+                                {...{ value: data.find(item => item.name === this.currentViewMode) }}
                                 defaultValue={this.currentViewMode}
                                 displayField="name"
                                 onItemSelected={this.onViewChange}

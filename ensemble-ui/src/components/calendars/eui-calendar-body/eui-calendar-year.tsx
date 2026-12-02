@@ -14,19 +14,20 @@ export class EUIYearView {
 
     @Prop({ attribute: "styleValue" }) styleValue?: string;
     @Prop() nativeAttrs?: Record<string, any>;
+    @Prop() interactive: boolean = true;
     @Prop() year: number | string = 2000;
     @Prop({ attribute: "holidayEventType" }) holidayEventType: HolidayEventType = "none";
 
     render() {
 
-        const attrs = getNativeAttributes(this.hostEl.attributes, ['year', 'holidayEventType']);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['year', 'holidayEventType', 'interactive']);
 
         const list = [];
 
         for (let i = 0; i < 12; i++) {
             list.push(<span class="month-box">
                 <span>{monthNumberToText(i)}</span>
-                <eui-month-card month={i} year={+this.year} holidayEventType={this.holidayEventType} />
+                <eui-month-card interactive={this.interactive} month={i} year={+this.year} holidayEventType={this.holidayEventType} />
             </span>);
         }
 

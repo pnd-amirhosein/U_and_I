@@ -537,6 +537,7 @@ export const EuiWeekView = /*@__PURE__*/ defineContainer('eui-week-view', define
 export const EuiYear = /*@__PURE__*/ defineContainer('eui-year', defineEuiYear, [
     'styleValue',
     'nativeAttrs',
+    'interactive',
     'year',
     'holidayEventType'
 ]);

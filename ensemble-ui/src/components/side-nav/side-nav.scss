@@ -135,3 +135,9 @@ eui-side-nav {
     eui-side-nav .snv,
     eui-side-nav .snv .item .text { transition: none; }
 }
+
+
+eui-side-nav .snv .item:focus-visible {
+    outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
+    outline-offset: -2px;
+}

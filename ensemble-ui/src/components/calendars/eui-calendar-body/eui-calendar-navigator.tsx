@@ -1,8 +1,8 @@
+import { navigationAction, navigationName } from 'packages/core/utils/helpers/navigationAccessibility';
 import { Component, EventEmitter, Prop, h, Event, Element, State, Host, Watch } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { CalendarViewEnum } from 'packages/core/utils/helpers/enums'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
-import { classNames } from 'packages/core/utils/helpers/classNames';
 import { monthNumberToText, daysInMonth, weeksInMonth, getWeekOfMonth } from 'packages/core/utils/helpers/date/calendar.utils'
 import { NavigatorInfo } from 'packages/core/utils/helpers/types';
 
@@ -37,11 +37,13 @@ export class EUICalendarNavigator {
     }
 
     next = (current: number) => {
+        if (!this.interactive) return;
         this.currentDate = this.createNewDate(current + 1)
         this.dateChange?.emit(this.currentDate);
     }
 
     prev = (current: number) => {
+        if (!this.interactive) return;
         this.currentDate = this.createNewDate(current - 1)
         this.dateChange?.emit(this.currentDate);
     }
@@ -149,14 +151,16 @@ export class EUICalendarNavigator {
                         "eui--calendar-navigator": true
                     }}
                 >
-                    <div class={classNames("item previous-button", +this.currentValue == MinMaxValue.min && "disable")}
+                    <div class={this.interactive ? "item previous-button" : "item previous-button disable"}
+                        {...navigationAction(() => this.prev(this.calendarViewMode === CalendarViewEnum.week ? 0 : MinMaxValue.value), navigationName(this.hostEl, 'Previous period', 'دوره قبل'), !this.interactive)}
                         onClick={() => { this.prev(this.calendarViewMode == CalendarViewEnum.week ? 0 : MinMaxValue.value) }}>
                         <eui-icon name="chevron-left" type="mini" />
                     </div>
-                    <div class="current-value">
+                    <div class="current-value" aria-live="polite" aria-atomic="true">
                         <span class="month">{MinMaxValue.text}</span>
                     </div>
-                    <div class={classNames("item next-button", +this.currentValue == MinMaxValue.max && "disable")}
+                    <div class={this.interactive ? "item next-button" : "item next-button disable"}
+                        {...navigationAction(() => this.next(this.calendarViewMode === CalendarViewEnum.week ? 0 : MinMaxValue.value), navigationName(this.hostEl, 'Next period', 'دوره بعد'), !this.interactive)}
                         onClick={() => { this.next(this.calendarViewMode == CalendarViewEnum.week ? 0 : MinMaxValue.value) }}>
                         <eui-icon name="chevron-right" type="mini" />
                     </div>

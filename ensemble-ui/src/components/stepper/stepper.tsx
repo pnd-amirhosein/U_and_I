@@ -1,3 +1,4 @@
+import { navigationAction, navigationName } from 'packages/core/utils/helpers/navigationAccessibility';
 import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ValueMode } from 'packages/core/utils/helpers/types';
 import type { Orientation } from 'packages/core/utils/helpers/types';
@@ -80,11 +81,18 @@ export class EUIStepper {
             'valueChange',
         ]);
 
+        const select = (i: number) => {
+            if (this.interactionLocked) return;
+            if (this.selfManaged) this.localValue = i;
+            this.stepSelect.emit(i);
+            if (i !== currentStep) this.valueChange?.emit(i);
+        };
         return (
             <Host>
                 <div
                     style={parseStyleString(this.styleValue)}
                     {...attrs} {...withoutInteractionFlags(this.nativeAttrs)}
+                    role="group" aria-label={this.nativeAttrs?.['aria-label'] ?? attrs['aria-label'] ?? navigationName(this.hostEl, 'Steps', 'مراحل')}
                     data-eui-disabled={this.interactionDisabled ? "true" : undefined}
                     data-eui-readonly={this.interactionReadonly ? "true" : undefined}
                     class={{
@@ -106,12 +114,9 @@ export class EUIStepper {
                                             (<span class="pending"></span>)}
                                 </span>
                                 <span class="bottom-wrapper">
-                                    <span class="bottom" onClick={() => {
-                                        if (this.interactionLocked) return;
-                                        if (this.selfManaged) this.localValue = i;
-                                        this.stepSelect.emit(i);
-                                        if (i !== currentStep) this.valueChange?.emit(i);
-                                    }}>
+                                    <span class="bottom"
+                                        {...navigationAction(() => select(i), `${i + 1}. ${item}, ${currentStep === i ? navigationName(this.hostEl, 'In progress', 'در حال انجام') : currentStep > i ? navigationName(this.hostEl, 'Completed', 'تکمیل شده') : navigationName(this.hostEl, 'Pending', 'در انتظار')}`, this.interactionLocked, !this.interactionDisabled)}
+                                        aria-current={currentStep === i ? 'step' : undefined} onClick={() => select(i)}>
                                         <span class="step-counter">step {numberToWords(i)}</span>
                                         <span class="title">{item}</span>
                                         <span>
