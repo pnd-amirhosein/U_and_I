@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.59
+
+### EUI-7.01 · Text and validation control hardening
+
+- Protect standalone Input and Textarea IME drafts from premature canonical value changes, validation and controlled reconciliation; guard interruption, reset and disconnect.
+- Preserve incomplete native numeric edits, normalize Textarea line endings for validation and comparison, and reflect native constraints in programmatic validation. Normalize forwarded native boolean attributes.
+- Add 18 regression groups and compiled smoke scenarios. No CSS, token, public API or dependency changes. See `docs/TEXT-CONTROL-HARDENING.md`. Phase 6 approved; Phase 7 begins.
+
 ## 0.0.58
 
 ### EUI-6.10 follow-up · Focus styling correction and Phase 6 handoff

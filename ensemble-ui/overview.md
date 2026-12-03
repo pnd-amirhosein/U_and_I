@@ -212,3 +212,7 @@ See [the Phase 6 compatibility review](docs/ACCESSIBILITY-COMPATIBILITY.md) and 
 See [accessible visual states](docs/ACCESSIBLE-VISUAL-STATES.md) and [Phase 6 compatibility review](docs/ACCESSIBILITY-COMPATIBILITY.md). Bordered fields use their existing border on focus; compound actions and navigation use visible hover surfaces without decorative outer outlines. Forced colors and color range controls retain necessary focus indicators. Phase 7 starts at projected v0.0.59 after acceptance.
 
 Full engineering retrospective and roadmap: [Overdrive Phases 1–6](docs/OVERDRIVE-PHASE-6-REPORT.md).
+
+## Text and validation control hardening (EUI-7.01)
+
+Phase 6 closed on the approved v0.0.58 baseline. See [text control hardening](docs/TEXT-CONTROL-HARDENING.md). Standalone Input and Textarea defer canonical IME edits until composition completion, guard stale controlled reconciliation, honor native constraints in `validate()`, and normalize native boolean forwarding. Input preserves incomplete number drafts; Textarea uses LF for comparison, validation and reset. Compound query editing stays unchanged pending EUI-7.02. No visual or public API changes.

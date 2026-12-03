@@ -5,6 +5,7 @@ import type { ValueMode } from 'packages/core/utils/helpers/types';
 import { Method, Component, Prop, h, Host, Element, State, Watch, EventEmitter, Event } from '@stencil/core';
 import { stepNumericValue, toText } from 'packages/core/utils/helpers/values';
 import { evaluateTextValidation, resolveValidationAlert } from 'packages/core/utils/helpers/validation';
+import { normalizeTextFieldAttributes, TextComposition, normalizeMultiline } from 'packages/core/utils/helpers/textEditing';
 import { readInputValue } from 'packages/core/utils/helpers/events';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
@@ -78,6 +79,17 @@ export class EUITextarea {
   private labelBridge = new FieldLabelBridge();
   private nativeReset = new NativeResetBridge();
   private formInitial = '';
+  private composition = new TextComposition();
+
+  // Compound search editors retain their native input-event contract; their
+  // search/IME lifecycle will be reviewed together in EUI-7.02.
+  private get textValue() {
+    return normalizeMultiline(toText(this.value));
+  }
+
+  private get ownsComposition() {
+    return this.hostEl.getAttribute('data-eui-form-editor') !== 'true';
+  }
 
   @Watch('invalid')
   @Watch('errorMessage')
@@ -86,6 +98,7 @@ export class EUITextarea {
   @Watch('readonly')
   @Watch('nativeAttrs')
   private syncNativeValidity() {
+    if (this.interactionLocked) this.composition.cancel();
     if (!this.inputEl?.setCustomValidity) return;
     const alert = resolveValidationAlert(this.validationResult, this.alert, this.invalid, this.errorMessage, true);
     this.inputEl.setCustomValidity(!this.interactionLocked && alert?.type === 'danger' ? (alert.message || 'Invalid value.') : '');
@@ -93,12 +106,13 @@ export class EUITextarea {
 
   private syncNativeForm() {
     this.syncNativeValidity();
-    if (this.inputEl) this.inputEl.defaultValue = this.controlled || this.hostEl.getAttribute('data-eui-form-editor') === 'true' ? toText(this.value) : this.formInitial;
+    if (this.inputEl && !this.composition.drafting) this.inputEl.defaultValue = this.controlled || this.hostEl.getAttribute('data-eui-form-editor') === 'true' ? this.textValue : this.formInitial;
     this.nativeReset.sync(this.inputEl, () => {
+      this.composition.cancel();
       const editor = this.hostEl.getAttribute('data-eui-form-editor') === 'true';
       if (!editor && !this.controlled) this.commitText(this.formInitial);
       if (!editor) this.validationBlurred = false;
-      this.inputEl.value = toText(this.value);
+      this.inputEl.value = this.textValue;
       this.syncNativeValidity();
     });
   }
@@ -117,6 +131,7 @@ export class EUITextarea {
   disconnectedCallback() {
     this.labelBridge.clear();
     this.nativeReset.clear();
+    this.composition.clear();
   }
 
   private syncLabel() {
@@ -133,35 +148,39 @@ export class EUITextarea {
   componentWillLoad() {
     this.controlled = this.valueMode === 'controlled';
     if (!this.controlled && this.defaultValue !== undefined) {
-      this.commitText(this.defaultValue);
+      this.commitText(normalizeMultiline(toText(this.defaultValue)));
     } else {
       this.valueChanged(this.value);
     }
-    this.formInitial = toText(this.value);
+    this.formInitial = this.textValue;
   }
 
   /** Watch for external value changes */
   @Watch('value')
   valueChanged(newValue: string) {
-    const value = toText(newValue);
-    if (!this.committingText) this.updateValidation();
-    if (this.inputEl && this.inputEl.value !== value) this.inputEl.value = value;
-    if (this.inputEl && this.controlled) this.inputEl.defaultValue = value;
+    const value = normalizeMultiline(toText(newValue));
+    if (!this.committingText) {
+      this.composition.supersede(value);
+      this.updateValidation();
+    }
+    if (this.inputEl && !this.composition.drafting && this.inputEl.value !== value) this.inputEl.value = value;
+    if (this.inputEl && this.controlled && !this.composition.drafting) this.inputEl.defaultValue = value;
   }
 
   private resetInput = () => {
     if (this.interactionLocked) return;
-    const changed = toText(this.value) !== '';
+    this.composition.cancel();
+    const changed = this.textValue !== '';
     if (!this.controlled) this.commitText('');
-    if (this.inputEl) this.inputEl.value = toText(this.value);
+    if (this.inputEl) this.inputEl.value = this.textValue;
     this.clear?.emit(null);
     if (changed) this.valueChange?.emit('');
-    if (this.controlled && this.inputEl) this.inputEl.value = toText(this.value);
+    if (this.controlled && this.inputEl) this.inputEl.value = this.textValue;
   };
 
   @Watch('validation')
   protected updateValidation() {
-    this.validationResult = evaluateTextValidation(toText(this.value), this.validation);
+    this.validationResult = evaluateTextValidation(this.textValue, this.validation);
     this.syncNativeValidity();
   }
 
@@ -189,6 +208,7 @@ export class EUITextarea {
   };
 
   private onBlur = (e: FocusEvent) => {
+    if (this.composition.pending) this.onCompositionEnd(e);
     if (!this.interactionDisabled) {
       this.validationBlurred = true;
       this.updateValidation();
@@ -196,40 +216,66 @@ export class EUITextarea {
     this.hostEl.dispatchEvent(new CustomEvent('blur', { detail: e, bubbles: true }));
   };
 
+  private onCompositionStart = () => {
+    if (this.ownsComposition && !this.interactionLocked) this.composition.start(this.textValue);
+  };
+
+  private onBeforeInput = (event: InputEvent) => this.composition.beforeInput(event);
+
+  private onCompositionEnd = (event: Event) => {
+    if (!this.composition.pending) return;
+    const target = event.target as HTMLInputElement | HTMLTextAreaElement | null;
+    const value = readInputValue(event);
+    if (value === undefined) { this.composition.clear(); return; }
+    if (this.interactionLocked) this.composition.cancel();
+    if (this.composition.finish(value)) this.acceptInput(value, target);
+    else if (target) target.value = this.textValue;
+  };
+
   private onInput = (e: Event) => {
     const value = readInputValue(e);
     if (value === undefined) return;
+    const target = e.target as HTMLInputElement | HTMLTextAreaElement;
     if (this.interactionLocked) {
-      const target = e.target as HTMLInputElement | HTMLTextAreaElement;
-      target.value = toText(this.value);
+      this.composition.cancel();
+      target.value = this.textValue;
       return;
     }
-    const changed = toText(this.value) !== value;
+    if (this.ownsComposition) {
+      const action = this.composition.input(value, (e as InputEvent).isComposing === true, this.textValue);
+      if (action === 'draft') return;
+      if (action === 'ignore') { target.value = this.textValue; return; }
+    }
+    this.acceptInput(value, target);
+  };
+
+  private acceptInput(value: string, target: HTMLInputElement | HTMLTextAreaElement | null) {
+    value = normalizeMultiline(value);
+    const changed = this.textValue !== value;
     if (!this.controlled) this.commitText(value);
-    // During a form submission initiated by a valueChange listener, submit
-    // the accepted value rather than a rejected controlled draft.
-    const nativeTarget = e.target as HTMLInputElement | HTMLTextAreaElement | null;
-    if (this.controlled && nativeTarget?.form) nativeTarget.value = toText(this.value);
+    // A synchronous form submission from a listener sees the accepted value.
+    if (this.controlled && target?.form) target.value = this.textValue;
+    const revision = this.composition.version;
     if (changed) this.valueChange?.emit(value);
     if (this.controlled) {
-      // Reconcile after the native event has finished bubbling.
-      const target = e.target as HTMLInputElement | HTMLTextAreaElement | null;
+      // A previous edit must not reconcile over a newer composition or reset.
       queueMicrotask(() => {
-        if (!this.hostEl.isConnected) return;
-        if (target && target.value !== toText(this.value)) target.value = toText(this.value);
+        if (!this.hostEl.isConnected || revision !== this.composition.version || this.composition.drafting) return;
+        if (target && target.value !== this.textValue) target.value = this.textValue;
       });
     }
-  };
+  }
 
   private stepValue(direction: 1 | -1) {
     if (this.interactionLocked) return;
     const next = stepNumericValue(this.value, this.step, direction, this.min, this.max);
     if (next === undefined) return;
-    const changed = toText(this.value) !== next;
+    this.composition.cancel();
+    const changed = this.textValue !== next;
     if (!this.controlled) this.commitText(next);
     this.change?.emit({ value: next });
     if (changed) this.valueChange?.emit(next);
-    if (this.controlled && this.inputEl) this.inputEl.value = toText(this.value);
+    if (this.controlled && this.inputEl) this.inputEl.value = this.textValue;
   }
 
   private increment = () => this.stepValue(1);
@@ -245,7 +291,7 @@ export class EUITextarea {
   /** Request an empty text value, respecting interaction locks and ownership. */
   @Method()
   async clearValue(): Promise<void> {
-    if (!this.hostEl.isConnected || this.interactionLocked || toText(this.value) === '') return;
+    if (!this.hostEl.isConnected || this.interactionLocked || (this.textValue === '' && !this.composition.pending)) return;
     this.resetInput();
   }
 
@@ -255,11 +301,18 @@ export class EUITextarea {
     this.updateValidation();
     this.validationBlurred = true;
     const alert = resolveValidationAlert(this.validationResult, this.alert, this.invalid, this.errorMessage, true);
-    return alert?.type === 'danger' ? { valid: false, message: alert.message } : { valid: true };
+    if (alert?.type === 'danger') return { valid: false, message: alert.message };
+    // Native constraints (required, pattern, type, min/max/step) are
+    // independent of EUI's custom rules. Read validity without firing invalid.
+    const native = this.inputEl;
+    if (!this.composition.drafting && native?.willValidate && !native.validity.valid) {
+      return { valid: false, message: native.validationMessage };
+    }
+    return { valid: true };
   }
 
   render() {
-    const value = toText(this.value);
+    const value = this.textValue;
     const alert = resolveValidationAlert(
       this.validationResult, this.alert, this.invalid, this.errorMessage,
       this.validationDisplay !== 'blur' || this.validationBlurred,
@@ -287,7 +340,7 @@ export class EUITextarea {
     ]);
 
     const description = alert && alert.message !== '' ? accessibleId(this.hostEl, 'message') : undefined;
-    const fieldAttrs = nativeFieldAttributes(this.hostEl, attrs, withoutInteractionFlags(this.nativeAttrs), description);
+    const fieldAttrs = normalizeTextFieldAttributes(nativeFieldAttributes(this.hostEl, attrs, withoutInteractionFlags(this.nativeAttrs), description));
 
     return (
       <Host >
@@ -300,9 +353,12 @@ export class EUITextarea {
 
             <textarea
               ref={el => (this.inputEl = el!)}
-              value={value}
+              value={this.composition.drafting && this.inputEl ? this.inputEl.value : value}
               placeholder={this.placeholder}
               onInput={this.onInput}
+              {...{ onBeforeinput: this.onBeforeInput }}
+              onCompositionstart={this.onCompositionStart}
+              onCompositionend={this.onCompositionEnd}
               onBlur={this.onBlur}
               class={{
                 [`textarea--${this.mode}`]: this.mode !== 'normal',

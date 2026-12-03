@@ -120,6 +120,37 @@ try {
       assert.equal(await page.$eval('#notice .snck',el=>el.inert && el.getAttribute('aria-hidden')==='true'),true,'closed Snackbar is inert');
       await page.$eval('#notice',el=>el.open=true);await settle(page);
       await page.waitForFunction(()=>document.querySelector('#notice [role=status]')?.textContent.includes('Saved'));
+      // Phase 7: exercise actual compiled text fields, including an unrelated
+      // render while an IME draft is in progress. Synthetic composition events
+      // test wiring; operating-system IME coverage remains a manual check.
+      await page.evaluate(async()=>{
+        const main=document.querySelector('main');
+        for(const tag of ['eui-input','eui-textarea']) {
+          const el=document.createElement(tag);el.id=`hardening-${tag}`;
+          el.valueMode='controlled';el.value='seed';el.setAttribute('required','');
+          main.append(el);await el.componentOnReady();
+          el.testChanges=[];el.addEventListener('valueChange',e=>el.testChanges.push(e.detail));
+        }
+      });await settle(page);
+      for(const tag of ['eui-input','eui-textarea']) {
+        const id=`#hardening-${tag}`;
+        await page.$eval(id,el=>{
+          const field=el.querySelector('input,textarea');
+          el.testChanges.length=0;field.focus();
+          field.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));
+          field.value='سلام';field.dispatchEvent(new InputEvent('input',{bubbles:true,isComposing:true,inputType:'insertCompositionText'}));
+          el.loading=!el.loading;
+        });await settle(page);
+        assert.deepEqual(await page.$eval(id,el=>[el.value,el.querySelector('input,textarea').value,el.testChanges]),['seed','سلام',[]],`${tag}: composition survives a render`);
+        await page.$eval(id,el=>{
+          const field=el.querySelector('input,textarea');
+          field.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true}));
+        });await settle(page);
+        assert.deepEqual(await page.$eval(id,el=>[el.value,el.querySelector('input,textarea').value,el.testChanges]),['seed','seed',['سلام']],`${tag}: rejected controlled composition reconciles once`);
+        await page.$eval(id,el=>{el.value='';});await settle(page);
+        assert.equal(await page.$eval(id,el=>el.querySelector('input,textarea').required),true,`${tag}: bare native required is forwarded`);
+        assert.equal((await page.$eval(id,el=>el.validate())).valid,false,`${tag}: native required is reflected by validate()`);
+      }
       assert.deepEqual(errors,[],'no uncaught component errors');
       console.log(`PASS compiled native forms, keyboard and feedback: ${dir} / ${scheme}`);
     } finally {await page.close();}

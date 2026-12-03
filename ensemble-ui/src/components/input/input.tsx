@@ -5,6 +5,7 @@ import type { ValueMode } from 'packages/core/utils/helpers/types';
 import { Method, Component, Prop, h, Host, Element, State, Watch, EventEmitter, Event } from '@stencil/core';
 import { stepNumericValue, toText } from 'packages/core/utils/helpers/values';
 import { evaluateTextValidation, resolveValidationAlert } from 'packages/core/utils/helpers/validation';
+import { normalizeTextFieldAttributes, TextComposition } from 'packages/core/utils/helpers/textEditing';
 import { readInputValue } from 'packages/core/utils/helpers/events';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
@@ -79,6 +80,14 @@ export class EUIInput {
   private labelBridge = new FieldLabelBridge();
   private nativeReset = new NativeResetBridge();
   private formInitial = '';
+  private composition = new TextComposition();
+  private numberDraft = false;
+
+  // Compound search editors retain their native input-event contract; their
+  // search/IME lifecycle will be reviewed together in EUI-7.02.
+  private get ownsComposition() {
+    return this.hostEl.getAttribute('data-eui-form-editor') !== 'true';
+  }
 
   @Watch('invalid')
   @Watch('errorMessage')
@@ -87,6 +96,10 @@ export class EUIInput {
   @Watch('readonly')
   @Watch('nativeAttrs')
   private syncNativeValidity() {
+    if (this.interactionLocked) {
+      this.composition.cancel();
+      this.discardNumberDraft();
+    }
     if (!this.inputEl?.setCustomValidity) return;
     const alert = resolveValidationAlert(this.validationResult, this.alert, this.invalid, this.errorMessage, true);
     this.inputEl.setCustomValidity(!this.interactionLocked && alert?.type === 'danger' ? (alert.message || 'Invalid value.') : '');
@@ -94,8 +107,10 @@ export class EUIInput {
 
   private syncNativeForm() {
     this.syncNativeValidity();
-    if (this.inputEl) this.inputEl.defaultValue = this.controlled || this.hostEl.getAttribute('data-eui-form-editor') === 'true' ? toText(this.value) : this.formInitial;
+    if (this.inputEl && !this.composition.drafting && !this.numberDraft) this.inputEl.defaultValue = this.controlled || this.hostEl.getAttribute('data-eui-form-editor') === 'true' ? toText(this.value) : this.formInitial;
     this.nativeReset.sync(this.inputEl, () => {
+      this.composition.cancel();
+      this.discardNumberDraft();
       const editor = this.hostEl.getAttribute('data-eui-form-editor') === 'true';
       if (!editor && !this.controlled) this.commitText(this.formInitial);
       if (!editor) this.validationBlurred = false;
@@ -118,6 +133,8 @@ export class EUIInput {
   disconnectedCallback() {
     this.labelBridge.clear();
     this.nativeReset.clear();
+    this.composition.clear();
+    this.discardNumberDraft();
   }
 
   private syncLabel() {
@@ -141,17 +158,37 @@ export class EUIInput {
     this.formInitial = toText(this.value);
   }
 
+  /** A number input may expose an empty value while the user is typing an
+   * incomplete exponent or sign. Preserve that native draft, not a fake clear. */
+  private discardNumberDraft() {
+    if (!this.numberDraft) return;
+    this.numberDraft = false;
+    if (this.inputEl) this.inputEl.value = toText(this.value);
+  }
+
+  // @Watch('type')
+  // private onTypeChanged() {
+  //   this.discardNumberDraft();
+  //   this.composition.cancel();
+  // }
+
   /** Watch for external value changes */
   @Watch('value')
   valueChanged(newValue: string) {
     const value = toText(newValue);
-    if (!this.committingText) this.updateValidation();
-    if (this.inputEl && this.inputEl.value !== value) this.inputEl.value = value;
-    if (this.inputEl && this.controlled) this.inputEl.defaultValue = value;
+    if (!this.committingText) {
+      this.composition.supersede(value);
+      this.discardNumberDraft();
+      this.updateValidation();
+    }
+    if (this.inputEl && !this.composition.drafting && this.inputEl.value !== value) this.inputEl.value = value;
+    if (this.inputEl && this.controlled && !this.composition.drafting) this.inputEl.defaultValue = value;
   }
 
   private resetInput = () => {
     if (this.interactionLocked) return;
+    this.composition.cancel();
+    this.discardNumberDraft();
     const changed = toText(this.value) !== '';
     if (!this.controlled) this.commitText('');
     if (this.inputEl) this.inputEl.value = toText(this.value);
@@ -190,6 +227,8 @@ export class EUIInput {
   };
 
   private onBlur = (e: FocusEvent) => {
+    if (this.composition.pending) this.onCompositionEnd(e);
+    this.discardNumberDraft();
     if (!this.interactionDisabled) {
       this.validationBlurred = true;
       this.updateValidation();
@@ -197,35 +236,67 @@ export class EUIInput {
     this.hostEl.dispatchEvent(new CustomEvent('blur', { detail: e, bubbles: true }));
   };
 
+  private onCompositionStart = () => {
+    if (this.ownsComposition && !this.interactionLocked) this.composition.start(toText(this.value));
+  };
+
+  private onBeforeInput = (event: InputEvent) => this.composition.beforeInput(event);
+
+  private onCompositionEnd = (event: Event) => {
+    if (!this.composition.pending) return;
+    const target = event.target as HTMLInputElement | HTMLTextAreaElement | null;
+    const value = readInputValue(event);
+    if (value === undefined) { this.composition.clear(); return; }
+    if (this.interactionLocked) this.composition.cancel();
+    if (this.composition.finish(value)) this.acceptInput(value, target);
+    else if (target) target.value = toText(this.value);
+  };
+
   private onInput = (e: Event) => {
     const value = readInputValue(e);
     if (value === undefined) return;
+    const target = e.target as HTMLInputElement | HTMLTextAreaElement;
     if (this.interactionLocked) {
-      const target = e.target as HTMLInputElement | HTMLTextAreaElement;
+      this.composition.cancel();
+      this.discardNumberDraft();
       target.value = toText(this.value);
       return;
     }
+    if (this.ownsComposition) {
+      const action = this.composition.input(value, (e as InputEvent).isComposing === true, toText(this.value));
+      if (action === 'draft') return;
+      if (action === 'ignore') { target.value = toText(this.value); return; }
+    }
+    if (this.type === 'number' && (target as HTMLInputElement).validity?.badInput) {
+      this.numberDraft = true;
+      return;
+    }
+    this.numberDraft = false;
+    this.acceptInput(value, target);
+  };
+
+  private acceptInput(value: string, target: HTMLInputElement | HTMLTextAreaElement | null) {
     const changed = toText(this.value) !== value;
     if (!this.controlled) this.commitText(value);
-    // During a form submission initiated by a valueChange listener, submit
-    // the accepted value rather than a rejected controlled draft.
-    const nativeTarget = e.target as HTMLInputElement | HTMLTextAreaElement | null;
-    if (this.controlled && nativeTarget?.form) nativeTarget.value = toText(this.value);
+    // A synchronous form submission from a listener sees the accepted value.
+    if (this.controlled && target?.form) target.value = toText(this.value);
+    const revision = this.composition.version;
     if (changed) this.valueChange?.emit(value);
     if (this.controlled) {
-      // Reconcile after the native event has finished bubbling.
-      const target = e.target as HTMLInputElement | HTMLTextAreaElement | null;
+      // A previous edit must not reconcile over a newer composition or reset.
       queueMicrotask(() => {
-        if (!this.hostEl.isConnected) return;
+        if (!this.hostEl.isConnected || revision !== this.composition.version || this.composition.drafting || this.numberDraft) return;
         if (target && target.value !== toText(this.value)) target.value = toText(this.value);
       });
     }
-  };
+  }
 
   private stepValue(direction: 1 | -1) {
     if (this.interactionLocked) return;
     const next = stepNumericValue(this.value, this.step, direction, this.min, this.max);
     if (next === undefined) return;
+    this.composition.cancel();
+    this.discardNumberDraft();
     const changed = toText(this.value) !== next;
     if (!this.controlled) this.commitText(next);
     this.change?.emit({ value: next });
@@ -246,7 +317,7 @@ export class EUIInput {
   /** Request an empty text value, respecting interaction locks and ownership. */
   @Method()
   async clearValue(): Promise<void> {
-    if (!this.hostEl.isConnected || this.interactionLocked || toText(this.value) === '') return;
+    if (!this.hostEl.isConnected || this.interactionLocked || (toText(this.value) === '' && !this.composition.pending && !this.numberDraft)) return;
     this.resetInput();
   }
 
@@ -256,7 +327,14 @@ export class EUIInput {
     this.updateValidation();
     this.validationBlurred = true;
     const alert = resolveValidationAlert(this.validationResult, this.alert, this.invalid, this.errorMessage, true);
-    return alert?.type === 'danger' ? { valid: false, message: alert.message } : { valid: true };
+    if (alert?.type === 'danger') return { valid: false, message: alert.message };
+    // Native constraints (required, pattern, type, min/max/step) are
+    // independent of EUI's custom rules. Read validity without firing invalid.
+    const native = this.inputEl;
+    if (!this.composition.drafting && native?.willValidate && !native.validity.valid) {
+      return { valid: false, message: native.validationMessage };
+    }
+    return { valid: true };
   }
 
   render() {
@@ -288,7 +366,7 @@ export class EUIInput {
     ]);
 
     const description = alert && alert.message !== '' ? accessibleId(this.hostEl, 'message') : undefined;
-    const fieldAttrs = nativeFieldAttributes(this.hostEl, attrs, withoutInteractionFlags(this.nativeAttrs), description);
+    const fieldAttrs = normalizeTextFieldAttributes(nativeFieldAttributes(this.hostEl, attrs, withoutInteractionFlags(this.nativeAttrs), description));
 
     return (
       <Host >
@@ -301,9 +379,12 @@ export class EUIInput {
 
             <input
               ref={el => (this.inputEl = el!)}
-              value={value}
+              value={(this.composition.drafting || this.numberDraft) && this.inputEl ? this.inputEl.value : value}
               placeholder={this.placeholder}
               onInput={this.onInput}
+              {...{ onBeforeinput: this.onBeforeInput }}
+              onCompositionstart={this.onCompositionStart}
+              onCompositionend={this.onCompositionEnd}
               onBlur={this.onBlur}
               min={this.type === "number" ? this.min : undefined}
               max={this.type === "number" ? this.max : undefined}
