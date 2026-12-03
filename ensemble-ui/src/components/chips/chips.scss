@@ -259,8 +259,9 @@ eui-chips .chips[data-eui-readonly="true"] .menu-opener { cursor: default; }
 :where(eui-chips) .counter:focus-visible,
 .eui-chips-selected-menu eui-icon[role="button"]:focus-visible,
 .eui-chips-selected-menu:focus-visible {
-    outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
-    outline-offset: -2px;
+    outline: none;
+    background-color: var(--eui-popup-hover-background, var(--color-secondary-300));
+    color: var(--eui-popup-hover-text, var(--color-neutral-800));
 }
 
 // A nonediting selection preview uses the space left by the editor and actions.
@@ -281,10 +282,17 @@ eui-chips .chips[data-eui-readonly="true"] .menu-opener { cursor: default; }
     :where(eui-chips) .chips-box .chip-container { display: none; }
 }
 
-.eui-chips-suggestions li.keyboard-active { outline: 2px solid currentColor; outline-offset: -2px; }
+.eui-chips-suggestions li.keyboard-active { outline: none; text-decoration: underline dotted; text-underline-offset: .15em; }
+.eui-chips-suggestions li[aria-selected="true"].keyboard-active { text-decoration-style: double; }
 @media (forced-colors: active) {
-    .eui-chips-suggestions li.keyboard-active { outline-color: Highlight; }
+    .eui-chips-suggestions li.keyboard-active { outline: 2px solid Highlight; outline-offset: -2px; }
     .eui-chips-suggestions li[aria-selected="true"] { text-decoration: underline; }
 }
 
 .eui-chips-suggestions li.selected-item { text-decoration: underline; text-underline-offset: .15em; }
+
+@media (forced-colors: active) {
+    :where(eui-chips) .counter:focus-visible,
+    .eui-chips-selected-menu eui-icon[role="button"]:focus-visible,
+    .eui-chips-selected-menu:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
+}

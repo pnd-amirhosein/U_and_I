@@ -112,8 +112,9 @@ eui-tab .tb[data-eui-readonly="true"] .tab-item { cursor: default; }
 
 
 :where(eui-tab) .tab-item:focus-visible {
-    outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
-    outline-offset: -2px;
+    outline: none;
+    background-color: var(--eui-popup-hover-background, var(--color-secondary-300));
+    color: var(--eui-popup-hover-text, var(--color-neutral-800));
 }
 
 :where(eui-tab) > .tb .selected-tab .title {
@@ -122,10 +123,11 @@ eui-tab .tb[data-eui-readonly="true"] .tab-item { cursor: default; }
 }
 @media (forced-colors: active) {
     :where(eui-tab) > .tb .selected-tab { border: 1px solid Highlight; }
-    :where(eui-tab) .tab-item:focus-visible { outline-color: Highlight; }
 }
 
-:where(eui-tab) > .tb .selected-tab:focus-visible { outline-color: currentColor; }
+:where(eui-tab) > .tb .selected-tab:focus-visible { background-color: var(--eui-popup-hover-background, var(--color-secondary-300)); color: var(--eui-popup-hover-text, var(--color-neutral-800)); }
+:where(eui-tab) > .tb .selected-tab:focus-visible .title { text-decoration-style: double; }
+
 @media (forced-colors: active) {
-    :where(eui-tab) > .tb .selected-tab:focus-visible { outline-color: Highlight; }
+    :where(eui-tab) .tab-item:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
 }

@@ -1172,8 +1172,9 @@ eui-calendar {
 :where(eui-week-view) .day-cell[role="button"]:focus-visible,
 :where(eui-day-view) .day-cell[role="button"]:focus-visible,
 :where(eui-calendar-navigator) .item:focus-visible {
-    outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
-    outline-offset: -2px;
+    outline: none;
+    background-color: var(--eui-popup-hover-background, var(--color-secondary-300));
+    color: var(--eui-popup-hover-text, var(--color-neutral-800));
 }
 
 :where(eui-month-card) .day-cell[aria-pressed="true"],
@@ -1189,4 +1190,21 @@ eui-calendar {
     :where(eui-decade-card) .year-cell[aria-pressed="true"] { border: 1px solid Highlight; }
     :where(eui-month-view) .day-cell[aria-pressed="true"],
     :where(eui-week-view) .day-cell[aria-pressed="true"] { outline: 1px solid Highlight; outline-offset: -1px; }
+}
+
+@media (forced-colors: active) {
+    :where(eui-month-card) .day-cell[role="button"]:focus-visible,
+    :where(eui-year-card) .day-cell[role="button"]:focus-visible,
+    :where(eui-decade-card) .year-cell[role="button"]:focus-visible,
+    :where(eui-month-view) .day-cell[role="button"]:focus-visible,
+    :where(eui-week-view) .day-cell[role="button"]:focus-visible,
+    :where(eui-day-view) .day-cell[role="button"]:focus-visible,
+    :where(eui-calendar-navigator) .item:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
+}
+
+:where(eui-month-card) .day-cell[aria-pressed="true"]:focus-visible,
+:where(eui-year-card) .day-cell[aria-pressed="true"]:focus-visible,
+:where(eui-decade-card) .year-cell[aria-pressed="true"]:focus-visible {
+    color: var(--eui-popup-hover-text, var(--color-neutral-800));
+    text-decoration-style: double;
 }

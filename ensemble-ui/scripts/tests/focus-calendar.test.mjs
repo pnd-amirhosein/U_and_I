@@ -121,7 +121,11 @@ test('Native Radio naming goes to the real field; group navigation has one stop 
 test('Checkbox repeated activation does not cycle value again; focus indicators are source-owned',()=>{
     const c=component('checkbox','EUICheckbox');c.componentWillLoad();const initial=c.value;c.valueChange={emit(){}};c.hostEl.dispatchEvent=()=>true;
     const e=key(' ');e.repeat=true;nodes(c.render(),n=>n.tag==='label')[0].props.onKeyDown(e);assert.ok(e.prevented);assert.equal(c.value,initial);
-    for(const f of ['slider/slider','toggle/toggle','radio-group/radio','checkbox/checkbox','button/button']) assert.match(readFileSync(join(root,'src/components',f+'.scss'),'utf8'),/focus-visible[^{}]*\{[^{}]*outline:\s*2px solid var\(--eui-focus-border/);
+    for(const [f,property] of [['slider/slider','background-color'],['toggle/toggle','background-color'],['radio-group/radio','border-color'],['checkbox/checkbox','border-color'],['button/button','border-color']]) {
+        const css=readFileSync(join(root,'src/components',f+'.scss'),'utf8');
+        assert.match(css,new RegExp('focus-visible[^{}]*\\{[^{}]*'+property+':'));
+        assert.match(css,/forced-colors: active/);
+    }
 });
 test('Side Nav reserves stable expanded group width during animation and keeps all labels on one line',()=>{
     const css=readFileSync(join(root,'src/components/side-nav/side-nav.scss'),'utf8');

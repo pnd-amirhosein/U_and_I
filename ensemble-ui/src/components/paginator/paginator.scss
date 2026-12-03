@@ -191,8 +191,9 @@ eui-paginator .pg[data-eui-readonly="true"] .item { cursor: default; }
 
 
 :where(eui-paginator) > .pg .item[role="button"]:focus-visible {
-    outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
-    outline-offset: -2px;
+    outline: none;
+    background-color: var(--eui-popup-hover-background, var(--color-secondary-300));
+    color: var(--eui-popup-hover-text, var(--color-neutral-800));
 }
 
 :where(eui-paginator) > .pg .item[aria-current="page"] { text-decoration: underline; text-underline-offset: .15em; }
@@ -200,3 +201,6 @@ eui-paginator .pg[data-eui-readonly="true"] .item { cursor: default; }
     :where(eui-paginator) > .pg .item[aria-current="page"] { outline: 1px solid Highlight; outline-offset: -1px; }
     :where(eui-paginator) > .pg .item[role="button"]:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
 }
+
+
+:where(eui-paginator) > .pg .item[aria-current="page"]:focus-visible { text-decoration-style: double; }

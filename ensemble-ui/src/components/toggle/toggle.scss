@@ -97,9 +97,9 @@
 eui-toggle .tgl[data-eui-readonly="true"] .item { cursor: default; }
 
 :where(eui-toggle) > .tgl .item:focus-visible {
-    outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
-    outline-offset: 2px;
-    box-shadow: 0 0 0 2px var(--color-neutral-50);
+    outline: none;
+    background-color: var(--eui-popup-hover-background, var(--color-secondary-300));
+    color: var(--eui-popup-hover-text, var(--color-neutral-800));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -109,5 +109,11 @@ eui-toggle .tgl[data-eui-readonly="true"] .item { cursor: default; }
 :where(eui-toggle) > .tgl .item.selected { text-decoration: underline; text-underline-offset: .2em; }
 @media (forced-colors: active) {
     :where(eui-toggle) > .tgl .item.selected { border: 1px solid Highlight; }
-    :where(eui-toggle) > .tgl .item:focus-visible { outline-color: Highlight; }
+    :where(eui-toggle) > .tgl .item:focus-visible { color: HighlightText; background: Highlight; }
 }
+
+@media (forced-colors: active) {
+    :where(eui-toggle) > .tgl .item:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
+}
+
+:where(eui-toggle) > .tgl .item.selected:focus-visible { text-decoration-style: double; }

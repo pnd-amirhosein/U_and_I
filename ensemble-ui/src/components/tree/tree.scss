@@ -116,13 +116,16 @@
 
 
 :where(eui-tree) .tree li:focus-visible > .tree-item {
-    outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
-    outline-offset: -2px;
+    outline: none;
+    background-color: var(--eui-popup-hover-background, var(--color-secondary-300));
+    color: var(--eui-popup-hover-text, var(--color-neutral-800));
 }
 
 :where(eui-tree) .tree li:focus-visible { outline: none; }
 
 :where(eui-tree) .tree li[aria-selected="true"] > .tree-item > .title { text-decoration: underline; text-underline-offset: .15em; }
 @media (forced-colors: active) {
-    :where(eui-tree) .tree li:focus-visible > .tree-item { outline-color: Highlight; }
+    :where(eui-tree) .tree li:focus-visible > .tree-item { outline: 2px solid Highlight; outline-offset: -2px; }
 }
+
+:where(eui-tree) .tree li[aria-selected="true"]:focus-visible > .tree-item > .title { text-decoration-style: double; }

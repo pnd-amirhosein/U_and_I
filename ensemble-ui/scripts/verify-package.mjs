@@ -63,7 +63,7 @@ await runMain('Package verification', async () => {
     for (const file of [...files, ...themeFiles]) assert.ok(packed.has(file), `Missing from npm tarball: ${file}`);
     const fonts = await readdir(new URL('../src/fonts/', import.meta.url), { withFileTypes: true });
     const fontFiles = fonts.filter(entry => entry.isFile()).map(entry => `dist/ensemble-ui/fonts/${entry.name}`);
-    for (const file of ['package.json', 'LICENSE', 'readme.md', 'installation.md', 'overview.md', 'ANGULAR-APF.md', 'docs/ANGULAR-FORMS.md', ...fontFiles]) {
+    for (const file of ['package.json', 'LICENSE', 'readme.md', 'installation.md', 'overview.md', 'ANGULAR-APF.md', 'docs/ANGULAR-FORMS.md', 'docs/ACCESSIBLE-VISUAL-STATES.md', 'docs/ACCESSIBILITY-COMPATIBILITY.md', ...fontFiles]) {
       assert.ok(packed.has(file), `Missing from npm tarball: ${file}`);
     }
     for (const file of packed) {

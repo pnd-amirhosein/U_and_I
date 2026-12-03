@@ -1,0 +1,131 @@
+// Run after a fresh npm run build. This exercises the actual lazy Stencil
+// loader, not mocked decorators or DOM fixtures assembled from render methods.
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const mime = { '.js':'text/javascript', '.css':'text/css', '.json':'application/json', '.woff2':'font/woff2', '.woff':'font/woff' };
+const server = createServer(async (req,res)=>{
+  try {
+    const path = decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
+    if (path === '/') {
+      res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});
+      res.end('<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="/dist/ensemble-ui/ensemble-ui.css"></head><body style="padding:16px"><main></main></body></html>');
+      return;
+    }
+    const file = resolve(root, '.'+path);
+    if (![resolve(root,'loader'),resolve(root,'dist')].some(dir=>file.startsWith(dir+sep))) {res.writeHead(404).end();return;}
+    const bytes=await readFile(file);
+    res.writeHead(200,{'Content-Type':mime[extname(file)]??'application/octet-stream'});res.end(bytes);
+  } catch {res.writeHead(404).end();}
+});
+let browser;
+const settle = page=>page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+const entries = page=>page.evaluate(()=>Array.from(new FormData(document.querySelector('#profile')).entries()));
+const sortedEntries = values=>values.map(v=>JSON.stringify(v)).sort();
+const expected = [['username','Alex'],['notes','Notes'],['country','{"code":"DE","name":"Germany"}'],['suggestion','Alpha'],['tags','one'],['tags','two'],['date','2024-02-29'],['group','a'],['standalone','yes'],['level','0.25'],['mode','1'],['accent','#AABBCC']];
+try {
+  const { default: puppeteer } = await import('puppeteer'); // existing dev dependency
+  await readFile(resolve(root,'loader/index.js'));
+  await new Promise((ok,fail)=>{server.once('error',fail);server.listen(0,'127.0.0.1',ok);});
+  browser=await puppeteer.launch({headless:true,...(process.env.EUI_BROWSER_EXECUTABLE?{executablePath:process.env.EUI_BROWSER_EXECUTABLE}:{})});
+  for(const [dir,scheme] of [['ltr','light'],['rtl','dark'],['ltr','dark'],['rtl','light']]) {
+    const page=await browser.newPage();
+    const errors=[];
+    page.on('pageerror',err=>errors.push(err.message));
+    try {
+      await page.goto(`http://127.0.0.1:${server.address().port}/`,{waitUntil:'load'});
+      await page.evaluate(async ({dir,scheme})=>{
+        document.documentElement.dir=dir;
+        document.documentElement.lang=dir==='rtl'?'fa':'en';
+        document.documentElement.setAttribute('data-eui-scheme',scheme);
+        const {defineCustomElements}=await import('/loader/index.js');
+        await defineCustomElements(window);
+        const form=document.createElement('form');form.id='profile';
+        const fieldset=document.createElement('fieldset');fieldset.id='fields';form.append(fieldset);
+        const add=(tag,id,name,props={},parent=fieldset)=>{
+          const el=document.createElement(tag);el.id=id;
+          if(name)el.setAttribute('name',name);
+          Object.assign(el,props);parent.append(el);return el;
+        };
+        const country={code:'DE',name:'Germany'};
+        add('eui-input','username','username',{defaultValue:'Alex'});
+        add('eui-textarea','notes','notes',{defaultValue:'Notes'});
+        add('eui-dropdown','country','country',{data:[country],displayField:'name',defaultSelection:country});
+        add('eui-auto-complete','suggestion','suggestion',{defaultValue:'Alpha',fetchSuggestions:async()=>[]});
+        add('eui-chips','tags','tags',{defaultValue:['one','two'],data:['one','two']});
+        add('eui-datepicker','date','date',{defaultSelection:new Date(2024,1,29)});
+        add('eui-checkbox','consent','consent',{defaultValue:'partial',required:true});
+        const group=add('eui-radio-group','group','group',{defaultValue:'a'});
+        add('eui-radio','radio-a','ignored',{value:'a'},group).textContent='First';
+        add('eui-radio','radio-b','ignored',{value:'b'},group).textContent='Second';
+        add('eui-radio','standalone','standalone',{value:'yes',checked:true}).textContent='Standalone';
+        add('eui-slider','level','level',{defaultValue:.25});
+        add('eui-toggle','mode','mode',{data:[{text:'One'},{text:'Two'}],defaultValue:1});
+        const main=document.querySelector('main');main.append(form);
+        add('eui-color-picker','accent','accent',{defaultValue:'#AABBCC',form:'profile'},main);
+        add('eui-tab','tabs',null,{data:[{title:'One'},{title:'Two'}],defaultValue:0},main);
+        add('eui-snackbar','notice',null,{open:false,dismiss:true,awakeTime:0,message:'Saved'},main);
+        const hosts=[...document.querySelectorAll('main *')].filter(el=>el.localName.startsWith('eui-'));
+        let timeout;
+        try {
+          await Promise.race([Promise.all(hosts.map(async el=>{await customElements.whenDefined(el.localName);await el.componentOnReady();})),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('Stencil hydration timed out; run a fresh npm run build')),30000);})]);
+        } finally {clearTimeout(timeout);}
+      },{dir,scheme});
+      await page.waitForSelector('#country input');
+      await settle(page);
+      assert.deepEqual(sortedEntries(await entries(page)),sortedEntries(expected),`${dir}/${scheme}: exact accepted entries (no duplicate drafts or radio children)`);
+      // Respect the original border-only design while proving that real focus
+      // changes the rendered state without shifting its geometry.
+      await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+      for(const [id,kind] of [['username','input'],['notes','textarea']]) {
+        const native=`#${id} ${kind}`, field=`#${id} .${kind}`;
+        await page.$eval(native,el=>el.blur());await settle(page);
+        const visual=()=>page.$eval(field,el=>{
+          const css=getComputedStyle(el), rect=el.getBoundingClientRect();
+          return {border:css.borderColor,width:css.borderTopWidth,outline:css.outlineStyle,shadow:css.boxShadow,w:rect.width,h:rect.height};
+        });
+        const resting=await visual();await page.focus(native);await settle(page);
+        const focused=await visual();
+        assert.notEqual(focused.border,resting.border,`${kind}: focus changes existing border`);
+        assert.equal(focused.outline,'none',`${kind}: no outer focus outline`);
+        assert.equal(focused.shadow,resting.shadow,`${kind}: no extra shadow`);
+        assert.deepEqual([focused.width,focused.w,focused.h],[resting.width,resting.w,resting.h],`${kind}: no focus layout shift`);
+      }
+
+      assert.equal(await page.$eval('#profile',f=>f.checkValidity()),false,'partial required checkbox is invalid');
+      await page.$eval('#consent',el=>el.shadowRoot.querySelector('[role=checkbox]').focus());
+      await page.keyboard.press('Space');await settle(page);
+      assert.equal(await page.$eval('#profile',f=>f.checkValidity()),true,'fully checked required checkbox is valid');
+      assert.deepEqual((await entries(page)).filter(e=>e[0]==='consent'),[['consent','true']]);
+      await page.focus('#level [role=slider]');await page.keyboard.press('End');await settle(page);
+      assert.deepEqual((await entries(page)).filter(e=>e[0]==='level'),[['level','1']]);
+      await page.$eval('#fields',el=>el.disabled=true);await settle(page);
+      assert.deepEqual(await entries(page),[['accent','#AABBCC']],'disabled fieldset omits owned values, external form retains value');
+      await page.$eval('#fields',el=>el.disabled=false);await settle(page);
+      await page.$eval('#profile',f=>{f.addEventListener('reset',e=>e.preventDefault(),{once:true});f.reset();});await settle(page);
+      assert.deepEqual((await entries(page)).filter(e=>e[0]==='level'),[['level','1']],'canceled reset retains accepted value');
+      await page.$eval('#profile',f=>f.reset());await settle(page);
+      assert.deepEqual(sortedEntries(await entries(page)),sortedEntries(expected),'reset restores initial accepted defaults');
+      assert.equal(await page.$eval('#profile',f=>f.checkValidity()),false);
+      const tab='#tabs [role=tab]';
+      await page.focus(tab);await page.keyboard.press(dir==='rtl'?'ArrowLeft':'ArrowRight');
+      assert.equal(await page.evaluate(()=>document.activeElement?.textContent?.trim()),'Two','roving tab focus');
+      assert.deepEqual(await page.$$eval(tab,els=>els.map(e=>e.getAttribute('aria-selected'))),['true','false'],'arrow does not commit tab');
+      await page.keyboard.press('Enter');await settle(page);
+      assert.deepEqual(await page.$$eval(tab,els=>els.map(e=>e.getAttribute('aria-selected'))),['false','true']);
+      assert.equal(await page.$eval('#notice .snck',el=>el.inert && el.getAttribute('aria-hidden')==='true'),true,'closed Snackbar is inert');
+      await page.$eval('#notice',el=>el.open=true);await settle(page);
+      await page.waitForFunction(()=>document.querySelector('#notice [role=status]')?.textContent.includes('Saved'));
+      assert.deepEqual(errors,[],'no uncaught component errors');
+      console.log(`PASS compiled native forms, keyboard and feedback: ${dir} / ${scheme}`);
+    } finally {await page.close();}
+  }
+  console.log('4 compiled-component smoke configurations passed. Not a full browser or AT conformance test.');
+} finally {
+  await browser?.close();
+  if(server.listening) await new Promise(ok=>server.close(ok));
+}

@@ -192,8 +192,14 @@ eui-color-picker .clp[data-eui-readonly="true"] .preview { cursor: default; }
   accent-color: var(--color-primary-300);
 }
 
-.eui-color-picker-popup :is(.hue-slider, .color-channel input):focus-visible,
-:where(eui-color-picker) > .clp > [role="button"]:focus-visible {
+.eui-color-picker-popup :is(.hue-slider, .color-channel input):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
+}
+
+:where(eui-color-picker) > .clp:has(> [role="button"]:focus-visible) { border-color: var(--eui-focus-border, var(--color-primary-300)); }
+:where(eui-color-picker) > .clp > .preview:focus-visible { outline: none; }
+:where(eui-color-picker) > .clp > :is(.value, .copy)[role="button"]:focus-visible { outline: none; background-color: var(--eui-popup-hover-background, var(--color-secondary-300)); color: var(--eui-popup-hover-text, var(--color-neutral-800)); }
+@media (forced-colors: active) {
+    :where(eui-color-picker) > .clp > [role="button"]:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
 }

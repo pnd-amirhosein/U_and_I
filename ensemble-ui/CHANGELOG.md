@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.0.58
+
+### EUI-6.10 follow-up · Focus styling correction and Phase 6 handoff
+
+- Restore border-only focus on text fields and compound triggers; use existing borders, hover surfaces or track colors on other controls. Preserve validation cues, selection markers and forced-color fallback.
+- Retain native standalone Radio and color range focus indicators where arbitrary surfaces make border-only focus unreliable. No component logic, public API, token or dependency changes.
+- Update permanent focus regression contracts and document browser setup and final Phase 6 roadmap.
+
+## 0.0.57
+
+### EUI-6.10 · Accessibility validation and compatibility review
+
+- Review all 39 component registrations, native form ownership, and Angular adapter coverage; preserve open accessibility debt in a tracked registry and phase-closing report.
+- Add `verify:accessibility` before build cleanup, including negative contract regressions. Add opt-in compiled Chromium smoke harness for native forms, keyboard and feedback.
+- Publish the compatibility reference and verify both Phase 6 visual-state and compatibility documentation; no runtime behavior, dependency, public API or CSS baseline changes. Eight new source regression groups.
+
 ## 0.0.56
 
 ### EUI-6.09 · Accessible visual states and motion

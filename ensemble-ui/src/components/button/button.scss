@@ -394,11 +394,15 @@ eui-button .btn > eui-icon.eui-button-loading {
   eui-button .btn > eui-icon.eui-button-loading { animation: none; }
 }
 
-eui-button button:focus-visible {
-    outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
-    outline-offset: 2px;
+eui-button button.btn:focus-visible {
+    outline: none;
+    border-color: currentColor;
 }
 
 @media (prefers-reduced-motion: reduce) {
     eui-button .btn { transition: none; }
+}
+
+@media (forced-colors: active) {
+    eui-button button.btn:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
 }

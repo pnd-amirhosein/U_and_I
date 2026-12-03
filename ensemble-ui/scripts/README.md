@@ -115,3 +115,7 @@ Run `npm run verify:css` to check the authored core SCSS against `scripts/css-ba
 ## Accessibility and forms inventory
 
 `npm run audit:accessibility -- --summary` prints source evidence counts; `node scripts/audit-accessibility.mjs` emits the full line-level report. The read-only audit uses the existing TypeScript and PostCSS dependencies, scans all registered TSX components recursively, records explicit JSX and imperative evidence separately, and reviews authored SCSS and Angular integration. It does not resolve arbitrary spreads/HTML, compiled DOM, transitive behavior, computed styles or assistive technology semantics. No build gate is added. See `docs/ACCESSIBILITY-FORMS-AUDIT.md`.
+
+## Accessibility compatibility gate and compiled smoke checks
+
+`npm run verify:accessibility` compares the reviewed component registry with authored native/role/form contracts and Angular selector/bridge coverage. It runs before build cleanup; it is not WCAG conformance validation and does not replace behavioral tests. Review intentional contract changes explicitly. After a fresh `npm run build`, run `npm run test:browser:a11y` to exercise real lazy-loaded Stencil controls in Chromium using the existing Puppeteer dependency; missing prerequisites fail rather than skip. See `docs/ACCESSIBILITY-COMPATIBILITY.md` for the matrix and remaining validation.

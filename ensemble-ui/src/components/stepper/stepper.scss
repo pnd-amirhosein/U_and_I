@@ -173,6 +173,11 @@ eui-stepper .stp[data-eui-disabled="true"] .step .bottom { cursor: not-allowed; 
 
 
 eui-stepper .stp .bottom:focus-visible {
-    outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
-    outline-offset: -2px;
+    outline: none;
+    background-color: var(--eui-popup-hover-background, var(--color-secondary-300));
+    color: var(--eui-popup-hover-text, var(--color-neutral-800));
+}
+
+@media (forced-colors: active) {
+    eui-stepper .stp .bottom:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
 }

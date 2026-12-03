@@ -33,7 +33,8 @@ test('Tree scopes both bare list states and generic classes without increasing s
     assert.ok(selectors.includes(':where(eui-tree .tree) li:hover'));
     assert.ok(selectors.includes(':where(eui-tree .tree) li:has(.selected):not(:has(> .children))'));
     assert.ok(selectors.every(selector => selector.startsWith(':where(eui-tree')));
-    assert.equal(selectors.length, 20); // includes selected-title and forced-colors focus rules
+    assert.equal(selectors.length, 21); // includes selected-title, focused selection and forced-colors fallback
+    assert.ok(selectors.includes(':where(eui-tree) .tree li[aria-selected="true"]:focus-visible > .tree-item > .title'));
     assert.ok(selectors.includes(':where(eui-tree) .tree li[aria-selected="true"] > .tree-item > .title'));
     assert.ok(selectors.includes(':where(eui-tree) .tree li:focus-visible > .tree-item'));
     assert.ok(selectors.includes(':where(eui-tree) .tree-item > .title'));

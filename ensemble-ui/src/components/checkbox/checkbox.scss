@@ -101,8 +101,8 @@ input {
 .chk[aria-readonly="true"] { cursor: default; }
 
 .chk:focus-visible {
-    outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
-    outline-offset: 2px;
+    outline: none;
+    border-color: var(--eui-checkbox-focus-color, var(--eui-focus-border, var(--color-primary-300)));
 }
 
 // Reserve a target-sized host without scaling the three visual Checkbox sizes.
@@ -124,7 +124,7 @@ input {
 }
 .chk:dir(rtl)::after { transform: translate(50%, -50%); }
 @media (forced-colors: active) {
-    .chk:focus-visible { outline-color: Highlight; }
+    .chk:focus-visible { border-color: Highlight; outline: 2px solid Highlight; outline-offset: 2px; }
     .chk[aria-checked="true"], .chk[aria-checked="mixed"] { outline: 1px solid CanvasText; outline-offset: -1px; }
     .chk[aria-checked="true"]:focus-visible, .chk[aria-checked="mixed"]:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
 }

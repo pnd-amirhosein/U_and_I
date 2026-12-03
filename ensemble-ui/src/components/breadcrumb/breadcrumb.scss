@@ -49,8 +49,13 @@
 
 
 :where(eui-breadcrumb) .brd--item:focus-visible {
-    outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
-    outline-offset: -2px;
+    outline: none;
+    background-color: var(--eui-popup-hover-background, var(--color-secondary-300));
+    color: var(--eui-popup-hover-text, var(--color-neutral-800));
 }
 
 :where(eui-breadcrumb) > .brd .brd--item { min-inline-size: var(--space-3xl); min-block-size: var(--space-3xl); }
+
+@media (forced-colors: active) {
+    :where(eui-breadcrumb) .brd--item:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
+}

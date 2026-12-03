@@ -87,9 +87,14 @@ test('Knob snaps to the accepted value on reduced motion and can stop an already
     reducedMotion=true;callback();assert.equal(c.progressPath.style.strokeDasharray,'75 100');
     c.value=0;c.onValueChanged();assert.equal(c.progressPath.style.strokeDasharray,'0 100');assert.ok(canceled>=2);
 });
-test('Input and Textarea keyboard focus uses a separate outline; message-less errors have a non-color border pattern',()=>{
+test('Input and Textarea use their existing border for focus; errors retain a non-color pattern',()=>{
     for(const name of ['input','textarea']){
-        const tree=css(name);const focus=rule(tree,`&:has(${name}:focus-visible)`);assert.match(value(focus,'outline'),/^2px solid/);assert.equal(value(focus,'outline-offset'),'2px');
+        const tree=css(name);const base=`:where(eui-${name}) > .${name}-wrapper .${name}`;
+        const focus=rule(tree,`${base}:focus-within`);
+        assert.match(value(focus,'border-color'),new RegExp(`^var\\(--eui-${name}-focus-border`));
+        for(const property of ['outline','outline-offset','box-shadow','border','border-width'])assert.equal(value(focus,property),undefined);
+        assert.equal(value(rule(tree,`${base}.danger:focus-within`),'border-style'),'dashed');
+        let system=false;tree.walkAtRules('media',r=>{if(r.params==='(forced-colors: active)')r.walkRules(x=>{if(x.selector===`${base}:focus-within`&&value(x,'border-color')==='Highlight')system=true;});});assert.ok(system);
         assert.equal(value(rule(tree,`:where(eui-${name}) > .${name}-wrapper:not(:has(.alert.danger)) .${name}.danger`),'border-style'),'dashed');
     }
 });
@@ -103,4 +108,28 @@ test('Selected navigation and keyboard option states keep non-color markers and 
     for(const [name,sel] of [['tab',':where(eui-tab) > .tb .selected-tab .title'],['toggle',':where(eui-toggle) > .tgl .item.selected'],['paginator',':where(eui-paginator) > .pg .item[aria-current="page"]'],['tree',':where(eui-tree) .tree li[aria-selected="true"] > .tree-item > .title']]){
         const tree=css(name);assert.equal(value(rule(tree,sel),'text-decoration'),'underline');let forced=false;tree.walkAtRules('media',r=>{if(r.params==='(forced-colors: active)')forced=true;});assert.ok(forced,name);
     }
+});
+
+
+test('Normal-mode navigation and popup focus use shared hover colors; forced colors retain a visible fallback',()=>{
+    const names=['breadcrumb','calendars','chips','datepicker','dropdown','autocomplete','paginator','side-nav','stepper','tab','toggle','tree'];
+    for(const name of names){
+        const tree=css(name);let normal=0,system=0;
+        tree.walkRules(r=>{
+            if(!/focus-visible|keyboard-active/.test(r.selector))return;
+            let forced=false;for(let p=r.parent;p;p=p.parent)if(p.type==='atrule'&&p.name==='media'&&p.params==='(forced-colors: active)')forced=true;
+            if(forced){if(value(r,'outline')?.includes('Highlight'))system++;return;}
+            if(value(r,'outline')==='none')normal++;
+            assert.ok(!value(r,'outline')||value(r,'outline')==='none',`${name}: ${r.selector}`);
+            assert.equal(value(r,'box-shadow'),undefined,`${name}: ${r.selector}`);
+        });
+        assert.ok(normal&&system,name);
+    }
+});
+test('Bordered controls retain border geometry and native range / forced-color exceptions',()=>{
+    const button=rule(css('button'),'eui-button button.btn:focus-visible');
+    assert.equal(value(button,'border-color'),'currentColor');assert.equal(value(button,'outline'),'none');
+    const checkbox=rule(css('checkbox'),'.chk:focus-visible');assert.match(value(checkbox,'border-color'),/--eui-checkbox-focus-color/);assert.equal(value(checkbox,'outline'),'none');
+    const picker=css('color-picker');const trigger=rule(picker,':where(eui-color-picker) > .clp:has(> [role="button"]:focus-visible)');assert.match(value(trigger,'border-color'),/--eui-focus-border/);
+    const range=rule(picker,'.eui-color-picker-popup :is(.hue-slider, .color-channel input):focus-visible');assert.match(value(range,'outline'),/solid currentColor/);
 });

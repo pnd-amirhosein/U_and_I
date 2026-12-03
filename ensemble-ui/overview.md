@@ -202,3 +202,13 @@ See [Angular forms](docs/ANGULAR-FORMS.md). The optional `ensemble-ui/angular/fo
 ## Accessible visual states and motion (EUI-6.09)
 
 See [accessible visual states](docs/ACCESSIBLE-VISUAL-STATES.md). Default contrast improvements use existing semantic roles; Button text defaults account for variant backgrounds. Selected states, errors and keyboard focus have non-color cues, with targeted forced-colors support. Motion preferences suppress nonessential transitions and Knob interpolation. Chips previews wrap whole bounded pills into a single visible row while preserving full selection data. All four showcase link lists are alphabetical. Native and Angular forms contracts remain intact. React and Vue idiomatic forms adapters are proposed for Phase 9, not implemented in this release.
+
+## Accessibility compatibility review (EUI-6.10)
+
+See [the Phase 6 compatibility review](docs/ACCESSIBILITY-COMPATIBILITY.md) and [the visual-state reference](docs/ACCESSIBLE-VISUAL-STATES.md). `npm run verify:accessibility` checks reviewed source contracts before build cleanup; the syntax inventory remains informational. Run `npm run test:browser:a11y` after a fresh full build for the compiled native-form, keyboard and feedback smoke scenarios. Real cross-browser and assistive technology checks remain open; no conformance score is claimed. React/Vue forms integration remains planned in Phase 9.
+
+## Phase 6 final focus styling correction (v0.0.58)
+
+See [accessible visual states](docs/ACCESSIBLE-VISUAL-STATES.md) and [Phase 6 compatibility review](docs/ACCESSIBILITY-COMPATIBILITY.md). Bordered fields use their existing border on focus; compound actions and navigation use visible hover surfaces without decorative outer outlines. Forced colors and color range controls retain necessary focus indicators. Phase 7 starts at projected v0.0.59 after acceptance.
+
+Full engineering retrospective and roadmap: [Overdrive Phases 1–6](docs/OVERDRIVE-PHASE-6-REPORT.md).

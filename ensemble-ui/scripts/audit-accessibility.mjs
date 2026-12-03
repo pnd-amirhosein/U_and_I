@@ -39,7 +39,7 @@ export function inspectAccessibilitySource(file, text) {
     const tag = literal(option('tag'));
     if (!tag) throw new Error(`Nonliteral component tag: ${file}`);
     const entry = { tag, file, line: line(component), shadow: !!option('shadow') && option('shadow').kind !== ts.SyntaxKind.FalseKeyword,
-      formAssociated: option('formAssociated')?.getText(source) ?? null, elements: [], calls: [], assignments: [], listeners: [], methods: [], props: [], objectAttributes: [] };
+      formAssociated: option('formAssociated')?.getText(source) ?? null, elements: [], calls: [], assignments: [], listeners: [], methods: [], props: [], internals: [], objectAttributes: [] };
     for (const member of cls.members) {
       const name = member.name?.getText(source);
       for (const d of decorators(member)) {
@@ -48,6 +48,7 @@ export function inspectAccessibilitySource(file, text) {
         if (kind === 'Listen') entry.listeners.push({ line: line(d), event: literal(d.expression.arguments[0]), expression: d.expression.getText(source), method: name });
         if (kind === 'Method') entry.methods.push({ line: line(d), name });
         if (kind === 'Prop') entry.props.push({ line: line(d), name });
+        if (kind === 'AttachInternals') entry.internals.push({ line: line(d), name });
       }
       if (name && formApi.test(name)) entry.calls.push({ line: line(member), kind: 'form-member', expression: name });
     }
@@ -72,6 +73,7 @@ export function inspectAccessibilitySource(file, text) {
         else if (name === 'addEventListener' || name === 'removeEventListener') kind = 'listener';
         else if (['focus', 'blur', 'focusNativeControl'].includes(name)) kind = 'focus';
         else if (formApi.test(name)) kind = 'form-api';
+        else if (name === 'syncCompoundForm') kind = 'form-sync';
         else if (['getNativeAttributes', 'withoutInteractionFlags'].includes(name)) kind = 'attribute-forwarding';
         else if (['setAttribute', 'removeAttribute', 'toggleAttribute'].includes(name)) {
           const attr = literal(node.arguments[0]);

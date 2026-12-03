@@ -70,12 +70,6 @@
 
         }
 
-        &:has(textarea:focus-visible) {
-            border-color: var(--eui-textarea-focus-border, var(--eui-focus-border, var(--color-primary-300)));
-            outline: 2px solid var(--eui-textarea-focus-border, var(--eui-focus-border, var(--color-primary-300)));
-            outline-offset: 2px;
-        }
-
         &.danger {
             border-color: var(--eui-textarea-invalid-color, var(--eui-field-invalid, var(--color-danger-400)));
             @include scheme.dark { border-color: var(--eui-textarea-invalid-color, var(--eui-field-invalid, var(--color-danger-200))); }
@@ -202,16 +196,25 @@
 }
 
 :where(eui-textarea) > .textarea-wrapper .icon-bar eui-icon[role="button"]:focus-visible {
-    outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
-    outline-offset: -2px;
+    outline: none;
+    background-color: var(--eui-popup-hover-background, var(--color-secondary-300));
+    color: var(--eui-popup-hover-text, var(--color-neutral-800));
     border-radius: var(--radius-sm);
 }
 
 @media (prefers-reduced-motion: reduce) {
     :where(eui-textarea) > .textarea-wrapper .textarea { transition: none; }
 }
+:where(eui-textarea) > .textarea-wrapper .textarea:focus-within {
+    border-color: var(--eui-textarea-focus-border, var(--eui-focus-border, var(--color-primary-300)));
+}
+:where(eui-textarea) > .textarea-wrapper .textarea.danger:focus-within { border-style: dashed; }
 @media (forced-colors: active) {
-    :where(eui-textarea) > .textarea-wrapper .textarea:has(textarea:focus-visible) { outline-color: Highlight; }
+    :where(eui-textarea) > .textarea-wrapper .textarea:focus-within { border-color: Highlight; }
 }
 
 :where(eui-textarea) > .textarea-wrapper:not(:has(.alert.danger)) .textarea.danger { border-style: dashed; }
+
+@media (forced-colors: active) {
+    :where(eui-textarea) > .textarea-wrapper .icon-bar eui-icon[role="button"]:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
+}
