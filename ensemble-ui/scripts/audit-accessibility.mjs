@@ -132,7 +132,7 @@ export function auditAccessibility(root = rootPath) {
   const components = files(root, 'src/components', /\.tsx$/).flatMap(file => inspectAccessibilitySource(file, read(file))).sort((a, b) => a.tag.localeCompare(b.tag, 'en'));
   if (new Set(components.map(c => c.tag)).size !== components.length) throw new Error('Duplicate component registration');
   const styles = [...files(root, 'src/components', /\.scss$/), ...files(root, 'packages/core/theme', /\.scss$/)].filter(file => !file.endsWith('/tokens.scss')).map(file => inspectAccessibilityStyles(file, read(file)));
-  const angular = ['stencil.config.ts', ...files(root, 'angular-build/src', /\.tsx?$/).filter(file => !file.startsWith('angular-build/src/generated/') && !file.endsWith('.d.ts'))].map(file => inspectAngularSource(file, read(file)));
+  const angular = ['stencil.config.ts', ...files(root, 'angular-build', /\.tsx?$/).filter(file => !file.startsWith('angular-build/src/generated/') && !file.endsWith('.d.ts'))].map(file => inspectAngularSource(file, read(file)));
   const hasKey = c => c.elements.some(e => e.attrs.some(a => /^onkey(?:down|up|press)$/i.test(a.name))) || c.listeners.some(l => /(?:^|:)key(?:down|up|press)$/i.test(l.event ?? '')) || c.calls.some(call => call.kind === 'listener' && /^key(?:down|up|press)$/i.test(call.argument ?? '')) || c.assignments.some(a => /^onkey(?:down|up|press)$/i.test(a.property));
   const count = predicate => components.filter(predicate).length;
   return { scope: 'Handwritten component TSX and SCSS evidence, authored Angular generator/adapter source. Syntax inventory only; not rendered DOM, transitive behavior, accessibility tree or WCAG conformance.',

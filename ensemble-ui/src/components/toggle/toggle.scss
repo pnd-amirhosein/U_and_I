@@ -46,11 +46,12 @@
         color: var(--color-neutral-100);
 
         @include scheme.dark {
-            color: var(--color-neutral-700);
+            color: var(--color-neutral-50);
         }
 
         &.selected {
             color: var(--eui-toggle-active-color, var(--eui-action-primary, var(--color-primary-300)));
+            @include scheme.dark { color: var(--color-primary-100); }
         }
 
     }
@@ -98,4 +99,15 @@ eui-toggle .tgl[data-eui-readonly="true"] .item { cursor: default; }
 :where(eui-toggle) > .tgl .item:focus-visible {
     outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
     outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-neutral-50);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(eui-toggle) > .tgl :is(.island, .item) { transition: none; }
+}
+
+:where(eui-toggle) > .tgl .item.selected { text-decoration: underline; text-underline-offset: .2em; }
+@media (forced-colors: active) {
+    :where(eui-toggle) > .tgl .item.selected { border: 1px solid Highlight; }
+    :where(eui-toggle) > .tgl .item:focus-visible { outline-color: Highlight; }
 }

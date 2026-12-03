@@ -1175,3 +1175,18 @@ eui-calendar {
     outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
     outline-offset: -2px;
 }
+
+:where(eui-month-card) .day-cell[aria-pressed="true"],
+:where(eui-year-card) .day-cell[aria-pressed="true"],
+:where(eui-decade-card) .year-cell[aria-pressed="true"] {
+    text-decoration: underline;
+    text-underline-offset: .15em;
+    @include scheme.dark { color: var(--color-success-200); }
+}
+@media (forced-colors: active) {
+    :where(eui-month-card) .day-cell[aria-pressed="true"],
+    :where(eui-year-card) .day-cell[aria-pressed="true"],
+    :where(eui-decade-card) .year-cell[aria-pressed="true"] { border: 1px solid Highlight; }
+    :where(eui-month-view) .day-cell[aria-pressed="true"],
+    :where(eui-week-view) .day-cell[aria-pressed="true"] { outline: 1px solid Highlight; outline-offset: -1px; }
+}

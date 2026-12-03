@@ -42,11 +42,11 @@
         &.selected-tab {
             flex-grow: 1;
             background-color: var(--eui-tab-selected-background, var(--eui-selection-surface, var(--color-secondary-100)));
-            color: var(--eui-tab-selected-text, var(--eui-selection-text, var(--color-secondary-400)));
+            color: var(--eui-tab-selected-text, var(--eui-selection-text, var(--color-secondary-500)));
 
             @include scheme.dark {
                 background-color: var(--eui-tab-selected-background, var(--eui-selection-surface, var(--color-secondary-400)));
-                color: var(--eui-tab-selected-text, var(--eui-selection-text, var(--color-secondary-100)));
+                color: var(--eui-tab-selected-text, var(--eui-selection-text, var(--color-neutral-50)));
             }
 
             &:hover {
@@ -114,4 +114,18 @@ eui-tab .tb[data-eui-readonly="true"] .tab-item { cursor: default; }
 :where(eui-tab) .tab-item:focus-visible {
     outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
     outline-offset: -2px;
+}
+
+:where(eui-tab) > .tb .selected-tab .title {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+@media (forced-colors: active) {
+    :where(eui-tab) > .tb .selected-tab { border: 1px solid Highlight; }
+    :where(eui-tab) .tab-item:focus-visible { outline-color: Highlight; }
+}
+
+:where(eui-tab) > .tb .selected-tab:focus-visible { outline-color: currentColor; }
+@media (forced-colors: active) {
+    :where(eui-tab) > .tb .selected-tab:focus-visible { outline-color: Highlight; }
 }

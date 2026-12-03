@@ -20,7 +20,7 @@ await runMain('Package verification', async () => {
   log.success(`${files.length} unique export targets exist.`);
 
   log.step('Checking actual package resolution');
-  for (const entry of ['','/loader','/react','/angular','/vue','/styles.css','/metadata/manifest.json',
+  for (const entry of ['','/loader','/react','/angular','/angular/forms','/vue','/styles.css','/metadata/manifest.json',
     '/theme','/components/eui-button.js','/components/eui-button','/dist/components/eui-button.js','/dist/components/eui-button']) {
     const resolved = import.meta.resolve(`${pkg.name}${entry}`);
     assert.ok(resolved.startsWith('file:'), `Cannot resolve ${entry}`);
@@ -63,7 +63,7 @@ await runMain('Package verification', async () => {
     for (const file of [...files, ...themeFiles]) assert.ok(packed.has(file), `Missing from npm tarball: ${file}`);
     const fonts = await readdir(new URL('../src/fonts/', import.meta.url), { withFileTypes: true });
     const fontFiles = fonts.filter(entry => entry.isFile()).map(entry => `dist/ensemble-ui/fonts/${entry.name}`);
-    for (const file of ['package.json', 'LICENSE', 'readme.md', 'installation.md', 'overview.md', 'ANGULAR-APF.md', ...fontFiles]) {
+    for (const file of ['package.json', 'LICENSE', 'readme.md', 'installation.md', 'overview.md', 'ANGULAR-APF.md', 'docs/ANGULAR-FORMS.md', ...fontFiles]) {
       assert.ok(packed.has(file), `Missing from npm tarball: ${file}`);
     }
     for (const file of packed) {

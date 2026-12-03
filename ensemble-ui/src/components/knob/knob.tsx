@@ -69,6 +69,12 @@ export class EUIKnob {
 
         const animate = () => {
 
+            if (this.hostEl.ownerDocument?.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+                this.currentPercent = target;
+                this.updateStroke();
+                return;
+            }
+
             const diff = target - this.currentPercent;
 
             if (Math.abs(diff) < 0.001) {

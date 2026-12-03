@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.0.56
+
+### EUI-6.09 · Accessible visual states and motion
+
+- Improve default semantic contrast pairs and variant Button text; add non-color selected/error markers, distinct field focus and targeted forced-colors support.
+- Respect reduced motion in additional controls and detached popups, including in-flight Knob animation. Preserve compact visual sizes while expanding selected pointer targets.
+- Fit whole Chips preview pills to the available inline width; reserve compact idle input space and retain the total selection counter and full-label menu.
+- Alphabetize the link-button navigation in all four showcases without changing routes or variants.
+- Add ten regression groups. No new dependencies, public API changes, token names or CSS baseline changes. See `docs/ACCESSIBLE-VISUAL-STATES.md`.
+
+## 0.0.55
+
+### EUI-6.08 follow-up · Offline Angular consumer synchronization
+
+- Replace npm tarball installation during showcase synchronization with an offline npm pack file inventory and a local published-file snapshot. Do not re-resolve the consumer dependency tree or change its manifest/lockfile.
+- Reuse individually installed library runtime dependencies without linking its whole node_modules; keep Angular and RxJS peers consumer-owned and verify physical identity.
+- Stage the replacement before activation, restore the previous package or junction if verification fails, and clear the Angular cache only after successful synchronization. Add seven tooling regression groups. No new dependencies or component changes. EUI-6.09 remains pending.
+
+## 0.0.54
+
+### EUI-6.08 follow-up · Angular consumer hotfix
+
+- Bind `required` as a boolean in the showcase, its compiled consumer fixture and Angular forms examples. Preserve the generated wrapper contract and strict templates.
+- Make the exported Checkbox validator accept a structural value-bearing control without exposing Angular’s nominal AbstractControl type as its parameter.
+- Install a fresh packed local library before launching the Angular wrapper showcase; verify both APF entrypoints share the consumer’s Angular and RxJS peers by physical resolution. Preserve the consumer manifest and lockfile, and clear the Angular build cache.
+- Add four tooling and two adapter regression groups. No component, CSS, token or dependency changes. EUI-6.09 remains pending.
+
+## 0.0.53
+
+### EUI-6.08 · Angular forms integration
+
+- Add opt-in standalone `EuiValueAccessor` for eleven value-bearing controls in the new `ensemble-ui/angular/forms` APF entrypoint. Preserve existing wrapper exports and core component APIs.
+- Bridge model writes, canonical change requests, delayed Angular updates, composite focus boundaries, disabled state and silent reset. Preserve domain values and add a four-state Checkbox required validator.
+- Add Angular Forms showcase and compiled-component consumer spec, 14 source regression groups, optional Angular Forms peer and APF verification gates. See `docs/ANGULAR-FORMS.md`.
+
 ## 0.0.52
 
 ### EUI-6.07 · Native form participation

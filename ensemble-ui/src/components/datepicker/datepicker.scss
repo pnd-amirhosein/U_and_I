@@ -23,6 +23,7 @@
     opacity: 0;
     transform: translateY(calc(var(--space-sm) * -1));
     transition: opacity var(--transition-fast), transform var(--transition-fast);
+    @media (prefers-reduced-motion: reduce) { transition: none; }
 
     &[style*="visibility: visible"] {
         opacity: 1;

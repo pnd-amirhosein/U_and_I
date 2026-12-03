@@ -41,7 +41,7 @@
 
 @mixin item-hover {
     background: var(--eui-popup-hover-background, var(--color-secondary-300));
-    color: var(--eui-popup-hover-text, var(--color-neutral-50));
+    color: var(--eui-popup-hover-text, var(--color-neutral-800));
 }
 
 @mixin dark-surface {

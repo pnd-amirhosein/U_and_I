@@ -189,3 +189,16 @@ See [accessible overlay contracts](docs/ACCESSIBLE-OVERLAYS.md). Dialogue is a n
 ## Native form participation (EUI-6.07)
 
 See [native form contracts](docs/NATIVE-FORMS.md). Nine compound controls use form-associated custom elements to submit accepted values, validate required selections, honor disabled fieldsets and reset without user-originated value notifications. Input, Textarea and standalone Radio continue using native inputs; compound editors never submit their internal query or duplicate the owning selection. Controlled resets preserve the latest parent-accepted value. No Angular forms adapter changes are included.
+
+## Angular forms integration (EUI-6.08)
+
+See [Angular forms](docs/ANGULAR-FORMS.md). The optional `ensemble-ui/angular/forms` secondary APF entrypoint exports `EuiValueAccessor` and `euiCheckboxRequired`. The standalone directive supports Reactive Forms and template-driven Forms for eleven canonical value-bearing components. It preserves domain values, accepts pending view changes before Angular callbacks, and treats linked detached editors as part of the focus boundary. Native form semantics remain independent; existing core and primary Angular wrapper exports are unchanged.
+
+### Angular wrapper showcase consumer isolation (v0.0.55)
+
+`npm run dev:angular` builds and synchronizes an offline published-file snapshot of EUI into the Angular showcase before launch. The `sync:angular` command can also be used before manual showcase builds and tests. The snapshot reuses installed runtime dependencies without re-resolving the consumer dependency tree. The consumer must resolve the same Angular/RxJS peers as its application, rather than inheriting the library’s development dependencies through a directory link. See [Angular forms](docs/ANGULAR-FORMS.md#local-angular-consumer-hotfix-v0055).
+
+
+## Accessible visual states and motion (EUI-6.09)
+
+See [accessible visual states](docs/ACCESSIBLE-VISUAL-STATES.md). Default contrast improvements use existing semantic roles; Button text defaults account for variant backgrounds. Selected states, errors and keyboard focus have non-color cues, with targeted forced-colors support. Motion preferences suppress nonessential transitions and Knob interpolation. Chips previews wrap whole bounded pills into a single visible row while preserving full selection data. All four showcase link lists are alphabetical. Native and Angular forms contracts remain intact. React and Vue idiomatic forms adapters are proposed for Phase 9, not implemented in this release.

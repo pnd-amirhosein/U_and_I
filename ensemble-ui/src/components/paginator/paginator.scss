@@ -194,3 +194,9 @@ eui-paginator .pg[data-eui-readonly="true"] .item { cursor: default; }
     outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
     outline-offset: -2px;
 }
+
+:where(eui-paginator) > .pg .item[aria-current="page"] { text-decoration: underline; text-underline-offset: .15em; }
+@media (forced-colors: active) {
+    :where(eui-paginator) > .pg .item[aria-current="page"] { outline: 1px solid Highlight; outline-offset: -1px; }
+    :where(eui-paginator) > .pg .item[role="button"]:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
+}

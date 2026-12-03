@@ -13,6 +13,7 @@
 
 .eui-autocomplete-suggestions {
   @include popup.shell;
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   @include popup.scrollbar;
 
   &[style*="visibility: visible"] {
@@ -46,4 +47,14 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(eui-auto-complete) .rotate { animation: none; }
+}
+
+.eui-autocomplete-suggestions li.keyboard-active { outline: 2px solid currentColor; outline-offset: -2px; }
+@media (forced-colors: active) {
+    .eui-autocomplete-suggestions li.keyboard-active { outline-color: Highlight; }
+    .eui-autocomplete-suggestions li[aria-selected="true"] { text-decoration: underline; }
 }

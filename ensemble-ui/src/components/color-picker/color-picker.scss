@@ -21,6 +21,7 @@
   transition:
     opacity var(--transition-fast),
     transform var(--transition-fast);
+    @media (prefers-reduced-motion: reduce) { transition: none; }
 
   &[style*="visibility: visible"] {
     opacity: 1;

@@ -30,7 +30,8 @@
         justify-content: center;
 
         &:last-of-type {
-            color: var(--eui-breadcrumb-current-text, var(--eui-text-accent, var(--color-secondary-300)));
+            color: var(--eui-breadcrumb-current-text, var(--eui-text-accent, var(--color-secondary-400)));
+            @include scheme.dark { color: var(--eui-breadcrumb-current-text, var(--eui-text-accent, var(--color-secondary-300))); }
         }
 
         &:hover {
@@ -51,3 +52,5 @@
     outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
     outline-offset: -2px;
 }
+
+:where(eui-breadcrumb) > .brd .brd--item { min-inline-size: var(--space-3xl); min-block-size: var(--space-3xl); }

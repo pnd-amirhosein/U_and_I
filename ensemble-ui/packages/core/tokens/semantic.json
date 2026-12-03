@@ -68,12 +68,12 @@
     "dark": "--color-neutral-600"
   },
   "--eui-field-invalid": {
-    "light": "--color-danger-300",
-    "dark": "--color-danger-300"
+    "light": "--color-danger-400",
+    "dark": "--color-danger-200"
   },
   "--eui-field-valid": {
-    "light": "--color-success-300",
-    "dark": "--color-success-300"
+    "light": "--color-success-400",
+    "dark": "--color-success-200"
   },
   "--eui-focus-border": {
     "light": "--color-primary-300",
@@ -88,8 +88,8 @@
     "dark": "--color-secondary-300"
   },
   "--eui-popup-hover-text": {
-    "light": "--color-neutral-50",
-    "dark": "--color-neutral-50"
+    "light": "--color-neutral-800",
+    "dark": "--color-neutral-800"
   },
   "--eui-selection-accent": {
     "light": "--color-secondary-300",
@@ -104,16 +104,16 @@
     "dark": "--color-secondary-400"
   },
   "--eui-selection-text": {
-    "light": "--color-secondary-400",
-    "dark": "--color-secondary-100"
+    "light": "--color-secondary-500",
+    "dark": "--color-neutral-50"
   },
   "--eui-status-danger-surface": {
     "light": "--color-danger-100",
     "dark": "--color-danger-400"
   },
   "--eui-status-danger-text": {
-    "light": "--color-danger-400",
-    "dark": "--color-danger-100"
+    "light": "--color-neutral-800",
+    "dark": "--color-neutral-50"
   },
   "--eui-status-info-surface": {
     "light": "--color-info-100",
@@ -128,8 +128,8 @@
     "dark": "--color-neutral-400"
   },
   "--eui-status-pending-text": {
-    "light": "--color-neutral-400",
-    "dark": "--color-neutral-200"
+    "light": "--color-neutral-900",
+    "dark": "--color-neutral-50"
   },
   "--eui-status-primary-surface": {
     "light": "--color-primary-100",
@@ -144,16 +144,16 @@
     "dark": "--color-success-400"
   },
   "--eui-status-success-text": {
-    "light": "--color-success-400",
-    "dark": "--color-success-100"
+    "light": "--color-success-500",
+    "dark": "--color-neutral-50"
   },
   "--eui-status-warning-surface": {
     "light": "--color-warning-100",
     "dark": "--color-warning-400"
   },
   "--eui-status-warning-text": {
-    "light": "--color-warning-400",
-    "dark": "--color-warning-100"
+    "light": "--color-neutral-800",
+    "dark": "--color-neutral-800"
   },
   "--eui-surface": {
     "light": "--color-neutral-50",
@@ -184,7 +184,7 @@
     "dark": "--color-neutral-50"
   },
   "--eui-text-accent": {
-    "light": "--color-secondary-300",
+    "light": "--color-secondary-400",
     "dark": "--color-secondary-300"
   },
   "--eui-text-disabled": {
@@ -192,8 +192,8 @@
     "dark": "--color-neutral-500"
   },
   "--eui-text-muted": {
-    "light": "--color-neutral-300",
-    "dark": "--color-neutral-500"
+    "light": "--color-neutral-400",
+    "dark": "--color-neutral-300"
   },
   "--eui-text-secondary": {
     "light": "--color-neutral-800",

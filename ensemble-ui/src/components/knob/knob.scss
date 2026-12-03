@@ -50,7 +50,8 @@ eui-knob {
         display: flex;
         align-items: center;
         justify-content: center;
-        color: var(--eui-knob-value-text, var(--eui-text-accent, var(--color-secondary-300)));
+        color: var(--eui-knob-value-text, var(--eui-text-accent, var(--color-secondary-400)));
+            @include scheme.dark { color: var(--eui-knob-value-text, var(--eui-text-accent, var(--color-secondary-300))); }
         font-size: var(--font-form-fontSize);
         font-weight: var(--font-form-fontWeight);
     }

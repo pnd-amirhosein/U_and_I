@@ -72,14 +72,18 @@
 
         &:has(textarea:focus-visible) {
             border-color: var(--eui-textarea-focus-border, var(--eui-focus-border, var(--color-primary-300)));
+            outline: 2px solid var(--eui-textarea-focus-border, var(--eui-focus-border, var(--color-primary-300)));
+            outline-offset: 2px;
         }
 
         &.danger {
-            border-color: var(--eui-textarea-invalid-color, var(--eui-field-invalid, var(--color-danger-300)));
+            border-color: var(--eui-textarea-invalid-color, var(--eui-field-invalid, var(--color-danger-400)));
+            @include scheme.dark { border-color: var(--eui-textarea-invalid-color, var(--eui-field-invalid, var(--color-danger-200))); }
         }
 
         &.success {
-            border-color: var(--eui-textarea-valid-color, var(--eui-field-valid, var(--color-success-300)));
+            border-color: var(--eui-textarea-valid-color, var(--eui-field-valid, var(--color-success-400)));
+            @include scheme.dark { border-color: var(--eui-textarea-valid-color, var(--eui-field-valid, var(--color-success-200))); }
         }
 
         .icon-bar {
@@ -138,11 +142,13 @@
         overflow-wrap: anywhere;
 
         &.danger {
-            color: var(--eui-textarea-invalid-color, var(--eui-field-invalid, var(--color-danger-300)));
+            color: var(--eui-textarea-invalid-color, var(--eui-field-invalid, var(--color-danger-400)));
+            @include scheme.dark { color: var(--eui-textarea-invalid-color, var(--eui-field-invalid, var(--color-danger-200))); }
         }
 
         &.success {
-            color: var(--eui-textarea-valid-color, var(--eui-field-valid, var(--color-success-300)));
+            color: var(--eui-textarea-valid-color, var(--eui-field-valid, var(--color-success-400)));
+            @include scheme.dark { color: var(--eui-textarea-valid-color, var(--eui-field-valid, var(--color-success-200))); }
         }
 
         .alert-text {
@@ -200,3 +206,12 @@
     outline-offset: -2px;
     border-radius: var(--radius-sm);
 }
+
+@media (prefers-reduced-motion: reduce) {
+    :where(eui-textarea) > .textarea-wrapper .textarea { transition: none; }
+}
+@media (forced-colors: active) {
+    :where(eui-textarea) > .textarea-wrapper .textarea:has(textarea:focus-visible) { outline-color: Highlight; }
+}
+
+:where(eui-textarea) > .textarea-wrapper:not(:has(.alert.danger)) .textarea.danger { border-style: dashed; }

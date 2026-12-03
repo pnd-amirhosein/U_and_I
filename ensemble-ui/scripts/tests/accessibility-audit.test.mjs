@@ -78,6 +78,7 @@ test('real audit covers the API inventory, all shared calendar views and authore
     assert.ok(report.components.some(c=>c.tag==='eui-checkbox' && c.shadow));
     assert.ok(report.styles.some(s=>s.file.endsWith('/global.scss')));
     assert.ok(report.angular.some(a=>a.file==='stencil.config.ts'));
+    assert.ok(report.angular.some(a=>a.file==='angular-build/forms/src/value-accessor.ts' && a.evidence.some(e=>e.identifier==='NG_VALUE_ACCESSOR')));
     assert.ok(report.angular.every(a=>!a.file.includes('/generated/')));
     const command = [join(root,'scripts/audit-accessibility.mjs'),'--summary'];
     assert.deepEqual(JSON.parse(execFileSync(process.execPath,command,{cwd:tmpdir(),encoding:'utf8'})),report.summary);

@@ -13,6 +13,7 @@
 
 .eui-dropdown-suggestions {
     @include popup.shell;
+    @media (prefers-reduced-motion: reduce) { transition: none; }
     @include popup.scrollbar;
 
     &[style*="visibility: visible"] {
@@ -68,3 +69,15 @@ eui-dropdown .dropdown[data-eui-readonly="true"] .menu-opener { cursor: default;
     clip-path: inset(50%);
     white-space: nowrap;
 }
+
+@media (prefers-reduced-motion: reduce) {
+    :where(eui-dropdown) .rotate { animation: none; }
+}
+
+.eui-dropdown-suggestions li.keyboard-active { outline: 2px solid currentColor; outline-offset: -2px; }
+@media (forced-colors: active) {
+    .eui-dropdown-suggestions li.keyboard-active { outline-color: Highlight; }
+    .eui-dropdown-suggestions li[aria-selected="true"] { text-decoration: underline; }
+}
+
+.eui-dropdown-suggestions li.selected-item { text-decoration: underline; text-underline-offset: .15em; }

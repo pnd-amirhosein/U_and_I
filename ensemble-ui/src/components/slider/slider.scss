@@ -8,9 +8,11 @@ eui-slider {
     background-color: var(--eui-slider-track, var(--eui-track, var(--color-neutral-100)));
     border-radius: var(--eui-slider-radius, var(--radius-lg));
     display: flex;
+    box-sizing: content-box;
+    background-clip: content-box;
 
     & {
-        transition: all 0.1s cubic-bezier(0.4, 0, 1, 1) !important;
+        transition: all 0.1s cubic-bezier(0.4, 0, 1, 1);
     }
 
     @include scheme.dark {
@@ -19,25 +21,31 @@ eui-slider {
 
     &.sld--sm {
         height: var(--space-xs);
+        padding-block: max(0px, calc((24px - var(--space-xs)) / 2));
 
         &:hover {
             height: calc(1.5 * var(--space-xs));
+            padding-block: max(0px, calc((24px - 1.5 * var(--space-xs)) / 2));
         }
     }
 
     &.sld--md {
         height: var(--space-md);
+        padding-block: max(0px, calc((24px - var(--space-md)) / 2));
 
         &:hover {
             height: calc(1.5 * var(--space-md));
+            padding-block: max(0px, calc((24px - 1.5 * var(--space-md)) / 2));
         }
     }
 
     &.sld--lg {
         height: var(--space-xl);
+        padding-block: max(0px, calc((24px - var(--space-xl)) / 2));
 
         &:hover {
             height: calc(1.5 * var(--space-xl));
+            padding-block: max(0px, calc((24px - 1.5 * var(--space-xl)) / 2));
         }
     }
 
@@ -54,4 +62,14 @@ eui-slider .sld[data-eui-readonly="true"] { cursor: default; }
 :where(eui-slider) > .sld:focus-visible {
     outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
     outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(eui-slider) > .sld { transition: none; }
+}
+
+@media (forced-colors: active) {
+    :where(eui-slider) > .sld { outline: 1px solid CanvasText; outline-offset: 0; }
+    :where(eui-slider) > .sld .sld--value { background-color: Highlight; forced-color-adjust: none; }
+    :where(eui-slider) > .sld:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
 }

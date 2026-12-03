@@ -104,3 +104,27 @@ input {
     outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
     outline-offset: 2px;
 }
+
+// Reserve a target-sized host without scaling the three visual Checkbox sizes.
+:host {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: max(24px, var(--space-3xl));
+    min-block-size: max(24px, var(--space-3xl));
+}
+.chk { position: relative; }
+.chk::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    transform: translate(-50%, -50%);
+    inline-size: max(100%, 24px, var(--space-3xl));
+    block-size: max(100%, 24px, var(--space-3xl));
+}
+.chk:dir(rtl)::after { transform: translate(50%, -50%); }
+@media (forced-colors: active) {
+    .chk:focus-visible { outline-color: Highlight; }
+    .chk[aria-checked="true"], .chk[aria-checked="mixed"] { outline: 1px solid CanvasText; outline-offset: -1px; }
+    .chk[aria-checked="true"]:focus-visible, .chk[aria-checked="mixed"]:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+}

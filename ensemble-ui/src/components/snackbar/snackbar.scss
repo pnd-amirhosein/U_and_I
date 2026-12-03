@@ -12,12 +12,12 @@ eui-snackbar {
         border-radius: var(--eui-snackbar-radius, var(--radius-lg));
 
         &.snck--success {
-            color: var(--eui-snackbar-success-text, var(--eui-status-success-text, var(--color-success-400)));
+            color: var(--eui-snackbar-success-text, var(--eui-status-success-text, var(--color-success-500)));
             background-color: var(--eui-snackbar-success-background, var(--eui-status-success-surface, var(--color-success-100)));
 
             @include scheme.dark {
                 background-color: var(--eui-snackbar-success-background, var(--eui-status-success-surface, var(--color-success-400)));
-                color: var(--eui-snackbar-success-text, var(--eui-status-success-text, var(--color-success-100)));
+                color: var(--eui-snackbar-success-text, var(--eui-status-success-text, var(--color-neutral-50)));
             }
         }
 
@@ -32,22 +32,22 @@ eui-snackbar {
         }
 
         &.snck--warning {
-            color: var(--eui-snackbar-warning-text, var(--eui-status-warning-text, var(--color-warning-400)));
+            color: var(--eui-snackbar-warning-text, var(--eui-status-warning-text, var(--color-neutral-800)));
             background-color: var(--eui-snackbar-warning-background, var(--eui-status-warning-surface, var(--color-warning-100)));
 
             @include scheme.dark {
                 background-color: var(--eui-snackbar-warning-background, var(--eui-status-warning-surface, var(--color-warning-400)));
-                color: var(--eui-snackbar-warning-text, var(--eui-status-warning-text, var(--color-warning-100)));
+                color: var(--eui-snackbar-warning-text, var(--eui-status-warning-text, var(--color-neutral-800)));
             }
         }
 
         &.snck--danger {
-            color: var(--eui-snackbar-danger-text, var(--eui-status-danger-text, var(--color-danger-400)));
+            color: var(--eui-snackbar-danger-text, var(--eui-status-danger-text, var(--color-neutral-800)));
             background-color: var(--eui-snackbar-danger-background, var(--eui-status-danger-surface, var(--color-danger-100)));
 
             @include scheme.dark {
                 background-color: var(--eui-snackbar-danger-background, var(--eui-status-danger-surface, var(--color-danger-400)));
-                color: var(--eui-snackbar-danger-text, var(--eui-status-danger-text, var(--color-danger-100)));
+                color: var(--eui-snackbar-danger-text, var(--eui-status-danger-text, var(--color-neutral-50)));
             }
         }
 
@@ -123,4 +123,8 @@ eui-snackbar > .snck-announcement {
     clip-path: inset(50%);
     white-space: nowrap;
     pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    eui-snackbar .snck { transition: none; }
 }

@@ -22,10 +22,10 @@
         }
 
         &>.description {
-            color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-300)));
+            color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-400)));
 
             @include scheme.dark {
-                color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-500)));
+                color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-300)));
             }
         }
     }
@@ -76,10 +76,10 @@
 
             .date,
             .Title-bar .pre {
-                color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-300)));
+                color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-400)));
 
                 @include scheme.dark {
-                    color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-500)));
+                    color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-300)));
                 }
             }
 
@@ -117,10 +117,10 @@
             .time-length {
                 font-size: var(--font-caption-fontSize);
                 font-weight: var(--font-caption-fontWeight);
-                color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-300)));
+                color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-400)));
 
                 @include scheme.dark {
-                    color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-500)));
+                    color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-300)));
                 }
             }
 
@@ -150,10 +150,10 @@
                 width: 100%;
 
                 .for {
-                    color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-300)));
+                    color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-400)));
 
                     @include scheme.dark {
-                        color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-500)));
+                        color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-300)));
                     }
                 }
             }

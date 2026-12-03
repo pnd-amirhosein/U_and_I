@@ -14,6 +14,7 @@
 .eui-chips-suggestions,
 .eui-chips-selected-menu {
     @include popup.shell;
+    @media (prefers-reduced-motion: reduce) { transition: none; }
     @include popup.scrollbar;
 
     &[style*="visibility: visible"] {
@@ -76,9 +77,9 @@
         order: -1;
         display: flex;
         align-items: center;
-        flex: 0 1 auto;
+        flex: 1 1 0;
         min-width: 0;
-        max-width: 60%;
+        max-width: 100%;
         padding-inline-start: var(--space-lg);
         box-sizing: border-box;
     }
@@ -127,9 +128,16 @@
 :where(eui-chips) .chips-box {
     display: flex;
     overflow: hidden;
+    overflow: clip;
+    flex-wrap: wrap;
+    container: eui-chips-preview / inline-size;
+    align-content: flex-start;
+    align-items: flex-start;
     min-width: 0;
+    width: 100%;
     max-width: 100%;
-    align-items: center;
+    line-height: 1.4;
+    block-size: calc(max(1.4em, var(--space-xl)) + 2 * var(--space-sm));
     gap: var(--space-lg);
 }
 
@@ -150,7 +158,7 @@
     align-items: center;
     height: 100%;
     background-color: var(--eui-chips-chip-background, var(--eui-selection-surface, var(--color-secondary-100)));
-    color: var(--eui-chips-chip-text, var(--eui-selection-text, var(--color-secondary-400)));
+    color: var(--eui-chips-chip-text, var(--eui-selection-text, var(--color-secondary-500)));
     padding: var(--space-sm);
     border-radius: var(--eui-chips-radius, var(--radius-md));
     cursor: pointer;
@@ -164,17 +172,17 @@
             aspect-ratio: 1 / 1;
 
             svg path {
-                stroke: var(--eui-chips-chip-text, var(--eui-selection-text, var(--color-secondary-400)));
+                stroke: var(--eui-chips-chip-text, var(--eui-selection-text, var(--color-secondary-500)));
             }
         }
     }
 
     @include scheme.dark {
         background-color: var(--eui-chips-chip-background, var(--eui-selection-surface, var(--color-secondary-400)));
-        color: var(--eui-chips-chip-text, var(--eui-selection-text, var(--color-secondary-100)));
+        color: var(--eui-chips-chip-text, var(--eui-selection-text, var(--color-neutral-50)));
 
         svg path {
-            stroke: var(--eui-chips-chip-text, var(--eui-selection-text, var(--color-secondary-100)));
+            stroke: var(--eui-chips-chip-text, var(--eui-selection-text, var(--color-neutral-50)));
         }
     }
 }
@@ -212,14 +220,14 @@
 :where(eui-chips) .chips .input-wrapper .input .chips-box .chip-container {
     flex: 0 0 auto;
     min-width: 0;
-    max-width: 100%;
+    max-width: min(9ch, 100%);
     height: auto;
 }
 
 :where(eui-chips) .chips .input-wrapper .input .chips-box .chip {
-    height: auto;
+    block-size: calc(max(1.4em, var(--space-xl)) + 2 * var(--space-sm));
     min-width: 0;
-    max-width: min(9ch, 100%);
+    max-width: 100%;
 }
 
 :where(eui-chips) .chips .input-wrapper .input .chips-box .chip > span {
@@ -254,3 +262,29 @@ eui-chips .chips[data-eui-readonly="true"] .menu-opener { cursor: default; }
     outline: 2px solid var(--eui-focus-border, var(--color-primary-300));
     outline-offset: -2px;
 }
+
+// A nonediting selection preview uses the space left by the editor and actions.
+// Once typing starts, the preview is removed and the normal input can grow.
+:where(eui-chips) .chips .input-wrapper .input:has(.chips-cover) > input {
+    flex: 0 1 calc(4ch + 2 * var(--space-sm));
+    padding-inline: var(--space-sm);
+}
+:where(eui-chips) .chips .input-wrapper .input > .icon-end {
+    flex: 0 0 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(eui-chips) .rotate { animation: none; }
+}
+
+@container eui-chips-preview (inline-size < 2.5em) {
+    :where(eui-chips) .chips-box .chip-container { display: none; }
+}
+
+.eui-chips-suggestions li.keyboard-active { outline: 2px solid currentColor; outline-offset: -2px; }
+@media (forced-colors: active) {
+    .eui-chips-suggestions li.keyboard-active { outline-color: Highlight; }
+    .eui-chips-suggestions li[aria-selected="true"] { text-decoration: underline; }
+}
+
+.eui-chips-suggestions li.selected-item { text-decoration: underline; text-underline-offset: .15em; }

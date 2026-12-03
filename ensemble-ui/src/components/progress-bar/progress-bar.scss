@@ -10,7 +10,7 @@ eui-progressbar {
     display: flex;
 
     & {
-        transition: all 0.1s cubic-bezier(0.4, 0, 1, 1) !important;
+        transition: all 0.1s cubic-bezier(0.4, 0, 1, 1);
     }
 
     @include scheme.dark {
@@ -45,4 +45,8 @@ eui-progressbar {
         background-color: var(--eui-progressbar-fill, var(--eui-track-fill, var(--color-secondary-300)));
         border-radius: var(--eui-progressbar-radius, var(--radius-lg));
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(eui-progressbar) > .prg { transition: none; }
 }

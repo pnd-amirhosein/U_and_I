@@ -48,6 +48,9 @@ export class App {
     await this.fetch()
     this.router.navigateByUrl("button")
   }
+  public openForms() {
+    this.router.navigateByUrl("/forms")
+  }
   public openInputs() {
     this.router.navigateByUrl("input")
   }
