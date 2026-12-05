@@ -346,6 +346,34 @@ try {
       assert.deepEqual(await page.$eval('#numeric-progress',el=>[el.getAttribute('aria-valuenow'),el.querySelector('.prg--value').style.width]),['29','29%']);
       await page.$eval('#numeric-progress',el=>{el.value=NaN;});await settle(page);
       assert.deepEqual(await page.$eval('#numeric-progress',el=>[el.getAttribute('aria-valuenow'),el.querySelector('.prg--value').style.width]),['0','0%']);
+      // EUI-7.07: compiled presentation data updates and native action semantics.
+      await page.evaluate(async()=>{
+        const main=document.querySelector('main');main.replaceChildren();
+        const form=document.createElement('form');form.id='presentation-form';form.submits=0;form.actions=0;
+        form.addEventListener('submit',event=>{event.preventDefault();form.submits++;});
+        main.append(form);
+        const fixtures=[
+          ['eui-empty-state','presentation-empty',{primaryAction:'Create'}],
+          ['eui-feed','presentation-feed',{mode:'career',data:[null,{Title:'Valid career',date:'bad',careerData:[null,{Title:'Valid row',start:'bad',end:'bad'}]}]}],
+          ['eui-stat','presentation-stat',{data:{Zero:0,False:false,Text:'Ready'}}],
+          ['eui-toggle','presentation-toggle',{name:'mode',data:[null,{text:'One'},null,{text:'Two'}],defaultValue:1}]
+        ];
+        for(const [tag,id,props] of fixtures) {
+          const el=document.createElement(tag);el.id=id;Object.assign(el,props);form.append(el);await el.componentOnReady();
+          if(tag==='eui-empty-state')el.addEventListener('primaryClick',()=>form.actions++);
+        }
+      });await settle(page);
+      assert.equal(await page.$eval('#presentation-empty button',el=>el.type),'button');
+      await page.$eval('#presentation-empty button',el=>el.click());await settle(page);
+      assert.deepEqual(await page.$eval('#presentation-form',el=>[el.actions,el.submits]),[1,0],'Empty State action must not submit form');
+      assert.deepEqual(await page.$$eval('#presentation-feed .fd--career .title',els=>els.map(el=>el.textContent)),['Valid career']);
+      assert.equal(await page.$eval('#presentation-feed .time-start',el=>el.textContent),'');
+      assert.deepEqual(await page.$$eval('#presentation-stat .stat--data',els=>els.map(el=>el.textContent)),['0','false','Ready']);
+      await page.$eval('#presentation-stat',el=>{el.data={Updated:7};});await settle(page);
+      assert.deepEqual(await page.$$eval('#presentation-stat .stat--data',els=>els.map(el=>el.textContent)),['7']);
+      assert.equal(await page.$eval('#presentation-form',el=>new FormData(el).get('mode')),'1');
+      await page.$eval('#presentation-toggle .item:last-child',el=>el.click());await settle(page);
+      assert.equal(await page.$eval('#presentation-form',el=>new FormData(el).get('mode')),'3','Toggle retains source index after malformed rows');
       assert.deepEqual(errors,[],'no uncaught component errors');
       console.log(`PASS compiled native forms, keyboard and feedback: ${dir} / ${scheme}`);
     } finally {await page.close();}

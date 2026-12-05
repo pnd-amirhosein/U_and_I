@@ -19,7 +19,13 @@ export class EUIEmptyState {
     @Event() primaryClick?: EventEmitter
     @Event() secondaryClick?: EventEmitter
 
+    private actionLabel(value: unknown): string | undefined {
+        return typeof value === 'string' && value.trim() ? value : undefined;
+    }
+
     render() {
+        const primary = this.actionLabel(this.primaryAction);
+        const secondary = this.actionLabel(this.secondaryAction);
 
         const attrs = getNativeAttributes(this.hostEl.attributes, [
             'icon',
@@ -39,14 +45,14 @@ export class EUIEmptyState {
                     }}
                 >
                     <div class="icon">
-                        {this.icon && <eui-icon type="solid" name={this.icon} />}
+                        {this.actionLabel(this.icon) && <eui-icon type="solid" name={this.icon} aria-hidden="true" />}
                     </div>
                     <div class="content">
                         <slot />
                     </div>
                     <div class="actions">
-                        {this.primaryAction && <eui-button onClick={() => this.primaryClick?.emit()} size='md' variant='primary'>{this.primaryAction}</eui-button>}
-                        {this.secondaryAction && <eui-button onClick={() => this.secondaryClick?.emit()} size='md' variant='primary' mode='text-button'>{this.secondaryAction}</eui-button>}
+                        {primary && <eui-button nativeAttrs={{ type: 'button' }} onClick={() => { if (this.primaryAction === primary) this.primaryClick?.emit(); }} size='md' variant='primary'>{primary}</eui-button>}
+                        {secondary && <eui-button nativeAttrs={{ type: 'button' }} onClick={() => { if (this.secondaryAction === secondary) this.secondaryClick?.emit(); }} size='md' variant='primary' mode='text-button'>{secondary}</eui-button>}
                     </div>
                 </div>
             </Host>

@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.0.67
+
+### EUI-7.07 · Presentation and compatibility review
+
+- Normalize invalid presentation variants using existing defaults; quote image URLs and omit absent images; preserve consumer slots and native button semantics.
+- Harden Feed and Stat against malformed records and missing dates; remove redundant Stat render-time state. Empty State actions explicitly use non-submit buttons. Preserve trusted icon artwork and fallback attributes.
+- Guard invalid Checkbox state sequences and Toggle datasets without rewriting public values or renumbering valid options. Add 15 regression groups and compiled smoke scenarios. No CSS, public API, token or dependency changes. See `docs/PRESENTATION-HARDENING.md` and `docs/OVERDRIVE-PHASE-7-REPORT.md`.
+
+## 0.0.66
+
+- EUI-7.06: Harden Snackbar timers, Dialogue fallback semantics, Color Picker clipboard/confirmation and shared overlay lifecycles. See `docs/FEEDBACK-HARDENING.md`.
+
+## 0.0.63–0.0.65
+
+- EUI-7.05: Harden Slider pointer ownership, Knob animation and Progressbar numeric state; improve pointer test diagnostics and restore Slider visual design. See `docs/NUMERIC-HARDENING.md`.
+
 ## 0.0.62
 
 ### EUI-7.04 · Calendar and Datepicker hardening

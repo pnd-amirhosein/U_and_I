@@ -1,5 +1,6 @@
+import { displayText, isDisplayRecord, visualVariant } from 'packages/core/utils/helpers/presentation';
 import type { Orientation } from 'packages/core/utils/helpers/types';
-import { Component, Prop, h, Host, Element, State } from '@stencil/core';
+import { Component, Prop, h, Host, Element } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
@@ -16,13 +17,10 @@ export class EUIStat {
     @Prop() data: any;
     @Prop() orientation?: Orientation = "horizontal";
 
-    @State() localData: any = {}
-
     render() {
 
-        if (!this.data) return (<></>)
-
-        this.localData = this.data;
+        if (!isDisplayRecord(this.data)) return null;
+        const data = this.data as Record<string, unknown>;
 
         const attrs = getNativeAttributes(this.hostEl.attributes, ['data', 'orientation']);
 
@@ -33,12 +31,12 @@ export class EUIStat {
                     {...attrs} {...this.nativeAttrs}
                     class={{
                         stt: true,
-                        [`stt--${this.orientation}`]: true,
+                        [`stt--${visualVariant(this.orientation, ['horizontal', 'vertical'], 'horizontal')}`]: true,
                     }}
                 >
-                    {Object.keys(this.localData).map((item) => (
+                    {Object.keys(data).map((item) => (
                         <span class="stat--item">
-                            <span class="stat--data">{this.localData[item]}</span>
+                            <span class="stat--data">{displayText(data[item])}</span>
                             <span class="stat--title">{item}</span>
                         </span>
                     ))}

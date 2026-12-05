@@ -25,9 +25,15 @@ export class EUIIcon {
     this.updateSvg();
   }
 
+  private get effectiveType(): EUIIcon['type'] {
+    return ['solid', 'outline', 'mini', 'micro'].includes(this.type) ? this.type : 'micro';
+  }
+
   private updateSvg() {
-    const key = `${this.type}/${this.name}`;
-    this.svg = inheritIconPaint(icons[key] || '', this.name, this.type);
+    const type = this.effectiveType;
+    const key = `${type}/${typeof this.name === 'string' ? this.name : ''}`;
+    const svg = Object.prototype.hasOwnProperty.call(icons, key) ? icons[key] : '';
+    this.svg = inheritIconPaint(svg, this.name, type);
   }
 
   render() {
@@ -42,7 +48,7 @@ export class EUIIcon {
     const artwork = artworkOnly ? { 'aria-hidden': 'true' } : {};
 
     return this.svg
-      ? <div {...attrs} {...native} {...artwork} style={parseStyleString(this.styleValue)} class={`icon-wrapper icon-${this.type}`} innerHTML={this.svg}></div>
-      : <div {...artwork} class={`icon-wrapper icon-${this.type}`} style={{ color: 'gray', fontSize: '0.8em' }}>Icon not found</div>;
+      ? <div {...attrs} {...native} {...artwork} style={parseStyleString(this.styleValue)} class={`icon-wrapper icon-${this.effectiveType}`} innerHTML={this.svg}></div>
+      : <div {...attrs} {...native} {...artwork} class={`icon-wrapper icon-${this.effectiveType}`} style={{ ...parseStyleString(this.styleValue), color: 'gray', fontSize: '0.8em' }}>Icon not found</div>;
   }
 }

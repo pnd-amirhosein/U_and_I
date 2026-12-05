@@ -1,3 +1,4 @@
+import { displayText, isDisplayRecord } from 'packages/core/utils/helpers/presentation';
 import { syncCompoundForm, withoutFormAttributes } from 'packages/core/utils/helpers/nativeForms';
 import { withoutId, accessibilityLabel } from 'packages/core/utils/helpers/accessibility';
 import { choiceKeyIndex, isRtl } from 'packages/core/utils/helpers/keyboard';
@@ -53,7 +54,7 @@ export class EUIToggle {
     @Watch('disabled')
     @Watch('readonly')
     private syncFormValue() {
-        syncCompoundForm(this.formInternals, this.hostEl, this.nativeAttrs, this.data[this.value] ? this.value : null,
+        syncCompoundForm(this.formInternals, this.hostEl, this.nativeAttrs, this.itemAt(this.value) ? this.value : null,
             this.required || nativeFlag(this.nativeAttrs, 'required'), this.interactionDisabled,
             this.interactionReadonly, false, this.hostEl.querySelector?.<HTMLElement>('[role="radio"][tabindex="0"]'), this.name, this.form);
     }
@@ -162,10 +163,24 @@ export class EUIToggle {
         this.observedElements = elements;
     }
 
-    private select(index: number) {
+    private itemAt(index: number): ToggleItem | undefined {
+        if (!Array.isArray(this.data) || !Number.isInteger(index) || index < 0) return undefined;
+        const item = this.data[index];
+        return isDisplayRecord(item) ? item : undefined;
+    }
+
+    private items() {
+        return Array.isArray(this.data) ? this.data.flatMap((_, index) => {
+            const item = this.itemAt(index);
+            return item ? [{ item, index }] : [];
+        }) : [];
+    }
+
+    private select(index: number, expected?: ToggleItem) {
 
         if (this.interactionLocked) return;
-        if (!this.data[index] || this.data[index].disabled) return;
+        const item = this.itemAt(index);
+        if (!item || item.disabled || (expected && item !== expected)) return;
 
         const changed = this.value !== index;
         if (!this.controlled) this.value = index;
@@ -175,24 +190,27 @@ export class EUIToggle {
         if (changed) this.valueChange?.emit(index);
     }
 
-    private onItemKey(event: KeyboardEvent, index: number) {
+    private onItemKey(event: KeyboardEvent, index: number, expected?: ToggleItem) {
+        const item = this.itemAt(index);
+        if (!item || item.disabled || (expected && expected !== item)) return;
         if (event.key === ' ' || event.key === 'Enter') {
             event.preventDefault();
             if (!event.repeat) this.select(index);
             return;
         }
-        const enabled = this.data.flatMap((item, i) => item.disabled ? [] : [i]);
+        const enabled = this.items().filter(({ item }) => !item.disabled).map(({ index }) => index);
         const next = choiceKeyIndex(event.key, index, enabled, isRtl(event.currentTarget as HTMLElement));
         if (next === undefined) return;
         event.preventDefault();
         if (this.interactionLocked) return;
         this.select(next);
-        this.hostEl.querySelectorAll<HTMLElement>('.tgl > .item')[next]?.focus?.();
+        const position = this.items().findIndex(({ index }) => index === next);
+        this.hostEl.querySelectorAll<HTMLElement>('.tgl > .item')[position]?.focus?.();
     }
 
     private moveIsland() {
         const items = this.hostEl.querySelectorAll<HTMLElement>('.tgl > .item');
-        const selected = items[this.value];
+        const selected = items[this.items().findIndex(({ index }) => index === this.value)];
         if (!selected) {
             this.islandWidth = 0;
             return;
@@ -207,7 +225,9 @@ export class EUIToggle {
 
         const field = withoutId(withoutFormAttributes({ ...attrs, ...withoutInteractionFlags(this.nativeAttrs) }));
         if (typeof this.nativeAttrs?.id === 'string' && this.nativeAttrs.id !== this.hostEl.id) field.id = this.nativeAttrs.id;
-        const tabIndex = this.data[this.value] && !this.data[this.value].disabled ? this.value : this.data.findIndex(item => !item.disabled);
+        const items = this.items();
+        const selected = this.itemAt(this.value);
+        const tabIndex = selected && !selected.disabled ? this.value : items.find(({ item }) => !item.disabled)?.index;
         return (
 
             <Host>
@@ -235,7 +255,7 @@ export class EUIToggle {
                         }}
                     />
 
-                    {this.data.map((item, index) => (
+                    {items.map(({ item, index }) => (
 
                         <div class={{
                                 "item": true,
@@ -246,11 +266,11 @@ export class EUIToggle {
                             aria-checked={this.value === index ? 'true' : 'false'}
                             aria-disabled={this.interactionDisabled || item.disabled ? 'true' : undefined}
                             tabindex={!this.interactionDisabled && index === tabIndex ? (field.tabindex as number | string | undefined) ?? 0 : -1}
-                            onKeyDown={event => this.onItemKey(event, index)}
-                            onClick={() => this.select(index)}>
+                            onKeyDown={(event: KeyboardEvent) => this.onItemKey(event, index, item)}
+                            onClick={() => this.select(index, item)}>
 
-                            {item.icon && <eui-icon name={item.icon} type="mini" aria-hidden="true" />}
-                            <span>{item.text}</span>
+                            {typeof item.icon === 'string' && item.icon && <eui-icon name={item.icon} type="mini" aria-hidden="true" />}
+                            <span>{displayText(item.text)}</span>
                         </div>
                     ))}
                 </div>

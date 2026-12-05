@@ -1,3 +1,4 @@
+import { visualVariant } from 'packages/core/utils/helpers/presentation';
 import { syncCompoundForm, withoutFormAttributes } from 'packages/core/utils/helpers/nativeForms';
 import { FieldLabelBridge, withoutId } from 'packages/core/utils/helpers/accessibility';
 import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
@@ -90,6 +91,10 @@ export class EUICheckbox {
         this.syncFormValue();
     }
 
+    private get effectiveValue(): CheckboxValue {
+        return visualVariant(this.value, ['null', 'false', 'partial', 'true'], 'null');
+    }
+
     /** Update icon based on current value */
     private updateIcon() {
         const defaultIcons = {
@@ -98,15 +103,17 @@ export class EUICheckbox {
             partial: 'minus',
             true: 'check',
         };
-        this.currentIcon = defaultIcons[this.value];
+        this.currentIcon = defaultIcons[this.effectiveValue];
     }
 
     /** Cycle to next state on click */
     private toggle = () => {
         if (this.interactionLocked) return;
-        const currentIndex = this.states.indexOf(this.value);
-        const nextIndex = (currentIndex + 1) % this.states.length;
-        const next = this.states[nextIndex];
+        const states = Array.isArray(this.states) ? [...new Set(this.states.filter(state =>
+            state === 'null' || state === 'false' || state === 'partial' || state === 'true'))] : [];
+        const currentIndex = states.indexOf(this.value);
+        const nextIndex = (currentIndex + 1) % states.length;
+        const next = states[nextIndex];
         if (next === undefined) return;
         if (!this.controlled) this.value = next;
 
@@ -190,9 +197,9 @@ export class EUICheckbox {
                     aria-readonly={this.interactionReadonly ? "true" : undefined}
                     class={{
                         chk: true,
-                        [`chk--${this.size}`]: true,
-                        [`chk--${this.value}`]: true,
-                        [`chk--${this.mode}`]: true,
+                        [`chk--${visualVariant(this.size, ['sm', 'md', 'lg'], 'md')}`]: true,
+                        [`chk--${this.effectiveValue}`]: true,
+                        [`chk--${visualVariant(this.mode, ['fill', 'outline'], 'fill')}`]: true,
                     }}
                     role="checkbox"
                     aria-checked={ariaChecked}

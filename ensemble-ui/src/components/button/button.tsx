@@ -1,3 +1,4 @@
+import { visualVariant } from 'packages/core/utils/helpers/presentation';
 import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ComponentSize } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element, Listen } from '@stencil/core';
@@ -47,9 +48,9 @@ export class EUIButton {
 
           class={{
             btn: true,
-            [`btn--${this.size}`]: true,
-            [`btn--${this.variant}`]: true,
-            [`btn--${this.mode}`]: true,
+            [`btn--${visualVariant(this.size, ['sm', 'md', 'lg'], 'md')}`]: true,
+            [`btn--${visualVariant(this.variant, ['primary', 'danger', 'success', 'warning', 'neutral', 'info'], 'primary')}`]: true,
+            [`btn--${visualVariant(this.mode, ['normal', 'outline', 'text-button'], 'normal')}`]: true,
           }}
         >
           {this.loading && <eui-icon name="third-spinner" type="mini" class="eui-button-loading" aria-hidden="true" />}

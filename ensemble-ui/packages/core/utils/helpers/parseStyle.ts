@@ -15,7 +15,7 @@ function toStyleKey(name: string): string {
  * Stencil style objects do not support the CSS !important priority separately.
  */
 export function parseStyleString(styleStr?: string): Record<string, string> | undefined {
-    if (!styleStr) return undefined;
+    if (typeof styleStr !== 'string' || !styleStr) return undefined;
 
     const declarations = new Map<string, string>();
     const closingBrackets: string[] = [];
