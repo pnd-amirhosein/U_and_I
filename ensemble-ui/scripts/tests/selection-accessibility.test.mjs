@@ -112,3 +112,92 @@ test('Multiple instances use distinct listbox IDs and closing on outside focus c
     const second=component('dropdown','EUIDropdown');const field=new f.Element('input');second.hostEl.querySelector=s=>s==='eui-input input'?field:null;second.data=['two'];second.componentWillLoad();second.handleSelectionKey(key(field,'ArrowDown'));
     assert.notEqual(second.dropdownEl.id,a);f.c.handleOutsideFocus({composedPath:()=>[field]});assert.equal(f.c.dropdownEl,null);assert.equal(f.field.getAttribute('aria-controls'),null);await second.close();
 });
+
+// EUI-7.02: exercise the authored native-event wiring, not a compiled Stencil app.
+for (const [folder,name,popupField] of types) {
+    test(`${folder}: composition defers query work and commits once, even with trailing native input`, async t=>{
+        const {c,field,press,changes}=fixture(t,folder,name);
+        c.data=['سلام','other']; const requests=[]; c.fetchSuggestions=async q=>{requests.push(q);return c.data;};
+        c.componentWillLoad(); field.focus();
+        const props=()=>nodes(c.render(),n=>n.tag==='eui-input')[0].props;
+        assert.equal(props()['data-eui-search-editor'],'true');
+        props().onCompositionstart({target:field});
+        field.value='س'; await props().onInput({target:field,isComposing:true});
+        field.value='سلام'; await props().onInput({target:field,isComposing:false});
+        assert.equal(c.query,'');assert.equal(c[popupField],null);assert.deepEqual(requests,[]);
+        assert.equal(press('ArrowDown').prevented,false);assert.equal(press('Enter').prevented,false);
+        props().onCompositionend({target:field});await Promise.resolve();
+        const popup=c[popupField];assert.ok(popup);const firstRow=popup.children[0];
+        await props().onInput({target:field,isComposing:false});
+        assert.equal(c.query,'سلام');assert.equal(c[popupField],popup);assert.equal(popup.children[0],firstRow);
+        if(folder==='autocomplete')assert.deepEqual(requests,['سلام']);
+        assert.deepEqual(changes,[]);
+    });
+    test(`${folder}: close and external data/provider changes invalidate draft and old rows without changing accepted value`,async t=>{
+        const {c,field,changes}=fixture(t,folder,name);
+        c.data=['one','two'];c.fetchSuggestions=async()=>c.data;
+        if(folder==='chips')c.value=['accepted'];else c.value='accepted';
+        c.componentWillLoad();await c.open();const old=c[popupField].children[0];
+        c.data=['new']; if(folder==='autocomplete'){c.fetchSuggestions=async()=>c.data;c.providerChanged();}else c.optionsChanged();
+        assert.equal(c[popupField],null);old.click();assert.deepEqual(changes,[]);
+        c.startSearchComposition();field.value='unfinished';await c.onInput({target:field,isComposing:true});
+        await c.close();field.value='late';c.finishSearchComposition({target:field});await Promise.resolve();
+        assert.equal(c[popupField],null);assert.deepEqual(changes,[]);
+        assert.deepEqual(folder==='chips'?c.selectedChips:c.selectedItem,c.value);
+        assert.equal(field.value,c.query);
+        // A canceled native session must not lock a later focus session.
+        c.startSearchComposition();await c.close();c.searchFocusChanged({target:field});
+        field.value='new';await c.onInput({target:field});assert.equal(c.query,'new');assert.ok(c[popupField]);
+    });
+    test(`${folder}: malformed option arrays exclude nullish holes, retain falsy values and distinct equal-label records`,async t=>{
+        const {c,changes}=fixture(t,folder,name);
+        const first={name:'same',id:1},second={name:'same',id:2};
+        const malformed=Object.create(null);Object.defineProperty(malformed,'name',{get(){throw Error('invalid getter');}});
+        c.displayField='name';c.data=[null,undefined,,false,0,'',first,first,second,malformed];c.fetchSuggestions=async()=>c.data;c.componentWillLoad();
+        await c.open();assert.equal(c[popupField].children.length,6);assert.deepEqual(c[popupField].children.map(n=>n.textContent),['false','0','','same','same','Item']);
+        assert.deepEqual(changes,[]);await c.close();c.data=null;c.fetchSuggestions=async()=>null;await c.open();assert.equal(c[popupField],null);
+    });
+}
+
+test('Autocomplete: replacing provider invalidates pending success and rejection without clearing a newer result',async t=>{
+    const {c}=fixture(t,'autocomplete','EUIAutoComplete');const finish=[];
+    c.fetchSuggestions=()=>new Promise((resolve,reject)=>finish.push({resolve,reject}));c.componentWillLoad();
+    const old=c.onInput({target:{value:'old'}});c.fetchSuggestions=async()=>['new'];c.providerChanged();
+    await c.onInput({target:{value:'new'}});const popup=c.dropdownEl;assert.equal(popup.children[0].textContent,'new');
+    finish[0].reject(new Error('obsolete'));await old;assert.equal(c.dropdownEl,popup);assert.equal(c.fetching,false);
+    c.fetchSuggestions=()=>new Promise((resolve,reject)=>finish.push({resolve,reject}));c.providerChanged();
+    const pending=c.onInput({target:{value:'another'}});c.disconnectedCallback();c.hostEl.isConnected=false;
+    finish[1].resolve(['late']);await pending;assert.equal(c.dropdownEl,null);assert.deepEqual(c.suggestions,[]);
+});
+
+test('Autocomplete: synchronous throws, rejected promises and invalid result shapes recover on next request',async t=>{
+    const {c}=fixture(t,'autocomplete','EUIAutoComplete');c.componentWillLoad();
+    const original=console.error;console.error=()=>{};t.after(()=>{console.error=original;});
+    for(const provider of [()=>{throw Error('sync');},async()=>{throw Error('async');},async()=>({wrong:true})]){
+        c.fetchSuggestions=provider;c.providerChanged();await c.onInput({target:{value:'test'}});
+        assert.equal(c.fetching,false);assert.equal(c.resultCount,0);assert.equal(c.dropdownEl,null);
+    }
+    c.fetchSuggestions=async()=>['ok'];c.providerChanged();await c.onInput({target:{value:'ok'}});assert.ok(c.dropdownEl);
+});
+
+test('Dropdown and Chips search primitives, nested values beyond the label cap, and fallback labels',async t=>{
+    const {c}=fixture(t,'dropdown','EUIDropdown');
+    const nested={rows:[{name:'a'},{name:'b'},{name:'c'},{name:'needle'}]};
+    c.data=[false,0,'text',nested,{name:'Fallback'}];c.displayField='rows.name';c.componentWillLoad();
+    for(const [query,result] of [['false',[false]],['0',[0]],['NEEDLE',[nested]],['fallback',[c.data[4]]]]){
+        await c.onInput({target:{value:query}});assert.deepEqual(c.suggestions,result);
+    }
+    const stale=c.dropdownEl.children[0];await c.onInput({target:{value:'needle'}});stale.click();assert.equal(c.selectedItem,null);
+});
+
+test('Chips structural toggles handle cycles, date values, arrays and non-plain objects without conflating them',t=>{
+    const {c,changes}=fixture(t,'chips','EUIChips');
+    const a={label:'cycle'},b={label:'cycle'};a.self=a;b.self=b;
+    const date1=new Date(2024,0,1),date2=new Date(2024,0,2),map=new Map();
+    c.defaultValue=[a,date1,[],map];c.componentWillLoad();
+    c.data=[b,date2,{},new Map()];c.openCloseDropDownMenu();const rows=c.chipsEl.children;
+    assert.deepEqual(rows.map(row=>row.getAttribute('aria-selected')),['true','false','false','false']);
+    rows[0].click();assert.deepEqual(c.selectedChips,[date1,[],map]);
+    rows[1].click();assert.equal(c.selectedChips.at(-1),date2);
+    rows[2].click();assert.deepEqual(c.selectedChips.at(-1),{});assert.equal(changes.length,3);
+});

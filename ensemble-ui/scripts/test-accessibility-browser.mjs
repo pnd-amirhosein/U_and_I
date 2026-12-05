@@ -151,6 +151,35 @@ try {
         assert.equal(await page.$eval(id,el=>el.querySelector('input,textarea').required),true,`${tag}: bare native required is forwarded`);
         assert.equal((await page.$eval(id,el=>el.validate())).valid,false,`${tag}: native required is reflected by validate()`);
       }
+      // EUI-7.02: native search event wiring with freshly compiled controls.
+      await page.evaluate(async()=>{
+        const main=document.querySelector('main');
+        for(const tag of ['eui-dropdown','eui-auto-complete','eui-chips']) {
+          const el=document.createElement(tag);el.id=`search-${tag}`;el.testRequests=[];el.testChanges=[];
+          if(tag==='eui-auto-complete')el.fetchSuggestions=async query=>{el.testRequests.push(query);return ['سلام'];};
+          else el.data=['سلام','other'];
+          main.append(el);await el.componentOnReady();el.addEventListener('valueChange',e=>el.testChanges.push(e.detail));
+        }
+      });await settle(page);
+      for(const tag of ['eui-dropdown','eui-auto-complete','eui-chips']) {
+        const id=`#search-${tag}`;
+        await page.$eval(id,el=>{
+          const field=el.querySelector('input');field.focus();
+          field.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));
+          field.value='س';field.dispatchEvent(new InputEvent('input',{bubbles:true,isComposing:true,inputType:'insertCompositionText'}));
+        });await settle(page);
+        assert.deepEqual(await page.$eval(id,el=>{const field=el.querySelector('input');return [field.value,field.getAttribute('aria-expanded'),el.testRequests,el.testChanges];}),['س','false',[],[]],`${tag}: draft does not search or select`);
+        await page.$eval(id,el=>{
+          const field=el.querySelector('input');field.value='سلام';
+          field.dispatchEvent(new InputEvent('input',{bubbles:true,isComposing:true,inputType:'insertCompositionText'}));
+          field.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true}));
+          field.dispatchEvent(new InputEvent('input',{bubbles:true,isComposing:false,inputType:'insertCompositionText'}));
+        });
+        await page.waitForFunction(selector=>document.querySelector(selector+' input')?.getAttribute('aria-expanded')==='true',{},id);
+        assert.deepEqual(await page.$eval(id,el=>el.testRequests),tag==='eui-auto-complete'?['سلام']:[],`${tag}: one final query`);
+        assert.deepEqual(await page.$eval(id,el=>el.testChanges),[],`${tag}: query does not commit selection`);
+        await page.keyboard.press('Escape');await settle(page);
+      }
       assert.deepEqual(errors,[],'no uncaught component errors');
       console.log(`PASS compiled native forms, keyboard and feedback: ${dir} / ${scheme}`);
     } finally {await page.close();}

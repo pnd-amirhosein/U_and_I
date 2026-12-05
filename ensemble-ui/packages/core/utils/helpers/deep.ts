@@ -28,26 +28,30 @@ export function deepGet(obj: unknown, path: string): unknown[] {
   return results;
 }
 
+/** Structural comparison for arrays and plain records, with cycle protection.
+ * Other objects retain identity semantics (except Dates, compared by time). */
 export function deepEqual(a: unknown, b: unknown): boolean {
-  if (a === b) return true;
-
-  if (typeof a !== typeof b) return false;
-  if (a === null || b === null) return false;
-
-  if (Array.isArray(a) && Array.isArray(b)) {
-    if (a.length !== b.length) return false;
-    return a.every((el, idx) => deepEqual(el, b[idx]));
-  }
-
-  if (typeof a === "object" && typeof b === "object") {
-    const aKeys = Object.keys(a);
-    const bKeys = Object.keys(b);
-    if (aKeys.length !== bKeys.length) return false;
-
-    return aKeys.every(key => Object.prototype.hasOwnProperty.call(b, key) && deepEqual(readField(a, key), readField(b, key)));
-  }
-
-  return false;
+  const left = new WeakMap<object, object>();
+  const right = new WeakMap<object, object>();
+  const plain = (value: object) => {
+    const prototype = Object.getPrototypeOf(value);
+    return prototype === null || prototype === Object.prototype;
+  };
+  const equal = (x: unknown, y: unknown): boolean => {
+    if (x === y || Object.is(x, y)) return true;
+    if (x == null || y == null || typeof x !== 'object' || typeof y !== 'object') return false;
+    if (x instanceof Date || y instanceof Date)
+      return x instanceof Date && y instanceof Date && Object.is(x.getTime(), y.getTime());
+    if (Array.isArray(x) !== Array.isArray(y)) return false;
+    if (!Array.isArray(x) && (!plain(x) || !plain(y))) return false;
+    if (left.has(x) || right.has(y)) return left.get(x) === y && right.get(y) === x;
+    left.set(x, y); right.set(y, x);
+    if (Array.isArray(x) && Array.isArray(y) && x.length !== y.length) return false;
+    const keys = Object.keys(x);
+    if (keys.length !== Object.keys(y).length) return false;
+    return keys.every(key => Object.prototype.hasOwnProperty.call(y, key) && equal(readField(x, key), readField(y, key)));
+  };
+  try { return equal(a, b); } catch { return false; }
 }
 
 

@@ -126,3 +126,22 @@ for (const [tag, className] of [['input', 'EUIInput'], ['textarea', 'EUITextarea
         const g = fixture(); g.c.defaultValue = 'a\r\nb\rc'; g.c.componentWillLoad(); assert.equal(g.c.value, 'a\nb\nc'); assert.equal(g.c.formInitial, 'a\nb\nc');
     });
 }
+
+test('Input type watcher retains draft cleanup and is not an unused private member', async () => {
+    const { readFileSync } = await import('node:fs');
+    const source = readFileSync(new URL('../../src/components/input/input.tsx',import.meta.url),'utf8');
+    assert.match(source, /@Watch\('type'\)\s+protected onTypeChanged\(/);
+    const c=component('input','EUIInput');c.value='12';c.inputEl={value:''};c.numberDraft=true;c.composition.start('12');
+    c.onTypeChanged();assert.equal(c.numberDraft,false);assert.equal(c.inputEl.value,'12');assert.equal(c.composition.drafting,false);
+    assert.equal(c.composition.finish('old'),false);
+});
+
+test('Input search editor preserves unfinished native IME drafts while legacy compound fields keep their contract',()=>{
+    const c=component('input','EUIInput');c.value='seed';c.inputEl={value:'draft'};
+    c.hostEl.getAttribute=name=>['data-eui-search-editor','data-eui-form-editor'].includes(name)?'true':null;
+    const events=[];c.valueChange={emit:v=>events.push(v)};c.componentWillLoad();
+    const props=()=>nodes(c.render(),n=>n.tag==='input')[0].props;
+    props().onCompositionstart({target:c.inputEl});c.inputEl.value='draft';props().onInput({target:c.inputEl,isComposing:true});
+    assert.equal(c.value,'seed');assert.equal(props().value,'draft');assert.deepEqual(events,[]);
+    props().onCompositionend({target:c.inputEl});assert.equal(c.value,'draft');assert.deepEqual(events,['draft']);
+});

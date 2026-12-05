@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.60
+
+### EUI-7.02 · Selection controls and asynchronous data
+
+- Retain the Input type watcher as a protected Stencil watcher, fixing TS6133 without dropping draft cleanup.
+- Defer compound searches during IME; invalidate pending work on provider/data changes, close, reset, locks and disconnect; reject stale detached option actions.
+- Snapshot option arrays, retain distinct records and falsy values, skip nullish rows, search displayed fallback labels, and make Chips structural comparison cycle-safe.
+- Add 15 source regression groups and compiled smoke scenarios. No CSS, public API, token or dependency changes. See `docs/SELECTION-HARDENING.md`.
+
 ## 0.0.59
 
 ### EUI-7.01 · Text and validation control hardening

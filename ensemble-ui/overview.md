@@ -216,3 +216,8 @@ Full engineering retrospective and roadmap: [Overdrive Phases 1–6](docs/OVERDR
 ## Text and validation control hardening (EUI-7.01)
 
 Phase 6 closed on the approved v0.0.58 baseline. See [text control hardening](docs/TEXT-CONTROL-HARDENING.md). Standalone Input and Textarea defer canonical IME edits until composition completion, guard stale controlled reconciliation, honor native constraints in `validate()`, and normalize native boolean forwarding. Input preserves incomplete number drafts; Textarea uses LF for comparison, validation and reset. Compound query editing stays unchanged pending EUI-7.02. No visual or public API changes.
+
+
+## EUI-7.02: Selection hardening
+
+See [selection hardening](docs/SELECTION-HARDENING.md). Compound search editors defer query work until IME completion, invalidate obsolete option/request lifetimes, tolerate malformed option arrays and preserve accepted selection ownership. Input type changes retain draft cleanup with a non-private Stencil watcher.

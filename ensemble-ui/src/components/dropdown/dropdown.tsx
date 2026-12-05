@@ -1,14 +1,15 @@
+import { TextComposition } from 'packages/core/utils/helpers/textEditing';
+import { selectionOptions, selectionLabel, searchOptions } from 'packages/core/utils/helpers/selectionData';
 import { syncCompoundForm, withoutFormAttributes } from 'packages/core/utils/helpers/nativeForms';
 import { SelectionNavigation, selectionAttributes, selectionStatus, withoutSelectionAttributes, type SelectionAttributes } from 'packages/core/utils/helpers/selectionNavigation';
 import { accessibilityLabel, withoutId } from 'packages/core/utils/helpers/accessibility';
 import { focusNativeControl, nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import { AttachInternals, Method, Component, h, State, Element, Listen, Prop, EventEmitter, Event, Watch } from '@stencil/core';
 import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
-import { formatSelectionLabel, toText } from 'packages/core/utils/helpers/values';
+import { toText } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { isEventInside, readInputValue, internalValueChangeListener } from 'packages/core/utils/helpers/events';
 import { positionInputOverlay } from 'packages/core/utils/helpers/floatingOverlay';
-import { deepGet, filterByDisplayField } from '../../../packages/core/utils/helpers/deep'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
 @Component({
@@ -110,7 +111,7 @@ export class EUIDropdown {
 
     @Listen('keydown')
     handleSelectionKey(event: KeyboardEvent) {
-        if (this.interactionLocked || event.target !== this.hostEl.querySelector('eui-input input')) return;
+        if (this.interactionLocked || this.searchComposition.drafting || event.target !== this.hostEl.querySelector('eui-input input')) return;
         this.navigation.key(event, () => { this.openCloseDropdown(); }, () => { void this.close(); });
     }
 
@@ -123,6 +124,7 @@ export class EUIDropdown {
     @Watch('defaultValue')
     defaultValueChanged(newValue: string) {
         if (this.managedSelection) return;
+        this.optionsChanged();
         this.query = toText(newValue);
         this.selectedItem = null;
         this.syncFormValue();
@@ -130,10 +132,10 @@ export class EUIDropdown {
 
     // make openCloseDropdown an arrow so `this` is preserved
     private openCloseDropdown = (forceClose?: boolean) => {
-        if (this.interactionLocked && !forceClose) return;
+        if ((this.interactionLocked || this.searchComposition.drafting) && !forceClose) return;
         if (forceClose) this.isOpen = true;
         if (!this.isOpen) {
-            this.suggestions = Array.isArray(this.data) ? this.data : [];
+            this.suggestions = selectionOptions(this.data);
             if (this.suggestions.length) {
                 this.renderDropdown();
             } else { this.navigation.clear(); this.resultCount = 0; }
@@ -157,37 +159,65 @@ export class EUIDropdown {
 
     }
 
+    private readonly searchComposition = new TextComposition();
+
+    private startSearchComposition() {
+        if (this.interactionLocked || !this.hostEl.isConnected) return;
+        this.cleanupDropdown();
+        this.suggestions = [];
+        this.searchComposition.start(this.query);
+    }
+
+    private restoreSearchEditor(event: Event) {
+        const target = event.target as HTMLInputElement | null;
+        const editor = this.hostEl.querySelector('eui-input');
+        if (editor) editor.value = this.query;
+        if (target && typeof target.value === 'string') target.value = this.query;
+    }
+
+    private finishSearchComposition(event: Event) {
+        if (!this.searchComposition.pending) return;
+        const value = readInputValue(event);
+        if (value === undefined) { this.searchComposition.clear(); return; }
+        if (this.interactionLocked || !this.hostEl.isConnected) this.searchComposition.cancel();
+        if (this.searchComposition.finish(value)) void this.applyQuery(value);
+        else this.restoreSearchEditor(event);
+    }
+
+    @Listen('focusin')
+    protected searchFocusChanged(event: FocusEvent) {
+        if (event.target === this.hostEl.querySelector('eui-input input') && !this.searchComposition.drafting) this.searchComposition.clear();
+    }
+
     private async onInput(e: Event) {
-        if (this.interactionLocked) return;
+        if (this.interactionLocked || !this.hostEl.isConnected) return;
         const value = readInputValue(e);
         if (value === undefined) return;
-        this.query = value;
-        this.suggestions = [];
-        this.fetching = true;
+        const composing = (e as InputEvent).isComposing === true;
+        if (composing && !this.searchComposition.pending) this.startSearchComposition();
+        const action = this.searchComposition.input(value, composing, this.query);
+        if (action === 'draft') return;
+        if (action === 'ignore') { this.restoreSearchEditor(e); return; }
+        await this.applyQuery(value);
+    }
 
-        try {
-            const field = this.displayField;
-            if (field) {
-                this.suggestions = filterByDisplayField(this.data, field, this.query);
-            } else {
-                console.error('Error fetching suggestions: please add display field!');
-            }
-        } catch (error) {
-            console.error('Error fetching suggestions:', error);
-            this.suggestions = [];
-        } finally {
-            this.fetching = false;
-            if (this.suggestions.length > 0) {
-                this.renderDropdown();
-            } else {
-                this.cleanupDropdown();
-                this.resultCount = 0;
-            }
-        }
+    private async applyQuery(value: string) {
+        if (this.interactionLocked || !this.hostEl.isConnected) return;
+        this.query = value;
+        this.suggestions = searchOptions(this.data, this.displayField, this.query);
+        if (this.suggestions.length) this.renderDropdown();
+        else { this.cleanupDropdown(); this.resultCount = 0; }
+    }
+
+    @Watch('data')
+    protected optionsChanged() {
+        this.cleanupDropdown();
+        this.suggestions = [];
     }
 
     @Watch('displayField')
     protected displayFieldChanged() {
+        this.optionsChanged();
         if (this.managedSelection) this.syncSelection(this.selectedItem);
     }
 
@@ -209,7 +239,7 @@ export class EUIDropdown {
     }
 
     private getSafeDisplay(item: unknown): string {
-        return formatSelectionLabel(item, this.displayField ? deepGet(item, this.displayField) : []);
+        return selectionLabel(item, this.displayField);
     }
 
     private renderDropdown() {
@@ -244,7 +274,7 @@ export class EUIDropdown {
             if (selected) {
                 li.classList.add("selected-item")
             }
-            li.onclick = () => this.selectItem(item);
+            li.onclick = () => { if (this.dropdownEl?.contains(li)) this.selectItem(item); };
             this.dropdownEl!.appendChild(li);
             options.push(li);
         });
@@ -274,7 +304,7 @@ export class EUIDropdown {
     }
 
     private selectItem(item: unknown) {
-        if (this.interactionLocked) return;
+        if (this.interactionLocked || !this.hostEl.isConnected || this.searchComposition.drafting) return;
         const next = item ?? null;
         const changed = !Object.is(this.selectedItem, next);
         if (!this.controlled) this.syncSelection(next);
@@ -286,6 +316,7 @@ export class EUIDropdown {
     }
 
     private cleanupDropdown() {
+        this.searchComposition.cancel();
         this.navigation.clear();
         this.resultCount = null;
         this.positionScope.clear();
@@ -309,6 +340,7 @@ export class EUIDropdown {
 
     disconnectedCallback() {
         this.cleanupDropdown();
+        this.searchComposition.clear();
         this.inputEl = undefined;
     }
 
@@ -405,10 +437,14 @@ export class EUIDropdown {
             >
                 <eui-input
                     data-eui-form-editor="true"
+                    data-eui-search-editor="true"
                     compact={this.compact}
                     value={this.query}
                     placeholder={this.placeholder}
                     onInput={e => this.onInput(e)}
+                    onCompositionstart={e => { if (e.target === this.hostEl.querySelector('eui-input input')) this.startSearchComposition(); }}
+                    onCompositionend={e => { if (e.target === this.hostEl.querySelector('eui-input input')) this.finishSearchComposition(e); }}
+                    {...{ onBeforeinput: (e: InputEvent) => this.searchComposition.beforeInput(e) }}
                     onBlur={() => this.handleBlur()}
                     noClearButton={this.noClearButton}
                     {...withoutId(withoutFormAttributes(attrs))} {...withoutId(withoutSelectionAttributes(withoutFormAttributes(withoutInteractionFlags(this.nativeAttrs))))} nativeAttrs={{ id: this.nativeAttrs?.id, ...this.combobox }} {...internalValueChangeListener}

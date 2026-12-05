@@ -83,10 +83,10 @@ export class EUIInput {
   private composition = new TextComposition();
   private numberDraft = false;
 
-  // Compound search editors retain their native input-event contract; their
-  // search/IME lifecycle will be reviewed together in EUI-7.02.
+  // Search editors also protect their native IME draft; non-search compound
+  // editors retain their existing input-event behavior.
   private get ownsComposition() {
-    return this.hostEl.getAttribute('data-eui-form-editor') !== 'true';
+    return this.hostEl.getAttribute('data-eui-form-editor') !== 'true' || this.hostEl.getAttribute('data-eui-search-editor') === 'true';
   }
 
   @Watch('invalid')
@@ -166,11 +166,11 @@ export class EUIInput {
     if (this.inputEl) this.inputEl.value = toText(this.value);
   }
 
-  // @Watch('type')
-  // private onTypeChanged() {
-  //   this.discardNumberDraft();
-  //   this.composition.cancel();
-  // }
+  @Watch('type')
+  protected onTypeChanged() {
+    this.discardNumberDraft();
+    this.composition.cancel();
+  }
 
   /** Watch for external value changes */
   @Watch('value')
