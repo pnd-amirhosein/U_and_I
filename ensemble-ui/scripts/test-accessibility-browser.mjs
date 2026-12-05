@@ -224,6 +224,98 @@ try {
       assert.equal(await page.$eval('#hardening-date-form',form=>new FormData(form).get('legacyDate')),'2025-01-01');
       await page.$eval('#hardening-date-form',form=>form.reset());await settle(page);
       assert.equal(await page.$eval('#hardening-date-form',form=>new FormData(form).get('legacyDate')),'2024-02-29');
+      // EUI-7.05: actual pointer wiring and finite passive indicator state.
+      await page.evaluate(async()=>{
+        const main=document.querySelector('main');
+        // Isolate native pointer hit testing from the tall calendar and preceding forms.
+        main.replaceChildren();
+        window.scrollTo(0,0);
+        for(const [tag,id,props] of [
+          ['eui-slider','numeric-slider',{defaultValue:.25,styleValue:'width:240px;'}],
+          ['eui-knob','numeric-knob',{min:-10,max:10,value:20,isPercent:true}],
+          ['eui-progressbar','numeric-progress',{value:.29,styleValue:'width:240px;'}]
+        ]) {
+          const el=document.createElement(tag);el.id=id;Object.assign(el,props);main.append(el);await el.componentOnReady();
+          el.testChanges=[];el.addEventListener('valueChange',e=>el.testChanges.push(e.detail));
+        }
+      });await settle(page);
+      const numericTrack='#numeric-slider [role=slider]';
+      // Check the visible track independently from the padded pointer target.
+      const visuals=()=>page.$eval(numericTrack,el=>{
+        const track=el.querySelector('.sld--track'),fill=track.querySelector('.sld--value');
+        const r=track.getBoundingClientRect(),f=fill.getBoundingClientRect(),b=el.getBoundingClientRect();
+        const t=getComputedStyle(track),v=getComputedStyle(fill);
+        return {ratio:f.width/r.width,trackHeight:r.height,targetHeight:b.height,radius:t.borderTopLeftRadius,
+          fillRadius:v.borderTopLeftRadius,background:t.backgroundColor,fill:v.backgroundColor,clip:t.overflow};
+      });
+      const initialVisual=await visuals();
+      assert.ok(Math.abs(initialVisual.ratio-.25)<.005,`${dir}/${scheme}: initial Slider fill`);
+      assert.ok(initialVisual.trackHeight>0&&initialVisual.targetHeight>=23.9,`${dir}/${scheme}: Slider target geometry`);
+      assert.equal(initialVisual.radius,initialVisual.fillRadius,`${dir}/${scheme}: matching track and fill radius`);
+      assert.equal(initialVisual.clip,'hidden');
+      // Establish keyboard focus visibility without modifying the value.
+      await page.keyboard.press('Tab');
+      await page.$eval(numericTrack,el=>el.focus({preventScroll:true}));
+      await page.waitForFunction(selector=>document.querySelector(selector).matches(':focus-visible'),{},numericTrack);
+      await settle(page);
+      const focusedVisual=await visuals();
+      assert.equal(focusedVisual.fill,initialVisual.fill,`${dir}/${scheme}: focus preserves fill color`);
+      await page.$eval(numericTrack,el=>el.blur());
+      await page.$eval(numericTrack,el=>{
+        el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+        // This is a secondary-button rejection test, not a native context-menu test.
+        el.addEventListener('contextmenu',event=>event.preventDefault());
+        el.pointerTrace=[];
+        for(const type of ['pointerdown','pointermove','pointerup','pointercancel','gotpointercapture','lostpointercapture']) {
+          el.addEventListener(type,event=>el.pointerTrace.push({type,button:event.button,buttons:event.buttons,
+            primary:event.isPrimary,x:event.clientX,pointerId:event.pointerId}),true);
+        }
+      });await settle(page);
+      const pointerContext=`${dir}/${scheme}: Slider`;
+      const point=async ratio=>page.$eval(numericTrack,(el,{ratio,dir})=>{
+        const r=el.getBoundingClientRect(), actual=getComputedStyle(el).direction;
+        const x=r.left+r.width*(dir==='rtl'?1-ratio:ratio),y=r.top+r.height/2;
+        const hit=document.elementFromPoint(x,y);
+        return {x,y,width:r.width,direction:actual,hit:!!hit&&el.contains(hit),target:hit?.outerHTML.slice(0,180)};
+      },{ratio,dir});
+      const hitPoint=async ratio=>{
+        const p=await point(ratio);
+        assert.equal(p.direction,dir,`${pointerContext}: computed direction`);
+        assert.ok(p.width>0&&p.hit,`${pointerContext}: pointer target at ${ratio}: ${JSON.stringify(p)}`);
+        return p;
+      };
+      const state=()=>page.$eval(numericTrack,el=>({value:Number(el.getAttribute('aria-valuenow')),
+        changes:el.closest('eui-slider').testChanges,trace:el.pointerTrace}));
+      const expectValue=async (ratio,stage)=>{
+        const actual=await state();
+        // Raw visual ARIA values may contain sub-pixel rounding; the canonical event is two decimals.
+        assert.equal(Math.round(actual.value),ratio*100,`${pointerContext}: ${stage}: ${JSON.stringify(actual)}`);
+        assert.equal(actual.changes.at(-1),ratio,`${pointerContext}: canonical ${stage}: ${JSON.stringify(actual)}`);
+      };
+      let p=await hitPoint(.75);
+      await page.mouse.click(p.x,p.y,{button:'right'});await settle(page);
+      const secondary=await state();
+      assert.deepEqual(secondary.changes,[],`${pointerContext}: secondary pointer must not select`);
+      assert.equal(secondary.value,25,`${pointerContext}: secondary pointer preserves initial value`);
+      assert.ok(secondary.trace.some(e=>e.type==='pointerdown'&&e.button===2),`${pointerContext}: secondary pointer reached track`);
+      // Start away from the initial .25 so a missing down handler cannot pass silently.
+      p=await hitPoint(.4);await page.mouse.move(p.x,p.y);await settle(page);
+      p=await hitPoint(.4);await page.mouse.move(p.x,p.y);await page.mouse.down();
+      try {
+        await settle(page);await expectValue(.4,'primary pointer down');
+        // Remeasure after focus and rendering, not from stale pre-focus coordinates.
+        p=await hitPoint(.75);await page.mouse.move(p.x,p.y,{steps:4});await settle(page);
+        await expectValue(.75,'pointer drag follows inline direction');
+      } finally {await page.mouse.up();}
+      await settle(page);await expectValue(.75,'pointer release');
+      p=await hitPoint(.5);await page.mouse.move(p.x,p.y);await settle(page);
+      await expectValue(.75,'released pointer cannot change value');
+      assert.deepEqual(await page.$eval('#numeric-knob',el=>[el.getAttribute('aria-valuenow'),el.querySelector('.value').textContent]),['10','10%']);
+      await page.$eval('#numeric-knob',el=>{el.value=-10;});await settle(page);
+      assert.equal(await page.$eval('#numeric-knob .progress',el=>el.style.strokeOpacity),'0','empty meter does not show a cap dot');
+      assert.deepEqual(await page.$eval('#numeric-progress',el=>[el.getAttribute('aria-valuenow'),el.querySelector('.prg--value').style.width]),['29','29%']);
+      await page.$eval('#numeric-progress',el=>{el.value=NaN;});await settle(page);
+      assert.deepEqual(await page.$eval('#numeric-progress',el=>[el.getAttribute('aria-valuenow'),el.querySelector('.prg--value').style.width]),['0','0%']);
       assert.deepEqual(errors,[],'no uncaught component errors');
       console.log(`PASS compiled native forms, keyboard and feedback: ${dir} / ${scheme}`);
     } finally {await page.close();}

@@ -19,7 +19,9 @@ export class EUIProgressbar {
     @Prop() value: number = 0;
 
     render() {
-        const value = clampNumber(this.value, 0, 1);
+        // One finite percentage owns both the visual fill and accessible value.
+        const percent = Number((clampNumber(this.value, 0, 1) * 100).toPrecision(15));
+        const size = this.size === 'sm' || this.size === 'lg' ? this.size : 'md';
 
         const attrs = getNativeAttributes(this.hostEl.attributes, ['size', 'value']);
 
@@ -30,16 +32,16 @@ export class EUIProgressbar {
         return (
             <Host {...semantic} role="progressbar"
                 aria-label={semantic['aria-label'] ?? (semantic['aria-labelledby'] ? undefined : accessibilityLabel(this.hostEl, 'progress'))}
-                aria-valuemin={0} aria-valuemax={100} aria-valuenow={value * 100}>
+                aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
                 <div
                     style={parseStyleString(this.styleValue)}
                     {...visual}
                     class={{
                         prg: true,
-                        [`prg--${this.size}`]: true,
+                        [`prg--${size}`]: true,
                         'prg--bar': true
                     }}>
-                    <div class="prg--value" style={{ "width": value * 100 + "%" }}></div>
+                    <div class="prg--value" style={{ "width": percent + "%" }}></div>
                 </div>
             </Host>
         );

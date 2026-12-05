@@ -76,16 +76,15 @@ test('Detached popup motion and loading animation honor reduced motion without h
     }
     for(const [name,sel] of [['slider','.sld'],['progress-bar','.prg'],['snackbar','.snck'],['toggle','.island'],['icon','svg'],['input','.input'],['textarea','.textarea']])assert.ok(reduced(css(name),sel,'transition'),name);
 });
-test('Knob snaps to the accepted value on reduced motion and can stop an already running animation',t=>{
+test('Knob snaps to the accepted value on reduced motion and can stop an already running animation',()=>{
     const c=component('knob','EUIKnob');let reducedMotion=false, callback, canceled=0;
-    c.hostEl.ownerDocument={defaultView:{matchMedia:()=>({matches:reducedMotion})}};
+    c.hostEl.ownerDocument={defaultView:{matchMedia:()=>({matches:reducedMotion}),
+        requestAnimationFrame:fn=>{callback=fn;return 1;},cancelAnimationFrame:()=>{canceled++;}}};
     c.progressPath={style:{},getTotalLength:()=>100};c.value=25;c.componentDidLoad();
-    const oldRequest=globalThis.requestAnimationFrame, oldCancel=globalThis.cancelAnimationFrame;
-    globalThis.requestAnimationFrame=fn=>{callback=fn;return 1;};globalThis.cancelAnimationFrame=()=>{canceled++;};
-    t.after(()=>{if(oldRequest)globalThis.requestAnimationFrame=oldRequest;else delete globalThis.requestAnimationFrame;if(oldCancel)globalThis.cancelAnimationFrame=oldCancel;else delete globalThis.cancelAnimationFrame;});
     c.value=75;c.onValueChanged();assert.equal(typeof callback,'function');assert.ok(c.currentPercent<.75);
     reducedMotion=true;callback();assert.equal(c.progressPath.style.strokeDasharray,'75 100');
-    c.value=0;c.onValueChanged();assert.equal(c.progressPath.style.strokeDasharray,'0 100');assert.ok(canceled>=2);
+    c.value=0;c.onValueChanged();assert.equal(c.progressPath.style.strokeDasharray,'0 100');assert.equal(canceled,0);
+    assert.equal(c.progressPath.style.strokeOpacity,'0');
 });
 test('Input and Textarea use their existing border for focus; errors retain a non-color pattern',()=>{
     for(const name of ['input','textarea']){
@@ -132,4 +131,34 @@ test('Bordered controls retain border geometry and native range / forced-color e
     const checkbox=rule(css('checkbox'),'.chk:focus-visible');assert.match(value(checkbox,'border-color'),/--eui-checkbox-focus-color/);assert.equal(value(checkbox,'outline'),'none');
     const picker=css('color-picker');const trigger=rule(picker,':where(eui-color-picker) > .clp:has(> [role="button"]:focus-visible)');assert.match(value(trigger,'border-color'),/--eui-focus-border/);
     const range=rule(picker,'.eui-color-picker-popup :is(.hue-slider, .color-channel input):focus-visible');assert.match(value(range,'outline'),/solid currentColor/);
+});
+
+
+test('Slider rounds the visible track independently of pointer padding and preserves the fill token on focus',()=>{
+    const tree=css('slider');const outer=rule(tree,':where(eui-slider) > .sld');
+    const track=rule(tree,'.sld--track'),fill=rule(tree,'.sld--value');
+    assert.equal(value(outer,'background-clip'),undefined);
+    assert.equal(value(outer,'background-color'),undefined);
+    assert.equal(value(track,'height'),'100%');assert.equal(value(track,'overflow'),'hidden');
+    assert.equal(value(track,'border-radius'),value(fill,'border-radius'));
+    assert.match(value(track,'background-color'),/--eui-slider-track/);
+    assert.match(value(fill,'background-color'),/--eui-slider-fill/);
+    assert.match(value(rule(tree,':where(eui-slider) > .sld:focus-visible .sld--track'),'background-color'),/--eui-text-muted/);
+    for(const [size,space] of [['sm','xs'],['md','md'],['lg','xl']]){
+        const r=rule(tree,`&.sld--${size}`);
+        const focus=r.nodes.find(n=>n.type==='rule'&&n.selector==='&:focus-visible');
+        assert.equal(value(focus,'height'),`calc(2 * var(--space-${space}))`);
+        assert.match(value(focus,'padding-block'),/24px/);
+    }
+    tree.walkRules(r=>{if(r.selector.includes('focus-visible')&&r.selector.includes('.sld--value'))assert.equal(value(r,'background-color'),undefined);});
+});
+
+test('Slider renders initial accepted fill inside the rounded track for every visual size and ownership mode',()=>{
+    for(const size of ['sm','md','lg'])for(const mode of ['controlled','uncontrolled']){
+        const c=component('slider','EUISlider');c.size=size;c.valueMode=mode;c.value=.5;c.defaultValue=.25;c.styleValue='width:40vw;';c.componentWillLoad();
+        const bar=c.render().children[0];const track=bar.children[0];const fill=track.children[0];
+        assert.equal(bar.props.role,'slider');assert.equal(bar.props.style.width,'40vw');
+        assert.equal(track.props.class,'sld--track');assert.equal(fill.props.class,'sld--value');
+        assert.equal(fill.props.style.width,mode==='controlled'?'50%':'25%');
+    }
 });

@@ -5,18 +5,12 @@ eui-slider {
 }
 
 :where(eui-slider) > .sld {
-    background-color: var(--eui-slider-track, var(--eui-track, var(--color-neutral-100)));
-    border-radius: var(--eui-slider-radius, var(--radius-lg));
     display: flex;
     box-sizing: content-box;
-    background-clip: content-box;
+    touch-action: pan-y pinch-zoom;
 
     & {
-        transition: all 0.1s cubic-bezier(0.4, 0, 1, 1);
-    }
-
-    @include scheme.dark {
-        background-color: var(--eui-slider-track, var(--eui-track, var(--color-neutral-600)));
+        transition: height 0.1s cubic-bezier(0.4, 0, 1, 1), padding-block 0.1s cubic-bezier(0.4, 0, 1, 1);
     }
 
     &.sld--sm {
@@ -26,6 +20,11 @@ eui-slider {
         &:hover {
             height: calc(1.5 * var(--space-xs));
             padding-block: max(0px, calc((24px - 1.5 * var(--space-xs)) / 2));
+        }
+
+        &:focus-visible {
+            height: calc(2 * var(--space-xs));
+            padding-block: max(0px, calc((24px - 2 * var(--space-xs)) / 2));
         }
     }
 
@@ -37,6 +36,11 @@ eui-slider {
             height: calc(1.5 * var(--space-md));
             padding-block: max(0px, calc((24px - 1.5 * var(--space-md)) / 2));
         }
+
+        &:focus-visible {
+            height: calc(2 * var(--space-md));
+            padding-block: max(0px, calc((24px - 2 * var(--space-md)) / 2));
+        }
     }
 
     &.sld--lg {
@@ -46,6 +50,26 @@ eui-slider {
         &:hover {
             height: calc(1.5 * var(--space-xl));
             padding-block: max(0px, calc((24px - 1.5 * var(--space-xl)) / 2));
+        }
+
+        &:focus-visible {
+            height: calc(2 * var(--space-xl));
+            padding-block: max(0px, calc((24px - 2 * var(--space-xl)) / 2));
+        }
+    }
+
+    // Keep the visual radius independent of the accessible pointer-target padding.
+    .sld--track {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        min-inline-size: 0;
+        overflow: hidden;
+        border-radius: var(--eui-slider-radius, var(--radius-lg));
+        background-color: var(--eui-slider-track, var(--eui-track, var(--color-neutral-100)));
+
+        @include scheme.dark {
+            background-color: var(--eui-slider-track, var(--eui-track, var(--color-neutral-600)));
         }
     }
 
@@ -61,7 +85,12 @@ eui-slider .sld[data-eui-readonly="true"] { cursor: default; }
 
 :where(eui-slider) > .sld:focus-visible {
     outline: none;
-    background-color: var(--eui-focus-border, var(--color-primary-300));
+}
+
+// Keyboard focus uses the existing expansion motif and a contrasting neutral
+// track; the accepted value keeps its normal fill token in every state.
+:where(eui-slider) > .sld:focus-visible .sld--track {
+    background-color: var(--eui-text-muted, var(--color-neutral-400));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -70,11 +99,8 @@ eui-slider .sld[data-eui-readonly="true"] { cursor: default; }
 
 @media (forced-colors: active) {
     :where(eui-slider) > .sld { outline: 1px solid CanvasText; outline-offset: 0; }
+    :where(eui-slider) > .sld .sld--track { background-color: Canvas; }
     :where(eui-slider) > .sld .sld--value { background-color: Highlight; forced-color-adjust: none; }
     :where(eui-slider) > .sld:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
 }
 
-:where(eui-slider) > .sld:focus-visible .sld--value { background-color: var(--eui-text, var(--color-neutral-900)); }
-@media (forced-colors: active) {
-    :where(eui-slider) > .sld:focus-visible .sld--value { background-color: Highlight; }
-}

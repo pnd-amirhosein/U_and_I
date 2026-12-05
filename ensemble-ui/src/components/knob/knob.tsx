@@ -1,6 +1,6 @@
 import { accessibilityLabel, withoutId } from 'packages/core/utils/helpers/accessibility';
 import { Component, Element, Host, Prop, Watch, h } from "@stencil/core";
-import { normalizeRatio } from 'packages/core/utils/helpers/values';
+import { clampNumber, normalizeRatio } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from "packages/core/utils/helpers/parseStyle";
 
@@ -23,72 +23,99 @@ export class EUIKnob {
     @Prop() max: number = 100;
     @Prop() isPercent: boolean = false;
 
-    private progressPath!: SVGPathElement;
+    private progressPath?: SVGPathElement;
+    private measuredPath?: SVGPathElement;
     private pathLength = 0;
     private currentPercent = 0;
-    private animationId = 0;
+    private animationRevision = 0;
+    private cancelFrame?: () => void;
 
-    private get percent() {
-        return normalizeRatio(this.value, this.min, this.max);
+    private get range() {
+        const valid = Number.isFinite(this.min) && Number.isFinite(this.max) && this.max > this.min && Number.isFinite(this.max - this.min);
+        const min = valid ? this.min : 0;
+        const max = valid ? this.max : 100;
+        const now = valid ? clampNumber(this.value, min, max) : min;
+        return { min, max, now, percent: normalizeRatio(now, min, max) };
     }
 
-    componentDidLoad() {
-        this.pathLength = this.progressPath.getTotalLength();
-        this.currentPercent = this.percent;
-        this.updateStroke()
-    }
-
-    connectedCallback() {
-        if (this.progressPath && this.pathLength > 0) {
-            this.currentPercent = this.percent;
-            this.updateStroke();
-        }
-    }
-
+    componentDidLoad() { this.ensurePath(); }
+    componentDidRender() { this.ensurePath(); }
+    connectedCallback() { this.ensurePath(); }
     disconnectedCallback() {
-        cancelAnimationFrame(this.animationId);
+        this.stopAnimation();
+        this.measuredPath = undefined;
+        this.pathLength = 0;
     }
 
     @Watch("value")
     @Watch("min")
     @Watch("max")
     protected onValueChanged() {
-        if (this.hostEl.isConnected && this.progressPath && this.pathLength > 0) this.animateProgress();
+        if (!this.hostEl.isConnected) return;
+        if (this.ensurePath()) this.animateProgress();
+    }
+
+    /** Measure on first render, replacement or recovery from unavailable SVG geometry. */
+    private ensurePath(): boolean {
+        const path = this.progressPath;
+        if (!this.hostEl.isConnected || !path) {
+            if (this.measuredPath) this.stopAnimation();
+            this.measuredPath = undefined;
+            this.pathLength = 0;
+            return false;
+        }
+        if (this.measuredPath === path && this.pathLength > 0) return true;
+        this.stopAnimation();
+        this.measuredPath = undefined;
+        this.pathLength = 0;
+        let length = 0;
+        try { length = path.getTotalLength(); } catch { /* retry on the next render */ }
+        if (!Number.isFinite(length) || length <= 0) {
+            path.style.strokeOpacity = '0';
+            return false;
+        }
+        this.measuredPath = path;
+        this.pathLength = length;
+        this.currentPercent = this.range.percent;
+        this.updateStroke();
+        return true;
+    }
+
+    private stopAnimation() {
+        ++this.animationRevision;
+        this.cancelFrame?.();
+        this.cancelFrame = undefined;
     }
 
     private updateStroke() {
+        const path = this.measuredPath;
+        if (!path) return;
         const drawn = this.pathLength * this.currentPercent;
-        this.progressPath.style.strokeDasharray = `${drawn} ${this.pathLength}`;
+        path.style.strokeDasharray = `${drawn} ${this.pathLength}`;
+        // A round line cap can otherwise show a colored dot at exactly zero.
+        path.style.strokeOpacity = this.currentPercent === 0 ? '0' : '';
     }
 
     private animateProgress() {
-
-        cancelAnimationFrame(this.animationId);
-
-        const target = this.percent;
-
+        this.stopAnimation();
+        const revision = this.animationRevision;
+        const path = this.measuredPath;
+        const target = this.range.percent;
+        const view = this.hostEl.ownerDocument?.defaultView;
         const animate = () => {
-
-            if (this.hostEl.ownerDocument?.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-                this.currentPercent = target;
-                this.updateStroke();
-                return;
-            }
-
+            if (revision !== this.animationRevision || !this.hostEl.isConnected || this.progressPath !== path) return;
+            this.cancelFrame = undefined;
             const diff = target - this.currentPercent;
-
-            if (Math.abs(diff) < 0.001) {
+            if (!view?.requestAnimationFrame || view.matchMedia?.("(prefers-reduced-motion: reduce)").matches || Math.abs(diff) < 0.001) {
                 this.currentPercent = target;
                 this.updateStroke();
                 return;
             }
-
             this.currentPercent += diff * 0.15;
             this.updateStroke();
-            this.animationId = requestAnimationFrame(animate);
-
+            const id = view.requestAnimationFrame(animate);
+            this.cancelFrame = () => view.cancelAnimationFrame(id);
         };
-
         animate();
     }
 
@@ -96,10 +123,7 @@ export class EUIKnob {
 
         const attrs = getNativeAttributes(this.hostEl.attributes, ['value', 'min', 'max', 'isPercent']);
 
-        const validRange = Number.isFinite(this.min) && Number.isFinite(this.max) && this.max > this.min && Number.isFinite(this.max - this.min);
-        const min = validRange ? this.min : 0;
-        const max = validRange ? this.max : 100;
-        const now = min + this.percent * (max - min);
+        const { min, max, now } = this.range;
         const merged = { ...attrs, ...this.nativeAttrs };
         const semantic = Object.fromEntries(Object.entries(merged).filter(([key]) => key.startsWith('aria-')));
         const visual = Object.fromEntries(Object.entries(withoutId(merged)).filter(([key]) => !key.startsWith('aria-') && key !== 'role' && key !== 'tabindex'));
@@ -111,10 +135,10 @@ export class EUIKnob {
                 aria-valuetext={semantic['aria-valuetext'] ?? (this.isPercent ? `${now}%` : undefined)}>
                 <svg aria-hidden="true" viewBox="-4 -4 71 67">
                     <path class="track" d={KNOB_PATH} />
-                    <path ref={el => this.progressPath = el as SVGPathElement} class="progress" d={KNOB_PATH} />
+                    <path ref={el => this.progressPath = el as SVGPathElement | undefined} class="progress" d={KNOB_PATH} />
                 </svg>
                 <span {...visual} aria-hidden="true" style={parseStyleString(this.styleValue)}
-                    class="value">{this.value + (this.isPercent ? "%" : "")}</span>
+                    class="value">{now + (this.isPercent ? "%" : "")}</span>
             </Host>
         );
     }

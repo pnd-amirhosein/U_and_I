@@ -158,7 +158,7 @@ test('slider: becoming locked aborts drag listeners and prevents stale pointer u
     const signal = control.dragScope.reset(); control.dragging = true;
     control.readonly = true; control.interactionChanged();
     assert.equal(signal.aborted, true); assert.equal(control.dragging, false);
-    control.onMouseDown({ clientX: 80 }); control.updateValueFromEvent({ clientX: 80 });
+    control.onPointerDown({ clientX: 80, button: 0, isPrimary: true }); control.updateValueFromEvent({ clientX: 80 });
     assert.equal(control.value_state, .4);
     control.value = .8; control.syncValue(); assert.equal(control.value_state, .8);
 });
