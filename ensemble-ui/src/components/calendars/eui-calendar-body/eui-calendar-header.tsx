@@ -3,7 +3,7 @@ import { Component, EventEmitter, Prop, h, Event, Element, State, Host, Watch } 
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { CalendarViewEnum, isCalendarView } from 'packages/core/utils/helpers/enums'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
-import { monthNumberToText } from 'packages/core/utils/helpers/date/calendar.utils'
+import { monthNumberToText, validDate } from 'packages/core/utils/helpers/date/calendar.utils'
 import { internalValueChangeListener } from 'packages/core/utils/helpers/events';
 import { readField } from 'packages/core/utils/helpers/deep';
 
@@ -30,14 +30,14 @@ export class EUICalendarHeader {
     @State() currentViewMode: CalendarViewEnum = CalendarViewEnum.year;
 
     componentWillLoad() {
-        this.currentDate = this.selectedDate ?? new Date();
-        this.currentViewMode = this.calendarViewMode ?? CalendarViewEnum.year;
+        this.currentDate = validDate(this.selectedDate) ?? new Date();
+        this.currentViewMode = isCalendarView(this.calendarViewMode) ? this.calendarViewMode : CalendarViewEnum.year;
     }
 
     @Watch('selectedDate')
     protected syncSelectedDate() {
-        const date = this.selectedDate && new Date(this.selectedDate);
-        if (date && Number.isFinite(+date)) this.currentDate = date;
+        const date = validDate(this.selectedDate);
+        if (date) this.currentDate = date;
     }
 
     @Watch('calendarViewMode')
@@ -58,8 +58,10 @@ export class EUICalendarHeader {
 
     changeDate = (e: CustomEvent<Date>) => {
         if (!this.interactive) return;
-        this.currentDate = new Date(e.detail);
-        this.dateChange?.emit(this.currentDate)
+        const date = validDate(e.detail);
+        if (!this.interactive || !date) return;
+        this.currentDate = date;
+        this.dateChange?.emit(new Date(this.currentDate))
     }
 
     render() {

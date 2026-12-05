@@ -9,7 +9,7 @@ import { isEventInside, internalValueChangeListener } from 'packages/core/utils/
 import { positionInputOverlay } from 'packages/core/utils/helpers/floatingOverlay';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { DatepickerViewEnum } from 'packages/core/utils/helpers/enums';
-import { monthNumberToText } from 'packages/core/utils/helpers/date/calendar.utils';
+import { monthNumberToText, civilDate, validDate, validCalendarMonth } from 'packages/core/utils/helpers/date/calendar.utils';
 
 @Component({
     tag: 'eui-datepicker',
@@ -303,6 +303,12 @@ export class EUIDatepicker {
         if (this.controlled) this.syncSelection(this.value);
     }
 
+    @Watch('date')
+    protected legacyDateChanged() {
+        const date = validDate(this.date);
+        if (!this.managedSelection && date) this.syncSelection(date);
+    }
+
     private syncInputDisplay() {
         const input = this.hostEl.querySelector('eui-input');
         if (input) input.value = this.dateCleared ? '' : this.currentDate.toDateString();
@@ -326,14 +332,16 @@ export class EUIDatepicker {
             //this.value = this.defaultValue;
         }
 
-        const startingDecade = Math.floor(this.date.getFullYear() / 10) * 10;
-        const endingDecade = startingDecade + 9;
-        this.currentDecade = [startingDecade, endingDecade]
-        this.currentMonth = this.date.getMonth();
-        this.currentYear = this.date.getFullYear();
+        const startingDate = validDate(this.date) ?? new Date();
+        this.currentDate = startingDate;
+        this.currentMonth = startingDate.getMonth();
+        this.currentYear = startingDate.getFullYear();
+        const startingDecade = Math.floor(startingDate.getFullYear() / 10) * 10;
+        this.currentDecade = [startingDecade, startingDecade + 9];
         this.controlled = this.value !== undefined;
         this.managedSelection = this.controlled || this.defaultSelection !== undefined;
         if (this.managedSelection) this.syncSelection(this.controlled ? this.value : this.defaultSelection);
+        else this.syncSelection(startingDate);
         this.formInitial = this.dateCleared ? null : new Date(this.currentDate.getTime());
         this.formReady = true;
         this.syncFormValue();
@@ -342,7 +350,7 @@ export class EUIDatepicker {
     changeDay = (e: CustomEvent<Date>) => {
         if (this.interactionLocked) return;
         if (!(e.detail instanceof Date) || !Number.isFinite(e.detail.getTime())) return;
-        const next = new Date(e.detail.getFullYear(), e.detail.getMonth(), e.detail.getDate());
+        const next = civilDate(e.detail.getFullYear(), e.detail.getMonth(), e.detail.getDate());
         const changed = this.dateCleared || next.toDateString() !== this.currentDate.toDateString();
         if (!this.controlled) {
             if (this.managedSelection) this.syncSelection(next);
@@ -355,7 +363,7 @@ export class EUIDatepicker {
         }
         this.syncFormValue();
         const notification = new Date(next.getTime());
-        this.dateChanged?.emit(next);
+        this.dateChanged?.emit(new Date(next));
         if (this.managedSelection) {
             this.cleanupDatepicker(true);
             this.syncInputDisplay();
@@ -363,13 +371,15 @@ export class EUIDatepicker {
         if (changed) this.valueChange?.emit(notification);
     }
     changeMonth = (e: CustomEvent<Date>) => {
-        if (this.interactionLocked) return;
-        this.currentMonth = e.detail.getMonth() ?? this.currentDate.getMonth()
+        const date = validDate(e.detail);
+        if (this.interactionLocked || !date) return;
+        this.currentMonth = date.getMonth()
         this.changeViewToDay()
     }
     changeYear = (e: CustomEvent<Date>) => {
-        if (this.interactionLocked) return;
-        this.currentYear = e.detail.getFullYear() ?? this.currentDate.getFullYear()
+        const date = validDate(e.detail);
+        if (this.interactionLocked || !date) return;
+        this.currentYear = date.getFullYear()
         this.changeViewToMonth()
     }
 
@@ -394,31 +404,37 @@ export class EUIDatepicker {
 
     nextDecade = () => {
         if (this.interactionLocked) return;
-        this.currentDecade = [this.currentDecade[0] + 10, this.currentDecade[1] + 10];
+        const year = this.currentDecade[0] + 10;
+        if (validCalendarMonth(year, 0) && validCalendarMonth(year + 9, 11)) this.currentDecade = [year, year + 9];
     }
     previousDecade = () => {
         if (this.interactionLocked) return;
-        this.currentDecade = [this.currentDecade[0] - 10, this.currentDecade[1] - 10];
+        const year = this.currentDecade[0] - 10;
+        if (validCalendarMonth(year, 0) && validCalendarMonth(year + 9, 11)) this.currentDecade = [year, year + 9];
     }
 
     nextMonth = () => {
         if (this.interactionLocked) return;
-        const next = new Date(this.currentYear ?? this.currentDate.getFullYear(), (this.currentMonth ?? this.currentDate.getMonth()) + 1, 1);
+        const next = civilDate(this.currentYear ?? this.currentDate.getFullYear(), (this.currentMonth ?? this.currentDate.getMonth()) + 1, 1);
+        if (!validCalendarMonth(next.getFullYear(), next.getMonth())) return;
         this.currentMonth = next.getMonth(); this.currentYear = next.getFullYear();
     }
     previousMonth = () => {
         if (this.interactionLocked) return;
-        const next = new Date(this.currentYear ?? this.currentDate.getFullYear(), (this.currentMonth ?? this.currentDate.getMonth()) - 1, 1);
+        const next = civilDate(this.currentYear ?? this.currentDate.getFullYear(), (this.currentMonth ?? this.currentDate.getMonth()) - 1, 1);
+        if (!validCalendarMonth(next.getFullYear(), next.getMonth())) return;
         this.currentMonth = next.getMonth(); this.currentYear = next.getFullYear();
     }
 
     nextYear = () => {
         if (this.interactionLocked) return;
-        this.currentYear = (this.currentYear ?? this.currentDate.getFullYear()) + 1;
+        const year = (this.currentYear ?? this.currentDate.getFullYear()) + 1;
+        if (validCalendarMonth(year, this.currentMonth ?? this.currentDate.getMonth())) this.currentYear = year;
     }
     previousYear = () => {
         if (this.interactionLocked) return;
-        this.currentYear = (this.currentYear ?? this.currentDate.getFullYear()) - 1;
+        const year = (this.currentYear ?? this.currentDate.getFullYear()) - 1;
+        if (validCalendarMonth(year, this.currentMonth ?? this.currentDate.getMonth())) this.currentYear = year;
     }
 
     /** Focus the internal text control when enabled. */
@@ -525,7 +541,7 @@ export class EUIDatepicker {
                                                 {...navigationAction(this.nextYear, name('Next year', 'سال بعد'), this.interactionLocked)} onClick={this.nextYear}
                                             ></eui-icon>
                                         </div>
-                                        <eui-year-card showHeader={false} selectedDate={new Date(year, month, 1)} onMonthClick={this.changeMonth} holidayEventType="both" />
+                                        <eui-year-card showHeader={false} selectedDate={civilDate(year, month, 1)} onMonthClick={this.changeMonth} holidayEventType="both" />
                                     </div>
                                 )
                             case DatepickerViewEnum.day:
@@ -551,7 +567,7 @@ export class EUIDatepicker {
 
                                         </div>
                                         <eui-month-card showHeader={false} month={month} year={+year} onDayClick={this.changeDay} holidayEventType="both"
-                                            {...(this.managedSelection ? { selectionControlled: true, selectedDate: this.dateCleared ? undefined : this.currentDate } : {})} />
+                                            {...{ selectionControlled: true, selectedDate: this.dateCleared ? undefined : this.currentDate }} />
                                     </div>
                                 )
                         }

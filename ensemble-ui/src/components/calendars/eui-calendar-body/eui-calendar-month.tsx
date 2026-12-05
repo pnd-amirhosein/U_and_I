@@ -1,7 +1,7 @@
 import { NavigationCells, navigationDate, navigationName } from 'packages/core/utils/helpers/navigationAccessibility';
 import { Component, EventEmitter, Prop, h, Event, Element } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
-import { formatHour12, getCalendarDays } from 'packages/core/utils/helpers/date/calendar.utils';
+import { formatHour12, getCalendarDays, civilDate, validDate } from 'packages/core/utils/helpers/date/calendar.utils';
 import { getEventsOfTheDay } from 'packages/core/utils/helpers/date/eventsOfTheDay';
 import { HolidayService } from 'packages/core/utils/helpers/date/holiday.service';
 import { CalendarEventType, Holiday, HolidayEventType } from 'packages/core/utils/helpers/types';
@@ -35,8 +35,9 @@ export class EUIMonthView {
         const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
         const days = getCalendarDays(this.year, this.month);
 
-        const selectedIndex = days.findIndex(date => date.toDateString() === this.selectedDate?.toDateString());
-        this.navigation.start(`${this.year}:${this.month}::${this.selectedDate?.toDateString()}`, selectedIndex < 0 ? Math.max(0, days.findIndex(date => date.getMonth() === this.month)) : selectedIndex, days.length);
+        const selectedKey = validDate(this.selectedDate)?.toDateString();
+        const selectedIndex = days.findIndex(date => date.toDateString() === selectedKey);
+        this.navigation.start(`${this.year}:${this.month}::${selectedKey}`, selectedIndex < 0 ? Math.max(0, days.findIndex(date => date.getMonth() === this.month)) : selectedIndex, days.length);
 
         const attrs = getNativeAttributes(this.hostEl.attributes, [
             'year',
@@ -73,11 +74,10 @@ export class EUIMonthView {
                 <div class="days-grid" role="group" aria-label={navigationName(this.hostEl, 'Dates', 'تاریخ‌ها')}>
                     {days.map((date, i) => {
                         const isCurrentMonth = date.getMonth() === this.month;
-                        const isPrevMonth = date < new Date(this.year, this.month, 1);
-                        const isNextMonth = date > new Date(this.year, this.month + 1, 0);
+                        const isPrevMonth = date < civilDate(this.year, this.month, 1);
+                        const isNextMonth = date > civilDate(this.year, this.month + 1, 0);
                         const isSelected =
-                            this.selectedDate &&
-                            date.toDateString() === this.selectedDate.toDateString();
+                            date.toDateString() === selectedKey;
                         const isWeekend = (i + 1) % 7 == 0;
                         const IsToday = isToday(date);
                         const key = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;

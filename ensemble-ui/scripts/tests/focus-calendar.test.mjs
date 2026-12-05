@@ -6,7 +6,7 @@ import { component, evaluateSource, nodes, root, withClass } from './helpers/com
 
 const source = (file, req = id => { throw new Error(id); }) => evaluateSource(join(root, 'packages/core/utils/helpers', file + '.ts'), req);
 const { getEventsOfTheDay, eventDayGeometry } = source('date/eventsOfTheDay');
-const { mergeEventsIntoPacks } = source('date/mergeEvents');
+const { mergeEventsIntoPacks } = source('date/mergeEvents', id => source('date/' + id.slice(2)));
 const calendar = source('date/calendar.utils');
 const { choiceKeyIndex } = source('keyboard');
 const date = (day, hour = 0, minute = 0) => new Date(2026, 5, day, hour, minute);

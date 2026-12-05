@@ -225,3 +225,7 @@ See [selection hardening](docs/SELECTION-HARDENING.md). Compound search editors 
 ### Navigation hardening (0.0.61)
 
 See [navigation hardening](docs/NAVIGATION-HARDENING.md). Tab and Stepper preserve numeric ownership while rejecting obsolete actions. Tree bounds recursive malformed hierarchies, Paginator derives live page ranges, Breadcrumb handles invalid rows, and Side Nav refreshes dimensions for slotted content changes.
+
+### Calendar hardening (0.0.62)
+
+See [Calendar hardening](docs/CALENDAR-HARDENING.md). Gregorian civil dates, Persian holiday annotations, local day membership, bounded timed geometry and Datepicker accepted selection remain separate contracts. Invalid dates and stale navigation actions cannot poison valid state.

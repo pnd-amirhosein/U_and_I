@@ -2,7 +2,7 @@ import { Component, Prop, h, Element, State, Host, Watch } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { CalendarViewEnum, isCalendarView } from 'packages/core/utils/helpers/enums'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
-import { getCurrentWeekIndex } from 'packages/core/utils/helpers/date/calendar.utils'
+import { getCurrentWeekIndex, validDate } from 'packages/core/utils/helpers/date/calendar.utils'
 import type { CalendarEventType, HolidayEventType } from 'packages/core/utils/helpers/types';
 @Component({
     tag: 'eui-calendar',
@@ -24,14 +24,14 @@ export class EUICalendar {
     @State() currentViewMode: CalendarViewEnum = CalendarViewEnum.year;
 
     componentWillLoad() {
-        this.currentDate = new Date(this.selectedDate) ?? new Date();
-        this.currentViewMode = this.calendarViewMode ?? CalendarViewEnum.year;
+        this.currentDate = validDate(this.selectedDate) ?? new Date();
+        this.currentViewMode = isCalendarView(this.calendarViewMode) ? this.calendarViewMode : CalendarViewEnum.year;
     }
 
     @Watch('selectedDate')
     protected syncSelectedDate() {
-        const date = new Date(this.selectedDate);
-        if (Number.isFinite(+date)) this.currentDate = date;
+        const date = validDate(this.selectedDate);
+        if (date) this.currentDate = date;
     }
 
     @Watch('calendarViewMode')
@@ -40,11 +40,13 @@ export class EUICalendar {
     }
 
     onDateChange = (e: CustomEvent<Date>) => {
-        this.currentDate = new Date(e.detail);
+        const date = validDate(e.detail);
+        if (!this.interactive || !date) return;
+        this.currentDate = date;
     }
 
     onViewChange = (event: CustomEvent<unknown>) => {
-        this.currentViewMode = isCalendarView(event.detail) ? event.detail : CalendarViewEnum.year;
+        if (this.interactive && isCalendarView(event.detail)) this.currentViewMode = event.detail;
     }
 
     render() {

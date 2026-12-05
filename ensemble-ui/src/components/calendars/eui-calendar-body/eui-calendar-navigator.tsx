@@ -1,9 +1,9 @@
 import { navigationAction, navigationName } from 'packages/core/utils/helpers/navigationAccessibility';
 import { Component, EventEmitter, Prop, h, Event, Element, State, Host, Watch } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
-import { CalendarViewEnum } from 'packages/core/utils/helpers/enums'
+import { CalendarViewEnum, isCalendarView } from 'packages/core/utils/helpers/enums'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
-import { monthNumberToText, daysInMonth, weeksInMonth, getWeekOfMonth } from 'packages/core/utils/helpers/date/calendar.utils'
+import { monthNumberToText, daysInMonth, weeksInMonth, getWeekOfMonth, validDate, civilDate } from 'packages/core/utils/helpers/date/calendar.utils'
 import { NavigatorInfo } from 'packages/core/utils/helpers/types';
 
 @Component({
@@ -27,32 +27,33 @@ export class EUICalendarNavigator {
     @State() currentValue: number = 0;
 
     componentWillLoad() {
-        this.currentDate = new Date(this.selectedDate) ?? new Date();
+        this.currentDate = validDate(this.selectedDate) ?? new Date();
     }
 
     @Watch('selectedDate')
     protected syncSelectedDate() {
-        const date = this.selectedDate && new Date(this.selectedDate);
-        if (date && Number.isFinite(+date)) this.currentDate = date;
+        const date = validDate(this.selectedDate);
+        if (date) this.currentDate = date;
     }
 
-    next = (current: number) => {
-        if (!this.interactive) return;
-        this.currentDate = this.createNewDate(current + 1)
-        this.dateChange?.emit(this.currentDate);
-    }
+    next = (_current: number) => { this.movePeriod(1); }
 
-    prev = (current: number) => {
-        if (!this.interactive) return;
-        this.currentDate = this.createNewDate(current - 1)
-        this.dateChange?.emit(this.currentDate);
+    prev = (_current: number) => { this.movePeriod(-1); }
+
+    private movePeriod(delta: number) {
+        if (!this.interactive || !isCalendarView(this.calendarViewMode)) return;
+        const current = this.calendarViewMode === CalendarViewEnum.week ? 0 : this.getNavigatorInfo(this.currentDate).value;
+        const next = validDate(this.createNewDate(current + delta));
+        if (!next) return;
+        this.currentDate = next;
+        this.dateChange?.emit(new Date(next));
     }
 
     createNewDate = (value: number): Date => {
 
         const base = new Date(this.currentDate);
 
-        switch (this.calendarViewMode) {
+        switch (isCalendarView(this.calendarViewMode) ? this.calendarViewMode : CalendarViewEnum.year) {
 
             case CalendarViewEnum.year: {
                 const day = base.getDate();
@@ -80,9 +81,9 @@ export class EUICalendarNavigator {
                 // Move between actual Sunday-to-Saturday weeks, including
                 // month/year boundaries. Keep the first in-month day as the
                 // anchor for a row shared by two months.
-                const target = new Date(base.getFullYear(), base.getMonth(), base.getDate() - base.getDay() + value * 7);
-                const monthStart = new Date(base.getFullYear(), base.getMonth(), 1);
-                const weekEnd = new Date(target.getFullYear(), target.getMonth(), target.getDate() + 6);
+                const target = civilDate(base.getFullYear(), base.getMonth(), base.getDate() - base.getDay() + value * 7);
+                const monthStart = civilDate(base.getFullYear(), base.getMonth(), 1);
+                const weekEnd = civilDate(target.getFullYear(), target.getMonth(), target.getDate() + 6);
                 if (target < monthStart && weekEnd >= monthStart) return monthStart;
                 return target;
             }
@@ -91,7 +92,7 @@ export class EUICalendarNavigator {
 
     getNavigatorInfo = (date: Date): NavigatorInfo => {
 
-        switch (this.calendarViewMode) {
+        switch (isCalendarView(this.calendarViewMode) ? this.calendarViewMode : CalendarViewEnum.year) {
 
             case CalendarViewEnum.day:
 

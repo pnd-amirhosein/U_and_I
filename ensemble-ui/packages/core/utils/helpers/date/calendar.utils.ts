@@ -1,9 +1,29 @@
 // calendar.utils.ts
 
+/** Clone only finite Date values; the public date domain is local civil time. */
+export function validDate(value: unknown): Date | undefined {
+    return value instanceof Date && Number.isFinite(value.getTime()) ? new Date(value.getTime()) : undefined;
+}
+
+/** Unlike the multi-argument Date constructor, years 0–99 remain literal. */
+export function civilDate(year: number, month: number, day = 1): Date {
+    const date = new Date(0);
+    date.setHours(0, 0, 0, 0);
+    date.setFullYear(year, month, day);
+    date.setHours(0, 0, 0, 0);
+    return date;
+}
+
+export function validCalendarMonth(year: number, month: number): boolean {
+    return Number.isInteger(year) && Number.isInteger(month) && month >= 0 && month < 12 &&
+        Number.isFinite(+civilDate(year, month, 1)) && Number.isFinite(+civilDate(year, month + 1, 0));
+}
+
 export function getCalendarDays(year: number, month: number): Date[] {
     const days: Date[] = [];
 
-    const firstOfMonth = new Date(year, month, 1);
+    if (!validCalendarMonth(year, month)) return days;
+    const firstOfMonth = civilDate(year, month, 1);
     const startDay = firstOfMonth.getDay();
 
     const startDate = new Date(firstOfMonth);
@@ -11,8 +31,8 @@ export function getCalendarDays(year: number, month: number): Date[] {
 
 
     for (let i = 0; i < 42; i++) {
-        const d = new Date(startDate);
-        d.setDate(startDate.getDate() + i);
+        const d = civilDate(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + i);
+        if (!Number.isFinite(+d)) return [];
         days.push(d);
     }
 
@@ -60,10 +80,10 @@ export function weeksInMonth(date: Date) {
     const month = date.getMonth();
 
     const firstDay =
-        new Date(year, month, 1).getDay();
+        civilDate(year, month, 1).getDay();
 
     const daysInMonth =
-        new Date(year, month + 1, 0).getDate();
+        civilDate(year, month + 1, 0).getDate();
 
     return Math.ceil(
         (firstDay + daysInMonth) / 7
@@ -72,7 +92,7 @@ export function weeksInMonth(date: Date) {
 
 export function daysInMonth(date: Date) {
 
-    return new Date(
+    return civilDate(
         date.getFullYear(),
         date.getMonth() + 1,
         0
@@ -81,7 +101,7 @@ export function daysInMonth(date: Date) {
 
 export function getWeekOfMonth(date: Date) {
 
-    const firstDayOfMonth = new Date(
+    const firstDayOfMonth = civilDate(
         date.getFullYear(),
         date.getMonth(),
         1

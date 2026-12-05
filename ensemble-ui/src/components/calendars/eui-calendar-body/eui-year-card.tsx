@@ -1,7 +1,7 @@
 import { NavigationCells, navigationName } from 'packages/core/utils/helpers/navigationAccessibility';
 import { Watch, Component, EventEmitter, Prop, h, Event, Element, State } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
-import { monthNumberToText, monthTextToNumber } from 'packages/core/utils/helpers/date/calendar.utils';
+import { monthNumberToText, monthTextToNumber, civilDate, validDate } from 'packages/core/utils/helpers/date/calendar.utils';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { HolidayEventType } from 'packages/core/utils/helpers/types';
 import { Holiday } from 'packages/core/utils/helpers/types';
@@ -27,19 +27,22 @@ export class EUIYearCard {
     @State() currentDate: Date = new Date();
 
     componentWillLoad() {
-        this.currentDate = this.selectedDate ?? new Date();
+        this.currentDate = validDate(this.selectedDate) ?? new Date();
     }
 
     @Watch('selectedDate')
     protected syncSelectedDate() {
-        if (this.selectedDate && Number.isFinite(+this.selectedDate)) this.currentDate = new Date(this.selectedDate);
+        const date = validDate(this.selectedDate);
+        if (date) this.currentDate = date;
     }
 
     onClickEvent = (month: number) => {
 
-        if (!this.interactive) return;
-        this.currentDate = new Date(this.currentDate.getFullYear(), month, Math.min(this.currentDate.getDate(), new Date(this.currentDate.getFullYear(), month + 1, 0).getDate()));
-        this.monthClick?.emit(this.currentDate);
+        if (!this.interactive || !Number.isInteger(month) || month < 0 || month > 11) return;
+        const next = civilDate(this.currentDate.getFullYear(), month, Math.min(this.currentDate.getDate(), civilDate(this.currentDate.getFullYear(), month + 1, 0).getDate()));
+        if (!validDate(next)) return;
+        this.currentDate = next;
+        this.monthClick?.emit(new Date(next));
     }
 
     render() {
@@ -80,7 +83,7 @@ export class EUIYearCard {
                                     'is-holiday': dayHolidays.some(x => x.isHoliday) ?? false,
                                 }}
                                 title={dayHolidays.map(h => h.name).join(' • ')}
-                                {...this.navigation.attributes(i, 3, () => this.onClickEvent(i), new Intl.DateTimeFormat(navigationName(this.hostEl, 'en', 'fa'), { calendar: 'gregory', month: 'long', year: 'numeric' }).format(new Date(this.currentDate.getFullYear(), i, 1)), this.interactive)}
+                                {...this.navigation.attributes(i, 3, () => this.onClickEvent(i), new Intl.DateTimeFormat(navigationName(this.hostEl, 'en', 'fa'), { calendar: 'gregory', month: 'long', year: 'numeric' }).format(civilDate(this.currentDate.getFullYear(), i, 1)), this.interactive)}
                                 aria-pressed={this.interactive ? String(isCurrentMonth) : undefined}
                                 onClick={() => this.onClickEvent(monthTextToNumber(month))}
                             >

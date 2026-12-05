@@ -409,7 +409,8 @@ test('month card: managed highlight follows accepted date, not rejected request;
     assert.equal(nodes(control.render(), withClass('is-selected')).length, 1);
     const local = component('calendars/eui-calendar-body/eui-month-card', 'EUIMonthCard');
     local.onClickEvent(next);
-    assert.equal(local.selectedDay, next);
+    assert.deepEqual(local.selectedDay, next);
+    assert.notEqual(local.selectedDay, next);
 });
 
 test('color picker: controlled confirmation requests color and never commits rejected draft', () => {

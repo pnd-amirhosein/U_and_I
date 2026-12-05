@@ -1,3 +1,4 @@
+import { civilDate, validDate } from 'packages/core/utils/helpers/date/calendar.utils';
 import { NavigationCells, navigationName } from 'packages/core/utils/helpers/navigationAccessibility';
 import { Watch, Component, EventEmitter, Prop, h, Event, Element, State } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
@@ -26,18 +27,21 @@ export class EUIDecadeCard {
     @State() currentDate: Date = new Date();
 
     componentWillLoad() {
-        this.currentDate = this.selectedDate ?? new Date();
+        this.currentDate = validDate(this.selectedDate) ?? new Date();
     }
 
     @Watch('selectedDate')
     protected syncSelectedDate() {
-        if (this.selectedDate && Number.isFinite(+this.selectedDate)) this.currentDate = new Date(this.selectedDate);
+        const date = validDate(this.selectedDate);
+        if (date) this.currentDate = date;
     }
 
     onClickEvent = (year: number) => {
-        if (!this.interactive) return;
-        this.currentDate = new Date(year, this.currentDate.getMonth(), Math.min(this.currentDate.getDate(), new Date(year, this.currentDate.getMonth() + 1, 0).getDate()));
-        this.yearClick?.emit(this.currentDate);
+        if (!this.interactive || !Number.isInteger(year)) return;
+        const next = civilDate(year, this.currentDate.getMonth(), Math.min(this.currentDate.getDate(), civilDate(year, this.currentDate.getMonth() + 1, 0).getDate()));
+        if (!validDate(next)) return;
+        this.currentDate = next;
+        this.yearClick?.emit(new Date(next));
     }
 
     render() {
@@ -53,7 +57,7 @@ export class EUIDecadeCard {
 
 
         const year = this.currentDate.getFullYear();
-        const decadeStart = this.startingYear ?? Math.floor(year / 10) * 10;
+        const decadeStart = Number.isInteger(this.startingYear) && Number.isFinite(+civilDate(this.startingYear!, 0)) ? this.startingYear! : Math.floor(year / 10) * 10;
         const decade = Array.from(
             { length: 12 },
             (_, i) => decadeStart - 1 + i

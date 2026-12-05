@@ -1,7 +1,7 @@
 import { NavigationCells, navigationDate, navigationName } from 'packages/core/utils/helpers/navigationAccessibility';
 import { Watch, Component, EventEmitter, Prop, h, Event, Element, State } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
-import { getCalendarDays } from 'packages/core/utils/helpers/date/calendar.utils';
+import { getCalendarDays, civilDate, validDate } from 'packages/core/utils/helpers/date/calendar.utils';
 import { HolidayService } from 'packages/core/utils/helpers/date/holiday.service';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { classNames } from 'packages/core/utils/helpers/classNames';
@@ -33,19 +33,20 @@ export class EUIMonthCard {
     @State() selectedDay: Date | undefined = new Date();
 
     componentWillLoad() {
-        this.selectedDay = this.selectionControlled ? this.selectedDate : this.selectedDate ?? new Date();
+        this.selectedDay = this.selectionControlled ? validDate(this.selectedDate) : validDate(this.selectedDate) ?? new Date();
     }
 
     @Watch('selectedDate')
     @Watch('selectionControlled')
     protected selectedDateChanged() {
-        if (this.selectionControlled) this.selectedDay = this.selectedDate;
+        if (this.selectionControlled) this.selectedDay = validDate(this.selectedDate);
     }
 
     onClickEvent = (date: Date) => {
-        if (!this.interactive) return;
-        this.dayClick?.emit(date);
-        if (!this.selectionControlled) this.selectedDay = date;
+        const next = validDate(date);
+        if (!this.interactive || !next) return;
+        if (!this.selectionControlled) this.selectedDay = next;
+        this.dayClick?.emit(new Date(next));
     }
 
     render() {
@@ -66,24 +67,14 @@ export class EUIMonthCard {
             'dayClick',
         ]);
 
-        const holidays = HolidayService.getHolidaysForMonth(
-            this.year,
-            this.month,
-            this.holidayEventType
-        );
-
         const holidayMap = new Map<string, Holiday[]>();
-
-        holidays.forEach(h => {
-            const key = `${this.year}-${h.month}-${h.day}`;
-
-            if (!holidayMap.has(key)) {
-                holidayMap.set(key, []);
+        const months = new Map(days.map(date => [`${date.getFullYear()}-${date.getMonth()}`, date]));
+        for (const date of months.values()) {
+            for (const holiday of HolidayService.getHolidaysForMonth(date.getFullYear(), date.getMonth(), this.holidayEventType)) {
+                const key = `${date.getFullYear()}-${holiday.month}-${holiday.day}`;
+                holidayMap.set(key, [...(holidayMap.get(key) ?? []), holiday]);
             }
-
-            holidayMap.get(key)!.push(h);
-        });
-
+        }
 
         return (
             <div
@@ -103,8 +94,8 @@ export class EUIMonthCard {
                 <div class="days-grid" role="group" aria-label={navigationName(this.hostEl, 'Dates', 'تاریخ‌ها')}>
                     {days.map((date, i) => {
                         const isCurrentMonth = date.getMonth() === this.month;
-                        const isPrevMonth = date < new Date(this.year, this.month, 1);
-                        const isNextMonth = date > new Date(this.year, this.month + 1, 0);
+                        const isPrevMonth = date < civilDate(this.year, this.month, 1);
+                        const isNextMonth = date > civilDate(this.year, this.month + 1, 0);
                         const isSelected =
                             this.selectedDay &&
                             date.toDateString() === this.selectedDay.toDateString();

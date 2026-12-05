@@ -201,6 +201,29 @@ try {
         assert.deepEqual(await page.$eval(id,el=>el.testChanges),[],`${tag}: query does not commit selection`);
         await page.keyboard.press('Escape');await settle(page);
       }
+      // EUI-7.04: actual calendar membership across views and legacy Datepicker submission.
+      await page.evaluate(async()=>{
+        const main=document.querySelector('main');
+        const calendar=document.createElement('eui-calendar');calendar.id='hardening-calendar';
+        Object.assign(calendar,{selectedDate:new Date(2024,1,29),calendarViewMode:'month',holidayEventType:'both',calendarEvents:[null,{title:'Overnight',startDate:new Date(2024,1,28,23),dueDate:new Date(2024,2,1)}]});
+        main.append(calendar);await calendar.componentOnReady();
+        const form=document.createElement('form');form.id='hardening-date-form';
+        const date=document.createElement('eui-datepicker');date.id='hardening-date';date.name='legacyDate';date.date=new Date(2024,1,29);
+        form.append(date);main.append(form);await date.componentOnReady();
+      });await settle(page);
+      for(const [view,count] of [['month',2],['week',2],['day',1]]) {
+        await page.$eval('#hardening-calendar',(el,view)=>{el.calendarViewMode=view;},view);
+        await page.waitForFunction((view,count)=>{
+          const el=document.querySelector('#hardening-calendar eui-'+view+'-view');
+          return el && el.querySelectorAll('.event-title').length===count;
+        },{},view,count);
+        assert.deepEqual(await page.$$eval('#hardening-calendar .event-title',els=>els.map(e=>e.textContent)),Array(count).fill('Overnight'));
+      }
+      assert.equal(await page.$eval('#hardening-date-form',form=>new FormData(form).get('legacyDate')),'2024-02-29');
+      await page.$eval('#hardening-date',el=>{el.date=new Date(2025,0,1);});await settle(page);
+      assert.equal(await page.$eval('#hardening-date-form',form=>new FormData(form).get('legacyDate')),'2025-01-01');
+      await page.$eval('#hardening-date-form',form=>form.reset());await settle(page);
+      assert.equal(await page.$eval('#hardening-date-form',form=>new FormData(form).get('legacyDate')),'2024-02-29');
       assert.deepEqual(errors,[],'no uncaught component errors');
       console.log(`PASS compiled native forms, keyboard and feedback: ${dir} / ${scheme}`);
     } finally {await page.close();}

@@ -1,9 +1,10 @@
 import { CalendarEventType, CalendarEventPackType } from '../types';
+import { validCalendarEvent } from './eventsOfTheDay';
 
 export function mergeEventsIntoPacks(events: CalendarEventType[]): CalendarEventPackType[] {
-    if (!events.length) return [];
+    if (!Array.isArray(events) || !events.length) return [];
 
-    const sorted = [...events].sort((a, b) => a.startDate.getTime() - b.startDate.getTime());
+    const sorted = events.filter(validCalendarEvent).sort((a, b) => a.startDate.getTime() - b.startDate.getTime());
     const packs: CalendarEventPackType[] = [];
 
     for (const e of sorted) {

@@ -3,7 +3,7 @@ import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { observeCalendarGeometry } from 'packages/core/utils/helpers/date/calendarGeometry';
 import { Component, EventEmitter, Prop, h, Event, Element, State } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
-import { formatHour12, getCalendarDays, removeExtraWeek } from 'packages/core/utils/helpers/date/calendar.utils';
+import { formatHour12, getCalendarDays, removeExtraWeek, civilDate, validDate } from 'packages/core/utils/helpers/date/calendar.utils';
 import { mergeEventsIntoPacks } from 'packages/core/utils/helpers/date/mergeEvents';
 import { eventDayGeometry, getEventsOfTheDay } from 'packages/core/utils/helpers/date/eventsOfTheDay';
 import { HolidayService } from 'packages/core/utils/helpers/date/holiday.service';
@@ -65,10 +65,12 @@ export class EUIWeekView {
         const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
         const days = getCalendarDays(this.year, this.month);
         const trimmedDays = removeExtraWeek(days, this.month);
-        const selectedWeek = trimmedDays.slice(this.week * 7, (this.week + 1) * 7);
+        const week = Number.isInteger(this.week) && this.week >= 0 ? Math.min(this.week, Math.max(0, trimmedDays.length / 7 - 1)) : 0;
+        const selectedWeek = trimmedDays.slice(week * 7, (week + 1) * 7);
 
-        const selectedIndex = selectedWeek.findIndex(date => date.toDateString() === this.selectedDate?.toDateString());
-        this.navigation.start(`${this.year}:${this.month}:${this.week}:${this.selectedDate?.toDateString()}`, selectedIndex < 0 ? Math.max(0, selectedWeek.findIndex(date => date.getMonth() === this.month)) : selectedIndex, selectedWeek.length);
+        const selectedKey = validDate(this.selectedDate)?.toDateString();
+        const selectedIndex = selectedWeek.findIndex(date => date.toDateString() === selectedKey);
+        this.navigation.start(`${this.year}:${this.month}:${this.week}:${selectedKey}`, selectedIndex < 0 ? Math.max(0, selectedWeek.findIndex(date => date.getMonth() === this.month)) : selectedIndex, selectedWeek.length);
 
         const attrs = getNativeAttributes(this.hostEl.attributes, [
             'year',
@@ -107,11 +109,10 @@ export class EUIWeekView {
                     </span>
                     {selectedWeek.map((date, i) => {
                         const isCurrentMonth = date.getMonth() === this.month;
-                        const isPrevMonth = date < new Date(this.year, this.month, 1);
-                        const isNextMonth = date > new Date(this.year, this.month + 1, 0);
+                        const isPrevMonth = date < civilDate(this.year, this.month, 1);
+                        const isNextMonth = date > civilDate(this.year, this.month + 1, 0);
                         const isSelected =
-                            this.selectedDate &&
-                            date.toDateString() === this.selectedDate.toDateString();
+                            date.toDateString() === selectedKey;
                         const isWeekend = (i + 1) % 7 == 0;
                         const IsToday = isToday(date);
                         const key = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.62
+
+### EUI-7.04 · Calendar and Datepicker hardening
+
+- Correct Persian holiday mapping against Gregorian civil dates and the zero-based holiday table, including adjacent-month cells. Preserve Gregorian display and the original holiday dataset.
+- Reject malformed event data and invalid geometry, preserve local midnight and DST boundaries, and harden live Calendar navigation and date notifications.
+- Align legacy Datepicker initialization, external updates, selection highlighting and form reset; preserve canonical value ownership. Add 15 regression groups and compiled browser smoke scenarios. See `docs/CALENDAR-HARDENING.md`.
+
 ## 0.0.61
 
 ### EUI-7.03 · Navigation and hierarchical component hardening

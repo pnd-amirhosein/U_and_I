@@ -34,8 +34,6 @@ function loadSource(file) {
             autoUpdate: () => () => {}, computePosition: async () => ({ x: 0, y: 0 }),
             flip: () => ({}), offset: () => ({}), shift: () => ({}),
         };
-        // Calendar selection tests use holidayEventType='none'; fail if they accidentally invoke conversion.
-        if (id === 'jalali-moment') return { from() { throw new Error('Jalali conversion is outside the component-source fixture'); } };
         if (id.startsWith('packages/')) return loadSource(`${id}.ts`);
         if (id.startsWith('.')) return loadSource(resolve(dirname(path), `${id}.ts`));
         throw new Error(`Unexpected source fixture import: ${id}`);

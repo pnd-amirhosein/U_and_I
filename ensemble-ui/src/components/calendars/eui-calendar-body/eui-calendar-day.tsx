@@ -3,7 +3,7 @@ import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
 import { observeCalendarGeometry } from 'packages/core/utils/helpers/date/calendarGeometry';
 import { Component, EventEmitter, Prop, h, Event, Element, State, Watch } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
-import { formatHour12 } from 'packages/core/utils/helpers/date/calendar.utils';
+import { formatHour12, civilDate, validDate } from 'packages/core/utils/helpers/date/calendar.utils';
 import { mergeEventsIntoPacks } from 'packages/core/utils/helpers/date/mergeEvents';
 import { eventDayGeometry, getEventsOfTheDay } from 'packages/core/utils/helpers/date/eventsOfTheDay';
 import { HolidayService } from 'packages/core/utils/helpers/date/holiday.service';
@@ -77,13 +77,14 @@ export class EUIDayView {
     @Watch('selectedDate')
     protected syncDay() {
         this.currentDay = this.day;
-        this.cardDate = this.selectedDate instanceof Date && Number.isFinite(+this.selectedDate) ? new Date(this.selectedDate) : undefined;
+        this.cardDate = validDate(this.selectedDate);
     }
 
     changeDay = (e: CustomEvent<Date>) => {
         e.stopPropagation?.();
-        if (!this.interactive) return;
-        this.cardDate = new Date(e.detail);
+        const date = validDate(e.detail);
+        if (!this.interactive || !date) return;
+        this.cardDate = date;
         this.dayClick?.emit(new Date(this.cardDate));
     }
 
@@ -100,7 +101,7 @@ export class EUIDayView {
             'dayClick',
         ]);
 
-        const date = this.cardDate ?? new Date(this.year, this.month, this.currentDay + 1);
+        const date = this.cardDate ?? validDate(civilDate(this.year, this.month, this.currentDay + 1)) ?? new Date();
         const holidays = HolidayService.getHolidaysForMonth(
             date.getFullYear(),
             date.getMonth(),
