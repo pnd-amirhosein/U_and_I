@@ -43,11 +43,20 @@ export function createOverlayPositioner(
 
         const update = async () => {
             const request = ++latest;
-            if (!active()) return;
+            if (!active()) {
+                // A detached anchor must not leave a visible orphan popup.
+                if (!signal.aborted && popup.isConnected) popup.style.visibility = 'hidden';
+                return;
+            }
             if (settings.matchWidth) popup.style.width = `${anchor.offsetWidth}px`;
             try {
                 const { x, y } = await measure(anchor, popup, settings);
-                if (!active() || request !== latest || !Number.isFinite(x) || !Number.isFinite(y)) return;
+                if (signal.aborted || request !== latest) return;
+                if (!active()) {
+                    if (popup.isConnected) popup.style.visibility = 'hidden';
+                    return;
+                }
+                if (!Number.isFinite(x) || !Number.isFinite(y)) return;
                 Object.assign(popup.style, {
                     left: `${x}px`,
                     top: `${y}px`,
@@ -63,7 +72,18 @@ export function createOverlayPositioner(
         };
 
         // Geometry may belong to the full visible field; keep native input theme inheritance.
-        prepare?.(scope, trigger, popup, update);
-        scope.add(observe(anchor, popup, update), signal);
+        if (!active()) { popup.style.visibility = 'hidden'; return; }
+        try {
+            prepare?.(scope, trigger, popup, update);
+            if (!signal.aborted) scope.add(observe(anchor, popup, update), signal);
+        } catch (error) {
+            // A setup failure must not retain partially registered theme or
+            // observer resources, nor allow an already-started measure to win.
+            if (!signal.aborted) {
+                popup.style.visibility = 'hidden';
+                try { scope.clear(); } catch (cleanupError) { console.warn('EUI: overlay cleanup failed.', cleanupError); }
+                console.warn('EUI: overlay setup failed.', error);
+            }
+        }
     };
 }

@@ -27,6 +27,9 @@ export class EUIDialogue {
             warning: <eui-icon name="exclamation-triangle" type="solid" aria-hidden="true" />,
         };
 
+        const variant = (['primary', 'danger', 'success', 'warning', 'info'] as const).includes(this.variant) ? this.variant : 'primary';
+        const heading = typeof this.headerMessage === 'string' ? this.headerMessage : '';
+        const hasHeading = heading.trim().length > 0;
         const attrs = withoutId({ ...getNativeAttributes(this.hostEl.attributes, ['variant', 'headerMessage']), ...this.nativeAttrs });
         const headingId = accessibleId(this.hostEl, 'dialogue-heading');
         const nativeId = this.nativeAttrs?.id !== this.hostEl.id ? this.nativeAttrs?.id : undefined;
@@ -46,16 +49,16 @@ export class EUIDialogue {
                     role={panelRole as string | undefined}
                     aria-modal={!hostRole && (role === 'dialog' || role === 'alertdialog') ? modal as string | undefined : undefined}
                     aria-describedby={!hostRole ? describedBy as string | undefined : undefined}
-                    aria-label={!hostRole ? (label || (!labelledBy && !this.headerMessage ? fallbackName : undefined)) as string | undefined : undefined}
-                    aria-labelledby={!hostRole ? (labelledBy || (!label && this.headerMessage ? headingId : undefined)) as string | undefined : undefined}
+                    aria-label={!hostRole ? (label || (!labelledBy && !hasHeading ? fallbackName : undefined)) as string | undefined : undefined}
+                    aria-labelledby={!hostRole ? (labelledBy || (!label && hasHeading ? headingId : undefined)) as string | undefined : undefined}
                     class={{
                         dlg: true,
-                        [`dlg--${this.variant}`]: true,
+                        [`dlg--${variant}`]: true,
                     }}
                 >
                     <header class="dlg--header">
-                        {variantIcons[this.variant]}
-                        <span class="header-value" id={headingId}>{this.headerMessage}</span>
+                        {variantIcons[variant]}
+                        <span class="header-value" id={headingId}>{heading}</span>
                     </header>
 
                     <section class="dlg--body">

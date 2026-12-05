@@ -141,6 +141,36 @@ try {
       assert.equal(await page.$eval('#notice .snck',el=>el.inert && el.getAttribute('aria-hidden')==='true'),true,'closed Snackbar is inert');
       await page.$eval('#notice',el=>el.open=true);await settle(page);
       await page.waitForFunction(()=>document.querySelector('#notice [role=status]')?.textContent.includes('Saved'));
+      // Phase 7.06: manual dismissal remains a consumer-owned request,
+      // and changing duration cannot rearm an already dismissed lifetime.
+      await page.$eval('#notice',el=>{
+        el.dismissRequests=0;el.addEventListener('dismissing',()=>el.dismissRequests++);
+        const button=el.querySelector('.dismiss button');button.click();button.click();el.awakeTime=10;
+      });
+      await settle(page);
+      assert.equal(await page.$eval('#notice',el=>el.dismissRequests),1,'Snackbar dismisses once per open lifetime');
+      await page.$eval('#notice',el=>{el.open=false;el.awakeTime=0;});await settle(page);
+      await page.$eval('#notice',el=>{el.open=true;});await settle(page);
+      await page.$eval('#notice .dismiss button',el=>el.click());
+      assert.equal(await page.$eval('#notice',el=>el.dismissRequests),2,'Snackbar reopens a fresh dismissal lifetime');
+      await page.$eval('#notice',el=>{el.open=false;});await settle(page);
+      // Confirm a new color using the real detached editor, then verify its
+      // accepted native form value and reopen from that accepted value.
+      await page.$eval('#accent',el=>el.open());
+      await page.waitForSelector('.eui-color-picker-popup .hex-input input',{visible:true});
+      await page.$eval('.eui-color-picker-popup .hex-input input',el=>{
+        el.value='#123456';el.dispatchEvent(new Event('input',{bubbles:true,composed:true}));
+      });await settle(page);
+      await page.$eval('.eui-color-picker-popup .confirm button',el=>el.click());
+      await page.waitForFunction(()=>!document.querySelector('.eui-color-picker-popup'));
+      assert.deepEqual((await entries(page)).filter(e=>e[0]==='accent'),[['accent','#123456']]);
+      await page.$eval('#accent',el=>el.open());
+      await page.waitForSelector('.eui-color-picker-popup .hex-input input',{visible:true});
+      assert.equal(await page.$eval('.eui-color-picker-popup .hex-input input',el=>el.value),'#123456');
+      await page.$eval('#accent',el=>el.close());
+      await page.waitForFunction(()=>!document.querySelector('.eui-color-picker-popup'));
+      await page.$eval('#profile',el=>el.reset());await settle(page);
+      assert.deepEqual((await entries(page)).filter(e=>e[0]==='accent'),[['accent','#AABBCC']]);
       // Phase 7: exercise actual compiled text fields, including an unrelated
       // render while an IME draft is in progress. Synthetic composition events
       // test wiring; operating-system IME coverage remains a manual check.

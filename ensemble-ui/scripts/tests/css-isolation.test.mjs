@@ -80,7 +80,7 @@ function domFixture(t) {
     }
     const body = new Element('body');
     body.appendChild = child => { appended.push(child); child.parentNode = body; return child; };
-    globalThis.document = { body, createElement: tag => new Element(tag) };
+    globalThis.document = { body, documentElement: {lang:'en'}, createElement: tag => new Element(tag) };
     t.after(() => { if (prior === undefined) delete globalThis.document; else globalThis.document = prior; });
     return { appended, element: tag => new Element(tag) };
 }
@@ -120,6 +120,7 @@ test('Datepicker renders and locates its namespaced popup, and restores it to th
 
 test('Color Picker creates its own popup class and retains close cleanup', t => {
     const f = domFixture(t); const c = component('color-picker', 'EUIColorPicker');
+    c.hostEl.ownerDocument = globalThis.document;
     c.componentWillLoad(); c.hostEl.querySelector = () => f.element('span');
     c.showPopup(); const popup = f.appended[0];
     assert.equal(popup.className, 'color-picker-popup eui-color-picker-popup');

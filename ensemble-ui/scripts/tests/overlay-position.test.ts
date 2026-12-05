@@ -186,3 +186,23 @@ test('first-position callback runs once for the accepted measurement and never a
     position(scope, trigger, popup, {}, trigger, () => calls++); scope.clear();
     pending[3]({x:4,y:4}); await settle(); assert.equal(calls,1);
 });
+
+test('an observed detached anchor hides an orphan popup and resumes on reattachment', async () => {
+    const f=fixture();f.open();f.requests[0].resolve({x:1,y:2});await settle();
+    assert.equal(f.popup.style.visibility,'visible');
+    f.trigger.isConnected=false;f.observers[0].update();assert.equal(f.popup.style.visibility,'hidden');
+    f.trigger.isConnected=true;f.observers[0].update();f.requests[1].resolve({x:3,y:4});await settle();
+    assert.equal(f.popup.style.visibility,'visible');assert.equal(f.popup.style.left,'3px');f.scope.clear();
+});
+
+test('overlay setup exceptions dispose partial resources and invalidate already queued measurements', async t => {
+    const scope=new CleanupScope(),trigger={isConnected:true,offsetWidth:120} as HTMLElement;
+    const popup={isConnected:true,style:{}} as HTMLElement;
+    let disposed=0,resolve!: (point:{x:number;y:number})=>void;
+    const warn=t.mock.method(console,'warn',()=>{});
+    const position=createOverlayPositioner((_a,_b,update)=>{update();throw new Error('observer failure');},
+        ()=>new Promise(ok=>{resolve=ok;}), s=>s.add(()=>disposed++));
+    assert.doesNotThrow(()=>position(scope,trigger,popup));assert.equal(disposed,1);assert.equal(warn.mock.callCount(),1);
+    resolve({x:2,y:3});await settle();assert.equal(popup.style.visibility,'hidden');assert.equal(popup.style.left,undefined);
+    scope.clear();assert.equal(disposed,1);
+});

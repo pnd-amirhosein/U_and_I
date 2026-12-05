@@ -131,20 +131,28 @@ export class EUIColorPicker {
     private syncColor(value: string | undefined) {
         if (typeof value !== 'string' || !this.isValidHex(value)) return;
         const hex = value.toUpperCase();
-        this.previousHex = hex.length === 4 ? `#${[...hex.slice(1)].map(c => c + c).join('')}` : hex;
+        const normalized = hex.length === 4 ? `#${[...hex.slice(1)].map(c => c + c).join('')}` : hex;
+        if (normalized !== this.previousHex) {
+            this.copyScope.clear();
+            this.copyClicked = false;
+        }
+        this.previousHex = normalized;
         this.syncFormValue();
     }
 
     private confirmColor = () => {
-        if (this.interactionLocked) return;
+        if (this.interactionLocked || !this.hostEl.isConnected) return;
         const field = this.hexInputEl?.querySelector?.<HTMLInputElement>('input');
         if (field && !this.isValidHex(field.value)) { field.focus(); return; }
         const next = this.hex;
+        if (!this.isValidHex(next)) return;
         const changed = this.previousHex !== next;
-        if (!this.controlled) this.previousHex = next;
-        this.syncFormValue();
-        this.changed.emit(next);
+        if (!this.controlled) this.syncColor(next);
+        else this.syncFormValue();
+        // Dispose the old editor before calling consumer code: a synchronous
+        // listener may update the value or open a replacement editor.
         this.hidePopup(true);
+        this.changed.emit(next);
         if (changed) this.valueChange?.emit(next);
     };
 
@@ -168,13 +176,20 @@ export class EUIColorPicker {
         if (this.interactionDisabled) return;
         if (!this.hostEl.isConnected) return;
         const signal = this.copyScope.reset();
+        this.copyClicked = false;
+        const color = this.previousHex;
+        try {
+            const clipboard = (this.hostEl.ownerDocument?.defaultView?.navigator ?? globalThis.navigator)?.clipboard;
+            if (!clipboard) throw new Error('Clipboard unavailable');
+            await clipboard.writeText(color);
+        } catch (err) {
+            if (!signal.aborted) console.error("Failed to copy:", err);
+            return;
+        }
+
+        if (signal.aborted || !this.hostEl.isConnected || this.interactionDisabled || color !== this.previousHex) return;
         this.copyClicked = true;
-
-        try { await navigator.clipboard.writeText(this.previousHex); }
-        catch (err) { console.error("Failed to copy:", err); }
-
-        if (signal.aborted || !this.hostEl.isConnected) return;
-        const timer = setTimeout(() => { this.copyClicked = false; }, 700);
+        const timer = setTimeout(() => { if (!signal.aborted) this.copyClicked = false; }, 700);
         this.copyScope.add(() => clearTimeout(timer), signal);
     }
 
@@ -182,7 +197,8 @@ export class EUIColorPicker {
         if (this.interactionLocked) return;
         if (!this.hostEl.isConnected) return;
         const trigger = this.hostEl.querySelector<HTMLElement>(".clp");
-        if (!trigger || this.popupEl) return;
+        const doc = this.hostEl.ownerDocument;
+        if (!trigger?.isConnected || !doc?.body || this.popupEl) return;
         this.returnTarget = this.hostEl.querySelector<HTMLElement>(".preview") ?? trigger;
         this.expanded = true;
         if (!this.popupEl) {
@@ -194,7 +210,7 @@ export class EUIColorPicker {
                 this.saturation = hsv.s;
                 this.brightness = hsv.v;
             }
-            this.popupEl = document.createElement("div");
+            this.popupEl = doc.createElement("div");
             this.popupEl.className = "color-picker-popup eui-color-picker-popup";
             this.popupEl.id = this.popupId();
             this.popupEl.setAttribute('role', 'dialog');
@@ -223,7 +239,7 @@ export class EUIColorPicker {
                 </div>
                 `;
 
-            document.body.appendChild(this.popupEl);
+            doc.body.appendChild(this.popupEl);
 
             this.colorAreaEl = this.popupEl.querySelector(".color-area") as HTMLElement;
             this.selectorEl = this.popupEl.querySelector(".color-selector") as HTMLElement;
@@ -236,8 +252,10 @@ export class EUIColorPicker {
             this.saturationEl = this.popupEl.querySelector<HTMLInputElement>('.saturation-input') ?? undefined;
             this.brightnessEl = this.popupEl.querySelector<HTMLInputElement>('.brightness-input') ?? undefined;
             const signal = this.popupScope.reset();
-            this.confirmBtnEl.addEventListener("click", this.confirmColor, { signal });
-            this.cancelBtnEl.addEventListener("click", () => this.cancelColor(), { signal });
+            const editor = this.popupEl;
+            const current = () => !signal.aborted && this.popupEl === editor && editor.isConnected;
+            this.confirmBtnEl.addEventListener("click", () => { if (current()) this.confirmColor(); }, { signal });
+            this.cancelBtnEl.addEventListener("click", () => { if (current()) this.cancelColor(); }, { signal });
 
             this.colorAreaEl.addEventListener("mousedown", this.handleColorPick, { signal });
             this.hueEl.addEventListener("mousedown", this.handleHuePick, { signal });
@@ -308,14 +326,15 @@ export class EUIColorPicker {
     };
 
     private handleColorPick = (ev: MouseEvent) => {
-        if (this.interactionLocked) return;
-        if (!this.colorAreaEl) return;
-
-        const rect = this.colorAreaEl.getBoundingClientRect();
-        if (rect.width <= 0 || rect.height <= 0) return;
-
+        if (this.interactionLocked || ev.button !== 0) return;
+        const area = this.colorAreaEl;
+        if (!area?.isConnected) return;
+        const doc = area.ownerDocument;
+        const rect = area.getBoundingClientRect();
+        if (![rect.left, rect.top, rect.width, rect.height, ev.clientX, ev.clientY].every(Number.isFinite) || rect.width <= 0 || rect.height <= 0) return;
+        const signal = this.dragScope.reset();
         const move = (e: MouseEvent) => {
-            if (this.interactionLocked) return;
+            if (signal.aborted || this.interactionLocked || this.colorAreaEl !== area || !area.isConnected || !Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;
             let x = e.clientX - rect.left;
             let y = e.clientY - rect.top;
             x = Math.max(0, Math.min(x, rect.width));
@@ -328,23 +347,23 @@ export class EUIColorPicker {
             this.updateHex();
         };
 
-        const signal = this.dragScope.reset();
-        const stop = () => this.dragScope.clear();
-        document.addEventListener("mousemove", move, { signal });
-        document.addEventListener("mouseup", stop, { signal });
-        window.addEventListener("blur", stop, { signal });
+        const stop = () => { if (!signal.aborted) this.dragScope.clear(); };
+        doc.addEventListener("mousemove", move, { signal });
+        doc.addEventListener("mouseup", stop, { signal });
+        doc.defaultView?.addEventListener("blur", stop, { signal });
         move(ev);
     };
 
     private handleHuePick = (ev: MouseEvent) => {
-        if (this.interactionLocked) return;
-        if (!this.hueEl) return;
-
-        const rect = this.hueEl.getBoundingClientRect();
-        if (rect.width <= 0) return;
-
+        if (this.interactionLocked || ev.button !== 0) return;
+        const area = this.hueEl;
+        if (!area?.isConnected) return;
+        const doc = area.ownerDocument;
+        const rect = area.getBoundingClientRect();
+        if (![rect.left, rect.width, ev.clientX].every(Number.isFinite) || rect.width <= 0) return;
+        const signal = this.dragScope.reset();
         const move = (e: MouseEvent) => {
-            if (this.interactionLocked) return;
+            if (signal.aborted || this.interactionLocked || this.hueEl !== area || !area.isConnected || !Number.isFinite(e.clientX)) return;
             let x = e.clientX - rect.left;
 
             x = Math.max(0, Math.min(x, rect.width));
@@ -357,11 +376,10 @@ export class EUIColorPicker {
             this.updateHex();
         };
 
-        const signal = this.dragScope.reset();
-        const stop = () => this.dragScope.clear();
-        document.addEventListener("mousemove", move, { signal });
-        document.addEventListener("mouseup", stop, { signal });
-        window.addEventListener("blur", stop, { signal });
+        const stop = () => { if (!signal.aborted) this.dragScope.clear(); };
+        doc.addEventListener("mousemove", move, { signal });
+        doc.addEventListener("mouseup", stop, { signal });
+        doc.defaultView?.addEventListener("blur", stop, { signal });
         move(ev);
     };
 
@@ -423,7 +441,7 @@ export class EUIColorPicker {
             this.hueSelectorEl.style.left = `${x}%`;
     }
 
-    private isValidHex(value: string) { return /^#([0-9A-F]{3}){1,2}$/i.test(value); }
+    private isValidHex(value: string) { return typeof value === 'string' && /^#([0-9A-F]{3}){1,2}$/i.test(value); }
 
     private hsvToHex(h: number, s: number, v: number) {
 
@@ -447,6 +465,7 @@ export class EUIColorPicker {
     }
 
     private hexToHsv(hex: string): { h: number; s: number; v: number } | null {
+        if (!this.isValidHex(hex)) return null;
         hex = hex.replace("#", "");
         if (hex.length === 3) hex = [...hex].map(c => c + c).join('');
 
@@ -504,7 +523,7 @@ export class EUIColorPicker {
     }
 
     connectedCallback() {
-        document.addEventListener("click", this.handleDocumentClick, { signal: this.documentScope.reset() });
+        this.hostEl.ownerDocument?.addEventListener("click", this.handleDocumentClick, { signal: this.documentScope.reset() });
     }
 
     private handleDocumentClick = (ev: MouseEvent) => {

@@ -48,6 +48,7 @@ export class EUISnackbar {
     dismissing!: EventEmitter<void>;
 
     private timeoutId?: ReturnType<typeof setTimeout>;
+    private timerRevision = 0;
     private loaded = false;
     private hovered = false;
     private focused = false;
@@ -60,9 +61,9 @@ export class EUISnackbar {
         this.clearTimer();
         this.requested = false;
         if (!value) {
-            this.restoreFocus();
             this.hovered = false;
             this.focused = false;
+            this.restoreFocus();
             return;
         }
         this.startTimer();
@@ -86,10 +87,14 @@ export class EUISnackbar {
         this.clearTimer();
         if (!this.open || !this.hostEl.isConnected || this.requested || this.hovered || this.focused ||
             !Number.isFinite(this.awakeTime) || this.awakeTime <= 0) return;
+        const revision = this.timerRevision;
+        // Browser timers use a signed 32-bit delay. Avoid an overflowing delay
+        // being interpreted as an almost immediate dismissal.
         this.timeoutId = setTimeout(() => {
+            if (revision !== this.timerRevision) return;
             this.timeoutId = undefined;
             this.handleDismiss();
-        }, this.awakeTime);
+        }, Math.min(this.awakeTime, 2_147_483_647));
     }
 
     private handleDismiss = () => {
@@ -100,7 +105,7 @@ export class EUISnackbar {
     };
 
     private handleFocusIn = (event: FocusEvent) => {
-        if (!this.open) return;
+        if (!this.open || !this.hostEl.isConnected) return;
         if (!this.focused) {
             const previous = event.relatedTarget as HTMLElement | null;
             this.returnTarget = previous && !this.hostEl.contains(previous) ? previous : undefined;
@@ -127,6 +132,7 @@ export class EUISnackbar {
     }
 
     private clearTimer() {
+        this.timerRevision++;
         if (this.timeoutId !== undefined) {
             clearTimeout(this.timeoutId);
             this.timeoutId = undefined;
@@ -156,11 +162,12 @@ export class EUISnackbar {
             'open',
         ]);
 
+        const variant = (['danger', 'success', 'warning', 'neutral', 'info'] as const).includes(this.variant) ? this.variant : 'info';
         const announcement = this.open && this.announcementsReady ? [this.header, this.message].filter(Boolean).join('. ') : '';
         return (
             <Host>
-                <div class="snck-announcement" role="status" aria-atomic="true">{this.variant !== 'danger' ? announcement : ''}</div>
-                <div class="snck-announcement" role="alert" aria-atomic="true">{this.variant === 'danger' ? announcement : ''}</div>
+                <div class="snck-announcement" role="status" aria-atomic="true">{variant !== 'danger' ? announcement : ''}</div>
+                <div class="snck-announcement" role="alert" aria-atomic="true">{variant === 'danger' ? announcement : ''}</div>
 
                 <div
                     style={parseStyleString(this.styleValue)}
@@ -169,14 +176,14 @@ export class EUISnackbar {
                     id={this.nativeAttrs?.id !== this.hostEl.id ? this.nativeAttrs?.id : undefined}
                     inert={!this.open ? true : undefined}
                     aria-hidden={!this.open ? 'true' : undefined}
-                    onMouseEnter={() => { this.hovered = true; this.clearTimer(); }}
+                    onMouseEnter={() => { if (this.open && this.hostEl.isConnected) { this.hovered = true; this.clearTimer(); } }}
                     onMouseLeave={() => { this.hovered = false; this.startTimer(); }}
                     onFocusin={this.handleFocusIn}
                     onFocusout={this.handleFocusOut}
 
                     class={{
                         snck: true,
-                        [`snck--${this.variant}`]: true,
+                        [`snck--${variant}`]: true,
                         'snck--visible': this.open
                     }}
                 >
@@ -191,7 +198,7 @@ export class EUISnackbar {
 
                                 if (!icon) {
 
-                                    switch (this.variant) {
+                                    switch (variant) {
 
                                         case 'info':
                                             icon = 'information-circle';
@@ -249,7 +256,7 @@ export class EUISnackbar {
                         {this.dismiss && (
                             <eui-button
                                 mode="text-button"
-                                variant={this.variant}
+                                variant={variant}
                                 onClick={this.handleDismiss}
                             >
                                 {navigationName(this.hostEl, 'dismiss', 'بستن')}

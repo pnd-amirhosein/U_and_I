@@ -233,7 +233,8 @@ test('color picker: reopening restores last confirmed color instead of a discard
         return children.get(selector);
     }});
     const previousDocument = globalThis.document;
-    globalThis.document = { createElement: () => popup, body: { appendChild() {} } };
+    globalThis.document = { createElement: () => popup, body: { appendChild() {} }, documentElement: {lang:'en'} };
+    control.hostEl.ownerDocument = globalThis.document;
     try {
         control.showPopup();
         assert.equal(control.hex, '#FF0000');
