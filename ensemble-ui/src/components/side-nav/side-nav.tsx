@@ -17,8 +17,32 @@ export class EUISidenav {
     @Prop() mode: "middle" | "start" = "middle"
     @Prop() direction: "rtl" | "ltr" = "ltr";
 
+    private contentObserver?: MutationObserver;
+
+    connectedCallback() {
+        this.observeContent();
+        if (this.hostEl.querySelector(':scope > .snv')) this.measureRail();
+    }
+
+    disconnectedCallback() {
+        this.contentObserver?.disconnect();
+        this.contentObserver = undefined;
+    }
+
     componentDidLoad() {
+        this.observeContent();
         this.measureRail();
+    }
+
+    private observeContent() {
+        const Observer = this.hostEl.ownerDocument?.defaultView?.MutationObserver;
+        if (!Observer || this.contentObserver) return;
+        const observer = new Observer(() => {
+            if (this.contentObserver === observer && this.hostEl.isConnected) this.measureRail();
+        });
+        this.contentObserver = observer;
+        // Do not observe attributes: our own measurement writes inline styles.
+        this.contentObserver.observe(this.hostEl, { childList: true, subtree: true, characterData: true });
     }
 
     componentDidUpdate() {
@@ -32,10 +56,10 @@ export class EUISidenav {
     onThemeChange() { this.measureRail(); }
 
     @Listen('pointerenter')
-    onRailEnter() { this.updateAvailableWidth(); }
+    onRailEnter() { this.measureRail(); }
 
     @Listen('focusin')
-    onRailFocus() { this.updateAvailableWidth(); }
+    onRailFocus() { this.measureRail(); }
 
     private measureRail() {
         // Measure the icon rail, not the (possibly expanded) label layout.
@@ -71,7 +95,11 @@ export class EUISidenav {
         const rect = nav.getBoundingClientRect();
         const available = this.direction === 'rtl' ? rect.right : viewport - rect.left;
         // Use the physical anchor, not the current expanded width.
-        nav.style.setProperty('--snv-available-width', `${Math.max(0, Math.min(viewport, available))}px`);
+        if (Number.isFinite(viewport) && viewport > 0 && Number.isFinite(available)) {
+            nav.style.setProperty('--snv-available-width', `${Math.max(0, Math.min(viewport, available))}px`);
+        } else {
+            nav.style.removeProperty('--snv-available-width');
+        }
         this.measureExpandedWidth(nav);
     };
 
@@ -88,7 +116,8 @@ export class EUISidenav {
             try {
                 group.style.setProperty('width', 'max-content');
                 group.style.setProperty('max-width', 'none');
-                contentWidth = Math.max(contentWidth, group.getBoundingClientRect().width);
+                const width = group.getBoundingClientRect().width;
+                if (Number.isFinite(width) && width > 0) contentWidth = Math.max(contentWidth, width);
             } finally {
                 for (const [property, value, priority] of previous) {
                     if (value) group.style.setProperty(property, value, priority);

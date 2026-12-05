@@ -221,3 +221,7 @@ Phase 6 closed on the approved v0.0.58 baseline. See [text control hardening](do
 ## EUI-7.02: Selection hardening
 
 See [selection hardening](docs/SELECTION-HARDENING.md). Compound search editors defer query work until IME completion, invalidate obsolete option/request lifetimes, tolerate malformed option arrays and preserve accepted selection ownership. Input type changes retain draft cleanup with a non-private Stencil watcher.
+
+### Navigation hardening (0.0.61)
+
+See [navigation hardening](docs/NAVIGATION-HARDENING.md). Tab and Stepper preserve numeric ownership while rejecting obsolete actions. Tree bounds recursive malformed hierarchies, Paginator derives live page ranges, Breadcrumb handles invalid rows, and Side Nav refreshes dimensions for slotted content changes.

@@ -60,14 +60,24 @@ export class EUIStepper {
         if (this.selfManaged) this.localValue = this.defaultValue ?? this.value ?? this.currentStep;
     }
 
-    render() {
-        this.localSteps = this.steps;
+    private stepList(): string[] {
+        return Array.isArray(this.steps) ? Array.from(this.steps, item => typeof item === 'string' ? item : '') : [];
+    }
 
-        const requestedStep = this.selfManaged ? this.localValue : this.value ?? this.currentStep;
-        const currentStep = Math.min(this.steps.length, Math.max(0, requestedStep));
+    private acceptedStep(count: number): number {
+        const requested = this.selfManaged ? this.localValue : this.value ?? this.currentStep;
+        return Number.isFinite(requested) ? Math.min(count, Math.max(0, Math.trunc(requested))) : 0;
+    }
+
+    render() {
+        const steps = this.stepList();
+        // Keep the historical state member but avoid writing a fresh array on every render.
+        if (this.localSteps.length !== steps.length || steps.some((item, i) => item !== this.localSteps[i])) this.localSteps = steps;
+        const currentStep = this.acceptedStep(steps.length);
+        const source = this.steps;
 
         // Preserve the legacy property's existing normalization behavior.
-        if (!this.selfManaged && this.value === undefined && currentStep !== this.currentStep && !Number.isNaN(currentStep)) {
+        if (!this.selfManaged && this.valueMode !== 'controlled' && this.value === undefined && currentStep !== this.currentStep && !Number.isNaN(currentStep)) {
             this.currentStep = currentStep;
         }
 
@@ -82,10 +92,13 @@ export class EUIStepper {
         ]);
 
         const select = (i: number) => {
-            if (this.interactionLocked) return;
+            if (this.interactionLocked || source !== this.steps || !Number.isSafeInteger(i) || i < 0 || i >= steps.length) return;
+            const live = this.stepList();
+            if (i >= live.length || live[i] !== steps[i]) return;
+            const changed = i !== this.acceptedStep(live.length);
             if (this.selfManaged) this.localValue = i;
-            this.stepSelect.emit(i);
-            if (i !== currentStep) this.valueChange?.emit(i);
+            this.stepSelect?.emit(i);
+            if (changed) this.valueChange?.emit(i);
         };
         return (
             <Host>

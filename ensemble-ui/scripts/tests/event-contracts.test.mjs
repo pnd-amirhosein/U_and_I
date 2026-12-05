@@ -124,6 +124,7 @@ test('toggle: same index, disabled options and external writes do not emit canon
 
 test('tab and paginator: canonical notifications deduplicate without suppressing legacy actions', () => {
     const tab = fixture('tab', 'EUITab', 'itemSelected');
+    tab.control.data = [{ title: 'A' }, { title: 'B' }, { title: 'C' }];
     tab.control.value = 0;
     tab.control.componentWillLoad();
     tab.control.changeSelected(0);

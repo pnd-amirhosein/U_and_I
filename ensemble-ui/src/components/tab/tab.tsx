@@ -1,4 +1,4 @@
-import { NavigationCells, navigationName } from 'packages/core/utils/helpers/navigationAccessibility';
+import { NavigationFocusRecovery, NavigationCells, navigationName } from 'packages/core/utils/helpers/navigationAccessibility';
 import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ValueMode } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element, State, Event, EventEmitter, Watch } from '@stencil/core';
@@ -44,6 +44,14 @@ export class EUITab {
     @Prop() defaultValue?: number;
     private controlled = false;
     private navigation = new NavigationCells();
+    private renderedData?: TabData[];
+    private renderedItems: { item: TabData; index: number }[] = [];
+    private dataRevision = 0;
+
+    private tabs() {
+        return Array.isArray(this.data) ? this.data.flatMap((item, index) =>
+            item && typeof item === 'object' && !Array.isArray(item) ? [{ item, index }] : []) : [];
+    }
 
     @State() currentTab: number = 0;
 
@@ -53,7 +61,7 @@ export class EUITab {
     valueChange?: EventEmitter<number>;
 
     private changeSelected = (i: number) => {
-        if (this.interactionLocked) return;
+        if (this.interactionLocked || !Number.isSafeInteger(i) || !this.tabs().some(tab => tab.index === i)) return;
         const changed = this.currentTab !== i;
         if (!this.controlled) {
             if (this.value !== undefined) this.value = i;
@@ -74,11 +82,28 @@ export class EUITab {
         this.currentTab = this.value ?? this.selectedTab;
     }
 
+    @Watch('selectedTab')
+    protected legacySelectionChanged() {
+        if (this.value === undefined) this.currentTab = this.selectedTab;
+    }
+
+    private focusRecovery = new NavigationFocusRecovery();
+
+    componentWillRender() { this.focusRecovery.capture(this.hostEl, '[role="tab"]'); }
+    componentDidRender() { this.focusRecovery.restore(this.hostEl, '[role="tab"][tabindex="0"]'); }
+
     render() {
 
         const attrs = getNativeAttributes(this.hostEl.attributes, ['disabled', 'readonly', 'disabled', 'collapse', 'data', 'selectedTab', 'value', 'valueMode', 'defaultValue', 'valueChange']);
 
-        this.navigation.start(`${this.currentTab}:${this.data?.length}`, this.currentTab, this.data?.length ?? 0);
+        const tabs = this.tabs();
+        if (this.renderedData !== this.data || tabs.length !== this.renderedItems.length || tabs.some((tab, i) => tab.item !== this.renderedItems[i].item || tab.index !== this.renderedItems[i].index)) {
+            this.dataRevision++;
+            this.renderedData = this.data;
+            this.renderedItems = tabs;
+        }
+        const preferred = tabs.findIndex(tab => tab.index === this.currentTab);
+        this.navigation.start(`${this.currentTab}:${this.dataRevision}`, preferred, tabs.length);
         return (
             <Host>
                 <div
@@ -94,22 +119,26 @@ export class EUITab {
                         [`tb--collapse`]: this.collapse,
                     }}
                 >
-                    {this.data && this.data.map((item, i) => {
+                    {tabs.map(({ item, index: i }, position) => {
 
-                        const selected = i == this.currentTab;
-                        const title = item.title ?? item.Title;
-                        const icon = item.icon ?? item.Icon;
-                        const label = [title || icon || `${i + 1}`, item.badgeCounter].filter(Boolean).join(', ');
+                        const selected = i === this.currentTab;
+                        const rawTitle = item.title ?? item.Title;
+                        const title = typeof rawTitle === 'string' ? rawTitle : undefined;
+                        const rawIcon = item.icon ?? item.Icon;
+                        const icon = typeof rawIcon === 'string' ? rawIcon : undefined;
+                        const badge = typeof item.badgeCounter === 'string' || typeof item.badgeCounter === 'number' ? item.badgeCounter : undefined;
+                        const activate = () => { if (this.data?.[i] === item) this.changeSelected(i); };
+                        const label = [title || icon || `${i + 1}`, badge].filter(Boolean).join(', ');
 
                         return (
-                            <div class={classNames("tab-item", selected && "selected-tab")}
-                                {...this.navigation.attributes(i, 1, () => this.changeSelected(i), label, !this.interactionDisabled, 'tab')}
+                            <div key={i} class={classNames("tab-item", selected && "selected-tab")}
+                                {...this.navigation.attributes(position, 1, activate, label, !this.interactionDisabled, 'tab')}
                                 role="tab" aria-label={label} aria-selected={String(selected)} aria-disabled={this.interactionLocked ? 'true' : undefined}
                                 {...(this.interactionDisabled ? { tabindex: -1 } : {})}
-                                onClick={() => { this.changeSelected(i) }}>
+                                onClick={activate}>
                                 {icon && (<div class="icon"><eui-icon name={icon} type="outline" class="hydrated" /></div>)}
                                 {title && <div class="title">{title}</div>}
-                                {item.badgeCounter && (<div class="badge"><eui-badge type="number" color={selected ? "success" : "pending"}>{item.badgeCounter}</eui-badge></div>)}
+                                {badge && (<div class="badge"><eui-badge type="number" color={selected ? "success" : "pending"}>{badge}</eui-badge></div>)}
                             </div>
                         )
                     })}

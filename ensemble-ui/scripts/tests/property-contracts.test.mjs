@@ -61,6 +61,7 @@ test('radio user selection preserves legacy event and updates the opted-in value
 
 test('tab canonical zero wins over selectedTab; external writes are silent', () => {
     const tab = component('tab', 'EUITab');
+    tab.data = [{ title: 'A' }, { title: 'B' }, { title: 'C' }];
     const events = [];
     tab.itemSelected = { emit: value => events.push(value) };
     tab.selectedTab = 2;
@@ -81,6 +82,7 @@ test('tab canonical zero wins over selectedTab; external writes are silent', () 
 
 test('legacy tab still initializes from selectedTab and emits index without creating value', () => {
     const tab = component('tab', 'EUITab');
+    tab.data = [{ title: 'A' }, { title: 'B' }, { title: 'C' }];
     const events = [];
     tab.itemSelected = { emit: value => events.push(value) };
     tab.selectedTab = 1;

@@ -1,4 +1,4 @@
-import { navigationAction, navigationName } from 'packages/core/utils/helpers/navigationAccessibility';
+import { NavigationFocusRecovery, navigationAction, navigationName } from 'packages/core/utils/helpers/navigationAccessibility';
 import { nativeFlag, withoutInteractionFlags } from 'packages/core/utils/helpers/interaction';
 import type { ValueMode } from 'packages/core/utils/helpers/types';
 import { Component, Prop, h, Host, Element, Watch, State, Event, EventEmitter } from '@stencil/core';
@@ -60,11 +60,11 @@ export class EUIPaginator {
     }
 
     private pageCount(total: number): number {
-        return clampNumber(Math.trunc(total), 1, Number.MAX_SAFE_INTEGER);
+        return clampNumber(Number.isFinite(total) ? Math.trunc(total) : 1, 1, Number.MAX_SAFE_INTEGER);
     }
 
     private pageNumber(page: number, total: number): number {
-        return clampNumber(Math.trunc(page), 1, this.pageCount(total));
+        return clampNumber(Number.isFinite(page) ? Math.trunc(page) : 1, 1, this.pageCount(total));
     }
 
     getPagination(
@@ -130,9 +130,21 @@ export class EUIPaginator {
         this.changePage(page + 1)
     }
 
+    private focusRecovery = new NavigationFocusRecovery();
+
+    componentWillRender() { this.focusRecovery.capture(this.hostEl, '[role="button"]'); }
+    componentDidRender() { this.focusRecovery.restore(this.hostEl, '[aria-current="page"][tabindex="0"]'); }
+
     render() {
         const page = this.pageNumber(this.value ?? this.defaultCurrentPage, this.totalPages);
         const total = this.pageCount(this.totalPages);
+        const format = this.getPagination(total, page);
+        const select = (item: number) => {
+            const live = this.getPagination(this.totalPages, this.value ?? this.defaultCurrentPage);
+            if (live.includes(item)) this.changePage(item);
+        };
+        const previous = () => this.previous(this.value ?? this.defaultCurrentPage);
+        const next = () => this.next(this.value ?? this.defaultCurrentPage);
 
         const attrs = getNativeAttributes(this.hostEl.attributes, [
             'disabled', 'readonly',
@@ -157,15 +169,15 @@ export class EUIPaginator {
                             [`pg--disabled`]: this.interactionDisabled
                         }}
                     >
-                        <div class={classNames("item previous-button", page === 1 && "disable")} {...navigationAction(() => this.previous(page), navigationName(this.hostEl, 'Previous page', 'صفحه قبل'), this.interactionLocked || page === 1)} onClick={() => { this.previous(page) }}>
+                        <div class={classNames("item previous-button", page === 1 && "disable")} {...navigationAction(previous, navigationName(this.hostEl, 'Previous page', 'صفحه قبل'), this.interactionLocked || page === 1)} onClick={previous}>
                             <eui-icon name="chevron-left" type="mini" />
                         </div>
 
-                        {this.paginatorFormat.map((item, index) => (
+                        {format.map((item, index) => (
                             <div key={typeof item === 'number' ? `page-${item}` : `separator-${index}`} class={item === "..." ? "item separator" : `item number ${item === page ? "active" : ""}`}
-                                {...(typeof item === 'number' ? navigationAction(() => this.changePage(item), `${navigationName(this.hostEl, 'Page', 'صفحه')} ${item}`, this.interactionLocked, !this.interactionDisabled) : { 'aria-hidden': 'true' })}
+                                {...(typeof item === 'number' ? navigationAction(() => select(item), `${navigationName(this.hostEl, 'Page', 'صفحه')} ${item}`, this.interactionLocked, !this.interactionDisabled) : { 'aria-hidden': 'true' })}
                                 aria-current={item === page ? 'page' : undefined}
-                                onClick={typeof item === "number" ? () => this.changePage(item) : undefined}>
+                                onClick={typeof item === "number" ? () => select(item) : undefined}>
                                 {item === "..." ?
                                     <span class="separator-box"><span></span><span></span><span></span></span>
                                     :
@@ -174,7 +186,7 @@ export class EUIPaginator {
                             </div>
                         ))}
 
-                        <div class={classNames("item next-button", page === total && "disable")} {...navigationAction(() => this.next(page), navigationName(this.hostEl, 'Next page', 'صفحه بعد'), this.interactionLocked || page === total)} onClick={() => { this.next(page) }}>
+                        <div class={classNames("item next-button", page === total && "disable")} {...navigationAction(next, navigationName(this.hostEl, 'Next page', 'صفحه بعد'), this.interactionLocked || page === total)} onClick={next}>
                             <eui-icon name="chevron-right" type="mini" />
                         </div>
                     </div>

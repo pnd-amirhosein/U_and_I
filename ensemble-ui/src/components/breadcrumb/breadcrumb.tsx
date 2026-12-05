@@ -19,14 +19,19 @@ export class EUIBreadcrumb {
     @Event() itemClick?: EventEmitter<BreadcrumbData>;
 
     itemClicked = (data: BreadcrumbData) => {
-        if (data.action)
-            data.action();
+        if (!this.items().includes(data)) return;
+        if (typeof data.action === 'function') data.action();
 
         this.itemClick?.emit(data)
     }
 
+    private items(): BreadcrumbData[] {
+        return Array.isArray(this.data) ? this.data.filter(item => item && typeof item === 'object' && !Array.isArray(item)) : [];
+    }
+
     render() {
-        if (!this.data) return (<></>);
+        const items = this.items();
+        if (!items.length) return null;
 
         const attrs = getNativeAttributes(this.hostEl.attributes, ['attribute', 'data', 'itemClick']);
 
@@ -41,11 +46,12 @@ export class EUIBreadcrumb {
                         brd: true
                     }}
                 >
-                    {this.data.map((item, i) => {
-                        return (<div class="brd--item" {...navigationAction(() => this.itemClicked(item), item.title)} aria-current={i === this.data!.length - 1 ? "page" : undefined} onClick={() => this.itemClicked(item)}>
-                            {item.icon && (<div class="icon"><eui-icon name={item.icon} type="micro" class="hydrated" /></div>)}
-                            <div class="brd--title">{item.title}</div>
-                            {i + 1 != (this.data?.length ?? 0) && (<div class="icon"><eui-icon name="chevron-right" type="micro" class="hydrated" /></div>)}
+                    {items.map((item, i) => {
+                        const title = typeof item.title === 'string' ? item.title : navigationName(this.hostEl, 'Untitled item', 'مورد بدون عنوان');
+                        return (<div class="brd--item" {...navigationAction(() => this.itemClicked(item), title)} aria-current={i === items.length - 1 ? "page" : undefined} onClick={() => this.itemClicked(item)}>
+                            {typeof item.icon === 'string' && item.icon && (<div class="icon"><eui-icon name={item.icon} type="micro" class="hydrated" /></div>)}
+                            <div class="brd--title">{title}</div>
+                            {i + 1 != items.length && (<div class="icon"><eui-icon name="chevron-right" type="micro" class="hydrated" /></div>)}
                         </div>)
                     })}
                 </div>

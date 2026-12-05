@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.61
+
+### EUI-7.03 · Navigation and hierarchical component hardening
+
+- Harden Tab, Tree, Stepper, Paginator, Breadcrumb and Side Nav against invalid data, obsolete actions and changing navigation state. Preserve source indices, controlled values and approved focus styling.
+- Guard cyclic and excessively deep Tree branches, recover a roving stop when data changes, and restore lost owned focus only when it has not moved outside the component.
+- Observe slotted Side Nav content with lifecycle cleanup; preserve existing transitions. Add 17 regression groups and compiled smoke scenarios. See `docs/NAVIGATION-HARDENING.md`.
+
 ## 0.0.60
 
 ### EUI-7.02 · Selection controls and asynchronous data

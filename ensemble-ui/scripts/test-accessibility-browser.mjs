@@ -117,6 +117,27 @@ try {
       assert.deepEqual(await page.$$eval(tab,els=>els.map(e=>e.getAttribute('aria-selected'))),['true','false'],'arrow does not commit tab');
       await page.keyboard.press('Enter');await settle(page);
       assert.deepEqual(await page.$$eval(tab,els=>els.map(e=>e.getAttribute('aria-selected'))),['false','true']);
+      // Phase 7.03: replace live navigation data and verify the actual rendered
+      // fallback stop, source indices, completion state and circular branch guard.
+      await page.$eval('#tabs',el=>{el.data=[null,{title:'Replacement'}];});await settle(page);
+      assert.deepEqual(await page.$$eval(tab,els=>els.map(e=>[e.textContent.trim(),e.tabIndex,e.getAttribute('aria-selected')])),[['Replacement',0,'true']]);
+      await page.$eval('#tabs',el=>{el.data=[{title:'First'}];});await settle(page);
+      assert.deepEqual(await page.$$eval(tab,els=>els.map(e=>[e.tabIndex,e.getAttribute('aria-selected')])),[[0,'false']]);
+      await page.evaluate(async()=>{
+        const main=document.querySelector('main');
+        const add=async(tag,id,props)=>{const el=document.createElement(tag);el.id=id;Object.assign(el,props);main.append(el);await el.componentOnReady();return el;};
+        const root={Title:'Root'}, child={Title:'Child'};root.Children=[null,child];child.Children=[root];
+        await add('eui-tree','hardening-tree',{data:[root]});
+        await add('eui-stepper','hardening-stepper',{steps:['One','Two'],value:1.9,valueMode:'controlled'});
+        await add('eui-paginator','hardening-paginator',{totalPages:10,value:9,valueMode:'controlled'});
+        await add('eui-breadcrumb','hardening-breadcrumb',{data:[null,{id:1,title:'Home'},null]});
+      });await settle(page);
+      assert.deepEqual(await page.$$eval('#hardening-tree [role=treeitem]',els=>els.map(e=>e.getAttribute('data-eui-tree-path'))),['0','0.1']);
+      assert.equal(await page.$eval('#hardening-stepper [aria-current=step]',e=>e.querySelector('.title').textContent),'Two');
+      await page.$eval('#hardening-paginator',el=>{el.totalPages=3;});await settle(page);
+      assert.equal(await page.$eval('#hardening-paginator [aria-current=page]',e=>e.textContent.trim()),'3');
+      assert.equal(await page.$eval('#hardening-paginator',el=>el.value),9,'controlled page stays parent-owned');
+      assert.equal(await page.$eval('#hardening-breadcrumb [aria-current=page]',e=>e.querySelector('.brd--title').textContent),'Home');
       assert.equal(await page.$eval('#notice .snck',el=>el.inert && el.getAttribute('aria-hidden')==='true'),true,'closed Snackbar is inert');
       await page.$eval('#notice',el=>el.open=true);await settle(page);
       await page.waitForFunction(()=>document.querySelector('#notice [role=status]')?.textContent.includes('Saved'));

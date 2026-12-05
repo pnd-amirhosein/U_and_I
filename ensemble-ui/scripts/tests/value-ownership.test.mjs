@@ -163,6 +163,7 @@ test('slider: default initializes once; controlled drag leaves accepted ratio un
 
 test('tab: controlled requests and one-time uncontrolled index defaults preserve zero', () => {
     const { control, values, legacy } = fixture('tab', 'EUITab', 'itemSelected');
+    control.data = [{ title: 'A' }, { title: 'B' }, { title: 'C' }];
     control.valueMode = 'controlled';
     control.value = 0;
     control.selectedTab = 2;
@@ -175,6 +176,7 @@ test('tab: controlled requests and one-time uncontrolled index defaults preserve
     assert.equal(control.currentTab, 1);
     assert.deepEqual(values, [1]);
     const local = fixture('tab', 'EUITab').control;
+    local.data = control.data;
     local.selectedTab = 2;
     local.defaultValue = 0;
     local.componentWillLoad();

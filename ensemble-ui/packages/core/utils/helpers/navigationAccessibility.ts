@@ -83,3 +83,25 @@ export class NavigationCells {
         if (move) target.focus();
     }
 }
+
+/** Recover focus only when an owned navigation item disappears during a render.
+ * Do not move focus from another control, or change manual activation policy. */
+export class NavigationFocusRecovery {
+    private previous?: HTMLElement;
+
+    capture(host: HTMLElement, itemSelector: string): void {
+        const active = host.ownerDocument?.activeElement as HTMLElement | null | undefined;
+        this.previous = active?.matches(itemSelector) && active.closest(host.localName) === host ? active : undefined;
+    }
+
+    restore(host: HTMLElement, targetSelector: string): void {
+        const previous = this.previous;
+        this.previous = undefined;
+        if (!previous || previous.isConnected || !host.isConnected) return;
+        const doc = host.ownerDocument;
+        if (doc.activeElement && doc.activeElement !== doc.body) return;
+        const target = Array.from(host.querySelectorAll<HTMLElement>(targetSelector))
+            .find(item => item.closest(host.localName) === host);
+        target?.focus();
+    }
+}
