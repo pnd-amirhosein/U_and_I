@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.78
+
+### EUI-8.08 · Memory and resource lifetimes
+
+- Release the obsolete accepted IME text snapshot on finish and clear without changing trailing-event suppression. Retain the approved positioning, theme, component and styling architecture.
+- Add repeated resource-lifetime regression tests and an opt-in compiled-browser resource diagnostic; keep heap and browser counters advisory. See `docs/RESOURCE-LIFETIMES.md`.
+
 ## 0.0.77
 
 ### EUI-8.07 · CSS, fonts and assets

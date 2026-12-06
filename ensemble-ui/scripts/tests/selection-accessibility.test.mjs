@@ -201,3 +201,26 @@ test('Chips structural toggles handle cycles, date values, arrays and non-plain 
     rows[1].click();assert.equal(c.selectedChips.at(-1),date2);
     rows[2].click();assert.deepEqual(c.selectedChips.at(-1),{});assert.equal(changes.length,3);
 });
+
+for (const [folder,name,popupField] of types) {
+    test(`${folder}: 50 popup lifetimes release rows and invalidate obsolete actions`, async t => {
+        const {c,field,document,changes}=fixture(t,folder,name);
+        c.data=['one','two']; c.fetchSuggestions=async()=>['one','two']; c.componentWillLoad();
+        for(let i=0;i<50;i++) {
+            c.hostEl.isConnected=true;
+            await c.open();
+            const popup=c[popupField]; assert.ok(popup,`cycle ${i}`);
+            const oldRow=popup.children[0];
+            const scope=folder==='chips'?c.suggestionsScope:c.positionScope;
+            const signal=scope.signal;
+            if(i%2===0) await c.close();
+            else {c.hostEl.isConnected=false;c.disconnectedCallback();}
+            assert.equal(signal.aborted,true);
+            assert.equal(c[popupField],null);assert.equal(document.body.children.length,0);
+            assert.equal(c.navigation.field,undefined);assert.equal(c.navigation.popup,undefined);
+            assert.deepEqual(c.navigation.options,[]);
+            assert.equal(field.getAttribute('aria-controls'),null);
+            oldRow.click();assert.deepEqual(changes,[]);
+        }
+    });
+}

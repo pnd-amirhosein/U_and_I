@@ -395,3 +395,21 @@ test('popup direction respects local attributes and CSS, and explicit refresh su
     assert.equal(f.popup.style.getPropertyPriority('direction'), 'important');
     theme.dispose();
 });
+
+test('50 overlay theme lifetimes release observers and document/media listeners', () => {
+    const f=fixture(),scope=new CleanupScope();let updates=0,activeObservers=0;
+    f.document.defaultView.MutationObserver=class {
+        constructor(callback){this.callback=callback;this.active=false;}
+        observe(){if(!this.active){this.active=true;activeObservers++;}}
+        disconnect(){if(this.active){this.active=false;activeObservers--;}}
+    };
+    for(let i=0;i<50;i++) {
+        bindOverlayTheme(scope,f.trigger,f.popup,()=>updates++);
+        assert.equal(activeObservers,1);
+        f.document.dispatchEvent(new Event(eventName));f.media.setDark(i%2===0);
+        assert.equal(updates,2*(i+1));
+        scope.clear();assert.equal(activeObservers,0);
+        f.document.dispatchEvent(new Event(eventName));f.media.setDark(i%2!==0);
+        assert.equal(updates,2*(i+1));
+    }
+});

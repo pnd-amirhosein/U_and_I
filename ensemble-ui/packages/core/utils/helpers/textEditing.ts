@@ -37,6 +37,7 @@ export class TextComposition {
     clear() {
         this.active = false;
         this.canceled = false;
+        this.accepted = '';
         this.trailing = undefined;
         this.revision++;
     }
@@ -59,6 +60,7 @@ export class TextComposition {
         const commit = !this.canceled;
         this.active = false;
         this.canceled = false;
+        this.accepted = '';
         this.trailing = value;
         this.revision++;
         return commit;
