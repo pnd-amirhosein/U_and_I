@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.77
+
+### EUI-8.07 · CSS, fonts and assets
+
+- Exclude identical collection WOFF2 copies from npm publication only; preserve canonical fonts, source assets, local output, styles, runtime and public entry points. Add a pack-time font delivery check and five tooling regression groups. See `docs/ASSET-PERFORMANCE.md`.
+
 ## 0.0.76
 
 ### EUI-8.06 · Overlay performance audit and retain

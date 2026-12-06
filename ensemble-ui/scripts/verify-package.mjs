@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 
+import { verifyFontDelivery } from './_shared/font-delivery.mjs';
 import { collectPackageFiles } from './_shared/package-exports.mjs';
 import { log, runMain } from './_shared/logger.mjs';
 
@@ -70,6 +71,8 @@ await runMain('Package verification', async () => {
       assert.ok(!/^(src|scripts|packages|angular-build|node_modules)\//.test(file), `Internal file leaked: ${file}`);
       assert.ok(!file.endsWith('.ts') || file.endsWith('.d.ts'), `Raw TypeScript leaked: ${file}`);
     }
+    const fontDelivery = await verifyFontDelivery(ROOT, packed);
+    log.success(`${fontDelivery.canonicalCount} canonical WOFF2 fonts; ${fontDelivery.duplicateBytes} duplicate collection bytes excluded.`);
     log.success(`${pack.entryCount} files in the dry-run tarball (${pack.size} bytes compressed).`);
   }
   log.done('Package verification passed.');

@@ -1,0 +1,273 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.77",
+  "artifactLabel": "Archived v0.0.50 generated artifacts, current v0.0.77 metadata; controlled actual npm pack comparison",
+  "freshnessVerified": false,
+  "environment": {
+    "node": "v22.16.0",
+    "npm": "10.9.2"
+  },
+  "method": "Actual npm pack --offline --ignore-scripts; same files and metadata except WOFF2 collection exclusion. Tarball extracted file hashes compared independently.",
+  "before": {
+    "files": 629,
+    "raw": 14096123,
+    "tarball": 3331031
+  },
+  "after": {
+    "files": 627,
+    "raw": 13801353,
+    "tarball": 3035972
+  },
+  "savings": {
+    "files": 2,
+    "raw": 294770,
+    "tarball": 295059,
+    "duplicateFontRaw": 294808
+  },
+  "fonts": [
+    {
+      "name": "HubotSans[slnt,wdth,wght].woff2",
+      "canonical": "dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2",
+      "excluded": "dist/collection/fonts/HubotSans[slnt,wdth,wght].woff2",
+      "raw": 170164,
+      "gzip": 170126,
+      "brotli": 170169,
+      "sha256": "6fde78d84ace752ab0b71969ac2ce66021934cf18c2d435b692ce23b5f726ed5"
+    },
+    {
+      "name": "YekanBakhNoEn-VF.woff2",
+      "canonical": "dist/ensemble-ui/fonts/YekanBakhNoEn-VF.woff2",
+      "excluded": "dist/collection/fonts/YekanBakhNoEn-VF.woff2",
+      "raw": 124644,
+      "gzip": 124702,
+      "brotli": 124649,
+      "sha256": "bdd4a5f0782eebc0d2362ba3b3bf9c1f752937b5705f11fd999a421a5080f102"
+    }
+  ],
+  "css": {
+    "count": 30,
+    "raw": 209038,
+    "gzip": 30771,
+    "brotli": 27925,
+    "files": [
+      {
+        "path": "dist/collection/components/autocomplete/autocomplete.css",
+        "raw": 2218,
+        "gzip": 771,
+        "brotli": 697,
+        "sha256": "98422affc5ef54c034ec1144e6fa0b35950abab7b488bb6d20a208d470ca692c"
+      },
+      {
+        "path": "dist/collection/components/badge/badge.css",
+        "raw": 8464,
+        "gzip": 973,
+        "brotli": 852,
+        "sha256": "ec69114fa028298037d37a6cc3b2444df9e095af5b1de3fb47dc02eaf813bf6a"
+      },
+      {
+        "path": "dist/collection/components/breadcrumb/breadcrumb.css",
+        "raw": 1726,
+        "gzip": 520,
+        "brotli": 449,
+        "sha256": "6b3593a15dbbbb25cad609c7841d863066f31691d6bf5b3db918f8f47d410650"
+      },
+      {
+        "path": "dist/collection/components/button/button.css",
+        "raw": 21141,
+        "gzip": 2059,
+        "brotli": 1984,
+        "sha256": "0fa82db0d2bc0d905a396894b47c630babd843dc8eb9a92c573154b89f51473e"
+      },
+      {
+        "path": "dist/collection/components/calendars/calendars.css",
+        "raw": 55626,
+        "gzip": 3583,
+        "brotli": 3484,
+        "sha256": "560a233e0693ec48b6512f4474752c1bda83cefb0d1f3002da31b55c03b2004c"
+      },
+      {
+        "path": "dist/collection/components/card/card.css",
+        "raw": 4268,
+        "gzip": 885,
+        "brotli": 768,
+        "sha256": "9da81eb050d19e86970e6c0bd16b9c96fc4645104a4643e8f421d79b3d89097b"
+      },
+      {
+        "path": "dist/collection/components/checkbox/checkbox.css",
+        "raw": 3430,
+        "gzip": 701,
+        "brotli": 617,
+        "sha256": "55ae69a4508b4b767beb22f2c1688b26ce9735457d272bd511e906af3e85104f"
+      },
+      {
+        "path": "dist/collection/components/chips/chips.css",
+        "raw": 10243,
+        "gzip": 1721,
+        "brotli": 1592,
+        "sha256": "ae2d88aae2fd6ef57d3ac35c9d967f92a7c766aebd3673b4a267b6c0702a2ce4"
+      },
+      {
+        "path": "dist/collection/components/color-picker/color-picker.css",
+        "raw": 5356,
+        "gzip": 1222,
+        "brotli": 1115,
+        "sha256": "0a88410dcbc205ec87affeeb0cfc246d28530a9be99d937173c3a2a785e23676"
+      },
+      {
+        "path": "dist/collection/components/datepicker/datepicker.css",
+        "raw": 6224,
+        "gzip": 1233,
+        "brotli": 1099,
+        "sha256": "b335b90ba83f787d60ca46064d59f29d4fa22befdde2e933e422fbacb3ff2c3b"
+      },
+      {
+        "path": "dist/collection/components/dialogue/dialogue.css",
+        "raw": 2107,
+        "gzip": 552,
+        "brotli": 470,
+        "sha256": "50a2e67fb7f722b594c2766992c60d546d2b7de9366d4a13ca206f2881cf3f68"
+      },
+      {
+        "path": "dist/collection/components/dropdown/dropdown.css",
+        "raw": 2944,
+        "gzip": 926,
+        "brotli": 823,
+        "sha256": "5e9318122c79cfb1b2d792bde198759084a8208a725e543614b2ec5bb2f5a842"
+      },
+      {
+        "path": "dist/collection/components/empty-state/empty-state.css",
+        "raw": 509,
+        "gzip": 218,
+        "brotli": 184,
+        "sha256": "4cc7236ae426f56f7eedf582c3a7f8ec4498fc737c9eceaa4c05b0a2db3ac744"
+      },
+      {
+        "path": "dist/collection/components/feed/feed.css",
+        "raw": 6939,
+        "gzip": 821,
+        "brotli": 755,
+        "sha256": "c6c18029696384d01817aa0c30af08cb5bd2b7e4da3463c6364b008fdf298b72"
+      },
+      {
+        "path": "dist/collection/components/icon/icon.css",
+        "raw": 301,
+        "gzip": 184,
+        "brotli": 146,
+        "sha256": "c2984443187c265ba8ae82014d8622196841e0717d3e371ff3779b144775b857"
+      },
+      {
+        "path": "dist/collection/components/input/input.css",
+        "raw": 7588,
+        "gzip": 1400,
+        "brotli": 1265,
+        "sha256": "fddb8695ddce8f5a11ea481849bdb17ef3a30d9d6a2c8389f24801cb27595368"
+      },
+      {
+        "path": "dist/collection/components/knob/knob.css",
+        "raw": 1290,
+        "gzip": 472,
+        "brotli": 406,
+        "sha256": "1b648eb1888f335f2ca914ea8d1afd9dd6cf7de1a4d2fa728e90797d274e4540"
+      },
+      {
+        "path": "dist/collection/components/paginator/paginator.css",
+        "raw": 9289,
+        "gzip": 1229,
+        "brotli": 1097,
+        "sha256": "475f938a78abd840f0ff90b7620fa6cbe836689d1016dc02f40ca8c7f90459da"
+      },
+      {
+        "path": "dist/collection/components/progress-bar/progress-bar.css",
+        "raw": 1444,
+        "gzip": 385,
+        "brotli": 336,
+        "sha256": "6462b335b7e277fc79cedc204f4d19a62abc44597c745ac2fbfc602def966c14"
+      },
+      {
+        "path": "dist/collection/components/radio-group/radio.css",
+        "raw": 4366,
+        "gzip": 833,
+        "brotli": 733,
+        "sha256": "de87ca903e5e014430e4117c1dd9295e0a9f4675402edfc505ab13a493bc6b41"
+      },
+      {
+        "path": "dist/collection/components/side-nav/side-nav.css",
+        "raw": 5608,
+        "gzip": 1203,
+        "brotli": 1082,
+        "sha256": "dda923fae2febf7c125767b4bf2326f1ac1dc7d9278220f87791c670dc53e3d3"
+      },
+      {
+        "path": "dist/collection/components/slider/slider.css",
+        "raw": 1718,
+        "gzip": 511,
+        "brotli": 444,
+        "sha256": "24eab23a14ce88da1ec84dc8cc1d2e528e5287a58b643ed413b831b90f821f18"
+      },
+      {
+        "path": "dist/collection/components/snackbar/snackbar.css",
+        "raw": 4930,
+        "gzip": 747,
+        "brotli": 673,
+        "sha256": "8465b3849a88bad019ee4f3d0d915d6a0d1eb6df41833938a1674d81954498ae"
+      },
+      {
+        "path": "dist/collection/components/stat/stat.css",
+        "raw": 2530,
+        "gzip": 564,
+        "brotli": 496,
+        "sha256": "44ca417ca718e3ff24067ac34a471ab63897550be2c4a5d66e58865921b2d84e"
+      },
+      {
+        "path": "dist/collection/components/stepper/stepper.css",
+        "raw": 5336,
+        "gzip": 1145,
+        "brotli": 1031,
+        "sha256": "adbcadd336cb26939a6cfad8b913d1cd7af6c36a67064f62403448a8d18ba724"
+      },
+      {
+        "path": "dist/collection/components/tab/tab.css",
+        "raw": 5066,
+        "gzip": 840,
+        "brotli": 751,
+        "sha256": "a98638c878c992fee513a530036c23621cc633a343255eb75c5fb35ebecc238a"
+      },
+      {
+        "path": "dist/collection/components/textarea/textarea.css",
+        "raw": 8051,
+        "gzip": 1443,
+        "brotli": 1303,
+        "sha256": "b0b9e7e3171e8edb9f7e06dfdca94313129b9724043009dc7ae8f4da4637b483"
+      },
+      {
+        "path": "dist/collection/components/toggle/toggle.css",
+        "raw": 4233,
+        "gzip": 738,
+        "brotli": 655,
+        "sha256": "cde460d525f73a5844c35848a586965de05e2563c22f177e411b3d36a6d4e73b"
+      },
+      {
+        "path": "dist/collection/components/tree/tree.css",
+        "raw": 4245,
+        "gzip": 960,
+        "brotli": 863,
+        "sha256": "1c816c8928382a18e8de6e6a5947b360e46e22f78b200ed5f944a5815684b975"
+      },
+      {
+        "path": "dist/ensemble-ui/ensemble-ui.css",
+        "raw": 11848,
+        "gzip": 1932,
+        "brotli": 1755,
+        "sha256": "59124137fd538b5a950ff6156fb254f0ec9eafbf3f6ad8c42722df3f6b2810a1"
+      }
+    ]
+  },
+  "verification": {
+    "canonicalFontsMatchSource": true,
+    "collectionCopiesMatchCanonical": true,
+    "removedOnlyTwoDuplicates": true,
+    "retainedFilesIdenticalExceptPackageJson": true,
+    "fullPackageVerification": "blocked by missing archived Angular Forms export targets",
+    "runtimeSourceChanged": false
+  }
+}
