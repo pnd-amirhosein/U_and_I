@@ -1,0 +1,418 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.72",
+  "provenance": "User-supplied Windows reports; browser aggregates extracted from original report, computation medians and p95 transcribed from user message. Freshness self-reported, not independently verified.",
+  "browser": {
+    "environment": {
+      "node": "v22.23.2",
+      "browser": "Chrome/157.0.8103.79",
+      "platform": "win32",
+      "arch": "x64",
+      "cpu": "Intel(R) Core(TM) i3-14100",
+      "viewport": "1280x900@1",
+      "scheme": "light",
+      "direction": "ltr",
+      "reducedMotion": true
+    },
+    "settings": {
+      "runs": 10,
+      "warmups": 2,
+      "label": "v0.0.72 fresh local build"
+    },
+    "method": "One fresh page per scenario; cold first sample then warmups and recorded samples in same document. Mount/update include two animation frames, not pure CPU or network timings. Resources include localhost fixture and CSS, uncompressed. DOM counts exclude shadow DOM. Cleanup after each sample.",
+    "artifactLabel": "v0.0.72 fresh local build",
+    "freshnessVerified": false,
+    "results": [
+      {
+        "name": "button",
+        "size": 1,
+        "cold": {
+          "mountMs": 68.59999990463257,
+          "updateMs": 50.10000014305115,
+          "documentElements": 11,
+          "fixtureElements": 2
+        },
+        "measurements": {
+          "mountMs": {
+            "count": 10,
+            "min": 28.59999990463257,
+            "median": 31.09999990463257,
+            "p95": 32,
+            "max": 32
+          },
+          "updateMs": {
+            "count": 10,
+            "min": 49.700000047683716,
+            "median": 50.14999997615814,
+            "p95": 50.40000009536743,
+            "max": 50.40000009536743
+          },
+          "documentElements": {
+            "count": 10,
+            "min": 11,
+            "median": 11,
+            "p95": 11,
+            "max": 11
+          },
+          "fixtureElements": {
+            "count": 10,
+            "min": 2,
+            "median": 2,
+            "p95": 2,
+            "max": 2
+          }
+        }
+      },
+      {
+        "name": "icons",
+        "size": 100,
+        "cold": {
+          "mountMs": 68.69999980926514,
+          "updateMs": 48.799999952316284,
+          "documentElements": 509,
+          "fixtureElements": 500
+        },
+        "measurements": {
+          "mountMs": {
+            "count": 10,
+            "min": 26,
+            "median": 30.449999928474426,
+            "p95": 31.59999990463257,
+            "max": 31.59999990463257
+          },
+          "updateMs": {
+            "count": 10,
+            "min": 49.200000047683716,
+            "median": 49.39999985694885,
+            "p95": 52.5,
+            "max": 52.5
+          },
+          "documentElements": {
+            "count": 10,
+            "min": 509,
+            "median": 509,
+            "p95": 509,
+            "max": 509
+          },
+          "fixtureElements": {
+            "count": 10,
+            "min": 500,
+            "median": 500,
+            "p95": 500,
+            "max": 500
+          }
+        }
+      },
+      {
+        "name": "tree",
+        "size": 100,
+        "cold": {
+          "mountMs": 53.80000019073486,
+          "updateMs": 37,
+          "documentElements": 322,
+          "fixtureElements": 313
+        },
+        "measurements": {
+          "mountMs": {
+            "count": 10,
+            "min": 26.700000047683716,
+            "median": 30.199999928474426,
+            "p95": 31.90000009536743,
+            "max": 31.90000009536743
+          },
+          "updateMs": {
+            "count": 10,
+            "min": 49.700000047683716,
+            "median": 50.10000002384186,
+            "p95": 50.39999985694885,
+            "max": 50.39999985694885
+          },
+          "documentElements": {
+            "count": 10,
+            "min": 322,
+            "median": 322,
+            "p95": 322,
+            "max": 322
+          },
+          "fixtureElements": {
+            "count": 10,
+            "min": 313,
+            "median": 313,
+            "p95": 313,
+            "max": 313
+          }
+        }
+      },
+      {
+        "name": "dropdown",
+        "size": 100,
+        "cold": {
+          "mountMs": 138.70000004768372,
+          "updateMs": 49.90000009536743,
+          "documentElements": 525,
+          "fixtureElements": 13
+        },
+        "measurements": {
+          "mountMs": {
+            "count": 10,
+            "min": 28.90000009536743,
+            "median": 30.299999952316284,
+            "p95": 32.40000009536743,
+            "max": 32.40000009536743
+          },
+          "updateMs": {
+            "count": 10,
+            "min": 49.700000047683716,
+            "median": 49.949999928474426,
+            "p95": 50.39999985694885,
+            "max": 50.39999985694885
+          },
+          "documentElements": {
+            "count": 10,
+            "min": 525,
+            "median": 525,
+            "p95": 525,
+            "max": 525
+          },
+          "fixtureElements": {
+            "count": 10,
+            "min": 13,
+            "median": 13,
+            "p95": 13,
+            "max": 13
+          }
+        }
+      },
+      {
+        "name": "calendar",
+        "size": 100,
+        "cold": {
+          "mountMs": 184.5,
+          "updateMs": 50.200000047683716,
+          "documentElements": 489,
+          "fixtureElements": 474
+        },
+        "measurements": {
+          "mountMs": {
+            "count": 10,
+            "min": 28.300000190734863,
+            "median": 31.399999976158142,
+            "p95": 32.39999985694885,
+            "max": 32.39999985694885
+          },
+          "updateMs": {
+            "count": 10,
+            "min": 49.10000014305115,
+            "median": 50.10000002384186,
+            "p95": 51.200000047683716,
+            "max": 51.200000047683716
+          },
+          "documentElements": {
+            "count": 10,
+            "min": 489,
+            "median": 489,
+            "p95": 489,
+            "max": 489
+          },
+          "fixtureElements": {
+            "count": 10,
+            "min": 474,
+            "median": 474,
+            "p95": 474,
+            "max": 474
+          }
+        }
+      },
+      {
+        "name": "tree",
+        "size": 1000,
+        "cold": {
+          "mountMs": 49,
+          "updateMs": 35.5,
+          "documentElements": 3112,
+          "fixtureElements": 3103
+        },
+        "measurements": {
+          "mountMs": {
+            "count": 10,
+            "min": 29.200000047683716,
+            "median": 31.850000023841858,
+            "p95": 37.5,
+            "max": 37.5
+          },
+          "updateMs": {
+            "count": 10,
+            "min": 44.39999985694885,
+            "median": 50.049999952316284,
+            "p95": 50.200000047683716,
+            "max": 50.200000047683716
+          },
+          "documentElements": {
+            "count": 10,
+            "min": 3112,
+            "median": 3112,
+            "p95": 3112,
+            "max": 3112
+          },
+          "fixtureElements": {
+            "count": 10,
+            "min": 3103,
+            "median": 3103,
+            "p95": 3103,
+            "max": 3103
+          }
+        }
+      },
+      {
+        "name": "dropdown",
+        "size": 1000,
+        "cold": {
+          "mountMs": 87.69999980926514,
+          "updateMs": 163.10000014305115,
+          "documentElements": 5025,
+          "fixtureElements": 13
+        },
+        "measurements": {
+          "mountMs": {
+            "count": 10,
+            "min": 29.299999952316284,
+            "median": 31.950000047683716,
+            "p95": 33.59999990463257,
+            "max": 33.59999990463257
+          },
+          "updateMs": {
+            "count": 10,
+            "min": 83.20000004768372,
+            "median": 83.5,
+            "p95": 133.29999995231628,
+            "max": 133.29999995231628
+          },
+          "documentElements": {
+            "count": 10,
+            "min": 5025,
+            "median": 5025,
+            "p95": 5025,
+            "max": 5025
+          },
+          "fixtureElements": {
+            "count": 10,
+            "min": 13,
+            "median": 13,
+            "p95": 13,
+            "max": 13
+          }
+        }
+      },
+      {
+        "name": "calendar",
+        "size": 1000,
+        "cold": {
+          "mountMs": 158,
+          "updateMs": 49.799999952316284,
+          "documentElements": 3189,
+          "fixtureElements": 3174
+        },
+        "measurements": {
+          "mountMs": {
+            "count": 10,
+            "min": 27.200000047683716,
+            "median": 30.450000047683716,
+            "p95": 38.5,
+            "max": 38.5
+          },
+          "updateMs": {
+            "count": 10,
+            "min": 37.299999952316284,
+            "median": 49.949999928474426,
+            "p95": 50.19999980926514,
+            "max": 50.19999980926514
+          },
+          "documentElements": {
+            "count": 10,
+            "min": 3189,
+            "median": 3189,
+            "p95": 3189,
+            "max": 3189
+          },
+          "fixtureElements": {
+            "count": 10,
+            "min": 3174,
+            "median": 3174,
+            "p95": 3174,
+            "max": 3174
+          }
+        }
+      }
+    ]
+  },
+  "computation": {
+    "environment": {
+      "node": "v22.23.2",
+      "platform": "win32",
+      "arch": "x64",
+      "cpu": "Intel(R) Core(TM) i3-14100",
+      "timeZone": "Asia/Tehran"
+    },
+    "settings": {
+      "runs": 20,
+      "warmups": 5
+    },
+    "method": "Current source helper elapsed time; no DOM or framework rendering. Times in ms, rounded to five decimal places.",
+    "results": [
+      {
+        "name": "selection-filter",
+        "size": 100,
+        "median": 0.03095,
+        "p95": 0.0798
+      },
+      {
+        "name": "selection-filter",
+        "size": 1000,
+        "median": 0.1136,
+        "p95": 0.3232
+      },
+      {
+        "name": "selection-filter",
+        "size": 5000,
+        "median": 0.6028,
+        "p95": 0.8286
+      },
+      {
+        "name": "calendar-month-membership",
+        "size": 100,
+        "median": 0.09795,
+        "p95": 0.1177
+      },
+      {
+        "name": "calendar-month-membership",
+        "size": 1000,
+        "median": 0.4249,
+        "p95": 0.6565
+      },
+      {
+        "name": "calendar-month-membership",
+        "size": 5000,
+        "median": 1.4192,
+        "p95": 1.6486
+      },
+      {
+        "name": "calendar-overlap-pack",
+        "size": 100,
+        "median": 0.06855,
+        "p95": 0.0963
+      },
+      {
+        "name": "calendar-overlap-pack",
+        "size": 1000,
+        "median": 0.29095,
+        "p95": 0.4434
+      },
+      {
+        "name": "calendar-overlap-pack",
+        "size": 5000,
+        "median": 1.5176,
+        "p95": 1.6626
+      }
+    ]
+  }
+}

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.76
+
+### EUI-8.06 · Overlay performance audit and retain
+
+- Resume from approved v0.0.72 after rolling back v0.0.73–v0.0.75. Retain the existing positioner, theme synchronization, runtime, browser tests and build pipeline unchanged.
+- Record operation counts, local browser evidence, unresolved styled-host hydration issue and conditions for a future profiling-led optimization. See `docs/OVERLAY-AUDIT.md`. Optional standalone diagnostic; no new build gate.
+
 ## 0.0.72
 
 ### EUI-8.05 · Calendar performance

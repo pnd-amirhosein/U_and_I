@@ -1,6 +1,6 @@
 {
   "name": "ensemble-ui",
-  "version": "0.0.72",
+  "version": "0.0.76",
   "description": "Framework-independent Ensemble UI component library built with Stencil.",
   "types": "dist/types/index.d.ts",
   "main": "dist/cjs/ensemble-ui.cjs.js",
@@ -130,7 +130,8 @@
     "docs/ICON-PERFORMANCE.md",
     "docs/RENDERING-PERFORMANCE.md",
     "docs/LIST-PERFORMANCE.md",
-    "docs/CALENDAR-PERFORMANCE.md"
+    "docs/CALENDAR-PERFORMANCE.md",
+    "docs/OVERLAY-AUDIT.md"
   ],
   "scripts": {
     "start": "npm run generate:assets && stencil build --dev --watch --serve",
