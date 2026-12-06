@@ -249,6 +249,20 @@ try {
         },{},view,count);
         assert.deepEqual(await page.$$eval('#hardening-calendar .event-title',els=>els.map(e=>e.textContent)),Array(count).fill('Overnight'));
       }
+      // EUI-8.05: replace the collection and verify dense membership across views.
+      await page.$eval('#hardening-calendar',el=>{
+        el.calendarEvents=Array.from({length:100},(_,i)=>({title:`Dense ${i}`,startDate:new Date(2024,1,29,9),dueDate:new Date(2024,1,29,10)}));
+      });
+      for(const view of ['month','week','day']) {
+        await page.$eval('#hardening-calendar',(el,view)=>{el.calendarViewMode=view;},view);
+        await page.waitForFunction(view=>{
+          const el=document.querySelector('#hardening-calendar eui-'+view+'-view');
+          return el && el.querySelectorAll('.event-title').length===100;
+        },{},view);
+        assert.deepEqual(await page.$$eval('#hardening-calendar .event-title',els=>els.map(e=>e.textContent)),Array.from({length:100},(_,i)=>`Dense ${i}`));
+      }
+      await page.$eval('#hardening-calendar',el=>{el.calendarEvents=[];});
+      await page.waitForFunction(()=>document.querySelectorAll('#hardening-calendar .event-title').length===0);
       assert.equal(await page.$eval('#hardening-date-form',form=>new FormData(form).get('legacyDate')),'2024-02-29');
       await page.$eval('#hardening-date',el=>{el.date=new Date(2025,0,1);});await settle(page);
       assert.equal(await page.$eval('#hardening-date-form',form=>new FormData(form).get('legacyDate')),'2025-01-01');

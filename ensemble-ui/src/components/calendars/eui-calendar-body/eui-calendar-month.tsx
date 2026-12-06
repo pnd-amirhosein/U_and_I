@@ -2,10 +2,9 @@ import { NavigationCells, navigationDate, navigationName } from 'packages/core/u
 import { Component, EventEmitter, Prop, h, Event, Element } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { formatHour12, getCalendarDays, civilDate, validDate } from 'packages/core/utils/helpers/date/calendar.utils';
-import { getEventsOfTheDay } from 'packages/core/utils/helpers/date/eventsOfTheDay';
+import { getEventsByDay } from 'packages/core/utils/helpers/date/eventsOfTheDay';
 import { HolidayService } from 'packages/core/utils/helpers/date/holiday.service';
 import { CalendarEventType, Holiday, HolidayEventType } from 'packages/core/utils/helpers/types';
-import { isToday } from 'packages/core/utils/helpers/date/isToday';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { classNames } from 'packages/core/utils/helpers/classNames';
 
@@ -35,6 +34,10 @@ export class EUIMonthView {
         const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
         const days = getCalendarDays(this.year, this.month);
 
+        const eventsByDay = getEventsByDay(this.calendarEvents, days);
+        const firstOfMonth = civilDate(this.year, this.month, 1);
+        const lastOfMonth = civilDate(this.year, this.month + 1, 0);
+        const todayKey = new Date().toDateString();
         const selectedKey = validDate(this.selectedDate)?.toDateString();
         const selectedIndex = days.findIndex(date => date.toDateString() === selectedKey);
         this.navigation.start(`${this.year}:${this.month}::${selectedKey}`, selectedIndex < 0 ? Math.max(0, days.findIndex(date => date.getMonth() === this.month)) : selectedIndex, days.length);
@@ -74,16 +77,16 @@ export class EUIMonthView {
                 <div class="days-grid" role="group" aria-label={navigationName(this.hostEl, 'Dates', 'تاریخ‌ها')}>
                     {days.map((date, i) => {
                         const isCurrentMonth = date.getMonth() === this.month;
-                        const isPrevMonth = date < civilDate(this.year, this.month, 1);
-                        const isNextMonth = date > civilDate(this.year, this.month + 1, 0);
+                        const isPrevMonth = date < firstOfMonth;
+                        const isNextMonth = date > lastOfMonth;
                         const isSelected =
                             date.toDateString() === selectedKey;
                         const isWeekend = (i + 1) % 7 == 0;
-                        const IsToday = isToday(date);
+                        const IsToday = date.toDateString() === todayKey;
                         const key = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
                         const dayHolidays = holidayMap.get(key) ?? [];
 
-                        const events = getEventsOfTheDay(this.calendarEvents, date);
+                        const events = eventsByDay[i];
 
                         return (
                             <div
@@ -100,7 +103,7 @@ export class EUIMonthView {
                                 title={dayHolidays.map(h => h.name).join(' • ')}
                                 {...this.navigation.attributes(i, 7, () => this.dayClick?.emit(date), [navigationDate(this.hostEl, date), dayHolidays.map(h => h.name).join('; '), events.map(event => `${event.title}, ${formatHour12(event.startDate)} - ${formatHour12(event.dueDate)}`).join("; ")].filter(Boolean).join(', '), this.interactive)}
                                 aria-pressed={this.interactive ? String(!!isSelected) : undefined}
-                                aria-current={date.toDateString() === new Date().toDateString() ? 'date' : undefined}
+                                aria-current={IsToday ? 'date' : undefined}
                                 onClick={() => { if (this.interactive) this.dayClick?.emit(date); }}
                             >
                                 <span><span class="date-badge">{date.getDate()}</span></span>

@@ -2,7 +2,7 @@ import { performance } from 'node:perf_hooks';
 import { platform, arch, cpus } from 'node:os';
 import { readFileSync } from 'node:fs';
 import { searchOptions } from '../packages/core/utils/helpers/selectionData';
-import { getEventsOfTheDay } from '../packages/core/utils/helpers/date/eventsOfTheDay';
+import { getEventsByDay } from '../packages/core/utils/helpers/date/eventsOfTheDay';
 import { mergeEventsIntoPacks } from '../packages/core/utils/helpers/date/mergeEvents';
 import { getCalendarDays } from '../packages/core/utils/helpers/date/calendar.utils';
 import { benchmarkOptions, summarizeSamples } from './performance/metrics.mjs';
@@ -22,7 +22,7 @@ function measure(name:string,size:number,operation:()=>number,expected:number) {
 for(const size of datasetSizes) {
   const options=makeOptions(size), events=makeEvents(size), days=getCalendarDays(2024,1);
   measure('selection-filter',size,()=>searchOptions(options,'label','target').length,Math.ceil(size/10));
-  measure('calendar-month-membership',size,()=>days.reduce((n,day)=>n+getEventsOfTheDay(events,day).length,0),size);
+  measure('calendar-month-membership',size,()=>getEventsByDay(events,days).reduce((n,day)=>n+day.length,0),size);
   measure('calendar-overlap-pack',size,()=>mergeEventsIntoPacks(events).reduce((n,pack)=>n+pack.calendarEvents.length,0),size);
 }
 console.log(JSON.stringify({schema:1,sourceVersion:JSON.parse(readFileSync('package.json','utf8')).version,

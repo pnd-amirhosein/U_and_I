@@ -54,8 +54,12 @@ export class EUIMonthCard {
         const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
         const days = getCalendarDays(this.year, this.month);
 
-        const selectedIndex = days.findIndex(date => date.toDateString() === this.selectedDay?.toDateString());
-        this.navigation.start(`${this.year}:${this.month}::${this.selectedDay?.toDateString()}`, selectedIndex < 0 ? Math.max(0, days.findIndex(date => date.getMonth() === this.month)) : selectedIndex, days.length);
+        const selectedKey = this.selectedDay?.toDateString();
+        const firstOfMonth = civilDate(this.year, this.month, 1);
+        const lastOfMonth = civilDate(this.year, this.month + 1, 0);
+        const todayKey = new Date().toDateString();
+        const selectedIndex = days.findIndex(date => date.toDateString() === selectedKey);
+        this.navigation.start(`${this.year}:${this.month}::${selectedKey}`, selectedIndex < 0 ? Math.max(0, days.findIndex(date => date.getMonth() === this.month)) : selectedIndex, days.length);
 
         const attrs = getNativeAttributes(this.hostEl.attributes, [
             'year',
@@ -94,11 +98,11 @@ export class EUIMonthCard {
                 <div class="days-grid" role="group" aria-label={navigationName(this.hostEl, 'Dates', 'تاریخ‌ها')}>
                     {days.map((date, i) => {
                         const isCurrentMonth = date.getMonth() === this.month;
-                        const isPrevMonth = date < civilDate(this.year, this.month, 1);
-                        const isNextMonth = date > civilDate(this.year, this.month + 1, 0);
+                        const isPrevMonth = date < firstOfMonth;
+                        const isNextMonth = date > lastOfMonth;
                         const isSelected =
                             this.selectedDay &&
-                            date.toDateString() === this.selectedDay.toDateString();
+                            date.toDateString() === selectedKey;
                         const isWeekend = (i + 1) % 7 === 0;
                         const key = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
                         const dayHolidays = holidayMap.get(key) ?? [];
@@ -117,7 +121,7 @@ export class EUIMonthCard {
                                 title={dayHolidays.map(h => h.name).join(' • ')}
                                 {...this.navigation.attributes(i, 7, () => this.onClickEvent(date), [navigationDate(this.hostEl, date), dayHolidays.map(h => h.name).join('; ')].filter(Boolean).join(', '), this.interactive)}
                                 aria-pressed={this.interactive ? String(!!isSelected) : undefined}
-                                aria-current={date.toDateString() === new Date().toDateString() ? 'date' : undefined}
+                                aria-current={date.toDateString() === todayKey ? 'date' : undefined}
                                 onClick={() => { if (this.interactive) this.onClickEvent(date); }}
                             >
                                 {date.getDate()}

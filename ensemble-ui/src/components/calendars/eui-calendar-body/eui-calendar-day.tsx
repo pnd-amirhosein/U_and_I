@@ -5,7 +5,7 @@ import { Component, EventEmitter, Prop, h, Event, Element, State, Watch } from '
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { formatHour12, civilDate, validDate } from 'packages/core/utils/helpers/date/calendar.utils';
 import { mergeEventsIntoPacks } from 'packages/core/utils/helpers/date/mergeEvents';
-import { eventDayGeometry, getEventsOfTheDay } from 'packages/core/utils/helpers/date/eventsOfTheDay';
+import { eventGeometryForDay, getEventsOfTheDay } from 'packages/core/utils/helpers/date/eventsOfTheDay';
 import { HolidayService } from 'packages/core/utils/helpers/date/holiday.service';
 import { CalendarEventType, Holiday, HolidayEventType } from 'packages/core/utils/helpers/types';
 import { dayTimeHours } from 'packages/core/utils/helpers/date/holiday.data';
@@ -131,6 +131,7 @@ export class EUIDayView {
                         (() => {
                             const todayEvents = getEventsOfTheDay(this.calendarEvents, date)
                             const events = mergeEventsIntoPacks(todayEvents);
+                            const geometry = eventGeometryForDay(date, this.pxPerHour);
                             const key = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
                             const dayHolidays = holidayMap.get(key) ?? [];
 
@@ -147,7 +148,7 @@ export class EUIDayView {
                                     <div class="day-box">
                                         <span class="event-box">
                                             {events && events.map(pack => {
-                                                const { top, height } = eventDayGeometry(pack.startDate, pack.dueDate, date, this.pxPerHour);
+                                                const { top, height } = geometry(pack.startDate, pack.dueDate);
 
                                                 return (
                                                     <span

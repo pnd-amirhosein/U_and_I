@@ -5,10 +5,9 @@ import { Component, EventEmitter, Prop, h, Event, Element, State } from '@stenci
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { formatHour12, getCalendarDays, removeExtraWeek, civilDate, validDate } from 'packages/core/utils/helpers/date/calendar.utils';
 import { mergeEventsIntoPacks } from 'packages/core/utils/helpers/date/mergeEvents';
-import { eventDayGeometry, getEventsOfTheDay } from 'packages/core/utils/helpers/date/eventsOfTheDay';
+import { eventGeometryForDay, getEventsByDay } from 'packages/core/utils/helpers/date/eventsOfTheDay';
 import { HolidayService } from 'packages/core/utils/helpers/date/holiday.service';
 import { CalendarEventType, Holiday, HolidayEventType } from 'packages/core/utils/helpers/types';
-import { isToday } from 'packages/core/utils/helpers/date/isToday';
 import { dayTimeHours } from 'packages/core/utils/helpers/date/holiday.data';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { classNames } from 'packages/core/utils/helpers/classNames';
@@ -68,6 +67,10 @@ export class EUIWeekView {
         const week = Number.isInteger(this.week) && this.week >= 0 ? Math.min(this.week, Math.max(0, trimmedDays.length / 7 - 1)) : 0;
         const selectedWeek = trimmedDays.slice(week * 7, (week + 1) * 7);
 
+        const eventsByDay = getEventsByDay(this.calendarEvents, selectedWeek);
+        const firstOfMonth = civilDate(this.year, this.month, 1);
+        const lastOfMonth = civilDate(this.year, this.month + 1, 0);
+        const todayKey = new Date().toDateString();
         const selectedKey = validDate(this.selectedDate)?.toDateString();
         const selectedIndex = selectedWeek.findIndex(date => date.toDateString() === selectedKey);
         this.navigation.start(`${this.year}:${this.month}:${this.week}:${selectedKey}`, selectedIndex < 0 ? Math.max(0, selectedWeek.findIndex(date => date.getMonth() === this.month)) : selectedIndex, selectedWeek.length);
@@ -109,17 +112,18 @@ export class EUIWeekView {
                     </span>
                     {selectedWeek.map((date, i) => {
                         const isCurrentMonth = date.getMonth() === this.month;
-                        const isPrevMonth = date < civilDate(this.year, this.month, 1);
-                        const isNextMonth = date > civilDate(this.year, this.month + 1, 0);
+                        const isPrevMonth = date < firstOfMonth;
+                        const isNextMonth = date > lastOfMonth;
                         const isSelected =
                             date.toDateString() === selectedKey;
                         const isWeekend = (i + 1) % 7 == 0;
-                        const IsToday = isToday(date);
+                        const IsToday = date.toDateString() === todayKey;
                         const key = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
                         const dayHolidays = holidayMap.get(key) ?? [];
 
-                        const todayEvents = getEventsOfTheDay(this.calendarEvents, date)
+                        const todayEvents = eventsByDay[i]
                         const events = mergeEventsIntoPacks(todayEvents);
+                        const geometry = eventGeometryForDay(date, this.pxPerHour);
 
                         return (
                             <div
@@ -136,7 +140,7 @@ export class EUIWeekView {
                                 title={dayHolidays.map(h => h.name).join(' • ')}
                                 {...this.navigation.attributes(i, 7, () => this.dayClick?.emit(date), [navigationDate(this.hostEl, date), dayHolidays.map(h => h.name).join('; '), todayEvents.map(event => `${event.title}, ${formatHour12(event.startDate)} - ${formatHour12(event.dueDate)}`).join("; ")].filter(Boolean).join(', '), this.interactive)}
                                 aria-pressed={this.interactive ? String(!!isSelected) : undefined}
-                                aria-current={date.toDateString() === new Date().toDateString() ? 'date' : undefined}
+                                aria-current={IsToday ? 'date' : undefined}
                                 onClick={() => { if (this.interactive) this.dayClick?.emit(date); }}
                             >
                                 <div class="week-days">
@@ -146,7 +150,7 @@ export class EUIWeekView {
                                 <div class="day-box">
                                     <span class="event-box">
                                         {events && events.map(pack => {
-                                            const { top, height } = eventDayGeometry(pack.startDate, pack.dueDate, date, this.pxPerHour);
+                                            const { top, height } = geometry(pack.startDate, pack.dueDate);
 
                                             return (
                                                 <span

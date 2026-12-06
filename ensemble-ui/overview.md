@@ -233,3 +233,5 @@ See [Calendar hardening](docs/CALENDAR-HARDENING.md). Gregorian civil dates, Per
 EUI-8.03: [Rendering and reactive updates](docs/RENDERING-PERFORMANCE.md). Bounded pure-helper caches and no-op reactive/DOM write avoidance; live consumer data and existing visual contracts are retained.
 
 EUI-8.04: [Large lists and trees](docs/LIST-PERFORMANCE.md). Operation-scoped selection and hierarchy optimizations; all rows remain accessible.
+
+EUI-8.05: [Calendar performance](docs/CALENDAR-PERFORMANCE.md). Render-scoped event membership and timed geometry reuse without persistent event caches.

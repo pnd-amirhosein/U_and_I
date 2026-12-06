@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.72
+
+### EUI-8.05 · Calendar performance
+
+- Project event membership once per visible grid using local civil-day bounds, preserving source ordering, duplicate records, point events and exclusive midnight endings. Reuse timed geometry bounds and month render constants. See `docs/CALENDAR-PERFORMANCE.md`.
+
 ## 0.0.71
 
 ### EUI-8.04 · Large lists and trees
