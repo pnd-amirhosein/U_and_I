@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.82
+
+### EUI-9.03 · Angular wrapper improvements
+
+- Separate registration ownership in the two Angular showcases: the wrapper showcase no longer starts the lazy loader. Preserve all generated wrappers and core runtime.
+- Add actual native-import binding checks to the generated Angular audit, stage-specific compiled-output diagnostics and a focused Angular consumer contract test command using the existing package snapshot and Karma infrastructure. Six tooling regression groups. See `docs/ANGULAR-WRAPPERS.md`.
+
 ## 0.0.81
 
 ### EUI-9.02 · Native Web Component contracts

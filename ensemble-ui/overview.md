@@ -245,3 +245,7 @@ See [Framework integration audit](docs/FRAMEWORK-INTEGRATION-AUDIT.md) for the E
 ## Native Web Component contracts
 
 See [native integration](docs/NATIVE-INTEGRATION.md) for EUI-9.02 registration ownership, property assignment and native-form integration. After a fresh complete build, run `npm run test:browser:native` to verify both compiled output modes independently.
+
+## Angular wrapper contracts
+
+EUI-9.03 separates wrapper and native-loader showcase registration. See [Angular wrappers](docs/ANGULAR-WRAPPERS.md) for the full-build recovery workflow and `npm run test:angular:wrappers` after explicit snapshot synchronization.

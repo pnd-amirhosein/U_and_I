@@ -57,3 +57,7 @@ No generated directives/components are written into the consumer project, and th
 ### Local wrapper showcase (v0.0.55)
 
 The Angular wrapper showcase consumes a regular package snapshot selected by npm’s offline publish file inventory rather than a live directory link. Synchronization does not run npm install; it reuses installed runtime packages individually and shares the consumer Angular/RxJS peers. Both projects need their dependencies installed first. Use `npm run dev:angular` or build and then run `npm run sync:angular` from `ensemble-ui` before starting the showcase. The synchronization verifies that Angular and RxJS resolve to the same physical packages from the application and both APF entrypoints. This is a local consumer workflow, not a change to the published Angular entrypoints.
+
+### Registration ownership (v0.0.82)
+
+Standalone generated wrappers register their own native elements; do not additionally initialize the lazy loader in a wrapper-only application. The native Angular showcase retains its loader. The focused consumer test and output-stage diagnostics are documented in [Angular wrappers](docs/ANGULAR-WRAPPERS.md).

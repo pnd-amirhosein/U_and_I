@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { inventory, countContracts } from './api-contracts.mjs';
 import { collectPackageFiles } from './package-exports.mjs';
+import { inspectFrameworkOutputs } from './framework-outputs.mjs';
 const ts = createRequire(import.meta.url)('typescript');
 const sorted = items => [...new Set(items)].sort();
 const parse = (name, text) => {
@@ -72,6 +73,28 @@ export function inspectAngular(text) {
       proxyInputs:sorted(strings(property(proxy,'inputs'))), methods:sorted(strings(property(proxy,'methods'))), registration:property(proxy,'defineCustomElementFn')?.getText()??null });
   }
   return out;
+}
+// A registration name alone does not establish that the generated wrapper
+// imports the correct native component. Compare the actual named import.
+export function inspectAngularRegistrationBindings(text) {
+  const imports = new Map();
+  for (const statement of parse('angular.ts', text).statements) {
+    if (!ts.isImportDeclaration(statement) || statement.importClause?.isTypeOnly) continue;
+    const bindings = statement.importClause?.namedBindings;
+    if (!bindings || !ts.isNamedImports(bindings)) continue;
+    for (const specifier of bindings.elements) {
+      if (specifier.isTypeOnly) continue;
+      imports.set(specifier.name.text, { imported: (specifier.propertyName ?? specifier.name).text, path: literal(statement.moduleSpecifier) });
+    }
+  }
+  const wrappers = inspectAngular(text);
+  const issues = [];
+  for (const [tag, wrapper] of Object.entries(wrappers)) {
+    const expected = { imported: 'defineCustomElement', path: `ensemble-ui/components/${tag}.js` };
+    const actual = imports.get(wrapper.registration) ?? null;
+    if (actual?.imported !== expected.imported || actual?.path !== expected.path) issues.push({ tag, registration: wrapper.registration, expected, actual });
+  }
+  return { count: Object.keys(wrappers).length, issues };
 }
 // Compare the Components namespace shared by all wrappers, not JSX event aliases.
 export function inspectDeclarations(text) {
@@ -152,5 +175,6 @@ export async function auditFrameworks(root) {
   const formTags=sorted([...forms.match(/export const formTags = \[([\s\S]*?)\] as const;/)?.[1]?.matchAll(/'(eui-[\w-]+)'/g)??[]].map(m=>m[1]));
   return {schema:1,sourceVersion:pkg.version,freshnessVerified:false,method:'Static source and generated-wrapper inventory; existing compiled target presence only. No framework imports, typechecking, consumer builds, or browser execution.',core:countContracts(api),
     peers:pkg.peerDependencies,locked:locked(readJson(join(root,'package-lock.json')),runtimeNames),exports:pkg.exports,exportTargets,
+    buildOutputs:inspectFrameworkOutputs(root,pkg), angularRegistration:available('angular-build/src/generated/components.ts')?inspectAngularRegistrationBindings(read('angular-build/src/generated/components.ts')):null,
     unavailable,comparisons,declarations,wrappers,forms:{angularTags:formTags,reactEntry:pkg.exports['./react/forms']??null,vueEntry:pkg.exports['./vue/forms']??null},consumers};
 }

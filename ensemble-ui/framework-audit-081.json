@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceVersion": "0.0.81",
+  "sourceVersion": "0.0.82",
   "freshnessVerified": false,
   "method": "Static source and generated-wrapper inventory; existing compiled target presence only. No framework imports, typechecking, consumer builds, or browser execution.",
   "core": {
@@ -110,6 +110,98 @@
       "./angular/forms (import): missing ./dist-angular/fesm2022/angular-forms.mjs",
       "./angular/forms (default): missing ./dist-angular/fesm2022/angular-forms.mjs"
     ]
+  },
+  "buildOutputs": {
+    "complete": false,
+    "groups": {
+      "core": {
+        "passed": true,
+        "expectedFiles": 10,
+        "presentFiles": 10,
+        "missing": []
+      },
+      "react": {
+        "passed": true,
+        "expectedFiles": 2,
+        "presentFiles": 2,
+        "missing": []
+      },
+      "vue": {
+        "passed": false,
+        "expectedFiles": 2,
+        "presentFiles": 0,
+        "missing": [
+          {
+            "entry": "./vue",
+            "condition": "types",
+            "target": "./dist-vue/components.d.ts",
+            "reason": "missing file"
+          },
+          {
+            "entry": "./vue",
+            "condition": "import",
+            "target": "./dist-vue/components.js",
+            "reason": "missing file"
+          }
+        ]
+      },
+      "angular": {
+        "passed": false,
+        "expectedFiles": 4,
+        "presentFiles": 0,
+        "missing": [
+          {
+            "entry": "./angular",
+            "condition": "types",
+            "target": "./dist-angular/index.d.ts",
+            "reason": "missing file"
+          },
+          {
+            "entry": "./angular",
+            "condition": "import",
+            "target": "./dist-angular/fesm2022/angular.mjs",
+            "reason": "missing file"
+          },
+          {
+            "entry": "./angular",
+            "condition": "default",
+            "target": "./dist-angular/fesm2022/angular.mjs",
+            "reason": "missing file"
+          },
+          {
+            "entry": "./angular/forms",
+            "condition": "types",
+            "target": "./dist-angular/forms/index.d.ts",
+            "reason": "missing file"
+          },
+          {
+            "entry": "./angular/forms",
+            "condition": "import",
+            "target": "./dist-angular/fesm2022/angular-forms.mjs",
+            "reason": "missing file"
+          },
+          {
+            "entry": "./angular/forms",
+            "condition": "default",
+            "target": "./dist-angular/fesm2022/angular-forms.mjs",
+            "reason": "missing file"
+          }
+        ]
+      }
+    },
+    "missingStages": [
+      "vue",
+      "angular"
+    ],
+    "recoveryCommands": [
+      "npm run build:vue",
+      "npm run build:angular"
+    ],
+    "note": "Explicit entrypoint presence only, not freshness or successful compilation. exportTargets also checks wildcard and legacy fields. Invalid export configuration requires review. For release validation run npm run build followed by npm run pack:check. Core builds remove all prior framework output directories."
+  },
+  "angularRegistration": {
+    "count": 39,
+    "issues": []
   },
   "unavailable": [],
   "comparisons": [
@@ -2702,7 +2794,7 @@
     },
     "ensemble-angular": {
       "available": true,
-      "sourceFiles": 48,
+      "sourceFiles": 49,
       "declaredDependencies": {
         "@angular/common": "^20.3.0",
         "@angular/compiler": "^20.3.0",
@@ -2731,7 +2823,8 @@
       "packageReferences": [
         "ensemble-ui/angular",
         "ensemble-ui/angular/forms",
-        "ensemble-ui/loader",
+        "ensemble-ui/components/eui-button.js",
+        "ensemble-ui/components/eui-input.js",
         "ensemble-ui/theme"
       ],
       "installedPackage": true,
