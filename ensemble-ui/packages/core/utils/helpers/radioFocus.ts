@@ -14,7 +14,11 @@ export function syncRadioTabStops(group: HTMLElement) {
     const entries = ownedRadioInputs(group);
     const enabled = entries.filter(({ radio, input }) => !radio.disabled && !nativeFlag(radio.nativeAttrs, 'disabled') && !input.disabled && !input.matches?.(':disabled'));
     const target = enabled.find(({ radio }) => radio.checked) ?? enabled[0];
-    for (const entry of entries) entry.input.tabIndex = entry === target ? 0 : -1;
+    for (const entry of entries) {
+        const next = entry === target ? 0 : -1;
+        // Set the explicit attribute on first use, then avoid identical writes.
+        if (entry.input.tabIndex !== next || entry.input.getAttribute?.('tabindex') === null) entry.input.tabIndex = next;
+    }
 }
 
 export function radioGroupKey(group: HTMLElement, event: KeyboardEvent) {

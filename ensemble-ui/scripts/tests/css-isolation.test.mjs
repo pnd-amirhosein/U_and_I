@@ -74,13 +74,13 @@ function domFixture(t) {
         getAttribute(name) { return this.attrs.get(name) ?? null; }
         removeAttribute(name) { this.attrs.delete(name); }
         classList = { remove: (...names) => { this.className = this.className.split(/\s+/).filter(name => !names.includes(name)).join(' '); }, add: (...names) => { this.className = [...new Set([...this.className.split(/\s+/).filter(Boolean), ...names])].join(' '); } };
-        appendChild(child) { this.children.push(child); child.parentNode = this; return child; }
+        appendChild(child) { if(child.tag==='#fragment'){for(const item of child.children.splice(0))this.appendChild(item);return child;} this.children.push(child); child.parentNode = this; return child; }
         querySelector() { return new Element('div'); }
         remove() { this.isConnected = false; }
     }
     const body = new Element('body');
     body.appendChild = child => { appended.push(child); child.parentNode = body; return child; };
-    globalThis.document = { body, documentElement: {lang:'en'}, createElement: tag => new Element(tag) };
+    globalThis.document = { body, documentElement: {lang:'en'}, createElement: tag => new Element(tag), createDocumentFragment: () => new Element('#fragment') };
     t.after(() => { if (prior === undefined) delete globalThis.document; else globalThis.document = prior; });
     return { appended, element: tag => new Element(tag) };
 }

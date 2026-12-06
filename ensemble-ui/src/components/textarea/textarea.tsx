@@ -180,7 +180,13 @@ export class EUITextarea {
 
   @Watch('validation')
   protected updateValidation() {
-    this.validationResult = evaluateTextValidation(this.textValue, this.validation);
+    const next = evaluateTextValidation(this.textValue, this.validation);
+    const current = this.validationResult;
+    // Keep running the validator, including consumer callbacks, but don't
+    // schedule a reactive update for an identical result.
+    if (next.valid !== current.valid || (!next.valid && !current.valid && next.message !== current.message)) {
+      this.validationResult = next;
+    }
     this.syncNativeValidity();
   }
 

@@ -57,6 +57,7 @@ export function stepNumericValue(
 export function formatSelectionLabel(item: unknown, values: readonly unknown[] = []): string {
     if (item === null || typeof item !== 'object') return String(item);
 
+    if (values.length === 1 && values[0] != null) return String(values[0]);
     const resolved = values.filter(value => value != null).slice(0, 3);
     if (resolved.length) return resolved.map(String).join(' | ');
 

@@ -251,6 +251,7 @@ export class EUIAutoComplete {
 
     // Refresh items
     this.dropdownEl.innerHTML = '';
+    const fragment = document.createDocumentFragment();
       const options: HTMLLIElement[] = [];
     const selectedIndex = this.suggestions.findIndex(item => this.selectedItem !== null && Object.is(this.selectedItem, item));
     this.suggestions.forEach((item, index) => {
@@ -258,9 +259,11 @@ export class EUIAutoComplete {
       li.textContent = this.getSafeDisplay(item);
       li.setAttribute('aria-selected', String(index === selectedIndex));
       li.onclick = () => { if (this.dropdownEl?.contains(li)) this.selectItem(item); };
-      this.dropdownEl!.appendChild(li);
+      fragment.appendChild(li);
       options.push(li);
     });
+
+    this.dropdownEl.appendChild(fragment);
 
     if (this.suggestions.length === 0) {
       this.cleanupDropdown();

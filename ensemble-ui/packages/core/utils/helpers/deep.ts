@@ -6,6 +6,11 @@ export function readField(value: unknown, key: string): unknown {
 export function deepGet(obj: unknown, path: string): unknown[] {
   if (!obj || !path) return [];
 
+  // Direct scalar paths avoid recursive traversal and path splitting.
+  // Array-valued fields still use the original recursive lookup semantics.
+  const direct = !path.includes('.');
+  const first = direct ? readField(obj, path) : undefined;
+  if (direct && !Array.isArray(first)) return first === undefined ? [] : [first];
   const parts = path.split('.');
   const results: unknown[] = [];
 
@@ -13,7 +18,7 @@ export function deepGet(obj: unknown, path: string): unknown[] {
     if (current == null) return;
 
     const key = parts[i];
-    const next = readField(current, key);
+    const next = direct && i === 0 ? first : readField(current, key);
 
     if (Array.isArray(next)) {
       next.forEach(item => recurse(item, i + 1));
@@ -31,6 +36,8 @@ export function deepGet(obj: unknown, path: string): unknown[] {
 /** Structural comparison for arrays and plain records, with cycle protection.
  * Other objects retain identity semantics (except Dates, compared by time). */
 export function deepEqual(a: unknown, b: unknown): boolean {
+  if (a === b || Object.is(a, b)) return true;
+  if (a == null || b == null || typeof a !== 'object' || typeof b !== 'object') return false;
   const left = new WeakMap<object, object>();
   const right = new WeakMap<object, object>();
   const plain = (value: object) => {

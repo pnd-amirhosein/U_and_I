@@ -1,3 +1,8 @@
+// Bounded cache of parsed declarations; never expose the stored object to callers.
+const styleCache = new Map<string, Record<string, string>>();
+const MAX_STYLE_ENTRIES = 64;
+const MAX_STYLE_LENGTH = 2048;
+
 /** Convert a CSS property name to a Stencil style-object key. */
 function toStyleKey(name: string): string {
     // CSS custom properties are case-sensitive and must use setProperty().
@@ -16,6 +21,10 @@ function toStyleKey(name: string): string {
  */
 export function parseStyleString(styleStr?: string): Record<string, string> | undefined {
     if (typeof styleStr !== 'string' || !styleStr) return undefined;
+
+    const cacheable = styleStr.length <= MAX_STYLE_LENGTH;
+    const cached = cacheable ? styleCache.get(styleStr) : undefined;
+    if (cached) return { ...cached };
 
     const declarations = new Map<string, string>();
     const closingBrackets: string[] = [];
@@ -85,5 +94,11 @@ export function parseStyleString(styleStr?: string): Record<string, string> | un
 
     if (!quote && closingBrackets.length === 0) commit();
 
-    return Object.fromEntries(declarations);
+    const result = Object.fromEntries(declarations);
+    if (cacheable) {
+        if (styleCache.size >= MAX_STYLE_ENTRIES) styleCache.delete(styleCache.keys().next().value!);
+        styleCache.set(styleStr, result);
+        return { ...result };
+    }
+    return result;
 }

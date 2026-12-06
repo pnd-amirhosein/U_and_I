@@ -29,8 +29,12 @@ export class SelectionNavigation {
     private sync(): void {
         const attrs = this.attributes();
         if (this.field) for (const [name, value] of Object.entries(attrs)) {
-            if (value === undefined) this.field.removeAttribute(name);
-            else this.field.setAttribute(name, value);
+            // Read actual DOM state, not just the last published snapshot:
+            // Stencil or the consumer may have changed the field since then.
+            const current = this.field.getAttribute(name);
+            if (value === undefined) {
+                if (current !== null) this.field.removeAttribute(name);
+            } else if (current !== value) this.field.setAttribute(name, value);
         }
         if (!this.published || Object.entries(attrs).some(([name, value]) => this.published?.[name] !== value)) {
             this.published = attrs;

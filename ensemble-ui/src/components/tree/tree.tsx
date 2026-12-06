@@ -58,24 +58,35 @@ export class EUITree {
     // are excluded: the same record may legitimately occur in two branches.
     private rows(nodes: unknown, prefix = '', ancestors = new Set<TreeData>(), depth = 0): TreeRow[] {
         if (!Array.isArray(nodes) || depth >= 128) return [];
-        return nodes.flatMap((node: TreeData, i): TreeRow[] => {
-            if (!node || typeof node !== 'object' || Array.isArray(node) || ancestors.has(node)) return [];
+        const result: TreeRow[] = [];
+        nodes.forEach((node: TreeData, i) => {
+            if (!node || typeof node !== 'object' || Array.isArray(node) || ancestors.has(node)) return;
             const path = `${prefix}${i}`;
-            const branch = new Set(ancestors).add(node);
-            return [{ node, path, children: this.rows(node.Children, `${path}.`, branch, depth + 1) }];
+            ancestors.add(node);
+            try { result.push({ node, path, children: this.rows(node.Children, `${path}.`, ancestors, depth + 1) }); }
+            finally { ancestors.delete(node); }
         });
+        return result;
     }
 
     private visibleRows(rows = this.rows(this.data)): TreeRow[] {
-        return rows.flatMap(row => [row, ...(!this.collapse || this.isExpanded(row.node) ? this.visibleRows(row.children) : [])]);
+        const visible: TreeRow[] = [];
+        const visit = (branch: TreeRow[]) => {
+            for (const row of branch) {
+                visible.push(row);
+                if (!this.collapse || this.isExpanded(row.node)) visit(row.children);
+            }
+        };
+        visit(rows);
+        return visible;
     }
 
-    private currentRow(path: string, node: TreeData): TreeRow | undefined {
-        return this.visibleRows().find(row => row.path === path && row.node === node);
+    private currentRow(path: string, node: TreeData, visible = this.visibleRows()): TreeRow | undefined {
+        return visible.find(row => row.path === path && row.node === node);
     }
 
-    private focusPath(path: string, move = true) {
-        const row = this.visibleRows().find(row => row.path === path);
+    private focusPath(path: string, move = true, visible = this.visibleRows()) {
+        const row = visible.find(row => row.path === path);
         if (!row) return;
         this.activePath = path;
         this.activeNode = row.node;
@@ -83,17 +94,19 @@ export class EUITree {
             .filter(item => item.closest('eui-tree') === this.hostEl);
         for (const item of items) {
             const active = item.getAttribute('data-eui-tree-path') === path;
-            item.tabIndex = active ? 0 : -1;
+            const tabIndex = active ? 0 : -1;
+            if (item.tabIndex !== tabIndex) item.tabIndex = tabIndex;
             if (active && move) item.focus();
         }
     }
 
     private treeKey(event: KeyboardEvent, node: TreeData, path: string, expanded: boolean) {
         if (event.target !== event.currentTarget || !plainKey(event)) return;
-        const row = this.currentRow(path, node);
+        const visible = this.visibleRows();
+        const row = this.currentRow(path, node, visible);
         if (!row) return;
         expanded = !this.collapse || this.isExpanded(node);
-        const paths = this.visibleRows().map(row => row.path);
+        const paths = visible.map(row => row.path);
         const index = paths.indexOf(path);
         const rtl = this.hostEl.ownerDocument?.defaultView?.getComputedStyle(event.currentTarget as HTMLElement).direction === 'rtl';
         const forward = rtl ? 'ArrowLeft' : 'ArrowRight';
@@ -115,7 +128,7 @@ export class EUITree {
             else if (path.includes('.')) next = path.slice(0, path.lastIndexOf('.'));
         } else return;
         event.preventDefault(); event.stopPropagation();
-        if (next && paths.includes(next)) this.focusPath(next);
+        if (next && paths.includes(next)) this.focusPath(next, true, visible);
     }
 
     private renderNode(row: TreeRow, visible = true) {
@@ -132,7 +145,7 @@ export class EUITree {
             <li key={path} role="treeitem" aria-label={title} aria-selected={!hasChildren ? String(selected) : undefined}
                 aria-expanded={hasChildren ? String(expanded) : undefined}
                 data-eui-tree-path={path} tabindex={visible && path === this.activePath ? 0 : -1}
-                onFocus={(event) => { if (event.target === event.currentTarget && this.currentRow(path, node)) this.focusPath(path, false); }}
+                onFocus={(event) => { if (event.target === event.currentTarget) { const visible = this.visibleRows(); if (this.currentRow(path, node, visible)) this.focusPath(path, false, visible); } }}
                 onKeyDown={(event) => this.treeKey(event, node, path, expanded)}>
                 <div
                     class={{
@@ -141,7 +154,7 @@ export class EUITree {
                         "has-children": hasChildren,
                         "selected": selected
                     }}
-                    onClick={() => { const current = this.currentRow(path, node); if (current) { this.focusPath(path); this.toggle(node, current.children.length > 0); } }}>
+                    onClick={() => { const visible = this.visibleRows(); const current = this.currentRow(path, node, visible); if (current) { this.focusPath(path, true, visible); this.toggle(node, current.children.length > 0); } }}>
 
                     <span class="title">{title}</span>
                     {this.collapse && hasChildren &&

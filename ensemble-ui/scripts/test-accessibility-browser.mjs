@@ -390,6 +390,32 @@ try {
       await page.waitForFunction(()=>document.querySelector('#lazy-micro').textContent.includes('Icon not found'));
       await page.$eval('#lazy-micro',el=>{el.name='check';});
       await page.waitForFunction(()=>!!document.querySelector('#lazy-micro svg'));
+      // EUI-8.04: all large-popup rows remain reachable and accepted values keep their domain semantics.
+      for(const tag of ['eui-dropdown','eui-auto-complete','eui-chips']) {
+        await page.evaluate(async tag=>{
+          const main=document.querySelector('main');main.replaceChildren();
+          const el=document.createElement(tag);el.id='large-choice';el.testChanges=[];
+          const values=Array.from({length:1000},(_,i)=>i);
+          if(tag==='eui-auto-complete')el.fetchSuggestions=async()=>values;
+          else el.data=values;
+          if(tag==='eui-chips')el.defaultValue=[0,100,999];
+          el.addEventListener('valueChange',event=>el.testChanges.push(event.detail));
+          main.append(el);await el.componentOnReady();await el.setFocus();await el.open();
+        },tag);
+        await page.waitForFunction(()=>{
+          const field=document.querySelector('#large-choice input'),popup=document.getElementById(field?.getAttribute('aria-controls'));
+          return popup?.querySelectorAll('[role=option]').length===1000&&getComputedStyle(popup).visibility==='visible';
+        });
+        await page.keyboard.press('ArrowUp');
+        assert.deepEqual(await page.$eval('#large-choice input',field=>{
+          const popup=document.getElementById(field.getAttribute('aria-controls'));
+          const rows=popup.querySelectorAll('[role=option]');
+          return [rows.length,field.getAttribute('aria-activedescendant')===rows[999].id,rows[999].textContent,rows[999].getAttribute('aria-selected')];
+        }),[1000,true,'999',tag==='eui-chips'?'true':'false'],`${tag}: last option reachable and correctly selected`);
+        await page.keyboard.press('Enter');await settle(page);
+        assert.deepEqual(await page.$eval('#large-choice',el=>el.testChanges),tag==='eui-chips'?[[0,100]]:[999],`${tag}: commit last option`);
+        await page.$eval('#large-choice',el=>el.close());
+      }
       assert.deepEqual(errors,[],'no uncaught component errors');
       console.log(`PASS compiled native forms, keyboard and feedback: ${dir} / ${scheme}`);
     } finally {await page.close();}

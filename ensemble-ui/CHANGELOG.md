@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.0.71
+
+### EUI-8.04 · Large lists and trees
+
+- Reduce repeated selection-field traversal, primitive membership comparisons and Tree projection allocations; batch detached popup rows without changing visible artwork or option semantics. See `docs/LIST-PERFORMANCE.md`.
+
+## 0.0.70
+
+### EUI-8.03 · Rendering and reactive updates
+
+- Avoid repeated style parsing, attribute exclusion normalization and icon paint transformation with bounded caches; keep style/attribute outputs independent and live.
+- Preserve validation state identity when equivalent, skip unchanged combobox ARIA and radio tab-stop writes, and retain actual DOM repair and custom validator execution.
+- Record v0.0.69 local compiled evidence and add repeatable rendering-helper benchmarks and seven regression groups. See `docs/RENDERING-PERFORMANCE.md`.
+
 ## 0.0.69
 
 ### EUI-8.02 · Icon registry optimization

@@ -18,7 +18,7 @@ function fixture(t, folder, name) {
         setAttribute(n,v) { this.attrs.set(n,String(v)); }
         getAttribute(n) { return this.attrs.get(n) ?? null; }
         removeAttribute(n) { this.attrs.delete(n); }
-        appendChild(e) { this.children.push(e); e.parentElement = this; return e; }
+        appendChild(e) { if(e.tag==='#fragment'){this.fragmentAppends=(this.fragmentAppends??0)+1;for(const child of e.children.splice(0))this.appendChild(child);return e;} this.children.push(e); e.parentElement = this; return e; }
         set innerHTML(v) { assert.equal(v,''); this.children = []; }
         remove() { this.isConnected=false; if (this.parentElement) this.parentElement.children=this.parentElement.children.filter(e=>e!==this); }
         contains(e) { return e===this || this.children.some(c=>c.contains(e)); }
@@ -28,7 +28,7 @@ function fixture(t, folder, name) {
         getBoundingClientRect() { const top=this.tag==='li'?this.parentElement.children.indexOf(this)*20-this.parentElement.scrollTop:0; return { top,bottom:top+(this.tag==='li'?20:40) }; }
         querySelectorAll() { return this.children.filter(c=>!c.hidden).flatMap(c=>c.tag==='eui-icon'&&c.getAttribute('role')==='button'?[c]:c.querySelectorAll()); }
     }
-    document.body = new Element('body'); document.createElement = tag => new Element(tag); globalThis.document=document;
+    document.body = new Element('body'); document.createElement = tag => new Element(tag); document.createDocumentFragment = () => new Element('#fragment'); globalThis.document=document;
     t.after(()=>{ if(previous===undefined) delete globalThis.document; else globalThis.document=previous; });
     const c=component(folder,name), field=new Element('input'), input=new Element('eui-input'), counter=new Element('span');
     c.hostEl.querySelector = selector => selector==='eui-input input'?field:selector==='eui-input'?input:null;
@@ -45,7 +45,7 @@ for (const [folder,name,popupField] of types) {
         const data=['one','two','three','four']; c.data=data; c.fetchSuggestions=async()=>data; c.componentWillLoad();
         assert.equal(renderField().role,'combobox'); assert.equal(renderField()['aria-expanded'],'false');
         field.focus(); assert.equal(press('ArrowDown').prevented,true); await Promise.resolve();
-        const popup=c[popupField]; assert.ok(popup); assert.equal(popup.getAttribute('role'),'listbox'); assert.equal(popup.tabIndex,-1);
+        const popup=c[popupField]; assert.ok(popup); assert.equal(popup.fragmentAppends,1); assert.equal(popup.getAttribute('role'),'listbox'); assert.equal(popup.tabIndex,-1);
         assert.equal(field.getAttribute('aria-expanded'),'true'); assert.equal(field.getAttribute('aria-controls'),popup.id);
         assert.equal(field.getAttribute('aria-activedescendant'),popup.children[0].id);
         assert.equal(popup.children[0].getAttribute('role'),'option'); assert.equal(popup.children[0].getAttribute('aria-selected'),'false');

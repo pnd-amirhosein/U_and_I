@@ -1,5 +1,5 @@
 import { TextComposition } from 'packages/core/utils/helpers/textEditing';
-import { selectionOptions, selectionLabel, searchOptions } from 'packages/core/utils/helpers/selectionData';
+import { selectionOptions, selectionLabel, searchOptions, selectionMembership } from 'packages/core/utils/helpers/selectionData';
 import { syncCompoundForm, withoutFormAttributes } from 'packages/core/utils/helpers/nativeForms';
 import { SelectionNavigation, selectionAttributes, selectionStatus, withoutSelectionAttributes, type SelectionAttributes } from 'packages/core/utils/helpers/selectionNavigation';
 import { accessibleId, accessibilityLabel, iconAction, withoutId } from 'packages/core/utils/helpers/accessibility';
@@ -269,8 +269,10 @@ export class EUIChips {
 
         // Refresh items
         this.chipsEl.innerHTML = '';
+        const fragment = document.createDocumentFragment();
         this.suggestionRows = [];
         const options: HTMLLIElement[] = [];
+        const isSelected = selectionMembership(this.selectedChips);
         this.suggestions.forEach(item => {
             const li = document.createElement('li');
             const itemContext = this.getSafeDisplay(item);
@@ -281,16 +283,18 @@ export class EUIChips {
             icon.setAttribute('aria-hidden', 'true');
 
             li.appendChild(icon);
-            const selected = this.selectedChips.some(x => deepEqual(x, item));
+            const selected = isSelected(item);
             li.setAttribute('aria-selected', String(selected));
             if (selected) {
                 li.classList.add("selected-item")
             }
             li.onclick = () => { if (this.chipsEl?.contains(li)) this.selectItem(li, item); };
-            this.chipsEl!.appendChild(li);
+            fragment.appendChild(li);
             options.push(li);
             this.suggestionRows.push({ item, row: li });
         });
+
+        this.chipsEl.appendChild(fragment);
 
         if (this.suggestions.length === 0) {
             this.cleanupChips();

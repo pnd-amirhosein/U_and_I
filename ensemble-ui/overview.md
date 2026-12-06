@@ -229,3 +229,7 @@ See [navigation hardening](docs/NAVIGATION-HARDENING.md). Tab and Stepper preser
 ### Calendar hardening (0.0.62)
 
 See [Calendar hardening](docs/CALENDAR-HARDENING.md). Gregorian civil dates, Persian holiday annotations, local day membership, bounded timed geometry and Datepicker accepted selection remain separate contracts. Invalid dates and stale navigation actions cannot poison valid state.
+
+EUI-8.03: [Rendering and reactive updates](docs/RENDERING-PERFORMANCE.md). Bounded pure-helper caches and no-op reactive/DOM write avoidance; live consumer data and existing visual contracts are retained.
+
+EUI-8.04: [Large lists and trees](docs/LIST-PERFORMANCE.md). Operation-scoped selection and hierarchy optimizations; all rows remain accessible.
