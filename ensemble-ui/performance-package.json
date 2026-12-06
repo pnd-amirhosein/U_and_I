@@ -1,0 +1,6241 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.68",
+  "artifactLabel": "v0.0.68 fresh local build",
+  "freshnessVerified": false,
+  "missingExports": [],
+  "exportVerification": {
+    "passed": true,
+    "targets": 102
+  },
+  "iconRegistryEvidence": [
+    {
+      "path": "dist/cjs/eui-button_2.cjs.entry.js",
+      "raw": 1282960,
+      "gzip": 340811,
+      "brotli": 307413
+    },
+    {
+      "path": "dist/components/p-BVoxGVJ7.js",
+      "raw": 1241063,
+      "gzip": 336081,
+      "brotli": 303485
+    },
+    {
+      "path": "dist/ensemble-ui/p-856b2787.entry.js",
+      "raw": 1272261,
+      "gzip": 339526,
+      "brotli": 306233
+    },
+    {
+      "path": "dist/esm/eui-button_2.entry.js",
+      "raw": 1282886,
+      "gzip": 340822,
+      "brotli": 307394
+    },
+    {
+      "path": "dist/packages/icons/index.js",
+      "raw": 1246250,
+      "gzip": 335034,
+      "brotli": 302270
+    }
+  ],
+  "environment": {
+    "node": "v22.23.2",
+    "platform": "win32",
+    "arch": "x64",
+    "release": "10.0.26300",
+    "cpu": "Intel(R) Core(TM) i3-14100"
+  },
+  "method": {
+    "gzipLevel": 9,
+    "brotliQuality": 5,
+    "compression": "Independent files; sums are not network transfer or tarball sizes.",
+    "pack": "npm pack --dry-run --offline --ignore-scripts; existing files only"
+  },
+  "npmPack": {
+    "fileCount": 645,
+    "tarballBytes": 3296889,
+    "unpackedBytes": 14194016
+  },
+  "runtimeDependencies": [
+    {
+      "name": "@floating-ui/dom",
+      "range": "^1.7.4",
+      "locked": "1.8.0"
+    },
+    {
+      "name": "@stencil/core",
+      "range": "^4.37.0",
+      "locked": "4.44.2"
+    },
+    {
+      "name": "@stencil/react-output-target",
+      "range": "1.6.2",
+      "locked": "1.6.2"
+    },
+    {
+      "name": "@stencil/vue-output-target",
+      "range": "0.14.2",
+      "locked": "0.14.2"
+    },
+    {
+      "name": "jalali-moment",
+      "range": "^3.3.11",
+      "locked": "3.3.11"
+    },
+    {
+      "name": "tslib",
+      "range": "^2.3.0",
+      "locked": "2.8.1"
+    }
+  ],
+  "icons": {
+    "types": {
+      "micro": {
+        "count": 322,
+        "raw": 301807
+      },
+      "mini": {
+        "count": 322,
+        "raw": 327156
+      },
+      "outline": {
+        "count": 322,
+        "raw": 219933
+      },
+      "solid": {
+        "count": 322,
+        "raw": 362791
+      }
+    },
+    "svgCount": 1288,
+    "registryEntries": 1288,
+    "registry": {
+      "raw": 1243697,
+      "gzip": 334983,
+      "brotli": 302239,
+      "sha256": "ca13a92306f447593a9cfc1a3f08f1d950c16e5c6a42d948b18d5f3d6eee9b30"
+    }
+  },
+  "total": {
+    "files": 645,
+    "raw": 14194016,
+    "gzip": 3606781,
+    "brotli": 3303862
+  },
+  "groups": {
+    "package-root": {
+      "files": 6,
+      "raw": 52175,
+      "gzip": 18708,
+      "brotli": 17671
+    },
+    "dist-angular": {
+      "files": 7,
+      "raw": 365085,
+      "gzip": 39395,
+      "brotli": 36922
+    },
+    "dist-react": {
+      "files": 80,
+      "raw": 55788,
+      "gzip": 27704,
+      "brotli": 25015
+    },
+    "dist-vue": {
+      "files": 2,
+      "raw": 18082,
+      "gzip": 2482,
+      "brotli": 2389
+    },
+    "dist/cjs": {
+      "files": 58,
+      "raw": 2561547,
+      "gzip": 559050,
+      "brotli": 496437
+    },
+    "dist/collection": {
+      "files": 73,
+      "raw": 1172688,
+      "gzip": 445074,
+      "brotli": 437043
+    },
+    "dist": {
+      "files": 5,
+      "raw": 358476,
+      "gzip": 20479,
+      "brotli": 14890
+    },
+    "dist/components": {
+      "files": 117,
+      "raw": 2279894,
+      "gzip": 525911,
+      "brotli": 481496
+    },
+    "dist/ensemble-ui": {
+      "files": 60,
+      "raw": 2551719,
+      "gzip": 801366,
+      "brotli": 742436
+    },
+    "dist/esm": {
+      "files": 58,
+      "raw": 2554517,
+      "gzip": 559501,
+      "brotli": 496502
+    },
+    "dist/metadata": {
+      "files": 2,
+      "raw": 145400,
+      "gzip": 7503,
+      "brotli": 6197
+    },
+    "dist/packages": {
+      "files": 36,
+      "raw": 1351213,
+      "gzip": 368835,
+      "brotli": 333438
+    },
+    "dist/theme": {
+      "files": 13,
+      "raw": 33078,
+      "gzip": 9626,
+      "brotli": 8732
+    },
+    "dist/types": {
+      "files": 80,
+      "raw": 301865,
+      "gzip": 62170,
+      "brotli": 55427
+    },
+    "docs": {
+      "files": 43,
+      "raw": 390850,
+      "gzip": 158000,
+      "brotli": 148443
+    },
+    "loader": {
+      "files": 5,
+      "raw": 1639,
+      "gzip": 977,
+      "brotli": 824
+    }
+  },
+  "kinds": {
+    "other": {
+      "files": 54,
+      "raw": 933540,
+      "gzip": 200637,
+      "brotli": 183373
+    },
+    "javascript": {
+      "files": 383,
+      "raw": 11802414,
+      "gzip": 2659848,
+      "brotli": 2388233
+    },
+    "source-map": {
+      "files": 2,
+      "raw": 166227,
+      "gzip": 19112,
+      "brotli": 18337
+    },
+    "declaration": {
+      "files": 172,
+      "raw": 461467,
+      "gzip": 103125,
+      "brotli": 92838
+    },
+    "css": {
+      "files": 30,
+      "raw": 240752,
+      "gzip": 34403,
+      "brotli": 31445
+    },
+    "font": {
+      "files": 4,
+      "raw": 589616,
+      "gzip": 589656,
+      "brotli": 589636
+    }
+  },
+  "duplicates": [
+    {
+      "bytesEach": 170164,
+      "repeatedBytes": 170164,
+      "paths": [
+        "dist/collection/fonts/HubotSans[slnt,wdth,wght].woff2",
+        "dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2"
+      ]
+    },
+    {
+      "bytesEach": 124644,
+      "repeatedBytes": 124644,
+      "paths": [
+        "dist/collection/fonts/YekanBakhNoEn-VF.woff2",
+        "dist/ensemble-ui/fonts/YekanBakhNoEn-VF.woff2"
+      ]
+    },
+    {
+      "bytesEach": 25343,
+      "repeatedBytes": 25343,
+      "paths": [
+        "dist/components/p-f6vBBAnE.js",
+        "dist/ensemble-ui/p-f6vBBAnE.js"
+      ]
+    },
+    {
+      "bytesEach": 9088,
+      "repeatedBytes": 9088,
+      "paths": [
+        "dist/packages/core/theme/tokenNames.js",
+        "dist/theme/tokenNames.js"
+      ]
+    },
+    {
+      "bytesEach": 8298,
+      "repeatedBytes": 8298,
+      "paths": [
+        "dist/theme/tokenNames.d.ts",
+        "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/theme/tokenNames.d.ts"
+      ]
+    },
+    {
+      "bytesEach": 2779,
+      "repeatedBytes": 2779,
+      "paths": [
+        "dist/components/p-D43oIub3.js",
+        "dist/ensemble-ui/p-D43oIub3.js"
+      ]
+    },
+    {
+      "bytesEach": 1702,
+      "repeatedBytes": 1702,
+      "paths": [
+        "dist/packages/core/theme/themeScheme.js",
+        "dist/theme/themeScheme.js"
+      ]
+    },
+    {
+      "bytesEach": 1681,
+      "repeatedBytes": 1681,
+      "paths": [
+        "dist/packages/core/theme/themeStyle.js",
+        "dist/theme/themeStyle.js"
+      ]
+    },
+    {
+      "bytesEach": 1203,
+      "repeatedBytes": 1203,
+      "paths": [
+        "dist/components/p-Bw0UUFMM.js",
+        "dist/ensemble-ui/p-Bw0UUFMM.js"
+      ]
+    },
+    {
+      "bytesEach": 994,
+      "repeatedBytes": 994,
+      "paths": [
+        "dist/components/p-DERR2tri.js",
+        "dist/ensemble-ui/p-DERR2tri.js"
+      ]
+    },
+    {
+      "bytesEach": 757,
+      "repeatedBytes": 757,
+      "paths": [
+        "dist/theme/themeScheme.d.ts",
+        "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/theme/themeScheme.d.ts"
+      ]
+    },
+    {
+      "bytesEach": 656,
+      "repeatedBytes": 656,
+      "paths": [
+        "dist/components/p-B8G63aHM.js",
+        "dist/ensemble-ui/p-B8G63aHM.js"
+      ]
+    },
+    {
+      "bytesEach": 632,
+      "repeatedBytes": 632,
+      "paths": [
+        "dist/components/p-DgrtwkRq.js",
+        "dist/ensemble-ui/p-DgrtwkRq.js"
+      ]
+    },
+    {
+      "bytesEach": 500,
+      "repeatedBytes": 500,
+      "paths": [
+        "dist/components/p-DcDUOOYI.js",
+        "dist/ensemble-ui/p-DcDUOOYI.js"
+      ]
+    },
+    {
+      "bytesEach": 465,
+      "repeatedBytes": 465,
+      "paths": [
+        "dist/components/p-OlQXhuSm.js",
+        "dist/ensemble-ui/p-OlQXhuSm.js"
+      ]
+    },
+    {
+      "bytesEach": 441,
+      "repeatedBytes": 441,
+      "paths": [
+        "dist/components/p-vrBuLEsM.js",
+        "dist/ensemble-ui/p-vrBuLEsM.js"
+      ]
+    },
+    {
+      "bytesEach": 422,
+      "repeatedBytes": 422,
+      "paths": [
+        "dist/theme/themeStyle.d.ts",
+        "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/theme/themeStyle.d.ts"
+      ]
+    },
+    {
+      "bytesEach": 382,
+      "repeatedBytes": 382,
+      "paths": [
+        "dist/components/p-BGYEMhuW.js",
+        "dist/ensemble-ui/p-BGYEMhuW.js"
+      ]
+    },
+    {
+      "bytesEach": 211,
+      "repeatedBytes": 211,
+      "paths": [
+        "dist/components/p-DnYNXeQ5.js",
+        "dist/ensemble-ui/p-DnYNXeQ5.js"
+      ]
+    },
+    {
+      "bytesEach": 143,
+      "repeatedBytes": 143,
+      "paths": [
+        "dist/components/p-DzQG7lAe.js",
+        "dist/ensemble-ui/p-DzQG7lAe.js"
+      ]
+    },
+    {
+      "bytesEach": 54,
+      "repeatedBytes": 54,
+      "paths": [
+        "loader/cdn.js",
+        "loader/index.cjs.js"
+      ]
+    }
+  ],
+  "duplicateRawBytes": 350559,
+  "files": [
+    {
+      "path": "ANGULAR-APF.md",
+      "group": "package-root",
+      "kind": "other",
+      "raw": 3345,
+      "gzip": 1470,
+      "brotli": 1374,
+      "sha256": "31072de16253b6fa2f18f77895b02f31117228aae3a11eea61c71acdfc89f450"
+    },
+    {
+      "path": "dist-angular/fesm2022/angular-forms.mjs",
+      "group": "dist-angular",
+      "kind": "javascript",
+      "raw": 10831,
+      "gzip": 2985,
+      "brotli": 2844,
+      "sha256": "8bead7e4d5145ca49b561808e2baa4a59fc1f4f13cdd0e11bae2b7e100298b0c"
+    },
+    {
+      "path": "dist-angular/fesm2022/angular-forms.mjs.map",
+      "group": "dist-angular",
+      "kind": "source-map",
+      "raw": 17346,
+      "gzip": 4882,
+      "brotli": 4677,
+      "sha256": "9eff04f77915cc2fc311eb945b01b159131793be92eb6c035295e6a083948cc5"
+    },
+    {
+      "path": "dist-angular/fesm2022/angular.mjs",
+      "group": "dist-angular",
+      "kind": "javascript",
+      "raw": 109641,
+      "gzip": 9050,
+      "brotli": 7884,
+      "sha256": "67fc9046ee6bd68a136596ea267bb03b13441aa5dcb0a3bd8bf45a7cce5161d9"
+    },
+    {
+      "path": "dist-angular/fesm2022/angular.mjs.map",
+      "group": "dist-angular",
+      "kind": "source-map",
+      "raw": 148881,
+      "gzip": 14230,
+      "brotli": 13660,
+      "sha256": "0df66a876da87eeebce35d6c78ecf75069f3ad1c83668d7d4661e9a77fd66720"
+    },
+    {
+      "path": "dist-angular/forms/index.d.ts",
+      "group": "dist-angular",
+      "kind": "declaration",
+      "raw": 2441,
+      "gzip": 814,
+      "brotli": 744,
+      "sha256": "d2a2ff8a97418282352667c3ec5ad9005aff47a682d551f4234be5a3c0647e52"
+    },
+    {
+      "path": "dist-angular/index.d.ts",
+      "group": "dist-angular",
+      "kind": "declaration",
+      "raw": 75538,
+      "gzip": 7179,
+      "brotli": 6881,
+      "sha256": "c5695eacb96e382690e37045e298239ada7fe7f70341f5a9a47712ae562c117a"
+    },
+    {
+      "path": "dist-angular/README.md",
+      "group": "dist-angular",
+      "kind": "other",
+      "raw": 407,
+      "gzip": 255,
+      "brotli": 232,
+      "sha256": "8617dc634894ef4ea03007c2f8672fe0adda5c54c135b6127d637bc0efb61bd7"
+    },
+    {
+      "path": "dist-react/components.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 2075,
+      "gzip": 565,
+      "brotli": 540,
+      "sha256": "c66cfee7eba32948098248f0e7e125177e5c8a1c301298e09a4d43b1b95e3932"
+    },
+    {
+      "path": "dist-react/components.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 2096,
+      "gzip": 577,
+      "brotli": 551,
+      "sha256": "c37ee607829b3491489d28cbd798beda0d326824b93285d17f19aa41f6edea5a"
+    },
+    {
+      "path": "dist-react/eui-auto-complete.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 821,
+      "gzip": 371,
+      "brotli": 337,
+      "sha256": "ce975fe5c71e2aebf6e7b43ad3fe380645051db17d7eb95101909a0d30646c77"
+    },
+    {
+      "path": "dist-react/eui-auto-complete.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 686,
+      "gzip": 357,
+      "brotli": 318,
+      "sha256": "2ecc86fb8ff8a3445f78f837ce254bd0c0d934644bd9179cf2fd6e1980256746"
+    },
+    {
+      "path": "dist-react/eui-badge.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 576,
+      "gzip": 309,
+      "brotli": 281,
+      "sha256": "e2d418d74d0cd9f6319b3f5c622480e88862b4c6b599ee0d2307efe0b2f0c78a"
+    },
+    {
+      "path": "dist-react/eui-badge.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 546,
+      "gzip": 315,
+      "brotli": 277,
+      "sha256": "ff7d57cdbe94a95865c168ec33d32ae87eae4b08d4484be668b0bc387d9cf7b0"
+    },
+    {
+      "path": "dist-react/eui-breadcrumb.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 762,
+      "gzip": 356,
+      "brotli": 331,
+      "sha256": "9ac243ef0cba4a7e5a0e9d1ed00809c1fc4a41f2556e6fd11742e433c5cc1542"
+    },
+    {
+      "path": "dist-react/eui-breadcrumb.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 612,
+      "gzip": 334,
+      "brotli": 299,
+      "sha256": "e140339398972b1b2726e989062283fb8c2795c7551ddd441265446ec584e03c"
+    },
+    {
+      "path": "dist-react/eui-button.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 584,
+      "gzip": 309,
+      "brotli": 277,
+      "sha256": "701b8d338c3f385e67c7aee7db3e9dbf1fbd38df08dedd14499462fb031aff45"
+    },
+    {
+      "path": "dist-react/eui-button.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 554,
+      "gzip": 315,
+      "brotli": 275,
+      "sha256": "c56b107b56a65593813f26acb92c8fba7011c3707f8c5d5d8c2ac50dabf751f0"
+    },
+    {
+      "path": "dist-react/eui-calendar-header.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 873,
+      "gzip": 376,
+      "brotli": 344,
+      "sha256": "3c6cad69a09a58914951b27ef8f122cf108382d3afa67521adafc354babb0520"
+    },
+    {
+      "path": "dist-react/eui-calendar-header.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 696,
+      "gzip": 355,
+      "brotli": 317,
+      "sha256": "fe9a50101c96b72ff40364e7e01423bc41512223aecdb47e77c1e0e20b3383b4"
+    },
+    {
+      "path": "dist-react/eui-calendar-navigator.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 803,
+      "gzip": 354,
+      "brotli": 325,
+      "sha256": "fe1c38bc95ae1e13bdc8ccd097c6b7dbf257d9ea5eb5a20e3bc24b8b085c33b6"
+    },
+    {
+      "path": "dist-react/eui-calendar-navigator.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 672,
+      "gzip": 341,
+      "brotli": 307,
+      "sha256": "f4929d1a030a58cddebf17a3f82924be7bd054a476fd72b09522d0ac6c3e408c"
+    },
+    {
+      "path": "dist-react/eui-calendar.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 600,
+      "gzip": 311,
+      "brotli": 283,
+      "sha256": "68ded26135662fb4572fe0d1ed13c1ff402c0e3025c96194dab0678600b233ca"
+    },
+    {
+      "path": "dist-react/eui-calendar.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 570,
+      "gzip": 317,
+      "brotli": 280,
+      "sha256": "6942089219987eaeb4434f5233d844c306cc496b1bc8344c5adfc3ec03c8be07"
+    },
+    {
+      "path": "dist-react/eui-card.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 568,
+      "gzip": 309,
+      "brotli": 280,
+      "sha256": "8e5c3b887985214dbda022f682e4d47c6d245a4baeebfc64672d92e3d7a036d9"
+    },
+    {
+      "path": "dist-react/eui-card.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 538,
+      "gzip": 314,
+      "brotli": 276,
+      "sha256": "dcff10143effd97108749832d5e8bf70e493ea0b4c88e2229dab0b9b8b089fbc"
+    },
+    {
+      "path": "dist-react/eui-checkbox.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 746,
+      "gzip": 365,
+      "brotli": 339,
+      "sha256": "70a2364da120bf9912ce14809266f491b02e87a6d6f57460e4de5aced5d0f59f"
+    },
+    {
+      "path": "dist-react/eui-checkbox.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 600,
+      "gzip": 333,
+      "brotli": 295,
+      "sha256": "8505fecdb03b97a0c00f9bb80556afd0ac933bc1b57258d7283f9efdb3b00b25"
+    },
+    {
+      "path": "dist-react/eui-chips.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 745,
+      "gzip": 367,
+      "brotli": 333,
+      "sha256": "d3f91f4c12a91f8bdadba28a23152f5aacf1c7fe528a1c9dd1254434c0474a6a"
+    },
+    {
+      "path": "dist-react/eui-chips.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 628,
+      "gzip": 349,
+      "brotli": 312,
+      "sha256": "920f60f5bfec15be45fd8ee5b1d06dd2aa51888cbcda50920a6b4a0215077306"
+    },
+    {
+      "path": "dist-react/eui-color-picker.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 807,
+      "gzip": 361,
+      "brotli": 328,
+      "sha256": "2801c53a29c3f7208ad35ce1cd5fd8360fd3a7b846cd40ea93210db854c48c9a"
+    },
+    {
+      "path": "dist-react/eui-color-picker.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 668,
+      "gzip": 352,
+      "brotli": 314,
+      "sha256": "2ead8650a916ae6d49cf5f2ba40fde0862794530bed69333d46eea9e6219307e"
+    },
+    {
+      "path": "dist-react/eui-datepicker.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 802,
+      "gzip": 362,
+      "brotli": 334,
+      "sha256": "e6e99c54649006d69a573d3c0db073a06f15b6e416e5ddf1cb244577370a931f"
+    },
+    {
+      "path": "dist-react/eui-datepicker.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 666,
+      "gzip": 350,
+      "brotli": 312,
+      "sha256": "4a2fe69b76768e7405ff3b2bdbc32a9cb663c39e1bff287616a976f30fada02d"
+    },
+    {
+      "path": "dist-react/eui-day-view.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 753,
+      "gzip": 380,
+      "brotli": 346,
+      "sha256": "3db8c7c2ffd0c29f531b73f2222cc776a7810fc04a6a242741d43a9b6aba3811"
+    },
+    {
+      "path": "dist-react/eui-day-view.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 588,
+      "gzip": 335,
+      "brotli": 297,
+      "sha256": "dce0e492edb5534ef62b2d2123dbde05eb9331e31e1861acba8261b4b6fdb358"
+    },
+    {
+      "path": "dist-react/eui-decade-card.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 732,
+      "gzip": 351,
+      "brotli": 326,
+      "sha256": "8b754aaa77c142a1da0f1cd645ec3e7950f3129a1aca8a5c205e793752cd5db2"
+    },
+    {
+      "path": "dist-react/eui-decade-card.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 614,
+      "gzip": 337,
+      "brotli": 300,
+      "sha256": "8d58c1e101be571132651e18cb98c975922ae92de0f1e3e24fbf0d430c68177c"
+    },
+    {
+      "path": "dist-react/eui-dialogue.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 600,
+      "gzip": 312,
+      "brotli": 283,
+      "sha256": "948bcdc2d1b287f77a745f85cd487a13fcfa244f8e9db6af4778375252cf7e30"
+    },
+    {
+      "path": "dist-react/eui-dialogue.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 570,
+      "gzip": 317,
+      "brotli": 281,
+      "sha256": "cbacb4e418a17b690866a2548bb973e6b28519bdca5deeee22c9d17a9fcfbf5a"
+    },
+    {
+      "path": "dist-react/eui-dropdown.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 776,
+      "gzip": 370,
+      "brotli": 333,
+      "sha256": "d47ad2056c30d887e80de99b65fe613b45272df43cf966e614b5f5265fc11c9e"
+    },
+    {
+      "path": "dist-react/eui-dropdown.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 652,
+      "gzip": 353,
+      "brotli": 314,
+      "sha256": "c450c31c09037d1f8ac96afd0c5856c579015b479f580ed23f590e97dfd3b50f"
+    },
+    {
+      "path": "dist-react/eui-empty-state.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 798,
+      "gzip": 362,
+      "brotli": 330,
+      "sha256": "0087d52814a0bc3297583f33661a3e05f4730ac420a9812a59814daf7551d185"
+    },
+    {
+      "path": "dist-react/eui-empty-state.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 676,
+      "gzip": 353,
+      "brotli": 320,
+      "sha256": "c71fbe01afda2ad2f789ea07d223871f50451211aab41df84b8c6df270ec6c36"
+    },
+    {
+      "path": "dist-react/eui-feed.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 568,
+      "gzip": 310,
+      "brotli": 279,
+      "sha256": "51907b951bd04b349ff6ab22f7fb40cb194c335e45b5f13eb43d6cab40214245"
+    },
+    {
+      "path": "dist-react/eui-feed.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 538,
+      "gzip": 314,
+      "brotli": 276,
+      "sha256": "6057f32f1f1fc704972f43a21d0dfc09b5f6e4f6f59c585ab72f4056ee70e008"
+    },
+    {
+      "path": "dist-react/eui-icon.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 568,
+      "gzip": 310,
+      "brotli": 281,
+      "sha256": "73c8f46667262b26357f856ff74e882c1e67cb8afea123b7b72d07b5d013b178"
+    },
+    {
+      "path": "dist-react/eui-icon.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 538,
+      "gzip": 314,
+      "brotli": 277,
+      "sha256": "d88c774b4ee94ea418fcec70c45e3847ab8696d0d7332766f895f9ea5a2c42d7"
+    },
+    {
+      "path": "dist-react/eui-input.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 941,
+      "gzip": 384,
+      "brotli": 354,
+      "sha256": "6b31fe791d6896ba6975034358169a933f4004c98b1d84437b2d76dc5e15dba1"
+    },
+    {
+      "path": "dist-react/eui-input.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 730,
+      "gzip": 382,
+      "brotli": 340,
+      "sha256": "2800df1193c796bc76617c3782261ccae28e9d8a8c9ac771d846613e1bdafafd"
+    },
+    {
+      "path": "dist-react/eui-knob.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 568,
+      "gzip": 310,
+      "brotli": 282,
+      "sha256": "e3bce04c57339674bd40b1395b45c587b6fa0d6341fcef5145efdd9468642532"
+    },
+    {
+      "path": "dist-react/eui-knob.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 538,
+      "gzip": 316,
+      "brotli": 277,
+      "sha256": "c9547ce9cf9df0c6d4da2aa8488af240b53bead366eb6eb5c1b478f44624d054"
+    },
+    {
+      "path": "dist-react/eui-month-card.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 739,
+      "gzip": 362,
+      "brotli": 334,
+      "sha256": "c14678791bf79a682460fc83e5b8578b1d55bd688838f075f1a37fccb6190474"
+    },
+    {
+      "path": "dist-react/eui-month-card.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 604,
+      "gzip": 336,
+      "brotli": 300,
+      "sha256": "582e2088039606752bbc2c98bdcae6024417cef846b853075e40c92471a85444"
+    },
+    {
+      "path": "dist-react/eui-month-view.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 739,
+      "gzip": 365,
+      "brotli": 334,
+      "sha256": "86f4a7dd0fa156745fa5cf85bfb13704b447532b99333424514e3b40aa820810"
+    },
+    {
+      "path": "dist-react/eui-month-view.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 604,
+      "gzip": 337,
+      "brotli": 299,
+      "sha256": "984d208f84671ee0755d4782a739f57c51d5c33298f153e8325ca64d6cd2cbd4"
+    },
+    {
+      "path": "dist-react/eui-paginator.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 785,
+      "gzip": 365,
+      "brotli": 330,
+      "sha256": "8a1ef988f052db4ecf4f8220070ca45d2ac566403a8ac9ba46bfc1cd418d3f66"
+    },
+    {
+      "path": "dist-react/eui-paginator.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 658,
+      "gzip": 349,
+      "brotli": 313,
+      "sha256": "6f28de9c45afea30d78529a785c6cbc9b3139120d191da5173a9b930b2f53a78"
+    },
+    {
+      "path": "dist-react/eui-progressbar.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 624,
+      "gzip": 315,
+      "brotli": 286,
+      "sha256": "617bfad661c86cfcebaa43491f3c8cd119ec58c78cde63a2a11f3c52851d489a"
+    },
+    {
+      "path": "dist-react/eui-progressbar.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 594,
+      "gzip": 319,
+      "brotli": 284,
+      "sha256": "f704f1eea66dc4365bf6fb4f6ae7fd2be311479978abc523480812060b18f3cf"
+    },
+    {
+      "path": "dist-react/eui-radio-group.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 803,
+      "gzip": 370,
+      "brotli": 335,
+      "sha256": "c781661ea96bdb13116ad0595ef1d06fd919217fbaef27eef921c0488274e40f"
+    },
+    {
+      "path": "dist-react/eui-radio-group.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 660,
+      "gzip": 352,
+      "brotli": 312,
+      "sha256": "2ebf54143d51a307a67a55b57f6a5c8c6d73ca4c6a8ddfe32a802771dec029e4"
+    },
+    {
+      "path": "dist-react/eui-radio.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 691,
+      "gzip": 347,
+      "brotli": 317,
+      "sha256": "b7b0b78ea5eb6fac0961289415fb61654f8dc52b3e0bcd37ade6c7100a08b7f8"
+    },
+    {
+      "path": "dist-react/eui-radio.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 570,
+      "gzip": 326,
+      "brotli": 289,
+      "sha256": "e612f5cea5a8065b37f8af789847f78837f17fd9bab9b780e241303fd2b8ebd6"
+    },
+    {
+      "path": "dist-react/eui-side-nav.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 593,
+      "gzip": 313,
+      "brotli": 286,
+      "sha256": "7194ec4cf632b950ef442cf4cf2e6e7cd04b3209af1eeccc509c19608405496c"
+    },
+    {
+      "path": "dist-react/eui-side-nav.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 564,
+      "gzip": 319,
+      "brotli": 284,
+      "sha256": "6b4bab55dfda2b1ed824ba334e403dc2a5b971d2995c3f622984681539796096"
+    },
+    {
+      "path": "dist-react/eui-slider.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 750,
+      "gzip": 349,
+      "brotli": 318,
+      "sha256": "4e5bee784ae56890f20876a3027cb046300448f0135667e2f39be6c61d4a4db2"
+    },
+    {
+      "path": "dist-react/eui-slider.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 624,
+      "gzip": 341,
+      "brotli": 305,
+      "sha256": "362fcd19a6a9f04284174a42166e26fda99e63ae11188e4bc16f3450cf01d5fc"
+    },
+    {
+      "path": "dist-react/eui-snackbar.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 712,
+      "gzip": 349,
+      "brotli": 320,
+      "sha256": "b3b8cb103ac166818e3146fd10416855038c3a0560de5f955f4e0863a7063214"
+    },
+    {
+      "path": "dist-react/eui-snackbar.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 598,
+      "gzip": 332,
+      "brotli": 296,
+      "sha256": "d8c553dfe9d3d700149eb23e107fbb9432b3d4aea5d9de0fd3a09b7673840251"
+    },
+    {
+      "path": "dist-react/eui-stat.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 568,
+      "gzip": 308,
+      "brotli": 280,
+      "sha256": "66788a3ac3df076f30ab544f5b54e10bce1038efff0d72c9e1fa4710a1397449"
+    },
+    {
+      "path": "dist-react/eui-stat.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 538,
+      "gzip": 313,
+      "brotli": 275,
+      "sha256": "941c83b585221c39d4dbdd125787f5639b1800e24f36e0c68b5915489b3e88a2"
+    },
+    {
+      "path": "dist-react/eui-stepper.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 765,
+      "gzip": 356,
+      "brotli": 325,
+      "sha256": "a13c66949d08f703afcba401f45f585603978f70019a0e065bd892fc8f926217"
+    },
+    {
+      "path": "dist-react/eui-stepper.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 640,
+      "gzip": 347,
+      "brotli": 310,
+      "sha256": "f79011fde91599b5a345f93a96f354812ad060b1e8c98ba7c64c8dbc4a148e25"
+    },
+    {
+      "path": "dist-react/eui-tab.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 720,
+      "gzip": 359,
+      "brotli": 324,
+      "sha256": "d2927cbe35e5150c08c45e975ddbf1e2ba9f1a45d23d1007348182e2edf00927"
+    },
+    {
+      "path": "dist-react/eui-tab.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 612,
+      "gzip": 346,
+      "brotli": 309,
+      "sha256": "96999bffbdb1c47b2fd376a9341cb3ef22caca7506992cebc904999f0aad1fc0"
+    },
+    {
+      "path": "dist-react/eui-textarea.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 986,
+      "gzip": 384,
+      "brotli": 355,
+      "sha256": "51d8fb206f1793edbbab281547a30923a5bd9ef165dbb904cc24c02f69071c7c"
+    },
+    {
+      "path": "dist-react/eui-textarea.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 754,
+      "gzip": 381,
+      "brotli": 340,
+      "sha256": "7150e5cae5cb98545cf6716a6dfbf447113d2cd91b8e0ddaa245425ea454f7e2"
+    },
+    {
+      "path": "dist-react/eui-toggle.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 756,
+      "gzip": 350,
+      "brotli": 319,
+      "sha256": "7589f7e0d6241bc92dceae3990c8e4e5b783db7de566edd3d8534bbea05cb15a"
+    },
+    {
+      "path": "dist-react/eui-toggle.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 636,
+      "gzip": 342,
+      "brotli": 301,
+      "sha256": "2bb816000dcedce3a99bc486a3359b831bf1c4965a3a5b384e6dd7dcd54fac1c"
+    },
+    {
+      "path": "dist-react/eui-tree.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 568,
+      "gzip": 308,
+      "brotli": 278,
+      "sha256": "2981a1ee2709304c39d7ea55420e386234d69d8eb31adc9e21bd13ecff557cdb"
+    },
+    {
+      "path": "dist-react/eui-tree.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 538,
+      "gzip": 312,
+      "brotli": 276,
+      "sha256": "9bed87405136798b8203895da568c4f6018ac1f440d58014a7973ca5d599b086"
+    },
+    {
+      "path": "dist-react/eui-week-view.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 738,
+      "gzip": 369,
+      "brotli": 339,
+      "sha256": "4dbc892cd72e33ab2c5c4562973ae744301d1d4686b39521e6381e71039cd940"
+    },
+    {
+      "path": "dist-react/eui-week-view.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 596,
+      "gzip": 336,
+      "brotli": 298,
+      "sha256": "2949d97cfad571e25990b4c4dffea8d124de2fa3cad568e763782c9c7f26cd13"
+    },
+    {
+      "path": "dist-react/eui-year-card.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 713,
+      "gzip": 351,
+      "brotli": 325,
+      "sha256": "442bf25cd25c35deb008e494462a299a2dfeb33e2c4417e33626bebddf93d3b7"
+    },
+    {
+      "path": "dist-react/eui-year-card.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 600,
+      "gzip": 338,
+      "brotli": 301,
+      "sha256": "7cad399740d0d8b013f6d1c90a350d57fb606d36cc64852d24c3ab8d8183a053"
+    },
+    {
+      "path": "dist-react/eui-year.d.ts",
+      "group": "dist-react",
+      "kind": "declaration",
+      "raw": 568,
+      "gzip": 310,
+      "brotli": 280,
+      "sha256": "0fea27eee9282b1932b517157000261ce6ed8c730a6dfdf8ba3e490c2fba8d9d"
+    },
+    {
+      "path": "dist-react/eui-year.js",
+      "group": "dist-react",
+      "kind": "javascript",
+      "raw": 538,
+      "gzip": 314,
+      "brotli": 277,
+      "sha256": "f7ec743113ff935096727ac6abf3ee9c5af13bcb9a8e593a4b2f5f9f4d5b4bd7"
+    },
+    {
+      "path": "dist-vue/components.d.ts",
+      "group": "dist-vue",
+      "kind": "declaration",
+      "raw": 2895,
+      "gzip": 491,
+      "brotli": 482,
+      "sha256": "9fcf91958a96998d9069c96cd92ae7b66c23d19b46d63b9dde42ea7141fea6fe"
+    },
+    {
+      "path": "dist-vue/components.js",
+      "group": "dist-vue",
+      "kind": "javascript",
+      "raw": 15187,
+      "gzip": 1991,
+      "brotli": 1907,
+      "sha256": "21d53ba248028a7cd5d39157b64edc85387702900728a41262285658eb46d651"
+    },
+    {
+      "path": "dist/cjs/accessibility-B5iSloKY.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 12133,
+      "gzip": 3585,
+      "brotli": 3397,
+      "sha256": "4ee8d9288dd1c33669e44fbafabb527a357228361a331bfc3d15caa3c3803ee1"
+    },
+    {
+      "path": "dist/cjs/calendar.utils-CkNBbjW4.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 4612,
+      "gzip": 1492,
+      "brotli": 1398,
+      "sha256": "0abd673253b89445e648b31e9f959482d503682d978427b1efc2b1f279e650d1"
+    },
+    {
+      "path": "dist/cjs/classNames-Byhy_6Uv.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 444,
+      "gzip": 262,
+      "brotli": 223,
+      "sha256": "c7f1aba36a153d979e1cead0209e32f26ca17766ad7c7347e550d5eb2e91e8b7"
+    },
+    {
+      "path": "dist/cjs/deep-DhBLZGZZ.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 2397,
+      "gzip": 884,
+      "brotli": 824,
+      "sha256": "79b02f5aa48a17611aeea6bca432b2b0ddcf227fd72ffa9060dab8036a6fc1dd"
+    },
+    {
+      "path": "dist/cjs/ensemble-ui.cjs.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 18249,
+      "gzip": 2860,
+      "brotli": 2746,
+      "sha256": "62cf8900a41c7bba6087b6253adfeeeb711253dbb2cff4da5cef4e19b0dc29af"
+    },
+    {
+      "path": "dist/cjs/enums-mJNCm6tx.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 1274,
+      "gzip": 409,
+      "brotli": 374,
+      "sha256": "c8fabb824f0f9ab42218c469932ec84214a38498318c0cec639b53cba5508d6a"
+    },
+    {
+      "path": "dist/cjs/eui-auto-complete.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 20454,
+      "gzip": 4740,
+      "brotli": 4568,
+      "sha256": "3cfdfa6045d9dfe073057ecaef8ce553ee93ea24f4a9f7b422320656df326353"
+    },
+    {
+      "path": "dist/cjs/eui-badge.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 9199,
+      "gzip": 1497,
+      "brotli": 1312,
+      "sha256": "6dc849f540fccca90fd49b57225823e9415c79cd5726d18aa36ba43c1b865d2b"
+    },
+    {
+      "path": "dist/cjs/eui-breadcrumb.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 4909,
+      "gzip": 1583,
+      "brotli": 1431,
+      "sha256": "fa16750fa9dbd1b4fea5ba3911f97414054585fb92b260cbb380b488c508e13c"
+    },
+    {
+      "path": "dist/cjs/eui-button_2.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 1282960,
+      "gzip": 340811,
+      "brotli": 307413,
+      "sha256": "984fe3219672204d237669b4e58bb1d84b85b9e99642e31c6f4ba1d2291eacf0"
+    },
+    {
+      "path": "dist/cjs/eui-calendar-header_5.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 294144,
+      "gzip": 25960,
+      "brotli": 9730,
+      "sha256": "10b69f8de44a4eca9ab82f3d849b4ae1d5d09b473b44294e65ca68f8ddf40a7b"
+    },
+    {
+      "path": "dist/cjs/eui-calendar-navigator_2.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 83496,
+      "gzip": 10264,
+      "brotli": 9981,
+      "sha256": "6246cf823c52e1fa7eaaccc002d978154498dc376830bb2567b0f7f5c29945de"
+    },
+    {
+      "path": "dist/cjs/eui-calendar.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 57094,
+      "gzip": 4702,
+      "brotli": 4485,
+      "sha256": "c29845587b04c95c1facb5883be0cf39ca8f406302c9e67ca25c5a2403f5b5eb"
+    },
+    {
+      "path": "dist/cjs/eui-card.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 5371,
+      "gzip": 1567,
+      "brotli": 1414,
+      "sha256": "42d05d64ba9c7a63b40cf1581aa9c96549089d8630a3cc44f6636f94c0c3f482"
+    },
+    {
+      "path": "dist/cjs/eui-checkbox.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 13027,
+      "gzip": 3604,
+      "brotli": 3421,
+      "sha256": "32ffc8e76997fdd25482d6d46a84168991cf2135599c03a5025f1399ed8fd135"
+    },
+    {
+      "path": "dist/cjs/eui-chips.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 40339,
+      "gzip": 8218,
+      "brotli": 8049,
+      "sha256": "417c4d33525631fac0e1e6dfdfc21691d5bc9bf776ef4efbdd4d5f018c78c533"
+    },
+    {
+      "path": "dist/cjs/eui-color-picker.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 35768,
+      "gzip": 8098,
+      "brotli": 7803,
+      "sha256": "66db0914459831befedbdc460cef3751b8c94314a6987120dbdfe3744a130bab"
+    },
+    {
+      "path": "dist/cjs/eui-datepicker.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 34583,
+      "gzip": 6832,
+      "brotli": 6570,
+      "sha256": "9be2cd22ca54f1266faa6d788e599f40b060147a0475da5e7cc341cc4269594e"
+    },
+    {
+      "path": "dist/cjs/eui-decade-card_2.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 113241,
+      "gzip": 9283,
+      "brotli": 5251,
+      "sha256": "0d94a8569574433f5367841b9fcc088d69b5ffd3621d18b58162afc6a0db4d28"
+    },
+    {
+      "path": "dist/cjs/eui-dialogue.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 6643,
+      "gzip": 2415,
+      "brotli": 2239,
+      "sha256": "9669a5df6617108a9abf8e0469e150488df3eee10419ee8f06f910801d755a3a"
+    },
+    {
+      "path": "dist/cjs/eui-empty-state.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 3018,
+      "gzip": 1221,
+      "brotli": 1135,
+      "sha256": "e775ef64ccacd31df44e3dca9827621eed2e3b5a7f2a6f9946e0f7cbf993f9bb"
+    },
+    {
+      "path": "dist/cjs/eui-feed.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 11494,
+      "gzip": 2132,
+      "brotli": 2010,
+      "sha256": "eade0987e3303c31e88343d8dd55dacc310e008ff29000235f47695890e0c32d"
+    },
+    {
+      "path": "dist/cjs/eui-input.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 29994,
+      "gzip": 6497,
+      "brotli": 6263,
+      "sha256": "e5e2ac33c3f2885cef9ebaba2974eabaefdb0d49bfdfc7251c61a6131e035d7a"
+    },
+    {
+      "path": "dist/cjs/eui-knob.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 8138,
+      "gzip": 2643,
+      "brotli": 2491,
+      "sha256": "dffe33f903e33846ee721bf4d7535a5d8a950e1059dd9922c46d5f3a7021f7dd"
+    },
+    {
+      "path": "dist/cjs/eui-month-card.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 58891,
+      "gzip": 5520,
+      "brotli": 5256,
+      "sha256": "005cc01ba0667a0f76a66b7105aed045deb16421f6a99f30e05566e803118bb2"
+    },
+    {
+      "path": "dist/cjs/eui-paginator.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 17576,
+      "gzip": 3611,
+      "brotli": 3388,
+      "sha256": "9a8824dbf768040dea85221d871d2d9c244a6a1dab87b591c05941f9e2372a43"
+    },
+    {
+      "path": "dist/cjs/eui-progressbar.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 3710,
+      "gzip": 1393,
+      "brotli": 1295,
+      "sha256": "4fb98f7a9764d66a50a14fdef1bf8bda34825afd4911530c35eda19fa045966c"
+    },
+    {
+      "path": "dist/cjs/eui-radio-group.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 12158,
+      "gzip": 2859,
+      "brotli": 2690,
+      "sha256": "ed396180308f42a94322d9997080940283fd47f5a45ad15856d15290fec297e2"
+    },
+    {
+      "path": "dist/cjs/eui-radio.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 11954,
+      "gzip": 2923,
+      "brotli": 2751,
+      "sha256": "d47f66faf1ba2f6bad789c06698b15745d9df803d8cf2a2c25128a9cfa9ec6ba"
+    },
+    {
+      "path": "dist/cjs/eui-side-nav.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 12844,
+      "gzip": 3575,
+      "brotli": 3299,
+      "sha256": "6b9ebdfce3a3bdb1edc543bfbb7456a8666d9904a51ff0bcde1c43ecb9539821"
+    },
+    {
+      "path": "dist/cjs/eui-slider.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 14452,
+      "gzip": 3765,
+      "brotli": 3577,
+      "sha256": "1f8710a40e09ac7fa77343a36008c4ff25c8f439d132051fc434bd3c793c89f4"
+    },
+    {
+      "path": "dist/cjs/eui-snackbar.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 12682,
+      "gzip": 3181,
+      "brotli": 2991,
+      "sha256": "31a53bf01b7f63d40d625b3b19ebc18aeeffdb59d955be9cc9850e46bf27177f"
+    },
+    {
+      "path": "dist/cjs/eui-stat.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 3966,
+      "gzip": 1069,
+      "brotli": 966,
+      "sha256": "bb3b4e9d17eee340130e3cf3d109f9fb50c8ab497752827b7b5db4110e6bde8f"
+    },
+    {
+      "path": "dist/cjs/eui-stepper.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 12937,
+      "gzip": 3625,
+      "brotli": 3391,
+      "sha256": "0e965fe361711a6be0e51ad6a1801ec5facdd356d1f2ba6e1e2ef1e47aa5a35b"
+    },
+    {
+      "path": "dist/cjs/eui-tab.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 12000,
+      "gzip": 2979,
+      "brotli": 2809,
+      "sha256": "78d873b152292fac8381fd89db64ee146c64ed215551b868071a8e499ccd2825"
+    },
+    {
+      "path": "dist/cjs/eui-textarea.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 29035,
+      "gzip": 6294,
+      "brotli": 6048,
+      "sha256": "0a63000b6ceca6c4c95e6ed0fb8821dea1599439c3404d2cbcf50506fb52e9a1"
+    },
+    {
+      "path": "dist/cjs/eui-toggle.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 15258,
+      "gzip": 3595,
+      "brotli": 3413,
+      "sha256": "2dd9fdbf345ca7025c1bbc046dba598690ec14724ebeceb17d2d8a36f529676a"
+    },
+    {
+      "path": "dist/cjs/eui-tree.cjs.entry.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 12734,
+      "gzip": 3538,
+      "brotli": 3317,
+      "sha256": "095d5dc7ce9f2567618694d94c8a5e1eccd0a5768370c64f56f7f0ce95ab4863"
+    },
+    {
+      "path": "dist/cjs/events-_gJUq7y5.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 1077,
+      "gzip": 527,
+      "brotli": 468,
+      "sha256": "9d7274846bb040a0642eb05d476f530246924d4269cf6633a482a478ed055138"
+    },
+    {
+      "path": "dist/cjs/floatingOverlay-CzGKlx45.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 67498,
+      "gzip": 16434,
+      "brotli": 15979,
+      "sha256": "109e127b7a23415a7e72bc4d777bc7f7b78ac12be2db62992dc7c1bb80daa09f"
+    },
+    {
+      "path": "dist/cjs/holiday.service-Cj8iPgF8.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 17960,
+      "gzip": 4248,
+      "brotli": 3979,
+      "sha256": "ce39ae9cb14e68a9e5d327023dabc111b935645517d20d8bb401ef7ffcb295bf"
+    },
+    {
+      "path": "dist/cjs/index-B-kKpZE5.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 92735,
+      "gzip": 20915,
+      "brotli": 20074,
+      "sha256": "f0ccee10e05eb41d1a8d927d3e470b52cb60892836c8b6ceb0865f88e7a4b0bc"
+    },
+    {
+      "path": "dist/cjs/index.cjs.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 15,
+      "gzip": 35,
+      "brotli": 19,
+      "sha256": "4bf9a207f0ea5c9ae065bfcaff2afa53cbf6c02c7beb2d9e7ee3c3d06dc0d9f8"
+    },
+    {
+      "path": "dist/cjs/interaction-XWKsGB4q.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 1096,
+      "gzip": 522,
+      "brotli": 462,
+      "sha256": "0e880e235d24d4407a87e5043bcbec4981793774efdf51fab357eb1a9b27ad1f"
+    },
+    {
+      "path": "dist/cjs/keyboard-CESvQll6.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 987,
+      "gzip": 462,
+      "brotli": 415,
+      "sha256": "0ccb13d680793407d78d323a53b0eb2c53756a26f57653a58c312ee766a496eb"
+    },
+    {
+      "path": "dist/cjs/lifecycle-_dCSYzYa.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 1511,
+      "gzip": 622,
+      "brotli": 585,
+      "sha256": "286805ad854daf99a4c404e7070db6ee073c6ce44bf1b0dcff93cb83ee26a163"
+    },
+    {
+      "path": "dist/cjs/loader.cjs.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 17735,
+      "gzip": 2591,
+      "brotli": 2467,
+      "sha256": "087b994c28ef3e7374b679b3116543e082e6a484f26c333ae12ae6bafb2763c9"
+    },
+    {
+      "path": "dist/cjs/nativeForms-C8QeSgz1.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 6560,
+      "gzip": 2198,
+      "brotli": 2065,
+      "sha256": "49ce6537619957846413ff88e9f25ebed921d5d1c30d47af0dad9244fb514fee"
+    },
+    {
+      "path": "dist/cjs/navigationAccessibility-CgiCPv36.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 5862,
+      "gzip": 1965,
+      "brotli": 1819,
+      "sha256": "5d004f1c9b9d9e710c89e4505360844b0456ca762408a4a74416cafad42dc23a"
+    },
+    {
+      "path": "dist/cjs/parseStyle-lmR2G7YG.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 3937,
+      "gzip": 1384,
+      "brotli": 1290,
+      "sha256": "d5ff36d01794487908bd79b986c59054dd57599178d825d2c86a7cc035b9e67a"
+    },
+    {
+      "path": "dist/cjs/presentation-CMioVJ-e.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 1694,
+      "gzip": 679,
+      "brotli": 610,
+      "sha256": "33887de80d795412f0a1c9157d4a52e605e67a5788b81feb11cc7b8884e96f22"
+    },
+    {
+      "path": "dist/cjs/radioFocus-CASMxPtA.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 1857,
+      "gzip": 739,
+      "brotli": 686,
+      "sha256": "7e34936684e3b193e2e43c5178cb7b2d2d16b7dd8a9bf6f853a0c3baffb4853a"
+    },
+    {
+      "path": "dist/cjs/selectionNavigation-_hJLMVkS.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 8058,
+      "gzip": 2455,
+      "brotli": 2317,
+      "sha256": "5c447d17286b8a122b7004de5dd361b4e001bf8ecbea33f1affc51a38b860aaa"
+    },
+    {
+      "path": "dist/cjs/textEditing-C-aH-lut.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 2850,
+      "gzip": 1015,
+      "brotli": 930,
+      "sha256": "6616a44d2dfc0526b06fa843b9680ad1a85bd7b8502cc52bcf54f2870edbef24"
+    },
+    {
+      "path": "dist/cjs/themeScheme-CyLPnCVP.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 445,
+      "gzip": 253,
+      "brotli": 219,
+      "sha256": "de78a0532f9fd5a7ab11ab6ac6efd0d9bde0ba38cb9d5387c6e1b59c16554b3c"
+    },
+    {
+      "path": "dist/cjs/themeStyle-CSsL5U2E.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 1499,
+      "gzip": 599,
+      "brotli": 558,
+      "sha256": "7316df5478c6cb1d164195d77c19777d22fe1bf18b63a9c23178a9b1097af5fa"
+    },
+    {
+      "path": "dist/cjs/validation-BtYQf1v4.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 2012,
+      "gzip": 760,
+      "brotli": 699,
+      "sha256": "3d4d28b77ddc1faf6cbc1306264965125daf68184c2dddef0fdf12bffb0c00db"
+    },
+    {
+      "path": "dist/cjs/values-EC0FTIsP.js",
+      "group": "dist/cjs",
+      "kind": "javascript",
+      "raw": 2981,
+      "gzip": 1161,
+      "brotli": 1077,
+      "sha256": "e66dc38260c1a165afe17d668d56ba11b8fa1c9691bc7b5bc7214476b8d15205"
+    },
+    {
+      "path": "dist/collection/collection-manifest.json",
+      "group": "dist/collection",
+      "kind": "other",
+      "raw": 1915,
+      "gzip": 446,
+      "brotli": 416,
+      "sha256": "5dc83dff76264a49b964827113899e5675800c8bdb158ad8e66fd61e2c7ee3e2"
+    },
+    {
+      "path": "dist/collection/components/autocomplete/autocomplete.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 3011,
+      "gzip": 946,
+      "brotli": 852,
+      "sha256": "a197a0ed233c84a0514035ad02c9c1e64dd8c125a9a8a4b02fa138d8c52953b4"
+    },
+    {
+      "path": "dist/collection/components/autocomplete/autocomplete.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 31716,
+      "gzip": 4723,
+      "brotli": 4596,
+      "sha256": "a714609662fd840e6d1c2c82988310abdf224282848c358886c5ac309d1483c8"
+    },
+    {
+      "path": "dist/collection/components/badge/badge.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 8461,
+      "gzip": 983,
+      "brotli": 860,
+      "sha256": "8b1c8c2a4abdd1be1b7910ba6b9024445d2c75db8007ef2f0da508decd387cbd"
+    },
+    {
+      "path": "dist/collection/components/badge/badge.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 4410,
+      "gzip": 1049,
+      "brotli": 931,
+      "sha256": "b8241738387865b106ab44f267b0e8218da2ac8054fdb9530f1e0d594ea7a0ae"
+    },
+    {
+      "path": "dist/collection/components/breadcrumb/breadcrumb.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 2524,
+      "gzip": 616,
+      "brotli": 540,
+      "sha256": "455520382df92473f64b3e3dc2e98062e7c6f2cc2c7b59543ca4d55d703b206e"
+    },
+    {
+      "path": "dist/collection/components/breadcrumb/breadcrumb.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 5929,
+      "gzip": 1386,
+      "brotli": 1286,
+      "sha256": "4f3449a609d13ab5d2dbb3bd9e9bc2494d758e90fd1d498f04aa2a34ab70556e"
+    },
+    {
+      "path": "dist/collection/components/button/button.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 32044,
+      "gzip": 2577,
+      "brotli": 2562,
+      "sha256": "8127d177f12fb602c0ee86a736797d17621ad0cf50b00c66541bd8b94a3642e6"
+    },
+    {
+      "path": "dist/collection/components/button/button.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 7978,
+      "gzip": 1581,
+      "brotli": 1441,
+      "sha256": "49a966ca5bd1dbba30530b6da1b37a2c3d46f10c4bd81b5341425ed6374b55ef"
+    },
+    {
+      "path": "dist/collection/components/calendars/calendars.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 57922,
+      "gzip": 3815,
+      "brotli": 3707,
+      "sha256": "0dfe62402963628c8d1b5ba7ce30f36580b321bdac6b8edac8dd04f601274c8a"
+    },
+    {
+      "path": "dist/collection/components/calendars/eui-calendar-body/eui-calendar-day.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 15358,
+      "gzip": 2809,
+      "brotli": 2682,
+      "sha256": "1c226eba06a82232302b257b25cf2bbb36ab6f9a17e4e24ca4f667ae04c635cc"
+    },
+    {
+      "path": "dist/collection/components/calendars/eui-calendar-body/eui-calendar-header.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 10594,
+      "gzip": 2130,
+      "brotli": 2019,
+      "sha256": "79892b42fa315aac29618a28ab5744bda97102a60938708a3102023db2692a11"
+    },
+    {
+      "path": "dist/collection/components/calendars/eui-calendar-body/eui-calendar-month.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 12461,
+      "gzip": 2417,
+      "brotli": 2293,
+      "sha256": "4e858e1db08206f14b8f65e3daff886ca7e377cd9bfd3146be92c53fa9dfc329"
+    },
+    {
+      "path": "dist/collection/components/calendars/eui-calendar-body/eui-calendar-navigator.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 12145,
+      "gzip": 2457,
+      "brotli": 2330,
+      "sha256": "f920e9fadb196991c13ed2dba5f3040b75d2ffbb377b5f781add22086819815a"
+    },
+    {
+      "path": "dist/collection/components/calendars/eui-calendar-body/eui-calendar-week.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 15786,
+      "gzip": 3216,
+      "brotli": 3054,
+      "sha256": "1db68c28d0fdb3c500962489ae28e4eab137a170ac76e3847fe6d05fc712d94a"
+    },
+    {
+      "path": "dist/collection/components/calendars/eui-calendar-body/eui-calendar-year.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 5317,
+      "gzip": 1086,
+      "brotli": 998,
+      "sha256": "6fd55ba68f8eb63c2203f9007f5de02f6a998e478318f6af277240e37ef7d2fc"
+    },
+    {
+      "path": "dist/collection/components/calendars/eui-calendar-body/eui-decade-card.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 9620,
+      "gzip": 1840,
+      "brotli": 1723,
+      "sha256": "0eed110be1eec0aea1d886be3a895922046874fe2cfbce6234de5261377181c6"
+    },
+    {
+      "path": "dist/collection/components/calendars/eui-calendar-body/eui-month-card.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 13356,
+      "gzip": 2477,
+      "brotli": 2360,
+      "sha256": "8a425e818436ecb51bddb8bb12beb593686b5ac5487e45ad5965a3d7762999f0"
+    },
+    {
+      "path": "dist/collection/components/calendars/eui-calendar-body/eui-year-card.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 9531,
+      "gzip": 1985,
+      "brotli": 1872,
+      "sha256": "dad157e9f9934c6d00c91c1e71f452b9dc8620cbd88ca91031d24eb81a017b98"
+    },
+    {
+      "path": "dist/collection/components/calendars/eui-calendar.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 10637,
+      "gzip": 1750,
+      "brotli": 1662,
+      "sha256": "a9f2e2f03fb617da4a6605cc258d698585c5b17e8850b7b1c1888e7249907bed"
+    },
+    {
+      "path": "dist/collection/components/card/card.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 4268,
+      "gzip": 885,
+      "brotli": 768,
+      "sha256": "9da81eb050d19e86970e6c0bd16b9c96fc4645104a4643e8f421d79b3d89097b"
+    },
+    {
+      "path": "dist/collection/components/card/card.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 5596,
+      "gzip": 1192,
+      "brotli": 1094,
+      "sha256": "f0ef8b950fb01f017ecda6ff6f4741ba7270633654b38cfe80231d84acb0ad87"
+    },
+    {
+      "path": "dist/collection/components/checkbox/checkbox.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 4355,
+      "gzip": 932,
+      "brotli": 838,
+      "sha256": "d320e0f80cc6c578c6cdba039bb354e6c5388db3c75e989072f87993d7bbeb87"
+    },
+    {
+      "path": "dist/collection/components/checkbox/checkbox.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 20973,
+      "gzip": 3626,
+      "brotli": 3484,
+      "sha256": "517e4462969e4562f88062ab2e408ff148e81a3343bb216d6d544b1f86bc17dc"
+    },
+    {
+      "path": "dist/collection/components/chips/chips.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 12094,
+      "gzip": 2047,
+      "brotli": 1906,
+      "sha256": "e8734c8e9aa8b32cc6b5de398b954452cf4bdcb5ca30774b13fded57ff7aa613"
+    },
+    {
+      "path": "dist/collection/components/chips/chips.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 43835,
+      "gzip": 7172,
+      "brotli": 7054,
+      "sha256": "2df3a75c60c5e9214a723118bc69b4a14508af4a5ea0e766738a8fd4cfb2e546"
+    },
+    {
+      "path": "dist/collection/components/color-picker/color-picker.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 6677,
+      "gzip": 1511,
+      "brotli": 1371,
+      "sha256": "99a0a4d8dad93a561a2f436c1f5941c1b1aec11bbf61dc850ec779355ee37452"
+    },
+    {
+      "path": "dist/collection/components/color-picker/color-picker.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 38914,
+      "gzip": 7287,
+      "brotli": 7047,
+      "sha256": "9dc5c80ce8c56a377e89f726bbfbc48ccef3dbce32d309170f8f966d9e8355f6"
+    },
+    {
+      "path": "dist/collection/components/datepicker/datepicker.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 6613,
+      "gzip": 1309,
+      "brotli": 1172,
+      "sha256": "52ca9b60717733ce95486938e2694e0b6c192855aca3065d1ae8d149704ad65b"
+    },
+    {
+      "path": "dist/collection/components/datepicker/datepicker.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 44183,
+      "gzip": 6517,
+      "brotli": 6349,
+      "sha256": "b9cf3e31fa49b79bf03935f412a2fec60bc3c7533e09f55504126702e9edfe7c"
+    },
+    {
+      "path": "dist/collection/components/dialogue/dialogue.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 2107,
+      "gzip": 552,
+      "brotli": 470,
+      "sha256": "50a2e67fb7f722b594c2766992c60d546d2b7de9366d4a13ca206f2881cf3f68"
+    },
+    {
+      "path": "dist/collection/components/dialogue/dialogue.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 7602,
+      "gzip": 2236,
+      "brotli": 2078,
+      "sha256": "d2177755ec9f66bb2a001d4d3cfbfb700ee0a58aa365ca0f27b8107a6dbf1b4c"
+    },
+    {
+      "path": "dist/collection/components/dropdown/dropdown.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 3818,
+      "gzip": 1103,
+      "brotli": 985,
+      "sha256": "3c966375316bb02281158a259cf87bd98ba58b09686c350d58508a25f6f46ccc"
+    },
+    {
+      "path": "dist/collection/components/dropdown/dropdown.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 36125,
+      "gzip": 5371,
+      "brotli": 5239,
+      "sha256": "f5cdfd5b495d31d068f3c35151f8aa594fbb911d21c8796d6497f14240d519c0"
+    },
+    {
+      "path": "dist/collection/components/empty-state/empty-state.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 509,
+      "gzip": 218,
+      "brotli": 184,
+      "sha256": "4cc7236ae426f56f7eedf582c3a7f8ec4498fc737c9eceaa4c05b0a2db3ac744"
+    },
+    {
+      "path": "dist/collection/components/empty-state/empty-state.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 6797,
+      "gzip": 1397,
+      "brotli": 1296,
+      "sha256": "e11b257d03b61df5a5411d0e843fce1e4bcb451a93da404bc0092b75b1ff7033"
+    },
+    {
+      "path": "dist/collection/components/feed/feed.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 6939,
+      "gzip": 820,
+      "brotli": 755,
+      "sha256": "a7142222c0aedfc332cbac0438202c7da2ba5d7882387ecd77e6827b55b9257c"
+    },
+    {
+      "path": "dist/collection/components/feed/feed.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 8464,
+      "gzip": 1795,
+      "brotli": 1686,
+      "sha256": "bc38d7c108b5e6a82c5f7339ee7f5eb4a1edc7749356d6e2c4a0a6c07b37780d"
+    },
+    {
+      "path": "dist/collection/components/icon/icon.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 405,
+      "gzip": 221,
+      "brotli": 171,
+      "sha256": "a4c6aa6fd8d8cbeb562aeb73afb4cdf3bddba322bf816ae8721d41433556a472"
+    },
+    {
+      "path": "dist/collection/components/icon/icon.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 5803,
+      "gzip": 1425,
+      "brotli": 1325,
+      "sha256": "992206f4405a9f7243a95378fc9bea16e5fdde3f30a2d65e2c0f89af3ddcc3d8"
+    },
+    {
+      "path": "dist/collection/components/icon/iconPaint.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 1339,
+      "gzip": 754,
+      "brotli": 664,
+      "sha256": "ab38f2efd5c29c15f1fe67a842c9d42e2df30f28e164ae14f247e1586ea218df"
+    },
+    {
+      "path": "dist/collection/components/input/input.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 10043,
+      "gzip": 1576,
+      "brotli": 1451,
+      "sha256": "bad5de9a69cb16b50b45216934dcfd78759dff6b37043fa7c08c01ca75577ee0"
+    },
+    {
+      "path": "dist/collection/components/input/input.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 42778,
+      "gzip": 6439,
+      "brotli": 6225,
+      "sha256": "092ca7562c67d1d929cddec410f899871e1e68ebe15d3773237bb73e17c96087"
+    },
+    {
+      "path": "dist/collection/components/knob/knob.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 1677,
+      "gzip": 494,
+      "brotli": 430,
+      "sha256": "d29ef07d0098824b66242f6c693c9ccfbb5f63a982b9e1c4e6b741445f4d723b"
+    },
+    {
+      "path": "dist/collection/components/knob/knob.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 10850,
+      "gzip": 2550,
+      "brotli": 2415,
+      "sha256": "0490ac71aaf73a933ce01c078223d23c4de318dee5322d265579d0be69678eb4"
+    },
+    {
+      "path": "dist/collection/components/paginator/paginator.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 9868,
+      "gzip": 1349,
+      "brotli": 1213,
+      "sha256": "dc2d6d005ca8bf9940e77992ab148fa207372b84ac07538e1d228749d995f541"
+    },
+    {
+      "path": "dist/collection/components/paginator/paginator.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 16255,
+      "gzip": 3038,
+      "brotli": 2920,
+      "sha256": "d3a917d726c6e27bb6f2450d35d0ebd96630e4902974a44f5e061f0e36709a87"
+    },
+    {
+      "path": "dist/collection/components/progress-bar/progress-bar.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 1539,
+      "gzip": 403,
+      "brotli": 357,
+      "sha256": "63ab70e1e1a612943295bc2a194c275277d49b8cb858048bb3e403adfad54ff6"
+    },
+    {
+      "path": "dist/collection/components/progress-bar/progress-bar.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 5563,
+      "gzip": 1401,
+      "brotli": 1313,
+      "sha256": "1bca8e4d6d3920114516c9a73ea4e97d17e310d1fa49cc3d7c8016410a047e3e"
+    },
+    {
+      "path": "dist/collection/components/radio-group/radio-group.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 20165,
+      "gzip": 2960,
+      "brotli": 2836,
+      "sha256": "6d917802f4979fb632c73814effd54790a217ea1ce0005c3b7e027832db573c3"
+    },
+    {
+      "path": "dist/collection/components/radio-group/radio.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 4676,
+      "gzip": 898,
+      "brotli": 789,
+      "sha256": "3879758b3e6f4b28d0b6f4a494cfd9f92ff6ccb5481c5b7fad41e285e33b86ce"
+    },
+    {
+      "path": "dist/collection/components/radio-group/radio.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 12349,
+      "gzip": 2499,
+      "brotli": 2374,
+      "sha256": "73678c3682cff9eeb2779ecee497edec0e5c6f6ad01521601c565cd3ac5bccaf"
+    },
+    {
+      "path": "dist/collection/components/side-nav/side-nav.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 5818,
+      "gzip": 1248,
+      "brotli": 1119,
+      "sha256": "90538c8a65ae648f87f22386b5a7501e233b375b40022352a80fbb249b7ef520"
+    },
+    {
+      "path": "dist/collection/components/side-nav/side-nav.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 11925,
+      "gzip": 2935,
+      "brotli": 2756,
+      "sha256": "c40e31a605fc1cc59b4fe183c9477c55914fd5e8cdae7de527bbbceee248fc62"
+    },
+    {
+      "path": "dist/collection/components/slider/slider.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 3353,
+      "gzip": 777,
+      "brotli": 697,
+      "sha256": "6c5f7110d3e063e265c6b73581e7038d49d94ab2cd449cee4a83fb5004b830ad"
+    },
+    {
+      "path": "dist/collection/components/slider/slider.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 21024,
+      "gzip": 3736,
+      "brotli": 3591,
+      "sha256": "f2b4096ba18421b420d5ab891366175927f2110d537363185fc7c8c63b50b33e"
+    },
+    {
+      "path": "dist/collection/components/snackbar/snackbar.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 5205,
+      "gzip": 854,
+      "brotli": 778,
+      "sha256": "13da0a1b8e0cbd245a1edaca3a4b50971999be1bb9c615d8642c12e6243a9d9a"
+    },
+    {
+      "path": "dist/collection/components/snackbar/snackbar.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 14538,
+      "gzip": 2908,
+      "brotli": 2735,
+      "sha256": "f9e7d82acfc4343a79e99efbbbf3c16b74ea2a87c2621f671640be13a00920fc"
+    },
+    {
+      "path": "dist/collection/components/stat/stat.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 2983,
+      "gzip": 580,
+      "brotli": 513,
+      "sha256": "e00341549702d26dde16594927455c701c896da488c6d2003a2ef6bb8b7ab144"
+    },
+    {
+      "path": "dist/collection/components/stat/stat.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 4459,
+      "gzip": 923,
+      "brotli": 857,
+      "sha256": "1a8586ecae3a695b6857443018fe37976af6d37ebd710318b923bc18fc1f85fc"
+    },
+    {
+      "path": "dist/collection/components/stepper/stepper.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 5547,
+      "gzip": 1196,
+      "brotli": 1075,
+      "sha256": "725ba3daa0f01ca669a59ee01db54f05e79c5dabc405fa3afc2206e889d53337"
+    },
+    {
+      "path": "dist/collection/components/stepper/stepper.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 15063,
+      "gzip": 2733,
+      "brotli": 2599,
+      "sha256": "985190910ce520c359e2fc959632dec9c955ac29cbcd08b5ff7bdea1226cf3d5"
+    },
+    {
+      "path": "dist/collection/components/tab/tab.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 5791,
+      "gzip": 950,
+      "brotli": 859,
+      "sha256": "6e58a9f96c392280f423e25c813848b1526ca13721e5e43764a297ce753929ae"
+    },
+    {
+      "path": "dist/collection/components/tab/tab.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 15419,
+      "gzip": 2833,
+      "brotli": 2711,
+      "sha256": "665acffcd45fe14752ce00ad2f7b233dad481071502725b0372cd7da71567921"
+    },
+    {
+      "path": "dist/collection/components/textarea/textarea.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 10629,
+      "gzip": 1621,
+      "brotli": 1480,
+      "sha256": "808cff072bbbadd89bdbaecc5935fae437877d525cabeb13e1cae3bdabc86d9e"
+    },
+    {
+      "path": "dist/collection/components/textarea/textarea.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 40679,
+      "gzip": 6151,
+      "brotli": 5993,
+      "sha256": "b23e782f5967674fa124acfc70b36b67e3eef55d39978306868f25fe15229a57"
+    },
+    {
+      "path": "dist/collection/components/toggle/toggle.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 5303,
+      "gzip": 928,
+      "brotli": 824,
+      "sha256": "99214700e4d52bd7af535c8127b73f4e76c310bfe70038b0183974deb217a027"
+    },
+    {
+      "path": "dist/collection/components/toggle/toggle.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 19700,
+      "gzip": 3454,
+      "brotli": 3322,
+      "sha256": "ead3ca045f540e81f78dd8f972effcd6c0cd168cf365cc2262540524d26daccf"
+    },
+    {
+      "path": "dist/collection/components/tree/tree.css",
+      "group": "dist/collection",
+      "kind": "css",
+      "raw": 4725,
+      "gzip": 1062,
+      "brotli": 964,
+      "sha256": "10e1c9a66a6cac4d64731166f3ede2366624ed1319ccba38f3dc7d9693b399a1"
+    },
+    {
+      "path": "dist/collection/components/tree/tree.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 11680,
+      "gzip": 2963,
+      "brotli": 2797,
+      "sha256": "b3a3d716dbc32fb888e65e68cdd7091b8d12d66989b4a2c8bd2719e6bc1329c6"
+    },
+    {
+      "path": "dist/collection/fonts/HubotSans[slnt,wdth,wght].woff2",
+      "group": "dist/collection",
+      "kind": "font",
+      "raw": 170164,
+      "gzip": 170126,
+      "brotli": 170169,
+      "sha256": "6fde78d84ace752ab0b71969ac2ce66021934cf18c2d435b692ce23b5f726ed5"
+    },
+    {
+      "path": "dist/collection/fonts/YekanBakhNoEn-VF.woff2",
+      "group": "dist/collection",
+      "kind": "font",
+      "raw": 124644,
+      "gzip": 124702,
+      "brotli": 124649,
+      "sha256": "bdd4a5f0782eebc0d2362ba3b3bf9c1f752937b5705f11fd999a421a5080f102"
+    },
+    {
+      "path": "dist/collection/index.js",
+      "group": "dist/collection",
+      "kind": "javascript",
+      "raw": 145,
+      "gzip": 128,
+      "brotli": 112,
+      "sha256": "9430ca70fe8ce47ce383c118824d15e59cbdafbfb9e39efc8dac9e58ebf42fde"
+    },
+    {
+      "path": "dist/components.d.ts",
+      "group": "dist",
+      "kind": "declaration",
+      "raw": 12601,
+      "gzip": 3475,
+      "brotli": 3296,
+      "sha256": "c0c3cc824deb70064970123daeed3844bec7665a36c4b8f07a1fd9c073c0fc79"
+    },
+    {
+      "path": "dist/components.json",
+      "group": "dist",
+      "kind": "other",
+      "raw": 343658,
+      "gzip": 16062,
+      "brotli": 10727,
+      "sha256": "08004756fb05117f6bd9cd5fd42e1a3c1e9d6d4640d6e7cf733429929f0ba58a"
+    },
+    {
+      "path": "dist/components/eui-auto-complete.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 360,
+      "gzip": 225,
+      "brotli": 195,
+      "sha256": "094e3f5d57c27447fbf8e7eefd3251c9656d6f34a3319c2bc61f3c47ee71bbcd"
+    },
+    {
+      "path": "dist/components/eui-auto-complete.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 14227,
+      "gzip": 4037,
+      "brotli": 3808,
+      "sha256": "296e6fa5289d4700c20ef292fc15549a97510a42cc906ff030b0e8aee701bba8"
+    },
+    {
+      "path": "dist/components/eui-badge.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 325,
+      "gzip": 220,
+      "brotli": 188,
+      "sha256": "78fa87ddf6126d2236257ab5199c477bda990e33852b005ba42cc276c40e9184"
+    },
+    {
+      "path": "dist/components/eui-badge.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 103,
+      "gzip": 113,
+      "brotli": 88,
+      "sha256": "c77963ba0321cfc9445206c60da7744964c8dc27e2fb0c9c66181df59732ae22"
+    },
+    {
+      "path": "dist/components/eui-breadcrumb.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 350,
+      "gzip": 223,
+      "brotli": 191,
+      "sha256": "c97502f61d97451c48c56a0a1358e6d851144486638c729e0ceefd86296a0471"
+    },
+    {
+      "path": "dist/components/eui-breadcrumb.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 4218,
+      "gzip": 1487,
+      "brotli": 1343,
+      "sha256": "c1a72b7781471256032662507cb5ac16ffdf5377d775153ec4cd4167168cabaf"
+    },
+    {
+      "path": "dist/components/eui-button.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 330,
+      "gzip": 220,
+      "brotli": 187,
+      "sha256": "c44006d250d0b1e9b584f90ae1b58aab0b27e21341c68b27627ac6ca2222062b"
+    },
+    {
+      "path": "dist/components/eui-button.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 104,
+      "gzip": 114,
+      "brotli": 89,
+      "sha256": "c5e34f574b4c5355465e8ff29ac5d6b8dd85466e237b84f6bb132a3eeac59d18"
+    },
+    {
+      "path": "dist/components/eui-calendar-header.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 370,
+      "gzip": 226,
+      "brotli": 196,
+      "sha256": "3f0c0c86c4ed2b84d4780821dc292cff4c466e9d4ced5f976d6a72439eb86f8c"
+    },
+    {
+      "path": "dist/components/eui-calendar-header.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 112,
+      "gzip": 121,
+      "brotli": 95,
+      "sha256": "68767a993e6959aadc4332d277092927a1693967dd086371083f0740822c1bc7"
+    },
+    {
+      "path": "dist/components/eui-calendar-navigator.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 385,
+      "gzip": 230,
+      "brotli": 198,
+      "sha256": "11c32b9a7276b531a81d23f911b2c2dcfde2dce857cdcb40f6e025c747b98a78"
+    },
+    {
+      "path": "dist/components/eui-calendar-navigator.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 115,
+      "gzip": 123,
+      "brotli": 97,
+      "sha256": "e26901834440b7258e95e4a0d658dbf0d9c8a14489569303e7afff825bb913b3"
+    },
+    {
+      "path": "dist/components/eui-calendar.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 340,
+      "gzip": 221,
+      "brotli": 192,
+      "sha256": "6f9b46fa7e9bf0c40aa49cea64332e88e91458c17899c02c291621d3d4365fde"
+    },
+    {
+      "path": "dist/components/eui-calendar.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 57030,
+      "gzip": 4912,
+      "brotli": 4593,
+      "sha256": "b42412027711eed9d7d4e597f0d0d911a847bea86ec8763a54a65af7b1aa4b36"
+    },
+    {
+      "path": "dist/components/eui-card.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 320,
+      "gzip": 217,
+      "brotli": 188,
+      "sha256": "aa79ec448ffbb554811fd6770ce391d4975b433a6aa27b7c0a446a1609905383"
+    },
+    {
+      "path": "dist/components/eui-card.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 5091,
+      "gzip": 1561,
+      "brotli": 1400,
+      "sha256": "17c12558249a18f2676ab3369d91031c61dc2aa3503e893b3216f2df25df11e9"
+    },
+    {
+      "path": "dist/components/eui-checkbox.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 340,
+      "gzip": 223,
+      "brotli": 189,
+      "sha256": "8712104a79e8fc5e702864416da26b594270434789c0bd3e8e6aa484306499a5"
+    },
+    {
+      "path": "dist/components/eui-checkbox.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 9653,
+      "gzip": 2980,
+      "brotli": 2834,
+      "sha256": "410a06e8723568a242a4ef96ca4437d21955a2707591e709bce1c2701a969005"
+    },
+    {
+      "path": "dist/components/eui-chips.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 325,
+      "gzip": 219,
+      "brotli": 188,
+      "sha256": "40da6c8dfd4df7ad7f5291ba63eee134cb80c31fa5073758ee4cf1b656c2fa4c"
+    },
+    {
+      "path": "dist/components/eui-chips.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 28522,
+      "gzip": 6826,
+      "brotli": 6586,
+      "sha256": "686726b8c045dcd626d6d88ecd8341c9828e0314ad77c0670d92b2e201fde081"
+    },
+    {
+      "path": "dist/components/eui-color-picker.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 355,
+      "gzip": 225,
+      "brotli": 195,
+      "sha256": "01844f8117d19c7b46d8dd42fd1364d236346a2b8a567a95ce40684c368feaa4"
+    },
+    {
+      "path": "dist/components/eui-color-picker.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 24328,
+      "gzip": 6789,
+      "brotli": 6483,
+      "sha256": "17c5510c1b3a3b6ee5f28b1c811eb953923da71d13ecb749bf50595c064fe19d"
+    },
+    {
+      "path": "dist/components/eui-datepicker.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 350,
+      "gzip": 223,
+      "brotli": 193,
+      "sha256": "261aed5954483ab0a0754bd296fad57416411038dc2546c8e9f456b3c12e9aca"
+    },
+    {
+      "path": "dist/components/eui-datepicker.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 24173,
+      "gzip": 5982,
+      "brotli": 5720,
+      "sha256": "a4d3af020b19f6a117468cbf47c2beae80535c3745791a441d7c46b0649da1de"
+    },
+    {
+      "path": "dist/components/eui-day-view.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 335,
+      "gzip": 222,
+      "brotli": 189,
+      "sha256": "9e321959b2a35abedfde43507a8f1749ca550eaab0ecd03c93787da03874d3b9"
+    },
+    {
+      "path": "dist/components/eui-day-view.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 105,
+      "gzip": 115,
+      "brotli": 91,
+      "sha256": "05c1b3fecdb3813006ceba6d09bd02ca7cd696deedf07d42cbe89b51b55c9974"
+    },
+    {
+      "path": "dist/components/eui-decade-card.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 350,
+      "gzip": 223,
+      "brotli": 193,
+      "sha256": "e9ba623d7ce8fc36a1a0df20565c9f665af8d641b342611d75de6658348625f0"
+    },
+    {
+      "path": "dist/components/eui-decade-card.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 108,
+      "gzip": 116,
+      "brotli": 93,
+      "sha256": "13943156e4ccc7871da4096c4efb5329c485eff82fc5a5fc48d368b3e47068d5"
+    },
+    {
+      "path": "dist/components/eui-dialogue.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 340,
+      "gzip": 222,
+      "brotli": 192,
+      "sha256": "80f9ccc6efbfecdceecdc9ce3ed4b1f5ee8e734017b864888202dd70b1a24d1f"
+    },
+    {
+      "path": "dist/components/eui-dialogue.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 5225,
+      "gzip": 2088,
+      "brotli": 1928,
+      "sha256": "acd9b4f7430332e3114e5ddbe5eb6a79d393b81810b441af37d6f2a1a1651619"
+    },
+    {
+      "path": "dist/components/eui-dropdown.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 340,
+      "gzip": 222,
+      "brotli": 192,
+      "sha256": "e0c51301a47b2dc37317a887f6b4b56cca03196e3c6a5a3ee3ed27c9665daf2f"
+    },
+    {
+      "path": "dist/components/eui-dropdown.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 106,
+      "gzip": 114,
+      "brotli": 90,
+      "sha256": "e72335b134e555146bb766a6762e4f24ee41debb67e6e31d61321ee9a3ef1d94"
+    },
+    {
+      "path": "dist/components/eui-empty-state.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 350,
+      "gzip": 222,
+      "brotli": 192,
+      "sha256": "6ddd344300e8602c712935d1630ba755f96a9e940f16bab953c684c7668a6961"
+    },
+    {
+      "path": "dist/components/eui-empty-state.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 2667,
+      "gzip": 1244,
+      "brotli": 1147,
+      "sha256": "74b8915b4b07e1f5b4dbc6b84abd4d1aca41756b4559e432a763514938ef183c"
+    },
+    {
+      "path": "dist/components/eui-feed.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 320,
+      "gzip": 217,
+      "brotli": 187,
+      "sha256": "f0be1208449346874d947f0db10a6b7d9eb4259301ef792cb0ed016eef51e2e8"
+    },
+    {
+      "path": "dist/components/eui-feed.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 9311,
+      "gzip": 1941,
+      "brotli": 1813,
+      "sha256": "c0761bc54f61160ec487aeaf7aed7bb95126458d39bee4eaf4081e9ce8495ce8"
+    },
+    {
+      "path": "dist/components/eui-icon.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 320,
+      "gzip": 218,
+      "brotli": 187,
+      "sha256": "ce75c7c3c53dd2e1475c33fb348b9d10b8e8a0825184075eaf5860032c12e002"
+    },
+    {
+      "path": "dist/components/eui-icon.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 102,
+      "gzip": 112,
+      "brotli": 86,
+      "sha256": "32f083951dcd9c7578fdd6f2bf3a9da67e2b4843154daeb507cb152c2ef63a4e"
+    },
+    {
+      "path": "dist/components/eui-input.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 325,
+      "gzip": 219,
+      "brotli": 188,
+      "sha256": "5b7a6505d592bde1ccacc1df2b9d42d8d8fdf04c462d6b1cd9bc71eba7a6e967"
+    },
+    {
+      "path": "dist/components/eui-input.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 103,
+      "gzip": 113,
+      "brotli": 88,
+      "sha256": "de6bc17bd1a25405d364e76113961b291dcddd33126bbf104be1c46e005206eb"
+    },
+    {
+      "path": "dist/components/eui-knob.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 320,
+      "gzip": 218,
+      "brotli": 187,
+      "sha256": "24b97ad39758c3b7c098a5bdfe37f11913330d7102f0d51721bc0ed87c8062d3"
+    },
+    {
+      "path": "dist/components/eui-knob.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 5851,
+      "gzip": 2188,
+      "brotli": 2076,
+      "sha256": "22bfabe6bb0a136dd1698fd8f7590ee3e1d0722f5181e529bf7c03d37ed9c0ef"
+    },
+    {
+      "path": "dist/components/eui-month-card.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 345,
+      "gzip": 222,
+      "brotli": 191,
+      "sha256": "0896778c21597c169276edacc651a7a85cb45359c494cbcce4a15d335c87203d"
+    },
+    {
+      "path": "dist/components/eui-month-card.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 107,
+      "gzip": 115,
+      "brotli": 90,
+      "sha256": "7b866cb2262eae8c00b99819f1ad2a827c05660970305412e22e5b86e62dd747"
+    },
+    {
+      "path": "dist/components/eui-month-view.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 345,
+      "gzip": 222,
+      "brotli": 192,
+      "sha256": "4a5060ab612ff601532e7f31ba52dfd2c0a634c499126f79be9b5d890683ec0a"
+    },
+    {
+      "path": "dist/components/eui-month-view.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 107,
+      "gzip": 116,
+      "brotli": 92,
+      "sha256": "d2659fcf277b3a1bac12f1aa1aacb17c79c60a37c029ea6c9a0ed52ca429b661"
+    },
+    {
+      "path": "dist/components/eui-paginator.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 345,
+      "gzip": 223,
+      "brotli": 192,
+      "sha256": "43850dcbd1b8d28596faccbe111e3791c2d874452f8c6435936a0983b0e3c035"
+    },
+    {
+      "path": "dist/components/eui-paginator.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 14726,
+      "gzip": 3288,
+      "brotli": 3077,
+      "sha256": "f44dd1d08548cae12350e55748b367a6dabfcf07b56a54007c98ff8e1da29df2"
+    },
+    {
+      "path": "dist/components/eui-progressbar.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 355,
+      "gzip": 225,
+      "brotli": 192,
+      "sha256": "12165a0bff12d7c4856bb542f42ad9188958712a059c4d1b13c6d96957c58dd4"
+    },
+    {
+      "path": "dist/components/eui-progressbar.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 3065,
+      "gzip": 1217,
+      "brotli": 1123,
+      "sha256": "3af121ce3d7be7935b19843e97a9c6bd6d3feac4388de22c273b129b65bf6899"
+    },
+    {
+      "path": "dist/components/eui-radio-group.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 350,
+      "gzip": 224,
+      "brotli": 191,
+      "sha256": "7bbc062793b3c409e7ff205ba83d9fd6ac76bf9f740d529de28b6dda024c9d89"
+    },
+    {
+      "path": "dist/components/eui-radio-group.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 9547,
+      "gzip": 2512,
+      "brotli": 2364,
+      "sha256": "7d573602ca6615d6205f9f13f037ba53540e4b6905941e0107bf419a668f7723"
+    },
+    {
+      "path": "dist/components/eui-radio.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 325,
+      "gzip": 219,
+      "brotli": 188,
+      "sha256": "dd0e3a04a439d1db5ef8fe3c4f42fddaddcbbe7aeb73f4312ecd5147bba9d292"
+    },
+    {
+      "path": "dist/components/eui-radio.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 9257,
+      "gzip": 2617,
+      "brotli": 2449,
+      "sha256": "6ec884b6700a61048f37ab360d1056ba7fbcac128e3a374786c5084d5e63a6bf"
+    },
+    {
+      "path": "dist/components/eui-side-nav.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 335,
+      "gzip": 222,
+      "brotli": 192,
+      "sha256": "8c0f7929c3ba4d073c5ed953fb488cf37f3ed297bc1ea90c2ae6c40739be87fe"
+    },
+    {
+      "path": "dist/components/eui-side-nav.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 9996,
+      "gzip": 3115,
+      "brotli": 2893,
+      "sha256": "a44cdfbf23b47161b8b8a90d424d3d0537c231aff558a5e167df5c56a98af82a"
+    },
+    {
+      "path": "dist/components/eui-slider.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 330,
+      "gzip": 220,
+      "brotli": 190,
+      "sha256": "4fd8cb26ff62b7d0bf6dc18997088b156d2f5bb712e9ec0241d0027115c264b0"
+    },
+    {
+      "path": "dist/components/eui-slider.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 9967,
+      "gzip": 3051,
+      "brotli": 2883,
+      "sha256": "8defa7690f1079af3ddee45b60ee61cf8a3721767d015d3873efdd1553de5f1f"
+    },
+    {
+      "path": "dist/components/eui-snackbar.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 340,
+      "gzip": 223,
+      "brotli": 192,
+      "sha256": "2fa9cc76aafe8b0f20ec6c65c3e6b4c2ddfdf1b0bfcbf3d101034959352db5ed"
+    },
+    {
+      "path": "dist/components/eui-snackbar.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 9940,
+      "gzip": 2892,
+      "brotli": 2709,
+      "sha256": "12846856ad9ff04297b6c8412327894924f2b0ee13075ff50c1e59fa07512295"
+    },
+    {
+      "path": "dist/components/eui-stat.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 320,
+      "gzip": 217,
+      "brotli": 187,
+      "sha256": "7bfdba2b73679a75b0fbcb6e88ab2cf77d953484c6242e1e393d8ea343c37de7"
+    },
+    {
+      "path": "dist/components/eui-stat.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 3730,
+      "gzip": 1051,
+      "brotli": 942,
+      "sha256": "5e6d8883c00225d464b2c5989b1a9323170bb8ebc027ee1b9a08c6293bc20417"
+    },
+    {
+      "path": "dist/components/eui-stepper.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 335,
+      "gzip": 220,
+      "brotli": 191,
+      "sha256": "ef64b7b9b658f35807f0086d987e1528167948cb8a84b9d6daa798de7c85fa34"
+    },
+    {
+      "path": "dist/components/eui-stepper.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 9967,
+      "gzip": 3191,
+      "brotli": 2968,
+      "sha256": "cdf6d9362d785972c64f76db2835aaa70a82703d8388f738bec3aaa4764ae868"
+    },
+    {
+      "path": "dist/components/eui-tab.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 315,
+      "gzip": 217,
+      "brotli": 187,
+      "sha256": "64e02c9bdc0274dd50873663ef28eae32d3fe1943935f608c4d42a4f818fd501"
+    },
+    {
+      "path": "dist/components/eui-tab.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 10057,
+      "gzip": 2729,
+      "brotli": 2566,
+      "sha256": "a9816c7c16d5dec67114e648e9ac68f208bb15018502f5340fb423d18ddee1f0"
+    },
+    {
+      "path": "dist/components/eui-textarea.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 340,
+      "gzip": 221,
+      "brotli": 190,
+      "sha256": "4edf971ef4b9211dce807b8c1916129eb5738165105f61dea1239a2340e02c9b"
+    },
+    {
+      "path": "dist/components/eui-textarea.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 21597,
+      "gzip": 5211,
+      "brotli": 4999,
+      "sha256": "22a7e75d35f8dfba53f861d70498b687a6e514ce411a48ec730dc43f9260ad09"
+    },
+    {
+      "path": "dist/components/eui-toggle.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 330,
+      "gzip": 220,
+      "brotli": 190,
+      "sha256": "67097798ce1493ea1da286ac3b5560bf9f2145d1e1e3ead18d0fcf12bb852c85"
+    },
+    {
+      "path": "dist/components/eui-toggle.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 11699,
+      "gzip": 3233,
+      "brotli": 3051,
+      "sha256": "2566fadf9e71cffbb91928b59e001bbb09b977659ce55a5bfeb5ee96213e7a62"
+    },
+    {
+      "path": "dist/components/eui-tree.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 320,
+      "gzip": 217,
+      "brotli": 187,
+      "sha256": "c87fd15ba24768be3f75826d4ead26583ee7f08164f180f67da51dafae0fd355"
+    },
+    {
+      "path": "dist/components/eui-tree.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 9169,
+      "gzip": 3090,
+      "brotli": 2874,
+      "sha256": "616ca8d6d148529b1b534eab45866fc2f859eca4cae6a0df1d4ef9037927812f"
+    },
+    {
+      "path": "dist/components/eui-week-view.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 340,
+      "gzip": 222,
+      "brotli": 190,
+      "sha256": "e24ff9eecab9af5e1d5fc55fada7b0b3c49c7917d8ea23925c78640eb0b8a050"
+    },
+    {
+      "path": "dist/components/eui-week-view.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 106,
+      "gzip": 116,
+      "brotli": 92,
+      "sha256": "544a03a72f967d92f3b0ebd3ceff5f5944a50a78ba8451bf2de066c2c1bc7f10"
+    },
+    {
+      "path": "dist/components/eui-year-card.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 340,
+      "gzip": 222,
+      "brotli": 193,
+      "sha256": "e5c9a7dffd6d9e1980f9b3fdc0926e76f58303a358c6072fd9d1b7b3489909a0"
+    },
+    {
+      "path": "dist/components/eui-year-card.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 106,
+      "gzip": 116,
+      "brotli": 91,
+      "sha256": "3c310e01be0f589373cd2bca9d71d043a66ebd709181232c100c216dde1c20c0"
+    },
+    {
+      "path": "dist/components/eui-year.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 320,
+      "gzip": 218,
+      "brotli": 187,
+      "sha256": "82fc62f911bdc1101ba22a7b698ea9870900e081b73f4d28e5cff195b9930dc4"
+    },
+    {
+      "path": "dist/components/eui-year.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 102,
+      "gzip": 112,
+      "brotli": 88,
+      "sha256": "9c4f2fa080497d91cdae4f553e4ab3adb9839e63906f2a93d4ab565e2f82e276"
+    },
+    {
+      "path": "dist/components/index.d.ts",
+      "group": "dist/components",
+      "kind": "declaration",
+      "raw": 8697,
+      "gzip": 1789,
+      "brotli": 1685,
+      "sha256": "2344a456847c2fba19e851ce370c1af655f7870a10e5f1b009dcee0f763e35d4"
+    },
+    {
+      "path": "dist/components/index.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 3863,
+      "gzip": 666,
+      "brotli": 639,
+      "sha256": "6e48328682fb231c2852a6e48ef050cb99a1f29c47829066c696b2266e579134"
+    },
+    {
+      "path": "dist/components/p-8ZC0XgIv.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 54063,
+      "gzip": 4195,
+      "brotli": 3957,
+      "sha256": "2d189221d079eb424af4f1012c28ba665dd8275be285f5160da79b968d355306"
+    },
+    {
+      "path": "dist/components/p-975mQ10Y.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 57668,
+      "gzip": 5751,
+      "brotli": 5422,
+      "sha256": "82e0449037bacae2062ea09435eef15853f81f07bcf69154aade65b1f4a73474"
+    },
+    {
+      "path": "dist/components/p-B4Bs75mk.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 13742,
+      "gzip": 3823,
+      "brotli": 3582,
+      "sha256": "e423f9f03dac76b55980b8f656dddb9570fba5fc1f5bcf18b53ceefe701d3cef"
+    },
+    {
+      "path": "dist/components/p-B5GYJkjP.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 55658,
+      "gzip": 4917,
+      "brotli": 4610,
+      "sha256": "5b830aa6ba7bfa8e9aed0cd19de6d237d63f9ab5ffa067f80094809cf2850908"
+    },
+    {
+      "path": "dist/components/p-B8G63aHM.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 656,
+      "gzip": 333,
+      "brotli": 314,
+      "sha256": "22bbeab80cb6ec710fa103258616dbf83a27a7c7693688b46ffe64f4f2c9aea5"
+    },
+    {
+      "path": "dist/components/p-BGYEMhuW.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 382,
+      "gzip": 253,
+      "brotli": 204,
+      "sha256": "218b6f62978c93202c0f62d4ecf96aa1278ebb36cc3d21938e57889fa469b959"
+    },
+    {
+      "path": "dist/components/p-BJGDGujX.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 256,
+      "gzip": 197,
+      "brotli": 163,
+      "sha256": "4b665fcf9e42448cb0062689f887ca197c757fe0233cab770479ed742fd7c545"
+    },
+    {
+      "path": "dist/components/p-BSRAqGi_.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 57312,
+      "gzip": 5462,
+      "brotli": 5139,
+      "sha256": "9ac1867242d1f96ae236877a6afad53a73351d80756c58663974b022b7dabc58"
+    },
+    {
+      "path": "dist/components/p-BsyiFvVB.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 6038,
+      "gzip": 2401,
+      "brotli": 2257,
+      "sha256": "eefdea01fe5a3a939457c6cdbed5c154d6711f172c23fe0331e4d9f823aa90cf"
+    },
+    {
+      "path": "dist/components/p-BVoxGVJ7.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 1241063,
+      "gzip": 336081,
+      "brotli": 303485,
+      "sha256": "a8c43cc0be60b0f444fb86878ee6016852d87ceb7d65f0ce964c0eb1a03fee7c"
+    },
+    {
+      "path": "dist/components/p-Bw0UUFMM.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 1203,
+      "gzip": 588,
+      "brotli": 558,
+      "sha256": "c16264a8c5c6e628fc59b522bf8d3d324cede98edcae0b9171bfe1fa1672c4e3"
+    },
+    {
+      "path": "dist/components/p-ByQ0To4V.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 2002,
+      "gzip": 878,
+      "brotli": 835,
+      "sha256": "e17fc678124a4534d918adc95697edc160f3955d1624bfad17d27d078a2eece9"
+    },
+    {
+      "path": "dist/components/p-ByZeOpbF.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 4925,
+      "gzip": 1992,
+      "brotli": 1872,
+      "sha256": "47de3930e614056d16b6addccc778a3901b25b2bebd866359b1fb090ef575ad8"
+    },
+    {
+      "path": "dist/components/p-CDPBkcqd.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 57045,
+      "gzip": 5276,
+      "brotli": 4944,
+      "sha256": "b9959f704290c1aba92bbf3a7558045d65f1435545ee981e6929976dee2d6855"
+    },
+    {
+      "path": "dist/components/p-CUD7Aq6k.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 56216,
+      "gzip": 5154,
+      "brotli": 4859,
+      "sha256": "8de33e6ab8576851370e140c1ab2511fa0fc914f05004a0bf9908da8ca3e326f"
+    },
+    {
+      "path": "dist/components/p-Cv2mQaB8.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 1114,
+      "gzip": 510,
+      "brotli": 478,
+      "sha256": "e6954f7bff28edf45185c1ae25cbae89ff43c8101c3b3c73aa348102a15a868e"
+    },
+    {
+      "path": "dist/components/p-CXDb2FAm.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 16021,
+      "gzip": 4552,
+      "brotli": 4322,
+      "sha256": "21e98a3b9b75a36e1c68cbcb84b8fc768193e02e6221616fbf80afb7a1f6efc4"
+    },
+    {
+      "path": "dist/components/p-D43oIub3.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 2779,
+      "gzip": 1280,
+      "brotli": 1187,
+      "sha256": "1f8cc23784a903377a650191439419341c8055f6c7d4fba682537b4d2d3e59ea"
+    },
+    {
+      "path": "dist/components/p-DcDUOOYI.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 500,
+      "gzip": 290,
+      "brotli": 264,
+      "sha256": "e0da39d8aa0ddb2b2102a23862b96edf30c9cb1ebd582da3e66a6d25adc25335"
+    },
+    {
+      "path": "dist/components/p-DE1-hDxr.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 1832,
+      "gzip": 788,
+      "brotli": 717,
+      "sha256": "292b0112b9578f697e5dcb69c07455f0942c90bac756497cb5a80b75e830b45a"
+    },
+    {
+      "path": "dist/components/p-DecGdy21.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 56608,
+      "gzip": 5212,
+      "brotli": 4892,
+      "sha256": "df45933403d2e94adb3eda48c86faefdc995244f3d0ed5ecee7e7853c0d1a738"
+    },
+    {
+      "path": "dist/components/p-DERR2tri.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 994,
+      "gzip": 546,
+      "brotli": 495,
+      "sha256": "8f166690019779732feacf47ea6bfa2794fd8cbf44ad1d5110bf7969bd4fefc7"
+    },
+    {
+      "path": "dist/components/p-DgrtwkRq.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 632,
+      "gzip": 343,
+      "brotli": 306,
+      "sha256": "28dfbe57773177823367e7a33073e2bdd339f55fd8f9225204c72813169424ba"
+    },
+    {
+      "path": "dist/components/p-DnYNXeQ5.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 211,
+      "gzip": 177,
+      "brotli": 143,
+      "sha256": "b7c1fa98ca03e3d9c881acc3730db42be5c0088118aa33e64c1c049a26fad9fa"
+    },
+    {
+      "path": "dist/components/p-DQKrD4Va.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 55332,
+      "gzip": 4773,
+      "brotli": 4475,
+      "sha256": "b95f0cff6e1df971ff494f9bd2228f2ad04398307284484ad4b91c1a9c27367f"
+    },
+    {
+      "path": "dist/components/p-DsBIZ4Ty.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 35507,
+      "gzip": 11603,
+      "brotli": 11210,
+      "sha256": "de73f629aca980becd8c258fb8392b4df9decc0b4552fc5ccae90347372ae6ef"
+    },
+    {
+      "path": "dist/components/p-Dvl2U0lR.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 1179,
+      "gzip": 626,
+      "brotli": 560,
+      "sha256": "e376139e0f308b2d77f949744871839b2ceb146cc5f73d042d10ee8f27c83bff"
+    },
+    {
+      "path": "dist/components/p-Dw6Pc48h.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 87,
+      "gzip": 88,
+      "brotli": 71,
+      "sha256": "57b57b9d1c5786678b1da6502771af987af594a9c7d64eb175c295b1a46215a1"
+    },
+    {
+      "path": "dist/components/p-DzQG7lAe.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 143,
+      "gzip": 133,
+      "brotli": 114,
+      "sha256": "5a488b816d606a13c9f817abe606f22e4c1fd0a4e5db71fffc5f6092150037c6"
+    },
+    {
+      "path": "dist/components/p-f6vBBAnE.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 25343,
+      "gzip": 8550,
+      "brotli": 8239,
+      "sha256": "6e64d0b68df1cae469a436d9253b985a569c10f126f2e8626e82bb4cb2aedaa3"
+    },
+    {
+      "path": "dist/components/p-OlQXhuSm.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 465,
+      "gzip": 294,
+      "brotli": 257,
+      "sha256": "a979bd397fd1786f59ff5dd8e77609cf45d5a3090f282680369a8cd823b6b6b0"
+    },
+    {
+      "path": "dist/components/p-pN8KEZ8W.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 21852,
+      "gzip": 5311,
+      "brotli": 5104,
+      "sha256": "673db984db4e9cc2fdc856cef28e3d91b7474da07e7b31ef711c8f28deb47628"
+    },
+    {
+      "path": "dist/components/p-qgl630Xc.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 8979,
+      "gzip": 1485,
+      "brotli": 1293,
+      "sha256": "6f15fff07f8c35873ba0d87177f76ab75aebd7a393424e4a461c713816f3db59"
+    },
+    {
+      "path": "dist/components/p-tYpr_Th3.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 56676,
+      "gzip": 5209,
+      "brotli": 4876,
+      "sha256": "695ba76b605b3d8a4f315f65843a0c807fa16f680b402aea6fd7651bc95e246f"
+    },
+    {
+      "path": "dist/components/p-vrBuLEsM.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 441,
+      "gzip": 244,
+      "brotli": 216,
+      "sha256": "b02caf5c5d058d0ef92b1b46c8833c132fe197af79fe35ee19a5183078591be2"
+    },
+    {
+      "path": "dist/components/p-WwKJYCim.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 2643,
+      "gzip": 1299,
+      "brotli": 1183,
+      "sha256": "48584389786428575512886f0cc302e9659279502fe9e7501450c6bcee66ab24"
+    },
+    {
+      "path": "dist/components/p-YgORGPfL.js",
+      "group": "dist/components",
+      "kind": "javascript",
+      "raw": 32088,
+      "gzip": 3365,
+      "brotli": 3241,
+      "sha256": "8952af2b8a1e9c191e135fff91eef145229ef5f113d492d75a773bb465770424"
+    },
+    {
+      "path": "dist/ensemble-ui/ensemble-ui.css",
+      "group": "dist/ensemble-ui",
+      "kind": "css",
+      "raw": 11848,
+      "gzip": 1932,
+      "brotli": 1755,
+      "sha256": "59124137fd538b5a950ff6156fb254f0ec9eafbf3f6ad8c42722df3f6b2810a1"
+    },
+    {
+      "path": "dist/ensemble-ui/ensemble-ui.esm.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 15621,
+      "gzip": 2645,
+      "brotli": 2523,
+      "sha256": "c0e2aa05def1cf40aaea43eb2d8a171b510db96285dd8178460ab26b7ed732e2"
+    },
+    {
+      "path": "dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2",
+      "group": "dist/ensemble-ui",
+      "kind": "font",
+      "raw": 170164,
+      "gzip": 170126,
+      "brotli": 170169,
+      "sha256": "6fde78d84ace752ab0b71969ac2ce66021934cf18c2d435b692ce23b5f726ed5"
+    },
+    {
+      "path": "dist/ensemble-ui/fonts/YekanBakhNoEn-VF.woff2",
+      "group": "dist/ensemble-ui",
+      "kind": "font",
+      "raw": 124644,
+      "gzip": 124702,
+      "brotli": 124649,
+      "sha256": "bdd4a5f0782eebc0d2362ba3b3bf9c1f752937b5705f11fd999a421a5080f102"
+    },
+    {
+      "path": "dist/ensemble-ui/index.esm.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 0,
+      "gzip": 20,
+      "brotli": 1,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dist/ensemble-ui/p-03e7de8c.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 4779,
+      "gzip": 1393,
+      "brotli": 1249,
+      "sha256": "cf99d2df623817418d9682f809bcc89c9a10136ab85bd9c5779c0177f8631fab"
+    },
+    {
+      "path": "dist/ensemble-ui/p-12dee90f.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 56093,
+      "gzip": 4962,
+      "brotli": 4710,
+      "sha256": "8238310a492404ba328581ee5c49457d0d63dcd799f9be2743b170545d79854f"
+    },
+    {
+      "path": "dist/ensemble-ui/p-14421432.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 22661,
+      "gzip": 5567,
+      "brotli": 5349,
+      "sha256": "d374dac60d3715f2ed52395a648495096f72f0b9f87665c2a0c7e7271cb43033"
+    },
+    {
+      "path": "dist/ensemble-ui/p-146d2580.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 280328,
+      "gzip": 22663,
+      "brotli": 8190,
+      "sha256": "e6fab0f60b868cd3817d18852fed985256b26384ad32ea8b4b759bf85804c023"
+    },
+    {
+      "path": "dist/ensemble-ui/p-1cc41468.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 9336,
+      "gzip": 2910,
+      "brotli": 2707,
+      "sha256": "a6c71a31fba973d3ca039324978a7d4ce7c3ba144a73ca20ca38f1c171b53175"
+    },
+    {
+      "path": "dist/ensemble-ui/p-1f5ff527.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 9579,
+      "gzip": 2913,
+      "brotli": 2708,
+      "sha256": "438bf6f5c4c820955ef3a65d0544a4e744170c9625f3e5f7b7f6258c9a5ff9c3"
+    },
+    {
+      "path": "dist/ensemble-ui/p-38a8e332.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 2770,
+      "gzip": 1081,
+      "brotli": 1006,
+      "sha256": "518e6a648b69c0c9ab9bc9339e3dc5c4259925288b3e9474bf1c684c33743896"
+    },
+    {
+      "path": "dist/ensemble-ui/p-3e2b138a.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 11036,
+      "gzip": 3010,
+      "brotli": 2853,
+      "sha256": "fbc25a450e8dc6e715bb5f9aaa7972b13d87a46c522f0bf60f678c96ef60f6df"
+    },
+    {
+      "path": "dist/ensemble-ui/p-5870ba4c.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 14043,
+      "gzip": 3043,
+      "brotli": 2848,
+      "sha256": "0c9c13d3b8262f26f4009d39307cd4a9838f5f0c45d22281ceba888a7adc0863"
+    },
+    {
+      "path": "dist/ensemble-ui/p-5cce7d13.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 20776,
+      "gzip": 4978,
+      "brotli": 4809,
+      "sha256": "22af78067e9696296cae6887b8589a486743453a8d269ffa5b8d03ff2166502d"
+    },
+    {
+      "path": "dist/ensemble-ui/p-621de2bb.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 9349,
+      "gzip": 2865,
+      "brotli": 2715,
+      "sha256": "8e078953bc92aa7dd0f362997f87765ccd7ac0978c374bf57e466639a62b6c9d"
+    },
+    {
+      "path": "dist/ensemble-ui/p-6884205d.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 5462,
+      "gzip": 2046,
+      "brotli": 1939,
+      "sha256": "74cf82636c5f4279667c7bfc144da9612867987e68c5e49e10e4dcfc6ef81352"
+    },
+    {
+      "path": "dist/ensemble-ui/p-68f75974.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 27389,
+      "gzip": 6510,
+      "brotli": 6307,
+      "sha256": "bb3d485a76cff80af6e7691c5752813cd37f1c48ebd4b2ae25b84768b53eae71"
+    },
+    {
+      "path": "dist/ensemble-ui/p-79f9dca0.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 8773,
+      "gzip": 2913,
+      "brotli": 2716,
+      "sha256": "5742e073fa089bcbea0d5fcefc52f2b1a912d2c114522a0f702431d28598dc0a"
+    },
+    {
+      "path": "dist/ensemble-ui/p-7ec79888.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 4833,
+      "gzip": 1916,
+      "brotli": 1766,
+      "sha256": "7de771b956e84fe56d4e9a19f18294c476d07f4be87a979350799b8ddbf7db35"
+    },
+    {
+      "path": "dist/ensemble-ui/p-856b2787.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 1272261,
+      "gzip": 339526,
+      "brotli": 306233,
+      "sha256": "f0be3e80345564173897b5fe69a00fb5ca0a5b178f89bb368b9af7fd23f69888"
+    },
+    {
+      "path": "dist/ensemble-ui/p-8afbd19f.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 109941,
+      "gzip": 8539,
+      "brotli": 4805,
+      "sha256": "f64bdd9ed60d09c28e1b4071c4d377dc2aca29baef94c9064b61a742bda22d34"
+    },
+    {
+      "path": "dist/ensemble-ui/p-935b34de.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 9323,
+      "gzip": 2663,
+      "brotli": 2505,
+      "sha256": "85de37fa23b29e83b22051aa792d2bd35784b6a83717111839449bfa218e2a9c"
+    },
+    {
+      "path": "dist/ensemble-ui/p-965bbec6.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 13102,
+      "gzip": 3742,
+      "brotli": 3543,
+      "sha256": "0276fc380d228f37a6edbfb2023e563478acec7b1ce46fb6bb3781cce5d1770d"
+    },
+    {
+      "path": "dist/ensemble-ui/p-993e38fe.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 23682,
+      "gzip": 6609,
+      "brotli": 6319,
+      "sha256": "ac221f8c2c3b755b9c130a203df5b29a2ca460e8807a517bbf2fff0f3c1e511f"
+    },
+    {
+      "path": "dist/ensemble-ui/p-a0f99836.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 3426,
+      "gzip": 895,
+      "brotli": 802,
+      "sha256": "3865feef353bd3f51796f791781ec4490fd57caa1e3a75efd54d73299ac34cb1"
+    },
+    {
+      "path": "dist/ensemble-ui/p-b1e20596.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 20526,
+      "gzip": 4876,
+      "brotli": 4699,
+      "sha256": "bc48aaebd58b813f71c0ce66dad1c27bb11ca49b89a6e396846a0404cd7570df"
+    },
+    {
+      "path": "dist/ensemble-ui/p-b8962853.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 8907,
+      "gzip": 1756,
+      "brotli": 1653,
+      "sha256": "64dc73aef67e80527ce015f57bd5e785187ff7c8b6d4ff7711d52c989d97bab2"
+    },
+    {
+      "path": "dist/ensemble-ui/p-B8G63aHM.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 656,
+      "gzip": 333,
+      "brotli": 314,
+      "sha256": "22bbeab80cb6ec710fa103258616dbf83a27a7c7693688b46ffe64f4f2c9aea5"
+    },
+    {
+      "path": "dist/ensemble-ui/p-bc396e4d.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 55404,
+      "gzip": 4383,
+      "brotli": 4160,
+      "sha256": "d278646bec32fb8d4f88357287a1b824070176c192707ad15070dd1d9dce424a"
+    },
+    {
+      "path": "dist/ensemble-ui/p-bf4da9d4.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 8943,
+      "gzip": 2736,
+      "brotli": 2604,
+      "sha256": "b4705700e481bdb9d8d33f11aa0a07b39b7f05554d298f23bd40261a21923f2e"
+    },
+    {
+      "path": "dist/ensemble-ui/p-BGYEMhuW.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 382,
+      "gzip": 253,
+      "brotli": 204,
+      "sha256": "218b6f62978c93202c0f62d4ecf96aa1278ebb36cc3d21938e57889fa469b959"
+    },
+    {
+      "path": "dist/ensemble-ui/p-BNe9Y7EO.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 13737,
+      "gzip": 3820,
+      "brotli": 3583,
+      "sha256": "bd9d52fc14c4945cfb8a74839df245e0ade2fe6f8b9b4eb7bd13807dcf1c9b3b"
+    },
+    {
+      "path": "dist/ensemble-ui/p-Bw0UUFMM.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 1203,
+      "gzip": 588,
+      "brotli": 558,
+      "sha256": "c16264a8c5c6e628fc59b522bf8d3d324cede98edcae0b9171bfe1fa1672c4e3"
+    },
+    {
+      "path": "dist/ensemble-ui/p-C-cD-1DH.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 2002,
+      "gzip": 878,
+      "brotli": 835,
+      "sha256": "b7b0c8f774e062f60c5df58a04164b1d2ed07741c26b0daab1ecfcf85fb49a25"
+    },
+    {
+      "path": "dist/ensemble-ui/p-c647102f.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 2085,
+      "gzip": 1013,
+      "brotli": 929,
+      "sha256": "165f6d83002fcfb9af05c9b1f63170162925e8ab9aa85c5ad0ae5001dff3f8ff"
+    },
+    {
+      "path": "dist/ensemble-ui/p-c93e185e.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 8852,
+      "gzip": 2431,
+      "brotli": 2287,
+      "sha256": "d08c9810a40efdb62fb3429477d00e3a61e848a96a6415ee7c34084df0de6bd7"
+    },
+    {
+      "path": "dist/ensemble-ui/p-CcgyFyG0.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 1185,
+      "gzip": 522,
+      "brotli": 466,
+      "sha256": "133cdf6aa3045199281597bc3b33b2510a137bc5922e8cdd7a3bd52abcd49b42"
+    },
+    {
+      "path": "dist/ensemble-ui/p-CKAlrqrR.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 37239,
+      "gzip": 12322,
+      "brotli": 11920,
+      "sha256": "25455153e5d3a1034ae651249b5acedb9562b6815d5d908ef5f05b3ca3271c4e"
+    },
+    {
+      "path": "dist/ensemble-ui/p-Cn28l0I2.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 256,
+      "gzip": 197,
+      "brotli": 163,
+      "sha256": "bd7d7293387832070dcbb09086d13cf5e75dd25c2c96837d7a34083c790c494f"
+    },
+    {
+      "path": "dist/ensemble-ui/p-CYqIq87l.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 6038,
+      "gzip": 2401,
+      "brotli": 2257,
+      "sha256": "8354f736520cd660ceed0e3ed06440ef4bc6872426c568b6599e72c8348fa48a"
+    },
+    {
+      "path": "dist/ensemble-ui/p-D2NJ6L-h.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 1198,
+      "gzip": 707,
+      "brotli": 662,
+      "sha256": "b013bd10c33b5618e264cc21e11994c15c7705dc83fa952442e7d00f57db5c67"
+    },
+    {
+      "path": "dist/ensemble-ui/p-D43oIub3.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 2779,
+      "gzip": 1280,
+      "brotli": 1187,
+      "sha256": "1f8cc23784a903377a650191439419341c8055f6c7d4fba682537b4d2d3e59ea"
+    },
+    {
+      "path": "dist/ensemble-ui/p-DcDUOOYI.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 500,
+      "gzip": 290,
+      "brotli": 264,
+      "sha256": "e0da39d8aa0ddb2b2102a23862b96edf30c9cb1ebd582da3e66a6d25adc25335"
+    },
+    {
+      "path": "dist/ensemble-ui/p-de53d5a7.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 71266,
+      "gzip": 8885,
+      "brotli": 8385,
+      "sha256": "f8f33042d1a467615f0e9947123a72d6571b12ccbbee8e99b326f0bce4216ddc"
+    },
+    {
+      "path": "dist/ensemble-ui/p-DERR2tri.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 994,
+      "gzip": 546,
+      "brotli": 495,
+      "sha256": "8f166690019779732feacf47ea6bfa2794fd8cbf44ad1d5110bf7969bd4fefc7"
+    },
+    {
+      "path": "dist/ensemble-ui/p-DgrtwkRq.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 632,
+      "gzip": 343,
+      "brotli": 306,
+      "sha256": "28dfbe57773177823367e7a33073e2bdd339f55fd8f9225204c72813169424ba"
+    },
+    {
+      "path": "dist/ensemble-ui/p-DnYNXeQ5.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 211,
+      "gzip": 177,
+      "brotli": 143,
+      "sha256": "b7c1fa98ca03e3d9c881acc3730db42be5c0088118aa33e64c1c049a26fad9fa"
+    },
+    {
+      "path": "dist/ensemble-ui/p-Dr-5QOsP.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 649,
+      "gzip": 352,
+      "brotli": 315,
+      "sha256": "0d6f9e120623e04ea3c2f6d83ebdd360073156d03f01781ade1335d9fc87b83e"
+    },
+    {
+      "path": "dist/ensemble-ui/p-DX0BDsoe.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 1060,
+      "gzip": 514,
+      "brotli": 483,
+      "sha256": "a3a0c60c005c9eafefb8559ef93f08a9b71f9c18c1e7ab51cc2faec559cf0c90"
+    },
+    {
+      "path": "dist/ensemble-ui/p-DzQG7lAe.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 143,
+      "gzip": 133,
+      "brotli": 114,
+      "sha256": "5a488b816d606a13c9f817abe606f22e4c1fd0a4e5db71fffc5f6092150037c6"
+    },
+    {
+      "path": "dist/ensemble-ui/p-e21cc506.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 3827,
+      "gzip": 1304,
+      "brotli": 1187,
+      "sha256": "bae65c732e1c18f79c2ddb5003bab48f279166a4c83bcd6afa0c243c7b26c2c7"
+    },
+    {
+      "path": "dist/ensemble-ui/p-e38f0ff3.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 9369,
+      "gzip": 2470,
+      "brotli": 2327,
+      "sha256": "47ccd83a00c0a4ccd09b173ea67df2475cd0ee536e778f36c5460fddb44a8aab"
+    },
+    {
+      "path": "dist/ensemble-ui/p-e62b2ca6.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 8704,
+      "gzip": 1333,
+      "brotli": 1157,
+      "sha256": "d819a8f43df5a652f9a158e242935a39ac2b81f299b26744132cd7c00688f653"
+    },
+    {
+      "path": "dist/ensemble-ui/p-f18809f1.entry.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 8939,
+      "gzip": 2331,
+      "brotli": 2192,
+      "sha256": "29aa89e70b21e5194ad76e60d87f78572fa51fd93a1a72c11fd7eb1cbe599da2"
+    },
+    {
+      "path": "dist/ensemble-ui/p-f6vBBAnE.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 25343,
+      "gzip": 8550,
+      "brotli": 8239,
+      "sha256": "6e64d0b68df1cae469a436d9253b985a569c10f126f2e8626e82bb4cb2aedaa3"
+    },
+    {
+      "path": "dist/ensemble-ui/p-hdexARv3.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 2643,
+      "gzip": 1299,
+      "brotli": 1183,
+      "sha256": "30bc4e8d43eee0b470e28bf69e076d58f1cfe0568a2a01206e38357ab03e9dd4"
+    },
+    {
+      "path": "dist/ensemble-ui/p-j8VDZhyW.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 3922,
+      "gzip": 1636,
+      "brotli": 1516,
+      "sha256": "ce9100c8a12e4dd1e87caaf222e6ac11344b3b79d7d178c5ac68f4be5e7b740f"
+    },
+    {
+      "path": "dist/ensemble-ui/p-OlQXhuSm.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 465,
+      "gzip": 294,
+      "brotli": 257,
+      "sha256": "a979bd397fd1786f59ff5dd8e77609cf45d5a3090f282680369a8cd823b6b6b0"
+    },
+    {
+      "path": "dist/ensemble-ui/p-vrBuLEsM.js",
+      "group": "dist/ensemble-ui",
+      "kind": "javascript",
+      "raw": 441,
+      "gzip": 244,
+      "brotli": 216,
+      "sha256": "b02caf5c5d058d0ef92b1b46c8833c132fe197af79fe35ee19a5183078591be2"
+    },
+    {
+      "path": "dist/esm/accessibility-BN0KhGZS.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 12006,
+      "gzip": 3554,
+      "brotli": 3371,
+      "sha256": "96fe486976cfec439c6771d56236a7f2d046163ec1567a48bb5e1bac5e9ef742"
+    },
+    {
+      "path": "dist/esm/calendar.utils-C-cD-1DH.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 4326,
+      "gzip": 1456,
+      "brotli": 1366,
+      "sha256": "ff2598c18b73081aa02f3f3a16fd15b46ce604fc24a991b12df4de7fc98ec451"
+    },
+    {
+      "path": "dist/esm/classNames-DzQG7lAe.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 424,
+      "gzip": 253,
+      "brotli": 213,
+      "sha256": "14f3b1b28d06dc40c74d23a76eecd19e66a5b881ed5566321cfbb18f4b2e7eee"
+    },
+    {
+      "path": "dist/esm/deep-DX0BDsoe.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 2350,
+      "gzip": 869,
+      "brotli": 806,
+      "sha256": "a865fcf92826571c2e2f2374200f737bc5fe1abc54f8f9aed9016a70bdc744ea"
+    },
+    {
+      "path": "dist/esm/ensemble-ui.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 17821,
+      "gzip": 2705,
+      "brotli": 2595,
+      "sha256": "f5ced98e670bf2dbbf2f06411a180d5401248171343c3fc603a239e0d62b2d9d"
+    },
+    {
+      "path": "dist/esm/enums-vrBuLEsM.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 1218,
+      "gzip": 406,
+      "brotli": 365,
+      "sha256": "244dc92339abfee739842f8c6b97f9248784c4ba1b6a5679ed6a171ddcd924ce"
+    },
+    {
+      "path": "dist/esm/eui-auto-complete.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 20467,
+      "gzip": 4782,
+      "brotli": 4621,
+      "sha256": "3965a5f87a12833b2e9ba5375e8c90c6313a0fc7187abd0f0be4af5b32a8520b"
+    },
+    {
+      "path": "dist/esm/eui-badge.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 9197,
+      "gzip": 1502,
+      "brotli": 1306,
+      "sha256": "e5ec1b52c297be4fc3b72c0ed0372b8d2b8332ce31f2d8a3f6ca31664d3a7100"
+    },
+    {
+      "path": "dist/esm/eui-breadcrumb.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 4854,
+      "gzip": 1597,
+      "brotli": 1441,
+      "sha256": "b47528b5fc30a8886738793bbcb785f97e8b6b24f137895b34388a4a3d8ae7f5"
+    },
+    {
+      "path": "dist/esm/eui-button_2.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 1282886,
+      "gzip": 340822,
+      "brotli": 307394,
+      "sha256": "f9f5df37fd7a6c6b50eacb68b93207185baa91d608316ca45dacb6101bb46947"
+    },
+    {
+      "path": "dist/esm/eui-calendar-header_5.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 293025,
+      "gzip": 25902,
+      "brotli": 9773,
+      "sha256": "1a40ff4abbec70e8cbdd3d61c9df079e3ce30e916b71dfdb84e03bdbfa987c45"
+    },
+    {
+      "path": "dist/esm/eui-calendar-navigator_2.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 83172,
+      "gzip": 10469,
+      "brotli": 10106,
+      "sha256": "f3ae084ba187d265190d031fa75b454f4a699109854b5560186b0eed0226f8e9"
+    },
+    {
+      "path": "dist/esm/eui-calendar.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 57032,
+      "gzip": 4755,
+      "brotli": 4488,
+      "sha256": "3550f5705170a454c5c02cfad5938f2ca79872118716037eb0fa5c6ef3e34fc6"
+    },
+    {
+      "path": "dist/esm/eui-card.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 5372,
+      "gzip": 1581,
+      "brotli": 1411,
+      "sha256": "74076b0d32210e7937cdf62d55a0e5b15f2b1379801f051cc920fb5e3d054529"
+    },
+    {
+      "path": "dist/esm/eui-checkbox.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 13000,
+      "gzip": 3616,
+      "brotli": 3434,
+      "sha256": "c0d757dd37d3601d5d6e54475bf64f956aa2d41a695719589e3f336aba18eb89"
+    },
+    {
+      "path": "dist/esm/eui-chips.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 40202,
+      "gzip": 8302,
+      "brotli": 8120,
+      "sha256": "97046dda23b772b7faf8499b67297fdd2f2af5512be2a8eae44f1f217bf82800"
+    },
+    {
+      "path": "dist/esm/eui-color-picker.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 35582,
+      "gzip": 8126,
+      "brotli": 7833,
+      "sha256": "261dfd28a6aa8571bbfba20face8c946c2c6baeaaf53d71e15b7e96f07f6ccb9"
+    },
+    {
+      "path": "dist/esm/eui-datepicker.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 33964,
+      "gzip": 6874,
+      "brotli": 6625,
+      "sha256": "29e50ec2f4adb4d3c36e422718ebf2fd176ca9ab5ce2f1531e6891af1089b73f"
+    },
+    {
+      "path": "dist/esm/eui-decade-card_2.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 112952,
+      "gzip": 9307,
+      "brotli": 5259,
+      "sha256": "b6170e16cd06885d0b4868f42e6e59972178376a6cb540f09beac47f96ed63a4"
+    },
+    {
+      "path": "dist/esm/eui-dialogue.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 6562,
+      "gzip": 2428,
+      "brotli": 2246,
+      "sha256": "9ac425a020b826dc5f24f6f4a390bab41d01c64a7fa187c0b3207d01bb4747d1"
+    },
+    {
+      "path": "dist/esm/eui-empty-state.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 3005,
+      "gzip": 1228,
+      "brotli": 1135,
+      "sha256": "ba4f5e418e569bc3abe35c4a1ec2c3a867b3e90bc4a83ca0996486f870110d97"
+    },
+    {
+      "path": "dist/esm/eui-feed.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 11037,
+      "gzip": 2153,
+      "brotli": 2016,
+      "sha256": "9ac8655416a1d8acc277fa934424b170f8fd5a4476660b363306c39b7d5af5e3"
+    },
+    {
+      "path": "dist/esm/eui-input.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 29710,
+      "gzip": 6550,
+      "brotli": 6293,
+      "sha256": "3c2c82ec3100e7a98c5769254fb0197c35f32bb2a498ea7a5fb11d78b7677202"
+    },
+    {
+      "path": "dist/esm/eui-knob.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 8158,
+      "gzip": 2657,
+      "brotli": 2496,
+      "sha256": "7eab0a20a7594ac6d0279283da73071c25c86850527515bafb5b24afd9dc4561"
+    },
+    {
+      "path": "dist/esm/eui-month-card.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 58775,
+      "gzip": 5574,
+      "brotli": 5266,
+      "sha256": "d6eb5f45c778df79fe7222bfc223139c408819f90b4edcac017e5b9d4fc853fd"
+    },
+    {
+      "path": "dist/esm/eui-paginator.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 17377,
+      "gzip": 3626,
+      "brotli": 3396,
+      "sha256": "4f7bac3401f3f062f19e41a3cffb327160794702fffb8945058e66bfafc9c759"
+    },
+    {
+      "path": "dist/esm/eui-progressbar.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 3728,
+      "gzip": 1407,
+      "brotli": 1296,
+      "sha256": "711ac0fc5798b4e90e989e9ce9f42227117a01a96b2600e85488892a5f5f1740"
+    },
+    {
+      "path": "dist/esm/eui-radio-group.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 12169,
+      "gzip": 2886,
+      "brotli": 2701,
+      "sha256": "7e8324c0b1e162312e1a321ff858efeb6d99a56170b5b9ae2cf20d91351fb531"
+    },
+    {
+      "path": "dist/esm/eui-radio.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 11953,
+      "gzip": 2960,
+      "brotli": 2779,
+      "sha256": "e3d70f0969ca27f6c265009ae960b650e885dc3c2febc585c0ac39061f87d4fe"
+    },
+    {
+      "path": "dist/esm/eui-side-nav.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 12802,
+      "gzip": 3585,
+      "brotli": 3294,
+      "sha256": "c96c462714e894fdd5528b91f9c41a261f73ac0b685188fbfc0707071bd915d4"
+    },
+    {
+      "path": "dist/esm/eui-slider.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 14467,
+      "gzip": 3797,
+      "brotli": 3601,
+      "sha256": "58bcffa30853419e940837531676e915c0b06cf2fa6e8ab7360895741d46b428"
+    },
+    {
+      "path": "dist/esm/eui-snackbar.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 12608,
+      "gzip": 3196,
+      "brotli": 2995,
+      "sha256": "b7690d7a1a8bd78f8c10ac4fd50d81435acdee616988449d63bb2c3d4a2b2592"
+    },
+    {
+      "path": "dist/esm/eui-stat.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 3979,
+      "gzip": 1080,
+      "brotli": 965,
+      "sha256": "d019972855585b338c3b78ecda1f1cf093cacae918efeb26d8792a636b1d18a1"
+    },
+    {
+      "path": "dist/esm/eui-stepper.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 12780,
+      "gzip": 3640,
+      "brotli": 3397,
+      "sha256": "ed86930af515e62818a6b5b1099218f6854a69d0c8a7c089e7a0ab491628288d"
+    },
+    {
+      "path": "dist/esm/eui-tab.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 11962,
+      "gzip": 3005,
+      "brotli": 2835,
+      "sha256": "b9cffb0c505735ce08e88e87004a061ce0c6910aef8c13342682baf944dcd8cf"
+    },
+    {
+      "path": "dist/esm/eui-textarea.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 28861,
+      "gzip": 6359,
+      "brotli": 6090,
+      "sha256": "b78d41af171332f92ed6d31d8c8b03fdb2b3e91e19e8c06af6112c85dd05621c"
+    },
+    {
+      "path": "dist/esm/eui-toggle.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 15250,
+      "gzip": 3611,
+      "brotli": 3419,
+      "sha256": "3d49a55ce384e4dcd497536d9df6b334f77cb4286aafcc76e62fc08b2b49df59"
+    },
+    {
+      "path": "dist/esm/eui-tree.entry.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 12665,
+      "gzip": 3561,
+      "brotli": 3329,
+      "sha256": "729da57b02ce00baaae4e9daeebbfc763984398141f9158c5704c58db0d00dac"
+    },
+    {
+      "path": "dist/esm/events-Cn28l0I2.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 1001,
+      "gzip": 514,
+      "brotli": 454,
+      "sha256": "3de46063170040f1e32a78a2bcba46535c3e647637184a53a2a00a41984dcaa5"
+    },
+    {
+      "path": "dist/esm/floatingOverlay-CPZlAmeF.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 67452,
+      "gzip": 16445,
+      "brotli": 15977,
+      "sha256": "a7f06d2401fdbe79272cf2f63d1dd6a4faa080a0c3febe7ccd295d59cd631f50"
+    },
+    {
+      "path": "dist/esm/holiday.service-BUXg5H98.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 17899,
+      "gzip": 4247,
+      "brotli": 3973,
+      "sha256": "882b9fa723e715a1392fc0d71a218346f5d57a826e199988f2b830a26d9084e0"
+    },
+    {
+      "path": "dist/esm/index-CKAlrqrR.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 92582,
+      "gzip": 20901,
+      "brotli": 20066,
+      "sha256": "ba2dc207ed5896696ad62e2318ed7d6074c8dd8c9098a3a0919114191720835c"
+    },
+    {
+      "path": "dist/esm/index.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 1,
+      "gzip": 21,
+      "brotli": 5,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "dist/esm/interaction-BGYEMhuW.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 1023,
+      "gzip": 508,
+      "brotli": 444,
+      "sha256": "5907cb4438ca73c4ff5752a10cb926f45542fc276a05237abab7e80a52acf89e"
+    },
+    {
+      "path": "dist/esm/keyboard-OlQXhuSm.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 952,
+      "gzip": 450,
+      "brotli": 401,
+      "sha256": "c12d95e7977badd1302344a4b84bb05aa9c57e32ee9b67a0f57e5d414df243da"
+    },
+    {
+      "path": "dist/esm/lifecycle-DcDUOOYI.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 1489,
+      "gzip": 614,
+      "brotli": 573,
+      "sha256": "b79a5eb407e4bb0deb7a831cac521135af0773446d9beb0c36e6f04500527091"
+    },
+    {
+      "path": "dist/esm/loader.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 17612,
+      "gzip": 2569,
+      "brotli": 2444,
+      "sha256": "55c09ffd502ce3428058d2f1cabbaa63afcecd08a9db8065ca152c0c3a802656"
+    },
+    {
+      "path": "dist/esm/nativeForms-D43oIub3.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 6460,
+      "gzip": 2180,
+      "brotli": 2044,
+      "sha256": "1f7aaabd4dba3798466d886135bc1ace691c31e9af710864013afb6954cb042e"
+    },
+    {
+      "path": "dist/esm/navigationAccessibility-BhPzdImI.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 5717,
+      "gzip": 1942,
+      "brotli": 1794,
+      "sha256": "1c4a0b2d73c26950b9e95301d1a5566ebf42e47bdc3925617b21f411241cbca8"
+    },
+    {
+      "path": "dist/esm/parseStyle-D2NJ6L-h.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 3886,
+      "gzip": 1373,
+      "brotli": 1275,
+      "sha256": "fbdd6c552976cf78d07c58ce9b05ddbc07d9a05869085ccc4d16e7a184630703"
+    },
+    {
+      "path": "dist/esm/presentation-DgrtwkRq.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 1595,
+      "gzip": 660,
+      "brotli": 590,
+      "sha256": "c24dd1e0401c36c57ad38df291ec24d17b5e57ab55c25b62375323ad7c530fa4"
+    },
+    {
+      "path": "dist/esm/radioFocus-C7FHubS6.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 1786,
+      "gzip": 731,
+      "brotli": 674,
+      "sha256": "a1f34f8b75a1f77e1da3d6d1736ef039a7b55924d3691f1e25412107effaa3b8"
+    },
+    {
+      "path": "dist/esm/selectionNavigation-Bi2RvrRc.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 7908,
+      "gzip": 2438,
+      "brotli": 2305,
+      "sha256": "d545a6acfedec52e9884f7a8318db70d86bbece982ce47506439c78f4f5da228"
+    },
+    {
+      "path": "dist/esm/textEditing-CcgyFyG0.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 2767,
+      "gzip": 1001,
+      "brotli": 916,
+      "sha256": "fe3e26687cbbbfd90496ba4991a7c2feb7ccc47c9664374e17b4e581ae42a92c"
+    },
+    {
+      "path": "dist/esm/themeScheme-DnYNXeQ5.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 400,
+      "gzip": 244,
+      "brotli": 208,
+      "sha256": "e8e482bd04c95e546213cd30e1310542143ec37bd2ec0621657f2e27a43e5dd7"
+    },
+    {
+      "path": "dist/esm/themeStyle-B8G63aHM.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 1457,
+      "gzip": 591,
+      "brotli": 543,
+      "sha256": "0abc17a7705b99a286ddaa5575da6a7f3aac683c9ed4da17fe38b4370eed76bf"
+    },
+    {
+      "path": "dist/esm/validation-Dr-5QOsP.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 1952,
+      "gzip": 748,
+      "brotli": 684,
+      "sha256": "53a9b56dacd72a8f4d62a412d3a43834ee034ad96a05d9d536eab0bca5d77079"
+    },
+    {
+      "path": "dist/esm/values-Bw0UUFMM.js",
+      "group": "dist/esm",
+      "kind": "javascript",
+      "raw": 2880,
+      "gzip": 1143,
+      "brotli": 1056,
+      "sha256": "74cddc3e5a3a7896e2f831a0a289be4c50d2f20d7b6dc903e6386d09d7b77127"
+    },
+    {
+      "path": "dist/index.cjs.js",
+      "group": "dist",
+      "kind": "javascript",
+      "raw": 48,
+      "gzip": 68,
+      "brotli": 51,
+      "sha256": "066bac2e5f2700c8fb43e7818c8522b8f8f83963057c6438c273e5cfb06204b6"
+    },
+    {
+      "path": "dist/index.js",
+      "group": "dist",
+      "kind": "javascript",
+      "raw": 31,
+      "gzip": 51,
+      "brotli": 35,
+      "sha256": "fadbaa00896b0ed5228aa9a72182c33a6446cf5c66771952e13d02ea712e4cfe"
+    },
+    {
+      "path": "dist/metadata/index.d.ts",
+      "group": "dist/metadata",
+      "kind": "declaration",
+      "raw": 883,
+      "gzip": 375,
+      "brotli": 335,
+      "sha256": "6e4a1418ef542f9645056a039bfd60b65d2f4ffd5baed2cf2bf5df57e8009d8d"
+    },
+    {
+      "path": "dist/metadata/manifest.json",
+      "group": "dist/metadata",
+      "kind": "other",
+      "raw": 144517,
+      "gzip": 7128,
+      "brotli": 5862,
+      "sha256": "9db827c90b93250ca11d025f48b9b3e52389a5d5bc7a5969df00abfa524fdb6a"
+    },
+    {
+      "path": "dist/packages/core/theme/overlayTheme.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 4329,
+      "gzip": 1464,
+      "brotli": 1346,
+      "sha256": "4b91ea6c55b40227fb744dbe576ff0e344aed83a77b450088a4326a26ad84a87"
+    },
+    {
+      "path": "dist/packages/core/theme/themeScheme.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 1702,
+      "gzip": 607,
+      "brotli": 556,
+      "sha256": "d7991dfef0dd559ee1f2dff1abf0e6c9e9936c1dcfedac11ffe3c33e3be9ccce"
+    },
+    {
+      "path": "dist/packages/core/theme/themeStyle.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 1681,
+      "gzip": 679,
+      "brotli": 621,
+      "sha256": "0fbd853f39acde8e672868fa8bc0d3c087b102528ddca20856dea58f0b4d387d"
+    },
+    {
+      "path": "dist/packages/core/theme/tokenNames.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 9088,
+      "gzip": 1575,
+      "brotli": 1449,
+      "sha256": "69f3da442aadf2a8a66c073987c5771832fc8316f565eea919c447da1c18dec8"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/accessibility.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 11897,
+      "gzip": 3504,
+      "brotli": 3320,
+      "sha256": "8d7333e0df12ca7939667423ba2d65aa6bbf8edf23a51cb11bb99f8740c579cf"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/classNames.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 402,
+      "gzip": 243,
+      "brotli": 202,
+      "sha256": "2742ca37543d0f9f16d09ea807fec5bb5e506a13ea4a148c8690c8a7ca128423"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/date/calendar.utils.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 4536,
+      "gzip": 1524,
+      "brotli": 1424,
+      "sha256": "0088b08c3f330717a1be3d2d752d46fa80d5ead5b69b5c07c72adb5d0041d8b8"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/date/calendarGeometry.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 1344,
+      "gzip": 615,
+      "brotli": 538,
+      "sha256": "2f0a2352a78cc70b13cb4b6b0643bec729613ed177a3e79c02ffceee50962a54"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/date/eventsOfTheDay.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 2386,
+      "gzip": 936,
+      "brotli": 880,
+      "sha256": "cfb9761b498fc13c4f14a4a1f38be7d461047a1cfbc7de23080206f1b5cc8972"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/date/holiday.converters.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 853,
+      "gzip": 456,
+      "brotli": 404,
+      "sha256": "fc9dd04d43f751c99add015b5996d3355dce780e6f5e35d4564e6457d9a77ca8"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/date/holiday.data.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 15664,
+      "gzip": 3334,
+      "brotli": 3145,
+      "sha256": "fdd2c4347578d6f45ecc76d368b27e5f8ea570ad19ff08098e6b1928296ae0a2"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/date/holiday.service.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 1464,
+      "gzip": 540,
+      "brotli": 509,
+      "sha256": "60941ffc254055883dc6a9f4b3e5aef21637dbe39dc0105bf74090d0d180aeb9"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/date/isToday.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 111,
+      "gzip": 105,
+      "brotli": 83,
+      "sha256": "0f83b8088640a2039e9421bf181bfb76db780370ae7f662e74ad5c84348226ad"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/date/mergeEvents.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 1014,
+      "gzip": 399,
+      "brotli": 366,
+      "sha256": "7c6136d69dcc58e205ae1d7dbbf463b4c289d88d54e3d1d848e988a6ebe877a0"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/deep.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 2665,
+      "gzip": 1003,
+      "brotli": 921,
+      "sha256": "056078f52ecd2387911a4652dde32c42b3e4536cabe039bd2fa8836c53e2bd0d"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/enums.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 1157,
+      "gzip": 381,
+      "brotli": 338,
+      "sha256": "7d3804c2849c291d1c2db832573f9900f5e283066245090683ed8793b3c8d7b6"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/events.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 935,
+      "gzip": 493,
+      "brotli": 432,
+      "sha256": "cc6336b5d9aef790828f5d11c00e5961d7018f0e0f469b48edd5ba9551c67b9d"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/floatingOverlay.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 1012,
+      "gzip": 509,
+      "brotli": 450,
+      "sha256": "c5082c008284ad3b908fc132156e3d847a72816b25682bad3ced06a0c7ae035b"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/interaction.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 960,
+      "gzip": 487,
+      "brotli": 422,
+      "sha256": "0fafcf2e82fbb2bd9e733fd54b54feda025fc642e24397086b469c02853d73b9"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/keyboard.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 921,
+      "gzip": 435,
+      "brotli": 384,
+      "sha256": "d6470e518f830e804e7fce1bc03f730a938ec9395d5db5ee2b96b0e3bfef074f"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/lifecycle.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 1465,
+      "gzip": 604,
+      "brotli": 561,
+      "sha256": "b4f347a1856d93e76eed4537ce7db8555b872c876884b40102ad5bee8f20f49b"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/nativeAttributes.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 837,
+      "gzip": 463,
+      "brotli": 410,
+      "sha256": "857a6c1f39e9f7d3f16e6a191319009126ff0691c7787821addf8c2c0abf875a"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/nativeForms.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 6383,
+      "gzip": 2156,
+      "brotli": 2023,
+      "sha256": "9668259acb6b06c013165be522abf4a1dfffa20c41d1bb74d3b78dfbb8378049"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/navigationAccessibility.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 5597,
+      "gzip": 1887,
+      "brotli": 1742,
+      "sha256": "26ec599ee389f97eb2f0e99ef40c73124490cb5eda53d284904f6dc42ba6e4c4"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/numberToText.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 1626,
+      "gzip": 605,
+      "brotli": 565,
+      "sha256": "a2c887bc891ea093e70f5add897fc706af29bd1f81465fceb1d8125452ca8cc1"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/overlayPosition.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 3584,
+      "gzip": 1101,
+      "brotli": 1010,
+      "sha256": "f430585945edf7bdb1d498f7776ca558993e7ce617db402963e158d0bc445981"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/parseStyle.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 3001,
+      "gzip": 1036,
+      "brotli": 951,
+      "sha256": "dcd1e3dddd9f42b258447934d5f3b803acb712f01e96e7c0e2ed1c6f08523415"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/presentation.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 1518,
+      "gzip": 629,
+      "brotli": 553,
+      "sha256": "2f5e287aee7f2de5e35e689ca0296efd7d4d220c9ea7b967b100ba4a95bacb84"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/radioFocus.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 1711,
+      "gzip": 683,
+      "brotli": 634,
+      "sha256": "4c1438f21b7a2c1fb7dc878e89df4cd549426c1bbf3abf159b23d93c653fdceb"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/selectionData.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 1440,
+      "gzip": 592,
+      "brotli": 534,
+      "sha256": "d72434b3b5cc0f9a3b6f5a880f4e7bba07cf7178cb0789dd12cfcf31be1e5a04"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/selectionNavigation.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 6271,
+      "gzip": 1903,
+      "brotli": 1788,
+      "sha256": "af11e088e826c94ff3da4328ef196cf0710d6a0cfc5ce51e8547f4ed09e76f21"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/textEditing.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 2694,
+      "gzip": 981,
+      "brotli": 895,
+      "sha256": "6caa2cd1a19506c63667e5b38e81f6d433b6e287cc3cc8fb9c6bb928fbf76cbd"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/types.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 11,
+      "gzip": 31,
+      "brotli": 15,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/validation.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 1903,
+      "gzip": 731,
+      "brotli": 669,
+      "sha256": "22c6413ce4a92825ea828d80269417d50e6644a8cb034ec86c6b5811f81a1c0f"
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/values.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 2801,
+      "gzip": 1110,
+      "brotli": 1028,
+      "sha256": "700af8173684c8d249790a96d82f82a79eafc06f5e9e6409b10d91146b7d11db"
+    },
+    {
+      "path": "dist/packages/icons/index.js",
+      "group": "dist/packages",
+      "kind": "javascript",
+      "raw": 1246250,
+      "gzip": 335034,
+      "brotli": 302270,
+      "sha256": "a25ff924a96755a0ec9d7134eaf5dd290fb60e0475741c5de1ef1366d16c92d4"
+    },
+    {
+      "path": "dist/stencil.config.js",
+      "group": "dist",
+      "kind": "javascript",
+      "raw": 2138,
+      "gzip": 823,
+      "brotli": 781,
+      "sha256": "39784c521ac99dbfbdedaa1614d67e8d79f6830f749ae39363f9a3314a3806b7"
+    },
+    {
+      "path": "dist/theme/branding.d.ts",
+      "group": "dist/theme",
+      "kind": "declaration",
+      "raw": 662,
+      "gzip": 390,
+      "brotli": 350,
+      "sha256": "fe0bb732066515e2ef5260cd1cef6f9fd4179ee2b86c4957e1a9bb4095351df2"
+    },
+    {
+      "path": "dist/theme/branding.js",
+      "group": "dist/theme",
+      "kind": "javascript",
+      "raw": 3019,
+      "gzip": 1166,
+      "brotli": 1078,
+      "sha256": "c7b7605885b0dc425909341467dab0238ea7a885ad8e76e472f80a23434c3fc7"
+    },
+    {
+      "path": "dist/theme/package.json",
+      "group": "dist/theme",
+      "kind": "other",
+      "raw": 18,
+      "gzip": 38,
+      "brotli": 22,
+      "sha256": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae"
+    },
+    {
+      "path": "dist/theme/themeRuntime.d.ts",
+      "group": "dist/theme",
+      "kind": "declaration",
+      "raw": 1600,
+      "gzip": 638,
+      "brotli": 579,
+      "sha256": "c32665404a573afd751798d236ab1d65f0fc1aca284ee1a479d1ded5a63ef2f0"
+    },
+    {
+      "path": "dist/theme/themeRuntime.js",
+      "group": "dist/theme",
+      "kind": "javascript",
+      "raw": 3386,
+      "gzip": 1127,
+      "brotli": 1041,
+      "sha256": "5334071c02405fbe43cbf4c111d244d596f66a67738ee76ffd5aabb3988e819d"
+    },
+    {
+      "path": "dist/theme/themeScheme.d.ts",
+      "group": "dist/theme",
+      "kind": "declaration",
+      "raw": 757,
+      "gzip": 374,
+      "brotli": 326,
+      "sha256": "ac393542e04d43f2578e039e783749cb70423ab5647e0ab86f03df1822aa7500"
+    },
+    {
+      "path": "dist/theme/themeScheme.js",
+      "group": "dist/theme",
+      "kind": "javascript",
+      "raw": 1702,
+      "gzip": 607,
+      "brotli": 556,
+      "sha256": "d7991dfef0dd559ee1f2dff1abf0e6c9e9936c1dcfedac11ffe3c33e3be9ccce"
+    },
+    {
+      "path": "dist/theme/themeStyle.d.ts",
+      "group": "dist/theme",
+      "kind": "declaration",
+      "raw": 422,
+      "gzip": 262,
+      "brotli": 217,
+      "sha256": "017eded1338fa7c62aeedc4255a1ac239ad9c1c1ed39b5ad3f0e2ea32e7339aa"
+    },
+    {
+      "path": "dist/theme/themeStyle.js",
+      "group": "dist/theme",
+      "kind": "javascript",
+      "raw": 1681,
+      "gzip": 679,
+      "brotli": 621,
+      "sha256": "0fbd853f39acde8e672868fa8bc0d3c087b102528ddca20856dea58f0b4d387d"
+    },
+    {
+      "path": "dist/theme/tokenNames.d.ts",
+      "group": "dist/theme",
+      "kind": "declaration",
+      "raw": 8298,
+      "gzip": 1565,
+      "brotli": 1437,
+      "sha256": "fa78f7bd632e552e7a18f3311112ccab505ab5a168ef1a91f7a221075269e73d"
+    },
+    {
+      "path": "dist/theme/tokenNames.js",
+      "group": "dist/theme",
+      "kind": "javascript",
+      "raw": 9088,
+      "gzip": 1575,
+      "brotli": 1449,
+      "sha256": "69f3da442aadf2a8a66c073987c5771832fc8316f565eea919c447da1c18dec8"
+    },
+    {
+      "path": "dist/theme/typographyTheme.d.ts",
+      "group": "dist/theme",
+      "kind": "declaration",
+      "raw": 610,
+      "gzip": 391,
+      "brotli": 329,
+      "sha256": "b087d2a0e04fdecc028e6e6db42601794bd26d143d1e203055749c9960596c81"
+    },
+    {
+      "path": "dist/theme/typographyTheme.js",
+      "group": "dist/theme",
+      "kind": "javascript",
+      "raw": 1835,
+      "gzip": 814,
+      "brotli": 727,
+      "sha256": "00ed8e95f664fb411056372990d98aaf0c4ee53deb6183476a2858d3eb3c0656"
+    },
+    {
+      "path": "dist/types/components.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 148711,
+      "gzip": 12773,
+      "brotli": 10379,
+      "sha256": "6db5f9cab60a78f604d35c667b03460408664917d0ffb96b002011094f3d2afb"
+    },
+    {
+      "path": "dist/types/components/autocomplete/autocomplete.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 2955,
+      "gzip": 1082,
+      "brotli": 994,
+      "sha256": "823d5270ca744bb661183fda8749f3709b8b4350ad2f5083884cff9aad38afd8"
+    },
+    {
+      "path": "dist/types/components/badge/badge.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 304,
+      "gzip": 219,
+      "brotli": 170,
+      "sha256": "608c85673571cac36b28fb23aa30f23df62f6ee227ea2b412abf32b58f5abdcd"
+    },
+    {
+      "path": "dist/types/components/breadcrumb/breadcrumb.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 428,
+      "gzip": 277,
+      "brotli": 242,
+      "sha256": "96bd27a3ef64323dc2d6818dd832aa293019ab18e695c28369a09af71f8db57b"
+    },
+    {
+      "path": "dist/types/components/button/button.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 610,
+      "gzip": 378,
+      "brotli": 316,
+      "sha256": "61bcf66b4b7809bcc1e81db12261c6a2c31970b8b23e378f5b29ac385c2b5971"
+    },
+    {
+      "path": "dist/types/components/calendars/eui-calendar-body/eui-calendar-day.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 928,
+      "gzip": 456,
+      "brotli": 412,
+      "sha256": "274f5bef2ee113faaaeafce5b9b95c745e4f61f985773226a180a9527cc81154"
+    },
+    {
+      "path": "dist/types/components/calendars/eui-calendar-body/eui-calendar-header.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 748,
+      "gzip": 381,
+      "brotli": 344,
+      "sha256": "1255537844acaf728c62231be859d0f1daddf72e5741fe8e2561e8911ad9ed46"
+    },
+    {
+      "path": "dist/types/components/calendars/eui-calendar-body/eui-calendar-month.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 539,
+      "gzip": 328,
+      "brotli": 285,
+      "sha256": "a94efd3f95f674f51df71c96dcdd3368de5de023e7ede0b35f7df9089600cf21"
+    },
+    {
+      "path": "dist/types/components/calendars/eui-calendar-body/eui-calendar-navigator.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 823,
+      "gzip": 411,
+      "brotli": 374,
+      "sha256": "a8df0ffbe65f276521e5a177810d0c8b24b3266450f6f16859b943ff8efd9564"
+    },
+    {
+      "path": "dist/types/components/calendars/eui-calendar-body/eui-calendar-week.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 783,
+      "gzip": 412,
+      "brotli": 370,
+      "sha256": "5bff3741ff5f006a18f4a383ca2f4f0340ed5675313ee03f52d0d861b1264fcd"
+    },
+    {
+      "path": "dist/types/components/calendars/eui-calendar-body/eui-calendar-year.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 320,
+      "gzip": 229,
+      "brotli": 190,
+      "sha256": "aa6f25f4fa98ff7922b815126dc43ca71457043a7864be0d66b4562ddc8dd5df"
+    },
+    {
+      "path": "dist/types/components/calendars/eui-calendar-body/eui-decade-card.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 632,
+      "gzip": 373,
+      "brotli": 332,
+      "sha256": "9e933b3f1423f4a88788c499c60c2b1aed66c839973a4eae471cf0c6bbbb653d"
+    },
+    {
+      "path": "dist/types/components/calendars/eui-calendar-body/eui-month-card.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 767,
+      "gzip": 430,
+      "brotli": 387,
+      "sha256": "fa1df5a01e6a39e19642f47ea07bcbcfd1b5017a96daa141e829752333e5c11d"
+    },
+    {
+      "path": "dist/types/components/calendars/eui-calendar-body/eui-year-card.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 605,
+      "gzip": 361,
+      "brotli": 315,
+      "sha256": "b7782c0e9f3b47bc4644dd0e3592bb8a56e7f0ffb8dd6def59d30595963df4da"
+    },
+    {
+      "path": "dist/types/components/calendars/eui-calendar.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 774,
+      "gzip": 361,
+      "brotli": 326,
+      "sha256": "70b888d1434da7c058e473a11f7ae269e8006d04421aaef92702c43e53324d6a"
+    },
+    {
+      "path": "dist/types/components/card/card.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 358,
+      "gzip": 251,
+      "brotli": 222,
+      "sha256": "7bdfa749c8dac63f20f6c2a6ad52620d9ce1c8940076deddc185836746db9c4e"
+    },
+    {
+      "path": "dist/types/components/checkbox/checkbox.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 1851,
+      "gzip": 768,
+      "brotli": 703,
+      "sha256": "1b29f6bdea1a508d19c07af67c90f95deaed74126e7ed6389099435349690ded"
+    },
+    {
+      "path": "dist/types/components/chips/chips.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 3242,
+      "gzip": 1135,
+      "brotli": 1047,
+      "sha256": "aaeda1e1cb27b6d3adcc0ea193f691e18748ea60846f6f0fee17b913fc4cb0ca"
+    },
+    {
+      "path": "dist/types/components/color-picker/color-picker.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 2640,
+      "gzip": 888,
+      "brotli": 823,
+      "sha256": "0f94fc84d2ea41aab264bcabc4c44189ee51901a17378b989dbc8d8800e0d679"
+    },
+    {
+      "path": "dist/types/components/datepicker/datepicker.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 3372,
+      "gzip": 1186,
+      "brotli": 1087,
+      "sha256": "6734801327df0e094e72a85e294451e3346ca7b49d47195ba66283ee410004a5"
+    },
+    {
+      "path": "dist/types/components/dialogue/dialogue.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 240,
+      "gzip": 191,
+      "brotli": 148,
+      "sha256": "0a582e9999c2afbc41e96e777a734ca52a3197ab5862ee43481f99b5d9b99561"
+    },
+    {
+      "path": "dist/types/components/dropdown/dropdown.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 3063,
+      "gzip": 1100,
+      "brotli": 1006,
+      "sha256": "a9de9263bc33f8c08d76298b469c6feff45ed204348f14e68076e3c0d0e1002b"
+    },
+    {
+      "path": "dist/types/components/empty-state/empty-state.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 378,
+      "gzip": 231,
+      "brotli": 198,
+      "sha256": "853e7e62fbb26078b82557e9c93a7625b18775e74fd27e782ebbad6688efb266"
+    },
+    {
+      "path": "dist/types/components/feed/feed.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 325,
+      "gzip": 217,
+      "brotli": 182,
+      "sha256": "9db0866953913890f6efd2ee419663e4c12f22f4aff01bc676205747d3c578f7"
+    },
+    {
+      "path": "dist/types/components/icon/icon.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 344,
+      "gzip": 231,
+      "brotli": 194,
+      "sha256": "436e1ddab28a012aec01678efee73d326e4ca6115e27f208f6c1466e9880a316"
+    },
+    {
+      "path": "dist/types/components/icon/iconPaint.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 408,
+      "gzip": 281,
+      "brotli": 244,
+      "sha256": "da5c493b127886392ccf9a30284d307de93b0ecab90dab0b6ac2cd1782ad8cc2"
+    },
+    {
+      "path": "dist/types/components/input/input.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 3478,
+      "gzip": 1302,
+      "brotli": 1200,
+      "sha256": "56d4f7cb4f227fff300ba5aa8e6371423e1aa6eb3c27f8a43bc8b5047b8d7904"
+    },
+    {
+      "path": "dist/types/components/knob/knob.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 768,
+      "gzip": 377,
+      "brotli": 336,
+      "sha256": "cd9f6d2754b96b4c6fd722b2de380531a88933afcdb7debacfcf97574126131e"
+    },
+    {
+      "path": "dist/types/components/paginator/paginator.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 1458,
+      "gzip": 656,
+      "brotli": 599,
+      "sha256": "4b36f950d91f188a5e4e6ae58f47f819fc87eecd85389681ac33c8826d388263"
+    },
+    {
+      "path": "dist/types/components/progress-bar/progress-bar.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 273,
+      "gzip": 213,
+      "brotli": 180,
+      "sha256": "2fd128663fb036afe5b2d5fb7de5175429c50bb0a56ef5043fe6060b0ac2e569"
+    },
+    {
+      "path": "dist/types/components/radio-group/radio-group.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 1929,
+      "gzip": 799,
+      "brotli": 727,
+      "sha256": "d5639b6ff90fb6bece53cf8dc1164959b5629d4847ee8e5c8ec24fb68eba70de"
+    },
+    {
+      "path": "dist/types/components/radio-group/radio.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 890,
+      "gzip": 406,
+      "brotli": 369,
+      "sha256": "0f89e5db037dc71748c1b5bef8258bb70dcc615262fc4a9e5db0fa3bbc2d7c00"
+    },
+    {
+      "path": "dist/types/components/side-nav/side-nav.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 619,
+      "gzip": 317,
+      "brotli": 283,
+      "sha256": "0097e07ff90448c035d15f62d5a23342740f209212414d62e4443a5fee36e6fe"
+    },
+    {
+      "path": "dist/types/components/slider/slider.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 1756,
+      "gzip": 723,
+      "brotli": 666,
+      "sha256": "8e7eead6f3c48a7dda44a5546adb171893d39f885d474750f19464d2df9f85bb"
+    },
+    {
+      "path": "dist/types/components/snackbar/snackbar.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 977,
+      "gzip": 447,
+      "brotli": 399,
+      "sha256": "4ef3d494e3e240c5a5173fa90b83b796927772970ca668e726fed53c1be5dde2"
+    },
+    {
+      "path": "dist/types/components/stat/stat.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 266,
+      "gzip": 203,
+      "brotli": 171,
+      "sha256": "ffca5f30b0a340a154fde2ada9da8feb7d4623cdcf786c2a3e6ad63cbf189bcd"
+    },
+    {
+      "path": "dist/types/components/stepper/stepper.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 1300,
+      "gzip": 587,
+      "brotli": 524,
+      "sha256": "1a7b223ce8f3198680bc59eb532244bac691229b788858687581986da0d2f4b7"
+    },
+    {
+      "path": "dist/types/components/tab/tab.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 1498,
+      "gzip": 647,
+      "brotli": 588,
+      "sha256": "7c36058622fff88e60b46850ea647938edce051c99265b2b219e22ca5c49416f"
+    },
+    {
+      "path": "dist/types/components/textarea/textarea.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 3237,
+      "gzip": 1213,
+      "brotli": 1111,
+      "sha256": "ac9fd47642908a95709769ecd469a1ded2d23621767f12262788a5ea245e8480"
+    },
+    {
+      "path": "dist/types/components/toggle/toggle.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 1763,
+      "gzip": 724,
+      "brotli": 652,
+      "sha256": "94213988edaaa75eded4f2d3d015c1f6bed956b0588f1b50fc1afd1bc1c2d699"
+    },
+    {
+      "path": "dist/types/components/tree/tree.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 646,
+      "gzip": 327,
+      "brotli": 287,
+      "sha256": "35f47a6c6e93a9dced7efb72536aeb7b87420815dd293964546cc80f7b44d231"
+    },
+    {
+      "path": "dist/types/index.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 133,
+      "gzip": 111,
+      "brotli": 91,
+      "sha256": "d7cd3f3a17d27f9c1687e570f2d032c8e48e2198d814413525b03cbc62c37c0c"
+    },
+    {
+      "path": "dist/types/stencil-public-runtime.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 72019,
+      "gzip": 14349,
+      "brotli": 13845,
+      "sha256": "431fa7eb7640d50105ae8cce065783b8e1c6940ca39b98f365eec3d4039053fd"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/theme/overlayTheme.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 387,
+      "gzip": 277,
+      "brotli": 228,
+      "sha256": "df83453a4ade6e5421563bcaf200ee17f7c58bf6169907b1bbc32678b3757036"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/theme/themeScheme.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 757,
+      "gzip": 374,
+      "brotli": 326,
+      "sha256": "ac393542e04d43f2578e039e783749cb70423ab5647e0ab86f03df1822aa7500"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/theme/themeStyle.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 422,
+      "gzip": 262,
+      "brotli": 217,
+      "sha256": "017eded1338fa7c62aeedc4255a1ac239ad9c1c1ed39b5ad3f0e2ea32e7339aa"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/theme/tokenNames.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 8298,
+      "gzip": 1565,
+      "brotli": 1437,
+      "sha256": "fa78f7bd632e552e7a18f3311112ccab505ab5a168ef1a91f7a221075269e73d"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/accessibility.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 2236,
+      "gzip": 970,
+      "brotli": 879,
+      "sha256": "b3645068f4372cc97a41540040143aad37a9cd00467a08e1a19dd7cef69e74e5"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/classNames.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 181,
+      "gzip": 159,
+      "brotli": 126,
+      "sha256": "030f6900f92fd9a0231839af7317fba82ad257b10d3d557a49fb3c3486924983"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/date/calendar.utils.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 1294,
+      "gzip": 481,
+      "brotli": 430,
+      "sha256": "31d2061488247b412a6a6f946ac475cb4b5ed8d5d84aff55f5a270a5d6a6aced"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/date/calendarGeometry.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 281,
+      "gzip": 224,
+      "brotli": 178,
+      "sha256": "066f7082c77d21d9040a92f2e88e07bb899cbf6575b455eb99f302190efbd000"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/date/eventsOfTheDay.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 601,
+      "gzip": 348,
+      "brotli": 309,
+      "sha256": "9046fc12c6c0cfa1d277e216f553c5650c0bc4eac27056026dd2b992ef1065d3"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/date/holiday.converters.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 110,
+      "gzip": 111,
+      "brotli": 93,
+      "sha256": "c518ec579883946b308de3084e5bcc446a7a77f55cfe302b4089d43876541ed3"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/date/holiday.data.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 176,
+      "gzip": 119,
+      "brotli": 102,
+      "sha256": "434a21dc7d6d8a7c6529a5d0e61bb87d792112ac422e5b7bf69269ea82c6be03"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/date/holiday.service.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 218,
+      "gzip": 156,
+      "brotli": 123,
+      "sha256": "a3ab1c2eb2f843ef6c492c02c769510076d06bef2f98c6cc7f72cc8241548303"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/date/isToday.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 52,
+      "gzip": 72,
+      "brotli": 56,
+      "sha256": "532805b012e95cc06b2af069e079d2bec3262a468e310d660d8c94f4c1cf56a0"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/date/mergeEvents.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 169,
+      "gzip": 128,
+      "brotli": 105,
+      "sha256": "f380b9f00f476a6dc63eb297fe603c4a1d9095dda72082ce28fc265d5ae28dfc"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/deep.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 642,
+      "gzip": 367,
+      "brotli": 312,
+      "sha256": "b49f4cd79e27c8a24628d0114ac80d15e85113ceada2f904f6809741df239d5a"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/enums.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 614,
+      "gzip": 279,
+      "brotli": 250,
+      "sha256": "883c4d5fd8a03a45d5ff862132dd8e8f6691fb5750257e35d31b5a0601a8014a"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/events.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 781,
+      "gzip": 440,
+      "brotli": 383,
+      "sha256": "24aa13a11a904b7cfe8dc7ff4ed75d6993627b2e3be43da215b1750b14c7ba2a"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/floatingOverlay.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 591,
+      "gzip": 324,
+      "brotli": 273,
+      "sha256": "02d52fd3d24ffad319c2c208293b8e0741fcb6ad56425aff4efbb670b9e97cbb"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/interaction.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 590,
+      "gzip": 315,
+      "brotli": 266,
+      "sha256": "458818625020411897e1a4484cd1562db98bcea04e14f7d541d38b4175733a17"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/keyboard.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 270,
+      "gzip": 197,
+      "brotli": 155,
+      "sha256": "fa2232b1d15d9c30ac19709b8fc20c8c23c5b9152628cd07c4b70d9009a44c64"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/lifecycle.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 620,
+      "gzip": 362,
+      "brotli": 337,
+      "sha256": "5583a7c6d293b89ef8d8e2a5fed406011696cc98363609b34409d4500f428647"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/nativeAttributes.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 468,
+      "gzip": 303,
+      "brotli": 265,
+      "sha256": "19428905c50941c504a2ad899df197fdfa35d2bbc7e434888fcffc3d88f96822"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/nativeForms.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 1314,
+      "gzip": 614,
+      "brotli": 553,
+      "sha256": "a03235d798c6b8e71cb84d29695418bebd3b4a8fa65d945ff4883feb44fced46"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/navigationAccessibility.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 1709,
+      "gzip": 625,
+      "brotli": 556,
+      "sha256": "ce0e4c356840a1f840d5a7a53e24bbfec920cb269d5feaf8a5491dd289181d4e"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/numberToText.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 118,
+      "gzip": 92,
+      "brotli": 71,
+      "sha256": "3198032ad9a9be92964d813719e3397215ebfa6dbed69330647e4aa352896fd4"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/overlayPosition.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 920,
+      "gzip": 408,
+      "brotli": 354,
+      "sha256": "ddfbb051168948ab29cf146413e8c9b16b74b3ded4701c0ee2319deabae5e3c3"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/parseStyle.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 413,
+      "gzip": 261,
+      "brotli": 210,
+      "sha256": "152e8e96ce421c85e20942013a251f7f772d2d9c536c13013824a83ed85f7d75"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/presentation.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 721,
+      "gzip": 368,
+      "brotli": 312,
+      "sha256": "307701e89bc88c951d4dbeecc08937eadadfc6d041520e6624fd2a96ffe87625"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/radioFocus.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 437,
+      "gzip": 240,
+      "brotli": 199,
+      "sha256": "35ec788d676a7e2a51dcc5cd54b349944d69dec748f27198c088c7f081ae147d"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/selectionData.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 660,
+      "gzip": 362,
+      "brotli": 315,
+      "sha256": "a36322ae6ee48207254b5d9175755cdac6f39089b3f13c3b88077747fc5fd0a4"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/selectionNavigation.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 1220,
+      "gzip": 546,
+      "brotli": 485,
+      "sha256": "dd381689b1112c32225a3b25035e42f8f3f87ab7105a7510cad6484f44a584ee"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/textEditing.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 1259,
+      "gzip": 609,
+      "brotli": 550,
+      "sha256": "a81790d07d4e2ceedc247c500bf0de1394f48c44de7acdef720650b3137e0a59"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/types.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 2425,
+      "gzip": 914,
+      "brotli": 838,
+      "sha256": "bfcfebafe34e4668c21edeba0e726b5fc0f55b7cbe17c8002886d9afdab89d79"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/validation.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 688,
+      "gzip": 348,
+      "brotli": 295,
+      "sha256": "64eeb38fa9bf0b4bf475ce8fbd9ffe600ab94ab7cc7a549aed1d9309e60c9561"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/values.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 915,
+      "gzip": 434,
+      "brotli": 384,
+      "sha256": "5a20106c474835a0ed75acdf3a18b6ac43f54a845788cd669b54d91801463445"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/icons/index.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 52,
+      "gzip": 65,
+      "brotli": 55,
+      "sha256": "092df77a11cd3aa0f86858713c3ed848c7eb4b2d8bb8cb29a1923343d105b96a"
+    },
+    {
+      "path": "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/stencil.config.d.ts",
+      "group": "dist/types",
+      "kind": "declaration",
+      "raw": 98,
+      "gzip": 100,
+      "brotli": 82,
+      "sha256": "38413cfe3cb737a47ce974f24627e5ffd6769475892efbc26ac9cc095472325b"
+    },
+    {
+      "path": "docs/ACCESSIBILITY-COMPATIBILITY.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 14335,
+      "gzip": 5465,
+      "brotli": 5272,
+      "sha256": "d1672d447e2064e438fadb8b006db9ece7d1e0b9f4ef574ac7836f8456c7a1ae"
+    },
+    {
+      "path": "docs/ACCESSIBILITY-FORMS-AUDIT.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 23207,
+      "gzip": 9127,
+      "brotli": 8694,
+      "sha256": "eb4712360a0df1fb8f7e03a20d187b3c89d43df0dd1146b68a1baf0254490e54"
+    },
+    {
+      "path": "docs/ACCESSIBLE-NAVIGATION.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 8187,
+      "gzip": 3643,
+      "brotli": 3400,
+      "sha256": "5f5762d0b86fdec852cb11ca83bf9c91b3e2a386dc8f574baf82fda5e0147750"
+    },
+    {
+      "path": "docs/ACCESSIBLE-OVERLAYS.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 7116,
+      "gzip": 3224,
+      "brotli": 3022,
+      "sha256": "25a539984f629babebae04c6ddb091c3ce64e4be28f2d87e728280cfab998196"
+    },
+    {
+      "path": "docs/ACCESSIBLE-SELECTION.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 6009,
+      "gzip": 2753,
+      "brotli": 2545,
+      "sha256": "371f27f35f11c01a1c0952f6e68a2a371e695d90c0c207eb03769caca7c1ea36"
+    },
+    {
+      "path": "docs/ACCESSIBLE-SEMANTICS.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 7884,
+      "gzip": 3465,
+      "brotli": 3248,
+      "sha256": "0cfeff6319d80ef821de2de4f2ca62a70890e8820b53b575fc60623dc879b2aa"
+    },
+    {
+      "path": "docs/ACCESSIBLE-VISUAL-STATES.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 4634,
+      "gzip": 2144,
+      "brotli": 1976,
+      "sha256": "53842f619aab534d0c9a4bd772f97fc4214b44f40db6e3b19afa1dbc35098201"
+    },
+    {
+      "path": "docs/ANGULAR-FORMS.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 9778,
+      "gzip": 4083,
+      "brotli": 3843,
+      "sha256": "d061090a293a22e43dcaff6bc82d1872a037bc0d4c77e519602c2d799bbb6ca3"
+    },
+    {
+      "path": "docs/API-AUDIT.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 26083,
+      "gzip": 5396,
+      "brotli": 5132,
+      "sha256": "87a49aa28121e2450ee9005d0db1d79296ed2e1728094d8bee114fb895db3d9f"
+    },
+    {
+      "path": "docs/API-CONVENTIONS.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 15097,
+      "gzip": 6125,
+      "brotli": 5784,
+      "sha256": "23104489a25688771ca88a3b64ba751ee1974fb6bce8f93f6cd0925d98075601"
+    },
+    {
+      "path": "docs/API-MIGRATION-0.0.18.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 5850,
+      "gzip": 2703,
+      "brotli": 2528,
+      "sha256": "b97478627d0c64e27ce444113aa5ea62a2815a000c05f338a0f4fbbe4e6022b4"
+    },
+    {
+      "path": "docs/API-MIGRATION-0.0.19.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 7142,
+      "gzip": 3037,
+      "brotli": 2861,
+      "sha256": "ccfdca7012f4d599a30fcf1ea717b9773852195ea242c558066f90dd3f92c8cb"
+    },
+    {
+      "path": "docs/API-MIGRATION-0.0.20.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 9458,
+      "gzip": 3586,
+      "brotli": 3375,
+      "sha256": "5ed49500ed56d2793341e6b431c91de0ec86a8d0700f5f507606924d5620618f"
+    },
+    {
+      "path": "docs/API-MIGRATION-0.0.21.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 5839,
+      "gzip": 2520,
+      "brotli": 2345,
+      "sha256": "fa57e8112de5ae5e3b39fdb60cb1316a3a2b1b48737dd452ba9bb3d52f5bf564"
+    },
+    {
+      "path": "docs/API-MIGRATION-0.0.23.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 5048,
+      "gzip": 2247,
+      "brotli": 2092,
+      "sha256": "d6dbaeed9630573e1b5492222a1bbfd7496bc93f86a45006f678461d61f883b4"
+    },
+    {
+      "path": "docs/API-MIGRATION-0.0.24.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 7395,
+      "gzip": 3110,
+      "brotli": 2923,
+      "sha256": "45e96e3545df905d9606781ddae2fb70f9e8f7c7483965c1ddf4dd4d4f9089d2"
+    },
+    {
+      "path": "docs/API-MIGRATION-0.0.25.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 12563,
+      "gzip": 4991,
+      "brotli": 4715,
+      "sha256": "c3535e22f4d8141eaa211fa7b6122b36478aed0cb99b9da9714adbd952054df5"
+    },
+    {
+      "path": "docs/COLOR-SCHEMES.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 6951,
+      "gzip": 2959,
+      "brotli": 2805,
+      "sha256": "0ff95e4cd666fea86388f8be83f0c8b42be4fa5715fad05e36a7b580b52adf2d"
+    },
+    {
+      "path": "docs/COMPONENT-TOKENS.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 11633,
+      "gzip": 3968,
+      "brotli": 3736,
+      "sha256": "dc36c8e6d2bfda51ab256d2b09122c69d4f2d6157de175e576bb9618adb4ed5e"
+    },
+    {
+      "path": "docs/CSS-ARCHITECTURE-AUDIT.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 21678,
+      "gzip": 8538,
+      "brotli": 8106,
+      "sha256": "6e728e3f2d4697f2fca1abd15c6c87808e3ca05e33f7d82684d763000cc5c6ec"
+    },
+    {
+      "path": "docs/CSS-COMPATIBILITY.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 7386,
+      "gzip": 3333,
+      "brotli": 3128,
+      "sha256": "c068424f3d936a3141c237cfad33cfc6d2b59b48c34331daac3cb31363031a18"
+    },
+    {
+      "path": "docs/CSS-FOUNDATIONS.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 6812,
+      "gzip": 2958,
+      "brotli": 2764,
+      "sha256": "ebf42af22ea8ec8ac34daed55da285c820f13f303bbb7007abc807efe1242977"
+    },
+    {
+      "path": "docs/CSS-ISOLATION.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 7473,
+      "gzip": 3290,
+      "brotli": 3097,
+      "sha256": "0685aca10ebdaa4effbadd2a4db3890489fc9090602e1bc587c9d5d923af9e66"
+    },
+    {
+      "path": "docs/CSS-RESPONSIVE.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 9123,
+      "gzip": 4027,
+      "brotli": 3773,
+      "sha256": "6baf6026e9d5a746378d5434f6cc33d4cb674b9da7bca2b4879b49f51e0c3432"
+    },
+    {
+      "path": "docs/CSS-RTL.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 7015,
+      "gzip": 3111,
+      "brotli": 2900,
+      "sha256": "fabc0fbd8789b1525c800ea9d852131865e0d40e5e7d53b3bf142b7b60635680"
+    },
+    {
+      "path": "docs/CSS-SPECIFICITY.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 7381,
+      "gzip": 3308,
+      "brotli": 3089,
+      "sha256": "c220075910a47a6eeaf3ea127069c59d390016fed1d0a103b8f368ed3934a2e2"
+    },
+    {
+      "path": "docs/CSS-TOKEN-ADOPTION.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 8039,
+      "gzip": 3295,
+      "brotli": 3100,
+      "sha256": "67364c714d0e0982ecbef9aa7a2fd19a463265353e1ba77e335a537eb80aa9bd"
+    },
+    {
+      "path": "docs/CUSTOM-BRANDING.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 4598,
+      "gzip": 2205,
+      "brotli": 2025,
+      "sha256": "f24f6b90ca63f5a591c4dc228db6347ad2292c8c3c82413804daa0e5301b933b"
+    },
+    {
+      "path": "docs/DESIGN-TOKEN-AUDIT.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 24320,
+      "gzip": 8850,
+      "brotli": 8368,
+      "sha256": "ec76c43bdecac868823fd11aec80fb38f002b39408570e811a024e036da1d264"
+    },
+    {
+      "path": "docs/FEEDBACK-HARDENING.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 3919,
+      "gzip": 1906,
+      "brotli": 1765,
+      "sha256": "8cadf5961402884dd0f2c151603e1edba7a5353c2c8f2f191647198c849d6ce5"
+    },
+    {
+      "path": "docs/KEYBOARD-AND-CALENDAR.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 6981,
+      "gzip": 3173,
+      "brotli": 2960,
+      "sha256": "804363912799cd6ab5322f707b7c4b231cec5166361a12464da2b70221be8f11"
+    },
+    {
+      "path": "docs/NATIVE-FORMS.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 5805,
+      "gzip": 2590,
+      "brotli": 2340,
+      "sha256": "f25ab0c41a1e1b9a0cb760f73dbfbb3bb7b02c0f6b9ed856c7f85306d43dc80d"
+    },
+    {
+      "path": "docs/NAVIGATION-HARDENING.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 5051,
+      "gzip": 2349,
+      "brotli": 2189,
+      "sha256": "c41760c9e2c386ddc8d9b52d3bc93d2a797ae638da93055de12e24d109f79a6e"
+    },
+    {
+      "path": "docs/NUMERIC-HARDENING.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 7338,
+      "gzip": 3267,
+      "brotli": 3044,
+      "sha256": "e07597af464f9add358d6202090c3eb26f472c02b22c133571c45bcc5f18a552"
+    },
+    {
+      "path": "docs/OVERDRIVE-PHASE-7-REPORT.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 9478,
+      "gzip": 4118,
+      "brotli": 3860,
+      "sha256": "f4a7426a04ec3fbe339810a5cd5877b6ec16e8227499d1a399461b91d4ffe6fd"
+    },
+    {
+      "path": "docs/PERFORMANCE-AUDIT.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 6103,
+      "gzip": 2834,
+      "brotli": 2647,
+      "sha256": "57b0772f0a30fd96dd70809898455f522035e9d9d68e7840d4295fde07f8d196"
+    },
+    {
+      "path": "docs/PRESENTATION-HARDENING.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 5136,
+      "gzip": 2367,
+      "brotli": 2198,
+      "sha256": "744c52b83a838f65260cc383a33fa22d58b42902319c6a622c24c0cc543ca712"
+    },
+    {
+      "path": "docs/RUNTIME-THEMES.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 10099,
+      "gzip": 4191,
+      "brotli": 3967,
+      "sha256": "7c209d059d04682813c2db5bf0a7f04c407c88d14869bfd48740b08ea06b4bac"
+    },
+    {
+      "path": "docs/SELECTION-HARDENING.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 3828,
+      "gzip": 1834,
+      "brotli": 1708,
+      "sha256": "27060456af42471d3e324052d814daff96a33be1484f3a9db1923e2dac049b40"
+    },
+    {
+      "path": "docs/SEMANTIC-TOKENS.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 11198,
+      "gzip": 3906,
+      "brotli": 3663,
+      "sha256": "d9384777d4f6ba88517f2f9277f3fc2786592ba2e8ba4dfaaf48d518c2488e22"
+    },
+    {
+      "path": "docs/TEXT-CONTROL-HARDENING.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 5279,
+      "gzip": 2411,
+      "brotli": 2258,
+      "sha256": "2e00cdfdccceb1b69a2e6e1dbb3ebfa082507ee5eba5fd170c6ebe856ab5a70b"
+    },
+    {
+      "path": "docs/TOKEN-GENERATION.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 6520,
+      "gzip": 2799,
+      "brotli": 2621,
+      "sha256": "45d3df4cb3500eb2a7082956c07fe7097f889120c5b6d4f5f5be48e800322987"
+    },
+    {
+      "path": "docs/TYPOGRAPHY.md",
+      "group": "docs",
+      "kind": "other",
+      "raw": 6081,
+      "gzip": 2794,
+      "brotli": 2577,
+      "sha256": "f22758a017ef533d0e22b2fd7e5da139ae032f53ae94d1f0a579a582310dfd63"
+    },
+    {
+      "path": "installation.md",
+      "group": "package-root",
+      "kind": "other",
+      "raw": 1951,
+      "gzip": 932,
+      "brotli": 823,
+      "sha256": "5a1d13e2de54b92dda139b1fd1f0956bc05f6a1bc3552df032a465965229d974"
+    },
+    {
+      "path": "LICENSE",
+      "group": "package-root",
+      "kind": "other",
+      "raw": 1056,
+      "gzip": 646,
+      "brotli": 587,
+      "sha256": "75486ea0af9309140ca6e2c401d7e67bea8f4892344e5707f6394dc5e83dfc44"
+    },
+    {
+      "path": "loader/cdn.js",
+      "group": "loader",
+      "kind": "javascript",
+      "raw": 54,
+      "gzip": 74,
+      "brotli": 56,
+      "sha256": "9119732a4ab325db979170ee4c5a1018eef6fa299ee1378382e48a909321a3a4"
+    },
+    {
+      "path": "loader/index.cjs.js",
+      "group": "loader",
+      "kind": "javascript",
+      "raw": 54,
+      "gzip": 74,
+      "brotli": 56,
+      "sha256": "9119732a4ab325db979170ee4c5a1018eef6fa299ee1378382e48a909321a3a4"
+    },
+    {
+      "path": "loader/index.d.ts",
+      "group": "loader",
+      "kind": "declaration",
+      "raw": 1134,
+      "gzip": 549,
+      "brotli": 490,
+      "sha256": "b7f1b2271321dd7d205ffece67d14cfec1d9a7c6d190a12fbb0805d53b0cd779"
+    },
+    {
+      "path": "loader/index.es2017.js",
+      "group": "loader",
+      "kind": "javascript",
+      "raw": 38,
+      "gzip": 58,
+      "brotli": 41,
+      "sha256": "99f9a6900e0d5a775473c5229d3c57ea60cf67dd51f16a0bd8f9c78c26d74c9e"
+    },
+    {
+      "path": "loader/index.js",
+      "group": "loader",
+      "kind": "javascript",
+      "raw": 359,
+      "gzip": 222,
+      "brotli": 181,
+      "sha256": "566f3784fd42219e510b12022e5d872a4de54a98862e2786865ad2025057b04b"
+    },
+    {
+      "path": "overview.md",
+      "group": "package-root",
+      "kind": "other",
+      "raw": 28886,
+      "gzip": 10511,
+      "brotli": 10026,
+      "sha256": "ad2eb52c2f98e58246e372f4d40fa8c8cfa274672dd4d170823cf62d9a0319c7"
+    },
+    {
+      "path": "package.json",
+      "group": "package-root",
+      "kind": "other",
+      "raw": 11350,
+      "gzip": 2752,
+      "brotli": 2636,
+      "sha256": "a89f886ac33925ecf8fe9fb33b37a331ae523c76345b6b691d8aa1c4697c5023"
+    },
+    {
+      "path": "readme.md",
+      "group": "package-root",
+      "kind": "other",
+      "raw": 5587,
+      "gzip": 2397,
+      "brotli": 2225,
+      "sha256": "7cd7e2c2f35eb6b7a2a4eb69ec350d01af12561bda0323b4b86de84773bc1a93"
+    }
+  ]
+}

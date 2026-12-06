@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.68
+
+### EUI-8.01 · Performance and bundle-size audit
+
+- Close Phase 7 after approval. Add read-only package inventory with independent raw/gzip/Brotli sizes, file hashes, duplicate evidence and export completeness checks.
+- Add deterministic source computation and compiled browser benchmark commands, with warmups, raw samples, median and p95. Record archived bundle evidence separately from current-source measurements; fresh build and browser baseline still required.
+- No runtime component, CSS, dependency or public API changes. Six tooling regression groups. See `docs/PERFORMANCE-AUDIT.md`.
+
 ## 0.0.67
 
 ### EUI-7.07 · Presentation and compatibility review

@@ -119,3 +119,8 @@ Run `npm run verify:css` to check the authored core SCSS against `scripts/css-ba
 ## Accessibility compatibility gate and compiled smoke checks
 
 `npm run verify:accessibility` compares the reviewed component registry with authored native/role/form contracts and Angular selector/bridge coverage. It runs before build cleanup; it is not WCAG conformance validation and does not replace behavioral tests. Review intentional contract changes explicitly. After a fresh `npm run build`, run `npm run test:browser:a11y` to exercise real lazy-loaded Stencil controls in Chromium using the existing Puppeteer dependency; missing prerequisites fail rather than skip. See `docs/ACCESSIBILITY-COMPATIBILITY.md` for the matrix and remaining validation.
+
+
+## Performance audit (Phase 8)
+
+Use `npm run --silent audit:performance -- --label "fresh local build"` after `npm run build` and `npm run pack:check` to produce JSON for the exact package inventory. `npm run --silent benchmark:computation -- --runs 20 --warmups 5` measures source helpers; `npm run --silent benchmark:browser -- --runs 10 --warmups 2 --label "fresh local build"` exercises compiled components through Puppeteer. Redirect each output to a JSON file. These are informational commands, not timing gates. See `docs/PERFORMANCE-AUDIT.md` for measurement definitions and limitations.
