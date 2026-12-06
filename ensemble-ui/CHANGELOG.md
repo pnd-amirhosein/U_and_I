@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.83
+
+### EUI-9.04 · Angular consumer compatibility
+
+- Carry forward the approved v0.0.82 fixture teardown correction. Add a published-file byte comparison to the Angular consumer preflight to detect same-version stale snapshots, with four tooling regression groups.
+- Add `test:angular:forms` using the existing Angular CLI/Karma setup and actual Forms showcase. Exercise all eleven model-write, reset and disabled contracts, ten immediate canonical-event paths, and representative real native interactions, named template-driven control lifecycle, plus the existing blur and ngModel tests. No changes to core, generated wrappers, Forms adapter, or dependency ranges. See `docs/ANGULAR-CONSUMER-COMPATIBILITY.md`.
+
 ## 0.0.82
 
 ### EUI-9.03 · Angular wrapper improvements

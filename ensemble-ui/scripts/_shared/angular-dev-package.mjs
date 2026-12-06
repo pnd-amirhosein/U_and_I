@@ -60,6 +60,42 @@ function within(root, target) {
   return !!local && !isAbsolute(local) && local !== '..' && !local.startsWith(`..${sep}`);
 }
 
+// Check the installed snapshot against the current npm publication inventory.
+// A version match alone does not detect rebuilding or editing the same release.
+// This compares published bytes, not dependency installations or build freshness.
+export function verifyAngularSnapshotContents(uiRoot, appRoot, files) {
+  const sourceRoot = realpathSync(uiRoot);
+  const installed = resolve(appRoot, 'node_modules', 'ensemble-ui');
+  if (!existsSync(installed) || lstatSync(installed).isSymbolicLink()) {
+    throw new Error('Angular snapshot is absent or linked. Run npm run sync:angular.');
+  }
+  const snapshotRoot = realpathSync(installed);
+  if (!Array.isArray(files) || !files.includes('package.json') || new Set(files).size !== files.length) {
+    throw new Error('Invalid Angular snapshot inventory.');
+  }
+  const mismatches = [];
+  for (const file of files) {
+    if (typeof file !== 'string' || file.includes('\\') || file.split('/').some(part => !part || part === '.' || part === '..' || part === 'node_modules')) {
+      throw new Error(`Invalid packed file: ${file}`);
+    }
+    const source = resolve(sourceRoot, file);
+    const target = resolve(snapshotRoot, file);
+    if (!within(sourceRoot, source) || !within(snapshotRoot, target)) throw new Error(`Packed file escapes the package: ${file}`);
+    try {
+      if (!within(sourceRoot, realpathSync(source)) || !within(snapshotRoot, realpathSync(target)) ||
+          !lstatSync(source).isFile() || !lstatSync(target).isFile()) {
+        mismatches.push(`${file}: not a local regular file`);
+      } else if (!readFileSync(source).equals(readFileSync(target))) {
+        mismatches.push(`${file}: bytes differ`);
+      }
+    } catch (error) {
+      mismatches.push(`${file}: ${error.code ?? error.message}`);
+    }
+  }
+  if (mismatches.length) throw new Error(`Angular snapshot differs from the current package (${mismatches.length} files). Run npm run sync:angular after building.\n${mismatches.slice(0, 20).join('\n')}`);
+  return files.length;
+}
+
 async function pathEntry(path) {
   try { return await lstat(path); }
   catch (error) { if (error.code !== 'ENOENT') throw error; return null; }

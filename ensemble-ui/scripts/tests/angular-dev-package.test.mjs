@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, rm, symlink, writeFile, readFile, lstat, realpath, read
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
-import { verifyAngularConsumer, listAngularSnapshotFiles, syncAngularSnapshot } from '../_shared/angular-dev-package.mjs';
+import { verifyAngularConsumer, listAngularSnapshotFiles, syncAngularSnapshot, verifyAngularSnapshotContents } from '../_shared/angular-dev-package.mjs';
 
 const version = '0.0.55';
 const peers = ['@angular/core', '@angular/common', '@angular/forms', '@angular/platform-browser', 'rxjs'];
@@ -167,4 +167,35 @@ test('sync:angular command succeeds with an unreachable registry and clears cach
   assert.deepEqual(Object.keys(verifyAngularConsumer(showcase, version)), peers);
   await assert.rejects(lstat(join(showcase, '.angular', 'cache')), { code: 'ENOENT' });
   assert.equal(await readFile(join(showcase, 'package-lock.json'), 'utf8'), 'consumer lock unchanged');
+});
+
+
+test('current publication bytes match the Angular snapshot after synchronization', async t => {
+  const { ui, app, files } = await snapshotFixture(t);
+  await syncAngularSnapshot(ui, app, version, files);
+  assert.equal(verifyAngularSnapshotContents(ui, app, files), files.length);
+});
+test('same-version rebuilds are detected even when peer and version checks pass', async t => {
+  const { ui, app, files } = await snapshotFixture(t);
+  await syncAngularSnapshot(ui, app, version, files);
+  await writeFile(join(ui, 'dist-angular', 'angular.mjs'), 'export const fresh = 2;');
+  assert.deepEqual(Object.keys(verifyAngularConsumer(app, version)), peers);
+  assert.throws(() => verifyAngularSnapshotContents(ui, app, files), /angular.mjs: bytes differ/);
+});
+test('missing or replaced snapshot files fail with an actionable diagnostic', async t => {
+  const { ui, app, installed, files } = await snapshotFixture(t);
+  await syncAngularSnapshot(ui, app, version, files);
+  await rm(join(installed, 'dist-angular', 'forms.mjs'));
+  assert.throws(() => verifyAngularSnapshotContents(ui, app, files), /forms.mjs: ENOENT/);
+  await mkdir(join(installed, 'dist-angular', 'forms.mjs'));
+  assert.throws(() => verifyAngularSnapshotContents(ui, app, files), /forms.mjs: not a local regular file/);
+});
+test('snapshot comparison rejects unsafe inventories, linked files and duplicate paths', async t => {
+  const { ui, app, installed, files } = await snapshotFixture(t);
+  await syncAngularSnapshot(ui, app, version, files);
+  assert.throws(() => verifyAngularSnapshotContents(ui, app, [...files, '../outside']), /Invalid packed file/);
+  assert.throws(() => verifyAngularSnapshotContents(ui, app, [...files, files[0]]), /Invalid Angular snapshot inventory/);
+  await rm(join(installed, 'dist-angular'), {recursive:true});
+  await symlink(join(ui, 'dist-angular'), join(installed, 'dist-angular'), process.platform === 'win32' ? 'junction' : 'dir');
+  assert.throws(() => verifyAngularSnapshotContents(ui, app, files), /not a local regular file/);
 });

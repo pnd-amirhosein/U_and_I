@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { EuiCheckbox, EuiInput } from 'ensemble-ui/angular';
 import { EuiValueAccessor } from 'ensemble-ui/angular/forms';
@@ -33,40 +33,54 @@ async function field(root: HTMLElement, id: string): Promise<HTMLInputElement> {
   throw new Error(`Stencil input did not render: ${id}`);
 }
 
+async function until(predicate: () => boolean, label: string) {
+  const deadline = performance.now() + 5000;
+  while (!predicate()) {
+    if (performance.now() >= deadline) throw new Error(`Angular form adapter timed out: ${label}`);
+    await new Promise(resolve => setTimeout(resolve, 16));
+  }
+}
+
 describe('EUI Angular form adapter (compiled components)', () => {
+  let fixture: ComponentFixture<FormsFixture>;
+  afterEach(() => {
+    if (!fixture) return;
+    const root = fixture.nativeElement as HTMLElement;
+    try { fixture.destroy(); } finally { root.remove(); }
+  });
   it('updates view, handles blur-delayed changes, required, reset and disabled state', async () => {
-    const fixture = TestBed.createComponent(FormsFixture);
+    fixture = TestBed.createComponent(FormsFixture);
     fixture.detectChanges(); await fixture.whenStable();
     const root = fixture.nativeElement as HTMLElement;
     const input = await field(root, '#reactive');
     const control = fixture.componentInstance.group.controls.text;
-    expect(input.value).toBe('initial');
+    await until(() => input.value === 'initial', 'initial model write');
     input.focus(); input.value = 'draft'; input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
     await Promise.resolve();
-    expect(input.value).toBe('draft'); expect(control.value).toBe('initial');
+    await until(() => input.value === 'draft', 'pending draft'); expect(control.value).toBe('initial');
     root.querySelector<HTMLElement>('#outside')!.focus(); await Promise.resolve();
-    expect(control.value).toBe('draft'); expect(control.touched).toBeTrue();
+    await until(() => control.value === 'draft' && control.touched, 'blur commit and touch');
     const consent = fixture.componentInstance.group.controls.consent;
     expect(consent.hasError('required')).toBeTrue();
     consent.setValue('true'); expect(consent.valid).toBeTrue();
     control.reset(); expect(control.value).toBe('initial'); expect(control.pristine).toBeTrue();
+    await until(() => input.value === 'initial', 'reset view');
     control.disable(); fixture.detectChanges(); await fixture.whenStable();
     expect((root.querySelector('#reactive') as HTMLElement & {disabled:boolean}).disabled).toBeTrue();
     control.enable(); fixture.detectChanges(); await fixture.whenStable();
     expect((root.querySelector('#reactive') as HTMLElement & {disabled:boolean}).disabled).toBeFalse();
-    fixture.destroy();
-  });
+  }, 20000);
   it('supports ngModel and rejects nested valueChange events', async () => {
-    const fixture = TestBed.createComponent(FormsFixture);
+    fixture = TestBed.createComponent(FormsFixture);
     fixture.detectChanges(); await fixture.whenStable();
     const root = fixture.nativeElement as HTMLElement;
     const input = await field(root, '#template');
-    expect(input.value).toBe('template');
+    await until(() => input.value === 'template', 'ngModel initialization');
     input.dispatchEvent(new CustomEvent('valueChange', {detail:'nested', bubbles:true, composed:true}));
     expect(fixture.componentInstance.text).toBe('template');
     input.value = 'edited'; input.dispatchEvent(new Event('input', { bubbles:true, composed:true }));
-    expect(fixture.componentInstance.text).toBe('edited');
+    await until(() => fixture.componentInstance.text === 'edited', 'ngModel view request');
     fixture.componentInstance.text = 'model'; fixture.detectChanges(); await fixture.whenStable();
-    expect(input.value).toBe('model'); fixture.destroy();
-  });
+    await until(() => input.value === 'model', 'ngModel external write');
+  }, 20000);
 });

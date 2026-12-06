@@ -6,11 +6,13 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { collectPackageFiles } from './_shared/package-exports.mjs';
 import { auditFrameworks } from './_shared/framework-audit.mjs';
-import { verifyAngularConsumer } from './_shared/angular-dev-package.mjs';
+import { verifyAngularConsumer, listAngularSnapshotFiles, verifyAngularSnapshotContents } from './_shared/angular-dev-package.mjs';
 import { log, runMain } from './_shared/logger.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const app = resolve(root, '../ensemble-angular');
-await runMain('Angular wrapper contracts', async () => {
+const forms = process.argv.includes('--forms');
+const label = forms ? 'Angular Forms contracts' : 'Angular wrapper contracts';
+await runMain(label, async () => {
   const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
   const report = await auditFrameworks(root);
   if (!report.exportTargets.passed) throw new Error(`Incomplete compiled distribution. Run npm run build first.\n${report.exportTargets.errors.join('\n')}`);
@@ -21,6 +23,8 @@ await runMain('Angular wrapper contracts', async () => {
   const installed = join(app, 'node_modules', 'ensemble-ui');
   const peers = verifyAngularConsumer(app, pkg.version);
   await collectPackageFiles(installed, JSON.parse(readFileSync(join(installed, 'package.json'), 'utf8')));
+  const files = listAngularSnapshotFiles(root, pkg.version);
+  log.success(`${verifyAngularSnapshotContents(root, app, files)} published files match the installed snapshot.`);
   for (const name of Object.keys(peers)) log.success(`Shared peer: ${name}`);
   const cli = join(app, 'node_modules', '@angular', 'cli', 'bin', 'ng.js');
   if (!existsSync(cli)) throw new Error('Angular CLI missing in ensemble-angular. Install the showcase dependencies first.');
@@ -34,8 +38,9 @@ await runMain('Angular wrapper contracts', async () => {
       if (existsSync(executable)) env.CHROME_BIN = executable;
     } catch { /* system Chrome or explicitly configured CHROME_BIN */ }
   }
-  const result = spawnSync(process.execPath, [cli, 'test', '--watch=false', '--browsers=ChromeHeadless', '--include=src/app/wrapper-contracts.spec.ts'], { cwd: app, env, stdio: 'inherit' });
+  const specs = forms ? ['forms.component.spec.ts', 'forms-consumer-contracts.spec.ts'] : ['wrapper-contracts.spec.ts'];
+  const result = spawnSync(process.execPath, [cli, 'test', '--watch=false', '--browsers=ChromeHeadless', ...specs.map(spec => `--include=src/app/${spec}`)], { cwd: app, env, stdio: 'inherit' });
   if (result.error) throw result.error;
-  if (result.status !== 0) throw new Error(`Angular wrapper browser tests failed (${result.signal ?? result.status})`);
-  log.done(`Angular wrapper contracts passed against local EUI ${pkg.version} snapshot.`);
+  if (result.status !== 0) throw new Error(`${label} browser tests failed (${result.signal ?? result.status})`);
+  log.done(`${label} passed against local EUI ${pkg.version} snapshot.`);
 });

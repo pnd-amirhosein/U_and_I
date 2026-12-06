@@ -1,6 +1,6 @@
 {
   "name": "ensemble-ui",
-  "version": "0.0.82",
+  "version": "0.0.83",
   "description": "Framework-independent Ensemble UI component library built with Stencil.",
   "types": "dist/types/index.d.ts",
   "main": "dist/cjs/ensemble-ui.cjs.js",
@@ -138,7 +138,8 @@
     "docs/PERFORMANCE-BUDGETS.md",
     "docs/FRAMEWORK-INTEGRATION-AUDIT.md",
     "docs/NATIVE-INTEGRATION.md",
-    "docs/ANGULAR-WRAPPERS.md"
+    "docs/ANGULAR-WRAPPERS.md",
+    "docs/ANGULAR-CONSUMER-COMPATIBILITY.md"
   ],
   "scripts": {
     "start": "npm run generate:assets && stencil build --dev --watch --serve",
@@ -191,7 +192,8 @@
     "verify:performance": "node scripts/verify-performance.mjs",
     "audit:frameworks": "node scripts/audit-frameworks.mjs",
     "test:browser:native": "node scripts/test-native-contracts-browser.mjs",
-    "test:angular:wrappers": "node scripts/test-angular-wrappers.mjs"
+    "test:angular:wrappers": "node scripts/test-angular-wrappers.mjs",
+    "test:angular:forms": "node scripts/test-angular-wrappers.mjs --forms"
   },
   "devDependencies": {
     "@angular/common": "^20.3.0",
