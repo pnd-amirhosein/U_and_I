@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.79
+
+### EUI-8.09 · Performance budgets and final review
+
+- Correct the optional resource diagnostic Autocomplete popup selector, add exact selector contracts and lifecycle-stage/browser-error diagnostics. No component or mandatory browser test changes.
+- Add reviewed package/font/icon budgets and explicit `verify:performance` command, nine tooling test groups, repeated source benchmark evidence and the Phase 8 review in `docs/PERFORMANCE-BUDGETS.md`. Timing and heap counters remain advisory.
+
 ## 0.0.78
 
 ### EUI-8.08 · Memory and resource lifetimes

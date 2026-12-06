@@ -67,3 +67,7 @@ The user's v0.0.77 report is retained as `scripts/performance/baselines/local-v0
 ## Acceptance and next mission
 
 Normal typecheck/build/package/accessibility smoke remain the approval baseline. Optional resource report provides a first compiled retention trend, not a performance budget. EUI-8.09 should consolidate verified package and computation baselines, preserve advisory vs enforceable distinctions, and avoid using unverified heap limits or mocked timings as release thresholds.
+
+### v0.0.79 diagnostic correction
+
+The optional resource fixture now uses `.eui-autocomplete-suggestions`, the class actually produced by Autocomplete, rather than `.eui-auto-complete-suggestions`. The v0.0.78 report failed at that incorrect selector after completing Dropdown. Six selector contracts and improved stage diagnostics are included; rerun the same workload with the v0.0.79 label. See `PERFORMANCE-BUDGETS.md`. No complete compiled resource report is available yet.

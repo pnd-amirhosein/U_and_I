@@ -1,6 +1,6 @@
 {
   "name": "ensemble-ui",
-  "version": "0.0.78",
+  "version": "0.0.79",
   "description": "Framework-independent Ensemble UI component library built with Stencil.",
   "types": "dist/types/index.d.ts",
   "main": "dist/cjs/ensemble-ui.cjs.js",
@@ -134,7 +134,8 @@
     "docs/CALENDAR-PERFORMANCE.md",
     "docs/OVERLAY-AUDIT.md",
     "docs/ASSET-PERFORMANCE.md",
-    "docs/RESOURCE-LIFETIMES.md"
+    "docs/RESOURCE-LIFETIMES.md",
+    "docs/PERFORMANCE-BUDGETS.md"
   ],
   "scripts": {
     "start": "npm run generate:assets && stencil build --dev --watch --serve",
@@ -165,7 +166,7 @@
     "prepack": "npm run build",
     "clean": "npm run delete:old && npm run clean:build",
     "verify:package": "node scripts/verify-package.mjs",
-    "test:tooling": "node --test scripts/tests/package-exports.test.mjs scripts/tests/cleanup.test.mjs scripts/tests/angular-dev-package.test.mjs scripts/tests/performance-audit.test.mjs scripts/tests/icon-loading.test.mjs scripts/tests/font-delivery.test.mjs",
+    "test:tooling": "node --test scripts/tests/package-exports.test.mjs scripts/tests/cleanup.test.mjs scripts/tests/angular-dev-package.test.mjs scripts/tests/performance-audit.test.mjs scripts/tests/icon-loading.test.mjs scripts/tests/font-delivery.test.mjs scripts/tests/performance-budgets.test.mjs",
     "pack:check": "node scripts/verify-package.mjs --pack",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test:unit": "tsx --test scripts/tests/native-attributes.test.ts scripts/tests/class-names.test.ts scripts/tests/parse-style.test.ts scripts/tests/events.test.ts scripts/tests/icon-paint.test.ts scripts/tests/values.test.ts scripts/tests/lifecycle.test.ts scripts/tests/overlay-position.test.ts scripts/tests/type-contracts.test.ts scripts/tests/shared-architecture.test.ts scripts/tests/property-contracts.test.mjs scripts/tests/event-contracts.test.mjs scripts/tests/value-ownership.test.mjs scripts/tests/interaction-states.test.mjs scripts/tests/validation-contracts.test.mjs scripts/tests/public-methods.test.mjs scripts/tests/api-compatibility.test.mjs scripts/tests/token-audit.test.mjs scripts/tests/token-references.test.mjs scripts/tests/semantic-tokens.test.mjs scripts/tests/component-tokens.test.mjs scripts/tests/runtime-theme.test.mjs scripts/tests/color-scheme.test.mjs scripts/tests/custom-branding.test.mjs scripts/tests/typography-theme.test.mjs scripts/tests/token-generation.test.mjs scripts/tests/css-audit.test.mjs scripts/tests/css-isolation.test.mjs scripts/tests/css-specificity.test.mjs scripts/tests/css-foundations.test.mjs scripts/tests/token-adoption.test.mjs scripts/tests/css-responsive.test.mjs scripts/tests/css-rtl.test.mjs scripts/tests/css-compatibility.test.mjs scripts/tests/accessibility-audit.test.mjs scripts/tests/accessibility-semantics.test.mjs scripts/tests/ui-regressions.test.mjs scripts/tests/focus-calendar.test.mjs scripts/tests/selection-accessibility.test.mjs scripts/tests/navigation-accessibility.test.mjs scripts/tests/overlay-accessibility.test.mjs scripts/tests/native-forms.test.mjs scripts/tests/angular-forms.test.mjs scripts/tests/visual-accessibility.test.mjs scripts/tests/accessibility-review.test.mjs scripts/tests/text-hardening.test.mjs scripts/tests/navigation-hardening.test.mjs scripts/tests/calendar-hardening.test.mjs scripts/tests/numeric-hardening.test.mjs scripts/tests/feedback-hardening.test.mjs scripts/tests/presentation-hardening.test.mjs scripts/tests/rendering-performance.test.mjs scripts/tests/list-performance.test.mjs scripts/tests/calendar-performance.test.mjs scripts/tests/resource-lifetimes.test.mjs",
@@ -183,7 +184,8 @@
     "benchmark:rendering": "tsx scripts/benchmark-rendering.ts",
     "benchmark:computation": "tsx scripts/benchmark-computation.ts",
     "benchmark:browser": "node scripts/benchmark-browser.mjs",
-    "audit:resources": "node scripts/audit-browser-resources.mjs"
+    "audit:resources": "node scripts/audit-browser-resources.mjs",
+    "verify:performance": "node scripts/verify-performance.mjs"
   },
   "devDependencies": {
     "@angular/common": "^20.3.0",

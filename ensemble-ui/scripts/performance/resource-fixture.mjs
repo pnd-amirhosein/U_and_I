@@ -2,7 +2,7 @@
 // listener monkeypatches, or references to completed fixture elements.
 export const resourceScenarios = [
     {name:'dropdown',tag:'eui-dropdown',popup:'.eui-dropdown-suggestions'},
-    {name:'autocomplete',tag:'eui-auto-complete',popup:'.eui-auto-complete-suggestions'},
+    {name:'autocomplete',tag:'eui-auto-complete',popup:'.eui-autocomplete-suggestions'},
     {name:'chips-suggestions',tag:'eui-chips',popup:'.eui-chips-suggestions'},
     {name:'chips-menu',tag:'eui-chips',popup:'.eui-chips-selected-menu'},
     {name:'datepicker',tag:'eui-datepicker',popup:'.eui-datepicker-menu'},
@@ -39,23 +39,27 @@ export async function resourceCycle(scenario){
     if(scenario.name==='datepicker')host.defaultSelection=new Date(2024,1,29);
     if(scenario.name==='color-picker')host.defaultValue='#AABBCC';
     let opened=0,explicitCloses=0,disconnectsWhileOpen=0;
+    let stage='initial mount';
     const open=async()=>{
         if(scenario.name==='chips-menu'){
             await until(()=>!!host.querySelector('.counter'),'Chips counter');host.querySelector('.counter').click();
         }else await host.open();
-        await until(()=>{const popup=detachedPopups().find(el=>el.matches(scenario.popup));return !!popup&&getComputedStyle(popup).visibility==='visible'&&getComputedStyle(popup).display!=='none';},`${scenario.name} visible`);
+        await until(()=>{const popup=detachedPopups().find(el=>el.matches(scenario.popup));return !!popup&&getComputedStyle(popup).visibility==='visible'&&getComputedStyle(popup).display!=='none';},`${scenario.name} visible (${scenario.popup})`);
         const popup=detachedPopups().find(el=>el.matches(scenario.popup));
         if(detachedPopups().length!==1)throw new Error(`${scenario.name}: unexpected popup count`);
         await readyChildren(popup);await settle();opened++;
     };
     try {
-        root.append(host);await ready(host);await open();
-        await host.close();await settle();explicitCloses++;
+        root.append(host);await ready(host);stage='first open';await open();
+        stage='explicit close';await host.close();await settle();explicitCloses++;
         if(detachedPopups().length)throw new Error(`${scenario.name}: explicit close left a popup`);
         if(scenario.name==='datepicker'&&!host.querySelector(scenario.popup))throw new Error('Datepicker menu was not restored');
-        await open();host.remove();disconnectsWhileOpen++;await assertClean(root,'first disconnect');
-        root.append(host);await ready(host);await open();host.remove();disconnectsWhileOpen++;await assertClean(root,'reconnected disconnect');
+        stage='reopen';await open();stage='first disconnect';host.remove();disconnectsWhileOpen++;await assertClean(root,'first disconnect');
+        stage='reconnect';root.append(host);await ready(host);stage='open after reconnect';await open();stage='reconnected disconnect';host.remove();disconnectsWhileOpen++;await assertClean(root,'reconnected disconnect');
         return {opened,explicitCloses,disconnectsWhileOpen,connectedPortals:detachedPopups().length,fixtureElements:root.querySelectorAll('*').length};
+    }catch(error){
+        const bodyChildren=[...document.body.children].map(el=>({tag:el.localName,classes:el.getAttribute('class'),visibility:getComputedStyle(el).visibility,display:getComputedStyle(el).display}));
+        throw new Error(`${scenario.name} / ${stage}: ${error.message}; ${JSON.stringify({expectedPopup:scenario.popup,hostConnected:host.isConnected,hostChildren:host.childElementCount,bodyChildren})}`,{cause:error});
     }finally{host.remove();await settle();}
 }
 async function readyChildren(parent){

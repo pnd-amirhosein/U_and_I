@@ -46,13 +46,18 @@ try{
             await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
             await page.goto(`http://127.0.0.1:${server.address().port}/`,{waitUntil:'load'});
             await deadline(page.evaluate(async()=>{const {defineCustomElements}=await import('/loader/index.js');await defineCustomElements(window);window.euiResourceFixture=await import('/scripts/performance/resource-fixture.mjs');}),`${scenario.name} setup`);
-            const cycle=()=>deadline(page.evaluate(s=>window.euiResourceFixture.resourceCycle(s),scenario),`${scenario.name} cycle`);
-            for(let i=0;i<settings.warmups;i++)await cycle();
+            const cycle=async label=>{
+                try{
+                    const result=await deadline(page.evaluate(s=>window.euiResourceFixture.resourceCycle(s),scenario),`${scenario.name} ${label}`);
+                    if(errors.length)throw new Error(errors.join('\n'));
+                    return result;
+                }catch(error){throw new Error(`${scenario.name} ${label}: ${error.message}${errors.length?'\nBrowser errors: '+errors.join('\n'):''}`,{cause:error});}
+            };
+            for(let i=0;i<settings.warmups;i++)await cycle(`warmup ${i+1}`);
             const cdp=await page.createCDPSession();
             const baseline=await snapshot(cdp),samples=[];
             for(let i=0;i<settings.runs;i++){
-                const cleanup=await cycle();
-                if(errors.length)throw new Error(errors.join('\n'));
+                const cleanup=await cycle(`recorded cycle ${i+1}`);
                 samples.push({cycle:i+1,...cleanup,...await snapshot(cdp)});
             }
             const final=samples.at(-1),delta=Object.fromEntries(Object.keys(baseline).map(key=>[key,final[key]-baseline[key]]));

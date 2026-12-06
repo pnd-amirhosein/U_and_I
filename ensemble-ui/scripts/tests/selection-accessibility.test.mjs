@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { component, nodes, withClass } from './helpers/component-source.mjs';
+import { resourceScenarios } from '../performance/resource-fixture.mjs';
 
 const types = [['dropdown','EUIDropdown','dropdownEl'], ['autocomplete','EUIAutoComplete','dropdownEl'], ['chips','EUIChips','chipsEl']];
 const key = (target, name, extra = {}) => ({ target, key: name, prevented: false, stopped: false, preventDefault() { this.prevented = true; }, stopPropagation() { this.stopped = true; }, ...extra });
@@ -95,6 +96,7 @@ test('Chips counter owns a separate named group, deletion focuses the next actio
     const counterProps=()=>nodes(c.render(),withClass('counter'))[0].props;
     assert.equal(counterProps().role,'button');assert.equal(counterProps()['aria-expanded'],'false');assert.equal(counterProps()['aria-label'],'Selected items (3)');
     counter.focus();counterProps().onKeyDown(key(counter,'Enter'));const popup=c.chipsMenuEl;assert.equal(popup.getAttribute('role'),'group');assert.equal(counterProps()['aria-controls'],popup.id);
+    assert.ok(popup.classList.contains(resourceScenarios.find(s=>s.name==='chips-menu').popup.slice(1)));
     const actions=c.menuActions();assert.deepEqual(actions.map(x=>x.getAttribute('aria-label')),['Remove one','Remove two','Remove three']);
     actions[0].focus();actions[0].click();assert.deepEqual(c.selectedChips,['two','three']);assert.equal(document.activeElement,actions[1]);assert.deepEqual(changes,[['two','three']]);
     c.handleSelectedMenuKey(key(actions[1],'Escape'));assert.equal(c.chipsMenuEl,null);assert.equal(document.activeElement,counter);
@@ -210,6 +212,8 @@ for (const [folder,name,popupField] of types) {
             c.hostEl.isConnected=true;
             await c.open();
             const popup=c[popupField]; assert.ok(popup,`cycle ${i}`);
+            const scenario=resourceScenarios.find(s=>s.name===(folder==='chips'?'chips-suggestions':folder));
+            assert.ok(popup.classList.contains(scenario.popup.slice(1)),`${scenario.name}: resource diagnostic selector`);
             const oldRow=popup.children[0];
             const scope=folder==='chips'?c.suggestionsScope:c.positionScope;
             const signal=scope.signal;
