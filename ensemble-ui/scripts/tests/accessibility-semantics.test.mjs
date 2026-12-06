@@ -120,7 +120,7 @@ test('Icon host owns action role, name and focus; explicit artwork cannot introd
         if(id==='@stencil/core')return { Component:()=>()=>{},Element:()=>()=>{},Prop:()=>()=>{},State:()=>()=>{},Watch:()=>()=>{},h:(tag,props,...children)=>({tag,props,children}) };
         if(id.endsWith('/nativeAttributes'))return helper('packages/core/utils/helpers/nativeAttributes.ts');
         if(id.endsWith('/parseStyle'))return helper('packages/core/utils/helpers/parseStyle.ts');
-        if(id==='../../../packages/icons')return {icons:{}};
+        if(id==='../../../packages/icons/lookup')return {lookupIcon:()=>''};
         if(id==='./iconPaint')return helper('src/components/icon/iconPaint.ts');
         throw new Error(id);
     });

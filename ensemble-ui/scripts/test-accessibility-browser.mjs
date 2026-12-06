@@ -374,6 +374,22 @@ try {
       assert.equal(await page.$eval('#presentation-form',el=>new FormData(el).get('mode')),'1');
       await page.$eval('#presentation-toggle .item:last-child',el=>el.click());await settle(page);
       assert.equal(await page.$eval('#presentation-form',el=>new FormData(el).get('mode')),'3','Toggle retains source index after malformed rows');
+      // EUI-8.02: compiled dynamic imports, SVG readiness, cached updates and fallback.
+      await page.evaluate(async()=>{
+        const main=document.querySelector('main');main.replaceChildren();
+        const types=['micro','mini','outline','solid'];
+        const icons=types.map(type=>{const el=document.createElement('eui-icon');el.id=`lazy-${type}`;el.type=type;el.name='academic-cap';main.append(el);return el;});
+        await Promise.all(icons.map(el=>el.componentOnReady()));
+      });
+      await page.waitForFunction(()=>['micro','mini','outline','solid'].every(type=>document.querySelector(`#lazy-${type} svg`)));
+      const original=await page.$$eval('main eui-icon svg',els=>els.map(el=>el.outerHTML));
+      assert.equal(original.length,4);
+      await page.evaluate(()=>document.querySelectorAll('main eui-icon').forEach(el=>{el.name='archive-box';}));
+      await page.waitForFunction(previous=>[...document.querySelectorAll('main eui-icon svg')].length===4&&[...document.querySelectorAll('main eui-icon svg')].every((el,i)=>el.outerHTML!==previous[i]),{},original);
+      await page.$eval('#lazy-micro',el=>{el.name='missing-eui-icon';});
+      await page.waitForFunction(()=>document.querySelector('#lazy-micro').textContent.includes('Icon not found'));
+      await page.$eval('#lazy-micro',el=>{el.name='check';});
+      await page.waitForFunction(()=>!!document.querySelector('#lazy-micro svg'));
       assert.deepEqual(errors,[],'no uncaught component errors');
       console.log(`PASS compiled native forms, keyboard and feedback: ${dir} / ${scheme}`);
     } finally {await page.close();}

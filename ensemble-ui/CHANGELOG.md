@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.69
+
+### EUI-8.02 · Icon registry optimization
+
+- Preserve all 1,288 SVGs and the synchronous internal aggregate, while component runtime imports only 76 essential icons and a compact name manifest. Load the other 1,212 icons by type on demand, coalesce concurrent requests and ignore obsolete async results.
+- Record user-supplied Windows baseline summary, extend icon inventory for split modules, and add compiled icon loading scenarios. No public API, stylesheet or dependency changes. See `docs/ICON-PERFORMANCE.md`.
+
 ## 0.0.68
 
 ### EUI-8.01 · Performance and bundle-size audit

@@ -87,7 +87,7 @@ test('Icon falls back to micro for invalid type and restores missing-icon native
     const registry=Object.create({'micro/inherited':'<svg>inherited</svg>'});registry['micro/check']='<svg fill="none"></svg>';
     const {EUIIcon}=evaluateSource(join(root,'src/components/icon/icon.tsx'),id=>{
         if(id==='@stencil/core')return {Component:()=>()=>{},Element:()=>()=>{},Prop:()=>()=>{},State:()=>()=>{},Watch:()=>()=>{},h:(tag,props,...children)=>({tag,props,children})};
-        if(id==='../../../packages/icons')return {icons:registry};
+        if(id==='../../../packages/icons/lookup')return {lookupIcon:(type,name)=>Object.hasOwn(registry,`${type}/${name}`)?registry[`${type}/${name}`]:''};
         if(id==='./iconPaint')return helper('src/components/icon/iconPaint.ts');
         if(id.endsWith('/nativeAttributes'))return helper('packages/core/utils/helpers/nativeAttributes.ts');
         if(id.endsWith('/parseStyle'))return helper('packages/core/utils/helpers/parseStyle.ts');throw new Error(id);

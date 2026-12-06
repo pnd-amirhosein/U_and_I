@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { platform, arch, release, cpus } from 'node:os';
 import { collectPackageFiles } from './_shared/package-exports.mjs';
-import { inventory, iconInventory } from './performance/inventory.mjs';
+import { inventory, iconInventory, iconChunkGroups } from './performance/inventory.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 try {
@@ -26,7 +26,8 @@ try {
   try {exportVerification={passed:true,targets:(await collectPackageFiles(root,pkg)).length};}
   catch(error) {exportVerification={passed:false,details:error.message};}
   const iconRegistryEvidence=result.files.filter(f=>f.kind==='javascript'&&readFileSync(resolve(root,f.path),'utf8').includes('micro/academic-cap')).map(({path,raw,gzip,brotli})=>({path,raw,gzip,brotli}));
-  const report={schema:1, sourceVersion:pkg.version, artifactLabel:label, freshnessVerified:false, missingExports, exportVerification, iconRegistryEvidence,
+  const iconChunkEvidence=result.files.filter(f=>f.kind==='javascript').map(({path,raw,gzip,brotli})=>({path,raw,gzip,brotli,groups:iconChunkGroups(readFileSync(resolve(root,path),'utf8'))})).filter(f=>f.groups.length);
+  const report={schema:1, sourceVersion:pkg.version, artifactLabel:label, freshnessVerified:false, missingExports, exportVerification, iconRegistryEvidence, iconChunkEvidence,
     environment:{node:process.version,platform:platform(),arch:arch(),release:release(),cpu:cpus()[0]?.model},
     method:{gzipLevel:9,brotliQuality:5,compression:'Independent files; sums are not network transfer or tarball sizes.',pack:'npm pack --dry-run --offline --ignore-scripts; existing files only'},
     npmPack:{fileCount:pack.entryCount??pack.files.length,tarballBytes:pack.size,unpackedBytes:pack.unpackedSize},

@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, lstatSync, realpathSync } from 'node:fs';
+import { readFileSync, readdirSync, lstatSync, realpathSync, existsSync } from 'node:fs';
 import { resolve, relative, isAbsolute, sep, extname } from 'node:path';
 import { sizeOf } from './metrics.mjs';
 
@@ -48,6 +48,23 @@ export function iconInventory(root) {
     const files=readdirSync(resolve(dir,type),{withFileTypes:true}).filter(e=>e.isFile()&&extname(e.name)==='.svg');
     types[type]={count:files.length,raw:files.reduce((n,f)=>n+lstatSync(resolve(dir,type,f.name)).size,0)};
   }
-  const registry=readFileSync(resolve(dir,'index.ts'));
-  return { types, svgCount:Object.values(types).reduce((n,t)=>n+t.count,0), registryEntries:[...registry.toString().matchAll(/^\s*'(?:micro|mini|outline|solid)\/[^']+':/gm)].length, registry:sizeOf(registry) };
+  const index=readFileSync(resolve(dir,'index.ts'));
+  const generated=resolve(dir,'generated');
+  const split=existsSync(resolve(generated,'essential.ts'));
+  const modules=split?['essential','micro','mini','outline','solid','manifest'].map(name=>{
+    const bytes=readFileSync(resolve(generated,`${name}.ts`));
+    return {name,entries:[...bytes.toString().matchAll(/^\s*'(?:micro|mini|outline|solid)\/[^']+':/gm)].length,...sizeOf(bytes)};
+  }):[];
+  const registry=split?Buffer.concat([index,...modules.filter(m=>m.name!=='manifest').map(m=>readFileSync(resolve(generated,`${m.name}.ts`)))]):index;
+  const eager=split?['essential','manifest'].map(name=>readFileSync(resolve(generated,`${name}.ts`))).concat(readFileSync(resolve(dir,'lookup.ts'))):[];
+  return {types,svgCount:Object.values(types).reduce((n,t)=>n+t.count,0),registryEntries:[...registry.toString().matchAll(/^\s*'(?:micro|mini|outline|solid)\/[^']+':/gm)].length,registry:sizeOf(registry),
+    ...(split?{architecture:'essential-plus-type-modules',modules,eagerSource:sizeOf(Buffer.concat(eager)),registryMethod:'Concatenated source modules and compatibility aggregate; not a compiled bundle.'}:{architecture:'monolithic'})};
+}
+
+// Two independent key markers reduce false positives from code mentioning a name.
+export function iconChunkGroups(source) {
+  const groups=[];
+  if(source.includes('mini/third-spinner')&&source.includes('micro/check-circle'))groups.push('essential');
+  for(const type of ['micro','mini','outline','solid'])if(source.includes(`${type}/academic-cap`)&&source.includes(`${type}/archive-box`))groups.push(type);
+  return groups;
 }

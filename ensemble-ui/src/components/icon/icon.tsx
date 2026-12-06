@@ -1,6 +1,6 @@
 import { Component, Element, h, Prop, State, Watch } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
-import { icons } from '../../../packages/icons';
+import { lookupIcon } from '../../../packages/icons/lookup';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { inheritIconPaint } from './iconPaint';
 
@@ -14,26 +14,55 @@ export class EUIIcon {
   @Prop() type: 'solid' | 'outline' | 'mini' | 'micro' = 'micro';
 
   @State() svg: string = '';
+  @State() pending = false;
+
+  private revision = 0;
+  private connected = true;
+  private initialized = false;
+
+  connectedCallback() {
+    this.connected = true;
+    if (this.initialized) void this.updateSvg();
+  }
+
+  disconnectedCallback() {
+    this.connected = false;
+    this.revision++;
+  }
 
   componentWillLoad() {
-    this.updateSvg();
+    this.initialized = true;
+    return this.updateSvg();
   }
 
   @Watch('name')
   @Watch('type')
   nameOrTypeChanged() {
-    this.updateSvg();
+    if (this.connected) void this.updateSvg();
   }
 
   private get effectiveType(): EUIIcon['type'] {
     return ['solid', 'outline', 'mini', 'micro'].includes(this.type) ? this.type : 'micro';
   }
 
-  private updateSvg() {
+  private updateSvg(): void | Promise<void> {
+    const revision = ++this.revision;
     const type = this.effectiveType;
-    const key = `${type}/${typeof this.name === 'string' ? this.name : ''}`;
-    const svg = Object.prototype.hasOwnProperty.call(icons, key) ? icons[key] : '';
-    this.svg = inheritIconPaint(svg, this.name, type);
+    const name = typeof this.name === 'string' ? this.name : '';
+    const accept = (svg: string) => {
+      if (!this.connected || revision !== this.revision) return;
+      this.svg = inheritIconPaint(svg, name, type);
+      this.pending = false;
+    };
+    const result = lookupIcon(type, name);
+    if (typeof result === 'string') {
+      accept(result);
+      return;
+    }
+    // Never paint a previous name/type or the missing-icon message while loading.
+    this.svg = '';
+    this.pending = true;
+    return result.then(accept, () => accept(''));
   }
 
   render() {
@@ -47,7 +76,7 @@ export class EUIIcon {
       !(key === 'id' && value === this.hostEl.id) && !(artworkOnly && (key === 'role' || key === 'tabindex' || key === 'tabIndex' || key.startsWith('aria-')))));
     const artwork = artworkOnly ? { 'aria-hidden': 'true' } : {};
 
-    return this.svg
+    return this.svg || this.pending
       ? <div {...attrs} {...native} {...artwork} style={parseStyleString(this.styleValue)} class={`icon-wrapper icon-${this.effectiveType}`} innerHTML={this.svg}></div>
       : <div {...attrs} {...native} {...artwork} class={`icon-wrapper icon-${this.effectiveType}`} style={{ ...parseStyleString(this.styleValue), color: 'gray', fontSize: '0.8em' }}>Icon not found</div>;
   }
