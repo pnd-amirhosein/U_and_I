@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.81
+
+### EUI-9.02 · Native Web Component contracts
+
+- Add separate compiled-browser native contract diagnostic for lazy and individually registered components, with registration, properties, events, public methods and native forms checks. Five tooling tests cover registration verification. Record the v0.0.80 local wrapper audit and its outstanding missing distribution outputs. See `docs/NATIVE-INTEGRATION.md`. No runtime or mandatory browser test changes.
+
 ## 0.0.80
 
 ### EUI-9.01 · Framework integration audit

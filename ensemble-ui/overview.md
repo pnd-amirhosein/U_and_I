@@ -241,3 +241,7 @@ EUI-8.09: [Performance budgets and Phase 8 review](docs/PERFORMANCE-BUDGETS.md).
 ## Framework integration audit
 
 See [Framework integration audit](docs/FRAMEWORK-INTEGRATION-AUDIT.md) for the EUI-9.01 baseline and optional `npm run audit:frameworks` inventory. Generated name parity is not consumer compatibility.
+
+## Native Web Component contracts
+
+See [native integration](docs/NATIVE-INTEGRATION.md) for EUI-9.02 registration ownership, property assignment and native-form integration. After a fresh complete build, run `npm run test:browser:native` to verify both compiled output modes independently.

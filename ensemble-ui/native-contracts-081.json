@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.81",
+  "freshnessVerified": false,
+  "browser": "Chrome/157.0.8103.79",
+  "method": "Separate fresh pages; lazy loader and individual generated custom-element entrypoints. Representative rendered controls, not exhaustive component or cross-browser coverage.",
+  "tags": [
+    "eui-auto-complete",
+    "eui-badge",
+    "eui-breadcrumb",
+    "eui-button",
+    "eui-calendar",
+    "eui-calendar-header",
+    "eui-calendar-navigator",
+    "eui-card",
+    "eui-checkbox",
+    "eui-chips",
+    "eui-color-picker",
+    "eui-datepicker",
+    "eui-day-view",
+    "eui-decade-card",
+    "eui-dialogue",
+    "eui-dropdown",
+    "eui-empty-state",
+    "eui-feed",
+    "eui-icon",
+    "eui-input",
+    "eui-knob",
+    "eui-month-card",
+    "eui-month-view",
+    "eui-paginator",
+    "eui-progressbar",
+    "eui-radio",
+    "eui-radio-group",
+    "eui-side-nav",
+    "eui-slider",
+    "eui-snackbar",
+    "eui-stat",
+    "eui-stepper",
+    "eui-tab",
+    "eui-textarea",
+    "eui-toggle",
+    "eui-tree",
+    "eui-week-view",
+    "eui-year",
+    "eui-year-card"
+  ],
+  "passed": true,
+  "results": [
+    {
+      "mode": "lazy",
+      "passed": true,
+      "checks": [
+        {
+          "name": "registration",
+          "registered": 39
+        },
+        {
+          "name": "primitive properties, slot and native attributes"
+        },
+        {
+          "name": "controlled text, event propagation and methods"
+        },
+        {
+          "name": "native form serialization and complex properties",
+          "entries": 12
+        },
+        {
+          "name": "popup methods, selection payload, reset and fieldset"
+        }
+      ],
+      "browserErrors": []
+    },
+    {
+      "mode": "individual",
+      "passed": true,
+      "checks": [
+        {
+          "name": "registration",
+          "registered": 39
+        },
+        {
+          "name": "primitive properties, slot and native attributes"
+        },
+        {
+          "name": "controlled text, event propagation and methods"
+        },
+        {
+          "name": "native form serialization and complex properties",
+          "entries": 12
+        },
+        {
+          "name": "popup methods, selection payload, reset and fieldset"
+        }
+      ],
+      "browserErrors": []
+    }
+  ]
+}

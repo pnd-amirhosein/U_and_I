@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.80",
+  "freshnessVerified": false,
+  "method": "Static source and generated-wrapper inventory; existing compiled target presence only. No framework imports, typechecking, consumer builds, or browser execution.",
+  "core": {
+    "components": 39,
+    "Prop": 336,
+    "Event": 49,
+    "Method": 24,
+    "slots": 14,
+    "customEvents": 3
+  },
+  "exportTargets": {
+    "passed": false,
+    "errors": [
+      "./angular (types): missing ./dist-angular/index.d.ts",
+      "./angular (import): missing ./dist-angular/fesm2022/angular.mjs",
+      "./angular (default): missing ./dist-angular/fesm2022/angular.mjs",
+      "./vue (types): missing ./dist-vue/components.d.ts",
+      "./vue (import): missing ./dist-vue/components.js",
+      "./angular/forms (types): missing ./dist-angular/forms/index.d.ts",
+      "./angular/forms (import): missing ./dist-angular/fesm2022/angular-forms.mjs",
+      "./angular/forms (default): missing ./dist-angular/fesm2022/angular-forms.mjs"
+    ]
+  },
+  "unavailable": [],
+  "comparisons": [
+    {
+      "kind": "angular",
+      "count": 39,
+      "issues": []
+    },
+    {
+      "kind": "vue",
+      "count": 39,
+      "issues": []
+    },
+    {
+      "kind": "react",
+      "count": 39,
+      "issues": []
+    }
+  ],
+  "declarations": {
+    "src/components.d.ts": {
+      "count": 39,
+      "issues": []
+    },
+    "dist/types/components.d.ts": {
+      "count": 39,
+      "issues": []
+    }
+  },
+  "forms": {
+    "angularTags": [
+      "eui-auto-complete",
+      "eui-checkbox",
+      "eui-chips",
+      "eui-color-picker",
+      "eui-datepicker",
+      "eui-dropdown",
+      "eui-input",
+      "eui-radio-group",
+      "eui-slider",
+      "eui-textarea",
+      "eui-toggle"
+    ],
+    "reactEntry": null,
+    "vueEntry": null
+  },
+  "provenance": "User-supplied v0.0.80 local static audit; compiled artifacts not supplied."
+}
