@@ -1,0 +1,2800 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.80",
+  "freshnessVerified": false,
+  "method": "Static source and generated-wrapper inventory; existing compiled target presence only. No framework imports, typechecking, consumer builds, or browser execution.",
+  "core": {
+    "components": 39,
+    "Prop": 336,
+    "Event": 49,
+    "Method": 24,
+    "slots": 14,
+    "customEvents": 3
+  },
+  "peers": {
+    "@angular/core": "^20.0.0",
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19",
+    "rxjs": "^7.8.0",
+    "vue": "^3.4.38",
+    "@angular/forms": "^20.0.0"
+  },
+  "locked": {
+    "@angular/core": "20.3.30",
+    "@angular/forms": "20.3.30",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "vue": "3.5.42",
+    "rxjs": "7.8.2",
+    "typescript": "5.9.3",
+    "@stencil/core": "4.44.2",
+    "@stencil/angular-output-target": "1.4.1",
+    "@stencil/react-output-target": "1.6.2",
+    "@stencil/vue-output-target": "0.14.2"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/ensemble-ui/ensemble-ui.esm.js",
+      "require": "./dist/cjs/ensemble-ui.cjs.js",
+      "default": "./dist/ensemble-ui/ensemble-ui.esm.js"
+    },
+    "./components": {
+      "types": "./dist/types/components.d.ts"
+    },
+    "./components/*.js": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
+    },
+    "./components/*": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
+    },
+    "./dist/components": {
+      "types": "./dist/types/components.d.ts"
+    },
+    "./dist/components/*.js": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
+    },
+    "./dist/components/*": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
+    },
+    "./styles.css": "./dist/ensemble-ui/ensemble-ui.css",
+    "./loader": {
+      "types": "./loader/index.d.ts",
+      "import": "./loader/index.js",
+      "require": "./loader/index.cjs.js",
+      "default": "./loader/index.js"
+    },
+    "./react": {
+      "types": "./dist-react/components.d.ts",
+      "import": "./dist-react/components.js"
+    },
+    "./angular": {
+      "types": "./dist-angular/index.d.ts",
+      "import": "./dist-angular/fesm2022/angular.mjs",
+      "default": "./dist-angular/fesm2022/angular.mjs"
+    },
+    "./vue": {
+      "types": "./dist-vue/components.d.ts",
+      "import": "./dist-vue/components.js"
+    },
+    "./metadata": {
+      "types": "./dist/metadata/index.d.ts"
+    },
+    "./metadata/manifest.json": {
+      "default": "./dist/metadata/manifest.json"
+    },
+    "./theme": {
+      "types": "./dist/theme/themeRuntime.d.ts",
+      "import": "./dist/theme/themeRuntime.js",
+      "default": "./dist/theme/themeRuntime.js"
+    },
+    "./angular/forms": {
+      "types": "./dist-angular/forms/index.d.ts",
+      "import": "./dist-angular/fesm2022/angular-forms.mjs",
+      "default": "./dist-angular/fesm2022/angular-forms.mjs"
+    }
+  },
+  "exportTargets": {
+    "passed": false,
+    "errors": [
+      "./angular (types): missing ./dist-angular/index.d.ts",
+      "./angular (import): missing ./dist-angular/fesm2022/angular.mjs",
+      "./angular (default): missing ./dist-angular/fesm2022/angular.mjs",
+      "./vue (types): missing ./dist-vue/components.d.ts",
+      "./vue (import): missing ./dist-vue/components.js",
+      "./angular/forms (types): missing ./dist-angular/forms/index.d.ts",
+      "./angular/forms (import): missing ./dist-angular/fesm2022/angular-forms.mjs",
+      "./angular/forms (default): missing ./dist-angular/fesm2022/angular-forms.mjs"
+    ]
+  },
+  "unavailable": [],
+  "comparisons": [
+    {
+      "kind": "angular",
+      "count": 39,
+      "issues": []
+    },
+    {
+      "kind": "vue",
+      "count": 39,
+      "issues": []
+    },
+    {
+      "kind": "react",
+      "count": 39,
+      "issues": []
+    }
+  ],
+  "declarations": {
+    "src/components.d.ts": {
+      "count": 39,
+      "issues": []
+    },
+    "dist/types/components.d.ts": {
+      "count": 39,
+      "issues": []
+    }
+  },
+  "wrappers": {
+    "angular": {
+      "eui-auto-complete": {
+        "name": "EuiAutoComplete",
+        "props": [
+          "defaultValue",
+          "disabled",
+          "displayField",
+          "fetchSuggestions",
+          "form",
+          "loading",
+          "name",
+          "nativeAttrs",
+          "placeholder",
+          "readonly",
+          "required",
+          "styleValue",
+          "value"
+        ],
+        "events": [
+          "itemSelected",
+          "valueChange"
+        ],
+        "proxyInputs": [
+          "defaultValue",
+          "disabled",
+          "displayField",
+          "fetchSuggestions",
+          "form",
+          "loading",
+          "name",
+          "nativeAttrs",
+          "placeholder",
+          "readonly",
+          "required",
+          "styleValue",
+          "value"
+        ],
+        "methods": [
+          "clearValue",
+          "close",
+          "open",
+          "setFocus"
+        ],
+        "registration": "defineEuiAutoComplete"
+      },
+      "eui-badge": {
+        "name": "EuiBadge",
+        "props": [
+          "color",
+          "nativeAttrs",
+          "styleValue",
+          "type"
+        ],
+        "events": [],
+        "proxyInputs": [
+          "color",
+          "nativeAttrs",
+          "styleValue",
+          "type"
+        ],
+        "methods": [],
+        "registration": "defineEuiBadge"
+      },
+      "eui-breadcrumb": {
+        "name": "EuiBreadcrumb",
+        "props": [
+          "data",
+          "nativeAttrs",
+          "styleValue"
+        ],
+        "events": [
+          "itemClick"
+        ],
+        "proxyInputs": [
+          "data",
+          "nativeAttrs",
+          "styleValue"
+        ],
+        "methods": [],
+        "registration": "defineEuiBreadcrumb"
+      },
+      "eui-button": {
+        "name": "EuiButton",
+        "props": [
+          "disabled",
+          "loading",
+          "mode",
+          "nativeAttrs",
+          "size",
+          "styleValue",
+          "variant"
+        ],
+        "events": [],
+        "proxyInputs": [
+          "disabled",
+          "loading",
+          "mode",
+          "nativeAttrs",
+          "size",
+          "styleValue",
+          "variant"
+        ],
+        "methods": [],
+        "registration": "defineEuiButton"
+      },
+      "eui-calendar": {
+        "name": "EuiCalendar",
+        "props": [
+          "calendarEvents",
+          "calendarViewMode",
+          "holidayEventType",
+          "interactive",
+          "nativeAttrs",
+          "selectedDate",
+          "styleValue"
+        ],
+        "events": [],
+        "proxyInputs": [
+          "calendarEvents",
+          "calendarViewMode",
+          "holidayEventType",
+          "interactive",
+          "nativeAttrs",
+          "selectedDate",
+          "styleValue"
+        ],
+        "methods": [],
+        "registration": "defineEuiCalendar"
+      },
+      "eui-calendar-header": {
+        "name": "EuiCalendarHeader",
+        "props": [
+          "calendarViewMode",
+          "interactive",
+          "nativeAttrs",
+          "selectedDate",
+          "styleValue"
+        ],
+        "events": [
+          "dateChange",
+          "viewChange"
+        ],
+        "proxyInputs": [
+          "calendarViewMode",
+          "interactive",
+          "nativeAttrs",
+          "selectedDate",
+          "styleValue"
+        ],
+        "methods": [],
+        "registration": "defineEuiCalendarHeader"
+      },
+      "eui-calendar-navigator": {
+        "name": "EuiCalendarNavigator",
+        "props": [
+          "calendarViewMode",
+          "interactive",
+          "nativeAttrs",
+          "selectedDate",
+          "styleValue"
+        ],
+        "events": [
+          "dateChange"
+        ],
+        "proxyInputs": [
+          "calendarViewMode",
+          "interactive",
+          "nativeAttrs",
+          "selectedDate",
+          "styleValue"
+        ],
+        "methods": [],
+        "registration": "defineEuiCalendarNavigator"
+      },
+      "eui-card": {
+        "name": "EuiCard",
+        "props": [
+          "img",
+          "mode",
+          "nativeAttrs",
+          "orientation",
+          "styleValue"
+        ],
+        "events": [],
+        "proxyInputs": [
+          "img",
+          "mode",
+          "nativeAttrs",
+          "orientation",
+          "styleValue"
+        ],
+        "methods": [],
+        "registration": "defineEuiCard"
+      },
+      "eui-checkbox": {
+        "name": "EuiCheckbox",
+        "props": [
+          "defaultValue",
+          "disabled",
+          "form",
+          "mode",
+          "name",
+          "nativeAttrs",
+          "readonly",
+          "required",
+          "size",
+          "states",
+          "styleValue",
+          "value",
+          "valueMode"
+        ],
+        "events": [
+          "valueChange"
+        ],
+        "proxyInputs": [
+          "defaultValue",
+          "disabled",
+          "form",
+          "mode",
+          "name",
+          "nativeAttrs",
+          "readonly",
+          "required",
+          "size",
+          "states",
+          "styleValue",
+          "value",
+          "valueMode"
+        ],
+        "methods": [],
+        "registration": "defineEuiCheckbox"
+      },
+      "eui-chips": {
+        "name": "EuiChips",
+        "props": [
+          "data",
+          "defaultValue",
+          "disabled",
+          "displayField",
+          "form",
+          "loading",
+          "name",
+          "nativeAttrs",
+          "placeholder",
+          "readonly",
+          "required",
+          "styleValue",
+          "suggestions",
+          "value"
+        ],
+        "events": [
+          "itemSelected",
+          "valueChange"
+        ],
+        "proxyInputs": [
+          "data",
+          "defaultValue",
+          "disabled",
+          "displayField",
+          "form",
+          "loading",
+          "name",
+          "nativeAttrs",
+          "placeholder",
+          "readonly",
+          "required",
+          "styleValue",
+          "suggestions",
+          "value"
+        ],
+        "methods": [
+          "clearValue",
+          "close",
+          "open",
+          "setFocus"
+        ],
+        "registration": "defineEuiChips"
+      },
+      "eui-color-picker": {
+        "name": "EuiColorPicker",
+        "props": [
+          "defaultValue",
+          "disabled",
+          "form",
+          "mode",
+          "name",
+          "nativeAttrs",
+          "readonly",
+          "required",
+          "styleValue",
+          "value"
+        ],
+        "events": [
+          "changed",
+          "valueChange"
+        ],
+        "proxyInputs": [
+          "defaultValue",
+          "disabled",
+          "form",
+          "mode",
+          "name",
+          "nativeAttrs",
+          "readonly",
+          "required",
+          "styleValue",
+          "value"
+        ],
+        "methods": [
+          "close",
+          "open"
+        ],
+        "registration": "defineEuiColorPicker"
+      },
+      "eui-datepicker": {
+        "name": "EuiDatepicker",
+        "props": [
+          "date",
+          "defaultSelection",
+          "defaultValue",
+          "disabled",
+          "displayField",
+          "form",
+          "loading",
+          "name",
+          "nativeAttrs",
+          "noClearButton",
+          "placeholder",
+          "readonly",
+          "required",
+          "styleValue",
+          "suggestions",
+          "value"
+        ],
+        "events": [
+          "dateChanged",
+          "valueChange"
+        ],
+        "proxyInputs": [
+          "date",
+          "defaultSelection",
+          "defaultValue",
+          "disabled",
+          "displayField",
+          "form",
+          "loading",
+          "name",
+          "nativeAttrs",
+          "noClearButton",
+          "placeholder",
+          "readonly",
+          "required",
+          "styleValue",
+          "suggestions",
+          "value"
+        ],
+        "methods": [
+          "clearValue",
+          "close",
+          "open",
+          "setFocus"
+        ],
+        "registration": "defineEuiDatepicker"
+      },
+      "eui-day-view": {
+        "name": "EuiDayView",
+        "props": [
+          "calendarEvents",
+          "day",
+          "holidayEventType",
+          "interactive",
+          "month",
+          "nativeAttrs",
+          "selectedDate",
+          "styleValue",
+          "week",
+          "year"
+        ],
+        "events": [
+          "dayClick"
+        ],
+        "proxyInputs": [
+          "calendarEvents",
+          "day",
+          "holidayEventType",
+          "interactive",
+          "month",
+          "nativeAttrs",
+          "selectedDate",
+          "styleValue",
+          "week",
+          "year"
+        ],
+        "methods": [],
+        "registration": "defineEuiDayView"
+      },
+      "eui-decade-card": {
+        "name": "EuiDecadeCard",
+        "props": [
+          "holidayEventType",
+          "interactive",
+          "nativeAttrs",
+          "selectedDate",
+          "showHeader",
+          "startingYear",
+          "styleValue"
+        ],
+        "events": [
+          "yearClick"
+        ],
+        "proxyInputs": [
+          "holidayEventType",
+          "interactive",
+          "nativeAttrs",
+          "selectedDate",
+          "showHeader",
+          "startingYear",
+          "styleValue"
+        ],
+        "methods": [],
+        "registration": "defineEuiDecadeCard"
+      },
+      "eui-dialogue": {
+        "name": "EuiDialogue",
+        "props": [
+          "headerMessage",
+          "nativeAttrs",
+          "styleValue",
+          "variant"
+        ],
+        "events": [],
+        "proxyInputs": [
+          "headerMessage",
+          "nativeAttrs",
+          "styleValue",
+          "variant"
+        ],
+        "methods": [],
+        "registration": "defineEuiDialogue"
+      },
+      "eui-dropdown": {
+        "name": "EuiDropdown",
+        "props": [
+          "compact",
+          "data",
+          "defaultSelection",
+          "defaultValue",
+          "disabled",
+          "displayField",
+          "form",
+          "loading",
+          "name",
+          "nativeAttrs",
+          "noClearButton",
+          "placeholder",
+          "readonly",
+          "required",
+          "styleValue",
+          "suggestions",
+          "value"
+        ],
+        "events": [
+          "itemSelected",
+          "valueChange"
+        ],
+        "proxyInputs": [
+          "compact",
+          "data",
+          "defaultSelection",
+          "defaultValue",
+          "disabled",
+          "displayField",
+          "form",
+          "loading",
+          "name",
+          "nativeAttrs",
+          "noClearButton",
+          "placeholder",
+          "readonly",
+          "required",
+          "styleValue",
+          "suggestions",
+          "value"
+        ],
+        "methods": [
+          "clearValue",
+          "close",
+          "open",
+          "setFocus"
+        ],
+        "registration": "defineEuiDropdown"
+      },
+      "eui-empty-state": {
+        "name": "EuiEmptyState",
+        "props": [
+          "icon",
+          "nativeAttrs",
+          "primaryAction",
+          "secondaryAction",
+          "styleValue"
+        ],
+        "events": [
+          "primaryClick",
+          "secondaryClick"
+        ],
+        "proxyInputs": [
+          "icon",
+          "nativeAttrs",
+          "primaryAction",
+          "secondaryAction",
+          "styleValue"
+        ],
+        "methods": [],
+        "registration": "defineEuiEmptyState"
+      },
+      "eui-feed": {
+        "name": "EuiFeed",
+        "props": [
+          "data",
+          "mode",
+          "nativeAttrs",
+          "styleValue"
+        ],
+        "events": [],
+        "proxyInputs": [
+          "data",
+          "mode",
+          "nativeAttrs",
+          "styleValue"
+        ],
+        "methods": [],
+        "registration": "defineEuiFeed"
+      },
+      "eui-icon": {
+        "name": "EuiIcon",
+        "props": [
+          "name",
+          "nativeAttrs",
+          "styleValue",
+          "type"
+        ],
+        "events": [],
+        "proxyInputs": [
+          "name",
+          "nativeAttrs",
+          "styleValue",
+          "type"
+        ],
+        "methods": [],
+        "registration": "defineEuiIcon"
+      },
+      "eui-input": {
+        "name": "EuiInput",
+        "props": [
+          "alert",
+          "compact",
+          "defaultValue",
+          "disabled",
+          "errorMessage",
+          "invalid",
+          "loading",
+          "max",
+          "min",
+          "mode",
+          "nativeAttrs",
+          "noClearButton",
+          "placeholder",
+          "readonly",
+          "showClear",
+          "step",
+          "styleValue",
+          "type",
+          "validation",
+          "validationDisplay",
+          "value",
+          "valueMode"
+        ],
+        "events": [
+          "change",
+          "clear",
+          "keyDown",
+          "keyPress",
+          "keyUp",
+          "valueChange"
+        ],
+        "proxyInputs": [
+          "alert",
+          "compact",
+          "defaultValue",
+          "disabled",
+          "errorMessage",
+          "invalid",
+          "loading",
+          "max",
+          "min",
+          "mode",
+          "nativeAttrs",
+          "noClearButton",
+          "placeholder",
+          "readonly",
+          "showClear",
+          "step",
+          "styleValue",
+          "type",
+          "validation",
+          "validationDisplay",
+          "value",
+          "valueMode"
+        ],
+        "methods": [
+          "clearValue",
+          "setFocus",
+          "validate"
+        ],
+        "registration": "defineEuiInput"
+      },
+      "eui-knob": {
+        "name": "EuiKnob",
+        "props": [
+          "isPercent",
+          "max",
+          "min",
+          "nativeAttrs",
+          "styleValue",
+          "value"
+        ],
+        "events": [],
+        "proxyInputs": [
+          "isPercent",
+          "max",
+          "min",
+          "nativeAttrs",
+          "styleValue",
+          "value"
+        ],
+        "methods": [],
+        "registration": "defineEuiKnob"
+      },
+      "eui-month-card": {
+        "name": "EuiMonthCard",
+        "props": [
+          "holidayEventType",
+          "interactive",
+          "month",
+          "nativeAttrs",
+          "selectedDate",
+          "selectionControlled",
+          "showHeader",
+          "styleValue",
+          "year"
+        ],
+        "events": [
+          "dayClick"
+        ],
+        "proxyInputs": [
+          "holidayEventType",
+          "interactive",
+          "month",
+          "nativeAttrs",
+          "selectedDate",
+          "selectionControlled",
+          "showHeader",
+          "styleValue",
+          "year"
+        ],
+        "methods": [],
+        "registration": "defineEuiMonthCard"
+      },
+      "eui-month-view": {
+        "name": "EuiMonthView",
+        "props": [
+          "calendarEvents",
+          "holidayEventType",
+          "interactive",
+          "month",
+          "nativeAttrs",
+          "selectedDate",
+          "styleValue",
+          "year"
+        ],
+        "events": [
+          "dayClick"
+        ],
+        "proxyInputs": [
+          "calendarEvents",
+          "holidayEventType",
+          "interactive",
+          "month",
+          "nativeAttrs",
+          "selectedDate",
+          "styleValue",
+          "year"
+        ],
+        "methods": [],
+        "registration": "defineEuiMonthView"
+      },
+      "eui-paginator": {
+        "name": "EuiPaginator",
+        "props": [
+          "defaultCurrentPage",
+          "defaultValue",
+          "disabled",
+          "nativeAttrs",
+          "readonly",
+          "styleValue",
+          "totalPages",
+          "value",
+          "valueMode"
+        ],
+        "events": [
+          "currentPage",
+          "valueChange"
+        ],
+        "proxyInputs": [
+          "defaultCurrentPage",
+          "defaultValue",
+          "disabled",
+          "nativeAttrs",
+          "readonly",
+          "styleValue",
+          "totalPages",
+          "value",
+          "valueMode"
+        ],
+        "methods": [],
+        "registration": "defineEuiPaginator"
+      },
+      "eui-progressbar": {
+        "name": "EuiProgressbar",
+        "props": [
+          "nativeAttrs",
+          "size",
+          "styleValue",
+          "value"
+        ],
+        "events": [],
+        "proxyInputs": [
+          "nativeAttrs",
+          "size",
+          "styleValue",
+          "value"
+        ],
+        "methods": [],
+        "registration": "defineEuiProgressbar"
+      },
+      "eui-radio": {
+        "name": "EuiRadio",
+        "props": [
+          "checked",
+          "disabled",
+          "nativeAttrs",
+          "readonly",
+          "styleValue",
+          "value"
+        ],
+        "events": [
+          "selected"
+        ],
+        "proxyInputs": [
+          "checked",
+          "disabled",
+          "nativeAttrs",
+          "readonly",
+          "styleValue",
+          "value"
+        ],
+        "methods": [],
+        "registration": "defineEuiRadio"
+      },
+      "eui-radio-group": {
+        "name": "EuiRadioGroup",
+        "props": [
+          "alignment",
+          "defaultValue",
+          "disabled",
+          "form",
+          "name",
+          "nativeAttrs",
+          "orientation",
+          "readonly",
+          "required",
+          "selected",
+          "stacked",
+          "styleValue",
+          "value",
+          "valueMode"
+        ],
+        "events": [
+          "changed",
+          "valueChange"
+        ],
+        "proxyInputs": [
+          "alignment",
+          "defaultValue",
+          "disabled",
+          "form",
+          "name",
+          "nativeAttrs",
+          "orientation",
+          "readonly",
+          "required",
+          "selected",
+          "stacked",
+          "styleValue",
+          "value",
+          "valueMode"
+        ],
+        "methods": [],
+        "registration": "defineEuiRadioGroup"
+      },
+      "eui-side-nav": {
+        "name": "EuiSideNav",
+        "props": [
+          "direction",
+          "mode",
+          "nativeAttrs",
+          "size",
+          "styleValue"
+        ],
+        "events": [],
+        "proxyInputs": [
+          "direction",
+          "mode",
+          "nativeAttrs",
+          "size",
+          "styleValue"
+        ],
+        "methods": [],
+        "registration": "defineEuiSideNav"
+      },
+      "eui-slider": {
+        "name": "EuiSlider",
+        "props": [
+          "defaultValue",
+          "disabled",
+          "form",
+          "name",
+          "nativeAttrs",
+          "readonly",
+          "required",
+          "size",
+          "styleValue",
+          "value",
+          "valueMode"
+        ],
+        "events": [
+          "change",
+          "valueChange"
+        ],
+        "proxyInputs": [
+          "defaultValue",
+          "disabled",
+          "form",
+          "name",
+          "nativeAttrs",
+          "readonly",
+          "required",
+          "size",
+          "styleValue",
+          "value",
+          "valueMode"
+        ],
+        "methods": [],
+        "registration": "defineEuiSlider"
+      },
+      "eui-snackbar": {
+        "name": "EuiSnackbar",
+        "props": [
+          "awakeTime",
+          "dismiss",
+          "header",
+          "icon",
+          "message",
+          "nativeAttrs",
+          "open",
+          "styleValue",
+          "variant"
+        ],
+        "events": [
+          "dismissing"
+        ],
+        "proxyInputs": [
+          "awakeTime",
+          "dismiss",
+          "header",
+          "icon",
+          "message",
+          "nativeAttrs",
+          "open",
+          "styleValue",
+          "variant"
+        ],
+        "methods": [],
+        "registration": "defineEuiSnackbar"
+      },
+      "eui-stat": {
+        "name": "EuiStat",
+        "props": [
+          "data",
+          "nativeAttrs",
+          "orientation",
+          "styleValue"
+        ],
+        "events": [],
+        "proxyInputs": [
+          "data",
+          "nativeAttrs",
+          "orientation",
+          "styleValue"
+        ],
+        "methods": [],
+        "registration": "defineEuiStat"
+      },
+      "eui-stepper": {
+        "name": "EuiStepper",
+        "props": [
+          "currentStep",
+          "defaultValue",
+          "disabled",
+          "nativeAttrs",
+          "orientation",
+          "readonly",
+          "steps",
+          "styleValue",
+          "value",
+          "valueMode"
+        ],
+        "events": [
+          "stepSelect",
+          "valueChange"
+        ],
+        "proxyInputs": [
+          "currentStep",
+          "defaultValue",
+          "disabled",
+          "nativeAttrs",
+          "orientation",
+          "readonly",
+          "steps",
+          "styleValue",
+          "value",
+          "valueMode"
+        ],
+        "methods": [],
+        "registration": "defineEuiStepper"
+      },
+      "eui-tab": {
+        "name": "EuiTab",
+        "props": [
+          "collapse",
+          "data",
+          "defaultValue",
+          "disabled",
+          "nativeAttrs",
+          "readonly",
+          "selectedTab",
+          "styleValue",
+          "value",
+          "valueMode"
+        ],
+        "events": [
+          "itemSelected",
+          "valueChange"
+        ],
+        "proxyInputs": [
+          "collapse",
+          "data",
+          "defaultValue",
+          "disabled",
+          "nativeAttrs",
+          "readonly",
+          "selectedTab",
+          "styleValue",
+          "value",
+          "valueMode"
+        ],
+        "methods": [],
+        "registration": "defineEuiTab"
+      },
+      "eui-textarea": {
+        "name": "EuiTextarea",
+        "props": [
+          "alert",
+          "defaultValue",
+          "disabled",
+          "errorMessage",
+          "invalid",
+          "loading",
+          "max",
+          "min",
+          "mode",
+          "nativeAttrs",
+          "noClearButton",
+          "placeholder",
+          "readonly",
+          "showClear",
+          "step",
+          "styleValue",
+          "type",
+          "validation",
+          "validationDisplay",
+          "value",
+          "valueMode"
+        ],
+        "events": [
+          "change",
+          "clear",
+          "keyDown",
+          "keyPress",
+          "keyUp",
+          "valueChange"
+        ],
+        "proxyInputs": [
+          "alert",
+          "defaultValue",
+          "disabled",
+          "errorMessage",
+          "invalid",
+          "loading",
+          "max",
+          "min",
+          "mode",
+          "nativeAttrs",
+          "noClearButton",
+          "placeholder",
+          "readonly",
+          "showClear",
+          "step",
+          "styleValue",
+          "type",
+          "validation",
+          "validationDisplay",
+          "value",
+          "valueMode"
+        ],
+        "methods": [
+          "clearValue",
+          "setFocus",
+          "validate"
+        ],
+        "registration": "defineEuiTextarea"
+      },
+      "eui-toggle": {
+        "name": "EuiToggle",
+        "props": [
+          "data",
+          "defaultValue",
+          "disabled",
+          "form",
+          "name",
+          "nativeAttrs",
+          "readonly",
+          "required",
+          "styleValue",
+          "value",
+          "valueMode"
+        ],
+        "events": [
+          "valueChange",
+          "valueChanged"
+        ],
+        "proxyInputs": [
+          "data",
+          "defaultValue",
+          "disabled",
+          "form",
+          "name",
+          "nativeAttrs",
+          "readonly",
+          "required",
+          "styleValue",
+          "value",
+          "valueMode"
+        ],
+        "methods": [],
+        "registration": "defineEuiToggle"
+      },
+      "eui-tree": {
+        "name": "EuiTree",
+        "props": [
+          "collapse",
+          "data",
+          "nativeAttrs",
+          "styleValue"
+        ],
+        "events": [],
+        "proxyInputs": [
+          "collapse",
+          "data",
+          "nativeAttrs",
+          "styleValue"
+        ],
+        "methods": [],
+        "registration": "defineEuiTree"
+      },
+      "eui-week-view": {
+        "name": "EuiWeekView",
+        "props": [
+          "calendarEvents",
+          "holidayEventType",
+          "interactive",
+          "month",
+          "nativeAttrs",
+          "selectedDate",
+          "styleValue",
+          "week",
+          "year"
+        ],
+        "events": [
+          "dayClick"
+        ],
+        "proxyInputs": [
+          "calendarEvents",
+          "holidayEventType",
+          "interactive",
+          "month",
+          "nativeAttrs",
+          "selectedDate",
+          "styleValue",
+          "week",
+          "year"
+        ],
+        "methods": [],
+        "registration": "defineEuiWeekView"
+      },
+      "eui-year": {
+        "name": "EuiYear",
+        "props": [
+          "holidayEventType",
+          "interactive",
+          "nativeAttrs",
+          "styleValue",
+          "year"
+        ],
+        "events": [],
+        "proxyInputs": [
+          "holidayEventType",
+          "interactive",
+          "nativeAttrs",
+          "styleValue",
+          "year"
+        ],
+        "methods": [],
+        "registration": "defineEuiYear"
+      },
+      "eui-year-card": {
+        "name": "EuiYearCard",
+        "props": [
+          "holidayEventType",
+          "interactive",
+          "nativeAttrs",
+          "selectedDate",
+          "showHeader",
+          "styleValue"
+        ],
+        "events": [
+          "monthClick"
+        ],
+        "proxyInputs": [
+          "holidayEventType",
+          "interactive",
+          "nativeAttrs",
+          "selectedDate",
+          "showHeader",
+          "styleValue"
+        ],
+        "methods": [],
+        "registration": "defineEuiYearCard"
+      }
+    },
+    "vue": {
+      "eui-auto-complete": {
+        "name": "EuiAutoComplete",
+        "props": [
+          "defaultValue",
+          "disabled",
+          "displayField",
+          "fetchSuggestions",
+          "form",
+          "loading",
+          "name",
+          "nativeAttrs",
+          "placeholder",
+          "readonly",
+          "required",
+          "styleValue",
+          "value"
+        ],
+        "events": [
+          "itemSelected",
+          "valueChange"
+        ],
+        "registration": "defineEuiAutoComplete",
+        "additionalArguments": []
+      },
+      "eui-badge": {
+        "name": "EuiBadge",
+        "props": [
+          "color",
+          "nativeAttrs",
+          "styleValue",
+          "type"
+        ],
+        "events": [],
+        "registration": "defineEuiBadge",
+        "additionalArguments": []
+      },
+      "eui-breadcrumb": {
+        "name": "EuiBreadcrumb",
+        "props": [
+          "data",
+          "nativeAttrs",
+          "styleValue"
+        ],
+        "events": [
+          "itemClick"
+        ],
+        "registration": "defineEuiBreadcrumb",
+        "additionalArguments": []
+      },
+      "eui-button": {
+        "name": "EuiButton",
+        "props": [
+          "disabled",
+          "loading",
+          "mode",
+          "nativeAttrs",
+          "size",
+          "styleValue",
+          "variant"
+        ],
+        "events": [],
+        "registration": "defineEuiButton",
+        "additionalArguments": []
+      },
+      "eui-calendar": {
+        "name": "EuiCalendar",
+        "props": [
+          "calendarEvents",
+          "calendarViewMode",
+          "holidayEventType",
+          "interactive",
+          "nativeAttrs",
+          "selectedDate",
+          "styleValue"
+        ],
+        "events": [],
+        "registration": "defineEuiCalendar",
+        "additionalArguments": []
+      },
+      "eui-calendar-header": {
+        "name": "EuiCalendarHeader",
+        "props": [
+          "calendarViewMode",
+          "interactive",
+          "nativeAttrs",
+          "selectedDate",
+          "styleValue"
+        ],
+        "events": [
+          "dateChange",
+          "viewChange"
+        ],
+        "registration": "defineEuiCalendarHeader",
+        "additionalArguments": []
+      },
+      "eui-calendar-navigator": {
+        "name": "EuiCalendarNavigator",
+        "props": [
+          "calendarViewMode",
+          "interactive",
+          "nativeAttrs",
+          "selectedDate",
+          "styleValue"
+        ],
+        "events": [
+          "dateChange"
+        ],
+        "registration": "defineEuiCalendarNavigator",
+        "additionalArguments": []
+      },
+      "eui-card": {
+        "name": "EuiCard",
+        "props": [
+          "img",
+          "mode",
+          "nativeAttrs",
+          "orientation",
+          "styleValue"
+        ],
+        "events": [],
+        "registration": "defineEuiCard",
+        "additionalArguments": []
+      },
+      "eui-checkbox": {
+        "name": "EuiCheckbox",
+        "props": [
+          "defaultValue",
+          "disabled",
+          "form",
+          "mode",
+          "name",
+          "nativeAttrs",
+          "readonly",
+          "required",
+          "size",
+          "states",
+          "styleValue",
+          "value",
+          "valueMode"
+        ],
+        "events": [
+          "valueChange"
+        ],
+        "registration": "defineEuiCheckbox",
+        "additionalArguments": []
+      },
+      "eui-chips": {
+        "name": "EuiChips",
+        "props": [
+          "data",
+          "defaultValue",
+          "disabled",
+          "displayField",
+          "form",
+          "loading",
+          "name",
+          "nativeAttrs",
+          "placeholder",
+          "readonly",
+          "required",
+          "styleValue",
+          "suggestions",
+          "value"
+        ],
+        "events": [
+          "itemSelected",
+          "valueChange"
+        ],
+        "registration": "defineEuiChips",
+        "additionalArguments": []
+      },
+      "eui-color-picker": {
+        "name": "EuiColorPicker",
+        "props": [
+          "defaultValue",
+          "disabled",
+          "form",
+          "mode",
+          "name",
+          "nativeAttrs",
+          "readonly",
+          "required",
+          "styleValue",
+          "value"
+        ],
+        "events": [
+          "changed",
+          "valueChange"
+        ],
+        "registration": "defineEuiColorPicker",
+        "additionalArguments": []
+      },
+      "eui-datepicker": {
+        "name": "EuiDatepicker",
+        "props": [
+          "date",
+          "defaultSelection",
+          "defaultValue",
+          "disabled",
+          "displayField",
+          "form",
+          "loading",
+          "name",
+          "nativeAttrs",
+          "noClearButton",
+          "placeholder",
+          "readonly",
+          "required",
+          "styleValue",
+          "suggestions",
+          "value"
+        ],
+        "events": [
+          "dateChanged",
+          "valueChange"
+        ],
+        "registration": "defineEuiDatepicker",
+        "additionalArguments": []
+      },
+      "eui-day-view": {
+        "name": "EuiDayView",
+        "props": [
+          "calendarEvents",
+          "day",
+          "holidayEventType",
+          "interactive",
+          "month",
+          "nativeAttrs",
+          "selectedDate",
+          "styleValue",
+          "week",
+          "year"
+        ],
+        "events": [
+          "dayClick"
+        ],
+        "registration": "defineEuiDayView",
+        "additionalArguments": []
+      },
+      "eui-decade-card": {
+        "name": "EuiDecadeCard",
+        "props": [
+          "holidayEventType",
+          "interactive",
+          "nativeAttrs",
+          "selectedDate",
+          "showHeader",
+          "startingYear",
+          "styleValue"
+        ],
+        "events": [
+          "yearClick"
+        ],
+        "registration": "defineEuiDecadeCard",
+        "additionalArguments": []
+      },
+      "eui-dialogue": {
+        "name": "EuiDialogue",
+        "props": [
+          "headerMessage",
+          "nativeAttrs",
+          "styleValue",
+          "variant"
+        ],
+        "events": [],
+        "registration": "defineEuiDialogue",
+        "additionalArguments": []
+      },
+      "eui-dropdown": {
+        "name": "EuiDropdown",
+        "props": [
+          "compact",
+          "data",
+          "defaultSelection",
+          "defaultValue",
+          "disabled",
+          "displayField",
+          "form",
+          "loading",
+          "name",
+          "nativeAttrs",
+          "noClearButton",
+          "placeholder",
+          "readonly",
+          "required",
+          "styleValue",
+          "suggestions",
+          "value"
+        ],
+        "events": [
+          "itemSelected",
+          "valueChange"
+        ],
+        "registration": "defineEuiDropdown",
+        "additionalArguments": []
+      },
+      "eui-empty-state": {
+        "name": "EuiEmptyState",
+        "props": [
+          "icon",
+          "nativeAttrs",
+          "primaryAction",
+          "secondaryAction",
+          "styleValue"
+        ],
+        "events": [
+          "primaryClick",
+          "secondaryClick"
+        ],
+        "registration": "defineEuiEmptyState",
+        "additionalArguments": []
+      },
+      "eui-feed": {
+        "name": "EuiFeed",
+        "props": [
+          "data",
+          "mode",
+          "nativeAttrs",
+          "styleValue"
+        ],
+        "events": [],
+        "registration": "defineEuiFeed",
+        "additionalArguments": []
+      },
+      "eui-icon": {
+        "name": "EuiIcon",
+        "props": [
+          "name",
+          "nativeAttrs",
+          "styleValue",
+          "type"
+        ],
+        "events": [],
+        "registration": "defineEuiIcon",
+        "additionalArguments": []
+      },
+      "eui-input": {
+        "name": "EuiInput",
+        "props": [
+          "alert",
+          "compact",
+          "defaultValue",
+          "disabled",
+          "errorMessage",
+          "invalid",
+          "loading",
+          "max",
+          "min",
+          "mode",
+          "nativeAttrs",
+          "noClearButton",
+          "placeholder",
+          "readonly",
+          "showClear",
+          "step",
+          "styleValue",
+          "type",
+          "validation",
+          "validationDisplay",
+          "value",
+          "valueMode"
+        ],
+        "events": [
+          "change",
+          "clear",
+          "keyDown",
+          "keyPress",
+          "keyUp",
+          "valueChange"
+        ],
+        "registration": "defineEuiInput",
+        "additionalArguments": []
+      },
+      "eui-knob": {
+        "name": "EuiKnob",
+        "props": [
+          "isPercent",
+          "max",
+          "min",
+          "nativeAttrs",
+          "styleValue",
+          "value"
+        ],
+        "events": [],
+        "registration": "defineEuiKnob",
+        "additionalArguments": []
+      },
+      "eui-month-card": {
+        "name": "EuiMonthCard",
+        "props": [
+          "holidayEventType",
+          "interactive",
+          "month",
+          "nativeAttrs",
+          "selectedDate",
+          "selectionControlled",
+          "showHeader",
+          "styleValue",
+          "year"
+        ],
+        "events": [
+          "dayClick"
+        ],
+        "registration": "defineEuiMonthCard",
+        "additionalArguments": []
+      },
+      "eui-month-view": {
+        "name": "EuiMonthView",
+        "props": [
+          "calendarEvents",
+          "holidayEventType",
+          "interactive",
+          "month",
+          "nativeAttrs",
+          "selectedDate",
+          "styleValue",
+          "year"
+        ],
+        "events": [
+          "dayClick"
+        ],
+        "registration": "defineEuiMonthView",
+        "additionalArguments": []
+      },
+      "eui-paginator": {
+        "name": "EuiPaginator",
+        "props": [
+          "defaultCurrentPage",
+          "defaultValue",
+          "disabled",
+          "nativeAttrs",
+          "readonly",
+          "styleValue",
+          "totalPages",
+          "value",
+          "valueMode"
+        ],
+        "events": [
+          "currentPage",
+          "valueChange"
+        ],
+        "registration": "defineEuiPaginator",
+        "additionalArguments": []
+      },
+      "eui-progressbar": {
+        "name": "EuiProgressbar",
+        "props": [
+          "nativeAttrs",
+          "size",
+          "styleValue",
+          "value"
+        ],
+        "events": [],
+        "registration": "defineEuiProgressbar",
+        "additionalArguments": []
+      },
+      "eui-radio": {
+        "name": "EuiRadio",
+        "props": [
+          "checked",
+          "disabled",
+          "nativeAttrs",
+          "readonly",
+          "styleValue",
+          "value"
+        ],
+        "events": [
+          "selected"
+        ],
+        "registration": "defineEuiRadio",
+        "additionalArguments": []
+      },
+      "eui-radio-group": {
+        "name": "EuiRadioGroup",
+        "props": [
+          "alignment",
+          "defaultValue",
+          "disabled",
+          "form",
+          "name",
+          "nativeAttrs",
+          "orientation",
+          "readonly",
+          "required",
+          "selected",
+          "stacked",
+          "styleValue",
+          "value",
+          "valueMode"
+        ],
+        "events": [
+          "changed",
+          "valueChange"
+        ],
+        "registration": "defineEuiRadioGroup",
+        "additionalArguments": []
+      },
+      "eui-side-nav": {
+        "name": "EuiSideNav",
+        "props": [
+          "direction",
+          "mode",
+          "nativeAttrs",
+          "size",
+          "styleValue"
+        ],
+        "events": [],
+        "registration": "defineEuiSideNav",
+        "additionalArguments": []
+      },
+      "eui-slider": {
+        "name": "EuiSlider",
+        "props": [
+          "defaultValue",
+          "disabled",
+          "form",
+          "name",
+          "nativeAttrs",
+          "readonly",
+          "required",
+          "size",
+          "styleValue",
+          "value",
+          "valueMode"
+        ],
+        "events": [
+          "change",
+          "valueChange"
+        ],
+        "registration": "defineEuiSlider",
+        "additionalArguments": []
+      },
+      "eui-snackbar": {
+        "name": "EuiSnackbar",
+        "props": [
+          "awakeTime",
+          "dismiss",
+          "header",
+          "icon",
+          "message",
+          "nativeAttrs",
+          "open",
+          "styleValue",
+          "variant"
+        ],
+        "events": [
+          "dismissing"
+        ],
+        "registration": "defineEuiSnackbar",
+        "additionalArguments": []
+      },
+      "eui-stat": {
+        "name": "EuiStat",
+        "props": [
+          "data",
+          "nativeAttrs",
+          "orientation",
+          "styleValue"
+        ],
+        "events": [],
+        "registration": "defineEuiStat",
+        "additionalArguments": []
+      },
+      "eui-stepper": {
+        "name": "EuiStepper",
+        "props": [
+          "currentStep",
+          "defaultValue",
+          "disabled",
+          "nativeAttrs",
+          "orientation",
+          "readonly",
+          "steps",
+          "styleValue",
+          "value",
+          "valueMode"
+        ],
+        "events": [
+          "stepSelect",
+          "valueChange"
+        ],
+        "registration": "defineEuiStepper",
+        "additionalArguments": []
+      },
+      "eui-tab": {
+        "name": "EuiTab",
+        "props": [
+          "collapse",
+          "data",
+          "defaultValue",
+          "disabled",
+          "nativeAttrs",
+          "readonly",
+          "selectedTab",
+          "styleValue",
+          "value",
+          "valueMode"
+        ],
+        "events": [
+          "itemSelected",
+          "valueChange"
+        ],
+        "registration": "defineEuiTab",
+        "additionalArguments": []
+      },
+      "eui-textarea": {
+        "name": "EuiTextarea",
+        "props": [
+          "alert",
+          "defaultValue",
+          "disabled",
+          "errorMessage",
+          "invalid",
+          "loading",
+          "max",
+          "min",
+          "mode",
+          "nativeAttrs",
+          "noClearButton",
+          "placeholder",
+          "readonly",
+          "showClear",
+          "step",
+          "styleValue",
+          "type",
+          "validation",
+          "validationDisplay",
+          "value",
+          "valueMode"
+        ],
+        "events": [
+          "change",
+          "clear",
+          "keyDown",
+          "keyPress",
+          "keyUp",
+          "valueChange"
+        ],
+        "registration": "defineEuiTextarea",
+        "additionalArguments": []
+      },
+      "eui-toggle": {
+        "name": "EuiToggle",
+        "props": [
+          "data",
+          "defaultValue",
+          "disabled",
+          "form",
+          "name",
+          "nativeAttrs",
+          "readonly",
+          "required",
+          "styleValue",
+          "value",
+          "valueMode"
+        ],
+        "events": [
+          "valueChange",
+          "valueChanged"
+        ],
+        "registration": "defineEuiToggle",
+        "additionalArguments": []
+      },
+      "eui-tree": {
+        "name": "EuiTree",
+        "props": [
+          "collapse",
+          "data",
+          "nativeAttrs",
+          "styleValue"
+        ],
+        "events": [],
+        "registration": "defineEuiTree",
+        "additionalArguments": []
+      },
+      "eui-week-view": {
+        "name": "EuiWeekView",
+        "props": [
+          "calendarEvents",
+          "holidayEventType",
+          "interactive",
+          "month",
+          "nativeAttrs",
+          "selectedDate",
+          "styleValue",
+          "week",
+          "year"
+        ],
+        "events": [
+          "dayClick"
+        ],
+        "registration": "defineEuiWeekView",
+        "additionalArguments": []
+      },
+      "eui-year": {
+        "name": "EuiYear",
+        "props": [
+          "holidayEventType",
+          "interactive",
+          "nativeAttrs",
+          "styleValue",
+          "year"
+        ],
+        "events": [],
+        "registration": "defineEuiYear",
+        "additionalArguments": []
+      },
+      "eui-year-card": {
+        "name": "EuiYearCard",
+        "props": [
+          "holidayEventType",
+          "interactive",
+          "nativeAttrs",
+          "selectedDate",
+          "showHeader",
+          "styleValue"
+        ],
+        "events": [
+          "monthClick"
+        ],
+        "registration": "defineEuiYearCard",
+        "additionalArguments": []
+      }
+    },
+    "react": {
+      "eui-auto-complete": {
+        "name": "EuiAutoComplete",
+        "events": [
+          "itemSelected",
+          "valueChange"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onItemSelected",
+            "event": "itemSelected"
+          },
+          {
+            "handler": "onValueChange",
+            "event": "valueChange"
+          }
+        ],
+        "registration": "defineEuiAutoComplete",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiAutoComplete"
+      },
+      "eui-badge": {
+        "name": "EuiBadge",
+        "events": [],
+        "eventMappings": [],
+        "registration": "defineEuiBadge",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiBadge"
+      },
+      "eui-breadcrumb": {
+        "name": "EuiBreadcrumb",
+        "events": [
+          "itemClick"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onItemClick",
+            "event": "itemClick"
+          }
+        ],
+        "registration": "defineEuiBreadcrumb",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiBreadcrumb"
+      },
+      "eui-button": {
+        "name": "EuiButton",
+        "events": [],
+        "eventMappings": [],
+        "registration": "defineEuiButton",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiButton"
+      },
+      "eui-calendar-header": {
+        "name": "EuiCalendarHeader",
+        "events": [
+          "dateChange",
+          "viewChange"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onDateChange",
+            "event": "dateChange"
+          },
+          {
+            "handler": "onViewChange",
+            "event": "viewChange"
+          }
+        ],
+        "registration": "defineEuiCalendarHeader",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiCalendarHeader"
+      },
+      "eui-calendar-navigator": {
+        "name": "EuiCalendarNavigator",
+        "events": [
+          "dateChange"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onDateChange",
+            "event": "dateChange"
+          }
+        ],
+        "registration": "defineEuiCalendarNavigator",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiCalendarNavigator"
+      },
+      "eui-calendar": {
+        "name": "EuiCalendar",
+        "events": [],
+        "eventMappings": [],
+        "registration": "defineEuiCalendar",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiCalendar"
+      },
+      "eui-card": {
+        "name": "EuiCard",
+        "events": [],
+        "eventMappings": [],
+        "registration": "defineEuiCard",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiCard"
+      },
+      "eui-checkbox": {
+        "name": "EuiCheckbox",
+        "events": [
+          "valueChange"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onValueChange",
+            "event": "valueChange"
+          }
+        ],
+        "registration": "defineEuiCheckbox",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiCheckbox"
+      },
+      "eui-chips": {
+        "name": "EuiChips",
+        "events": [
+          "itemSelected",
+          "valueChange"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onItemSelected",
+            "event": "itemSelected"
+          },
+          {
+            "handler": "onValueChange",
+            "event": "valueChange"
+          }
+        ],
+        "registration": "defineEuiChips",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiChips"
+      },
+      "eui-color-picker": {
+        "name": "EuiColorPicker",
+        "events": [
+          "changed",
+          "valueChange"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onChanged",
+            "event": "changed"
+          },
+          {
+            "handler": "onValueChange",
+            "event": "valueChange"
+          }
+        ],
+        "registration": "defineEuiColorPicker",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiColorPicker"
+      },
+      "eui-datepicker": {
+        "name": "EuiDatepicker",
+        "events": [
+          "dateChanged",
+          "valueChange"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onDateChanged",
+            "event": "dateChanged"
+          },
+          {
+            "handler": "onValueChange",
+            "event": "valueChange"
+          }
+        ],
+        "registration": "defineEuiDatepicker",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiDatepicker"
+      },
+      "eui-day-view": {
+        "name": "EuiDayView",
+        "events": [
+          "dayClick"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onDayClick",
+            "event": "dayClick"
+          }
+        ],
+        "registration": "defineEuiDayView",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiDayView"
+      },
+      "eui-decade-card": {
+        "name": "EuiDecadeCard",
+        "events": [
+          "yearClick"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onYearClick",
+            "event": "yearClick"
+          }
+        ],
+        "registration": "defineEuiDecadeCard",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiDecadeCard"
+      },
+      "eui-dialogue": {
+        "name": "EuiDialogue",
+        "events": [],
+        "eventMappings": [],
+        "registration": "defineEuiDialogue",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiDialogue"
+      },
+      "eui-dropdown": {
+        "name": "EuiDropdown",
+        "events": [
+          "itemSelected",
+          "valueChange"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onItemSelected",
+            "event": "itemSelected"
+          },
+          {
+            "handler": "onValueChange",
+            "event": "valueChange"
+          }
+        ],
+        "registration": "defineEuiDropdown",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiDropdown"
+      },
+      "eui-empty-state": {
+        "name": "EuiEmptyState",
+        "events": [
+          "primaryClick",
+          "secondaryClick"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onPrimaryClick",
+            "event": "primaryClick"
+          },
+          {
+            "handler": "onSecondaryClick",
+            "event": "secondaryClick"
+          }
+        ],
+        "registration": "defineEuiEmptyState",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiEmptyState"
+      },
+      "eui-feed": {
+        "name": "EuiFeed",
+        "events": [],
+        "eventMappings": [],
+        "registration": "defineEuiFeed",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiFeed"
+      },
+      "eui-icon": {
+        "name": "EuiIcon",
+        "events": [],
+        "eventMappings": [],
+        "registration": "defineEuiIcon",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiIcon"
+      },
+      "eui-input": {
+        "name": "EuiInput",
+        "events": [
+          "change",
+          "clear",
+          "keyDown",
+          "keyPress",
+          "keyUp",
+          "valueChange"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onClear",
+            "event": "clear"
+          },
+          {
+            "handler": "onChange",
+            "event": "change"
+          },
+          {
+            "handler": "onValueChange",
+            "event": "valueChange"
+          },
+          {
+            "handler": "onKeyUp",
+            "event": "keyUp"
+          },
+          {
+            "handler": "onKeyDown",
+            "event": "keyDown"
+          },
+          {
+            "handler": "onKeyPress",
+            "event": "keyPress"
+          }
+        ],
+        "registration": "defineEuiInput",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiInput"
+      },
+      "eui-knob": {
+        "name": "EuiKnob",
+        "events": [],
+        "eventMappings": [],
+        "registration": "defineEuiKnob",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiKnob"
+      },
+      "eui-month-card": {
+        "name": "EuiMonthCard",
+        "events": [
+          "dayClick"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onDayClick",
+            "event": "dayClick"
+          }
+        ],
+        "registration": "defineEuiMonthCard",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiMonthCard"
+      },
+      "eui-month-view": {
+        "name": "EuiMonthView",
+        "events": [
+          "dayClick"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onDayClick",
+            "event": "dayClick"
+          }
+        ],
+        "registration": "defineEuiMonthView",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiMonthView"
+      },
+      "eui-paginator": {
+        "name": "EuiPaginator",
+        "events": [
+          "currentPage",
+          "valueChange"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onCurrentPage",
+            "event": "currentPage"
+          },
+          {
+            "handler": "onValueChange",
+            "event": "valueChange"
+          }
+        ],
+        "registration": "defineEuiPaginator",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiPaginator"
+      },
+      "eui-progressbar": {
+        "name": "EuiProgressbar",
+        "events": [],
+        "eventMappings": [],
+        "registration": "defineEuiProgressbar",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiProgressbar"
+      },
+      "eui-radio-group": {
+        "name": "EuiRadioGroup",
+        "events": [
+          "changed",
+          "valueChange"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onChanged",
+            "event": "changed"
+          },
+          {
+            "handler": "onValueChange",
+            "event": "valueChange"
+          }
+        ],
+        "registration": "defineEuiRadioGroup",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiRadioGroup"
+      },
+      "eui-radio": {
+        "name": "EuiRadio",
+        "events": [
+          "selected"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onSelected",
+            "event": "selected"
+          }
+        ],
+        "registration": "defineEuiRadio",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiRadio"
+      },
+      "eui-side-nav": {
+        "name": "EuiSideNav",
+        "events": [],
+        "eventMappings": [],
+        "registration": "defineEuiSideNav",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiSideNav"
+      },
+      "eui-slider": {
+        "name": "EuiSlider",
+        "events": [
+          "change",
+          "valueChange"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onChange",
+            "event": "change"
+          },
+          {
+            "handler": "onValueChange",
+            "event": "valueChange"
+          }
+        ],
+        "registration": "defineEuiSlider",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiSlider"
+      },
+      "eui-snackbar": {
+        "name": "EuiSnackbar",
+        "events": [
+          "dismissing"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onDismissing",
+            "event": "dismissing"
+          }
+        ],
+        "registration": "defineEuiSnackbar",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiSnackbar"
+      },
+      "eui-stat": {
+        "name": "EuiStat",
+        "events": [],
+        "eventMappings": [],
+        "registration": "defineEuiStat",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiStat"
+      },
+      "eui-stepper": {
+        "name": "EuiStepper",
+        "events": [
+          "stepSelect",
+          "valueChange"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onStepSelect",
+            "event": "stepSelect"
+          },
+          {
+            "handler": "onValueChange",
+            "event": "valueChange"
+          }
+        ],
+        "registration": "defineEuiStepper",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiStepper"
+      },
+      "eui-tab": {
+        "name": "EuiTab",
+        "events": [
+          "itemSelected",
+          "valueChange"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onItemSelected",
+            "event": "itemSelected"
+          },
+          {
+            "handler": "onValueChange",
+            "event": "valueChange"
+          }
+        ],
+        "registration": "defineEuiTab",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiTab"
+      },
+      "eui-textarea": {
+        "name": "EuiTextarea",
+        "events": [
+          "change",
+          "clear",
+          "keyDown",
+          "keyPress",
+          "keyUp",
+          "valueChange"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onClear",
+            "event": "clear"
+          },
+          {
+            "handler": "onChange",
+            "event": "change"
+          },
+          {
+            "handler": "onValueChange",
+            "event": "valueChange"
+          },
+          {
+            "handler": "onKeyUp",
+            "event": "keyUp"
+          },
+          {
+            "handler": "onKeyDown",
+            "event": "keyDown"
+          },
+          {
+            "handler": "onKeyPress",
+            "event": "keyPress"
+          }
+        ],
+        "registration": "defineEuiTextarea",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiTextarea"
+      },
+      "eui-toggle": {
+        "name": "EuiToggle",
+        "events": [
+          "valueChange",
+          "valueChanged"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onValueChanged",
+            "event": "valueChanged"
+          },
+          {
+            "handler": "onValueChange",
+            "event": "valueChange"
+          }
+        ],
+        "registration": "defineEuiToggle",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiToggle"
+      },
+      "eui-tree": {
+        "name": "EuiTree",
+        "events": [],
+        "eventMappings": [],
+        "registration": "defineEuiTree",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiTree"
+      },
+      "eui-week-view": {
+        "name": "EuiWeekView",
+        "events": [
+          "dayClick"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onDayClick",
+            "event": "dayClick"
+          }
+        ],
+        "registration": "defineEuiWeekView",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiWeekView"
+      },
+      "eui-year-card": {
+        "name": "EuiYearCard",
+        "events": [
+          "monthClick"
+        ],
+        "eventMappings": [
+          {
+            "handler": "onMonthClick",
+            "event": "monthClick"
+          }
+        ],
+        "registration": "defineEuiYearCard",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiYearCard"
+      },
+      "eui-year": {
+        "name": "EuiYear",
+        "events": [],
+        "eventMappings": [],
+        "registration": "defineEuiYear",
+        "propsSource": "Components type (not explicit runtime list)",
+        "barrelName": "EuiYear"
+      }
+    }
+  },
+  "forms": {
+    "angularTags": [
+      "eui-auto-complete",
+      "eui-checkbox",
+      "eui-chips",
+      "eui-color-picker",
+      "eui-datepicker",
+      "eui-dropdown",
+      "eui-input",
+      "eui-radio-group",
+      "eui-slider",
+      "eui-textarea",
+      "eui-toggle"
+    ],
+    "reactEntry": null,
+    "vueEntry": null
+  },
+  "consumers": {
+    "ensemble-angular-web": {
+      "available": true,
+      "sourceFiles": 46,
+      "declaredDependencies": {
+        "@angular/common": "^20.3.0",
+        "@angular/compiler": "^20.3.0",
+        "@angular/core": "^20.3.0",
+        "@angular/forms": "^20.3.0",
+        "@angular/platform-browser": "^20.3.0",
+        "@angular/router": "^20.3.0",
+        "ensemble-ui": "file:../ensemble-ui",
+        "rxjs": "~7.8.0",
+        "tslib": "^2.3.0",
+        "zone.js": "~0.15.0"
+      },
+      "locked": {
+        "@angular/core": "20.3.7",
+        "@angular/forms": "20.3.7",
+        "react": null,
+        "react-dom": null,
+        "vue": null,
+        "rxjs": "7.8.2",
+        "typescript": "5.9.3",
+        "@stencil/core": null,
+        "@stencil/angular-output-target": null,
+        "@stencil/react-output-target": null,
+        "@stencil/vue-output-target": null
+      },
+      "packageReferences": [
+        "ensemble-ui/loader",
+        "ensemble-ui/theme"
+      ],
+      "installedPackage": true,
+      "buildCommand": "ng build"
+    },
+    "ensemble-angular": {
+      "available": true,
+      "sourceFiles": 48,
+      "declaredDependencies": {
+        "@angular/common": "^20.3.0",
+        "@angular/compiler": "^20.3.0",
+        "@angular/core": "^20.3.0",
+        "@angular/forms": "^20.3.0",
+        "@angular/platform-browser": "^20.3.0",
+        "@angular/router": "^20.3.0",
+        "ensemble-ui": "file:../ensemble-ui",
+        "rxjs": "~7.8.0",
+        "tslib": "^2.3.0",
+        "zone.js": "~0.15.0"
+      },
+      "locked": {
+        "@angular/core": "20.3.7",
+        "@angular/forms": "20.3.7",
+        "react": null,
+        "react-dom": null,
+        "vue": null,
+        "rxjs": "7.8.2",
+        "typescript": "5.9.3",
+        "@stencil/core": null,
+        "@stencil/angular-output-target": null,
+        "@stencil/react-output-target": null,
+        "@stencil/vue-output-target": null
+      },
+      "packageReferences": [
+        "ensemble-ui/angular",
+        "ensemble-ui/angular/forms",
+        "ensemble-ui/loader",
+        "ensemble-ui/theme"
+      ],
+      "installedPackage": true,
+      "buildCommand": "ng build"
+    },
+    "ensemble-react": {
+      "available": true,
+      "sourceFiles": 41,
+      "declaredDependencies": {
+        "ensemble-ui": "file:../ensemble-ui",
+        "react": "^19.2.8",
+        "react-dom": "^19.2.8",
+        "react-router": "^7.18.2"
+      },
+      "locked": {
+        "@angular/core": null,
+        "@angular/forms": null,
+        "react": "19.2.8",
+        "react-dom": "19.2.8",
+        "vue": null,
+        "rxjs": null,
+        "typescript": "6.0.3",
+        "@stencil/core": null,
+        "@stencil/angular-output-target": null,
+        "@stencil/react-output-target": null,
+        "@stencil/vue-output-target": null
+      },
+      "packageReferences": [
+        "ensemble-ui/react",
+        "ensemble-ui/styles.css",
+        "ensemble-ui/theme"
+      ],
+      "installedPackage": true,
+      "buildCommand": "tsc -b && vite build"
+    },
+    "ensemble-vue": {
+      "available": true,
+      "sourceFiles": 43,
+      "declaredDependencies": {
+        "ensemble-ui": "file:../ensemble-ui",
+        "vue": "^3.5.40",
+        "vue-router": "^5.2.0"
+      },
+      "locked": {
+        "@angular/core": null,
+        "@angular/forms": null,
+        "react": null,
+        "react-dom": null,
+        "vue": "3.5.41",
+        "rxjs": null,
+        "typescript": "6.0.3",
+        "@stencil/core": null,
+        "@stencil/angular-output-target": null,
+        "@stencil/react-output-target": null,
+        "@stencil/vue-output-target": null
+      },
+      "packageReferences": [
+        "ensemble-ui/styles.css",
+        "ensemble-ui/theme",
+        "ensemble-ui/vue"
+      ],
+      "installedPackage": true,
+      "buildCommand": "vue-tsc -b && vite build"
+    }
+  }
+}

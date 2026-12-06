@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.80
+
+### EUI-9.01 · Framework integration audit
+
+- Record native, Angular, React and Vue integration contracts, locked dependency versions, generated wrapper/declaration inventory and consumer compatibility gaps. Add advisory `audit:frameworks` and seven tooling regression groups. See `docs/FRAMEWORK-INTEGRATION-AUDIT.md`. No runtime, wrapper generator, exports or mandatory browser test changes.
+
 ## 0.0.79
 
 ### EUI-8.09 · Performance budgets and final review

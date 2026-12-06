@@ -237,3 +237,7 @@ EUI-8.04: [Large lists and trees](docs/LIST-PERFORMANCE.md). Operation-scoped se
 EUI-8.05: [Calendar performance](docs/CALENDAR-PERFORMANCE.md). Render-scoped event membership and timed geometry reuse without persistent event caches.
 
 EUI-8.09: [Performance budgets and Phase 8 review](docs/PERFORMANCE-BUDGETS.md). Generate a full current package report with `audit:performance`, then run `npm run verify:performance -- <report.json>`; package/font/icon limits are explicit release checks, not timing or heap gates.
+
+## Framework integration audit
+
+See [Framework integration audit](docs/FRAMEWORK-INTEGRATION-AUDIT.md) for the EUI-9.01 baseline and optional `npm run audit:frameworks` inventory. Generated name parity is not consumer compatibility.

@@ -1,0 +1,828 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.80",
+  "freshnessVerified": false,
+  "method": "Static source and generated-wrapper inventory; existing compiled target presence only. No framework imports, typechecking, consumer builds, or browser execution.",
+  "core": {
+    "components": 39,
+    "Prop": 336,
+    "Event": 49,
+    "Method": 24,
+    "slots": 14,
+    "customEvents": 3
+  },
+  "peers": {
+    "@angular/core": "^20.0.0",
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19",
+    "rxjs": "^7.8.0",
+    "vue": "^3.4.38",
+    "@angular/forms": "^20.0.0"
+  },
+  "locked": {
+    "@angular/core": "20.3.30",
+    "@angular/forms": "20.3.30",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "vue": "3.5.42",
+    "rxjs": "7.8.2",
+    "typescript": "5.9.3",
+    "@stencil/core": "4.44.2",
+    "@stencil/angular-output-target": "1.4.1",
+    "@stencil/react-output-target": "1.6.2",
+    "@stencil/vue-output-target": "0.14.2"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/ensemble-ui/ensemble-ui.esm.js",
+      "require": "./dist/cjs/ensemble-ui.cjs.js",
+      "default": "./dist/ensemble-ui/ensemble-ui.esm.js"
+    },
+    "./components": {
+      "types": "./dist/types/components.d.ts"
+    },
+    "./components/*.js": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
+    },
+    "./components/*": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
+    },
+    "./dist/components": {
+      "types": "./dist/types/components.d.ts"
+    },
+    "./dist/components/*.js": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
+    },
+    "./dist/components/*": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
+    },
+    "./styles.css": "./dist/ensemble-ui/ensemble-ui.css",
+    "./loader": {
+      "types": "./loader/index.d.ts",
+      "import": "./loader/index.js",
+      "require": "./loader/index.cjs.js",
+      "default": "./loader/index.js"
+    },
+    "./react": {
+      "types": "./dist-react/components.d.ts",
+      "import": "./dist-react/components.js"
+    },
+    "./angular": {
+      "types": "./dist-angular/index.d.ts",
+      "import": "./dist-angular/fesm2022/angular.mjs",
+      "default": "./dist-angular/fesm2022/angular.mjs"
+    },
+    "./vue": {
+      "types": "./dist-vue/components.d.ts",
+      "import": "./dist-vue/components.js"
+    },
+    "./metadata": {
+      "types": "./dist/metadata/index.d.ts"
+    },
+    "./metadata/manifest.json": {
+      "default": "./dist/metadata/manifest.json"
+    },
+    "./theme": {
+      "types": "./dist/theme/themeRuntime.d.ts",
+      "import": "./dist/theme/themeRuntime.js",
+      "default": "./dist/theme/themeRuntime.js"
+    },
+    "./angular/forms": {
+      "types": "./dist-angular/forms/index.d.ts",
+      "import": "./dist-angular/fesm2022/angular-forms.mjs",
+      "default": "./dist-angular/fesm2022/angular-forms.mjs"
+    }
+  },
+  "exportTargets": {
+    "passed": false,
+    "errors": [
+      "./angular/forms (types): missing ./dist-angular/forms/index.d.ts",
+      "./angular/forms (import): missing ./dist-angular/fesm2022/angular-forms.mjs",
+      "./angular/forms (default): missing ./dist-angular/fesm2022/angular-forms.mjs"
+    ]
+  },
+  "unavailable": [],
+  "comparisons": [
+    {
+      "kind": "angular",
+      "count": 39,
+      "issues": [
+        {
+          "tag": "eui-auto-complete",
+          "field": "props",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-auto-complete",
+          "field": "proxyInputs",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-checkbox",
+          "field": "props",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-checkbox",
+          "field": "proxyInputs",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-chips",
+          "field": "props",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-chips",
+          "field": "proxyInputs",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-color-picker",
+          "field": "props",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-color-picker",
+          "field": "proxyInputs",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-datepicker",
+          "field": "props",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-datepicker",
+          "field": "proxyInputs",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-dropdown",
+          "field": "props",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-dropdown",
+          "field": "proxyInputs",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-radio-group",
+          "field": "props",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-radio-group",
+          "field": "proxyInputs",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-slider",
+          "field": "props",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-slider",
+          "field": "proxyInputs",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-toggle",
+          "field": "props",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-toggle",
+          "field": "proxyInputs",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        }
+      ]
+    },
+    {
+      "kind": "vue",
+      "count": 39,
+      "issues": [
+        {
+          "tag": "eui-auto-complete",
+          "field": "props",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-checkbox",
+          "field": "props",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-chips",
+          "field": "props",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-color-picker",
+          "field": "props",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-datepicker",
+          "field": "props",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-dropdown",
+          "field": "props",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-radio-group",
+          "field": "props",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-slider",
+          "field": "props",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-toggle",
+          "field": "props",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        }
+      ]
+    },
+    {
+      "kind": "react",
+      "count": 39,
+      "issues": []
+    }
+  ],
+  "declarations": {
+    "src/components.d.ts": {
+      "count": 39,
+      "issues": [
+        {
+          "tag": "eui-auto-complete",
+          "name": "EuiAutoComplete",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-checkbox",
+          "name": "EuiCheckbox",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-chips",
+          "name": "EuiChips",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-color-picker",
+          "name": "EuiColorPicker",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-datepicker",
+          "name": "EuiDatepicker",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-dropdown",
+          "name": "EuiDropdown",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-radio-group",
+          "name": "EuiRadioGroup",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-slider",
+          "name": "EuiSlider",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-toggle",
+          "name": "EuiToggle",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        }
+      ]
+    },
+    "dist/types/components.d.ts": {
+      "count": 39,
+      "issues": [
+        {
+          "tag": "eui-auto-complete",
+          "name": "EuiAutoComplete",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-checkbox",
+          "name": "EuiCheckbox",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-chips",
+          "name": "EuiChips",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-color-picker",
+          "name": "EuiColorPicker",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-datepicker",
+          "name": "EuiDatepicker",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-dropdown",
+          "name": "EuiDropdown",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-radio-group",
+          "name": "EuiRadioGroup",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-slider",
+          "name": "EuiSlider",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        },
+        {
+          "tag": "eui-toggle",
+          "name": "EuiToggle",
+          "missing": [
+            "form",
+            "name",
+            "required"
+          ],
+          "extra": []
+        }
+      ]
+    }
+  },
+  "forms": {
+    "angularTags": [
+      "eui-auto-complete",
+      "eui-checkbox",
+      "eui-chips",
+      "eui-color-picker",
+      "eui-datepicker",
+      "eui-dropdown",
+      "eui-input",
+      "eui-radio-group",
+      "eui-slider",
+      "eui-textarea",
+      "eui-toggle"
+    ],
+    "reactEntry": null,
+    "vueEntry": null
+  },
+  "consumers": {
+    "ensemble-angular-web": {
+      "available": true,
+      "sourceFiles": 46,
+      "declaredDependencies": {
+        "@angular/common": "^20.3.0",
+        "@angular/compiler": "^20.3.0",
+        "@angular/core": "^20.3.0",
+        "@angular/forms": "^20.3.0",
+        "@angular/platform-browser": "^20.3.0",
+        "@angular/router": "^20.3.0",
+        "ensemble-ui": "file:../ensemble-ui",
+        "rxjs": "~7.8.0",
+        "tslib": "^2.3.0",
+        "zone.js": "~0.15.0"
+      },
+      "locked": {
+        "@angular/core": "20.3.7",
+        "@angular/forms": "20.3.7",
+        "react": null,
+        "react-dom": null,
+        "vue": null,
+        "rxjs": "7.8.2",
+        "typescript": "5.9.3",
+        "@stencil/core": null,
+        "@stencil/angular-output-target": null,
+        "@stencil/react-output-target": null,
+        "@stencil/vue-output-target": null
+      },
+      "packageReferences": [
+        "ensemble-ui/loader",
+        "ensemble-ui/theme"
+      ],
+      "installedPackage": false,
+      "buildCommand": "ng build"
+    },
+    "ensemble-angular": {
+      "available": true,
+      "sourceFiles": 48,
+      "declaredDependencies": {
+        "@angular/common": "^20.3.0",
+        "@angular/compiler": "^20.3.0",
+        "@angular/core": "^20.3.0",
+        "@angular/forms": "^20.3.0",
+        "@angular/platform-browser": "^20.3.0",
+        "@angular/router": "^20.3.0",
+        "ensemble-ui": "file:../ensemble-ui",
+        "rxjs": "~7.8.0",
+        "tslib": "^2.3.0",
+        "zone.js": "~0.15.0"
+      },
+      "locked": {
+        "@angular/core": "20.3.7",
+        "@angular/forms": "20.3.7",
+        "react": null,
+        "react-dom": null,
+        "vue": null,
+        "rxjs": "7.8.2",
+        "typescript": "5.9.3",
+        "@stencil/core": null,
+        "@stencil/angular-output-target": null,
+        "@stencil/react-output-target": null,
+        "@stencil/vue-output-target": null
+      },
+      "packageReferences": [
+        "ensemble-ui/angular",
+        "ensemble-ui/angular/forms",
+        "ensemble-ui/loader",
+        "ensemble-ui/theme"
+      ],
+      "installedPackage": false,
+      "buildCommand": "ng build"
+    },
+    "ensemble-react": {
+      "available": true,
+      "sourceFiles": 41,
+      "declaredDependencies": {
+        "ensemble-ui": "file:../ensemble-ui",
+        "react": "^19.2.8",
+        "react-dom": "^19.2.8",
+        "react-router": "^7.18.2"
+      },
+      "locked": {
+        "@angular/core": null,
+        "@angular/forms": null,
+        "react": "19.2.8",
+        "react-dom": "19.2.8",
+        "vue": null,
+        "rxjs": null,
+        "typescript": "6.0.3",
+        "@stencil/core": null,
+        "@stencil/angular-output-target": null,
+        "@stencil/react-output-target": null,
+        "@stencil/vue-output-target": null
+      },
+      "packageReferences": [
+        "ensemble-ui/react",
+        "ensemble-ui/styles.css",
+        "ensemble-ui/theme"
+      ],
+      "installedPackage": false,
+      "buildCommand": "tsc -b && vite build"
+    },
+    "ensemble-vue": {
+      "available": true,
+      "sourceFiles": 43,
+      "declaredDependencies": {
+        "ensemble-ui": "file:../ensemble-ui",
+        "vue": "^3.5.40",
+        "vue-router": "^5.2.0"
+      },
+      "locked": {
+        "@angular/core": null,
+        "@angular/forms": null,
+        "react": null,
+        "react-dom": null,
+        "vue": "3.5.41",
+        "rxjs": null,
+        "typescript": "6.0.3",
+        "@stencil/core": null,
+        "@stencil/angular-output-target": null,
+        "@stencil/react-output-target": null,
+        "@stencil/vue-output-target": null
+      },
+      "packageReferences": [
+        "ensemble-ui/styles.css",
+        "ensemble-ui/theme",
+        "ensemble-ui/vue"
+      ],
+      "installedPackage": false,
+      "buildCommand": "vue-tsc -b && vite build"
+    }
+  },
+  "artifactProvenance": "Reconstructed approved v0.0.79 source with version metadata 0.0.80; generated artifacts from original archive, not rebuilt. Consumer manifests and lockfiles from reconstructed project.",
+  "approvedPackageEvidence": {
+    "sourceVersion": "0.0.79",
+    "artifactLabel": "v0.0.79 fresh local build",
+    "freshnessVerified": false,
+    "exportVerification": {
+      "passed": true,
+      "targets": 102
+    },
+    "npmPack": {
+      "fileCount": 676,
+      "tarballBytes": 3055359,
+      "unpackedBytes": 14046712
+    },
+    "outputGroups": {
+      "dist-angular": {
+        "files": 7,
+        "raw": 365085,
+        "gzip": 39395,
+        "brotli": 36922
+      },
+      "dist-react": {
+        "files": 80,
+        "raw": 55788,
+        "gzip": 27704,
+        "brotli": 25015
+      },
+      "dist-vue": {
+        "files": 2,
+        "raw": 18082,
+        "gzip": 2482,
+        "brotli": 2389
+      }
+    },
+    "reactComponentPairs": 39,
+    "nativeComponentPairs": 39,
+    "angularFormsTargetsPresent": true,
+    "machineDependentDeclarationPaths": [
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/theme/overlayTheme.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/theme/themeScheme.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/theme/themeStyle.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/theme/tokenNames.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/accessibility.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/classNames.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/date/calendar.utils.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/date/calendarGeometry.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/date/eventsOfTheDay.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/date/holiday.converters.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/date/holiday.data.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/date/holiday.service.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/date/mergeEvents.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/deep.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/enums.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/events.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/floatingOverlay.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/interaction.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/keyboard.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/lifecycle.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/nativeAttributes.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/nativeForms.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/navigationAccessibility.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/numberToText.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/overlayPosition.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/parseStyle.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/presentation.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/radioFocus.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/selectionData.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/selectionNavigation.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/textEditing.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/types.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/validation.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/core/utils/helpers/values.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/icons/generated/essential.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/icons/generated/manifest.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/icons/generated/micro.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/icons/generated/mini.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/icons/generated/outline.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/icons/generated/solid.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/packages/icons/lookup.d.ts",
+      "dist/types/TReop/U_and_I - Copy/ensemble-ui/.stencil/stencil.config.d.ts"
+    ]
+  },
+  "wrapperCounts": {
+    "angular": 39,
+    "vue": 39,
+    "react": 39
+  }
+}
