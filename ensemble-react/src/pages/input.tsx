@@ -1,13 +1,34 @@
-import { EuiInput } from 'ensemble-ui/react'
+import { useState } from 'react'
+import { EuiInput, EuiButton } from 'ensemble-ui/react'
+import { useEuiField } from 'ensemble-ui/react/forms'
 
 const successValidation = {
   custom: (value: string): boolean | string => value.trim().length > 0 || 'Enter a value.'
 }
 
 export default function InputPage() {
+  const [name, setName] = useState('')
+  const [touched, setTouched] = useState(false)
+  const nameField = useEuiField('eui-input', {
+    value: name,
+    onChange: setName,
+    onTouched: () => setTouched(true),
+  })
 
   return (
     <div className="doc">
+
+      <span className="flex">
+        <h4 className="title">Controlled React Forms field</h4>
+        <EuiInput
+          {...nameField.fieldProps}
+          styleValue="width:25vw;"
+          nativeAttrs={{ placeholder: 'Enter a name', 'aria-label': 'Name' }}
+        />
+        <span>Accepted value: {name || '(empty)'} · {touched ? 'Touched' : 'Untouched'}</span>
+        <EuiButton onClick={() => void nameField.focus()}>Focus</EuiButton>
+        <EuiButton onClick={() => { setName(''); setTouched(false) }}>Reset</EuiButton>
+      </span>
 
       <span className="flex">
         <h4 className="title">Simple Input</h4>

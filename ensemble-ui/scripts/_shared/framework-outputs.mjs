@@ -5,7 +5,7 @@ import { resolve, relative, isAbsolute, sep } from 'node:path';
 // framework dev build legitimately leaves other framework distributions absent.
 const stages = {
   core: ['.', './loader', './styles.css', './metadata/manifest.json', './theme'],
-  react: ['./react'],
+  react: ['./react', './react/forms'],
   vue: ['./vue'],
   angular: ['./angular', './angular/forms'],
 };

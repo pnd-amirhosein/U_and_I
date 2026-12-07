@@ -8,6 +8,10 @@ const ROOT = process.cwd();
 const REQUIRED_FILES = [
   'dist-react/components.js',
   'dist-react/components.d.ts',
+  'dist-react/forms/react/index.js',
+  'dist-react/forms/react/index.d.ts',
+  'dist-react/forms/shared/field.js',
+  'dist-react/forms/shared/field.d.ts',
   'dist/types/components.d.ts'
 ];
 
@@ -32,6 +36,9 @@ await runMain('React build verification', async () => {
       reactExport?.types === './dist-react/components.d.ts',
     'package.json ./react export is not pointing to dist-react/components.{js,d.ts}'
   );
+
+  assert(pkg.exports?.['./react/forms']?.import === './dist-react/forms/react/index.js' &&
+    pkg.exports?.['./react/forms']?.types === './dist-react/forms/react/index.d.ts', 'Invalid React Forms export');
 
   const stencilTypesExport = pkg.exports?.['./dist/components'];
   assert(

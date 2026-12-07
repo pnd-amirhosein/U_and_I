@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.84
+
+### EUI-9.05 · React wrappers and forms
+
+- Add optional `ensemble-ui/react/forms` controlled `useEuiField` hook for eleven domain-value controls, with canonical request filtering, portal-aware touched tracking, imperative focus and ref-owned listener disposal. Keep generated wrappers and core intact.
+- Compile handwritten Forms sources separately from generated wrappers; verify the new export and add an isolated StrictMode React/Vite consumer diagnostic, source regression tests and usage documentation. See `docs/REACT-FORMS.md`.
+
 ## 0.0.83
 
 ### EUI-9.04 · Angular consumer compatibility

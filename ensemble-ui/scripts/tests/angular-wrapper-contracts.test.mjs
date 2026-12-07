@@ -10,6 +10,7 @@ const pkg = { exports: {
   './loader':'./loader/index.js', './styles.css':'./dist/style.css',
   './metadata/manifest.json':'./dist/manifest.json', './theme':'./dist/theme.js',
   './react':{types:'./dist-react/components.d.ts',import:'./dist-react/components.js'},
+  './react/forms':{types:'./dist-react/forms/react/index.d.ts',import:'./dist-react/forms/react/index.js'},
   './vue':{types:'./dist-vue/components.d.ts',import:'./dist-vue/components.js'},
   './angular':{types:'./dist-angular/index.d.ts',import:'./dist-angular/angular.mjs',default:'./dist-angular/angular.mjs'},
   './angular/forms':{types:'./dist-angular/forms/index.d.ts',import:'./dist-angular/forms.mjs',default:'./dist-angular/forms.mjs'},

@@ -16,6 +16,7 @@ const REACT_ROOT = resolve(UI_ROOT, '..', 'ensemble-react');
 const REACT_NODE_MODULES = join(REACT_ROOT, 'node_modules');
 const INSTALLED_UI = join(REACT_NODE_MODULES, 'ensemble-ui');
 const REACT_ENTRY = join(UI_ROOT, 'dist-react', 'components.js');
+const REACT_FORMS_ENTRY = join(UI_ROOT, 'dist-react', 'forms', 'react', 'index.js');
 
 function assertEnvironment() {
   if (!existsSync(REACT_NODE_MODULES)) {
@@ -24,9 +25,9 @@ function assertEnvironment() {
     );
   }
 
-  if (!existsSync(REACT_ENTRY)) {
+  if (!existsSync(REACT_ENTRY) || !existsSync(REACT_FORMS_ENTRY)) {
     throw new Error(
-      'dist-react/components.js does not exist. Build the React wrapper before linking.'
+      'React wrapper or Forms output does not exist. Run npm run build:react before linking.'
     );
   }
 }
@@ -54,6 +55,10 @@ function verifyLink() {
     throw new Error(`Unexpected ensemble-ui/react export: ${String(reactExport)}`);
   }
 
+  if (pkg.exports?.['./react/forms']?.import !== './dist-react/forms/react/index.js' ||
+      !existsSync(join(INSTALLED_UI, 'dist-react/forms/react/index.js'))) {
+    throw new Error('React Forms export is not visible through the live link.');
+  }
   if (!existsSync(join(INSTALLED_UI, 'dist-react', 'components.js'))) {
     throw new Error(
       'The live package is linked, but dist-react/components.js is not visible through it.'

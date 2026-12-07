@@ -21,7 +21,7 @@ await runMain('Package verification', async () => {
   log.success(`${files.length} unique export targets exist.`);
 
   log.step('Checking actual package resolution');
-  for (const entry of ['','/loader','/react','/angular','/angular/forms','/vue','/styles.css','/metadata/manifest.json',
+  for (const entry of ['','/loader','/react','/react/forms','/angular','/angular/forms','/vue','/styles.css','/metadata/manifest.json',
     '/theme','/components/eui-button.js','/components/eui-button','/dist/components/eui-button.js','/dist/components/eui-button']) {
     const resolved = import.meta.resolve(`${pkg.name}${entry}`);
     assert.ok(resolved.startsWith('file:'), `Cannot resolve ${entry}`);
