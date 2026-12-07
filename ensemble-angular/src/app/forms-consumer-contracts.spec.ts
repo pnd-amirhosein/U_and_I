@@ -26,6 +26,8 @@ async function until(predicate: () => boolean, label: string) {
     await new Promise(resolve => setTimeout(resolve, 16));
   }
 }
+// Shadow components render their editors outside the host's light DOM.
+const renderRoot = (element: HTMLElement) => element.shadowRoot ?? element;
 const settle = () => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
 const request = (host: HTMLElement, value: unknown) => host.dispatchEvent(new CustomEvent('valueChange', {
   detail: value, bubbles: true, composed: true,
@@ -58,7 +60,17 @@ describe('EUI Angular Forms consumer matrix', () => {
     root = fixture.nativeElement as HTMLElement;
     model = fixture.componentInstance;
     fixture.detectChanges();
-    await until(() => fields.every(field => !!host(field.key)?.querySelector(field.rendered)), 'all eleven rendered hosts');
+    const mountState = () => fields.map(field => {
+      const element = host(field.key);
+      return { tag: field.tag, registered: !!customElements.get(field.tag),
+        connected: !!element?.isConnected, shadow: !!element?.shadowRoot,
+        selector: field.rendered, rendered: !!element && !!renderRoot(element).querySelector(field.rendered) };
+    });
+    try {
+      await until(() => mountState().every(field => field.registered && field.connected && field.rendered), 'all eleven rendered hosts');
+    } catch (error) {
+      throw new Error(`${String(error)}; mount state: ${JSON.stringify(mountState())}`);
+    }
     await settle();
   }, 15000);
   afterEach(() => {
@@ -81,11 +93,11 @@ describe('EUI Angular Forms consumer matrix', () => {
       expect(host('country').value).toBe(expected.country);
       expect(host('tags').value).not.toBe(expected.tags);
       expect(host('date').value).not.toBe(expected.date);
-      expect(host('name').querySelector('input')!.value).toBe(expected.name as string);
-      expect(host('about').querySelector('textarea')!.value).toBe(expected.about as string);
-      expect(host('country').querySelector('input')!.value).toBe('France');
-      expect(host('consent').querySelector('[role="checkbox"]')!.getAttribute('aria-checked')).toBe('true');
-      expect(host('view').querySelectorAll('[role="radio"]')[1].getAttribute('aria-checked')).toBe('true');
+      expect(renderRoot(host('name')).querySelector('input')!.value).toBe(expected.name as string);
+      expect(renderRoot(host('about')).querySelector('textarea')!.value).toBe(expected.about as string);
+      expect(renderRoot(host('country')).querySelector('input')!.value).toBe('France');
+      expect(renderRoot(host('consent')).querySelector('[role="checkbox"]')!.getAttribute('aria-checked')).toBe('true');
+      expect(renderRoot(host('view')).querySelectorAll('[role="radio"]')[1].getAttribute('aria-checked')).toBe('true');
     } finally { subscription.unsubscribe(); }
   }, 15000);
 
@@ -100,7 +112,7 @@ describe('EUI Angular Forms consumer matrix', () => {
       const emitted: unknown[] = [];
       const subscription = field.valueChanges.subscribe(value => emitted.push(value));
       try {
-        request(target.querySelector<HTMLElement>(rendered)!, expected[key]);
+        request(renderRoot(target).querySelector<HTMLElement>(rendered)!, expected[key]);
         expect(field.value).withContext(`${key}: nested request ignored`).toEqual(previous);
         expect(emitted.length).toBe(0);
         request(target, expected[key]);
@@ -140,14 +152,14 @@ describe('EUI Angular Forms consumer matrix', () => {
   }, 15000);
 
   it('commits real textarea, checkbox, slider and toggle interactions to the Angular model', async () => {
-    edit(host('about').querySelector('textarea')!, 'Edited notes');
+    edit(renderRoot(host('about')).querySelector('textarea')!, 'Edited notes');
     await until(() => control('about').value === 'Edited notes', 'textarea input');
-    host('consent').querySelector<HTMLElement>('[role="checkbox"]')!.dispatchEvent(new KeyboardEvent('keydown', {key: ' ', bubbles: true}));
+    renderRoot(host('consent')).querySelector<HTMLElement>('[role="checkbox"]')!.dispatchEvent(new KeyboardEvent('keydown', {key: ' ', bubbles: true}));
     await until(() => control('consent').value === 'true', 'checkbox state');
     expect(control('consent').valid).toBeTrue();
-    host('level').querySelector<HTMLElement>('[role="slider"]')!.dispatchEvent(new KeyboardEvent('keydown', {key: 'End', bubbles: true}));
+    renderRoot(host('level')).querySelector<HTMLElement>('[role="slider"]')!.dispatchEvent(new KeyboardEvent('keydown', {key: 'End', bubbles: true}));
     await until(() => control('level').value === 1, 'slider keyboard request');
-    host('view').querySelectorAll<HTMLElement>('[role="radio"]')[1].click();
+    renderRoot(host('view')).querySelectorAll<HTMLElement>('[role="radio"]')[1].click();
     await until(() => control('view').value === 1, 'toggle click');
     fixture.detectChanges(); await settle();
     for (const key of ['about', 'consent', 'level', 'view'] as const) expect(control(key).dirty).toBeTrue();

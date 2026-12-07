@@ -258,3 +258,7 @@ See [SSR, registration and hydration safety](docs/SSR-AND-HYDRATION.md). `npm ru
 ## Exports and generated typing (EUI-9.08)
 
 See [Package portability](docs/PACKAGE-PORTABILITY.md). The distribution build normalizes generated declaration paths and explicit module boundaries, while preserving public import names and CommonJS. `npm run test:package:consumer` is an optional internal diagnostic of actual independent tarball installation and typed/server consumers.
+
+## Phase 9 cross-framework review (EUI-9.09)
+
+See [Phase 9 integration review](docs/OVERDRIVE-PHASE-9-REPORT.md) for verified compatibility boundaries, Forms parity, and the optional `npm run test:frameworks` acceptance runner. Run after a complete build and explicit showcase synchronization. Customers do not need any internal diagnostic fixture. Full framework hydration and broader compatibility remain unverified.

@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.87",
+  "freshnessVerified": false,
+  "provenance": "Maintainer-supplied three JSON reports in conversation; condensed evidence, not original bytes or independent rerun.",
+  "node": "v22.23.2",
+  "browser": "Chrome/157.0.8103.79",
+  "ssr": {
+    "passed": true,
+    "passedCases": [
+      "root-import",
+      "root-require",
+      "loader-import",
+      "loader-require",
+      "individual-components",
+      "theme",
+      "angular-import",
+      "angular-forms-import",
+      "react-import",
+      "react-server-render",
+      "vue-import",
+      "vue-server-render"
+    ],
+    "moduleTypelessWarnings": 0,
+    "expectedStencilNoDocumentMessages": 2,
+    "individualComponents": 39,
+    "registrationCalls": 78,
+    "angularCompilerPreloaded": true,
+    "reactPrimitiveValueSerialized": [
+      false,
+      false
+    ],
+    "vuePrimitiveValueSerialized": [
+      true,
+      true
+    ]
+  },
+  "upgrade": {
+    "passed": true,
+    "modes": [
+      {
+        "mode": "lazy",
+        "registered": 39,
+        "checks": [
+          "server markup before definition",
+          "upgrade existing hosts and rendered values",
+          "interaction after upgrade and silent external write",
+          "client-only complex properties after definition"
+        ],
+        "browserErrors": []
+      },
+      {
+        "mode": "individual",
+        "registered": 39,
+        "checks": [
+          "server markup before definition",
+          "upgrade existing hosts and rendered values",
+          "interaction after upgrade and silent external write",
+          "client-only complex properties after definition"
+        ],
+        "browserErrors": []
+      }
+    ]
+  },
+  "packedConsumer": {
+    "passed": true,
+    "offline": false,
+    "files": 697,
+    "verifiedFiles": 697,
+    "tarballBytes": 3083366,
+    "exportTargets": 106,
+    "typingChecks": [
+      "native NodeNext declarations",
+      "native bundler declarations",
+      "framework bundler consumer declarations"
+    ],
+    "dependencies": {
+      "@angular/core": "20.3.30",
+      "@angular/common": "20.3.30",
+      "@angular/compiler": "20.3.30",
+      "@angular/forms": "20.3.30",
+      "@angular/platform-browser": "20.3.30",
+      "rxjs": "7.8.2",
+      "react": "19.2.8",
+      "react-dom": "19.2.8",
+      "vue": "3.5.42",
+      "@types/react": "19.2.18",
+      "@types/react-dom": "19.2.5"
+    },
+    "serverPassedCases": [
+      "root-import",
+      "root-require",
+      "loader-import",
+      "loader-require",
+      "individual-components",
+      "theme",
+      "angular-import",
+      "angular-forms-import",
+      "react-import",
+      "react-server-render",
+      "vue-import",
+      "vue-server-render"
+    ],
+    "moduleTypelessWarnings": 0
+  },
+  "notEstablished": [
+    "Freshness independently verified",
+    "Full framework hydration",
+    "Post-v0.0.87 Angular/React/Vue browser regressions",
+    "Full current performance budget compliance",
+    "Cross-browser or supported-version matrix"
+  ]
+}

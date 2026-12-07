@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.88
+
+### EUI-9.09 · Cross-framework review
+
+- Record maintainer-supplied v0.0.87 SSR, native upgrade and independent tarball evidence. Compare all eleven canonical Forms values across Angular and the shared React/Vue infrastructure; document normalization and ownership differences.
+- Add optional `test:frameworks` sequential acceptance composition of existing diagnostics, report completeness checks and unchanged Phase 8 performance budgets. Eleven regression groups; no component runtime, CSS, dependency or export changes. Phase 9 acceptance remains pending the complete v0.0.88 local run. See `docs/OVERDRIVE-PHASE-9-REPORT.md`.
+
 ## 0.0.87
 
 ### EUI-9.08 · Exports and generated typing

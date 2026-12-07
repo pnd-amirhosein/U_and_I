@@ -124,3 +124,7 @@ Run `npm run verify:css` to check the authored core SCSS against `scripts/css-ba
 ## Performance audit (Phase 8)
 
 Use `npm run --silent audit:performance -- --label "fresh local build"` after `npm run build` and `npm run pack:check` to produce JSON for the exact package inventory. `npm run --silent benchmark:computation -- --runs 20 --warmups 5` measures source helpers; `npm run --silent benchmark:browser -- --runs 10 --warmups 2 --label "fresh local build"` exercises compiled components through Puppeteer. Redirect each output to a JSON file. These are informational commands, not timing gates. See `docs/PERFORMANCE-AUDIT.md` for measurement definitions and limitations.
+
+## Phase 9 integration acceptance
+
+After `npm run build`, `npm run sync:angular`, `npm run sync:react` and `npm run sync:vue`, run `npm run --silent test:frameworks > framework-review-088.json`. This sequentially runs twelve existing diagnostics, validates named checks and current report versions, applies unchanged performance budgets, and compares packed and audited file counts. It does not rebuild or synchronize. The disposable packed consumer installs offline by default; `-- --online` explicitly enables registry access for that stage. Progress goes to stderr, combined JSON to stdout. Failed pack/audit preflight stops downstream checks; other failures are recorded and the runner continues. Existing individual commands remain available. Not a mandatory build gate. See the Phase 9 report for scope and limitations.
