@@ -17,10 +17,10 @@
 
 ## Slots
 
-| Slot       | Description |
-| ---------- | ----------- |
-| `"body"`   |             |
-| `"footer"` |             |
+| Slot       | Description                                                     |
+| ---------- | --------------------------------------------------------------- |
+| `"body"`   | Main message or application-owned content below the heading.    |
+| `"footer"` | Application-owned actions or supporting content below the body. |
 
 
 ## Dependencies

@@ -35,9 +35,9 @@
 
 ## Slots
 
-| Slot | Description      |
-| ---- | ---------------- |
-|      | The default slot |
+| Slot | Description                                                                                    |
+| ---- | ---------------------------------------------------------------------------------------------- |
+|      | Radio options using eui-radio children with distinct values; the nearest group owns selection. |
 
 
 ----------------------------------------------

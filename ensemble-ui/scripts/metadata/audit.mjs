@@ -5,6 +5,7 @@ import { inspectComponents } from '../_shared/api-contracts.mjs';
 import { readCatalog, compareDiscovery } from './catalog.mjs';
 import { propertyDocumentation, comparePropertyDocumentation } from './property-docs.mjs';
 
+import { slotDocumentation, compareSlotDocumentation } from './slot-docs.mjs';
 import { eventDocumentation, methodDocumentation, compareMemberDocumentation } from './member-docs.mjs';
 
 const ts = createRequire(import.meta.url)('typescript');
@@ -43,7 +44,7 @@ export function inspectDocumentationSource(file, text) {
           defaultExpression: node.initializer?.getText(ast) ?? null, optional: Boolean(node.questionToken) } : { documentation: kind === 'Event' ? eventDocumentation(node, ast) : methodDocumentation(node, ast) }),
       })).sort((a, b) => a.name.localeCompare(b.name));
     }
-    return { tag, sourceFile: file, documented: docs(cls), members, slots: api.slots, customEvents: api.customEvents };
+    return { tag, sourceFile: file, documented: docs(cls), members, slots: api.slots, slotDocumentation: slotDocumentation(cls, ast), customEvents: api.customEvents };
   });
 }
 
@@ -185,7 +186,9 @@ export function auditDocumentation(root) {
     existsSync(manifestPath) ? JSON.parse(read(manifestPath)).components : {}) };
   const memberReference = { available: existsSync(manifestPath), ...compareMemberDocumentation(components,
     existsSync(manifestPath) ? JSON.parse(read(manifestPath)).components : {}) };
-  return {schema:1,propertyReference,memberReference,sourceVersion:JSON.parse(read(join(root,'package.json'))).version,freshnessVerified:false,
+  const slotReference = { available: existsSync(manifestPath), ...compareSlotDocumentation(components,
+    existsSync(manifestPath) ? JSON.parse(read(manifestPath)).components : {}) };
+  return {schema:1,propertyReference,memberReference,slotReference,sourceVersion:JSON.parse(read(join(root,'package.json'))).version,freshnessVerified:false,
     method:'Read-only source AST and literal showcase occurrence inventory; existing generated artifacts only. Not a template compiler, type checker, runtime or documentation quality certification.',
     source, ...(discovery ? { discovery } : {}), generator:{pattern, included:components.filter(c=>generatorMatches(c.sourceFile,pattern)).map(c=>c.tag), omitted:components.filter(c=>!generatorMatches(c.sourceFile,pattern)).map(c=>c.tag)},
     artifacts:{manifest:artifact(root,'dist/metadata/manifest.json',components,'manifest'),stencil:artifact(root,'dist/components.json',components,'stencil')},readmes,showcases:apps.map(app=>showcase(root,app,tags)),components};

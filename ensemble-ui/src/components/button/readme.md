@@ -27,9 +27,9 @@ examples:
 
 ## Slots
 
-| Slot | Description      |
-| ---- | ---------------- |
-|      | The default slot |
+| Slot | Description                                                                                          |
+| ---- | ---------------------------------------------------------------------------------------------------- |
+|      | Button label and decorative icon content inside the native button; do not nest interactive controls. |
 
 
 ## Dependencies

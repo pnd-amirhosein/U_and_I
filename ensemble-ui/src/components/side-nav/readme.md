@@ -18,11 +18,11 @@
 
 ## Slots
 
-| Slot       | Description |
-| ---------- | ----------- |
-| `"bottom"` |             |
-| `"middle"` |             |
-| `"top"`    |             |
+| Slot       | Description                                                                             |
+| ---------- | --------------------------------------------------------------------------------------- |
+| `"bottom"` | Bottom navigation region; use the documented item and text classes for the rail layout. |
+| `"middle"` | Middle navigation region; use the documented item and text classes for the rail layout. |
+| `"top"`    | Top navigation region; use the documented item and text classes for the rail layout.    |
 
 
 ----------------------------------------------

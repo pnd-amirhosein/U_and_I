@@ -2,6 +2,9 @@ import { Component, Prop, h, Host, Element, Event, EventEmitter } from '@stencil
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
+/**
+ * @slot - Empty-state message between the component-owned icon and action buttons.
+ */
 @Component({
     tag: 'eui-empty-state',
     styleUrl: "./empty-state.scss",

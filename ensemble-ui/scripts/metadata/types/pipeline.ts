@@ -1,6 +1,7 @@
 import type {
   ManifestEvent,
   ManifestMethod,
+  ManifestSlot,
   ManifestPropConfig,
   ManifestPropDocumentation,
   ManifestPropType,
@@ -23,6 +24,7 @@ export interface RawComponent {
   sourceFile: string;
   events: ManifestEvent[];
   methods: ManifestMethod[];
+  slots: ManifestSlot[];
   props: RawProp[];
 }
 
@@ -42,6 +44,7 @@ export interface NormalizedComponent {
   sourceFile: string;
   events: ManifestEvent[];
   methods: ManifestMethod[];
+  slots: ManifestSlot[];
   props: NormalizedProp[];
   tokens?: ManifestToken[];
 }

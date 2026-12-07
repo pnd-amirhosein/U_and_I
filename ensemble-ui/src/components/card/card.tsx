@@ -4,6 +4,9 @@ import { Component, Prop, h, Host, Element } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
+/**
+ * @slot - Card body following the component-owned image; use a .content wrapper for the provided layout and typography.
+ */
 @Component({
     tag: 'eui-card',
     styleUrl: "./card.scss",

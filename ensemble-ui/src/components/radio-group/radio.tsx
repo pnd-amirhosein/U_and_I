@@ -6,6 +6,9 @@ import { Component, Prop, h, Host, Element, Event, EventEmitter } from '@stencil
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
+/**
+ * @slot - Visible radio label inside the native label; avoid nested interactive controls.
+ */
 @Component({
   tag: 'eui-radio',
   styleUrl: "./radio.scss",

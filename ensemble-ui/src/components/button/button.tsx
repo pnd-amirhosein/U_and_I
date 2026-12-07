@@ -5,6 +5,9 @@ import { Component, Prop, h, Host, Element, Listen } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
+/**
+ * @slot - Button label and decorative icon content inside the native button; do not nest interactive controls.
+ */
 @Component({
   tag: 'eui-button',
   styleUrl: "./button.scss",

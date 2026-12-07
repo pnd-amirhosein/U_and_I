@@ -3,6 +3,9 @@ import { Component, Prop, h, Host, Element } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
+/**
+ * @slot - Badge text, count or decorative icon; match content to the selected type.
+ */
 @Component({
     tag: 'eui-badge',
     styleUrl: './badge.scss',

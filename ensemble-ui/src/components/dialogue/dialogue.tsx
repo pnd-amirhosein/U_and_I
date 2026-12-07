@@ -4,6 +4,10 @@ import { accessibleId, withoutId } from 'packages/core/utils/helpers/accessibili
 import { navigationName } from 'packages/core/utils/helpers/navigationAccessibility';
 import { parseStyleString } from '../../../packages/core/utils/helpers/parseStyle'
 
+/**
+ * @slot body - Main message or application-owned content below the heading.
+ * @slot footer - Application-owned actions or supporting content below the body.
+ */
 @Component({
     tag: 'eui-dialogue',
     styleUrl: "./dialogue.scss",

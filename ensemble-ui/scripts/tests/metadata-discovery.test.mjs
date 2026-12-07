@@ -6,6 +6,7 @@ import { join, resolve, dirname } from 'node:path';
 import { createRequire } from 'node:module';
 import { root, evaluateSource } from './helpers/component-source.mjs';
 import { validateCatalog, readCatalog, compareDiscovery } from '../metadata/catalog.mjs';
+import { compareSlotDocumentation } from '../metadata/slot-docs.mjs';
 import { sourceComponents, auditDocumentation } from '../metadata/audit.mjs';
 import { verifyMetadata } from '../metadata/verify.mjs';
 import * as tokens from '../audit-tokens.mjs';
@@ -109,6 +110,7 @@ test('actual complete generation is deterministic and preserves property shape a
   assert.deepEqual(m.components['eui-button'].props.find(p=>p.name==='size').type,{normalized:'union',raw:"'sm' | 'md' | 'lg'"});
   assert.ok(Object.values(m.components).every(c=>Array.isArray(c.tokens)&&c.props.every(p=>!Object.hasOwn(p,'decoratorArgs'))));
   assert.equal(compareDiscovery(catalog,m.components).passed,true);
+  assert.equal(compareSlotDocumentation(sourceComponents(root),m.components).passed,true);
 }));
 test('package metadata verifier and advisory audit detect stale or missing discovery and property drift',async()=>temporary(async dir=>{
   // Copy only the small source fixture required by the verifier, not the repository.
@@ -121,13 +123,15 @@ test('package metadata verifier and advisory audit detect stale or missing disco
   put(dir,'package.json','{"version":"0.0.90"}');
   put(dir,'scripts/metadata/types/manifest.ts','export interface Example {}');
   put(dir,'dist/metadata/index.d.ts','export interface Example {}');
-  const manifest={schemaVersion:1,components:{'eui-demo':{sourceFile:'src/components/demo/demo.tsx',discovery:entry,props:[{name:'value',defaultValue:"'seed'",optional:false,documentation:{description:'Initial demo value.',declaredType:'string',defaultKind:'literal',deprecated:false}}],tokens:[],events:[],methods:[]}}};
+  const manifest={schemaVersion:1,components:{'eui-demo':{sourceFile:'src/components/demo/demo.tsx',discovery:entry,props:[{name:'value',defaultValue:"'seed'",optional:false,documentation:{description:'Initial demo value.',declaredType:'string',defaultKind:'literal',deprecated:false}}],tokens:[],events:[],methods:[],slots:[]}}};
   put(dir,'dist/metadata/manifest.json',JSON.stringify(manifest));
   assert.equal(verifyMetadata(dir).components,1);
   assert.equal(auditDocumentation(dir).discovery.manifest.passed,true);
   assert.throws(()=>verifyMetadata(dir,{...manifest,components:{}}),/discovery parity/);
   const changed=structuredClone(manifest);changed.components['eui-demo'].props=[];
   assert.throws(()=>verifyMetadata(dir,changed),/property parity/);
+  const staleSlot=structuredClone(manifest); delete staleSlot.components['eui-demo'].slots;
+  assert.throws(()=>verifyMetadata(dir,staleSlot),/slot parity/);
   put(dir,'dist/metadata/index.d.ts','stale');assert.throws(()=>verifyMetadata(dir),/Stale metadata type contract/);
   delete changed.components['eui-demo'].discovery;put(dir,'dist/metadata/manifest.json',JSON.stringify(changed));
   assert.equal(auditDocumentation(dir).discovery.manifest.passed,false);

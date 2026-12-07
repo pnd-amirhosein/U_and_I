@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.93
+
+### EUI-10.05 · Slots and composition
+
+- Document all 14 literal slots across 11 components with class-level JSDoc, expose additive schema-1 slot metadata, enforce source/manifest parity and document child composition in `docs/SLOT-COMPOSITION-REFERENCE.md`. No component runtime, CSS, dependency or export changes.
+
 ## 0.0.92
 
 ### EUI-10.04 · Events and methods

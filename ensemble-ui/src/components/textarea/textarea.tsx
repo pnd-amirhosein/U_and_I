@@ -12,6 +12,9 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { classNames } from 'packages/core/utils/helpers/classNames';
 import type { Alert, Validation, ValidationDisplay, ValidationResult } from "packages/core/utils/helpers/types";
 
+/**
+ * @slot icon-end - Trailing adornment in the editor icon area; consumer-supplied actions require their own accessible name, keyboard behavior and disabled-state handling.
+ */
 @Component({
   tag: 'eui-textarea',
   styleUrl: './textarea.scss',

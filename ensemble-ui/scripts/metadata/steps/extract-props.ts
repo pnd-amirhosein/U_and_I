@@ -8,6 +8,7 @@ import type { ManifestPropConfig } from '../types/manifest';
 import type { RawComponent, RawProp } from '../types/pipeline';
 import { writeJson } from '../utils/json';
 import { eventDocumentation, methodDocumentation } from '../member-docs.mjs';
+import { slotDocumentation } from '../slot-docs.mjs';
 import { propertyDocumentation } from '../property-docs.mjs';
 
 function decoratorsOf(node: ts.Node): readonly ts.Decorator[] {
@@ -160,6 +161,7 @@ async function extractFile(file: string, unions: ReadonlyMap<string, string>): P
           tag,
           sourceFile: path.relative(ROOT, absoluteFile).replaceAll('\\', '/'),
           props,
+          slots: slotDocumentation(node, source),
           events: node.members.filter(member => findDecorator(member, 'Event')).map(member => eventDocumentation(member, source)).sort((a, b) => a.name.localeCompare(b.name)),
           methods: node.members.filter(member => findDecorator(member, 'Method')).map(member => methodDocumentation(member, source)).sort((a, b) => a.name.localeCompare(b.name))
         });

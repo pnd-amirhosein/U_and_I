@@ -25,7 +25,8 @@ export async function buildManifest(): Promise<void> {
           props: component.props.map(({ decoratorArgs: _internal, ...prop }) => prop as ManifestProp),
           tokens: component.tokens ?? [],
           events: component.events,
-          methods: component.methods
+          methods: component.methods,
+          slots: component.slots
         }
       ])
     )

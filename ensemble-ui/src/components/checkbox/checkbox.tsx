@@ -9,6 +9,9 @@ import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttribute
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { getThemeScheme } from 'packages/core/theme/themeScheme';
 
+/**
+ * @slot - Visible checkbox label inside the native label; avoid nested interactive controls.
+ */
 @Component({
     tag: 'eui-checkbox',
     styleUrl: './checkbox.scss',

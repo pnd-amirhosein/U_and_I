@@ -17,9 +17,9 @@
 
 ## Slots
 
-| Slot | Description      |
-| ---- | ---------------- |
-|      | The default slot |
+| Slot | Description                                                               |
+| ---- | ------------------------------------------------------------------------- |
+|      | Badge text, count or decorative icon; match content to the selected type. |
 
 
 ## Dependencies

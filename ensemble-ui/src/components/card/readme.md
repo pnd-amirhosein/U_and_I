@@ -18,9 +18,9 @@
 
 ## Slots
 
-| Slot | Description      |
-| ---- | ---------------- |
-|      | The default slot |
+| Slot | Description                                                                                                   |
+| ---- | ------------------------------------------------------------------------------------------------------------- |
+|      | Card body following the component-owned image; use a .content wrapper for the provided layout and typography. |
 
 
 ----------------------------------------------

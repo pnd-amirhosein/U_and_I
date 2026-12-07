@@ -78,6 +78,7 @@ export async function normalizeProps(): Promise<void> {
     sourceFile: component.sourceFile,
     events: component.events,
     methods: component.methods,
+    slots: component.slots,
     props: component.props.map(normalizeProp)
   }));
 

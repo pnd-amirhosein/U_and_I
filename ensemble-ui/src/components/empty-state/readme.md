@@ -26,9 +26,9 @@
 
 ## Slots
 
-| Slot | Description      |
-| ---- | ---------------- |
-|      | The default slot |
+| Slot | Description                                                              |
+| ---- | ------------------------------------------------------------------------ |
+|      | Empty-state message between the component-owned icon and action buttons. |
 
 
 ## Dependencies

@@ -82,7 +82,15 @@ export interface ManifestMethod {
   deprecated: boolean;
 }
 
+/** Literal JSX slot; an empty name denotes the default slot. */
+export interface ManifestSlot {
+  name: string;
+  description: string;
+}
+
 export interface ManifestComponent {
+  /** Present from v0.0.93; optional for older manifests. */
+  slots?: ManifestSlot[];
   /** Present from v0.0.92; optional for older manifests. */
   events?: ManifestEvent[];
   methods?: ManifestMethod[];

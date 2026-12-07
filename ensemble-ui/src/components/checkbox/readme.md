@@ -33,9 +33,9 @@
 
 ## Slots
 
-| Slot | Description      |
-| ---- | ---------------- |
-|      | The default slot |
+| Slot | Description                                                                        |
+| ---- | ---------------------------------------------------------------------------------- |
+|      | Visible checkbox label inside the native label; avoid nested interactive controls. |
 
 
 ## Dependencies

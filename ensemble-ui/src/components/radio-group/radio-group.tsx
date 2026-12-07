@@ -8,6 +8,9 @@ import { AttachInternals, State, Component, Prop, h, Host, Element, Event, Event
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
+/**
+ * @slot - Radio options using eui-radio children with distinct values; the nearest group owns selection.
+ */
 @Component({
   tag: 'eui-radio-group',
   styleUrl: "./radio.scss",

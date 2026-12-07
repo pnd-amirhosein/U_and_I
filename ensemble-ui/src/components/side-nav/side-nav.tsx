@@ -3,6 +3,11 @@ import { Component, Prop, h, Host, Element, Listen } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
+/**
+ * @slot top - Top navigation region; use the documented item and text classes for the rail layout.
+ * @slot middle - Middle navigation region; use the documented item and text classes for the rail layout.
+ * @slot bottom - Bottom navigation region; use the documented item and text classes for the rail layout.
+ */
 @Component({
     tag: 'eui-side-nav',
     styleUrl: "./side-nav.scss",

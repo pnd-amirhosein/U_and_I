@@ -79,9 +79,9 @@ Type: `Promise<ValidationResult>`
 
 ## Slots
 
-| Slot         | Description |
-| ------------ | ----------- |
-| `"icon-end"` |             |
+| Slot         | Description                                                                                                                                             |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"icon-end"` | Trailing adornment in the editor icon area; consumer-supplied actions require their own accessible name, keyboard behavior and disabled-state handling. |
 
 
 ## Dependencies
