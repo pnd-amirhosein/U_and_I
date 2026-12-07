@@ -1,0 +1,25 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { compareArtifact, sourceComponents } from './audit.mjs';
+import { compareDiscovery, readCatalog } from './catalog.mjs';
+
+/** Validate the built inventory against authored contracts, not hardcoded counts. */
+export function verifyMetadata(root, manifest = JSON.parse(readFileSync(join(root, 'dist/metadata/manifest.json'), 'utf8'))) {
+  if (manifest.schemaVersion !== 1) throw Error('Unsupported metadata manifest schema');
+  const source = sourceComponents(root);
+  const catalog = readCatalog(root, source.map(c => c.tag));
+  const discovery = compareDiscovery(catalog, manifest.components);
+  if (!discovery.passed) throw Error(`Metadata discovery parity failed: ${JSON.stringify(discovery)}`);
+  const rows = Object.entries(manifest.components).map(([tag, value]) => ({ ...value, tag }));
+  const comparison = compareArtifact(source, rows, 'manifest');
+  for (const component of source) {
+    const actual = manifest.components[component.tag];
+    if (actual.sourceFile !== component.sourceFile) throw Error(`Metadata source path mismatch: ${component.tag}`);
+    if (!Array.isArray(actual.tokens)) throw Error(`Missing metadata tokens: ${component.tag}`);
+  }
+  for (const row of comparison.components) {
+    if (Object.values(row.members.props).some(names => names.length)) throw Error(`Metadata property parity failed: ${row.tag} ${JSON.stringify(row.members.props)}`);
+  }
+  if (!readFileSync(join(root, 'dist/metadata/index.d.ts')).equals(readFileSync(join(root, 'scripts/metadata/types/manifest.ts')))) throw Error('Stale metadata type contract');
+  return { components: source.length, props: source.reduce((n, c) => n + c.members.Prop.length, 0), discovery };
+}

@@ -1,6 +1,5 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import fg from 'fast-glob';
 import ts from 'typescript';
 
 import { log } from '../../_shared/logger.mjs';
@@ -127,6 +126,9 @@ async function extractFile(file: string, unions: ReadonlyMap<string, string>): P
     ts.ScriptKind.TSX
   );
 
+  if ((source as ts.SourceFile & { parseDiagnostics: readonly ts.Diagnostic[] }).parseDiagnostics.length) {
+    throw new Error(`Cannot parse component source: ${file}`);
+  }
   const importedUnions = new Map<string, string>();
   for (const statement of source.statements) {
     if (!ts.isImportDeclaration(statement) || !ts.isStringLiteral(statement.moduleSpecifier)) continue;
@@ -144,6 +146,7 @@ async function extractFile(file: string, unions: ReadonlyMap<string, string>): P
     if (ts.isClassDeclaration(node)) {
       const tag = componentTag(node, source);
 
+      if (findDecorator(node, 'Component') && !tag) throw new Error(`Expected literal component tag: ${file}`);
       if (tag) {
         const props = node.members
           .filter(ts.isPropertyDeclaration)
@@ -165,14 +168,24 @@ async function extractFile(file: string, unions: ReadonlyMap<string, string>): P
   return components;
 }
 
+// Walk real directories only; do not follow symlinked trees or include unrelated files.
+export async function discoverComponentFiles(directory = 'src/components'): Promise<string[]> {
+  const files: string[] = [];
+  for (const entry of await fs.readdir(path.resolve(ROOT, directory), { withFileTypes: true })) {
+    const file = `${directory}/${entry.name}`;
+    if (entry.isDirectory()) files.push(...await discoverComponentFiles(file));
+    else if (entry.isFile() && entry.name.endsWith('.tsx')) files.push(file);
+  }
+  return files.sort();
+}
+
 export async function extractProps(): Promise<void> {
   log.step('Extracting public component props');
 
-  const files = await fg(PATHS.componentsGlob, {
-    cwd: ROOT,
-    absolute: false,
-    onlyFiles: true
-  });
+  if (PATHS.componentsGlob !== 'src/components/**/*.tsx') {
+    throw new Error(`Unsupported component discovery pattern: ${PATHS.componentsGlob}`);
+  }
+  const files = await discoverComponentFiles();
 
   if (!files.length) {
     throw new Error(`No files found matching "${PATHS.componentsGlob}".`);
@@ -184,6 +197,8 @@ export async function extractProps(): Promise<void> {
   const components: RawComponent[] = [];
   for (const file of files.sort()) components.push(...await extractFile(file, unions));
   components.sort((a, b) => a.tag.localeCompare(b.tag));
+  if (!components.length) throw new Error('No registered components discovered.');
+  if (new Set(components.map(c => c.tag)).size !== components.length) throw new Error('Duplicate component tags in metadata discovery.');
 
   await writeJson(PATHS.rawProps, components);
 

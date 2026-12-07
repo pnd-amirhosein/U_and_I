@@ -133,3 +133,7 @@ After `npm run build`, `npm run sync:angular`, `npm run sync:react` and `npm run
 ## Metadata and documentation audit (Phase 10)
 
 Run `npm run --silent audit:metadata > metadata-audit-089.json` from `ensemble-ui`. It inventories source AST declarations and descriptive JSDoc, the configured discovery glob, existing manifest and Stencil docs JSON, directory README ownership, and literal showcase routes and tag occurrences. Missing generated artifacts are reported as unavailable; source versions do not establish freshness. It neither generates documentation nor compiles templates, and gaps are advisory rather than build failures. Ten tooling regressions protect the scanner. See `docs/METADATA-DOCUMENTATION-AUDIT.md`.
+
+## Component discovery (EUI-10.02)
+
+`npm run metadata` walks `src/components` recursively, extracts literal Stencil registrations and their properties, resolves existing token metadata, validates the authored `scripts/metadata/catalog.json` against the extracted tags, and publishes discovery fields in the existing manifest. No new export or runtime dependency. `npm run verify:metadata` checks the generated catalog, source paths, property names, initializer expressions, optionality and copied metadata declaration; `verify:package` invokes the same check. `audit:metadata` remains advisory and distinguishes catalog descriptions from source JSDoc. Add a catalog entry when adding a registration; do not use role or category as a registration filter.

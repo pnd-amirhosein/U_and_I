@@ -37,7 +37,21 @@ export interface ManifestToken {
   value?: string;
 }
 
+export type ComponentCategory = 'actions' | 'forms' | 'navigation' | 'date-time' | 'data-display' | 'layout' | 'feedback';
+
+export interface ComponentDiscovery {
+  title: string;
+  category: ComponentCategory;
+  description: string;
+  role: 'primary' | 'supporting';
+  keywords: string[];
+  /** Primary entry point for a supporting component. Not an import restriction. */
+  parentTag?: string;
+}
+
 export interface ManifestComponent {
+  /** Present in manifests generated from v0.0.90 onward. Optional for older manifests. */
+  discovery?: ComponentDiscovery;
   sourceFile: string;
   props: ManifestProp[];
   tokens: ManifestToken[];

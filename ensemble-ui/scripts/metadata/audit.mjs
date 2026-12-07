@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { createRequire } from 'node:module';
 import { inspectComponents } from '../_shared/api-contracts.mjs';
+import { readCatalog, compareDiscovery } from './catalog.mjs';
 
 const ts = createRequire(import.meta.url)('typescript');
 const sorted = values => [...new Set(values)].sort();
@@ -137,10 +138,15 @@ function showcase(root, [name, dir, routeFile, kind], tags) {
   return { name, available: true, routes, navigation, routesWithoutNavigation: difference(routes,navigation), navigationWithoutRoutes: difference(navigation,routes), pages, covered, unmentioned: difference(tags,covered) };
 }
 
-export function auditDocumentation(root) {
+export function sourceComponents(root) {
   const files = readdirSync(join(root,'src/components'),{recursive:true}).filter(f => f.endsWith('.tsx')).map(f => `src/components/${portable(f)}`).sort();
   const components = files.flatMap(file => inspectDocumentationSource(file, read(join(root,file)))).sort((a,b)=>a.tag.localeCompare(b.tag));
   indexUnique(components,'tag','source tag');
+  return components;
+}
+
+export function auditDocumentation(root) {
+  const components = sourceComponents(root);
   const config = parse('config.ts',read(join(root,'scripts/metadata/config.ts')));
   let pattern;
   function visit(node) {
@@ -161,8 +167,18 @@ export function auditDocumentation(root) {
     const members=components.flatMap(c=>c.members[kind]);
     source.members[kind]={total:members.length, documented:members.filter(m=>m.documented).length, ...(kind==='Prop'?{withoutTypeAnnotation:members.filter(m=>m.type===null).length,withoutInitializer:members.filter(m=>m.defaultExpression===null).length}:{})};
   }
+  const discovery = existsSync(join(root, 'scripts/metadata/catalog.json')) ? (() => {
+    const catalog = readCatalog(root, tags);
+    const entries = Object.values(catalog);
+    const manifestPath = join(root, 'dist/metadata/manifest.json');
+    const available = existsSync(manifestPath);
+    return { catalogCount: entries.length, primary: entries.filter(c => c.role === 'primary').length,
+      supporting: entries.filter(c => c.role === 'supporting').length,
+      categories: Object.fromEntries([...new Set(entries.map(c => c.category))].sort().map(category => [category, entries.filter(c => c.category === category).length])),
+      manifest: available ? { available, ...compareDiscovery(catalog, JSON.parse(read(manifestPath)).components) } : { available } };
+  })() : undefined;
   return {schema:1,sourceVersion:JSON.parse(read(join(root,'package.json'))).version,freshnessVerified:false,
     method:'Read-only source AST and literal showcase occurrence inventory; existing generated artifacts only. Not a template compiler, type checker, runtime or documentation quality certification.',
-    source, generator:{pattern, included:components.filter(c=>generatorMatches(c.sourceFile,pattern)).map(c=>c.tag), omitted:components.filter(c=>!generatorMatches(c.sourceFile,pattern)).map(c=>c.tag)},
+    source, ...(discovery ? { discovery } : {}), generator:{pattern, included:components.filter(c=>generatorMatches(c.sourceFile,pattern)).map(c=>c.tag), omitted:components.filter(c=>!generatorMatches(c.sourceFile,pattern)).map(c=>c.tag)},
     artifacts:{manifest:artifact(root,'dist/metadata/manifest.json',components,'manifest'),stencil:artifact(root,'dist/components.json',components,'stencil')},readmes,showcases:apps.map(app=>showcase(root,app,tags)),components};
 }

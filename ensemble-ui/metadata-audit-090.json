@@ -1,0 +1,6799 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.90",
+  "freshnessVerified": false,
+  "method": "Read-only source AST and literal showcase occurrence inventory; existing generated artifacts only. Not a template compiler, type checker, runtime or documentation quality certification.",
+  "source": {
+    "components": 39,
+    "documentedComponents": 0,
+    "slots": 14,
+    "customEvents": 3,
+    "members": {
+      "Prop": {
+        "total": 336,
+        "documented": 79,
+        "withoutTypeAnnotation": 0,
+        "withoutInitializer": 169
+      },
+      "Event": {
+        "total": 49,
+        "documented": 13
+      },
+      "Method": {
+        "total": 24,
+        "documented": 24
+      }
+    }
+  },
+  "discovery": {
+    "catalogCount": 39,
+    "primary": 30,
+    "supporting": 9,
+    "categories": {
+      "actions": 1,
+      "data-display": 5,
+      "date-time": 11,
+      "feedback": 4,
+      "forms": 11,
+      "layout": 1,
+      "navigation": 6
+    },
+    "manifest": {
+      "available": true,
+      "missing": [],
+      "extra": [],
+      "differences": [],
+      "passed": true
+    }
+  },
+  "generator": {
+    "pattern": "src/components/**/*.tsx",
+    "included": [
+      "eui-auto-complete",
+      "eui-badge",
+      "eui-breadcrumb",
+      "eui-button",
+      "eui-calendar",
+      "eui-calendar-header",
+      "eui-calendar-navigator",
+      "eui-card",
+      "eui-checkbox",
+      "eui-chips",
+      "eui-color-picker",
+      "eui-datepicker",
+      "eui-day-view",
+      "eui-decade-card",
+      "eui-dialogue",
+      "eui-dropdown",
+      "eui-empty-state",
+      "eui-feed",
+      "eui-icon",
+      "eui-input",
+      "eui-knob",
+      "eui-month-card",
+      "eui-month-view",
+      "eui-paginator",
+      "eui-progressbar",
+      "eui-radio",
+      "eui-radio-group",
+      "eui-side-nav",
+      "eui-slider",
+      "eui-snackbar",
+      "eui-stat",
+      "eui-stepper",
+      "eui-tab",
+      "eui-textarea",
+      "eui-toggle",
+      "eui-tree",
+      "eui-week-view",
+      "eui-year",
+      "eui-year-card"
+    ],
+    "omitted": []
+  },
+  "artifacts": {
+    "manifest": {
+      "path": "dist/metadata/manifest.json",
+      "available": true,
+      "freshnessVerified": false,
+      "count": 39,
+      "missing": [],
+      "extra": [],
+      "components": [
+        {
+          "tag": "eui-auto-complete",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-badge",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-breadcrumb",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-button",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-calendar",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-calendar-header",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-calendar-navigator",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-card",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-checkbox",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-chips",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-color-picker",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-datepicker",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-day-view",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-decade-card",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-dialogue",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-dropdown",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-empty-state",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-feed",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-icon",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-input",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-knob",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-month-card",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-month-view",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-paginator",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-progressbar",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-radio",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-radio-group",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-side-nav",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-slider",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-snackbar",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-stat",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-stepper",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-tab",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-textarea",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-toggle",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-tree",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-week-view",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-year",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        },
+        {
+          "tag": "eui-year-card",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "defaultExpressionDifferences": [],
+              "optionalDifferences": []
+            }
+          }
+        }
+      ]
+    },
+    "stencil": {
+      "path": "dist/components.json",
+      "available": true,
+      "freshnessVerified": false,
+      "count": 39,
+      "missing": [],
+      "extra": [],
+      "components": [
+        {
+          "tag": "eui-auto-complete",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "displayField",
+                "fetchSuggestions",
+                "form",
+                "nativeAttrs",
+                "placeholder",
+                "required",
+                "styleValue"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "itemSelected"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-badge",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "color",
+                "nativeAttrs",
+                "styleValue",
+                "type"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-breadcrumb",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "data",
+                "nativeAttrs",
+                "styleValue"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "itemClick"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-button",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "mode",
+                "nativeAttrs",
+                "size",
+                "styleValue",
+                "variant"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": true,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-calendar",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "calendarEvents",
+                "calendarViewMode",
+                "holidayEventType",
+                "interactive",
+                "nativeAttrs",
+                "selectedDate",
+                "styleValue"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-calendar-header",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "calendarViewMode",
+                "interactive",
+                "nativeAttrs",
+                "selectedDate",
+                "styleValue"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "dateChange",
+                "viewChange"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-calendar-navigator",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "calendarViewMode",
+                "interactive",
+                "nativeAttrs",
+                "selectedDate",
+                "styleValue"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "dateChange"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-card",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "img",
+                "mode",
+                "nativeAttrs",
+                "orientation",
+                "styleValue"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-checkbox",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "form",
+                "mode",
+                "nativeAttrs",
+                "required",
+                "size",
+                "states",
+                "styleValue",
+                "value"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "valueChange"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-chips",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "data",
+                "defaultValue",
+                "displayField",
+                "form",
+                "nativeAttrs",
+                "placeholder",
+                "required",
+                "styleValue",
+                "suggestions",
+                "value"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "itemSelected"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-color-picker",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "defaultValue",
+                "form",
+                "mode",
+                "nativeAttrs",
+                "required",
+                "styleValue",
+                "value"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "changed"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-datepicker",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "date",
+                "defaultSelection",
+                "defaultValue",
+                "displayField",
+                "form",
+                "nativeAttrs",
+                "noClearButton",
+                "placeholder",
+                "required",
+                "styleValue",
+                "suggestions",
+                "value"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "dateChanged"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-day-view",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "calendarEvents",
+                "day",
+                "holidayEventType",
+                "interactive",
+                "month",
+                "nativeAttrs",
+                "selectedDate",
+                "styleValue",
+                "week",
+                "year"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "dayClick"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-decade-card",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "holidayEventType",
+                "interactive",
+                "nativeAttrs",
+                "selectedDate",
+                "showHeader",
+                "startingYear",
+                "styleValue"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "yearClick"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-dialogue",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "headerMessage",
+                "nativeAttrs",
+                "styleValue",
+                "variant"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": [
+              "body",
+              "footer"
+            ]
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-dropdown",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "compact",
+                "data",
+                "defaultValue",
+                "displayField",
+                "form",
+                "nativeAttrs",
+                "noClearButton",
+                "placeholder",
+                "required",
+                "styleValue",
+                "suggestions"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "itemSelected"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-empty-state",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "icon",
+                "nativeAttrs",
+                "primaryAction",
+                "secondaryAction",
+                "styleValue"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "primaryClick",
+                "secondaryClick"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-feed",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "data",
+                "mode",
+                "nativeAttrs",
+                "styleValue"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-icon",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "name",
+                "nativeAttrs",
+                "styleValue",
+                "type"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-input",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "alert",
+                "compact",
+                "max",
+                "min",
+                "mode",
+                "nativeAttrs",
+                "noClearButton",
+                "placeholder",
+                "showClear",
+                "step",
+                "styleValue",
+                "type",
+                "validation"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "change",
+                "clear",
+                "keyDown",
+                "keyPress",
+                "keyUp"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": [
+              "icon-end"
+            ]
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-knob",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "isPercent",
+                "max",
+                "min",
+                "nativeAttrs",
+                "styleValue",
+                "value"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-month-card",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "holidayEventType",
+                "interactive",
+                "month",
+                "nativeAttrs",
+                "selectedDate",
+                "showHeader",
+                "styleValue",
+                "year"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "dayClick"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-month-view",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "calendarEvents",
+                "holidayEventType",
+                "interactive",
+                "month",
+                "nativeAttrs",
+                "selectedDate",
+                "styleValue",
+                "year"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "dayClick"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-paginator",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "defaultCurrentPage",
+                "disabled",
+                "nativeAttrs",
+                "styleValue",
+                "totalPages"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "currentPage"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-progressbar",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "nativeAttrs",
+                "size",
+                "styleValue",
+                "value"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-radio",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "checked",
+                "disabled",
+                "nativeAttrs",
+                "styleValue",
+                "value"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "selected"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-radio-group",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "alignment",
+                "form",
+                "nativeAttrs",
+                "required",
+                "selected",
+                "stacked",
+                "styleValue"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "changed"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-side-nav",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "direction",
+                "mode",
+                "nativeAttrs",
+                "size",
+                "styleValue"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": [
+              "bottom",
+              "middle",
+              "top"
+            ]
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-slider",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "form",
+                "nativeAttrs",
+                "required",
+                "size",
+                "styleValue",
+                "value"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "change"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-snackbar",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "awakeTime",
+                "dismiss",
+                "header",
+                "icon",
+                "message",
+                "nativeAttrs",
+                "open",
+                "styleValue",
+                "variant"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "dismissing"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-stat",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "data",
+                "nativeAttrs",
+                "orientation",
+                "styleValue"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-stepper",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "currentStep",
+                "nativeAttrs",
+                "orientation",
+                "steps",
+                "styleValue"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "stepSelect"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-tab",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "collapse",
+                "data",
+                "disabled",
+                "nativeAttrs",
+                "selectedTab",
+                "styleValue"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "itemSelected"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-textarea",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "alert",
+                "max",
+                "min",
+                "mode",
+                "nativeAttrs",
+                "noClearButton",
+                "placeholder",
+                "showClear",
+                "step",
+                "styleValue",
+                "type",
+                "validation"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "change",
+                "clear",
+                "keyDown",
+                "keyPress",
+                "keyUp"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": [
+              "icon-end"
+            ]
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-toggle",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "data",
+                "disabled",
+                "form",
+                "nativeAttrs",
+                "required",
+                "styleValue",
+                "value"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "valueChanged"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-tree",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "collapse",
+                "data",
+                "nativeAttrs",
+                "styleValue"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-week-view",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "calendarEvents",
+                "holidayEventType",
+                "interactive",
+                "month",
+                "nativeAttrs",
+                "selectedDate",
+                "styleValue",
+                "week",
+                "year"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "dayClick"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-year",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "holidayEventType",
+                "interactive",
+                "nativeAttrs",
+                "styleValue",
+                "year"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        },
+        {
+          "tag": "eui-year-card",
+          "members": {
+            "props": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "holidayEventType",
+                "interactive",
+                "nativeAttrs",
+                "selectedDate",
+                "showHeader",
+                "styleValue"
+              ]
+            },
+            "events": {
+              "missing": [],
+              "extra": [],
+              "undocumented": [
+                "monthClick"
+              ]
+            },
+            "methods": {
+              "missing": [],
+              "extra": [],
+              "undocumented": []
+            }
+          },
+          "slots": {
+            "missing": [],
+            "extra": [],
+            "undocumented": []
+          },
+          "documented": false,
+          "usageExamples": 0
+        }
+      ]
+    }
+  },
+  "readmes": [
+    {
+      "path": "src/components/autocomplete/readme.md",
+      "available": true,
+      "heading": "eui-auto-complete",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-auto-complete"
+      ]
+    },
+    {
+      "path": "src/components/badge/readme.md",
+      "available": true,
+      "heading": "eui-badge",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-badge"
+      ]
+    },
+    {
+      "path": "src/components/breadcrumb/readme.md",
+      "available": true,
+      "heading": "eui-breadcrumb",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-breadcrumb"
+      ]
+    },
+    {
+      "path": "src/components/button/readme.md",
+      "available": true,
+      "heading": "ensemble-button",
+      "headingMatches": false,
+      "manualText": true,
+      "shared": false,
+      "tags": [
+        "eui-button"
+      ]
+    },
+    {
+      "path": "src/components/calendars/eui-calendar-body/readme.md",
+      "available": true,
+      "heading": "eui-year",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": true,
+      "tags": [
+        "eui-calendar-header",
+        "eui-calendar-navigator",
+        "eui-day-view",
+        "eui-decade-card",
+        "eui-month-card",
+        "eui-month-view",
+        "eui-week-view",
+        "eui-year",
+        "eui-year-card"
+      ]
+    },
+    {
+      "path": "src/components/calendars/readme.md",
+      "available": true,
+      "heading": "eui-month-card",
+      "headingMatches": false,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-calendar"
+      ]
+    },
+    {
+      "path": "src/components/card/readme.md",
+      "available": true,
+      "heading": "eui-card",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-card"
+      ]
+    },
+    {
+      "path": "src/components/checkbox/readme.md",
+      "available": true,
+      "heading": "eui-checkbox",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-checkbox"
+      ]
+    },
+    {
+      "path": "src/components/chips/readme.md",
+      "available": true,
+      "heading": "eui-chips",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-chips"
+      ]
+    },
+    {
+      "path": "src/components/color-picker/readme.md",
+      "available": true,
+      "heading": "eui-color-picker",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-color-picker"
+      ]
+    },
+    {
+      "path": "src/components/datepicker/readme.md",
+      "available": true,
+      "heading": "eui-datepicker",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-datepicker"
+      ]
+    },
+    {
+      "path": "src/components/dialogue/readme.md",
+      "available": true,
+      "heading": "eui-dialogue",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-dialogue"
+      ]
+    },
+    {
+      "path": "src/components/dropdown/readme.md",
+      "available": true,
+      "heading": "eui-dropdown",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-dropdown"
+      ]
+    },
+    {
+      "path": "src/components/empty-state/readme.md",
+      "available": true,
+      "heading": "eui-empty-state",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-empty-state"
+      ]
+    },
+    {
+      "path": "src/components/feed/readme.md",
+      "available": true,
+      "heading": "eui-feed",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-feed"
+      ]
+    },
+    {
+      "path": "src/components/icon/readme.md",
+      "available": true,
+      "heading": "eui-icon",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-icon"
+      ]
+    },
+    {
+      "path": "src/components/input/readme.md",
+      "available": true,
+      "heading": "eui-input",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-input"
+      ]
+    },
+    {
+      "path": "src/components/knob/readme.md",
+      "available": true,
+      "heading": "eui-knob",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-knob"
+      ]
+    },
+    {
+      "path": "src/components/paginator/readme.md",
+      "available": true,
+      "heading": "eui-paginator",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-paginator"
+      ]
+    },
+    {
+      "path": "src/components/progress-bar/readme.md",
+      "available": true,
+      "heading": "eui-progressbar",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-progressbar"
+      ]
+    },
+    {
+      "path": "src/components/radio-group/readme.md",
+      "available": true,
+      "heading": "eui-radio-group",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": true,
+      "tags": [
+        "eui-radio",
+        "eui-radio-group"
+      ]
+    },
+    {
+      "path": "src/components/side-nav/readme.md",
+      "available": true,
+      "heading": "eui-side-nav",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-side-nav"
+      ]
+    },
+    {
+      "path": "src/components/slider/readme.md",
+      "available": true,
+      "heading": "eui-slider",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-slider"
+      ]
+    },
+    {
+      "path": "src/components/snackbar/readme.md",
+      "available": true,
+      "heading": "eui-snackbar",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-snackbar"
+      ]
+    },
+    {
+      "path": "src/components/stat/readme.md",
+      "available": true,
+      "heading": "eui-stat",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-stat"
+      ]
+    },
+    {
+      "path": "src/components/stepper/readme.md",
+      "available": true,
+      "heading": "eui-stepper",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-stepper"
+      ]
+    },
+    {
+      "path": "src/components/tab/readme.md",
+      "available": true,
+      "heading": "eui-tab",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-tab"
+      ]
+    },
+    {
+      "path": "src/components/textarea/readme.md",
+      "available": true,
+      "heading": "eui-textarea",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-textarea"
+      ]
+    },
+    {
+      "path": "src/components/toggle/readme.md",
+      "available": true,
+      "heading": "eui-toggle",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-toggle"
+      ]
+    },
+    {
+      "path": "src/components/tree/readme.md",
+      "available": true,
+      "heading": "eui-tree",
+      "headingMatches": true,
+      "manualText": false,
+      "shared": false,
+      "tags": [
+        "eui-tree"
+      ]
+    }
+  ],
+  "showcases": [
+    {
+      "name": "ensemble-angular-web",
+      "available": true,
+      "routes": [
+        "/autocomplete",
+        "/badge",
+        "/bread",
+        "/button",
+        "/calendar",
+        "/card",
+        "/checkbox",
+        "/chips",
+        "/color",
+        "/datepicker",
+        "/dialogue",
+        "/dropdown",
+        "/empty",
+        "/feed",
+        "/font",
+        "/icon",
+        "/input",
+        "/knob",
+        "/paginator",
+        "/progressbar",
+        "/radio",
+        "/sidenav",
+        "/slider",
+        "/snackbar",
+        "/stat",
+        "/stepper",
+        "/tab",
+        "/table",
+        "/textarea",
+        "/toggle",
+        "/tree"
+      ],
+      "navigation": [
+        "/autocomplete",
+        "/badge",
+        "/bread",
+        "/button",
+        "/calendar",
+        "/card",
+        "/checkbox",
+        "/chips",
+        "/color",
+        "/datepicker",
+        "/dialogue",
+        "/dropdown",
+        "/empty",
+        "/feed",
+        "/font",
+        "/icon",
+        "/input",
+        "/knob",
+        "/paginator",
+        "/progressbar",
+        "/radio",
+        "/sidenav",
+        "/slider",
+        "/snackbar",
+        "/stat",
+        "/stepper",
+        "/tab",
+        "/table",
+        "/textarea",
+        "/toggle",
+        "/tree"
+      ],
+      "routesWithoutNavigation": [],
+      "navigationWithoutRoutes": [],
+      "pages": [
+        {
+          "path": "src/app/autocomplete.component.ts",
+          "tags": [
+            "eui-auto-complete"
+          ]
+        },
+        {
+          "path": "src/app/badge.component.ts",
+          "tags": [
+            "eui-badge",
+            "eui-icon"
+          ]
+        },
+        {
+          "path": "src/app/breadcrumb.component.ts",
+          "tags": [
+            "eui-breadcrumb"
+          ]
+        },
+        {
+          "path": "src/app/button.component.ts",
+          "tags": [
+            "eui-button"
+          ]
+        },
+        {
+          "path": "src/app/calendar.component.ts",
+          "tags": [
+            "eui-calendar"
+          ]
+        },
+        {
+          "path": "src/app/card.component.ts",
+          "tags": [
+            "eui-card"
+          ]
+        },
+        {
+          "path": "src/app/checkbox.component.ts",
+          "tags": [
+            "eui-checkbox"
+          ]
+        },
+        {
+          "path": "src/app/chips.component.ts",
+          "tags": [
+            "eui-chips"
+          ]
+        },
+        {
+          "path": "src/app/color-picker.component.ts",
+          "tags": [
+            "eui-color-picker"
+          ]
+        },
+        {
+          "path": "src/app/datepicker.component.ts",
+          "tags": [
+            "eui-datepicker"
+          ]
+        },
+        {
+          "path": "src/app/dialogue.component.ts",
+          "tags": [
+            "eui-button",
+            "eui-dialogue"
+          ]
+        },
+        {
+          "path": "src/app/dropdown.component.ts",
+          "tags": [
+            "eui-dropdown"
+          ]
+        },
+        {
+          "path": "src/app/empty-state.component.ts",
+          "tags": [
+            "eui-empty-state"
+          ]
+        },
+        {
+          "path": "src/app/feed.component.ts",
+          "tags": [
+            "eui-feed"
+          ]
+        },
+        {
+          "path": "src/app/font.component.ts",
+          "tags": [
+            "eui-slider"
+          ]
+        },
+        {
+          "path": "src/app/icon.component.ts",
+          "tags": [
+            "eui-icon"
+          ]
+        },
+        {
+          "path": "src/app/input.component.ts",
+          "tags": [
+            "eui-input"
+          ]
+        },
+        {
+          "path": "src/app/knob.component.ts",
+          "tags": [
+            "eui-button",
+            "eui-knob"
+          ]
+        },
+        {
+          "path": "src/app/paginator.component.ts",
+          "tags": [
+            "eui-paginator"
+          ]
+        },
+        {
+          "path": "src/app/progressbar.component.ts",
+          "tags": [
+            "eui-progressbar"
+          ]
+        },
+        {
+          "path": "src/app/radio.component.ts",
+          "tags": [
+            "eui-radio",
+            "eui-radio-group"
+          ]
+        },
+        {
+          "path": "src/app/sidenav.component.ts",
+          "tags": [
+            "eui-button",
+            "eui-checkbox",
+            "eui-icon",
+            "eui-input",
+            "eui-side-nav"
+          ]
+        },
+        {
+          "path": "src/app/slider.component.ts",
+          "tags": [
+            "eui-slider"
+          ]
+        },
+        {
+          "path": "src/app/snackbar.component.ts",
+          "tags": [
+            "eui-button",
+            "eui-snackbar"
+          ]
+        },
+        {
+          "path": "src/app/stat.component.ts",
+          "tags": [
+            "eui-stat"
+          ]
+        },
+        {
+          "path": "src/app/stepper.component.ts",
+          "tags": [
+            "eui-button",
+            "eui-stepper"
+          ]
+        },
+        {
+          "path": "src/app/tab.component.ts",
+          "tags": [
+            "eui-tab"
+          ]
+        },
+        {
+          "path": "src/app/table.component.ts",
+          "tags": [
+            "eui-badge"
+          ]
+        },
+        {
+          "path": "src/app/textarea.component.ts",
+          "tags": [
+            "eui-textarea"
+          ]
+        },
+        {
+          "path": "src/app/toggle.component.ts",
+          "tags": [
+            "eui-toggle"
+          ]
+        },
+        {
+          "path": "src/app/tree.component.ts",
+          "tags": [
+            "eui-tree"
+          ]
+        }
+      ],
+      "covered": [
+        "eui-auto-complete",
+        "eui-badge",
+        "eui-breadcrumb",
+        "eui-button",
+        "eui-calendar",
+        "eui-card",
+        "eui-checkbox",
+        "eui-chips",
+        "eui-color-picker",
+        "eui-datepicker",
+        "eui-dialogue",
+        "eui-dropdown",
+        "eui-empty-state",
+        "eui-feed",
+        "eui-icon",
+        "eui-input",
+        "eui-knob",
+        "eui-paginator",
+        "eui-progressbar",
+        "eui-radio",
+        "eui-radio-group",
+        "eui-side-nav",
+        "eui-slider",
+        "eui-snackbar",
+        "eui-stat",
+        "eui-stepper",
+        "eui-tab",
+        "eui-textarea",
+        "eui-toggle",
+        "eui-tree"
+      ],
+      "unmentioned": [
+        "eui-calendar-header",
+        "eui-calendar-navigator",
+        "eui-day-view",
+        "eui-decade-card",
+        "eui-month-card",
+        "eui-month-view",
+        "eui-week-view",
+        "eui-year",
+        "eui-year-card"
+      ]
+    },
+    {
+      "name": "ensemble-angular",
+      "available": true,
+      "routes": [
+        "/autocomplete",
+        "/badge",
+        "/bread",
+        "/button",
+        "/calendar",
+        "/card",
+        "/checkbox",
+        "/chips",
+        "/color",
+        "/datepicker",
+        "/dialogue",
+        "/dropdown",
+        "/empty",
+        "/feed",
+        "/font",
+        "/forms",
+        "/icon",
+        "/input",
+        "/knob",
+        "/paginator",
+        "/progressbar",
+        "/radio",
+        "/sidenav",
+        "/slider",
+        "/snackbar",
+        "/stat",
+        "/stepper",
+        "/tab",
+        "/table",
+        "/textarea",
+        "/toggle",
+        "/tree"
+      ],
+      "navigation": [
+        "/autocomplete",
+        "/badge",
+        "/bread",
+        "/button",
+        "/calendar",
+        "/card",
+        "/checkbox",
+        "/chips",
+        "/color",
+        "/datepicker",
+        "/dialogue",
+        "/dropdown",
+        "/empty",
+        "/feed",
+        "/font",
+        "/forms",
+        "/icon",
+        "/input",
+        "/knob",
+        "/paginator",
+        "/progressbar",
+        "/radio",
+        "/sidenav",
+        "/slider",
+        "/snackbar",
+        "/stat",
+        "/stepper",
+        "/tab",
+        "/table",
+        "/textarea",
+        "/toggle",
+        "/tree"
+      ],
+      "routesWithoutNavigation": [],
+      "navigationWithoutRoutes": [],
+      "pages": [
+        {
+          "path": "src/app/autocomplete.component.ts",
+          "tags": [
+            "eui-auto-complete"
+          ]
+        },
+        {
+          "path": "src/app/badge.component.ts",
+          "tags": [
+            "eui-badge",
+            "eui-icon"
+          ]
+        },
+        {
+          "path": "src/app/breadcrumb.component.ts",
+          "tags": [
+            "eui-breadcrumb"
+          ]
+        },
+        {
+          "path": "src/app/button.component.ts",
+          "tags": [
+            "eui-button"
+          ]
+        },
+        {
+          "path": "src/app/calendar.component.ts",
+          "tags": [
+            "eui-calendar"
+          ]
+        },
+        {
+          "path": "src/app/card.component.ts",
+          "tags": [
+            "eui-card"
+          ]
+        },
+        {
+          "path": "src/app/checkbox.component.ts",
+          "tags": [
+            "eui-checkbox"
+          ]
+        },
+        {
+          "path": "src/app/chips.component.ts",
+          "tags": [
+            "eui-chips"
+          ]
+        },
+        {
+          "path": "src/app/color-picker.component.ts",
+          "tags": [
+            "eui-color-picker"
+          ]
+        },
+        {
+          "path": "src/app/datepicker.component.ts",
+          "tags": [
+            "eui-datepicker"
+          ]
+        },
+        {
+          "path": "src/app/dialogue.component.ts",
+          "tags": [
+            "eui-button",
+            "eui-dialogue"
+          ]
+        },
+        {
+          "path": "src/app/dropdown.component.ts",
+          "tags": [
+            "eui-dropdown"
+          ]
+        },
+        {
+          "path": "src/app/empty-state.component.ts",
+          "tags": [
+            "eui-empty-state"
+          ]
+        },
+        {
+          "path": "src/app/feed.component.ts",
+          "tags": [
+            "eui-feed"
+          ]
+        },
+        {
+          "path": "src/app/font.component.ts",
+          "tags": [
+            "eui-slider"
+          ]
+        },
+        {
+          "path": "src/app/forms.component.ts",
+          "tags": [
+            "eui-auto-complete",
+            "eui-checkbox",
+            "eui-chips",
+            "eui-color-picker",
+            "eui-datepicker",
+            "eui-dropdown",
+            "eui-input",
+            "eui-radio",
+            "eui-radio-group",
+            "eui-slider",
+            "eui-textarea",
+            "eui-toggle"
+          ]
+        },
+        {
+          "path": "src/app/icon.component.ts",
+          "tags": [
+            "eui-icon"
+          ]
+        },
+        {
+          "path": "src/app/input.component.ts",
+          "tags": [
+            "eui-input"
+          ]
+        },
+        {
+          "path": "src/app/knob.component.ts",
+          "tags": [
+            "eui-button",
+            "eui-knob"
+          ]
+        },
+        {
+          "path": "src/app/paginator.component.ts",
+          "tags": [
+            "eui-paginator"
+          ]
+        },
+        {
+          "path": "src/app/progressbar.component.ts",
+          "tags": [
+            "eui-progressbar"
+          ]
+        },
+        {
+          "path": "src/app/radio.component.ts",
+          "tags": [
+            "eui-radio",
+            "eui-radio-group"
+          ]
+        },
+        {
+          "path": "src/app/sidenav.component.ts",
+          "tags": [
+            "eui-button",
+            "eui-checkbox",
+            "eui-icon",
+            "eui-input",
+            "eui-side-nav"
+          ]
+        },
+        {
+          "path": "src/app/slider.component.ts",
+          "tags": [
+            "eui-slider"
+          ]
+        },
+        {
+          "path": "src/app/snackbar.component.ts",
+          "tags": [
+            "eui-button",
+            "eui-snackbar"
+          ]
+        },
+        {
+          "path": "src/app/stat.component.ts",
+          "tags": [
+            "eui-stat"
+          ]
+        },
+        {
+          "path": "src/app/stepper.component.ts",
+          "tags": [
+            "eui-button",
+            "eui-stepper"
+          ]
+        },
+        {
+          "path": "src/app/tab.component.ts",
+          "tags": [
+            "eui-tab"
+          ]
+        },
+        {
+          "path": "src/app/table.component.ts",
+          "tags": [
+            "eui-badge"
+          ]
+        },
+        {
+          "path": "src/app/textarea.component.ts",
+          "tags": [
+            "eui-textarea"
+          ]
+        },
+        {
+          "path": "src/app/toggle.component.ts",
+          "tags": [
+            "eui-toggle"
+          ]
+        },
+        {
+          "path": "src/app/tree.component.ts",
+          "tags": [
+            "eui-tree"
+          ]
+        }
+      ],
+      "covered": [
+        "eui-auto-complete",
+        "eui-badge",
+        "eui-breadcrumb",
+        "eui-button",
+        "eui-calendar",
+        "eui-card",
+        "eui-checkbox",
+        "eui-chips",
+        "eui-color-picker",
+        "eui-datepicker",
+        "eui-dialogue",
+        "eui-dropdown",
+        "eui-empty-state",
+        "eui-feed",
+        "eui-icon",
+        "eui-input",
+        "eui-knob",
+        "eui-paginator",
+        "eui-progressbar",
+        "eui-radio",
+        "eui-radio-group",
+        "eui-side-nav",
+        "eui-slider",
+        "eui-snackbar",
+        "eui-stat",
+        "eui-stepper",
+        "eui-tab",
+        "eui-textarea",
+        "eui-toggle",
+        "eui-tree"
+      ],
+      "unmentioned": [
+        "eui-calendar-header",
+        "eui-calendar-navigator",
+        "eui-day-view",
+        "eui-decade-card",
+        "eui-month-card",
+        "eui-month-view",
+        "eui-week-view",
+        "eui-year",
+        "eui-year-card"
+      ]
+    },
+    {
+      "name": "ensemble-react",
+      "available": true,
+      "routes": [
+        "/autocomplete",
+        "/badge",
+        "/bread",
+        "/button",
+        "/calendar",
+        "/card",
+        "/checkbox",
+        "/chips",
+        "/color",
+        "/datepicker",
+        "/dialogue",
+        "/dropdown",
+        "/empty",
+        "/feed",
+        "/font",
+        "/icon",
+        "/input",
+        "/knob",
+        "/paginator",
+        "/progressbar",
+        "/radio",
+        "/sidenav",
+        "/slider",
+        "/snackbar",
+        "/stat",
+        "/stepper",
+        "/tab",
+        "/table",
+        "/textarea",
+        "/toggle",
+        "/tree"
+      ],
+      "navigation": [
+        "/autocomplete",
+        "/badge",
+        "/bread",
+        "/button",
+        "/calendar",
+        "/card",
+        "/checkbox",
+        "/chips",
+        "/color",
+        "/datepicker",
+        "/dialogue",
+        "/dropdown",
+        "/empty",
+        "/feed",
+        "/font",
+        "/icon",
+        "/input",
+        "/knob",
+        "/paginator",
+        "/progressbar",
+        "/radio",
+        "/sidenav",
+        "/slider",
+        "/snackbar",
+        "/stat",
+        "/stepper",
+        "/tab",
+        "/table",
+        "/textarea",
+        "/toggle",
+        "/tree"
+      ],
+      "routesWithoutNavigation": [],
+      "navigationWithoutRoutes": [],
+      "pages": [
+        {
+          "path": "src/pages/autocomplete.tsx",
+          "tags": [
+            "eui-auto-complete"
+          ]
+        },
+        {
+          "path": "src/pages/badge.tsx",
+          "tags": [
+            "eui-badge",
+            "eui-icon"
+          ]
+        },
+        {
+          "path": "src/pages/breadcrumb.tsx",
+          "tags": [
+            "eui-breadcrumb"
+          ]
+        },
+        {
+          "path": "src/pages/button.tsx",
+          "tags": [
+            "eui-button"
+          ]
+        },
+        {
+          "path": "src/pages/calendar.tsx",
+          "tags": [
+            "eui-calendar"
+          ]
+        },
+        {
+          "path": "src/pages/card.tsx",
+          "tags": [
+            "eui-card"
+          ]
+        },
+        {
+          "path": "src/pages/checkbox.tsx",
+          "tags": [
+            "eui-checkbox"
+          ]
+        },
+        {
+          "path": "src/pages/chips.tsx",
+          "tags": [
+            "eui-chips"
+          ]
+        },
+        {
+          "path": "src/pages/color-picker.tsx",
+          "tags": [
+            "eui-color-picker"
+          ]
+        },
+        {
+          "path": "src/pages/datepicker.tsx",
+          "tags": [
+            "eui-datepicker"
+          ]
+        },
+        {
+          "path": "src/pages/dialogue.tsx",
+          "tags": [
+            "eui-button",
+            "eui-dialogue"
+          ]
+        },
+        {
+          "path": "src/pages/dropdown.tsx",
+          "tags": [
+            "eui-dropdown"
+          ]
+        },
+        {
+          "path": "src/pages/empty-state.tsx",
+          "tags": [
+            "eui-empty-state"
+          ]
+        },
+        {
+          "path": "src/pages/feed.tsx",
+          "tags": [
+            "eui-feed"
+          ]
+        },
+        {
+          "path": "src/pages/font.tsx",
+          "tags": [
+            "eui-slider"
+          ]
+        },
+        {
+          "path": "src/pages/icon.tsx",
+          "tags": [
+            "eui-icon"
+          ]
+        },
+        {
+          "path": "src/pages/input.tsx",
+          "tags": [
+            "eui-button",
+            "eui-input"
+          ]
+        },
+        {
+          "path": "src/pages/knob.tsx",
+          "tags": [
+            "eui-button",
+            "eui-knob"
+          ]
+        },
+        {
+          "path": "src/pages/paginator.tsx",
+          "tags": [
+            "eui-paginator"
+          ]
+        },
+        {
+          "path": "src/pages/progressbar.tsx",
+          "tags": [
+            "eui-progressbar"
+          ]
+        },
+        {
+          "path": "src/pages/radio.tsx",
+          "tags": [
+            "eui-radio",
+            "eui-radio-group"
+          ]
+        },
+        {
+          "path": "src/pages/sidenav.tsx",
+          "tags": [
+            "eui-button",
+            "eui-checkbox",
+            "eui-icon",
+            "eui-input",
+            "eui-side-nav"
+          ]
+        },
+        {
+          "path": "src/pages/slider.tsx",
+          "tags": [
+            "eui-slider"
+          ]
+        },
+        {
+          "path": "src/pages/snackbar.tsx",
+          "tags": [
+            "eui-button",
+            "eui-snackbar"
+          ]
+        },
+        {
+          "path": "src/pages/stat.tsx",
+          "tags": [
+            "eui-stat"
+          ]
+        },
+        {
+          "path": "src/pages/stepper.tsx",
+          "tags": [
+            "eui-button",
+            "eui-stepper"
+          ]
+        },
+        {
+          "path": "src/pages/tab.tsx",
+          "tags": [
+            "eui-tab"
+          ]
+        },
+        {
+          "path": "src/pages/table.tsx",
+          "tags": [
+            "eui-badge"
+          ]
+        },
+        {
+          "path": "src/pages/textarea.tsx",
+          "tags": [
+            "eui-textarea"
+          ]
+        },
+        {
+          "path": "src/pages/toggle.tsx",
+          "tags": [
+            "eui-toggle"
+          ]
+        },
+        {
+          "path": "src/pages/tree.tsx",
+          "tags": [
+            "eui-tree"
+          ]
+        }
+      ],
+      "covered": [
+        "eui-auto-complete",
+        "eui-badge",
+        "eui-breadcrumb",
+        "eui-button",
+        "eui-calendar",
+        "eui-card",
+        "eui-checkbox",
+        "eui-chips",
+        "eui-color-picker",
+        "eui-datepicker",
+        "eui-dialogue",
+        "eui-dropdown",
+        "eui-empty-state",
+        "eui-feed",
+        "eui-icon",
+        "eui-input",
+        "eui-knob",
+        "eui-paginator",
+        "eui-progressbar",
+        "eui-radio",
+        "eui-radio-group",
+        "eui-side-nav",
+        "eui-slider",
+        "eui-snackbar",
+        "eui-stat",
+        "eui-stepper",
+        "eui-tab",
+        "eui-textarea",
+        "eui-toggle",
+        "eui-tree"
+      ],
+      "unmentioned": [
+        "eui-calendar-header",
+        "eui-calendar-navigator",
+        "eui-day-view",
+        "eui-decade-card",
+        "eui-month-card",
+        "eui-month-view",
+        "eui-week-view",
+        "eui-year",
+        "eui-year-card"
+      ]
+    },
+    {
+      "name": "ensemble-vue",
+      "available": true,
+      "routes": [
+        "/autocomplete",
+        "/badge",
+        "/bread",
+        "/button",
+        "/calendar",
+        "/card",
+        "/checkbox",
+        "/chips",
+        "/color",
+        "/datepicker",
+        "/dialogue",
+        "/dropdown",
+        "/empty",
+        "/feed",
+        "/font",
+        "/icon",
+        "/input",
+        "/knob",
+        "/paginator",
+        "/progressbar",
+        "/radio",
+        "/sidenav",
+        "/slider",
+        "/snackbar",
+        "/stat",
+        "/stepper",
+        "/tab",
+        "/table",
+        "/textarea",
+        "/toggle",
+        "/tree"
+      ],
+      "navigation": [
+        "/autocomplete",
+        "/badge",
+        "/bread",
+        "/button",
+        "/calendar",
+        "/card",
+        "/checkbox",
+        "/chips",
+        "/color",
+        "/datepicker",
+        "/dialogue",
+        "/dropdown",
+        "/empty",
+        "/feed",
+        "/font",
+        "/icon",
+        "/input",
+        "/knob",
+        "/paginator",
+        "/progressbar",
+        "/radio",
+        "/sidenav",
+        "/slider",
+        "/snackbar",
+        "/stat",
+        "/stepper",
+        "/tab",
+        "/table",
+        "/textarea",
+        "/toggle",
+        "/tree"
+      ],
+      "routesWithoutNavigation": [],
+      "navigationWithoutRoutes": [],
+      "pages": [
+        {
+          "path": "src/pages/autocomplete.vue",
+          "tags": [
+            "eui-auto-complete"
+          ]
+        },
+        {
+          "path": "src/pages/badge.vue",
+          "tags": [
+            "eui-badge",
+            "eui-icon"
+          ]
+        },
+        {
+          "path": "src/pages/breadcrumb.vue",
+          "tags": [
+            "eui-breadcrumb"
+          ]
+        },
+        {
+          "path": "src/pages/button.vue",
+          "tags": [
+            "eui-button"
+          ]
+        },
+        {
+          "path": "src/pages/calendar.vue",
+          "tags": [
+            "eui-calendar"
+          ]
+        },
+        {
+          "path": "src/pages/card.vue",
+          "tags": [
+            "eui-card"
+          ]
+        },
+        {
+          "path": "src/pages/checkbox.vue",
+          "tags": [
+            "eui-checkbox"
+          ]
+        },
+        {
+          "path": "src/pages/chips.vue",
+          "tags": [
+            "eui-chips"
+          ]
+        },
+        {
+          "path": "src/pages/color-picker.vue",
+          "tags": [
+            "eui-color-picker"
+          ]
+        },
+        {
+          "path": "src/pages/datepicker.vue",
+          "tags": [
+            "eui-datepicker"
+          ]
+        },
+        {
+          "path": "src/pages/dialogue.vue",
+          "tags": [
+            "eui-button",
+            "eui-dialogue"
+          ]
+        },
+        {
+          "path": "src/pages/dropdown.vue",
+          "tags": [
+            "eui-dropdown"
+          ]
+        },
+        {
+          "path": "src/pages/empty-state.vue",
+          "tags": [
+            "eui-empty-state"
+          ]
+        },
+        {
+          "path": "src/pages/feed.vue",
+          "tags": [
+            "eui-feed"
+          ]
+        },
+        {
+          "path": "src/pages/font.vue",
+          "tags": [
+            "eui-slider"
+          ]
+        },
+        {
+          "path": "src/pages/icon.vue",
+          "tags": [
+            "eui-icon"
+          ]
+        },
+        {
+          "path": "src/pages/input.vue",
+          "tags": [
+            "eui-input"
+          ]
+        },
+        {
+          "path": "src/pages/knob.vue",
+          "tags": [
+            "eui-button",
+            "eui-knob"
+          ]
+        },
+        {
+          "path": "src/pages/paginator.vue",
+          "tags": [
+            "eui-paginator"
+          ]
+        },
+        {
+          "path": "src/pages/progressbar.vue",
+          "tags": [
+            "eui-progressbar"
+          ]
+        },
+        {
+          "path": "src/pages/radio.vue",
+          "tags": [
+            "eui-radio",
+            "eui-radio-group"
+          ]
+        },
+        {
+          "path": "src/pages/sidenav.vue",
+          "tags": [
+            "eui-button",
+            "eui-checkbox",
+            "eui-icon",
+            "eui-input",
+            "eui-side-nav"
+          ]
+        },
+        {
+          "path": "src/pages/slider.vue",
+          "tags": [
+            "eui-slider"
+          ]
+        },
+        {
+          "path": "src/pages/snackbar.vue",
+          "tags": [
+            "eui-button",
+            "eui-snackbar"
+          ]
+        },
+        {
+          "path": "src/pages/stat.vue",
+          "tags": [
+            "eui-stat"
+          ]
+        },
+        {
+          "path": "src/pages/stepper.vue",
+          "tags": [
+            "eui-button",
+            "eui-stepper"
+          ]
+        },
+        {
+          "path": "src/pages/tab.vue",
+          "tags": [
+            "eui-tab"
+          ]
+        },
+        {
+          "path": "src/pages/table.vue",
+          "tags": [
+            "eui-badge"
+          ]
+        },
+        {
+          "path": "src/pages/textarea.vue",
+          "tags": [
+            "eui-textarea"
+          ]
+        },
+        {
+          "path": "src/pages/toggle.vue",
+          "tags": [
+            "eui-toggle"
+          ]
+        },
+        {
+          "path": "src/pages/tree.vue",
+          "tags": [
+            "eui-tree"
+          ]
+        }
+      ],
+      "covered": [
+        "eui-auto-complete",
+        "eui-badge",
+        "eui-breadcrumb",
+        "eui-button",
+        "eui-calendar",
+        "eui-card",
+        "eui-checkbox",
+        "eui-chips",
+        "eui-color-picker",
+        "eui-datepicker",
+        "eui-dialogue",
+        "eui-dropdown",
+        "eui-empty-state",
+        "eui-feed",
+        "eui-icon",
+        "eui-input",
+        "eui-knob",
+        "eui-paginator",
+        "eui-progressbar",
+        "eui-radio",
+        "eui-radio-group",
+        "eui-side-nav",
+        "eui-slider",
+        "eui-snackbar",
+        "eui-stat",
+        "eui-stepper",
+        "eui-tab",
+        "eui-textarea",
+        "eui-toggle",
+        "eui-tree"
+      ],
+      "unmentioned": [
+        "eui-calendar-header",
+        "eui-calendar-navigator",
+        "eui-day-view",
+        "eui-decade-card",
+        "eui-month-card",
+        "eui-month-view",
+        "eui-week-view",
+        "eui-year",
+        "eui-year-card"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "tag": "eui-auto-complete",
+      "sourceFile": "src/components/autocomplete/autocomplete.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "defaultValue",
+            "documented": true,
+            "type": "unknown",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "disabled",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "displayField",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "fetchSuggestions",
+            "documented": false,
+            "type": "(query: string) => Promise<any[]>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "form",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "loading",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "name",
+            "documented": true,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "placeholder",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": "''",
+            "optional": false
+          },
+          {
+            "name": "readonly",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "required",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "value",
+            "documented": true,
+            "type": "unknown",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [
+          {
+            "name": "itemSelected",
+            "documented": false
+          },
+          {
+            "name": "valueChange",
+            "documented": true
+          }
+        ],
+        "Method": [
+          {
+            "name": "clearValue",
+            "documented": true
+          },
+          {
+            "name": "close",
+            "documented": true
+          },
+          {
+            "name": "open",
+            "documented": true
+          },
+          {
+            "name": "setFocus",
+            "documented": true
+          }
+        ]
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-badge",
+      "sourceFile": "src/components/badge/badge.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "color",
+            "documented": false,
+            "type": "'primary' | 'success' | 'warning' | 'danger' | 'outline' | 'outline-filled' | 'pending'",
+            "defaultExpression": "'primary'",
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "type",
+            "documented": false,
+            "type": "'blank' | 'icon' | 'number' | 'text-icon' | 'text'",
+            "defaultExpression": "'blank'",
+            "optional": false
+          }
+        ],
+        "Event": [],
+        "Method": []
+      },
+      "slots": [
+        "(default)"
+      ],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-breadcrumb",
+      "sourceFile": "src/components/breadcrumb/breadcrumb.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "data",
+            "documented": false,
+            "type": "BreadcrumbData[]",
+            "defaultExpression": "undefined",
+            "optional": true
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [
+          {
+            "name": "itemClick",
+            "documented": false
+          }
+        ],
+        "Method": []
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-button",
+      "sourceFile": "src/components/button/button.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "disabled",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "loading",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "mode",
+            "documented": false,
+            "type": "\"normal\" | \"outline\" | \"text-button\"",
+            "defaultExpression": "\"normal\"",
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "size",
+            "documented": false,
+            "type": "ComponentSize",
+            "defaultExpression": "\"md\"",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "variant",
+            "documented": false,
+            "type": "'primary' | 'danger' | 'success' | 'warning' | 'neutral' | 'info'",
+            "defaultExpression": "'primary'",
+            "optional": false
+          }
+        ],
+        "Event": [],
+        "Method": []
+      },
+      "slots": [
+        "(default)"
+      ],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-calendar",
+      "sourceFile": "src/components/calendars/eui-calendar.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "calendarEvents",
+            "documented": false,
+            "type": "CalendarEventType[]",
+            "defaultExpression": "[]",
+            "optional": false
+          },
+          {
+            "name": "calendarViewMode",
+            "documented": false,
+            "type": "CalendarViewEnum",
+            "defaultExpression": "CalendarViewEnum.year",
+            "optional": false
+          },
+          {
+            "name": "holidayEventType",
+            "documented": false,
+            "type": "HolidayEventType",
+            "defaultExpression": "\"none\"",
+            "optional": false
+          },
+          {
+            "name": "interactive",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "true",
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "selectedDate",
+            "documented": false,
+            "type": "Date",
+            "defaultExpression": "new Date()",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [],
+        "Method": []
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-calendar-header",
+      "sourceFile": "src/components/calendars/eui-calendar-body/eui-calendar-header.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "calendarViewMode",
+            "documented": false,
+            "type": "CalendarViewEnum",
+            "defaultExpression": "CalendarViewEnum.year",
+            "optional": false
+          },
+          {
+            "name": "interactive",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "true",
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "selectedDate",
+            "documented": false,
+            "type": "Date",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [
+          {
+            "name": "dateChange",
+            "documented": false
+          },
+          {
+            "name": "viewChange",
+            "documented": false
+          }
+        ],
+        "Method": []
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-calendar-navigator",
+      "sourceFile": "src/components/calendars/eui-calendar-body/eui-calendar-navigator.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "calendarViewMode",
+            "documented": false,
+            "type": "CalendarViewEnum",
+            "defaultExpression": "CalendarViewEnum.year",
+            "optional": false
+          },
+          {
+            "name": "interactive",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "true",
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "selectedDate",
+            "documented": false,
+            "type": "Date",
+            "defaultExpression": "new Date()",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [
+          {
+            "name": "dateChange",
+            "documented": false
+          }
+        ],
+        "Method": []
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-card",
+      "sourceFile": "src/components/card/card.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "img",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": "\"\"",
+            "optional": false
+          },
+          {
+            "name": "mode",
+            "documented": false,
+            "type": "\"classic\" | \"belt\" | \"lollipop\" | \"gem\" | \"flag\"",
+            "defaultExpression": "'classic'",
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "orientation",
+            "documented": false,
+            "type": "Orientation",
+            "defaultExpression": "\"vertical\"",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [],
+        "Method": []
+      },
+      "slots": [
+        "(default)"
+      ],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-checkbox",
+      "sourceFile": "src/components/checkbox/checkbox.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "defaultValue",
+            "documented": true,
+            "type": "CheckboxValue",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "disabled",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "form",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "mode",
+            "documented": false,
+            "type": "\"fill\" | \"outline\"",
+            "defaultExpression": "\"fill\"",
+            "optional": false
+          },
+          {
+            "name": "name",
+            "documented": true,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "readonly",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "required",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "size",
+            "documented": false,
+            "type": "ComponentSize",
+            "defaultExpression": "\"md\"",
+            "optional": false
+          },
+          {
+            "name": "states",
+            "documented": false,
+            "type": "Array<CheckboxValue>",
+            "defaultExpression": "['null', 'false', 'partial', 'true']",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "value",
+            "documented": false,
+            "type": "CheckboxValue",
+            "defaultExpression": "'null'",
+            "optional": false
+          },
+          {
+            "name": "valueMode",
+            "documented": true,
+            "type": "ValueMode",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [
+          {
+            "name": "valueChange",
+            "documented": false
+          }
+        ],
+        "Method": []
+      },
+      "slots": [
+        "(default)"
+      ],
+      "customEvents": [
+        "change"
+      ]
+    },
+    {
+      "tag": "eui-chips",
+      "sourceFile": "src/components/chips/chips.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "data",
+            "documented": false,
+            "type": "any[]",
+            "defaultExpression": "[]",
+            "optional": false
+          },
+          {
+            "name": "defaultValue",
+            "documented": false,
+            "type": "unknown[]",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "disabled",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "displayField",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "form",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "loading",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "name",
+            "documented": true,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "placeholder",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": "''",
+            "optional": false
+          },
+          {
+            "name": "readonly",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "required",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "suggestions",
+            "documented": false,
+            "type": "any[]",
+            "defaultExpression": "[]",
+            "optional": false
+          },
+          {
+            "name": "value",
+            "documented": false,
+            "type": "unknown[]",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [
+          {
+            "name": "itemSelected",
+            "documented": false
+          },
+          {
+            "name": "valueChange",
+            "documented": true
+          }
+        ],
+        "Method": [
+          {
+            "name": "clearValue",
+            "documented": true
+          },
+          {
+            "name": "close",
+            "documented": true
+          },
+          {
+            "name": "open",
+            "documented": true
+          },
+          {
+            "name": "setFocus",
+            "documented": true
+          }
+        ]
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-color-picker",
+      "sourceFile": "src/components/color-picker/color-picker.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "defaultValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "disabled",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "form",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "mode",
+            "documented": false,
+            "type": "\"compact\" | \"standard\" | \"full\"",
+            "defaultExpression": "\"compact\"",
+            "optional": false
+          },
+          {
+            "name": "name",
+            "documented": true,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "readonly",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "required",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "value",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [
+          {
+            "name": "changed",
+            "documented": false
+          },
+          {
+            "name": "valueChange",
+            "documented": true
+          }
+        ],
+        "Method": [
+          {
+            "name": "close",
+            "documented": true
+          },
+          {
+            "name": "open",
+            "documented": true
+          }
+        ]
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-datepicker",
+      "sourceFile": "src/components/datepicker/datepicker.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "date",
+            "documented": false,
+            "type": "Date",
+            "defaultExpression": "new Date()",
+            "optional": false
+          },
+          {
+            "name": "defaultSelection",
+            "documented": false,
+            "type": "Date | null",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "defaultValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": "''",
+            "optional": false
+          },
+          {
+            "name": "disabled",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "displayField",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "form",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "loading",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "name",
+            "documented": true,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "noClearButton",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "placeholder",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": "''",
+            "optional": false
+          },
+          {
+            "name": "readonly",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "required",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "suggestions",
+            "documented": false,
+            "type": "any[]",
+            "defaultExpression": "[]",
+            "optional": false
+          },
+          {
+            "name": "value",
+            "documented": false,
+            "type": "Date | null",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [
+          {
+            "name": "dateChanged",
+            "documented": false
+          },
+          {
+            "name": "valueChange",
+            "documented": true
+          }
+        ],
+        "Method": [
+          {
+            "name": "clearValue",
+            "documented": true
+          },
+          {
+            "name": "close",
+            "documented": true
+          },
+          {
+            "name": "open",
+            "documented": true
+          },
+          {
+            "name": "setFocus",
+            "documented": true
+          }
+        ]
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-day-view",
+      "sourceFile": "src/components/calendars/eui-calendar-body/eui-calendar-day.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "calendarEvents",
+            "documented": false,
+            "type": "CalendarEventType[]",
+            "defaultExpression": "[]",
+            "optional": false
+          },
+          {
+            "name": "day",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": false
+          },
+          {
+            "name": "holidayEventType",
+            "documented": false,
+            "type": "HolidayEventType",
+            "defaultExpression": "\"none\"",
+            "optional": false
+          },
+          {
+            "name": "interactive",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "true",
+            "optional": false
+          },
+          {
+            "name": "month",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "selectedDate",
+            "documented": false,
+            "type": "Date",
+            "defaultExpression": null,
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "week",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": false
+          },
+          {
+            "name": "year",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": false
+          }
+        ],
+        "Event": [
+          {
+            "name": "dayClick",
+            "documented": false
+          }
+        ],
+        "Method": []
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-decade-card",
+      "sourceFile": "src/components/calendars/eui-calendar-body/eui-decade-card.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "holidayEventType",
+            "documented": false,
+            "type": "HolidayEventType",
+            "defaultExpression": "\"none\"",
+            "optional": false
+          },
+          {
+            "name": "interactive",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "true",
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "selectedDate",
+            "documented": false,
+            "type": "Date",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "showHeader",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "true",
+            "optional": false
+          },
+          {
+            "name": "startingYear",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [
+          {
+            "name": "yearClick",
+            "documented": false
+          }
+        ],
+        "Method": []
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-dialogue",
+      "sourceFile": "src/components/dialogue/dialogue.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "headerMessage",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": "\"MESSAGE!\"",
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "variant",
+            "documented": false,
+            "type": "'primary' | 'danger' | 'success' | 'warning' | 'info'",
+            "defaultExpression": "'primary'",
+            "optional": false
+          }
+        ],
+        "Event": [],
+        "Method": []
+      },
+      "slots": [
+        "body",
+        "footer"
+      ],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-dropdown",
+      "sourceFile": "src/components/dropdown/dropdown.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "compact",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": true
+          },
+          {
+            "name": "data",
+            "documented": false,
+            "type": "any[]",
+            "defaultExpression": "[]",
+            "optional": false
+          },
+          {
+            "name": "defaultSelection",
+            "documented": true,
+            "type": "unknown",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "defaultValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": "''",
+            "optional": false
+          },
+          {
+            "name": "disabled",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "displayField",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "form",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "loading",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "name",
+            "documented": true,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "noClearButton",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "placeholder",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": "''",
+            "optional": false
+          },
+          {
+            "name": "readonly",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "required",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "suggestions",
+            "documented": false,
+            "type": "any[]",
+            "defaultExpression": "[]",
+            "optional": false
+          },
+          {
+            "name": "value",
+            "documented": true,
+            "type": "unknown",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [
+          {
+            "name": "itemSelected",
+            "documented": false
+          },
+          {
+            "name": "valueChange",
+            "documented": true
+          }
+        ],
+        "Method": [
+          {
+            "name": "clearValue",
+            "documented": true
+          },
+          {
+            "name": "close",
+            "documented": true
+          },
+          {
+            "name": "open",
+            "documented": true
+          },
+          {
+            "name": "setFocus",
+            "documented": true
+          }
+        ]
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-empty-state",
+      "sourceFile": "src/components/empty-state/empty-state.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "icon",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "primaryAction",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "secondaryAction",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [
+          {
+            "name": "primaryClick",
+            "documented": false
+          },
+          {
+            "name": "secondaryClick",
+            "documented": false
+          }
+        ],
+        "Method": []
+      },
+      "slots": [
+        "(default)"
+      ],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-feed",
+      "sourceFile": "src/components/feed/feed.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "data",
+            "documented": false,
+            "type": "FeedData[]",
+            "defaultExpression": "[{ Title: \"placeholder\", description: \"A placeholder description for\" }]",
+            "optional": false
+          },
+          {
+            "name": "mode",
+            "documented": false,
+            "type": "FeedMode",
+            "defaultExpression": "FeedMode.timeLine",
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [],
+        "Method": []
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-icon",
+      "sourceFile": "src/components/icon/icon.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "name",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": "''",
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "type",
+            "documented": false,
+            "type": "'solid' | 'outline' | 'mini' | 'micro'",
+            "defaultExpression": "'micro'",
+            "optional": false
+          }
+        ],
+        "Event": [],
+        "Method": []
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-input",
+      "sourceFile": "src/components/input/input.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "alert",
+            "documented": false,
+            "type": "Alert",
+            "defaultExpression": "{ message: \"There's an error!\", type: \"danger\" }",
+            "optional": false
+          },
+          {
+            "name": "compact",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": true
+          },
+          {
+            "name": "defaultValue",
+            "documented": true,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "disabled",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "errorMessage",
+            "documented": true,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "invalid",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "loading",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "max",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "min",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "mode",
+            "documented": false,
+            "type": "'normal' | 'outline' | 'text-input'",
+            "defaultExpression": "'normal'",
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "noClearButton",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "placeholder",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": "''",
+            "optional": false
+          },
+          {
+            "name": "readonly",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "showClear",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "true",
+            "optional": true
+          },
+          {
+            "name": "step",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": "1",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "type",
+            "documented": false,
+            "type": "HTMLInputElement['type']",
+            "defaultExpression": "'text'",
+            "optional": false
+          },
+          {
+            "name": "validation",
+            "documented": false,
+            "type": "Validation",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "validationDisplay",
+            "documented": true,
+            "type": "ValidationDisplay",
+            "defaultExpression": "'immediate'",
+            "optional": false
+          },
+          {
+            "name": "value",
+            "documented": true,
+            "type": "string",
+            "defaultExpression": "''",
+            "optional": false
+          },
+          {
+            "name": "valueMode",
+            "documented": true,
+            "type": "ValueMode",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [
+          {
+            "name": "change",
+            "documented": false
+          },
+          {
+            "name": "clear",
+            "documented": false
+          },
+          {
+            "name": "keyDown",
+            "documented": false
+          },
+          {
+            "name": "keyPress",
+            "documented": false
+          },
+          {
+            "name": "keyUp",
+            "documented": false
+          },
+          {
+            "name": "valueChange",
+            "documented": true
+          }
+        ],
+        "Method": [
+          {
+            "name": "clearValue",
+            "documented": true
+          },
+          {
+            "name": "setFocus",
+            "documented": true
+          },
+          {
+            "name": "validate",
+            "documented": true
+          }
+        ]
+      },
+      "slots": [
+        "icon-end"
+      ],
+      "customEvents": [
+        "blur"
+      ]
+    },
+    {
+      "tag": "eui-knob",
+      "sourceFile": "src/components/knob/knob.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "isPercent",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "max",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": "100",
+            "optional": false
+          },
+          {
+            "name": "min",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": "0",
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "value",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": "75",
+            "optional": false
+          }
+        ],
+        "Event": [],
+        "Method": []
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-month-card",
+      "sourceFile": "src/components/calendars/eui-calendar-body/eui-month-card.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "holidayEventType",
+            "documented": false,
+            "type": "HolidayEventType",
+            "defaultExpression": "\"none\"",
+            "optional": false
+          },
+          {
+            "name": "interactive",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "true",
+            "optional": false
+          },
+          {
+            "name": "month",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "selectedDate",
+            "documented": false,
+            "type": "Date",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "selectionControlled",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "showHeader",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "true",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "year",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": false
+          }
+        ],
+        "Event": [
+          {
+            "name": "dayClick",
+            "documented": false
+          }
+        ],
+        "Method": []
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-month-view",
+      "sourceFile": "src/components/calendars/eui-calendar-body/eui-calendar-month.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "calendarEvents",
+            "documented": false,
+            "type": "CalendarEventType[]",
+            "defaultExpression": "[]",
+            "optional": false
+          },
+          {
+            "name": "holidayEventType",
+            "documented": false,
+            "type": "HolidayEventType",
+            "defaultExpression": "\"none\"",
+            "optional": false
+          },
+          {
+            "name": "interactive",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "true",
+            "optional": false
+          },
+          {
+            "name": "month",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "selectedDate",
+            "documented": false,
+            "type": "Date",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "year",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": false
+          }
+        ],
+        "Event": [
+          {
+            "name": "dayClick",
+            "documented": false
+          }
+        ],
+        "Method": []
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-paginator",
+      "sourceFile": "src/components/paginator/paginator.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "defaultCurrentPage",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": "1",
+            "optional": false
+          },
+          {
+            "name": "defaultValue",
+            "documented": true,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "disabled",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "readonly",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "totalPages",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": "1",
+            "optional": false
+          },
+          {
+            "name": "value",
+            "documented": true,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "valueMode",
+            "documented": true,
+            "type": "ValueMode",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [
+          {
+            "name": "currentPage",
+            "documented": false
+          },
+          {
+            "name": "valueChange",
+            "documented": true
+          }
+        ],
+        "Method": []
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-progressbar",
+      "sourceFile": "src/components/progress-bar/progress-bar.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "size",
+            "documented": false,
+            "type": "ComponentSize",
+            "defaultExpression": "\"md\"",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "value",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": "0",
+            "optional": false
+          }
+        ],
+        "Event": [],
+        "Method": []
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-radio",
+      "sourceFile": "src/components/radio-group/radio.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "checked",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "disabled",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "readonly",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "value",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": false
+          }
+        ],
+        "Event": [
+          {
+            "name": "selected",
+            "documented": false
+          }
+        ],
+        "Method": []
+      },
+      "slots": [
+        "(default)"
+      ],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-radio-group",
+      "sourceFile": "src/components/radio-group/radio-group.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "alignment",
+            "documented": false,
+            "type": "Orientation",
+            "defaultExpression": "\"horizontal\"",
+            "optional": false
+          },
+          {
+            "name": "defaultValue",
+            "documented": true,
+            "type": "string | null",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "disabled",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "form",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "name",
+            "documented": true,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "orientation",
+            "documented": true,
+            "type": "Orientation",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "readonly",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "required",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "selected",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "stacked",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "value",
+            "documented": true,
+            "type": "string | null",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "valueMode",
+            "documented": true,
+            "type": "ValueMode",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [
+          {
+            "name": "changed",
+            "documented": false
+          },
+          {
+            "name": "valueChange",
+            "documented": true
+          }
+        ],
+        "Method": []
+      },
+      "slots": [
+        "(default)"
+      ],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-side-nav",
+      "sourceFile": "src/components/side-nav/side-nav.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "direction",
+            "documented": false,
+            "type": "\"rtl\" | \"ltr\"",
+            "defaultExpression": "\"ltr\"",
+            "optional": false
+          },
+          {
+            "name": "mode",
+            "documented": false,
+            "type": "\"middle\" | \"start\"",
+            "defaultExpression": "\"middle\"",
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "size",
+            "documented": false,
+            "type": "\"full\" | \"compact\"",
+            "defaultExpression": "\"full\"",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [],
+        "Method": []
+      },
+      "slots": [
+        "bottom",
+        "middle",
+        "top"
+      ],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-slider",
+      "sourceFile": "src/components/slider/slider.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "defaultValue",
+            "documented": true,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "disabled",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "form",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "name",
+            "documented": true,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "readonly",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "required",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "size",
+            "documented": false,
+            "type": "ComponentSize",
+            "defaultExpression": "\"md\"",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "value",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": "0",
+            "optional": false
+          },
+          {
+            "name": "valueMode",
+            "documented": true,
+            "type": "ValueMode",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [
+          {
+            "name": "change",
+            "documented": false
+          },
+          {
+            "name": "valueChange",
+            "documented": true
+          }
+        ],
+        "Method": []
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-snackbar",
+      "sourceFile": "src/components/snackbar/snackbar.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "awakeTime",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": "1000",
+            "optional": false
+          },
+          {
+            "name": "dismiss",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "header",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "icon",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "message",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": "'Placeholder for message'",
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "open",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "variant",
+            "documented": false,
+            "type": "'danger' | 'success' | 'warning' | 'neutral' | 'info'",
+            "defaultExpression": "'info'",
+            "optional": false
+          }
+        ],
+        "Event": [
+          {
+            "name": "dismissing",
+            "documented": false
+          }
+        ],
+        "Method": []
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-stat",
+      "sourceFile": "src/components/stat/stat.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "data",
+            "documented": false,
+            "type": "any",
+            "defaultExpression": null,
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "orientation",
+            "documented": false,
+            "type": "Orientation",
+            "defaultExpression": "\"horizontal\"",
+            "optional": true
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [],
+        "Method": []
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-stepper",
+      "sourceFile": "src/components/stepper/stepper.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "currentStep",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": "0",
+            "optional": false
+          },
+          {
+            "name": "defaultValue",
+            "documented": true,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "disabled",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "orientation",
+            "documented": false,
+            "type": "Orientation",
+            "defaultExpression": "\"horizontal\"",
+            "optional": false
+          },
+          {
+            "name": "readonly",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "steps",
+            "documented": false,
+            "type": "string[]",
+            "defaultExpression": "[]",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "value",
+            "documented": true,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "valueMode",
+            "documented": true,
+            "type": "ValueMode",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [
+          {
+            "name": "stepSelect",
+            "documented": false
+          },
+          {
+            "name": "valueChange",
+            "documented": true
+          }
+        ],
+        "Method": []
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-tab",
+      "sourceFile": "src/components/tab/tab.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "collapse",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "data",
+            "documented": false,
+            "type": "TabData[]",
+            "defaultExpression": "[]",
+            "optional": false
+          },
+          {
+            "name": "defaultValue",
+            "documented": true,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "disabled",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "readonly",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "selectedTab",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": "0",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "value",
+            "documented": true,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "valueMode",
+            "documented": true,
+            "type": "ValueMode",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [
+          {
+            "name": "itemSelected",
+            "documented": false
+          },
+          {
+            "name": "valueChange",
+            "documented": true
+          }
+        ],
+        "Method": []
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-textarea",
+      "sourceFile": "src/components/textarea/textarea.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "alert",
+            "documented": false,
+            "type": "Alert",
+            "defaultExpression": "{ message: \"There's an error!\", type: \"danger\" }",
+            "optional": false
+          },
+          {
+            "name": "defaultValue",
+            "documented": true,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "disabled",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "errorMessage",
+            "documented": true,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "invalid",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "loading",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "max",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "min",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "mode",
+            "documented": false,
+            "type": "'normal' | 'outline' | 'text-textarea'",
+            "defaultExpression": "'normal'",
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "noClearButton",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "placeholder",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": "''",
+            "optional": false
+          },
+          {
+            "name": "readonly",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "showClear",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "true",
+            "optional": true
+          },
+          {
+            "name": "step",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": "1",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "type",
+            "documented": false,
+            "type": "HTMLTextAreaElement['type']",
+            "defaultExpression": "'text'",
+            "optional": false
+          },
+          {
+            "name": "validation",
+            "documented": false,
+            "type": "Validation",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "validationDisplay",
+            "documented": true,
+            "type": "ValidationDisplay",
+            "defaultExpression": "'immediate'",
+            "optional": false
+          },
+          {
+            "name": "value",
+            "documented": true,
+            "type": "string",
+            "defaultExpression": "''",
+            "optional": false
+          },
+          {
+            "name": "valueMode",
+            "documented": true,
+            "type": "ValueMode",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [
+          {
+            "name": "change",
+            "documented": false
+          },
+          {
+            "name": "clear",
+            "documented": false
+          },
+          {
+            "name": "keyDown",
+            "documented": false
+          },
+          {
+            "name": "keyPress",
+            "documented": false
+          },
+          {
+            "name": "keyUp",
+            "documented": false
+          },
+          {
+            "name": "valueChange",
+            "documented": true
+          }
+        ],
+        "Method": [
+          {
+            "name": "clearValue",
+            "documented": true
+          },
+          {
+            "name": "setFocus",
+            "documented": true
+          },
+          {
+            "name": "validate",
+            "documented": true
+          }
+        ]
+      },
+      "slots": [
+        "icon-end"
+      ],
+      "customEvents": [
+        "blur"
+      ]
+    },
+    {
+      "tag": "eui-toggle",
+      "sourceFile": "src/components/toggle/toggle.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "data",
+            "documented": false,
+            "type": "ToggleItem[]",
+            "defaultExpression": "[]",
+            "optional": false
+          },
+          {
+            "name": "defaultValue",
+            "documented": true,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "disabled",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "form",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "name",
+            "documented": true,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "readonly",
+            "documented": true,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "required",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "value",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": "0",
+            "optional": false
+          },
+          {
+            "name": "valueMode",
+            "documented": true,
+            "type": "ValueMode",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [
+          {
+            "name": "valueChange",
+            "documented": true
+          },
+          {
+            "name": "valueChanged",
+            "documented": false
+          }
+        ],
+        "Method": []
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-tree",
+      "sourceFile": "src/components/tree/tree.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "collapse",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "false",
+            "optional": false
+          },
+          {
+            "name": "data",
+            "documented": false,
+            "type": "TreeData[]",
+            "defaultExpression": "[]",
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [],
+        "Method": []
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-week-view",
+      "sourceFile": "src/components/calendars/eui-calendar-body/eui-calendar-week.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "calendarEvents",
+            "documented": false,
+            "type": "CalendarEventType[]",
+            "defaultExpression": "[]",
+            "optional": false
+          },
+          {
+            "name": "holidayEventType",
+            "documented": false,
+            "type": "HolidayEventType",
+            "defaultExpression": "\"none\"",
+            "optional": false
+          },
+          {
+            "name": "interactive",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "true",
+            "optional": false
+          },
+          {
+            "name": "month",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "selectedDate",
+            "documented": false,
+            "type": "Date",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "week",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": false
+          },
+          {
+            "name": "year",
+            "documented": false,
+            "type": "number",
+            "defaultExpression": null,
+            "optional": false
+          }
+        ],
+        "Event": [
+          {
+            "name": "dayClick",
+            "documented": false
+          }
+        ],
+        "Method": []
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-year",
+      "sourceFile": "src/components/calendars/eui-calendar-body/eui-calendar-year.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "holidayEventType",
+            "documented": false,
+            "type": "HolidayEventType",
+            "defaultExpression": "\"none\"",
+            "optional": false
+          },
+          {
+            "name": "interactive",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "true",
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "year",
+            "documented": false,
+            "type": "number | string",
+            "defaultExpression": "2000",
+            "optional": false
+          }
+        ],
+        "Event": [],
+        "Method": []
+      },
+      "slots": [],
+      "customEvents": []
+    },
+    {
+      "tag": "eui-year-card",
+      "sourceFile": "src/components/calendars/eui-calendar-body/eui-year-card.tsx",
+      "documented": false,
+      "members": {
+        "Prop": [
+          {
+            "name": "holidayEventType",
+            "documented": false,
+            "type": "HolidayEventType",
+            "defaultExpression": "\"none\"",
+            "optional": false
+          },
+          {
+            "name": "interactive",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "true",
+            "optional": false
+          },
+          {
+            "name": "nativeAttrs",
+            "documented": false,
+            "type": "Record<string, any>",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "selectedDate",
+            "documented": false,
+            "type": "Date",
+            "defaultExpression": null,
+            "optional": true
+          },
+          {
+            "name": "showHeader",
+            "documented": false,
+            "type": "boolean",
+            "defaultExpression": "true",
+            "optional": false
+          },
+          {
+            "name": "styleValue",
+            "documented": false,
+            "type": "string",
+            "defaultExpression": null,
+            "optional": true
+          }
+        ],
+        "Event": [
+          {
+            "name": "monthClick",
+            "documented": false
+          }
+        ],
+        "Method": []
+      },
+      "slots": [],
+      "customEvents": []
+    }
+  ]
+}

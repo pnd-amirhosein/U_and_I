@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 
 import { verifyPackageLayout } from './_shared/package-layout.mjs';
+import { verifyMetadata } from './metadata/verify.mjs';
 import { verifyFontDelivery } from './_shared/font-delivery.mjs';
 import { collectPackageFiles } from './_shared/package-exports.mjs';
 import { log, runMain } from './_shared/logger.mjs';
@@ -53,6 +54,8 @@ await runMain('Package verification', async () => {
 
   const manifest = JSON.parse(await readFile(new URL('../dist/metadata/manifest.json', import.meta.url), 'utf8'));
   assert.ok(manifest && typeof manifest === 'object', 'Metadata manifest must be a JSON object');
+  const metadata = verifyMetadata(ROOT, manifest);
+  log.success(`${metadata.components} components and ${metadata.props} properties in the verified discovery manifest.`);
 
   if (process.argv.includes('--pack')) {
     log.step('Checking npm tarball contents (dry run; no lifecycle rebuild)');

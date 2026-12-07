@@ -1,0 +1,467 @@
+{
+  "eui-auto-complete": {
+    "title": "Autocomplete",
+    "category": "forms",
+    "description": "Suggests matching items as the user types, with application-provided asynchronous suggestions.",
+    "role": "primary",
+    "keywords": [
+      "autocomplete",
+      "search",
+      "suggestions",
+      "async"
+    ]
+  },
+  "eui-badge": {
+    "title": "Badge",
+    "category": "data-display",
+    "description": "Displays compact status, text, count or icon indicators.",
+    "role": "primary",
+    "keywords": [
+      "status",
+      "count",
+      "label",
+      "indicator"
+    ]
+  },
+  "eui-breadcrumb": {
+    "title": "Breadcrumb",
+    "category": "navigation",
+    "description": "Displays a path of navigation items and reports item selection.",
+    "role": "primary",
+    "keywords": [
+      "path",
+      "hierarchy",
+      "navigation"
+    ]
+  },
+  "eui-button": {
+    "title": "Button",
+    "category": "actions",
+    "description": "Triggers actions through a styled button with size, mode, variant, disabled and loading options.",
+    "role": "primary",
+    "keywords": [
+      "action",
+      "submit",
+      "click"
+    ]
+  },
+  "eui-calendar": {
+    "title": "Calendar",
+    "category": "date-time",
+    "description": "Displays calendar dates and events across its supported calendar views.",
+    "role": "primary",
+    "keywords": [
+      "date",
+      "schedule",
+      "events",
+      "month",
+      "week",
+      "day",
+      "year"
+    ]
+  },
+  "eui-calendar-header": {
+    "title": "Calendar Header",
+    "category": "date-time",
+    "description": "Displays calendar header controls for navigating dates and changing the view.",
+    "role": "supporting",
+    "keywords": [
+      "date",
+      "view",
+      "navigation",
+      "header"
+    ],
+    "parentTag": "eui-calendar"
+  },
+  "eui-calendar-navigator": {
+    "title": "Calendar Navigator",
+    "category": "date-time",
+    "description": "Provides date navigation controls for the selected calendar view.",
+    "role": "supporting",
+    "keywords": [
+      "date",
+      "previous",
+      "next",
+      "navigation"
+    ],
+    "parentTag": "eui-calendar"
+  },
+  "eui-card": {
+    "title": "Card",
+    "category": "layout",
+    "description": "Groups content in a card with optional image and layout variations.",
+    "role": "primary",
+    "keywords": [
+      "container",
+      "panel",
+      "image"
+    ]
+  },
+  "eui-checkbox": {
+    "title": "Checkbox",
+    "category": "forms",
+    "description": "Cycles through configurable checkbox states for selection and form input.",
+    "role": "primary",
+    "keywords": [
+      "check",
+      "selection",
+      "partial",
+      "boolean"
+    ]
+  },
+  "eui-chips": {
+    "title": "Chips",
+    "category": "forms",
+    "description": "Edits a collection of selected items with optional suggestions.",
+    "role": "primary",
+    "keywords": [
+      "tags",
+      "tokens",
+      "multiple",
+      "selection"
+    ]
+  },
+  "eui-color-picker": {
+    "title": "Color Picker",
+    "category": "forms",
+    "description": "Selects a color through a configurable picker interface.",
+    "role": "primary",
+    "keywords": [
+      "color",
+      "colour",
+      "hex",
+      "palette"
+    ]
+  },
+  "eui-datepicker": {
+    "title": "Datepicker",
+    "category": "date-time",
+    "description": "Selects a date through an editor and calendar popup.",
+    "role": "primary",
+    "keywords": [
+      "date",
+      "picker",
+      "input",
+      "calendar"
+    ]
+  },
+  "eui-day-view": {
+    "title": "Day View",
+    "category": "date-time",
+    "description": "Displays a calendar day and its time-based event layout.",
+    "role": "supporting",
+    "keywords": [
+      "daily",
+      "schedule",
+      "hours",
+      "events"
+    ],
+    "parentTag": "eui-calendar"
+  },
+  "eui-decade-card": {
+    "title": "Decade Card",
+    "category": "date-time",
+    "description": "Displays a set of years for decade-level calendar selection.",
+    "role": "supporting",
+    "keywords": [
+      "decade",
+      "years",
+      "selection"
+    ],
+    "parentTag": "eui-calendar"
+  },
+  "eui-dialogue": {
+    "title": "Dialogue",
+    "category": "feedback",
+    "description": "Presents a message with body and footer content in a dialogue.",
+    "role": "primary",
+    "keywords": [
+      "dialog",
+      "modal",
+      "message"
+    ]
+  },
+  "eui-dropdown": {
+    "title": "Dropdown",
+    "category": "forms",
+    "description": "Selects an item from a supplied collection using an editor and popup list.",
+    "role": "primary",
+    "keywords": [
+      "select",
+      "options",
+      "list",
+      "combobox"
+    ]
+  },
+  "eui-empty-state": {
+    "title": "Empty State",
+    "category": "feedback",
+    "description": "Presents an empty-content message with optional icon and action buttons.",
+    "role": "primary",
+    "keywords": [
+      "empty",
+      "placeholder",
+      "no",
+      "results"
+    ]
+  },
+  "eui-feed": {
+    "title": "Feed",
+    "category": "data-display",
+    "description": "Displays supplied feed entries using the selected feed presentation mode.",
+    "role": "primary",
+    "keywords": [
+      "timeline",
+      "activity",
+      "entries"
+    ]
+  },
+  "eui-icon": {
+    "title": "Icon",
+    "category": "data-display",
+    "description": "Displays an icon by name and artwork variant from the EUI icon registry.",
+    "role": "primary",
+    "keywords": [
+      "svg",
+      "symbol",
+      "glyph"
+    ]
+  },
+  "eui-input": {
+    "title": "Input",
+    "category": "forms",
+    "description": "Edits a single-line input value with validation and interaction-state options.",
+    "role": "primary",
+    "keywords": [
+      "text",
+      "field",
+      "number",
+      "validation"
+    ]
+  },
+  "eui-knob": {
+    "title": "Knob",
+    "category": "data-display",
+    "description": "Displays a numeric value within a circular range indicator.",
+    "role": "primary",
+    "keywords": [
+      "gauge",
+      "circular",
+      "metric",
+      "value"
+    ]
+  },
+  "eui-month-card": {
+    "title": "Month Card",
+    "category": "date-time",
+    "description": "Displays a compact month grid for date selection.",
+    "role": "supporting",
+    "keywords": [
+      "month",
+      "days",
+      "grid",
+      "date"
+    ],
+    "parentTag": "eui-calendar"
+  },
+  "eui-month-view": {
+    "title": "Month View",
+    "category": "date-time",
+    "description": "Displays a month grid with calendar event membership.",
+    "role": "supporting",
+    "keywords": [
+      "monthly",
+      "schedule",
+      "events",
+      "grid"
+    ],
+    "parentTag": "eui-calendar"
+  },
+  "eui-paginator": {
+    "title": "Paginator",
+    "category": "navigation",
+    "description": "Provides page selection controls for a collection split into pages.",
+    "role": "primary",
+    "keywords": [
+      "pagination",
+      "page",
+      "next",
+      "previous"
+    ]
+  },
+  "eui-progressbar": {
+    "title": "Progress Bar",
+    "category": "feedback",
+    "description": "Displays determinate progress using a horizontal indicator.",
+    "role": "primary",
+    "keywords": [
+      "progress",
+      "completion",
+      "meter"
+    ]
+  },
+  "eui-radio": {
+    "title": "Radio",
+    "category": "forms",
+    "description": "Displays a selectable radio option, commonly composed inside Radio Group.",
+    "role": "primary",
+    "keywords": [
+      "option",
+      "radio",
+      "choice"
+    ]
+  },
+  "eui-radio-group": {
+    "title": "Radio Group",
+    "category": "forms",
+    "description": "Coordinates selection among radio options and exposes the selected form value.",
+    "role": "primary",
+    "keywords": [
+      "radio",
+      "group",
+      "single",
+      "choice"
+    ]
+  },
+  "eui-side-nav": {
+    "title": "Side Nav",
+    "category": "navigation",
+    "description": "Organizes navigation content into top, middle and bottom regions.",
+    "role": "primary",
+    "keywords": [
+      "sidebar",
+      "menu",
+      "navigation"
+    ]
+  },
+  "eui-slider": {
+    "title": "Slider",
+    "category": "forms",
+    "description": "Edits a numeric ratio through a slider track and thumb.",
+    "role": "primary",
+    "keywords": [
+      "range",
+      "ratio",
+      "drag",
+      "value"
+    ]
+  },
+  "eui-snackbar": {
+    "title": "Snackbar",
+    "category": "feedback",
+    "description": "Displays a notification with configurable visibility, duration and dismissal.",
+    "role": "primary",
+    "keywords": [
+      "toast",
+      "notification",
+      "message"
+    ]
+  },
+  "eui-stat": {
+    "title": "Stat",
+    "category": "data-display",
+    "description": "Presents supplied statistical data in a compact layout.",
+    "role": "primary",
+    "keywords": [
+      "metric",
+      "statistic",
+      "dashboard"
+    ]
+  },
+  "eui-stepper": {
+    "title": "Stepper",
+    "category": "navigation",
+    "description": "Displays and selects steps in an ordered workflow.",
+    "role": "primary",
+    "keywords": [
+      "steps",
+      "workflow",
+      "wizard"
+    ]
+  },
+  "eui-tab": {
+    "title": "Tab",
+    "category": "navigation",
+    "description": "Displays tab choices and reports the selected tab.",
+    "role": "primary",
+    "keywords": [
+      "tabs",
+      "navigation",
+      "selection"
+    ]
+  },
+  "eui-textarea": {
+    "title": "Textarea",
+    "category": "forms",
+    "description": "Edits multiline text with validation and interaction-state options.",
+    "role": "primary",
+    "keywords": [
+      "multiline",
+      "text",
+      "field",
+      "validation"
+    ]
+  },
+  "eui-toggle": {
+    "title": "Toggle",
+    "category": "forms",
+    "description": "Selects an option from a supplied set using its index value.",
+    "role": "primary",
+    "keywords": [
+      "segmented",
+      "switch",
+      "options",
+      "selection"
+    ]
+  },
+  "eui-tree": {
+    "title": "Tree",
+    "category": "navigation",
+    "description": "Displays hierarchical data with expandable and collapsible branches.",
+    "role": "primary",
+    "keywords": [
+      "hierarchy",
+      "nested",
+      "nodes",
+      "expand"
+    ]
+  },
+  "eui-week-view": {
+    "title": "Week View",
+    "category": "date-time",
+    "description": "Displays calendar days and time-based events for a week.",
+    "role": "supporting",
+    "keywords": [
+      "weekly",
+      "schedule",
+      "hours",
+      "events"
+    ],
+    "parentTag": "eui-calendar"
+  },
+  "eui-year": {
+    "title": "Year View",
+    "category": "date-time",
+    "description": "Displays a year using calendar month grids.",
+    "role": "supporting",
+    "keywords": [
+      "annual",
+      "year",
+      "months",
+      "calendar"
+    ],
+    "parentTag": "eui-calendar"
+  },
+  "eui-year-card": {
+    "title": "Year Card",
+    "category": "date-time",
+    "description": "Displays month choices for a year-level calendar selection.",
+    "role": "supporting",
+    "keywords": [
+      "year",
+      "months",
+      "selection"
+    ],
+    "parentTag": "eui-calendar"
+  }
+}

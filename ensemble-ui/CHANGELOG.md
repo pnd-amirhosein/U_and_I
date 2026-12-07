@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.90
+
+### EUI-10.02 · Component discovery
+
+- Discover all registered TSX components recursively, including nine Calendar supporting components. Add an authored discovery catalog with titles, descriptions, categories, roles, keywords and supporting parent links. Retain schema version 1 and existing metadata fields; the new discovery field is optional in the public type for older manifests. Validate catalog and generated manifest parity, source paths, property names/default expressions/optionality and metadata declarations in package verification. Nine new tooling regressions. See `docs/COMPONENT-DISCOVERY.md`. No component runtime, CSS, dependency or export changes.
+
 ## 0.0.89
 
 ### EUI-10.01 · Metadata and documentation audit

@@ -1,6 +1,5 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 
@@ -158,12 +157,9 @@ test('legacy paginator remains mutable without opting into canonical value', () 
 
 test('metadata retains literal unions for shared prop aliases and their arrays', async () => {
     let inventory;
-    const sourceFiles = readdirSync(resolve(root, 'src/components'), { recursive: true })
-        .filter(file => file.endsWith('.tsx')).map(file => `src/components/${file}`);
     const mocks = {
-        'fast-glob': async () => sourceFiles,
         '../../_shared/logger.mjs': { log: { step() {}, success() {} } },
-        '../config': { ROOT: root, PATHS: { componentsGlob: 'src/components/*/*.tsx', rawProps: 'unused' } },
+        '../config': { ROOT: root, PATHS: { componentsGlob: 'src/components/**/*.tsx', rawProps: 'unused' } },
         '../utils/json': { writeJson: async (_path, rows) => { inventory = rows; } },
     };
     const { extractProps } = evaluateSource(resolve(root, 'scripts/metadata/steps/extract-props.ts'), id => {

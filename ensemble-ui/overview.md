@@ -267,3 +267,7 @@ See [Phase 9 integration review](docs/OVERDRIVE-PHASE-9-REPORT.md) for verified 
 ## Metadata and developer experience (EUI-10.01)
 
 See [metadata and documentation audit](docs/METADATA-DOCUMENTATION-AUDIT.md) for the actual source inventory, archived output comparison and prioritized Phase 10 gap register. Run `npm run --silent audit:metadata` for a read-only JSON report. It distinguishes missing source descriptions, shallow generator discovery, generated artifact drift, directory README ownership and literal showcase occurrences. No metadata schema or generator change yet; the audit is advisory and does not certify fresh artifacts, compiled examples or runtime behavior.
+
+## Complete component discovery (EUI-10.02)
+
+The schema-1 metadata manifest now includes every recursively discovered registration and a `discovery` record for each component. The authored catalog is validated against source tags; supporting Calendar entries remain public. See [component discovery](docs/COMPONENT-DISCOVERY.md). `npm run verify:metadata` checks the existing manifest and public type contract and is also part of package verification. The advisory audit reports discovery coverage separately from source JSDoc coverage.

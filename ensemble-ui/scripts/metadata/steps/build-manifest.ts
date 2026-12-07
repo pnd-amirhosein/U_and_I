@@ -1,7 +1,8 @@
 import fs from 'node:fs/promises';
 
 import { log } from '../../_shared/logger.mjs';
-import { PATHS } from '../config';
+import { PATHS, ROOT } from '../config';
+import { readCatalog } from '../catalog.mjs';
 import type { EnsembleUIManifest, ManifestProp } from '../types/manifest';
 import type { NormalizedComponent } from '../types/pipeline';
 import { readJson, writeJson } from '../utils/json';
@@ -11,6 +12,8 @@ export async function buildManifest(): Promise<void> {
 
   const components = await readJson<NormalizedComponent[]>(PATHS.normalizedProps);
 
+  const catalog = readCatalog(ROOT, components.map(component => component.tag));
+
   const manifest: EnsembleUIManifest = {
     schemaVersion: 1,
     components: Object.fromEntries(
@@ -18,6 +21,7 @@ export async function buildManifest(): Promise<void> {
         component.tag,
         {
           sourceFile: component.sourceFile,
+          discovery: catalog[component.tag],
           props: component.props.map(({ decoratorArgs: _internal, ...prop }) => prop as ManifestProp),
           tokens: component.tokens ?? []
         }
