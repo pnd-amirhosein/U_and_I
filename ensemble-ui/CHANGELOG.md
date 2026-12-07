@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.87
+
+### EUI-9.08 · Exports and generated typing
+
+- Normalize generated package scopes, remove private intermediate APF manifests after compilation, relocate machine-dependent Stencil declarations to canonical output paths, and retain CommonJS and existing public import names. The loader import/default target is now an explicit byte-identical `.mjs` entry; the original browser loader remains.
+- Add generated layout and packed inventory verification, nine regression groups and an optional independent npm tarball consumer diagnostic with typed consumer probes and SSR checks. See `docs/PACKAGE-PORTABILITY.md`. No component runtime, CSS or dependency changes.
+
 ## 0.0.86
 
 ### EUI-9.07 · SSR and hydration safety

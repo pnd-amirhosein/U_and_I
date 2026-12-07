@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.87",
+  "freshnessVerified": false,
+  "browser": "Chrome/157.0.8103.79",
+  "method": "Server-authored HTML parsed before registration; two fresh pages using lazy and individual registration. Native custom-element upgrade, not framework hydration.",
+  "tags": [
+    "eui-auto-complete",
+    "eui-badge",
+    "eui-breadcrumb",
+    "eui-button",
+    "eui-calendar",
+    "eui-calendar-header",
+    "eui-calendar-navigator",
+    "eui-card",
+    "eui-checkbox",
+    "eui-chips",
+    "eui-color-picker",
+    "eui-datepicker",
+    "eui-day-view",
+    "eui-decade-card",
+    "eui-dialogue",
+    "eui-dropdown",
+    "eui-empty-state",
+    "eui-feed",
+    "eui-icon",
+    "eui-input",
+    "eui-knob",
+    "eui-month-card",
+    "eui-month-view",
+    "eui-paginator",
+    "eui-progressbar",
+    "eui-radio",
+    "eui-radio-group",
+    "eui-side-nav",
+    "eui-slider",
+    "eui-snackbar",
+    "eui-stat",
+    "eui-stepper",
+    "eui-tab",
+    "eui-textarea",
+    "eui-toggle",
+    "eui-tree",
+    "eui-week-view",
+    "eui-year",
+    "eui-year-card"
+  ],
+  "passed": true,
+  "results": [
+    {
+      "mode": "lazy",
+      "passed": true,
+      "checks": [
+        {
+          "name": "server markup before definition"
+        },
+        {
+          "name": "upgrade existing hosts and rendered values",
+          "registered": 39
+        },
+        {
+          "name": "interaction after upgrade and silent external write"
+        },
+        {
+          "name": "client-only complex properties after definition"
+        }
+      ],
+      "browserErrors": []
+    },
+    {
+      "mode": "individual",
+      "passed": true,
+      "checks": [
+        {
+          "name": "server markup before definition"
+        },
+        {
+          "name": "upgrade existing hosts and rendered values",
+          "registered": 39
+        },
+        {
+          "name": "interaction after upgrade and silent external write"
+        },
+        {
+          "name": "client-only complex properties after definition"
+        }
+      ],
+      "browserErrors": []
+    }
+  ]
+}

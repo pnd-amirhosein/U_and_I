@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 
+import { verifyPackageLayout } from './_shared/package-layout.mjs';
 import { verifyFontDelivery } from './_shared/font-delivery.mjs';
 import { collectPackageFiles } from './_shared/package-exports.mjs';
 import { log, runMain } from './_shared/logger.mjs';
@@ -19,6 +20,7 @@ await runMain('Package verification', async () => {
   log.step('Checking export targets and legacy entry fields');
   const files = await collectPackageFiles(ROOT, pkg);
   log.success(`${files.length} unique export targets exist.`);
+  verifyPackageLayout(ROOT);
 
   log.step('Checking actual package resolution');
   for (const entry of ['','/loader','/react','/react/forms','/angular','/angular/forms','/vue','/vue/forms','/styles.css','/metadata/manifest.json',
@@ -61,6 +63,7 @@ await runMain('Package verification', async () => {
     });
     const [pack] = JSON.parse(output);
     const packed = new Set(pack.files.map(file => file.path));
+    verifyPackageLayout(ROOT, packed);
     for (const file of [...files, ...themeFiles, 'dist-react/forms/shared/field.js', 'dist-react/forms/shared/field.d.ts', 'dist-vue/forms/shared/field.js', 'dist-vue/forms/shared/field.d.ts', 'docs/VUE-FORMS.md']) assert.ok(packed.has(file), `Missing from npm tarball: ${file}`);
     const fonts = await readdir(new URL('../src/fonts/', import.meta.url), { withFileTypes: true });
     const fontFiles = fonts.filter(entry => entry.isFile()).map(entry => `dist/ensemble-ui/fonts/${entry.name}`);

@@ -254,3 +254,7 @@ EUI-9.03 separates wrapper and native-loader showcase registration. See [Angular
 ## SSR and hydration boundaries (EUI-9.07)
 
 See [SSR, registration and hydration safety](docs/SSR-AND-HYDRATION.md). `npm run test:ssr` verifies actual DOM-free package imports and representative React/Vue server rendering; `npm run test:browser:upgrade` checks native upgrade of pre-existing HTML in both registration modes. Neither certifies complete framework hydration. Both are internal optional diagnostics requiring a complete local build.
+
+## Exports and generated typing (EUI-9.08)
+
+See [Package portability](docs/PACKAGE-PORTABILITY.md). The distribution build normalizes generated declaration paths and explicit module boundaries, while preserving public import names and CommonJS. `npm run test:package:consumer` is an optional internal diagnostic of actual independent tarball installation and typed/server consumers.

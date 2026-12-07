@@ -714,9 +714,9 @@
     "./styles.css": "./dist/ensemble-ui/ensemble-ui.css",
     "./loader": {
       "types": "./loader/index.d.ts",
-      "import": "./loader/index.js",
+      "import": "./loader/index.mjs",
       "require": "./loader/index.cjs.js",
-      "default": "./loader/index.js"
+      "default": "./loader/index.mjs"
     },
     "./react": {
       "types": "./dist-react/components.d.ts",
