@@ -12,6 +12,7 @@ const pkg = { exports: {
   './react':{types:'./dist-react/components.d.ts',import:'./dist-react/components.js'},
   './react/forms':{types:'./dist-react/forms/react/index.d.ts',import:'./dist-react/forms/react/index.js'},
   './vue':{types:'./dist-vue/components.d.ts',import:'./dist-vue/components.js'},
+  './vue/forms':{types:'./dist-vue/forms/vue/index.d.ts',import:'./dist-vue/forms/vue/index.js'},
   './angular':{types:'./dist-angular/index.d.ts',import:'./dist-angular/angular.mjs',default:'./dist-angular/angular.mjs'},
   './angular/forms':{types:'./dist-angular/forms/index.d.ts',import:'./dist-angular/forms.mjs',default:'./dist-angular/forms.mjs'},
 }};
@@ -32,7 +33,7 @@ test('partial React development build identifies missing Vue and Angular stages 
   const root=await fixture(t); await rm(join(root,'dist-vue'),{recursive:true}); await rm(join(root,'dist-angular'),{recursive:true});
   const result=inspectFrameworkOutputs(root,pkg); assert.equal(result.complete,false);
   assert.deepEqual(result.missingStages,['vue','angular']); assert.deepEqual(result.recoveryCommands,['npm run build:vue','npm run build:angular']);
-  assert.equal(result.groups.angular.missing.length,6); assert.equal(result.groups.vue.missing.length,2);
+  assert.equal(result.groups.angular.missing.length,6); assert.equal(result.groups.vue.missing.length,4);
 });
 test('missing core output requires full build and directories cannot masquerade as files',async t=>{
   const root=await fixture(t); await rm(join(root,'dist/index.js')); await mkdir(join(root,'dist/index.js'));

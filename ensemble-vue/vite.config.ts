@@ -1,5 +1,5 @@
 import { fileURLToPath, URL } from 'node:url'
-import { defineConfig } from 'vite'
+import { defineConfig, searchForWorkspaceRoot } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
 // During local EUI development, resolve the Vue framework wrapper directly to
@@ -15,6 +15,15 @@ const localEuiComponents = fileURLToPath(
 export default defineConfig({
   plugins: [vue()],
 
+  // Keep the filesystem guard enabled for linked font assets.
+  server: {
+    fs: {
+      allow: [
+        searchForWorkspaceRoot(fileURLToPath(new URL('.', import.meta.url))),
+        fileURLToPath(new URL('../ensemble-ui/dist/ensemble-ui/fonts/', import.meta.url)),
+      ],
+    },
+  },
   resolve: {
     alias: [
       {

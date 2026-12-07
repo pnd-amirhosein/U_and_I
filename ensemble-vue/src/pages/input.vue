@@ -1,14 +1,34 @@
 <script setup lang="ts">
 
+import { ref } from 'vue';
+import { useEuiField } from 'ensemble-ui/vue/forms';
 import { EuiInput } from 'ensemble-ui/vue';
 
 const successValidation = {
   custom: (value: string): boolean | string => value.trim().length > 0 || 'Enter a value.'
 }
+const name = ref('');
+const touched = ref(false);
+const field = useEuiField('eui-input', () => ({
+  value: name.value,
+  onChange: value => { name.value = value; },
+  onTouched: () => { touched.value = true; },
+}));
+const fieldProps = field.fieldProps;
+function resetField() { name.value = ''; touched.value = false; }
 </script>
 
 <template>
   <div class="doc">
+
+    <!-- Optional controlled Vue Forms integration -->
+    <span class="flex">
+      <h4 class="title">Controlled Vue Forms field</h4>
+      <EuiInput v-bind="fieldProps" :ref="field.ref" placeholder="Name" />
+      <span>Accepted: {{ name }} · Touched: {{ touched }}</span>
+      <button type="button" @click="field.focus()">Focus</button>
+      <button type="button" @click="resetField">Reset</button>
+    </span>
 
     <!-- Simple Input -->
     <span class="flex">

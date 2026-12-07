@@ -16,6 +16,7 @@ const VUE_ROOT = resolve(UI_ROOT, '..', 'ensemble-vue');
 const VUE_NODE_MODULES = join(VUE_ROOT, 'node_modules');
 const INSTALLED_UI = join(VUE_NODE_MODULES, 'ensemble-ui');
 const VUE_ENTRY = join(UI_ROOT, 'dist-vue', 'components.js');
+const VUE_FORMS_ENTRY = join(UI_ROOT, 'dist-vue', 'forms', 'vue', 'index.js');
 
 function assertEnvironment() {
   if (!existsSync(VUE_NODE_MODULES)) {
@@ -24,9 +25,9 @@ function assertEnvironment() {
     );
   }
 
-  if (!existsSync(VUE_ENTRY)) {
+  if (!existsSync(VUE_ENTRY) || !existsSync(VUE_FORMS_ENTRY)) {
     throw new Error(
-      'dist-vue/components.js does not exist. Build the Vue wrapper before linking.'
+      'Vue wrapper or Forms output does not exist. Run npm run build:vue before linking.'
     );
   }
 }
@@ -52,6 +53,11 @@ function verifyLink() {
   const vueExport = pkg.exports?.['./vue']?.import;
   if (vueExport !== './dist-vue/components.js') {
     throw new Error(`Unexpected ensemble-ui/vue export: ${String(vueExport)}`);
+  }
+
+  if (pkg.exports?.['./vue/forms']?.import !== './dist-vue/forms/vue/index.js' ||
+      !existsSync(join(INSTALLED_UI, 'dist-vue/forms/vue/index.js'))) {
+    throw new Error('Vue Forms export is not visible through the live link.');
   }
 
   if (!existsSync(join(INSTALLED_UI, 'dist-vue', 'components.js'))) {

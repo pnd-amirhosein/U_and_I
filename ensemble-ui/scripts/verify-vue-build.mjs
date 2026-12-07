@@ -20,6 +20,14 @@ await runMain('Vue build verification', async () => {
     'Vue build is incomplete: dist-vue/components.js and components.d.ts are required'
   );
 
+  log.step('Checking Vue Forms outputs and export');
+  for (const file of ['forms/vue/index.js', 'forms/vue/index.d.ts', 'forms/shared/field.js', 'forms/shared/field.d.ts']) {
+    assert(existsSync(resolve(ROOT, 'dist-vue', file)), `Vue Forms output missing: ${file}`);
+  }
+  const pkg = JSON.parse(readFileSync(resolve(ROOT, 'package.json'), 'utf8'));
+  assert(pkg.exports?.['./vue/forms']?.types === './dist-vue/forms/vue/index.d.ts' &&
+    pkg.exports?.['./vue/forms']?.import === './dist-vue/forms/vue/index.js', 'Invalid Vue Forms export');
+
   log.step('Checking expected component exports');
   const jsText = readFileSync(COMPONENTS_JS, 'utf8');
   const dtsText = readFileSync(COMPONENTS_DTS, 'utf8');

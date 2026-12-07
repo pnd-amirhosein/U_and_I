@@ -50,4 +50,6 @@ import 'ensemble-ui/styles.css';
 </template>
 ```
 
+Optional controlled Forms bindings: [React Forms](docs/REACT-FORMS.md) and [Vue Forms](docs/VUE-FORMS.md). The Vue composable uses explicit `v-bind` and a template ref; bare `v-model` on the generated wrappers is not established.
+
 The existing demos use Angular 20, React 19 and Vue 3. The peer dependency ranges in `package.json` express expected compatibility; a complete version-matrix test is still required before release.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.85
+
+### EUI-9.06 · Vue wrappers and forms
+
+- Add optional `ensemble-ui/vue/forms` composable for eleven domain-value fields, with reactive getter bindings, native/wrapper template refs and scope-owned cleanup. Reuse shared event, focus and touched handling including the v0.0.84 Shadow DOM fix.
+- Keep generated wrappers unchanged; document explicit controlled bindings instead of promising unsupported bare `v-model`. Add Vue Forms build/package checks, isolated Vite consumer diagnostic, showcase example and source tests. See `docs/VUE-FORMS.md`.
+
 ## 0.0.84
 
 ### EUI-9.05 · React wrappers and forms

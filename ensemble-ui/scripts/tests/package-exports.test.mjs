@@ -72,3 +72,9 @@ test('rejects a missing React Forms entry', async t => {
   delete pkg.exports['./react/forms'];
   await assert.rejects(collectPackageFiles(root, pkg), /Missing public export: \.\/react\/forms/);
 });
+
+test('rejects a missing Vue Forms entry', async t => {
+  const { root, pkg } = await fixture(t);
+  delete pkg.exports['./vue/forms'];
+  await assert.rejects(collectPackageFiles(root, pkg), /Missing public export: \.\/vue\/forms/);
+});

@@ -11,7 +11,7 @@ test('cleanup is idempotent, independent of cwd, and preserves source and siblin
   const root = join(workspace, 'ensemble-ui');
   const generated = ['dist', 'dist-angular', 'dist-react', 'dist-vue', 'www', 'loader', 'dist-tokens',
     'scripts/metadata/generated', 'packages/react', 'packages/vue', 'angular-build/src/generated'];
-  const preserved = ['src/components/icons/source.ts', 'packages/icons/source.svg', 'packages/core/source.ts', 'packages/framework-forms/react/index.ts', 'packages/framework-forms/shared/field.ts',
+  const preserved = ['src/components/icons/source.ts', 'packages/icons/source.svg', 'packages/core/source.ts', 'packages/framework-forms/react/index.ts', 'packages/framework-forms/vue/index.ts', 'packages/framework-forms/shared/field.ts',
     'angular-build/src/public-api.ts', '../ensemble-angular/.angular/cache'];
   for (const file of [...generated.map(dir => `${dir}/fixture`), ...preserved]) {
     const target = join(root, file);

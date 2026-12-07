@@ -6,7 +6,7 @@ import { resolve, relative, isAbsolute, sep } from 'node:path';
 const stages = {
   core: ['.', './loader', './styles.css', './metadata/manifest.json', './theme'],
   react: ['./react', './react/forms'],
-  vue: ['./vue'],
+  vue: ['./vue', './vue/forms'],
   angular: ['./angular', './angular/forms'],
 };
 

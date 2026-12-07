@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.85",
+  "freshnessVerified": false,
+  "browser": "Chrome/157.0.8103.79",
+  "method": "Actual generated Vue wrappers and Vue Forms entry via the linked Vite consumer; template refs and effect scope disposal; representative native interactions plus synthetic adapter boundary events.",
+  "passed": true,
+  "checks": [
+    "mount",
+    "controlled text, focus and exactly-once events",
+    "selection object, popup and nested event filtering",
+    "all eleven domain event boundaries, external writes and reset",
+    "disabled fields and Vue scope teardown"
+  ],
+  "fields": 11,
+  "browserErrors": []
+}

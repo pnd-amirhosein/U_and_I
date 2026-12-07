@@ -9,6 +9,7 @@ EUI/
     packages/icons/          SVG sources and generated icon registry
     packages/react/          Generated React wrapper source
     packages/vue/            Generated Vue wrapper source
+    packages/framework-forms/ Handwritten optional React/Vue Forms adapters
     angular-build/           Internal Angular APF build project
       src/generated/         Generated Angular wrapper source
     scripts/                 Build, metadata and verification tooling
