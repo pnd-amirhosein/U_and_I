@@ -262,3 +262,8 @@ See [Package portability](docs/PACKAGE-PORTABILITY.md). The distribution build n
 ## Phase 9 cross-framework review (EUI-9.09)
 
 See [Phase 9 integration review](docs/OVERDRIVE-PHASE-9-REPORT.md) for verified compatibility boundaries, Forms parity, and the optional `npm run test:frameworks` acceptance runner. Run after a complete build and explicit showcase synchronization. Customers do not need any internal diagnostic fixture. Full framework hydration and broader compatibility remain unverified.
+
+
+## Metadata and developer experience (EUI-10.01)
+
+See [metadata and documentation audit](docs/METADATA-DOCUMENTATION-AUDIT.md) for the actual source inventory, archived output comparison and prioritized Phase 10 gap register. Run `npm run --silent audit:metadata` for a read-only JSON report. It distinguishes missing source descriptions, shallow generator discovery, generated artifact drift, directory README ownership and literal showcase occurrences. No metadata schema or generator change yet; the audit is advisory and does not certify fresh artifacts, compiled examples or runtime behavior.

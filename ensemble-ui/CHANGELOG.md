@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.89
+
+### EUI-10.01 · Metadata and documentation audit
+
+- Inventory actual source descriptions, properties, events, methods, slots, existing generated metadata, directory README ownership and literal showcase navigation/examples. Record the shallow metadata discovery glob omitting nine Calendar registrations and 64 props; separate archived artifact drift from current source gaps. Add advisory `audit:metadata`, a detailed internal baseline and ten tooling regressions. See `docs/METADATA-DOCUMENTATION-AUDIT.md` for the prioritized Phase 10 gap register. No runtime, generator, CSS, dependency or public export changes.
+
 ## 0.0.88
 
 ### EUI-9.09 · Cross-framework review

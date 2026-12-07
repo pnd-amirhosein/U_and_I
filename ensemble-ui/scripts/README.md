@@ -128,3 +128,8 @@ Use `npm run --silent audit:performance -- --label "fresh local build"` after `n
 ## Phase 9 integration acceptance
 
 After `npm run build`, `npm run sync:angular`, `npm run sync:react` and `npm run sync:vue`, run `npm run --silent test:frameworks > framework-review-088.json`. This sequentially runs twelve existing diagnostics, validates named checks and current report versions, applies unchanged performance budgets, and compares packed and audited file counts. It does not rebuild or synchronize. The disposable packed consumer installs offline by default; `-- --online` explicitly enables registry access for that stage. Progress goes to stderr, combined JSON to stdout. Failed pack/audit preflight stops downstream checks; other failures are recorded and the runner continues. Existing individual commands remain available. Not a mandatory build gate. See the Phase 9 report for scope and limitations.
+
+
+## Metadata and documentation audit (Phase 10)
+
+Run `npm run --silent audit:metadata > metadata-audit-089.json` from `ensemble-ui`. It inventories source AST declarations and descriptive JSDoc, the configured discovery glob, existing manifest and Stencil docs JSON, directory README ownership, and literal showcase routes and tag occurrences. Missing generated artifacts are reported as unavailable; source versions do not establish freshness. It neither generates documentation nor compiles templates, and gaps are advisory rather than build failures. Ten tooling regressions protect the scanner. See `docs/METADATA-DOCUMENTATION-AUDIT.md`.
