@@ -41,6 +41,7 @@ export class EUIWeekView {
     /** Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days. */
     @Prop({ attribute: "calendarEvents" }) calendarEvents: CalendarEventType[] = [];
 
+    /** Supporting calendar week cell activation carrying the corresponding local Date on permitted pointer or keyboard activation. */
     @Event() dayClick?: EventEmitter<Date>;
 
     @State() pxPerHour: number = 0;

@@ -26,6 +26,7 @@ export class EUICalendarNavigator {
     /** Calendar view granularity: year, month, week or day. */
     @Prop({ attribute: "calendarViewMode" }) calendarViewMode: CalendarViewEnum = CalendarViewEnum.year;
 
+    /** Supporting calendar navigator notification carrying a copy of the valid next navigation date when interactive. */
     @Event() dateChange?: EventEmitter<Date>;
 
     @State() currentDate: Date = new Date();

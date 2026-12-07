@@ -21,7 +21,9 @@ export class EUIEmptyState {
     /** Label of the optional secondary action. */
     @Prop({ attribute: "secondaryAction" }) secondaryAction?: string;
 
+    /** Primary action activation while the displayed action is still current; emitted without a detail argument. */
     @Event() primaryClick?: EventEmitter
+    /** Secondary action activation while the displayed action is still current; emitted without a detail argument. */
     @Event() secondaryClick?: EventEmitter
 
     private actionLabel(value: unknown): string | undefined {

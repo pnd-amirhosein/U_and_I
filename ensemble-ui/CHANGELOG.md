@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.92
+
+### EUI-10.04 · Events and methods
+
+- Complete descriptive event JSDoc for 49 decorated events and expose source-derived event payloads, propagation options and all 24 async method signatures in additive schema-1 metadata. Enforce event/method parity and document canonical notifications, legacy payloads, non-emitting Chips alias and explicit custom events in `docs/EVENT-METHOD-REFERENCE.md`. Seven new tooling regressions. No component runtime, CSS, dependency or export changes.
+
 ## 0.0.91
 
 ### EUI-10.03 · Properties, types and defaults

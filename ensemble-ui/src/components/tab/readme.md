@@ -23,10 +23,10 @@
 
 ## Events
 
-| Event          | Description                                 | Type                  |
-| -------------- | ------------------------------------------- | --------------------- |
-| `itemSelected` |                                             | `CustomEvent<any>`    |
-| `valueChange`  | User-originated change to the domain value. | `CustomEvent<number>` |
+| Event          | Description                                                                                                                                                        | Type                  |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- |
+| `itemSelected` | Legacy tab activation carrying a zero-based index; precedes valueChange when the selected index differs.                                                           | `CustomEvent<any>`    |
+| `valueChange`  | Canonical notification carrying the proposed zero-based tab index when it differs. Controlled ownership makes this a request rather than an automatic model write. | `CustomEvent<number>` |
 
 
 ## Dependencies

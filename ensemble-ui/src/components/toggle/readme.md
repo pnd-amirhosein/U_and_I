@@ -24,10 +24,10 @@
 
 ## Events
 
-| Event          | Description                                 | Type                  |
-| -------------- | ------------------------------------------- | --------------------- |
-| `valueChange`  | User-originated change to the domain value. | `CustomEvent<number>` |
-| `valueChanged` |                                             | `CustomEvent<number>` |
+| Event          | Description                                                                                                                                                                 | Type                  |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| `valueChange`  | Canonical notification carrying the proposed zero-based enabled item index when it differs. Controlled ownership makes this a request rather than an automatic model write. | `CustomEvent<number>` |
+| `valueChanged` | Legacy enabled item activation carrying a zero-based index; precedes valueChange when the selected index differs.                                                           | `CustomEvent<number>` |
 
 
 ## Dependencies

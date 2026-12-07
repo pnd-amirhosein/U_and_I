@@ -107,8 +107,9 @@ export class EUIToggle {
     @State() islandX = 0;
     @State() islandWidth = 0;
 
+    /** Legacy enabled item activation carrying a zero-based index; precedes valueChange when the selected index differs. */
     @Event() valueChanged!: EventEmitter<number>;
-    /** User-originated change to the domain value. */
+    /** Canonical notification carrying the proposed zero-based enabled item index when it differs. Controlled ownership makes this a request rather than an automatic model write. */
     @Event({ bubbles: true, composed: true, cancelable: false })
     valueChange?: EventEmitter<number>;
 

@@ -1,4 +1,6 @@
 import type {
+  ManifestEvent,
+  ManifestMethod,
   ManifestPropConfig,
   ManifestPropDocumentation,
   ManifestPropType,
@@ -19,6 +21,8 @@ export interface RawProp {
 export interface RawComponent {
   tag: string;
   sourceFile: string;
+  events: ManifestEvent[];
+  methods: ManifestMethod[];
   props: RawProp[];
 }
 
@@ -36,6 +40,8 @@ export interface NormalizedProp {
 export interface NormalizedComponent {
   tag: string;
   sourceFile: string;
+  events: ManifestEvent[];
+  methods: ManifestMethod[];
   props: NormalizedProp[];
   tokens?: ManifestToken[];
 }

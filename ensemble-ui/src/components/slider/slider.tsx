@@ -86,8 +86,9 @@ export class EUISlider {
     @Prop() defaultValue?: number;
     private controlled = false;
 
+    /** Legacy numeric ratio notification rounded to two decimal places on a permitted value request; precedes valueChange when the rounded ratio differs. */
     @Event() change!: EventEmitter<number>;
-    /** User-originated change to the domain value. */
+    /** Canonical notification carrying the proposed ratio rounded to two decimal places when it differs from the accepted rounded value. Controlled ownership makes this a request rather than an automatic model write. */
     @Event({ bubbles: true, composed: true, cancelable: false })
     valueChange?: EventEmitter<number>;
 

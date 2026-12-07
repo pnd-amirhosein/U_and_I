@@ -63,8 +63,9 @@ export class EUITab {
 
     @State() currentTab: number = 0;
 
+    /** Legacy tab activation carrying a zero-based index; precedes valueChange when the selected index differs. */
     @Event() itemSelected?: EventEmitter<any>;
-    /** User-originated change to the domain value. */
+    /** Canonical notification carrying the proposed zero-based tab index when it differs. Controlled ownership makes this a request rather than an automatic model write. */
     @Event({ bubbles: true, composed: true, cancelable: false })
     valueChange?: EventEmitter<number>;
 

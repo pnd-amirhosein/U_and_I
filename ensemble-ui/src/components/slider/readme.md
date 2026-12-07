@@ -24,10 +24,10 @@
 
 ## Events
 
-| Event         | Description                                 | Type                  |
-| ------------- | ------------------------------------------- | --------------------- |
-| `change`      |                                             | `CustomEvent<number>` |
-| `valueChange` | User-originated change to the domain value. | `CustomEvent<number>` |
+| Event         | Description                                                                                                                                                                                                       | Type                  |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| `change`      | Legacy numeric ratio notification rounded to two decimal places on a permitted value request; precedes valueChange when the rounded ratio differs.                                                                | `CustomEvent<number>` |
+| `valueChange` | Canonical notification carrying the proposed ratio rounded to two decimal places when it differs from the accepted rounded value. Controlled ownership makes this a request rather than an automatic model write. | `CustomEvent<number>` |
 
 
 ----------------------------------------------

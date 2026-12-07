@@ -52,8 +52,9 @@ export class EUIPaginator {
 
     @State() paginatorFormat: (number | string)[] = [];
 
+    /** Legacy valid page activation, carrying a one-based page number even if already selected; precedes valueChange when the page differs. */
     @Event() currentPage?: EventEmitter<any>;
-    /** User-originated change to the domain value. */
+    /** Canonical notification carrying the proposed valid one-based page number when it differs. Controlled ownership makes this a request rather than an automatic model write. */
     @Event({ bubbles: true, composed: true, cancelable: false })
     valueChange?: EventEmitter<number>;
 

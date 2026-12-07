@@ -18,10 +18,10 @@
 
 ## Events
 
-| Event            | Description | Type               |
-| ---------------- | ----------- | ------------------ |
-| `primaryClick`   |             | `CustomEvent<any>` |
-| `secondaryClick` |             | `CustomEvent<any>` |
+| Event            | Description                                                                                                 | Type               |
+| ---------------- | ----------------------------------------------------------------------------------------------------------- | ------------------ |
+| `primaryClick`   | Primary action activation while the displayed action is still current; emitted without a detail argument.   | `CustomEvent<any>` |
+| `secondaryClick` | Secondary action activation while the displayed action is still current; emitted without a detail argument. | `CustomEvent<any>` |
 
 
 ## Slots

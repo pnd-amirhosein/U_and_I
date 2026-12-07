@@ -22,9 +22,9 @@
 
 ## Events
 
-| Event        | Description | Type                |
-| ------------ | ----------- | ------------------- |
-| `dismissing` |             | `CustomEvent<void>` |
+| Event        | Description                                                                                                                                      | Type                |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------- |
+| `dismissing` | Dismissal request from the close action or elapsed timer, emitted without a detail argument at most once per open cycle; the consumer owns open. | `CustomEvent<void>` |
 
 
 ## Dependencies

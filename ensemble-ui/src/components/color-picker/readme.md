@@ -23,10 +23,10 @@
 
 ## Events
 
-| Event         | Description                                 | Type                  |
-| ------------- | ------------------------------------------- | --------------------- |
-| `changed`     |                                             | `CustomEvent<string>` |
-| `valueChange` | User-originated change to the domain value. | `CustomEvent<string>` |
+| Event         | Description                                                                                                                                                                                                           | Type                  |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| `changed`     | Legacy confirmation notification carrying the confirmed hex string, even when unchanged; precedes valueChange when the color differs.                                                                                 | `CustomEvent<string>` |
+| `valueChange` | Canonical notification carrying a proposed valid confirmed hex string when it differs; not emitted for editor drafts or cancellation. Controlled ownership makes this a request rather than an automatic model write. | `CustomEvent<string>` |
 
 
 ## Methods

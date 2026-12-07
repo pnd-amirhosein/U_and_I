@@ -78,13 +78,18 @@ export class EUITextarea {
   @Prop({ attribute: "noClearButton" }) noClearButton: boolean = false;
 
 
+  /** Legacy clear-action notification with null detail; precedes valueChange if the accepted text differs from empty. */
   @Event() clear?: EventEmitter<any>;
+  /** Legacy mixed-payload notification: native change Event or { value: string } for numeric step actions. Use valueChange for model synchronization. */
   @Event() change?: EventEmitter<any>;
-  /** User-originated change to the domain value. */
+  /** Canonical text notification carrying the proposed string; emitted on committed edits, clear or step when the value differs. IME drafts are not committed. Controlled ownership makes this a request rather than an automatic model write. */
   @Event({ bubbles: true, composed: true, cancelable: false })
   valueChange?: EventEmitter<string>;
+  /** Forwarded native keyup KeyboardEvent in detail; not a value-change notification. */
   @Event() keyUp?: EventEmitter<any>;
+  /** Forwarded native keydown KeyboardEvent in detail; not a value-change notification. */
   @Event() keyDown?: EventEmitter<any>;
+  /** Forwarded native keypress KeyboardEvent in detail; browser-dependent legacy keyboard event. */
   @Event() keyPress?: EventEmitter<any>;
 
   private inputEl!: HTMLTextAreaElement;

@@ -29,10 +29,10 @@
 
 ## Events
 
-| Event         | Description                                 | Type                        |
-| ------------- | ------------------------------------------- | --------------------------- |
-| `dateChanged` |                                             | `CustomEvent<Date>`         |
-| `valueChange` | User-originated change to the domain value. | `CustomEvent<Date \| null>` |
+| Event         | Description                                                                                                                                                                           | Type                        |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| `dateChanged` | Legacy selection notification carrying a Date copy; emitted on date selection before any valueChange. Clearing uses valueChange instead.                                              | `CustomEvent<Date>`         |
+| `valueChange` | Canonical notification carrying a proposed Date or null on clear when the accepted selection differs. Controlled ownership makes this a request rather than an automatic model write. | `CustomEvent<Date \| null>` |
 
 
 ## Methods

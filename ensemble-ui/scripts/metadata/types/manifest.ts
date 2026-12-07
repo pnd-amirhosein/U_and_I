@@ -59,7 +59,33 @@ export interface ComponentDiscovery {
   parentTag?: string;
 }
 
+/** Source event declaration; null detailType means no explicit generic argument. */
+export interface ManifestEvent {
+  name: string;
+  event: string;
+  detailType: string | null;
+  bubbles: boolean;
+  composed: boolean;
+  cancelable: boolean;
+  description: string;
+  deprecated: boolean;
+}
+
+/** Source method signature; parameters are declaration text, not evaluated defaults. */
+export interface ManifestMethod {
+  name: string;
+  signature: string;
+  parameters: string[];
+  returnType: string | null;
+  async: boolean;
+  description: string;
+  deprecated: boolean;
+}
+
 export interface ManifestComponent {
+  /** Present from v0.0.92; optional for older manifests. */
+  events?: ManifestEvent[];
+  methods?: ManifestMethod[];
   /** Present in manifests generated from v0.0.90 onward. Optional for older manifests. */
   discovery?: ComponentDiscovery;
   sourceFile: string;

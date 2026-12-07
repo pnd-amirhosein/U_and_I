@@ -56,8 +56,9 @@ export class EUIColorPicker {
     }
 
 
+    /** Legacy confirmation notification carrying the confirmed hex string, even when unchanged; precedes valueChange when the color differs. */
     @Event() changed!: EventEmitter<string>;
-    /** User-originated change to the domain value. */
+    /** Canonical notification carrying a proposed valid confirmed hex string when it differs; not emitted for editor drafts or cancellation. Controlled ownership makes this a request rather than an automatic model write. */
     @Event({ bubbles: true, composed: true, cancelable: false })
     valueChange?: EventEmitter<string>;
 

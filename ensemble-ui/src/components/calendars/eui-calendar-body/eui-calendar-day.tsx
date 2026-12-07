@@ -41,6 +41,7 @@ export class EUIDayView {
     /** Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days. */
     @Prop({ attribute: "calendarEvents" }) calendarEvents: CalendarEventType[] = [];
 
+    /** Supporting calendar day activation carrying a Date copy from permitted day or event-area interaction. */
     @Event() dayClick?: EventEmitter<Date>;
 
     @State() pxPerHour: number = 0;

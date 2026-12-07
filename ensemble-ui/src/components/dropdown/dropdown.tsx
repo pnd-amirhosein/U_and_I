@@ -107,8 +107,9 @@ export class EUIDropdown {
     /** Uses the compact visual layout. */
     @Prop() compact?: boolean = false
 
+    /** Legacy selection notification carrying the selected item; emitted before valueChange on selection. Prefer valueChange for model synchronization. */
     @Event() itemSelected?: EventEmitter<any>;
-    /** User-originated change to the domain value. */
+    /** Canonical selection notification carrying the proposed selected item or null on clear, when the domain value differs. Controlled ownership makes this a request rather than an automatic model write. */
     @Event({ bubbles: true, composed: true, cancelable: false })
     valueChange?: EventEmitter<unknown>;
 

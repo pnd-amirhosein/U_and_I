@@ -19,6 +19,7 @@ export class EUIBreadcrumb {
     /** Ordered breadcrumb entries with id, title and optional icon/action. */
     @Prop() data?: BreadcrumbData[] = undefined;
 
+    /** Activated breadcrumb record, emitted after its optional action callback returns. */
     @Event() itemClick?: EventEmitter<BreadcrumbData>;
 
     itemClicked = (data: BreadcrumbData) => {

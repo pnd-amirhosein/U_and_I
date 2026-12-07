@@ -4,6 +4,8 @@ import { compareArtifact, sourceComponents } from './audit.mjs';
 import { compareDiscovery, readCatalog } from './catalog.mjs';
 import { comparePropertyDocumentation } from './property-docs.mjs';
 
+import { compareMemberDocumentation } from './member-docs.mjs';
+
 /** Validate the built inventory against authored contracts, not hardcoded counts. */
 export function verifyMetadata(root, manifest = JSON.parse(readFileSync(join(root, 'dist/metadata/manifest.json'), 'utf8'))) {
   if (manifest.schemaVersion !== 1) throw Error('Unsupported metadata manifest schema');
@@ -23,6 +25,8 @@ export function verifyMetadata(root, manifest = JSON.parse(readFileSync(join(roo
   }
   const propertyReference = comparePropertyDocumentation(source, manifest.components);
   if (!propertyReference.passed) throw Error(`Metadata property documentation parity failed: ${JSON.stringify(propertyReference)}`);
+  const memberReference = compareMemberDocumentation(source, manifest.components);
+  if (!memberReference.passed) throw Error(`Metadata event/method parity failed: ${JSON.stringify(memberReference)}`);
   if (!readFileSync(join(root, 'dist/metadata/index.d.ts')).equals(readFileSync(join(root, 'scripts/metadata/types/manifest.ts')))) throw Error('Stale metadata type contract');
-  return { components: source.length, props: source.reduce((n, c) => n + c.members.Prop.length, 0), discovery, propertyReference };
+  return { components: source.length, props: source.reduce((n, c) => n + c.members.Prop.length, 0), discovery, propertyReference, memberReference };
 }

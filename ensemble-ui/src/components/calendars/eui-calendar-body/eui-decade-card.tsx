@@ -29,6 +29,7 @@ export class EUIDecadeCard {
     /** Displays the card’s heading when true. */
     @Prop() showHeader: boolean = true
 
+    /** Supporting decade card notification carrying a copy of the selected valid year date when interactive. */
     @Event() yearClick?: EventEmitter<Date>;
 
     @State() currentDate: Date = new Date();

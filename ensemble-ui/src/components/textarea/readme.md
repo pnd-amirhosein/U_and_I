@@ -34,14 +34,14 @@
 
 ## Events
 
-| Event         | Description                                 | Type                  |
-| ------------- | ------------------------------------------- | --------------------- |
-| `change`      |                                             | `CustomEvent<any>`    |
-| `clear`       |                                             | `CustomEvent<any>`    |
-| `keyDown`     |                                             | `CustomEvent<any>`    |
-| `keyPress`    |                                             | `CustomEvent<any>`    |
-| `keyUp`       |                                             | `CustomEvent<any>`    |
-| `valueChange` | User-originated change to the domain value. | `CustomEvent<string>` |
+| Event         | Description                                                                                                                                                                                                                               | Type                  |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| `change`      | Legacy mixed-payload notification: native change Event or { value: string } for numeric step actions. Use valueChange for model synchronization.                                                                                          | `CustomEvent<any>`    |
+| `clear`       | Legacy clear-action notification with null detail; precedes valueChange if the accepted text differs from empty.                                                                                                                          | `CustomEvent<any>`    |
+| `keyDown`     | Forwarded native keydown KeyboardEvent in detail; not a value-change notification.                                                                                                                                                        | `CustomEvent<any>`    |
+| `keyPress`    | Forwarded native keypress KeyboardEvent in detail; browser-dependent legacy keyboard event.                                                                                                                                               | `CustomEvent<any>`    |
+| `keyUp`       | Forwarded native keyup KeyboardEvent in detail; not a value-change notification.                                                                                                                                                          | `CustomEvent<any>`    |
+| `valueChange` | Canonical text notification carrying the proposed string; emitted on committed edits, clear or step when the value differs. IME drafts are not committed. Controlled ownership makes this a request rather than an automatic model write. | `CustomEvent<string>` |
 
 
 ## Methods

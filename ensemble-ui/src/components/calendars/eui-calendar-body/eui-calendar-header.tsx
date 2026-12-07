@@ -28,7 +28,9 @@ export class EUICalendarHeader {
     /** Calendar view granularity: year, month, week or day. */
     @Prop({ attribute: "calendarViewMode" }) calendarViewMode: CalendarViewEnum = CalendarViewEnum.year;
 
+    /** Supporting calendar header notification carrying a copy of the validated navigation date when interactive. */
     @Event() dateChange?: EventEmitter<Date>;
+    /** Supporting calendar header notification carrying the selected valid CalendarViewEnum when interactive. */
     @Event() viewChange?: EventEmitter<CalendarViewEnum>;
 
     @State() currentDate: Date = new Date();

@@ -16,9 +16,9 @@
 
 ## Events
 
-| Event       | Description | Type                          |
-| ----------- | ----------- | ----------------------------- |
-| `itemClick` |             | `CustomEvent<BreadcrumbData>` |
+| Event       | Description                                                                      | Type                          |
+| ----------- | -------------------------------------------------------------------------------- | ----------------------------- |
+| `itemClick` | Activated breadcrumb record, emitted after its optional action callback returns. | `CustomEvent<BreadcrumbData>` |
 
 
 ## Dependencies

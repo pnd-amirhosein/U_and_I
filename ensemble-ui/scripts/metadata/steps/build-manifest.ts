@@ -23,7 +23,9 @@ export async function buildManifest(): Promise<void> {
           sourceFile: component.sourceFile,
           discovery: catalog[component.tag],
           props: component.props.map(({ decoratorArgs: _internal, ...prop }) => prop as ManifestProp),
-          tokens: component.tokens ?? []
+          tokens: component.tokens ?? [],
+          events: component.events,
+          methods: component.methods
         }
       ])
     )

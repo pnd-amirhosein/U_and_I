@@ -121,7 +121,7 @@ test('package metadata verifier and advisory audit detect stale or missing disco
   put(dir,'package.json','{"version":"0.0.90"}');
   put(dir,'scripts/metadata/types/manifest.ts','export interface Example {}');
   put(dir,'dist/metadata/index.d.ts','export interface Example {}');
-  const manifest={schemaVersion:1,components:{'eui-demo':{sourceFile:'src/components/demo/demo.tsx',discovery:entry,props:[{name:'value',defaultValue:"'seed'",optional:false,documentation:{description:'Initial demo value.',declaredType:'string',defaultKind:'literal',deprecated:false}}],tokens:[]}}};
+  const manifest={schemaVersion:1,components:{'eui-demo':{sourceFile:'src/components/demo/demo.tsx',discovery:entry,props:[{name:'value',defaultValue:"'seed'",optional:false,documentation:{description:'Initial demo value.',declaredType:'string',defaultKind:'literal',deprecated:false}}],tokens:[],events:[],methods:[]}}};
   put(dir,'dist/metadata/manifest.json',JSON.stringify(manifest));
   assert.equal(verifyMetadata(dir).components,1);
   assert.equal(auditDocumentation(dir).discovery.manifest.passed,true);

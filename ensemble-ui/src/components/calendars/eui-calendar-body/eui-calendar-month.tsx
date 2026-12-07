@@ -35,6 +35,7 @@ export class EUIMonthView {
     /** Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days. */
     @Prop({ attribute: "calendarEvents" }) calendarEvents: CalendarEventType[] = [];
 
+    /** Supporting calendar month cell activation carrying the corresponding local Date on permitted pointer or keyboard activation. */
     @Event() dayClick?: EventEmitter<Date>;
 
     render() {

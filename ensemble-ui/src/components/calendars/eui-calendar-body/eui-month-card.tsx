@@ -36,6 +36,7 @@ export class EUIMonthCard {
     /** Displays the card’s heading when true. */
     @Prop() showHeader: boolean = true
 
+    /** Supporting month card notification carrying a copy of the selected valid day when interactive. */
     @Event() dayClick?: EventEmitter<Date>;
 
     @State() selectedDay: Date | undefined = new Date();

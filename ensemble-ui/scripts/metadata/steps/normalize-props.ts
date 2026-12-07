@@ -76,6 +76,8 @@ export async function normalizeProps(): Promise<void> {
   const components: NormalizedComponent[] = raw.map(component => ({
     tag: component.tag,
     sourceFile: component.sourceFile,
+    events: component.events,
+    methods: component.methods,
     props: component.props.map(normalizeProp)
   }));
 

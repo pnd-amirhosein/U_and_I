@@ -27,10 +27,10 @@
 
 ## Events
 
-| Event         | Description                                 | Type                          |
-| ------------- | ------------------------------------------- | ----------------------------- |
-| `changed`     |                                             | `CustomEvent<string>`         |
-| `valueChange` | User-originated change to the domain value. | `CustomEvent<null \| string>` |
+| Event         | Description                                                                                                                                                                                               | Type                          |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| `changed`     | Legacy accepted radio activation carrying the string value; precedes valueChange when the selection differs.                                                                                              | `CustomEvent<string>`         |
+| `valueChange` | Canonical notification carrying the proposed selected radio value when it differs; the declared domain also permits null. Controlled ownership makes this a request rather than an automatic model write. | `CustomEvent<null \| string>` |
 
 
 ## Slots

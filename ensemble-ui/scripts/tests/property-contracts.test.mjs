@@ -164,6 +164,7 @@ test('metadata retains literal unions for shared prop aliases and their arrays',
     };
     const { extractProps } = evaluateSource(resolve(root, 'scripts/metadata/steps/extract-props.ts'), id => {
         if (Object.hasOwn(mocks, id)) return mocks[id];
+        if (id === '../member-docs.mjs') return require(resolve(root, 'scripts/metadata/member-docs.mjs'));
         if (id === '../property-docs.mjs') return require(resolve(root, 'scripts/metadata/property-docs.mjs'));
         return require(id);
     });

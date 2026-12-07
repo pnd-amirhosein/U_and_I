@@ -26,9 +26,9 @@
 
 ## Events
 
-| Event         | Description | Type                                                    |
-| ------------- | ----------- | ------------------------------------------------------- |
-| `valueChange` |             | `CustomEvent<"false" \| "null" \| "partial" \| "true">` |
+| Event         | Description                                                                                                                                                                                                       | Type                                                    |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `valueChange` | Canonical state-cycle notification carrying one of the four string states, not a boolean or null. Emitted on a permitted cycle before the separate native-style change event; in controlled mode it is a request. | `CustomEvent<"false" \| "null" \| "partial" \| "true">` |
 
 
 ## Slots

@@ -99,8 +99,9 @@ export class EUIRadioGroup {
   @Prop() defaultValue?: string | null;
   private controlled = false;
 
+  /** Legacy accepted radio activation carrying the string value; precedes valueChange when the selection differs. */
   @Event() changed!: EventEmitter<string>;
-  /** User-originated change to the domain value. */
+  /** Canonical notification carrying the proposed selected radio value when it differs; the declared domain also permits null. Controlled ownership makes this a request rather than an automatic model write. */
   @Event({ bubbles: true, composed: true, cancelable: false })
   valueChange?: EventEmitter<string | null>;
 

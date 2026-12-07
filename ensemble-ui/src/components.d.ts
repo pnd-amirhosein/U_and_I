@@ -2431,9 +2431,12 @@ declare namespace LocalJSX {
           * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
          */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Legacy selection notification carrying the selected item; emitted before valueChange on selection. Prefer valueChange for model synchronization.
+         */
         "onItemSelected"?: (event: EuiAutoCompleteCustomEvent<any>) => void;
         /**
-          * User-originated change to the domain value.
+          * Canonical selection notification carrying the proposed selected item or null on clear, when the domain value differs; query text is not the selection. Controlled ownership makes this a request rather than an automatic model write.
          */
         "onValueChange"?: (event: EuiAutoCompleteCustomEvent<unknown>) => void;
         /**
@@ -2490,6 +2493,9 @@ declare namespace LocalJSX {
           * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
          */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Activated breadcrumb record, emitted after its optional action callback returns.
+         */
         "onItemClick"?: (event: EuiBreadcrumbCustomEvent<BreadcrumbData>) => void;
         /**
           * Inline CSS declaration string applied to the component’s rendered element.
@@ -2581,7 +2587,13 @@ declare namespace LocalJSX {
           * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
          */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Supporting calendar header notification carrying a copy of the validated navigation date when interactive.
+         */
         "onDateChange"?: (event: EuiCalendarHeaderCustomEvent<Date>) => void;
+        /**
+          * Supporting calendar header notification carrying the selected valid CalendarViewEnum when interactive.
+         */
         "onViewChange"?: (event: EuiCalendarHeaderCustomEvent<CalendarViewEnum>) => void;
         /**
           * Date displayed in the header and used for navigation context.
@@ -2607,6 +2619,9 @@ declare namespace LocalJSX {
           * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
          */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Supporting calendar navigator notification carrying a copy of the valid next navigation date when interactive.
+         */
         "onDateChange"?: (event: EuiCalendarNavigatorCustomEvent<Date>) => void;
         /**
           * Date used as the navigation starting point.
@@ -2670,6 +2685,9 @@ declare namespace LocalJSX {
           * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
          */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Canonical state-cycle notification carrying one of the four string states, not a boolean or null. Emitted on a permitted cycle before the separate native-style change event; in controlled mode it is a request.
+         */
         "onValueChange"?: (event: EuiCheckboxCustomEvent<'null' | 'false' | 'partial' | 'true'>) => void;
         /**
           * Allow reading without user modification.
@@ -2741,9 +2759,12 @@ declare namespace LocalJSX {
           * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
          */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Legacy declaration retained for compatibility; the current Chips implementation does not emit it. Subscribe to valueChange for selection changes.
+         */
         "onItemSelected"?: (event: EuiChipsCustomEvent<any>) => void;
         /**
-          * User-originated change to the domain value.
+          * Canonical notification carrying a replacement array of selected items on toggle, effective removal or clear; not the search query. Controlled ownership makes this a request rather than an automatic model write.
          */
         "onValueChange"?: (event: EuiChipsCustomEvent<unknown[]>) => void;
         /**
@@ -2802,9 +2823,12 @@ declare namespace LocalJSX {
           * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
          */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Legacy confirmation notification carrying the confirmed hex string, even when unchanged; precedes valueChange when the color differs.
+         */
         "onChanged"?: (event: EuiColorPickerCustomEvent<string>) => void;
         /**
-          * User-originated change to the domain value.
+          * Canonical notification carrying a proposed valid confirmed hex string when it differs; not emitted for editor drafts or cancellation. Controlled ownership makes this a request rather than an automatic model write.
          */
         "onValueChange"?: (event: EuiColorPickerCustomEvent<string>) => void;
         /**
@@ -2872,9 +2896,12 @@ declare namespace LocalJSX {
           * @default false
          */
         "noClearButton"?: boolean;
+        /**
+          * Legacy selection notification carrying a Date copy; emitted on date selection before any valueChange. Clearing uses valueChange instead.
+         */
         "onDateChanged"?: (event: EuiDatepickerCustomEvent<Date>) => void;
         /**
-          * User-originated change to the domain value.
+          * Canonical notification carrying a proposed Date or null on clear when the accepted selection differs. Controlled ownership makes this a request rather than an automatic model write.
          */
         "onValueChange"?: (event: EuiDatepickerCustomEvent<Date | null>) => void;
         /**
@@ -2934,6 +2961,9 @@ declare namespace LocalJSX {
           * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
          */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Supporting calendar day activation carrying a Date copy from permitted day or event-area interaction.
+         */
         "onDayClick"?: (event: EuiDayViewCustomEvent<Date>) => void;
         /**
           * Date used to render the day timeline; invalid or absent dates fall back to the date parts.
@@ -2967,6 +2997,9 @@ declare namespace LocalJSX {
           * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
          */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Supporting decade card notification carrying a copy of the selected valid year date when interactive.
+         */
         "onYearClick"?: (event: EuiDecadeCardCustomEvent<Date>) => void;
         /**
           * Date used to derive the current decade and selected year.
@@ -3057,9 +3090,12 @@ declare namespace LocalJSX {
           * @default false
          */
         "noClearButton"?: boolean;
+        /**
+          * Legacy selection notification carrying the selected item; emitted before valueChange on selection. Prefer valueChange for model synchronization.
+         */
         "onItemSelected"?: (event: EuiDropdownCustomEvent<any>) => void;
         /**
-          * User-originated change to the domain value.
+          * Canonical selection notification carrying the proposed selected item or null on clear, when the domain value differs. Controlled ownership makes this a request rather than an automatic model write.
          */
         "onValueChange"?: (event: EuiDropdownCustomEvent<unknown>) => void;
         /**
@@ -3100,7 +3136,13 @@ declare namespace LocalJSX {
           * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
          */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Primary action activation while the displayed action is still current; emitted without a detail argument.
+         */
         "onPrimaryClick"?: (event: EuiEmptyStateCustomEvent<any>) => void;
+        /**
+          * Secondary action activation while the displayed action is still current; emitted without a detail argument.
+         */
         "onSecondaryClick"?: (event: EuiEmptyStateCustomEvent<any>) => void;
         /**
           * Label of the optional primary action.
@@ -3211,13 +3253,28 @@ declare namespace LocalJSX {
           * @default false
          */
         "noClearButton"?: boolean;
+        /**
+          * Legacy mixed-payload notification: native change Event or { value: string } for numeric step actions. Use valueChange for model synchronization.
+         */
         "onChange"?: (event: EuiInputCustomEvent<any>) => void;
+        /**
+          * Legacy clear-action notification with null detail; precedes valueChange if the accepted text differs from empty.
+         */
         "onClear"?: (event: EuiInputCustomEvent<any>) => void;
+        /**
+          * Forwarded native keydown KeyboardEvent in detail; not a value-change notification.
+         */
         "onKeyDown"?: (event: EuiInputCustomEvent<any>) => void;
+        /**
+          * Forwarded native keypress KeyboardEvent in detail; browser-dependent legacy keyboard event.
+         */
         "onKeyPress"?: (event: EuiInputCustomEvent<any>) => void;
+        /**
+          * Forwarded native keyup KeyboardEvent in detail; not a value-change notification.
+         */
         "onKeyUp"?: (event: EuiInputCustomEvent<any>) => void;
         /**
-          * User-originated change to the domain value.
+          * Canonical text notification carrying the proposed string (including numeric text); emitted on committed edits, clear or step when the value differs. IME drafts are not committed. Controlled ownership makes this a request rather than an automatic model write.
          */
         "onValueChange"?: (event: EuiInputCustomEvent<string>) => void;
         /**
@@ -3317,6 +3374,9 @@ declare namespace LocalJSX {
           * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
          */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Supporting month card notification carrying a copy of the selected valid day when interactive.
+         */
         "onDayClick"?: (event: EuiMonthCardCustomEvent<Date>) => void;
         /**
           * Initial selected day, or externally owned highlight when selectionControlled is true.
@@ -3365,6 +3425,9 @@ declare namespace LocalJSX {
           * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
          */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Supporting calendar month cell activation carrying the corresponding local Date on permitted pointer or keyboard activation.
+         */
         "onDayClick"?: (event: EuiMonthViewCustomEvent<Date>) => void;
         /**
           * Date used as the current selection or navigation context for this calendar component.
@@ -3399,9 +3462,12 @@ declare namespace LocalJSX {
           * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
          */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Legacy valid page activation, carrying a one-based page number even if already selected; precedes valueChange when the page differs.
+         */
         "onCurrentPage"?: (event: EuiPaginatorCustomEvent<any>) => void;
         /**
-          * User-originated change to the domain value.
+          * Canonical notification carrying the proposed valid one-based page number when it differs. Controlled ownership makes this a request rather than an automatic model write.
          */
         "onValueChange"?: (event: EuiPaginatorCustomEvent<number>) => void;
         /**
@@ -3462,6 +3528,9 @@ declare namespace LocalJSX {
           * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
          */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Native radio change notification carrying this radio value when interaction is permitted; use the group valueChange for group selection.
+         */
         "onSelected"?: (event: EuiRadioCustomEvent<string>) => void;
         /**
           * Allow reading without user modification.
@@ -3505,9 +3574,12 @@ declare namespace LocalJSX {
           * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
          */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Legacy accepted radio activation carrying the string value; precedes valueChange when the selection differs.
+         */
         "onChanged"?: (event: EuiRadioGroupCustomEvent<string>) => void;
         /**
-          * User-originated change to the domain value.
+          * Canonical notification carrying the proposed selected radio value when it differs; the declared domain also permits null. Controlled ownership makes this a request rather than an automatic model write.
          */
         "onValueChange"?: (event: EuiRadioGroupCustomEvent<string | null>) => void;
         /**
@@ -3594,9 +3666,12 @@ declare namespace LocalJSX {
           * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
          */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Legacy numeric ratio notification rounded to two decimal places on a permitted value request; precedes valueChange when the rounded ratio differs.
+         */
         "onChange"?: (event: EuiSliderCustomEvent<number>) => void;
         /**
-          * User-originated change to the domain value.
+          * Canonical notification carrying the proposed ratio rounded to two decimal places when it differs from the accepted rounded value. Controlled ownership makes this a request rather than an automatic model write.
          */
         "onValueChange"?: (event: EuiSliderCustomEvent<number>) => void;
         /**
@@ -3656,6 +3731,9 @@ declare namespace LocalJSX {
           * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
          */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Dismissal request from the close action or elapsed timer, emitted without a detail argument at most once per open cycle; the consumer owns open.
+         */
         "onDismissing"?: (event: EuiSnackbarCustomEvent<void>) => void;
         /**
           * Application-owned visibility flag; dismissal requests do not assign this property.
@@ -3711,9 +3789,12 @@ declare namespace LocalJSX {
           * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
          */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Legacy valid step activation carrying a zero-based index; precedes valueChange when the selected index differs.
+         */
         "onStepSelect"?: (event: EuiStepperCustomEvent<number>) => void;
         /**
-          * User-originated change to the domain value.
+          * Canonical notification carrying the proposed zero-based step index when it differs. Controlled ownership makes this a request rather than an automatic model write.
          */
         "onValueChange"?: (event: EuiStepperCustomEvent<number>) => void;
         /**
@@ -3768,9 +3849,12 @@ declare namespace LocalJSX {
           * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
          */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Legacy tab activation carrying a zero-based index; precedes valueChange when the selected index differs.
+         */
         "onItemSelected"?: (event: EuiTabCustomEvent<any>) => void;
         /**
-          * User-originated change to the domain value.
+          * Canonical notification carrying the proposed zero-based tab index when it differs. Controlled ownership makes this a request rather than an automatic model write.
          */
         "onValueChange"?: (event: EuiTabCustomEvent<number>) => void;
         /**
@@ -3848,13 +3932,28 @@ declare namespace LocalJSX {
           * @default false
          */
         "noClearButton"?: boolean;
+        /**
+          * Legacy mixed-payload notification: native change Event or { value: string } for numeric step actions. Use valueChange for model synchronization.
+         */
         "onChange"?: (event: EuiTextareaCustomEvent<any>) => void;
+        /**
+          * Legacy clear-action notification with null detail; precedes valueChange if the accepted text differs from empty.
+         */
         "onClear"?: (event: EuiTextareaCustomEvent<any>) => void;
+        /**
+          * Forwarded native keydown KeyboardEvent in detail; not a value-change notification.
+         */
         "onKeyDown"?: (event: EuiTextareaCustomEvent<any>) => void;
+        /**
+          * Forwarded native keypress KeyboardEvent in detail; browser-dependent legacy keyboard event.
+         */
         "onKeyPress"?: (event: EuiTextareaCustomEvent<any>) => void;
+        /**
+          * Forwarded native keyup KeyboardEvent in detail; not a value-change notification.
+         */
         "onKeyUp"?: (event: EuiTextareaCustomEvent<any>) => void;
         /**
-          * User-originated change to the domain value.
+          * Canonical text notification carrying the proposed string; emitted on committed edits, clear or step when the value differs. IME drafts are not committed. Controlled ownership makes this a request rather than an automatic model write.
          */
         "onValueChange"?: (event: EuiTextareaCustomEvent<string>) => void;
         /**
@@ -3933,9 +4032,12 @@ declare namespace LocalJSX {
          */
         "nativeAttrs"?: Record<string, any>;
         /**
-          * User-originated change to the domain value.
+          * Canonical notification carrying the proposed zero-based enabled item index when it differs. Controlled ownership makes this a request rather than an automatic model write.
          */
         "onValueChange"?: (event: EuiToggleCustomEvent<number>) => void;
+        /**
+          * Legacy enabled item activation carrying a zero-based index; precedes valueChange when the selected index differs.
+         */
         "onValueChanged"?: (event: EuiToggleCustomEvent<number>) => void;
         /**
           * Allow reading without user modification.
@@ -4005,6 +4107,9 @@ declare namespace LocalJSX {
           * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
          */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Supporting calendar week cell activation carrying the corresponding local Date on permitted pointer or keyboard activation.
+         */
         "onDayClick"?: (event: EuiWeekViewCustomEvent<Date>) => void;
         /**
           * Date used as the current selection or navigation context for this calendar component.
@@ -4063,6 +4168,9 @@ declare namespace LocalJSX {
           * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
          */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Supporting year card notification carrying a copy of the selected valid month date when interactive.
+         */
         "onMonthClick"?: (event: EuiYearCardCustomEvent<Date>) => void;
         /**
           * Date used to derive the displayed year and current month.

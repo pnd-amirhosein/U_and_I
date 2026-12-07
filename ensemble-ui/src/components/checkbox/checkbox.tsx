@@ -88,6 +88,7 @@ export class EUICheckbox {
     /** Filled or outlined checkbox appearance. */
     @Prop() mode: "fill" | "outline" = "fill"
 
+    /** Canonical state-cycle notification carrying one of the four string states, not a boolean or null. Emitted on a permitted cycle before the separate native-style change event; in controlled mode it is a request. */
     @Event() valueChange!: EventEmitter<'null' | 'false' | 'partial' | 'true'>;
 
     @State() currentIcon: string = '';

@@ -99,8 +99,9 @@ export class EUIDatepicker {
     private controlled = false;
     private managedSelection = false;
 
+    /** Legacy selection notification carrying a Date copy; emitted on date selection before any valueChange. Clearing uses valueChange instead. */
     @Event() dateChanged?: EventEmitter<Date>;
-    /** User-originated change to the domain value. */
+    /** Canonical notification carrying a proposed Date or null on clear when the accepted selection differs. Controlled ownership makes this a request rather than an automatic model write. */
     @Event({ bubbles: true, composed: true, cancelable: false })
     valueChange?: EventEmitter<Date | null>;
 

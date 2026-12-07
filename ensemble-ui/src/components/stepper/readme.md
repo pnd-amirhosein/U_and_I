@@ -23,10 +23,10 @@
 
 ## Events
 
-| Event         | Description                                 | Type                  |
-| ------------- | ------------------------------------------- | --------------------- |
-| `stepSelect`  |                                             | `CustomEvent<number>` |
-| `valueChange` | User-originated change to the domain value. | `CustomEvent<number>` |
+| Event         | Description                                                                                                                                                         | Type                  |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| `stepSelect`  | Legacy valid step activation carrying a zero-based index; precedes valueChange when the selected index differs.                                                     | `CustomEvent<number>` |
+| `valueChange` | Canonical notification carrying the proposed zero-based step index when it differs. Controlled ownership makes this a request rather than an automatic model write. | `CustomEvent<number>` |
 
 
 ## Dependencies

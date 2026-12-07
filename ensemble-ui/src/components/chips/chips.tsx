@@ -98,8 +98,9 @@ export class EUIChips {
     @Prop() defaultValue?: unknown[];
     private controlled = false;
 
+    /** Legacy declaration retained for compatibility; the current Chips implementation does not emit it. Subscribe to valueChange for selection changes. */
     @Event() itemSelected?: EventEmitter<any>;
-    /** User-originated change to the domain value. */
+    /** Canonical notification carrying a replacement array of selected items on toggle, effective removal or clear; not the search query. Controlled ownership makes this a request rather than an automatic model write. */
     @Event({ bubbles: true, composed: true, cancelable: false })
     valueChange?: EventEmitter<unknown[]>;
 

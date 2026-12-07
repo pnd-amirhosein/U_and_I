@@ -30,10 +30,10 @@
 
 ## Events
 
-| Event          | Description                                 | Type                   |
-| -------------- | ------------------------------------------- | ---------------------- |
-| `itemSelected` |                                             | `CustomEvent<any>`     |
-| `valueChange`  | User-originated change to the domain value. | `CustomEvent<unknown>` |
+| Event          | Description                                                                                                                                                                                           | Type                   |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| `itemSelected` | Legacy selection notification carrying the selected item; emitted before valueChange on selection. Prefer valueChange for model synchronization.                                                      | `CustomEvent<any>`     |
+| `valueChange`  | Canonical selection notification carrying the proposed selected item or null on clear, when the domain value differs. Controlled ownership makes this a request rather than an automatic model write. | `CustomEvent<unknown>` |
 
 
 ## Methods

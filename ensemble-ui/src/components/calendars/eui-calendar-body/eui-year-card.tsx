@@ -28,6 +28,7 @@ export class EUIYearCard {
     /** Displays the card’s heading when true. */
     @Prop() showHeader: boolean = true
 
+    /** Supporting year card notification carrying a copy of the selected valid month date when interactive. */
     @Event() monthClick?: EventEmitter<Date>;
 
     @State() currentDate: Date = new Date();

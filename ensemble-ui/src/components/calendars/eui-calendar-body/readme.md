@@ -19,9 +19,9 @@
 
 ## Events
 
-| Event        | Description | Type                |
-| ------------ | ----------- | ------------------- |
-| `monthClick` |             | `CustomEvent<Date>` |
+| Event        | Description                                                                                          | Type                |
+| ------------ | ---------------------------------------------------------------------------------------------------- | ------------------- |
+| `monthClick` | Supporting year card notification carrying a copy of the selected valid month date when interactive. | `CustomEvent<Date>` |
 
 
 ## Dependencies

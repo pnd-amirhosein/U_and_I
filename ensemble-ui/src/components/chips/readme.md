@@ -27,10 +27,10 @@
 
 ## Events
 
-| Event          | Description                                 | Type                     |
-| -------------- | ------------------------------------------- | ------------------------ |
-| `itemSelected` |                                             | `CustomEvent<any>`       |
-| `valueChange`  | User-originated change to the domain value. | `CustomEvent<unknown[]>` |
+| Event          | Description                                                                                                                                                                                                        | Type                     |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------ |
+| `itemSelected` | Legacy declaration retained for compatibility; the current Chips implementation does not emit it. Subscribe to valueChange for selection changes.                                                                  | `CustomEvent<any>`       |
+| `valueChange`  | Canonical notification carrying a replacement array of selected items on toggle, effective removal or clear; not the search query. Controlled ownership makes this a request rather than an automatic model write. | `CustomEvent<unknown[]>` |
 
 
 ## Methods

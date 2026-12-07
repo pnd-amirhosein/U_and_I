@@ -53,6 +53,7 @@ export class EUISnackbar {
     @Prop()
     open: boolean = false;
 
+    /** Dismissal request from the close action or elapsed timer, emitted without a detail argument at most once per open cycle; the consumer owns open. */
     @Event()
     dismissing!: EventEmitter<void>;
 

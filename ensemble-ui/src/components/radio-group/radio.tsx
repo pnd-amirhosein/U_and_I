@@ -39,6 +39,7 @@ export class EUIRadio {
   /** Prevents user activation and value changes; external property writes remain available. */
   @Prop() disabled: boolean = false;
 
+  /** Native radio change notification carrying this radio value when interaction is permitted; use the group valueChange for group selection. */
   @Event() selected?: EventEmitter<string>;
 
   private get groupLocked() {
