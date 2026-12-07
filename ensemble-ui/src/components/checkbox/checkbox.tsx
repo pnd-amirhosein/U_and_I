@@ -19,7 +19,9 @@ export class EUICheckbox {
     @Element() hostEl!: HTMLElement;
     /** Native form ownership; the editor itself never submits a query. */
     @Prop({ reflect: true }) name?: string;
+    /** ID of the associated native form, allowing association outside the form element. */
     @Prop({ reflect: true }) form?: string;
+    /** Requires the accepted checkbox state to be the string true for native form validity. */
     @Prop({ reflect: true }) required: boolean = false;
     @AttachInternals() formInternals!: ElementInternals;
     @State() private formDisabled = false;
@@ -52,7 +54,9 @@ export class EUICheckbox {
     }
 
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
     /** Prevent user interaction. */
     @Prop() disabled: boolean = false;
@@ -70,14 +74,18 @@ export class EUICheckbox {
     private get interactionLocked() {
         return this.interactionDisabled || this.interactionReadonly;
     }
+    /** Accepted checkbox state, one of the strings null, false, partial or true; not a JavaScript boolean or null. */
     @Prop({ mutable: true }) value: CheckboxValue = 'null';
     /** Explicit value ownership; fixed at initialization. */
     @Prop() valueMode?: ValueMode;
     /** Initial value for self-managed controls. */
     @Prop() defaultValue?: CheckboxValue;
     private controlled = false;
+    /** Ordered cycle of supported checkbox states; invalid or duplicate entries are normalized. */
     @Prop() states: Array<CheckboxValue> = ['null', 'false', 'partial', 'true'];
+    /** Visual size on the shared sm, md and lg scale. */
     @Prop() size: ComponentSize = "md"
+    /** Filled or outlined checkbox appearance. */
     @Prop() mode: "fill" | "outline" = "fill"
 
     @Event() valueChange!: EventEmitter<'null' | 'false' | 'partial' | 'true'>;

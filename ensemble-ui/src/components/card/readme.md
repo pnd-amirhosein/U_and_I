@@ -7,13 +7,13 @@
 
 ## Properties
 
-| Property      | Attribute     | Description | Type                                                   | Default      |
-| ------------- | ------------- | ----------- | ------------------------------------------------------ | ------------ |
-| `img`         | `img`         |             | `string`                                               | `""`         |
-| `mode`        | `mode`        |             | `"belt" \| "classic" \| "flag" \| "gem" \| "lollipop"` | `'classic'`  |
-| `nativeAttrs` | --            |             | `any \| string \| undefined`                           | `undefined`  |
-| `orientation` | `orientation` |             | `"horizontal" \| "vertical"`                           | `"vertical"` |
-| `styleValue`  | `stylevalue`  |             | `string \| undefined`                                  | `undefined`  |
+| Property      | Attribute     | Description                                                                                                                              | Type                                                   | Default      |
+| ------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------ |
+| `img`         | `img`         | Image source used by the card layout.                                                                                                    | `string`                                               | `""`         |
+| `mode`        | `mode`        | Card presentation: classic, belt, lollipop, gem or flag.                                                                                 | `"belt" \| "classic" \| "flag" \| "gem" \| "lollipop"` | `'classic'`  |
+| `nativeAttrs` | --            | Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. | `any \| string \| undefined`                           | `undefined`  |
+| `orientation` | `orientation` | Horizontal or vertical layout axis.                                                                                                      | `"horizontal" \| "vertical"`                           | `"vertical"` |
+| `styleValue`  | `stylevalue`  | Inline CSS declaration string applied to the component’s rendered element.                                                               | `string \| undefined`                                  | `undefined`  |
 
 
 ## Slots

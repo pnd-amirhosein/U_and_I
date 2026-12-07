@@ -14,15 +14,15 @@ examples:
 
 ## Properties
 
-| Property      | Attribute    | Description                               | Type                                                                     | Default     |
-| ------------- | ------------ | ----------------------------------------- | ------------------------------------------------------------------------ | ----------- |
-| `disabled`    | `disabled`   | Prevent user interaction.                 | `boolean`                                                                | `false`     |
-| `loading`     | `loading`    | Pending action; blocks repeat activation. | `boolean`                                                                | `false`     |
-| `mode`        | `mode`       |                                           | `"normal" \| "outline" \| "text-button"`                                 | `"normal"`  |
-| `nativeAttrs` | --           |                                           | `any \| string \| undefined`                                             | `undefined` |
-| `size`        | `size`       |                                           | `"lg" \| "md" \| "sm"`                                                   | `"md"`      |
-| `styleValue`  | `stylevalue` |                                           | `string \| undefined`                                                    | `undefined` |
-| `variant`     | `variant`    |                                           | `"danger" \| "info" \| "neutral" \| "primary" \| "success" \| "warning"` | `'primary'` |
+| Property      | Attribute    | Description                                                                                                                              | Type                                                                     | Default     |
+| ------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ----------- |
+| `disabled`    | `disabled`   | Prevent user interaction.                                                                                                                | `boolean`                                                                | `false`     |
+| `loading`     | `loading`    | Pending action; blocks repeat activation.                                                                                                | `boolean`                                                                | `false`     |
+| `mode`        | `mode`       | Button surface treatment: normal, outline or text-button.                                                                                | `"normal" \| "outline" \| "text-button"`                                 | `"normal"`  |
+| `nativeAttrs` | --           | Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. | `any \| string \| undefined`                                             | `undefined` |
+| `size`        | `size`       | Visual size on the shared sm, md and lg scale.                                                                                           | `"lg" \| "md" \| "sm"`                                                   | `"md"`      |
+| `styleValue`  | `stylevalue` | Inline CSS declaration string applied to the component’s rendered element.                                                               | `string \| undefined`                                                    | `undefined` |
+| `variant`     | `variant`    | Semantic button color treatment.                                                                                                         | `"danger" \| "info" \| "neutral" \| "primary" \| "success" \| "warning"` | `'primary'` |
 
 
 ## Slots

@@ -7,22 +7,22 @@
 
 ## Properties
 
-| Property       | Attribute      | Description                                                     | Type                         | Default     |
-| -------------- | -------------- | --------------------------------------------------------------- | ---------------------------- | ----------- |
-| `data`         | --             |                                                                 | `any[]`                      | `[]`        |
-| `defaultValue` | --             |                                                                 | `undefined \| unknown[]`     | `undefined` |
-| `disabled`     | `disabled`     | Prevent user interaction.                                       | `boolean`                    | `false`     |
-| `displayField` | `displayfield` |                                                                 | `string \| undefined`        | `undefined` |
-| `form`         | `form`         |                                                                 | `string \| undefined`        | `undefined` |
-| `loading`      | `loading`      | Pending work; does not lock editable text/search controls.      | `boolean`                    | `false`     |
-| `name`         | `name`         | Native form ownership; the editor itself never submits a query. | `string \| undefined`        | `undefined` |
-| `nativeAttrs`  | --             |                                                                 | `any \| string \| undefined` | `undefined` |
-| `placeholder`  | `placeholder`  |                                                                 | `string`                     | `''`        |
-| `readonly`     | `readonly`     | Allow reading without user modification.                        | `boolean`                    | `false`     |
-| `required`     | `required`     |                                                                 | `boolean`                    | `false`     |
-| `styleValue`   | `stylevalue`   |                                                                 | `string \| undefined`        | `undefined` |
-| `suggestions`  | --             |                                                                 | `any[]`                      | `[]`        |
-| `value`        | --             |                                                                 | `undefined \| unknown[]`     | `undefined` |
+| Property       | Attribute      | Description                                                                                                                              | Type                         | Default     |
+| -------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | ----------- |
+| `data`         | --             | Available options used to populate and filter the suggestion menu.                                                                       | `any[]`                      | `[]`        |
+| `defaultValue` | --             | Initial selected items in uncontrolled mode; subsequent changes are not a reset.                                                         | `undefined \| unknown[]`     | `undefined` |
+| `disabled`     | `disabled`     | Prevent user interaction.                                                                                                                | `boolean`                    | `false`     |
+| `displayField` | `displayfield` | Property path used to derive the display label from an item object.                                                                      | `string \| undefined`        | `undefined` |
+| `form`         | `form`         | ID of the associated native form, allowing association outside the form element.                                                         | `string \| undefined`        | `undefined` |
+| `loading`      | `loading`      | Pending work; does not lock editable text/search controls.                                                                               | `boolean`                    | `false`     |
+| `name`         | `name`         | Native form ownership; the editor itself never submits a query.                                                                          | `string \| undefined`        | `undefined` |
+| `nativeAttrs`  | --             | Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. | `any \| string \| undefined` | `undefined` |
+| `placeholder`  | `placeholder`  | Hint displayed when the text editor is empty; not a replacement for an accessible label.                                                 | `string`                     | `''`        |
+| `readonly`     | `readonly`     | Allow reading without user modification.                                                                                                 | `boolean`                    | `false`     |
+| `required`     | `required`     | Enables the component’s native required-value constraint; the accepted domain value determines validity.                                 | `boolean`                    | `false`     |
+| `styleValue`   | `stylevalue`   | Inline CSS declaration string applied to the component’s rendered element.                                                               | `string \| undefined`        | `undefined` |
+| `suggestions`  | --             | Current suggestion collection, managed and replaced by the component while interacting.                                                  | `any[]`                      | `[]`        |
+| `value`        | --             | Accepted selected-item array. Providing it at initialization selects controlled ownership; use a replacement array for updates.          | `undefined \| unknown[]`     | `undefined` |
 
 
 ## Events

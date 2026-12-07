@@ -12,9 +12,13 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 export class EUIStat {
     @Element() hostEl!: HTMLElement;
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Record of named statistics; keys supply labels and values supply displayed content. */
     @Prop() data: any;
+    /** Horizontal or vertical layout axis. */
     @Prop() orientation?: Orientation = "horizontal";
 
     render() {

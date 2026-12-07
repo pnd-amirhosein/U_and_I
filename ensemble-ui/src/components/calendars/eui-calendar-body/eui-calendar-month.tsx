@@ -18,13 +18,21 @@ export class EUIMonthView {
     @Element() hostEl!: HTMLElement;
     private navigation = new NavigationCells();
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Gregorian calendar year used to construct the displayed dates. */
     @Prop() year!: number;
+    /** Zero-based Gregorian month index (January is 0). */
     @Prop() month!: number; // 0-based
+    /** Date used as the current selection or navigation context for this calendar component. */
     @Prop({ attribute: "selectedDate" }) selectedDate?: Date;
+    /** Enables calendar navigation or selection interactions for this component. */
     @Prop() interactive: boolean = true;
+    /** Holiday dataset selection: none, international, persian or both. */
     @Prop({ attribute: "holidayEventType" }) holidayEventType: HolidayEventType = "none";
+    /** Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days. */
     @Prop({ attribute: "calendarEvents" }) calendarEvents: CalendarEventType[] = [];
 
     @Event() dayClick?: EventEmitter<Date>;

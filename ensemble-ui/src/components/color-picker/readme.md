@@ -7,18 +7,18 @@
 
 ## Properties
 
-| Property       | Attribute       | Description                                                     | Type                                | Default     |
-| -------------- | --------------- | --------------------------------------------------------------- | ----------------------------------- | ----------- |
-| `defaultValue` | `default-value` |                                                                 | `string \| undefined`               | `undefined` |
-| `disabled`     | `disabled`      | Prevent user interaction.                                       | `boolean`                           | `false`     |
-| `form`         | `form`          |                                                                 | `string \| undefined`               | `undefined` |
-| `mode`         | `mode`          |                                                                 | `"compact" \| "full" \| "standard"` | `"compact"` |
-| `name`         | `name`          | Native form ownership; the editor itself never submits a query. | `string \| undefined`               | `undefined` |
-| `nativeAttrs`  | --              |                                                                 | `any \| string \| undefined`        | `undefined` |
-| `readonly`     | `readonly`      | Allow reading without user modification.                        | `boolean`                           | `false`     |
-| `required`     | `required`      |                                                                 | `boolean`                           | `false`     |
-| `styleValue`   | `stylevalue`    |                                                                 | `string \| undefined`               | `undefined` |
-| `value`        | `value`         |                                                                 | `string \| undefined`               | `undefined` |
+| Property       | Attribute       | Description                                                                                                                                                  | Type                                | Default     |
+| -------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- | ----------- |
+| `defaultValue` | `default-value` | Initial confirmed hex color in uncontrolled mode; invalid values leave the existing color unchanged.                                                         | `string \| undefined`               | `undefined` |
+| `disabled`     | `disabled`      | Prevent user interaction.                                                                                                                                    | `boolean`                           | `false`     |
+| `form`         | `form`          | ID of the associated native form, allowing association outside the form element.                                                                             | `string \| undefined`               | `undefined` |
+| `mode`         | `mode`          | Picker presentation: compact, standard or full.                                                                                                              | `"compact" \| "full" \| "standard"` | `"compact"` |
+| `name`         | `name`          | Native form ownership; the editor itself never submits a query.                                                                                              | `string \| undefined`               | `undefined` |
+| `nativeAttrs`  | --              | Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.                     | `any \| string \| undefined`        | `undefined` |
+| `readonly`     | `readonly`      | Allow reading without user modification.                                                                                                                     | `boolean`                           | `false`     |
+| `required`     | `required`      | Enables the component’s native required-value constraint; the accepted domain value determines validity.                                                     | `boolean`                           | `false`     |
+| `styleValue`   | `stylevalue`    | Inline CSS declaration string applied to the component’s rendered element.                                                                                   | `string \| undefined`               | `undefined` |
+| `value`        | `value`         | Accepted confirmed hex color. Valid three- or six-digit hex is normalized to uppercase six-digit form; a defined initial value enables controlled ownership. | `string \| undefined`               | `undefined` |
 
 
 ## Events

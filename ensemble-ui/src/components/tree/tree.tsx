@@ -19,9 +19,13 @@ export class EUITree {
 
     @Element() hostEl!: HTMLElement;
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Enables expandable/collapsible branches; expandable nodes use their id. */
     @Prop() collapse: boolean = false;
+    /** Hierarchical tree nodes with Title, optional id, Action callback and Children. */
     @Prop() data: TreeData[] = [];
 
     @State() private refresh = 0;

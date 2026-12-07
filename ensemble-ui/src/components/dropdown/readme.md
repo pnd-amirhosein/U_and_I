@@ -7,25 +7,25 @@
 
 ## Properties
 
-| Property           | Attribute       | Description                                                     | Type                         | Default     |
-| ------------------ | --------------- | --------------------------------------------------------------- | ---------------------------- | ----------- |
-| `compact`          | `compact`       |                                                                 | `boolean \| undefined`       | `false`     |
-| `data`             | --              |                                                                 | `any[]`                      | `[]`        |
-| `defaultSelection` | --              | Initial uncontrolled selection.                                 | `unknown`                    | `undefined` |
-| `defaultValue`     | `defaultvalue`  |                                                                 | `string`                     | `''`        |
-| `disabled`         | `disabled`      | Prevent user interaction.                                       | `boolean`                    | `false`     |
-| `displayField`     | `displayfield`  |                                                                 | `string \| undefined`        | `undefined` |
-| `form`             | `form`          |                                                                 | `string \| undefined`        | `undefined` |
-| `loading`          | `loading`       | Pending work; does not lock editable text/search controls.      | `boolean`                    | `false`     |
-| `name`             | `name`          | Native form ownership; the editor itself never submits a query. | `string \| undefined`        | `undefined` |
-| `nativeAttrs`      | --              |                                                                 | `any \| string \| undefined` | `undefined` |
-| `noClearButton`    | `noclearbutton` |                                                                 | `boolean`                    | `false`     |
-| `placeholder`      | `placeholder`   |                                                                 | `string`                     | `''`        |
-| `readonly`         | `readonly`      | Allow reading without user modification.                        | `boolean`                    | `false`     |
-| `required`         | `required`      |                                                                 | `boolean`                    | `false`     |
-| `styleValue`       | `stylevalue`    |                                                                 | `string \| undefined`        | `undefined` |
-| `suggestions`      | --              |                                                                 | `any[]`                      | `[]`        |
-| `value`            | --              | Selected item; null clears. Set as a DOM property.              | `unknown`                    | `undefined` |
+| Property           | Attribute       | Description                                                                                                                              | Type                         | Default     |
+| ------------------ | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | ----------- |
+| `compact`          | `compact`       | Uses the compact visual layout.                                                                                                          | `boolean \| undefined`       | `false`     |
+| `data`             | --              | Collection of selectable items used for filtering and selection.                                                                         | `any[]`                      | `[]`        |
+| `defaultSelection` | --              | Initial uncontrolled selection.                                                                                                          | `unknown`                    | `undefined` |
+| `defaultValue`     | `defaultvalue`  | Legacy initial or updated display text, ignored in managed selection mode; use defaultSelection for an initial domain item.              | `string`                     | `''`        |
+| `disabled`         | `disabled`      | Prevent user interaction.                                                                                                                | `boolean`                    | `false`     |
+| `displayField`     | `displayfield`  | Property path used to derive the display label from an item object.                                                                      | `string \| undefined`        | `undefined` |
+| `form`             | `form`          | ID of the associated native form, allowing association outside the form element.                                                         | `string \| undefined`        | `undefined` |
+| `loading`          | `loading`       | Pending work; does not lock editable text/search controls.                                                                               | `boolean`                    | `false`     |
+| `name`             | `name`          | Native form ownership; the editor itself never submits a query.                                                                          | `string \| undefined`        | `undefined` |
+| `nativeAttrs`      | --              | Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. | `any \| string \| undefined` | `undefined` |
+| `noClearButton`    | `noclearbutton` | Hides the editor’s clear action without changing its accepted value.                                                                     | `boolean`                    | `false`     |
+| `placeholder`      | `placeholder`   | Hint displayed when the text editor is empty; not a replacement for an accessible label.                                                 | `string`                     | `''`        |
+| `readonly`         | `readonly`      | Allow reading without user modification.                                                                                                 | `boolean`                    | `false`     |
+| `required`         | `required`      | Enables the component’s native required-value constraint; the accepted domain value determines validity.                                 | `boolean`                    | `false`     |
+| `styleValue`       | `stylevalue`    | Inline CSS declaration string applied to the component’s rendered element.                                                               | `string \| undefined`        | `undefined` |
+| `suggestions`      | --              | Current filtered suggestion collection, maintained by the component during interaction.                                                  | `any[]`                      | `[]`        |
+| `value`            | --              | Selected item; null clears. Set as a DOM property.                                                                                       | `unknown`                    | `undefined` |
 
 
 ## Events

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.91
+
+### EUI-10.03 · Properties, types and defaults
+
+- Complete descriptive JSDoc for all 336 properties, preserving existing deprecation tags and runtime declarations. Add optional schema-1 property documentation records with source type, description, initializer classification and deprecation marker. Enforce source/manifest documentation parity in package verification and report completeness in `audit:metadata`. Document shared types, value ownership, legacy aliases and effective-default distinctions in `docs/PROPERTY-REFERENCE.md`. Seven new tooling regressions. No runtime, CSS, dependency or export changes.
+
 ## 0.0.90
 
 ### EUI-10.02 · Component discovery

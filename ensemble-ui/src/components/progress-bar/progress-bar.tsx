@@ -13,9 +13,13 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 export class EUIProgressbar {
     @Element() hostEl!: HTMLElement;
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Visual size on the shared sm, md and lg scale. */
     @Prop() size: ComponentSize = "md";
+    /** Determinate progress ratio from 0 to 1, not a percentage from 0 to 100. */
     @Prop() value: number = 0;
 
     render() {

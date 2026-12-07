@@ -8,9 +8,13 @@ import { inheritIconPaint } from './iconPaint';
 export class EUIIcon {
   @Element() hostEl!: HTMLElement;
 
+  /** Inline CSS declaration string applied to the component’s rendered element. */
   @Prop({ attribute: "styleValue" }) styleValue?: string;
+  /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
   @Prop() nativeAttrs?: Record<string, any>;
+  /** Name of the artwork in the EUI icon registry. */
   @Prop() name: string = '';
+  /** Icon artwork variant: solid, outline, mini or micro. */
   @Prop() type: 'solid' | 'outline' | 'mini' | 'micro' = 'micro';
 
   @State() svg: string = '';

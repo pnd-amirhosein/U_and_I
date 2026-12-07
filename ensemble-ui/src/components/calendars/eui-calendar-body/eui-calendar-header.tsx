@@ -15,12 +15,17 @@ import { readField } from 'packages/core/utils/helpers/deep';
 export class EUICalendarHeader {
     @Element() hostEl!: HTMLElement;
 
+    /** Date displayed in the header and used for navigation context. */
     @Prop({ attribute: "selectedDate" }) selectedDate?: Date;
+    /** Enables calendar navigation or selection interactions for this component. */
     @Prop() interactive: boolean = true;
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
 
+    /** Calendar view granularity: year, month, week or day. */
     @Prop({ attribute: "calendarViewMode" }) calendarViewMode: CalendarViewEnum = CalendarViewEnum.year;
 
     @Event() dateChange?: EventEmitter<Date>;

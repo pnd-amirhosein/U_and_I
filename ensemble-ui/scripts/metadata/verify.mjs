@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { compareArtifact, sourceComponents } from './audit.mjs';
 import { compareDiscovery, readCatalog } from './catalog.mjs';
+import { comparePropertyDocumentation } from './property-docs.mjs';
 
 /** Validate the built inventory against authored contracts, not hardcoded counts. */
 export function verifyMetadata(root, manifest = JSON.parse(readFileSync(join(root, 'dist/metadata/manifest.json'), 'utf8'))) {
@@ -20,6 +21,8 @@ export function verifyMetadata(root, manifest = JSON.parse(readFileSync(join(roo
   for (const row of comparison.components) {
     if (Object.values(row.members.props).some(names => names.length)) throw Error(`Metadata property parity failed: ${row.tag} ${JSON.stringify(row.members.props)}`);
   }
+  const propertyReference = comparePropertyDocumentation(source, manifest.components);
+  if (!propertyReference.passed) throw Error(`Metadata property documentation parity failed: ${JSON.stringify(propertyReference)}`);
   if (!readFileSync(join(root, 'dist/metadata/index.d.ts')).equals(readFileSync(join(root, 'scripts/metadata/types/manifest.ts')))) throw Error('Stale metadata type contract');
-  return { components: source.length, props: source.reduce((n, c) => n + c.members.Prop.length, 0), discovery };
+  return { components: source.length, props: source.reduce((n, c) => n + c.members.Prop.length, 0), discovery, propertyReference };
 }

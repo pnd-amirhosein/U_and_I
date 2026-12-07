@@ -28,6 +28,7 @@ export class EUIInput {
   @Prop() defaultValue?: string;
   private controlled = false;
 
+  /** Synchronous text validation rules, including required, length, pattern and custom callback checks. */
   @Prop() validation?: Validation;
   /** External invalid state; false never overrides a failed local rule. */
   @Prop() invalid: boolean = false;
@@ -35,16 +36,27 @@ export class EUIInput {
   @Prop() errorMessage?: string;
   /** Show local feedback immediately or after the first enabled blur. */
   @Prop() validationDisplay: ValidationDisplay = 'immediate';
+  /** Fallback validation feedback configuration with a message and danger or success type. */
   @Prop() alert: Alert = { message: "There's an error!", type: "danger" };
+  /** Input surface treatment: normal, outline or text-input. */
   @Prop() mode: 'normal' | 'outline' | 'text-input' = 'normal';
+  /** Native input type; number and password also enable component-specific controls. */
   @Prop() type: HTMLInputElement['type'] = 'text';
+  /** Hint displayed when the text editor is empty; not a replacement for an accessible label. */
   @Prop() placeholder: string = '';
+  /** Numeric increment used by number-mode step actions. */
   @Prop() step: number = 1;
+  /** Lower numeric bound used by number-mode step actions. */
   @Prop() min?: number;
+  /** Upper numeric bound used by number-mode step actions. */
   @Prop() max?: number;
+  /** Uses the compact visual layout. */
   @Prop() compact?: boolean = false
+  /** Allows the clear action for nonempty editable content unless noClearButton suppresses it. */
   @Prop({ attribute: "showClear" }) showClear?: boolean = true;
+  /** Inline CSS declaration string applied to the component’s rendered element. */
   @Prop({ attribute: "styleValue" }) styleValue?: string;
+  /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
   @Prop() nativeAttrs?: Record<string, any>;
   /** Prevent user interaction. */
   @Prop() disabled: boolean = false;
@@ -64,6 +76,7 @@ export class EUIInput {
   private get interactionLocked() {
     return this.interactionDisabled || this.interactionReadonly;
   }
+  /** Hides the editor’s clear action without changing its accepted value. */
   @Prop({ attribute: "noClearButton" }) noClearButton: boolean = false;
 
 

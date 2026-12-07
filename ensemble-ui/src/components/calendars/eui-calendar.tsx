@@ -12,12 +12,19 @@ import type { CalendarEventType, HolidayEventType } from 'packages/core/utils/he
 export class EUICalendar {
     @Element() hostEl!: HTMLElement;
 
+    /** Calendar navigation and selection context, initialized to the current date. */
     @Prop({ attribute: "selectedDate" }) selectedDate: Date = new Date();
+    /** Enables calendar navigation or selection interactions for this component. */
     @Prop() interactive: boolean = true;
+    /** Holiday dataset selection: none, international, persian or both. */
     @Prop({ attribute: "holidayEventType" }) holidayEventType: HolidayEventType = "none";
+    /** Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days. */
     @Prop({ attribute: "calendarEvents" }) calendarEvents: CalendarEventType[] = [];
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Calendar view granularity: year, month, week or day. */
     @Prop({ attribute: "calendarViewMode" }) calendarViewMode: CalendarViewEnum = CalendarViewEnum.year;
 
     @State() currentDate: Date = new Date();

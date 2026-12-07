@@ -7,15 +7,15 @@
 
 ## Properties
 
-| Property           | Attribute          | Description | Type                                                                                               | Default                 |
-| ------------------ | ------------------ | ----------- | -------------------------------------------------------------------------------------------------- | ----------------------- |
-| `calendarEvents`   | --                 |             | `CalendarEventType[]`                                                                              | `[]`                    |
-| `calendarViewMode` | `calendarviewmode` |             | `CalendarViewEnum.day \| CalendarViewEnum.month \| CalendarViewEnum.week \| CalendarViewEnum.year` | `CalendarViewEnum.year` |
-| `holidayEventType` | `holidayeventtype` |             | `"both" \| "international" \| "none" \| "persian"`                                                 | `"none"`                |
-| `interactive`      | `interactive`      |             | `boolean`                                                                                          | `true`                  |
-| `nativeAttrs`      | --                 |             | `any \| string \| undefined`                                                                       | `undefined`             |
-| `selectedDate`     | --                 |             | `Date`                                                                                             | `new Date()`            |
-| `styleValue`       | `stylevalue`       |             | `string \| undefined`                                                                              | `undefined`             |
+| Property           | Attribute          | Description                                                                                                                              | Type                                                                                               | Default                 |
+| ------------------ | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ----------------------- |
+| `calendarEvents`   | --                 | Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days.                    | `CalendarEventType[]`                                                                              | `[]`                    |
+| `calendarViewMode` | `calendarviewmode` | Calendar view granularity: year, month, week or day.                                                                                     | `CalendarViewEnum.day \| CalendarViewEnum.month \| CalendarViewEnum.week \| CalendarViewEnum.year` | `CalendarViewEnum.year` |
+| `holidayEventType` | `holidayeventtype` | Holiday dataset selection: none, international, persian or both.                                                                         | `"both" \| "international" \| "none" \| "persian"`                                                 | `"none"`                |
+| `interactive`      | `interactive`      | Enables calendar navigation or selection interactions for this component.                                                                | `boolean`                                                                                          | `true`                  |
+| `nativeAttrs`      | --                 | Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. | `any \| string \| undefined`                                                                       | `undefined`             |
+| `selectedDate`     | --                 | Calendar navigation and selection context, initialized to the current date.                                                              | `Date`                                                                                             | `new Date()`            |
+| `styleValue`       | `stylevalue`       | Inline CSS declaration string applied to the component’s rendered element.                                                               | `string \| undefined`                                                                              | `undefined`             |
 
 
 ## Dependencies

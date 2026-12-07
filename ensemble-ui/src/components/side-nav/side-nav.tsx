@@ -11,10 +11,15 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 export class EUISidenav {
     @Element() hostEl!: HTMLElement;
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Full-height navigation or compact floating navigation layout. */
     @Prop() size: "full" | "compact" = "full"
+    /** Start alignment or the default middle layout for navigation regions. */
     @Prop() mode: "middle" | "start" = "middle"
+    /** Left-to-right or right-to-left navigation direction. */
     @Prop() direction: "rtl" | "ltr" = "ltr";
 
     private contentObserver?: MutationObserver;

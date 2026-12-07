@@ -7,22 +7,22 @@
 
 ## Properties
 
-| Property       | Attribute       | Description                                                                             | Type                                          | Default        |
-| -------------- | --------------- | --------------------------------------------------------------------------------------- | --------------------------------------------- | -------------- |
-| `alignment`    | `alignment`     | <span style="color:red">**[DEPRECATED]**</span> Use orientation.<br/><br/>              | `"horizontal" \| "vertical"`                  | `"horizontal"` |
-| `defaultValue` | `default-value` | Initial value for self-managed controls.                                                | `null \| string \| undefined`                 | `undefined`    |
-| `disabled`     | `disabled`      | Prevent user interaction.                                                               | `boolean`                                     | `false`        |
-| `form`         | `form`          |                                                                                         | `string \| undefined`                         | `undefined`    |
-| `name`         | `name`          | Native form ownership; the editor itself never submits a query.                         | `string \| undefined`                         | `undefined`    |
-| `nativeAttrs`  | --              |                                                                                         | `any \| string \| undefined`                  | `undefined`    |
-| `orientation`  | `orientation`   | Axis of the radio group; overrides alignment when supplied.                             | `"horizontal" \| "vertical" \| undefined`     | `undefined`    |
-| `readonly`     | `readonly`      | Allow reading without user modification.                                                | `boolean`                                     | `false`        |
-| `required`     | `required`      |                                                                                         | `boolean`                                     | `false`        |
-| `selected`     | `selected`      | <span style="color:red">**[DEPRECATED]**</span> Use value.<br/><br/>                    | `string \| undefined`                         | `undefined`    |
-| `stacked`      | `stacked`       |                                                                                         | `boolean`                                     | `false`        |
-| `styleValue`   | `stylevalue`    |                                                                                         | `string \| undefined`                         | `undefined`    |
-| `value`        | `value`         | Selected radio value; null means no selection. Uses legacy mutable behavior in v0.0.18. | `null \| string \| undefined`                 | `undefined`    |
-| `valueMode`    | `value-mode`    | Explicit value ownership; fixed at initialization.                                      | `"controlled" \| "uncontrolled" \| undefined` | `undefined`    |
+| Property       | Attribute       | Description                                                                                                                                         | Type                                          | Default        |
+| -------------- | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | -------------- |
+| `alignment`    | `alignment`     | <span style="color:red">**[DEPRECATED]**</span> Use orientation.<br/><br/>Legacy layout axis; orientation takes precedence when supplied.           | `"horizontal" \| "vertical"`                  | `"horizontal"` |
+| `defaultValue` | `default-value` | Initial value for self-managed controls.                                                                                                            | `null \| string \| undefined`                 | `undefined`    |
+| `disabled`     | `disabled`      | Prevent user interaction.                                                                                                                           | `boolean`                                     | `false`        |
+| `form`         | `form`          | ID of the associated native form, allowing association outside the form element.                                                                    | `string \| undefined`                         | `undefined`    |
+| `name`         | `name`          | Native form ownership; the editor itself never submits a query.                                                                                     | `string \| undefined`                         | `undefined`    |
+| `nativeAttrs`  | --              | Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.            | `any \| string \| undefined`                  | `undefined`    |
+| `orientation`  | `orientation`   | Axis of the radio group; overrides alignment when supplied.                                                                                         | `"horizontal" \| "vertical" \| undefined`     | `undefined`    |
+| `readonly`     | `readonly`      | Allow reading without user modification.                                                                                                            | `boolean`                                     | `false`        |
+| `required`     | `required`      | Enables the component’s native required-value constraint; the accepted domain value determines validity.                                            | `boolean`                                     | `false`        |
+| `selected`     | `selected`      | <span style="color:red">**[DEPRECATED]**</span> Use value.<br/><br/>Legacy selected radio value; the canonical value takes precedence when defined. | `string \| undefined`                         | `undefined`    |
+| `stacked`      | `stacked`       | Uses the stacked visual treatment instead of separate radio items.                                                                                  | `boolean`                                     | `false`        |
+| `styleValue`   | `stylevalue`    | Inline CSS declaration string applied to the component’s rendered element.                                                                          | `string \| undefined`                         | `undefined`    |
+| `value`        | `value`         | Selected radio value; null means no selection. Uses legacy mutable behavior in v0.0.18.                                                             | `null \| string \| undefined`                 | `undefined`    |
+| `valueMode`    | `value-mode`    | Explicit value ownership; fixed at initialization.                                                                                                  | `"controlled" \| "uncontrolled" \| undefined` | `undefined`    |
 
 
 ## Events

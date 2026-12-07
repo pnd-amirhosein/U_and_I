@@ -7,21 +7,21 @@
 
 ## Properties
 
-| Property           | Attribute      | Description                                                     | Type                                               | Default     |
-| ------------------ | -------------- | --------------------------------------------------------------- | -------------------------------------------------- | ----------- |
-| `defaultValue`     | --             | Initial uncontrolled selection.                                 | `unknown`                                          | `undefined` |
-| `disabled`         | `disabled`     | Prevent user interaction.                                       | `boolean`                                          | `false`     |
-| `displayField`     | `displayfield` |                                                                 | `string \| undefined`                              | `undefined` |
-| `fetchSuggestions` | --             |                                                                 | `((query: string) => Promise<any[]>) \| undefined` | `undefined` |
-| `form`             | `form`         |                                                                 | `string \| undefined`                              | `undefined` |
-| `loading`          | `loading`      | Pending work; does not lock editable text/search controls.      | `boolean`                                          | `false`     |
-| `name`             | `name`         | Native form ownership; the editor itself never submits a query. | `string \| undefined`                              | `undefined` |
-| `nativeAttrs`      | --             |                                                                 | `any \| string \| undefined`                       | `undefined` |
-| `placeholder`      | `placeholder`  |                                                                 | `string`                                           | `''`        |
-| `readonly`         | `readonly`     | Allow reading without user modification.                        | `boolean`                                          | `false`     |
-| `required`         | `required`     |                                                                 | `boolean`                                          | `false`     |
-| `styleValue`       | `stylevalue`   |                                                                 | `string \| undefined`                              | `undefined` |
-| `value`            | --             | Selected item; null clears. Set as a DOM property.              | `unknown`                                          | `undefined` |
+| Property           | Attribute      | Description                                                                                                                              | Type                                               | Default     |
+| ------------------ | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ----------- |
+| `defaultValue`     | --             | Initial uncontrolled selection.                                                                                                          | `unknown`                                          | `undefined` |
+| `disabled`         | `disabled`     | Prevent user interaction.                                                                                                                | `boolean`                                          | `false`     |
+| `displayField`     | `displayfield` | Property path used to derive the display label from an item object.                                                                      | `string \| undefined`                              | `undefined` |
+| `fetchSuggestions` | --             | Asynchronous callback receiving the typed query and returning matching items; obsolete responses are ignored.                            | `((query: string) => Promise<any[]>) \| undefined` | `undefined` |
+| `form`             | `form`         | ID of the associated native form, allowing association outside the form element.                                                         | `string \| undefined`                              | `undefined` |
+| `loading`          | `loading`      | Pending work; does not lock editable text/search controls.                                                                               | `boolean`                                          | `false`     |
+| `name`             | `name`         | Native form ownership; the editor itself never submits a query.                                                                          | `string \| undefined`                              | `undefined` |
+| `nativeAttrs`      | --             | Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. | `any \| string \| undefined`                       | `undefined` |
+| `placeholder`      | `placeholder`  | Hint displayed when the text editor is empty; not a replacement for an accessible label.                                                 | `string`                                           | `''`        |
+| `readonly`         | `readonly`     | Allow reading without user modification.                                                                                                 | `boolean`                                          | `false`     |
+| `required`         | `required`     | Enables the component’s native required-value constraint; the accepted domain value determines validity.                                 | `boolean`                                          | `false`     |
+| `styleValue`       | `stylevalue`   | Inline CSS declaration string applied to the component’s rendered element.                                                               | `string \| undefined`                              | `undefined` |
+| `value`            | --             | Selected item; null clears. Set as a DOM property.                                                                                       | `unknown`                                          | `undefined` |
 
 
 ## Events

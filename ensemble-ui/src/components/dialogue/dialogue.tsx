@@ -12,9 +12,13 @@ import { parseStyleString } from '../../../packages/core/utils/helpers/parseStyl
 export class EUIDialogue {
     @Element() hostEl!: HTMLElement;
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Semantic color treatment for the dialogue. */
     @Prop() variant: 'primary' | 'danger' | 'success' | 'warning' | 'info' = 'primary';
+    /** Text displayed in the dialogue heading. */
     @Prop({ attribute: 'headerMessage' }) headerMessage: string = "MESSAGE!"
 
     render() {

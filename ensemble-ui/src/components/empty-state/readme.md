@@ -7,13 +7,13 @@
 
 ## Properties
 
-| Property          | Attribute         | Description | Type                         | Default     |
-| ----------------- | ----------------- | ----------- | ---------------------------- | ----------- |
-| `icon`            | `icon`            |             | `string \| undefined`        | `undefined` |
-| `nativeAttrs`     | --                |             | `any \| string \| undefined` | `undefined` |
-| `primaryAction`   | `primaryaction`   |             | `string \| undefined`        | `undefined` |
-| `secondaryAction` | `secondaryaction` |             | `string \| undefined`        | `undefined` |
-| `styleValue`      | `stylevalue`      |             | `string \| undefined`        | `undefined` |
+| Property          | Attribute         | Description                                                                                                                              | Type                         | Default     |
+| ----------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | ----------- |
+| `icon`            | `icon`            | Name of the icon displayed above the empty-state content.                                                                                | `string \| undefined`        | `undefined` |
+| `nativeAttrs`     | --                | Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. | `any \| string \| undefined` | `undefined` |
+| `primaryAction`   | `primaryaction`   | Label of the optional primary action.                                                                                                    | `string \| undefined`        | `undefined` |
+| `secondaryAction` | `secondaryaction` | Label of the optional secondary action.                                                                                                  | `string \| undefined`        | `undefined` |
+| `styleValue`      | `stylevalue`      | Inline CSS declaration string applied to the component’s rendered element.                                                               | `string \| undefined`        | `undefined` |
 
 
 ## Events

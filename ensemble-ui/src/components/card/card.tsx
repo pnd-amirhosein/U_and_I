@@ -12,10 +12,15 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 export class EUICard {
     @Element() hostEl!: HTMLElement;
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Image source used by the card layout. */
     @Prop() img: string = "";
+    /** Horizontal or vertical layout axis. */
     @Prop() orientation: Orientation = "vertical";
+    /** Card presentation: classic, belt, lollipop, gem or flag. */
     @Prop() mode: "classic" | "belt" | "lollipop" | "gem" | "flag" = 'classic';
 
     componentWillLoad() {

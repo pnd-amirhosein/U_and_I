@@ -15,7 +15,9 @@ import { TabData } from 'packages/core/utils/helpers/types';
 export class EUITab {
     @Element() hostEl!: HTMLElement;
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
     /** Allow reading without user modification. */
     @Prop() readonly: boolean = false;
@@ -31,10 +33,16 @@ export class EUITab {
     private get interactionLocked() {
         return this.interactionDisabled || this.interactionReadonly;
     }
+    /** Prevents user activation and value changes; external property writes remain available. */
     @Prop() disabled: boolean = false;
+    /** Collapses the titles of unselected tabs. */
     @Prop() collapse: boolean = false;
+    /** Tab descriptors with title, optional icon and badgeCounter; legacy Title and Icon names are also accepted. */
     @Prop() data: TabData[] = [];
-    /** @deprecated Use value for the selected tab index. */
+    /**
+     * Legacy zero-based tab index; the canonical value takes precedence when supplied.
+     * @deprecated Use value for the selected tab index.
+     */
     @Prop({ attribute: "selectedTab" }) selectedTab: number = 0;
     /** Zero-based selected tab index. Uses legacy mutable behavior in v0.0.18. */
     @Prop({ mutable: true }) value?: number;

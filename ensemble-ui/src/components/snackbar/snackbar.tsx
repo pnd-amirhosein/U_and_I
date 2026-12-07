@@ -24,23 +24,32 @@ export class EUISnackbar {
 
     @Element() hostEl!: HTMLElement;
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: 'styleValue' }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
 
+    /** Shows the manual dismissal action when true. */
     @Prop() dismiss: boolean = false;
 
+    /** Semantic notification color and default icon treatment. */
     @Prop()
     variant: 'danger' | 'success' | 'warning' | 'neutral' | 'info' = 'info';
 
+    /** Optional notification heading. */
     @Prop() header?: string;
+    /** Optional icon name overriding the notification’s variant artwork. */
     @Prop() icon?: string;
 
+    /** Notification message text. */
     @Prop()
     message: string = 'Placeholder for message';
 
+    /** Automatic dismissal delay in milliseconds; nonpositive or nonfinite values disable the timer. */
     @Prop({ attribute: 'awakeTime' })
     awakeTime: number = 1000;
 
+    /** Application-owned visibility flag; dismissal requests do not assign this property. */
     @Prop()
     open: boolean = false;
 

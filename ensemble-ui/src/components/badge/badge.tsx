@@ -11,9 +11,13 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 export class EUIBadge {
     @Element() hostEl!: HTMLElement;
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Badge content presentation: blank, icon, number, text-icon or text. */
     @Prop() type: 'blank' | 'icon' | 'number' | 'text-icon' | 'text' = 'blank';
+    /** Badge color and border treatment. */
     @Prop() color: 'primary' | 'success' | 'warning' | 'danger' | 'outline' | 'outline-filled' | 'pending' = 'primary';
 
     render() {

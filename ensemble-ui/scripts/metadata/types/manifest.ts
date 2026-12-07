@@ -24,7 +24,17 @@ export interface ManifestPropConfig {
   reflect?: boolean;
 }
 
+/** Source documentation, not evaluated runtime defaults or a full type-checker result. */
+export interface ManifestPropDocumentation {
+  description: string;
+  declaredType: string | null;
+  defaultKind: 'none' | 'literal' | 'expression';
+  deprecated: boolean;
+}
+
 export interface ManifestProp {
+  /** Present from v0.0.91; optional for older manifests. */
+  documentation?: ManifestPropDocumentation;
   name: string;
   type: ManifestPropType;
   defaultValue?: string;

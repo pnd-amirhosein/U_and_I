@@ -7,12 +7,12 @@
 
 ## Properties
 
-| Property      | Attribute    | Description | Type                                                                                            | Default     |
-| ------------- | ------------ | ----------- | ----------------------------------------------------------------------------------------------- | ----------- |
-| `color`       | `color`      |             | `"danger" \| "outline" \| "outline-filled" \| "pending" \| "primary" \| "success" \| "warning"` | `'primary'` |
-| `nativeAttrs` | --           |             | `any \| string \| undefined`                                                                    | `undefined` |
-| `styleValue`  | `stylevalue` |             | `string \| undefined`                                                                           | `undefined` |
-| `type`        | `type`       |             | `"blank" \| "icon" \| "number" \| "text" \| "text-icon"`                                        | `'blank'`   |
+| Property      | Attribute    | Description                                                                                                                              | Type                                                                                            | Default     |
+| ------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------- |
+| `color`       | `color`      | Badge color and border treatment.                                                                                                        | `"danger" \| "outline" \| "outline-filled" \| "pending" \| "primary" \| "success" \| "warning"` | `'primary'` |
+| `nativeAttrs` | --           | Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. | `any \| string \| undefined`                                                                    | `undefined` |
+| `styleValue`  | `stylevalue` | Inline CSS declaration string applied to the component’s rendered element.                                                               | `string \| undefined`                                                                           | `undefined` |
+| `type`        | `type`       | Badge content presentation: blank, icon, number, text-icon or text.                                                                      | `"blank" \| "icon" \| "number" \| "text" \| "text-icon"`                                        | `'blank'`   |
 
 
 ## Slots

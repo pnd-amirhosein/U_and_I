@@ -20,15 +20,25 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 export class EUIDayView {
     @Element() hostEl!: HTMLElement;
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Gregorian calendar year used to construct the displayed dates. */
     @Prop() year!: number;
+    /** Zero-based Gregorian month index (January is 0). */
     @Prop() month!: number; // 0-based
+    /** Week context supplied by the Calendar; day rendering uses selectedDate or the year/month/day fallback. */
     @Prop() week!: number; // 0-based
+    /** Zero-based day-of-month fallback used when selectedDate is not valid. */
     @Prop() day!: number; // 0-based
+    /** Date used to render the day timeline; invalid or absent dates fall back to the date parts. */
     @Prop({ attribute: "selectedDate" }) selectedDate!: Date;
+    /** Enables calendar navigation or selection interactions for this component. */
     @Prop() interactive: boolean = true;
+    /** Holiday dataset selection: none, international, persian or both. */
     @Prop({ attribute: "holidayEventType" }) holidayEventType: HolidayEventType = "none";
+    /** Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days. */
     @Prop({ attribute: "calendarEvents" }) calendarEvents: CalendarEventType[] = [];
 
     @Event() dayClick?: EventEmitter<Date>;

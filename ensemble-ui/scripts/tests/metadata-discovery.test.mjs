@@ -112,14 +112,16 @@ test('actual complete generation is deterministic and preserves property shape a
 }));
 test('package metadata verifier and advisory audit detect stale or missing discovery and property drift',async()=>temporary(async dir=>{
   // Copy only the small source fixture required by the verifier, not the repository.
-  const source=`@Component({tag:'eui-demo'}) class Demo { @Prop() value: string = 'seed'; }`;
+  const source=`@Component({tag:'eui-demo'}) class Demo {
+  /** Initial demo value. */
+  @Prop() value: string = 'seed'; }`;
   put(dir,'src/components/demo/demo.tsx',source);
   put(dir,'scripts/metadata/catalog.json',JSON.stringify({'eui-demo':entry}));
   put(dir,'scripts/metadata/config.ts',`export const PATHS={componentsGlob:'src/components/**/*.tsx'}`);
   put(dir,'package.json','{"version":"0.0.90"}');
   put(dir,'scripts/metadata/types/manifest.ts','export interface Example {}');
   put(dir,'dist/metadata/index.d.ts','export interface Example {}');
-  const manifest={schemaVersion:1,components:{'eui-demo':{sourceFile:'src/components/demo/demo.tsx',discovery:entry,props:[{name:'value',defaultValue:"'seed'",optional:false}],tokens:[]}}};
+  const manifest={schemaVersion:1,components:{'eui-demo':{sourceFile:'src/components/demo/demo.tsx',discovery:entry,props:[{name:'value',defaultValue:"'seed'",optional:false,documentation:{description:'Initial demo value.',declaredType:'string',defaultKind:'literal',deprecated:false}}],tokens:[]}}};
   put(dir,'dist/metadata/manifest.json',JSON.stringify(manifest));
   assert.equal(verifyMetadata(dir).components,1);
   assert.equal(auditDocumentation(dir).discovery.manifest.passed,true);

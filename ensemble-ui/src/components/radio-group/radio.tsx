@@ -14,7 +14,9 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 export class EUIRadio {
   @Element() hostEl!: HTMLElement;
 
+  /** Inline CSS declaration string applied to the component’s rendered element. */
   @Prop({ attribute: "styleValue" }) styleValue?: string;
+  /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
   @Prop() nativeAttrs?: Record<string, any>;
   /** Allow reading without user modification. */
   @Prop() readonly: boolean = false;
@@ -30,8 +32,11 @@ export class EUIRadio {
   private get interactionLocked() {
     return this.interactionDisabled || this.interactionReadonly;
   }
+  /** String domain value identifying the radio option. */
   @Prop() value!: string;
+  /** Whether this radio option is selected. */
   @Prop({ mutable: true }) checked: boolean = false;
+  /** Prevents user activation and value changes; external property writes remain available. */
   @Prop() disabled: boolean = false;
 
   @Event() selected?: EventEmitter<string>;

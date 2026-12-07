@@ -137,3 +137,7 @@ Run `npm run --silent audit:metadata > metadata-audit-089.json` from `ensemble-u
 ## Component discovery (EUI-10.02)
 
 `npm run metadata` walks `src/components` recursively, extracts literal Stencil registrations and their properties, resolves existing token metadata, validates the authored `scripts/metadata/catalog.json` against the extracted tags, and publishes discovery fields in the existing manifest. No new export or runtime dependency. `npm run verify:metadata` checks the generated catalog, source paths, property names, initializer expressions, optionality and copied metadata declaration; `verify:package` invokes the same check. `audit:metadata` remains advisory and distinguishes catalog descriptions from source JSDoc. Add a catalog entry when adding a registration; do not use role or category as a registration filter.
+
+### Property documentation (EUI-10.03)
+
+`metadata` extracts JSDoc and source type spelling with a syntax-only initializer classification. `verify:metadata` rejects missing or stale property documentation as well as discovery drift. `audit:metadata` exposes `propertyReference` with counts, missing descriptions and manifest differences. No initializer code is evaluated.

@@ -21,7 +21,9 @@ export class EUIAutoComplete {
   @Element() hostEl!: HTMLElement;
     /** Native form ownership; the editor itself never submits a query. */
     @Prop({ reflect: true }) name?: string;
+    /** ID of the associated native form, allowing association outside the form element. */
     @Prop({ reflect: true }) form?: string;
+    /** Enables the component’s native required-value constraint; the accepted domain value determines validity. */
     @Prop({ reflect: true }) required: boolean = false;
     @AttachInternals() formInternals!: ElementInternals;
     @State() private formDisabled = false;
@@ -56,10 +58,15 @@ export class EUIAutoComplete {
     }
 
 
+  /** Hint displayed when the text editor is empty; not a replacement for an accessible label. */
   @Prop() placeholder: string = '';
+  /** Asynchronous callback receiving the typed query and returning matching items; obsolete responses are ignored. */
   @Prop({ attribute: "fetchSuggestions" }) fetchSuggestions?: (query: string) => Promise<any[]>;
+  /** Property path used to derive the display label from an item object. */
   @Prop({ attribute: "displayField" }) displayField?: string;
+  /** Inline CSS declaration string applied to the component’s rendered element. */
   @Prop({ attribute: "styleValue" }) styleValue?: string;
+  /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
   @Prop() nativeAttrs?: Record<string, any>;
   /** Prevent user interaction. */
   @Prop() disabled: boolean = false;

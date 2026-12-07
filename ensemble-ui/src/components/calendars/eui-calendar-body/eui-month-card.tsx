@@ -17,15 +17,23 @@ export class EUIMonthCard {
     @Element() hostEl!: HTMLElement;
     private navigation = new NavigationCells();
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Gregorian calendar year used to construct the displayed dates. */
     @Prop() year!: number;
+    /** Zero-based Gregorian month index (January is 0). */
     @Prop() month!: number; // 0-based
+    /** Initial selected day, or externally owned highlight when selectionControlled is true. */
     @Prop({ attribute: "selectedDate" }) selectedDate?: Date;
     /** When true, the parent owns the selected day (undefined means empty). */
     @Prop() selectionControlled: boolean = false;
+    /** Enables calendar navigation or selection interactions for this component. */
     @Prop() interactive: boolean = true;
+    /** Holiday dataset selection: none, international, persian or both. */
     @Prop({ attribute: "holidayEventType" }) holidayEventType: HolidayEventType = "none";
+    /** Displays the card’s heading when true. */
     @Prop() showHeader: boolean = true
 
     @Event() dayClick?: EventEmitter<Date>;

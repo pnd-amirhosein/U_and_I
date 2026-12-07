@@ -1,5 +1,6 @@
 import type {
   ManifestPropConfig,
+  ManifestPropDocumentation,
   ManifestPropType,
   ManifestToken
 } from './manifest';
@@ -7,6 +8,7 @@ import type {
 /** Internal extraction shape. Never shipped. */
 export interface RawProp {
   name: string;
+  documentation: ManifestPropDocumentation;
   type?: string;
   defaultValue?: string;
   optional: boolean;
@@ -23,6 +25,7 @@ export interface RawComponent {
 /** Internal normalized shape used between pipeline steps. */
 export interface NormalizedProp {
   name: string;
+  documentation: ManifestPropDocumentation;
   type: ManifestPropType;
   defaultValue?: string;
   optional: boolean;

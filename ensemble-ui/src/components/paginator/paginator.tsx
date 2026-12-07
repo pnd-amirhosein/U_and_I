@@ -15,7 +15,9 @@ import { classNames } from 'packages/core/utils/helpers/classNames';
 export class EUIPaginator {
     @Element() hostEl!: HTMLElement;
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
     /** Allow reading without user modification. */
     @Prop() readonly: boolean = false;
@@ -31,7 +33,10 @@ export class EUIPaginator {
     private get interactionLocked() {
         return this.interactionDisabled || this.interactionReadonly;
     }
-    /** @deprecated Use value for the current page. */
+    /**
+     * Legacy initial one-based page number; defaultValue takes precedence in uncontrolled mode.
+     * @deprecated Use value for the current page.
+     */
     @Prop({ attribute: "defaultCurrentPage" }) defaultCurrentPage: number = 1;
     /** One-based current page. Uses legacy mutable behavior in v0.0.18. */
     @Prop({ mutable: true }) value?: number;
@@ -40,7 +45,9 @@ export class EUIPaginator {
     /** Initial value for self-managed controls. */
     @Prop() defaultValue?: number;
     private controlled = false;
+    /** Total page count; normalized to an integer of at least one. */
     @Prop({ attribute: "totalPages" }) totalPages: number = 1;
+    /** Prevents user activation and value changes; external property writes remain available. */
     @Prop() disabled: boolean = false;
 
     @State() paginatorFormat: (number | string)[] = [];

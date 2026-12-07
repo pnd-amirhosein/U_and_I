@@ -7,6 +7,7 @@ import { PATHS, ROOT } from '../config';
 import type { ManifestPropConfig } from '../types/manifest';
 import type { RawComponent, RawProp } from '../types/pipeline';
 import { writeJson } from '../utils/json';
+import { propertyDocumentation } from '../property-docs.mjs';
 
 function decoratorsOf(node: ts.Node): readonly ts.Decorator[] {
   return ts.canHaveDecorators(node) ? ts.getDecorators(node) ?? [] : [];
@@ -106,6 +107,7 @@ function extractProp(node: ts.PropertyDeclaration, source: ts.SourceFile, unions
 
   return {
     name: node.name.getText(source),
+    documentation: propertyDocumentation(node, source),
     type: resolvePropType(node.type, source, unions),
     defaultValue: node.initializer?.getText(source),
     optional: Boolean(node.questionToken),

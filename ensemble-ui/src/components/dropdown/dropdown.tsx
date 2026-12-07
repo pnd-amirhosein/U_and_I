@@ -22,7 +22,9 @@ export class EUIDropdown {
     @Element() hostEl!: HTMLElement;
     /** Native form ownership; the editor itself never submits a query. */
     @Prop({ reflect: true }) name?: string;
+    /** ID of the associated native form, allowing association outside the form element. */
     @Prop({ reflect: true }) form?: string;
+    /** Enables the component’s native required-value constraint; the accepted domain value determines validity. */
     @Prop({ reflect: true }) required: boolean = false;
     @AttachInternals() formInternals!: ElementInternals;
     @State() private formDisabled = false;
@@ -62,7 +64,9 @@ export class EUIDropdown {
     }
 
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
     /** Prevent user interaction. */
     @Prop() disabled: boolean = false;
@@ -88,12 +92,19 @@ export class EUIDropdown {
     @Prop() defaultSelection?: unknown;
     private controlled = false;
     private managedSelection = false;
+    /** Property path used to derive the display label from an item object. */
     @Prop({ attribute: "displayField" }) displayField?: string;
+    /** Hint displayed when the text editor is empty; not a replacement for an accessible label. */
     @Prop() placeholder: string = '';
+    /** Collection of selectable items used for filtering and selection. */
     @Prop() data: any[] = [];
+    /** Current filtered suggestion collection, maintained by the component during interaction. */
     @Prop() suggestions: any[] = [];
+    /** Legacy initial or updated display text, ignored in managed selection mode; use defaultSelection for an initial domain item. */
     @Prop({ attribute: "defaultValue" }) defaultValue: string = ''
+    /** Hides the editor’s clear action without changing its accepted value. */
     @Prop({ attribute: "noClearButton" }) noClearButton: boolean = false;
+    /** Uses the compact visual layout. */
     @Prop() compact?: boolean = false
 
     @Event() itemSelected?: EventEmitter<any>;

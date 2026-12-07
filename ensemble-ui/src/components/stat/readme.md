@@ -7,12 +7,12 @@
 
 ## Properties
 
-| Property      | Attribute     | Description | Type                                      | Default        |
-| ------------- | ------------- | ----------- | ----------------------------------------- | -------------- |
-| `data`        | `data`        |             | `any`                                     | `undefined`    |
-| `nativeAttrs` | --            |             | `any \| string \| undefined`              | `undefined`    |
-| `orientation` | `orientation` |             | `"horizontal" \| "vertical" \| undefined` | `"horizontal"` |
-| `styleValue`  | `stylevalue`  |             | `string \| undefined`                     | `undefined`    |
+| Property      | Attribute     | Description                                                                                                                              | Type                                      | Default        |
+| ------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | -------------- |
+| `data`        | `data`        | Record of named statistics; keys supply labels and values supply displayed content.                                                      | `any`                                     | `undefined`    |
+| `nativeAttrs` | --            | Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. | `any \| string \| undefined`              | `undefined`    |
+| `orientation` | `orientation` | Horizontal or vertical layout axis.                                                                                                      | `"horizontal" \| "vertical" \| undefined` | `"horizontal"` |
+| `styleValue`  | `stylevalue`  | Inline CSS declaration string applied to the component’s rendered element.                                                               | `string \| undefined`                     | `undefined`    |
 
 
 ----------------------------------------------

@@ -21,7 +21,9 @@ export class EUIDatepicker {
     @Element() hostEl!: HTMLElement;
     /** Native form ownership; the editor itself never submits a query. */
     @Prop({ reflect: true }) name?: string;
+    /** ID of the associated native form, allowing association outside the form element. */
     @Prop({ reflect: true }) form?: string;
+    /** Enables the component’s native required-value constraint; the accepted domain value determines validity. */
     @Prop({ reflect: true }) required: boolean = false;
     @AttachInternals() formInternals!: ElementInternals;
     @State() private formDisabled = false;
@@ -56,7 +58,9 @@ export class EUIDatepicker {
     }
 
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
     /** Prevent user interaction. */
     @Prop() disabled: boolean = false;
@@ -76,13 +80,21 @@ export class EUIDatepicker {
     private get interactionLocked() {
         return this.interactionDisabled || this.interactionReadonly;
     }
+    /** Legacy display-field property retained for compatibility; managed date labels are derived from Dates. */
     @Prop({ attribute: "displayField" }) displayField?: string;
+    /** Hint displayed when the text editor is empty; not a replacement for an accessible label. */
     @Prop() placeholder: string = '';
+    /** Legacy mutable suggestions collection; cleared by Datepicker interactions rather than used as the calendar’s option source. */
     @Prop() suggestions: any[] = [];
+    /** Legacy string property retained for compatibility; it does not initialize a managed Date selection. Use defaultSelection. */
     @Prop({ attribute: "defaultValue" }) defaultValue: string = ''
+    /** Hides the editor’s clear action without changing its accepted value. */
     @Prop({ attribute: "noClearButton" }) noClearButton: boolean = false;
+    /** Legacy navigation and selection date; updates apply when managed selection is not enabled. */
     @Prop() date: Date = new Date();
+    /** Accepted selected Date or null. A defined initial value enables controlled ownership; invalid dates are treated as empty. */
     @Prop() value?: Date | null;
+    /** Initial selected Date or null in uncontrolled managed selection mode. */
     @Prop() defaultSelection?: Date | null;
     private controlled = false;
     private managedSelection = false;

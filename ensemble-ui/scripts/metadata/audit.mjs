@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 import { createRequire } from 'node:module';
 import { inspectComponents } from '../_shared/api-contracts.mjs';
 import { readCatalog, compareDiscovery } from './catalog.mjs';
+import { propertyDocumentation, comparePropertyDocumentation } from './property-docs.mjs';
 
 const ts = createRequire(import.meta.url)('typescript');
 const sorted = values => [...new Set(values)].sort();
@@ -36,7 +37,7 @@ export function inspectDocumentationSource(file, text) {
     for (const kind of ['Prop', 'Event', 'Method']) {
       members[kind] = cls.members.filter(node => decorate(node, kind)).map(node => ({
         name: node.name.getText(ast), documented: docs(node),
-        ...(kind === 'Prop' ? { type: node.type?.getText(ast) ?? null,
+        ...(kind === 'Prop' ? { documentation: propertyDocumentation(node, ast), type: node.type?.getText(ast) ?? null,
           defaultExpression: node.initializer?.getText(ast) ?? null, optional: Boolean(node.questionToken) } : {}),
       })).sort((a, b) => a.name.localeCompare(b.name));
     }
@@ -177,7 +178,10 @@ export function auditDocumentation(root) {
       categories: Object.fromEntries([...new Set(entries.map(c => c.category))].sort().map(category => [category, entries.filter(c => c.category === category).length])),
       manifest: available ? { available, ...compareDiscovery(catalog, JSON.parse(read(manifestPath)).components) } : { available } };
   })() : undefined;
-  return {schema:1,sourceVersion:JSON.parse(read(join(root,'package.json'))).version,freshnessVerified:false,
+  const manifestPath = join(root, 'dist/metadata/manifest.json');
+  const propertyReference = { available: existsSync(manifestPath), ...comparePropertyDocumentation(components,
+    existsSync(manifestPath) ? JSON.parse(read(manifestPath)).components : {}) };
+  return {schema:1,propertyReference,sourceVersion:JSON.parse(read(join(root,'package.json'))).version,freshnessVerified:false,
     method:'Read-only source AST and literal showcase occurrence inventory; existing generated artifacts only. Not a template compiler, type checker, runtime or documentation quality certification.',
     source, ...(discovery ? { discovery } : {}), generator:{pattern, included:components.filter(c=>generatorMatches(c.sourceFile,pattern)).map(c=>c.tag), omitted:components.filter(c=>!generatorMatches(c.sourceFile,pattern)).map(c=>c.tag)},
     artifacts:{manifest:artifact(root,'dist/metadata/manifest.json',components,'manifest'),stencil:artifact(root,'dist/components.json',components,'stencil')},readmes,showcases:apps.map(app=>showcase(root,app,tags)),components};

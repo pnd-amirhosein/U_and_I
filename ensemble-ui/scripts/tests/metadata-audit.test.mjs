@@ -21,7 +21,7 @@ class Demo {
 const [source] = inspectDocumentationSource('demo.tsx', sample);
 test('documentation AST distinguishes prose, tags-only comments, initializer text and optional properties',()=>{
   assert.equal(source.documented,true);
-  assert.deepEqual(source.members.Prop,[{name:'legacy',documented:false,type:'string',defaultExpression:null,optional:true},{name:'value',documented:true,type:'string',defaultExpression:"'seed'",optional:false}]);
+  assert.deepEqual(source.members.Prop.map(({documentation,...prop})=>prop),[{name:'legacy',documented:false,type:'string',defaultExpression:null,optional:true},{name:'value',documented:true,type:'string',defaultExpression:"'seed'",optional:false}]);
   assert.equal(source.members.Event[0].documented,false);
   assert.equal(source.members.Method[0].documented,true);
   assert.deepEqual(source.slots,['body']);

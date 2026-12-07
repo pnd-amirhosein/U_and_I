@@ -13,7 +13,9 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 export class EUIButton {
   @Element() hostEl!: HTMLElement;
 
+  /** Inline CSS declaration string applied to the component’s rendered element. */
   @Prop({ attribute: "styleValue" }) styleValue?: string;
+  /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
   @Prop() nativeAttrs?: Record<string, any>;
   /** Prevent user interaction. */
   @Prop() disabled: boolean = false;
@@ -23,8 +25,11 @@ export class EUIButton {
   private get interactionDisabled() {
     return this.disabled || nativeFlag(this.nativeAttrs, 'disabled');
   }
+  /** Visual size on the shared sm, md and lg scale. */
   @Prop() size: ComponentSize = "md";
+  /** Semantic button color treatment. */
   @Prop() variant: 'primary' | 'danger' | 'success' | 'warning' | 'neutral' | 'info' = 'primary';
+  /** Button surface treatment: normal, outline or text-button. */
   @Prop() mode: "normal" | "outline" | "text-button" = "normal";
 
   @Listen('click', { capture: true })

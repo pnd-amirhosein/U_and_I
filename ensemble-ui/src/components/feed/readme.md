@@ -7,12 +7,12 @@
 
 ## Properties
 
-| Property      | Attribute    | Description | Type                                                                          | Default                                                                    |
-| ------------- | ------------ | ----------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `data`        | --           |             | `FeedData[]`                                                                  | `[{ Title: "placeholder", description: "A placeholder description for" }]` |
-| `mode`        | `mode`       |             | `FeedMode.career \| FeedMode.comment \| FeedMode.events \| FeedMode.timeLine` | `FeedMode.timeLine`                                                        |
-| `nativeAttrs` | --           |             | `any \| string \| undefined`                                                  | `undefined`                                                                |
-| `styleValue`  | `stylevalue` |             | `string \| undefined`                                                         | `undefined`                                                                |
+| Property      | Attribute    | Description                                                                                                                              | Type                                                                          | Default                                                                    |
+| ------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `data`        | --           | Feed entries with Title, description and optional icon, avatar, dates and career information.                                            | `FeedData[]`                                                                  | `[{ Title: "placeholder", description: "A placeholder description for" }]` |
+| `mode`        | `mode`       | Feed presentation: timeLine, events, comment or career.                                                                                  | `FeedMode.career \| FeedMode.comment \| FeedMode.events \| FeedMode.timeLine` | `FeedMode.timeLine`                                                        |
+| `nativeAttrs` | --           | Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. | `any \| string \| undefined`                                                  | `undefined`                                                                |
+| `styleValue`  | `stylevalue` | Inline CSS declaration string applied to the component’s rendered element.                                                               | `string \| undefined`                                                         | `undefined`                                                                |
 
 
 ## Dependencies

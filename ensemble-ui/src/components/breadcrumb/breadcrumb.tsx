@@ -12,8 +12,11 @@ import { BreadcrumbData } from 'packages/core/utils/helpers/types';
 export class EUIBreadcrumb {
     @Element() hostEl!: HTMLElement;
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Ordered breadcrumb entries with id, title and optional icon/action. */
     @Prop() data?: BreadcrumbData[] = undefined;
 
     @Event() itemClick?: EventEmitter<BreadcrumbData>;

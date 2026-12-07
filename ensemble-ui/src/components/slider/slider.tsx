@@ -20,7 +20,9 @@ export class EUISlider {
     @Element() hostEl!: HTMLElement;
     /** Native form ownership; the editor itself never submits a query. */
     @Prop({ reflect: true }) name?: string;
+    /** ID of the associated native form, allowing association outside the form element. */
     @Prop({ reflect: true }) form?: string;
+    /** Enables the component’s native required-value constraint; the accepted domain value determines validity. */
     @Prop({ reflect: true }) required: boolean = false;
     @AttachInternals() formInternals!: ElementInternals;
     @State() private formDisabled = false;
@@ -54,7 +56,9 @@ export class EUISlider {
     }
 
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
     /** Prevent user interaction. */
     @Prop() disabled: boolean = false;
@@ -72,7 +76,9 @@ export class EUISlider {
     private get interactionLocked() {
         return this.interactionDisabled || this.interactionReadonly;
     }
+    /** Visual size on the shared sm, md and lg scale. */
     @Prop() size: ComponentSize = "md";
+    /** Accepted numeric ratio from 0 to 1; explicit controlled valueMode makes user changes requests. */
     @Prop() value: number = 0;
     /** Explicit value ownership; fixed at initialization. */
     @Prop() valueMode?: ValueMode;

@@ -271,3 +271,7 @@ See [metadata and documentation audit](docs/METADATA-DOCUMENTATION-AUDIT.md) for
 ## Complete component discovery (EUI-10.02)
 
 The schema-1 metadata manifest now includes every recursively discovered registration and a `discovery` record for each component. The authored catalog is validated against source tags; supporting Calendar entries remain public. See [component discovery](docs/COMPONENT-DISCOVERY.md). `npm run verify:metadata` checks the existing manifest and public type contract and is also part of package verification. The advisory audit reports discovery coverage separately from source JSDoc coverage.
+
+## Property reference (EUI-10.03)
+
+All public property declarations have descriptive JSDoc. The schema-1 manifest includes additive `documentation` records alongside the existing normalized types and default expressions. See [property reference](docs/PROPERTY-REFERENCE.md) for initializer semantics, data shapes and value ownership. `verify:metadata` enforces completeness; `audit:metadata` reports source and generated parity.

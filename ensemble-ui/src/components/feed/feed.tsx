@@ -14,10 +14,14 @@ import { FeedData } from 'packages/core/utils/helpers/types';
 export class EUIFeed {
     @Element() hostEl!: HTMLElement;
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
 
+    /** Feed presentation: timeLine, events, comment or career. */
     @Prop() mode: FeedMode = FeedMode.timeLine
+    /** Feed entries with Title, description and optional icon, avatar, dates and career information. */
     @Prop() data: FeedData[] = [{ Title: "placeholder", description: "A placeholder description for" }]
 
     render() {

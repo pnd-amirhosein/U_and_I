@@ -7,12 +7,12 @@
 
 ## Properties
 
-| Property      | Attribute    | Description | Type                                        | Default     |
-| ------------- | ------------ | ----------- | ------------------------------------------- | ----------- |
-| `name`        | `name`       |             | `string`                                    | `''`        |
-| `nativeAttrs` | --           |             | `any \| string \| undefined`                | `undefined` |
-| `styleValue`  | `stylevalue` |             | `string \| undefined`                       | `undefined` |
-| `type`        | `type`       |             | `"micro" \| "mini" \| "outline" \| "solid"` | `'micro'`   |
+| Property      | Attribute    | Description                                                                                                                              | Type                                        | Default     |
+| ------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | ----------- |
+| `name`        | `name`       | Name of the artwork in the EUI icon registry.                                                                                            | `string`                                    | `''`        |
+| `nativeAttrs` | --           | Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. | `any \| string \| undefined`                | `undefined` |
+| `styleValue`  | `stylevalue` | Inline CSS declaration string applied to the component’s rendered element.                                                               | `string \| undefined`                       | `undefined` |
+| `type`        | `type`       | Icon artwork variant: solid, outline, mini or micro.                                                                                     | `"micro" \| "mini" \| "outline" \| "solid"` | `'micro'`   |
 
 
 ## Dependencies

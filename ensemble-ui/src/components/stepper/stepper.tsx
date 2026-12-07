@@ -16,7 +16,9 @@ import { numberToWords } from 'packages/core/utils/helpers/numberToText'
 export class EUIStepper {
     @Element() hostEl!: HTMLElement;
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
     /** Prevent user interaction. */
     @Prop() disabled: boolean = false;
@@ -34,9 +36,14 @@ export class EUIStepper {
     private get interactionLocked() {
         return this.interactionDisabled || this.interactionReadonly;
     }
+    /** Horizontal or vertical layout axis. */
     @Prop() orientation: Orientation = "horizontal";
+    /** Ordered step labels; the step count can represent the completed state. */
     @Prop() steps: string[] = [];
-    /** @deprecated Use value for the zero-based current step. */
+    /**
+     * Legacy zero-based step index; the canonical value takes precedence when supplied.
+     * @deprecated Use value for the zero-based current step.
+     */
     @Prop() currentStep: number = 0;
     /** Zero-based current step; steps.length represents completion. */
     @Prop() value?: number;

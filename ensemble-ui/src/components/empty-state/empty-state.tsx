@@ -10,10 +10,15 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 export class EUIEmptyState {
     @Element() hostEl!: HTMLElement;
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Name of the icon displayed above the empty-state content. */
     @Prop() icon?: string;
+    /** Label of the optional primary action. */
     @Prop({ attribute: "primaryAction" }) primaryAction?: string;
+    /** Label of the optional secondary action. */
     @Prop({ attribute: "secondaryAction" }) secondaryAction?: string;
 
     @Event() primaryClick?: EventEmitter

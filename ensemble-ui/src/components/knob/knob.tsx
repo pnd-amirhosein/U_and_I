@@ -16,11 +16,17 @@ export class EUIKnob {
 
     @Element() hostEl!: HTMLElement;
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Numeric value displayed within the min/max range; this is a display-only indicator. */
     @Prop() value: number = 75;
+    /** Lower bound of the displayed numeric range. */
     @Prop() min: number = 0;
+    /** Upper bound of the displayed numeric range. */
     @Prop() max: number = 100;
+    /** Displays the numeric indicator with a percent presentation. */
     @Prop() isPercent: boolean = false;
 
     private progressPath?: SVGPathElement;
