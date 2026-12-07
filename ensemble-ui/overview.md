@@ -250,3 +250,7 @@ See [native integration](docs/NATIVE-INTEGRATION.md) for EUI-9.02 registration o
 ## Angular wrapper contracts
 
 EUI-9.03 separates wrapper and native-loader showcase registration. See [Angular wrappers](docs/ANGULAR-WRAPPERS.md) for the full-build recovery workflow and `npm run test:angular:wrappers` after explicit snapshot synchronization.
+
+## SSR and hydration boundaries (EUI-9.07)
+
+See [SSR, registration and hydration safety](docs/SSR-AND-HYDRATION.md). `npm run test:ssr` verifies actual DOM-free package imports and representative React/Vue server rendering; `npm run test:browser:upgrade` checks native upgrade of pre-existing HTML in both registration modes. Neither certifies complete framework hydration. Both are internal optional diagnostics requiring a complete local build.

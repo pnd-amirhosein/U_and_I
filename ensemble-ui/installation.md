@@ -53,3 +53,7 @@ import 'ensemble-ui/styles.css';
 Optional controlled Forms bindings: [React Forms](docs/REACT-FORMS.md) and [Vue Forms](docs/VUE-FORMS.md). The Vue composable uses explicit `v-bind` and a template ref; bare `v-model` on the generated wrappers is not established.
 
 The existing demos use Angular 20, React 19 and Vue 3. The peer dependency ranges in `package.json` express expected compatibility; a complete version-matrix test is still required before release.
+
+## Server-rendered applications
+
+Use the [SSR and hydration guidance](docs/SSR-AND-HYDRATION.md) to distinguish server imports, server-rendered host markup and client registration. Run registration, native methods, and theme-controller setup only in the appropriate browser lifecycle. If framework hydration is not verified for your environment, prefer client-only mounting of EUI subtrees after parent hydration. No additional testing infrastructure is required in a consumer application.

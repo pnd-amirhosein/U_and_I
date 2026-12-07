@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.86
+
+### EUI-9.07 · SSR and hydration safety
+
+- Record the approved React/Vue v0.0.85 browser reports; distinguish server import, framework server rendering and native upgrade from full framework hydration. Add optional `test:ssr` (12 isolated real Node cases) and `test:browser:upgrade` (two registration modes, four representative groups per mode). Ten tooling regression groups.
+- Document safe browser registration and remaining SSR boundaries in `docs/SSR-AND-HYDRATION.md`. No runtime, generated wrapper, export, dependency or mandatory browser changes.
+
 ## 0.0.85
 
 ### EUI-9.06 · Vue wrappers and forms

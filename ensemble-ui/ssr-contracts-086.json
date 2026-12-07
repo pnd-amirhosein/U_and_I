@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.86",
+  "freshnessVerified": false,
+  "node": "v22.23.2",
+  "method": "Fresh DOM-free Node process per group; real public imports, native registration calls, theme helpers, Angular imports with compiler preloaded, React and Vue representative server rendering. No framework hydration.",
+  "tags": [
+    "eui-auto-complete",
+    "eui-badge",
+    "eui-breadcrumb",
+    "eui-button",
+    "eui-calendar",
+    "eui-calendar-header",
+    "eui-calendar-navigator",
+    "eui-card",
+    "eui-checkbox",
+    "eui-chips",
+    "eui-color-picker",
+    "eui-datepicker",
+    "eui-day-view",
+    "eui-decade-card",
+    "eui-dialogue",
+    "eui-dropdown",
+    "eui-empty-state",
+    "eui-feed",
+    "eui-icon",
+    "eui-input",
+    "eui-knob",
+    "eui-month-card",
+    "eui-month-view",
+    "eui-paginator",
+    "eui-progressbar",
+    "eui-radio",
+    "eui-radio-group",
+    "eui-side-nav",
+    "eui-slider",
+    "eui-snackbar",
+    "eui-stat",
+    "eui-stepper",
+    "eui-tab",
+    "eui-textarea",
+    "eui-toggle",
+    "eui-tree",
+    "eui-week-view",
+    "eui-year",
+    "eui-year-card"
+  ],
+  "passed": false,
+  "results": [
+    {
+      "name": "root-import",
+      "passed": true,
+      "stdout": "",
+      "stderr": "Stencil: No document found. Skipping bootstrapping lazy components.\n(node:11128) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/TReop/U_and_I%20-%20Copy/ensemble-ui/dist/ensemble-ui/ensemble-ui.esm.js is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to C:\\TReop\\U_and_I - Copy\\ensemble-ui\\package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+      "evidence": {}
+    },
+    {
+      "name": "root-require",
+      "passed": true,
+      "stdout": "",
+      "stderr": "Stencil: No document found. Skipping bootstrapping lazy components.",
+      "evidence": {}
+    },
+    {
+      "name": "loader-import",
+      "passed": true,
+      "stdout": "",
+      "stderr": "(node:30884) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/TReop/U_and_I%20-%20Copy/ensemble-ui/loader/index.js is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to C:\\TReop\\U_and_I - Copy\\ensemble-ui\\package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+      "evidence": {}
+    },
+    {
+      "name": "loader-require",
+      "passed": true,
+      "stdout": "",
+      "stderr": "",
+      "evidence": {}
+    },
+    {
+      "name": "individual-components",
+      "passed": true,
+      "stdout": "",
+      "stderr": "(node:1104) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/TReop/U_and_I%20-%20Copy/ensemble-ui/dist/components/eui-auto-complete.js is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to C:\\TReop\\U_and_I - Copy\\ensemble-ui\\package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+      "evidence": {
+        "components": 39,
+        "registrationCalls": 78
+      }
+    },
+    {
+      "name": "theme",
+      "passed": true,
+      "stdout": "",
+      "stderr": "",
+      "evidence": {}
+    },
+    {
+      "name": "angular-import",
+      "passed": false,
+      "stdout": "",
+      "stderr": "node:internal/modules/package_json_reader:314\r\n  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);\r\n        ^\r\n\r\nError [ERR_MODULE_NOT_FOUND]: Cannot find package 'ensemble-ui' imported from C:\\TReop\\U_and_I - Copy\\ensemble-ui\\dist-angular\\fesm2022\\angular.mjs\r\n    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:314:9)\r\n    at packageResolve (node:internal/modules/esm/resolve:768:81)\r\n    at moduleResolve (node:internal/modules/esm/resolve:855:18)\r\n    at defaultResolve (node:internal/modules/esm/resolve:985:11)\r\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)\r\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)\r\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)\r\n    at ModuleJob._link (node:internal/modules/esm/module_job:182:49) {\r\n  code: 'ERR_MODULE_NOT_FOUND'\r\n}\r\n\r\nNode.js v22.23.2",
+      "error": "Node exited with 1"
+    },
+    {
+      "name": "angular-forms-import",
+      "passed": true,
+      "stdout": "",
+      "stderr": "",
+      "evidence": {
+        "compilerPreloaded": true
+      }
+    },
+    {
+      "name": "react-import",
+      "passed": true,
+      "stdout": "",
+      "stderr": "(node:28196) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/TReop/U_and_I%20-%20Copy/ensemble-ui/dist-react/components.js is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to C:\\TReop\\U_and_I - Copy\\ensemble-ui\\package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+      "evidence": {}
+    },
+    {
+      "name": "react-server-render",
+      "passed": true,
+      "stdout": "",
+      "stderr": "(node:9264) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/TReop/U_and_I%20-%20Copy/ensemble-ui/dist-react/components.js is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to C:\\TReop\\U_and_I - Copy\\ensemble-ui\\package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+      "evidence": {
+        "firstMarkup": "<form><eui-input></eui-input><eui-button>Server profile</eui-button></form>",
+        "secondMarkup": "<form><eui-input></eui-input><eui-button>Server profile</eui-button></form>",
+        "primitiveValueSerialized": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "name": "vue-import",
+      "passed": true,
+      "stdout": "",
+      "stderr": "(node:24608) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/TReop/U_and_I%20-%20Copy/ensemble-ui/dist-vue/components.js is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to C:\\TReop\\U_and_I - Copy\\ensemble-ui\\package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+      "evidence": {}
+    },
+    {
+      "name": "vue-server-render",
+      "passed": true,
+      "stdout": "",
+      "stderr": "(node:14228) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/TReop/U_and_I%20-%20Copy/ensemble-ui/dist-vue/components.js is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to C:\\TReop\\U_and_I - Copy\\ensemble-ui\\package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+      "evidence": {
+        "firstMarkup": "<form><eui-input class=\"\" value=\"server-one\" valueMode=\"controlled\"></eui-input><eui-button class=\"\">Server profile</eui-button></form>",
+        "secondMarkup": "<form><eui-input class=\"\" value=\"server-two\" valueMode=\"controlled\"></eui-input><eui-button class=\"\">Server profile</eui-button></form>",
+        "primitiveValueSerialized": [
+          true,
+          true
+        ]
+      }
+    }
+  ]
+}
