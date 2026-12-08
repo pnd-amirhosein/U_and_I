@@ -98,6 +98,7 @@ test('metadata retains component, semantic and primitive fallback dependencies',
     writeFileSync(join(fixture, 'demo.tsx'), `@Component({ tag: 'eui-demo', styleUrl: './demo.scss' }) class Demo {}`);
     const rows = [{ tag: 'eui-demo', sourceFile: 'demo.tsx' }], warnings = [], infos = [];
     const mocks = {
+      '../token-reference.mjs': await import('../metadata/token-reference.mjs'),
       'node:fs/promises': await import('node:fs/promises'),
       'node:path': await import('node:path'),
       'typescript': ts,

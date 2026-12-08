@@ -105,6 +105,7 @@ test('metadata exposes semantic light fallback expressions and retains primitive
     const rows = [{ tag: 'eui-demo', sourceFile: 'demo.tsx' }];
     const warnings = [], infos = [];
     const mocks = {
+      '../token-reference.mjs': await import('../metadata/token-reference.mjs'),
       'node:fs/promises': await import('node:fs/promises'),
       'node:path': await import('node:path'),
       'typescript': ts,

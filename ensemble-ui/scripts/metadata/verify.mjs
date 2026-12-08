@@ -4,6 +4,7 @@ import { compareArtifact, sourceComponents } from './audit.mjs';
 import { compareDiscovery, readCatalog } from './catalog.mjs';
 import { comparePropertyDocumentation } from './property-docs.mjs';
 
+import { compareTokenReference } from './token-reference.mjs';
 import { compareSlotDocumentation } from './slot-docs.mjs';
 import { compareMemberDocumentation } from './member-docs.mjs';
 
@@ -30,6 +31,8 @@ export function verifyMetadata(root, manifest = JSON.parse(readFileSync(join(roo
   if (!memberReference.passed) throw Error(`Metadata event/method parity failed: ${JSON.stringify(memberReference)}`);
   const slotReference = compareSlotDocumentation(source, manifest.components);
   if (!slotReference.passed) throw Error(`Metadata slot parity failed: ${JSON.stringify(slotReference)}`);
+  const tokenReference = compareTokenReference(root, source, manifest);
+  if (!tokenReference.passed) throw Error(`Metadata token/style parity failed: ${JSON.stringify(tokenReference)}`);
   if (!readFileSync(join(root, 'dist/metadata/index.d.ts')).equals(readFileSync(join(root, 'scripts/metadata/types/manifest.ts')))) throw Error('Stale metadata type contract');
-  return { components: source.length, props: source.reduce((n, c) => n + c.members.Prop.length, 0), discovery, propertyReference, memberReference, slotReference };
+  return { components: source.length, props: source.reduce((n, c) => n + c.members.Prop.length, 0), discovery, propertyReference, memberReference, slotReference, tokenReference };
 }

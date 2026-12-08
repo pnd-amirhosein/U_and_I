@@ -9,6 +9,7 @@ import { validateCatalog, readCatalog, compareDiscovery } from '../metadata/cata
 import { compareSlotDocumentation } from '../metadata/slot-docs.mjs';
 import { sourceComponents, auditDocumentation } from '../metadata/audit.mjs';
 import { verifyMetadata } from '../metadata/verify.mjs';
+import { readTokenCatalog } from '../metadata/token-reference.mjs';
 import * as tokens from '../audit-tokens.mjs';
 
 const require = createRequire(import.meta.url);
@@ -121,9 +122,12 @@ test('package metadata verifier and advisory audit detect stale or missing disco
   put(dir,'scripts/metadata/catalog.json',JSON.stringify({'eui-demo':entry}));
   put(dir,'scripts/metadata/config.ts',`export const PATHS={componentsGlob:'src/components/**/*.tsx'}`);
   put(dir,'package.json','{"version":"0.0.90"}');
+  put(dir,'packages/core/theme/tokens.scss',':root { --color-demo-100: red; }');
+  put(dir,'packages/core/tokens/semantic.json','{}');
+  put(dir,'packages/core/tokens/component.json','{}');
   put(dir,'scripts/metadata/types/manifest.ts','export interface Example {}');
   put(dir,'dist/metadata/index.d.ts','export interface Example {}');
-  const manifest={schemaVersion:1,components:{'eui-demo':{sourceFile:'src/components/demo/demo.tsx',discovery:entry,props:[{name:'value',defaultValue:"'seed'",optional:false,documentation:{description:'Initial demo value.',declaredType:'string',defaultKind:'literal',deprecated:false}}],tokens:[],events:[],methods:[],slots:[]}}};
+  const manifest={schemaVersion:1,tokenCatalog:readTokenCatalog(dir),components:{'eui-demo':{sourceFile:'src/components/demo/demo.tsx',discovery:entry,props:[{name:'value',defaultValue:"'seed'",optional:false,documentation:{description:'Initial demo value.',declaredType:'string',defaultKind:'literal',deprecated:false}}],tokens:[],events:[],methods:[],slots:[],styleContract:{styles:[],unregistered:[]}}}};
   put(dir,'dist/metadata/manifest.json',JSON.stringify(manifest));
   assert.equal(verifyMetadata(dir).components,1);
   assert.equal(auditDocumentation(dir).discovery.manifest.passed,true);

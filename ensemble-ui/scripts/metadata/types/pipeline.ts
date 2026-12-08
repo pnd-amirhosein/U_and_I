@@ -5,7 +5,8 @@ import type {
   ManifestPropConfig,
   ManifestPropDocumentation,
   ManifestPropType,
-  ManifestToken
+  ManifestToken,
+  ManifestStyleContract
 } from './manifest';
 
 /** Internal extraction shape. Never shipped. */
@@ -47,4 +48,5 @@ export interface NormalizedComponent {
   slots: ManifestSlot[];
   props: NormalizedProp[];
   tokens?: ManifestToken[];
+  styleContract?: ManifestStyleContract;
 }

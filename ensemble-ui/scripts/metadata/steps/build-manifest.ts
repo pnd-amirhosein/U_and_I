@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 
 import { log } from '../../_shared/logger.mjs';
 import { PATHS, ROOT } from '../config';
+import { readTokenCatalog } from '../token-reference.mjs';
 import { readCatalog } from '../catalog.mjs';
 import type { EnsembleUIManifest, ManifestProp } from '../types/manifest';
 import type { NormalizedComponent } from '../types/pipeline';
@@ -16,6 +17,7 @@ export async function buildManifest(): Promise<void> {
 
   const manifest: EnsembleUIManifest = {
     schemaVersion: 1,
+    tokenCatalog: readTokenCatalog(ROOT),
     components: Object.fromEntries(
       components.map(component => [
         component.tag,
@@ -26,7 +28,8 @@ export async function buildManifest(): Promise<void> {
           tokens: component.tokens ?? [],
           events: component.events,
           methods: component.methods,
-          slots: component.slots
+          slots: component.slots,
+          styleContract: component.styleContract
         }
       ])
     )

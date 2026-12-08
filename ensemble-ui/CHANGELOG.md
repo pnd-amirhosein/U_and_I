@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.94
+
+### EUI-10.06 · Tokens and style contracts
+
+- Add the canonical token catalog, scheme-specific fallback relationships, per-component stylesheet and unregistered-reference inventories, source parity verification and `docs/TOKEN-STYLE-REFERENCE.md`. Preserve all prior token values and metadata fields, component runtime, CSS, dependencies and exports.
+
 ## 0.0.93
 
 ### EUI-10.05 · Slots and composition

@@ -58,6 +58,7 @@ test('metadata keeps external tokens in the manifest but only warns about unback
     const warnings = [], infos = [];
     let written;
     const mocks = {
+      '../token-reference.mjs': await import('../metadata/token-reference.mjs'),
       'node:fs/promises': await import('node:fs/promises'),
       'node:path': await import('node:path'),
       'typescript': ts,

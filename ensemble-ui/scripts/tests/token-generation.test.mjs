@@ -174,6 +174,7 @@ test('metadata follows declared shared styles and inline TSX references rather t
     f.write('src/components/demo/nested/unrelated.scss', 'a { color: var(--unrelated); }');
     const rows = [{ tag: 'eui-demo', sourceFile: 'src/components/demo/nested/demo.tsx' }];
     const mocks = {
+        '../token-reference.mjs': await import('../metadata/token-reference.mjs'),
         'node:fs/promises': await import('node:fs/promises'),
         'node:path': await import('node:path'),
         'typescript': (await import('typescript')).default,

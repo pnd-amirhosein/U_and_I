@@ -47,6 +47,20 @@ export interface ManifestToken {
   value?: string;
 }
 
+/** Canonical definitions; semantic/component defaults resolve locally at each use. */
+export type ManifestTokenDefinition =
+  | { layer: 'primitive'; description: string; value: string }
+  | { layer: 'semantic'; description: string; lightPrimitive: string; darkPrimitive: string }
+  | { layer: 'component'; description: string; ownerDirectory: string; fallback: string; lightPrimitive: string; darkPrimitive: string }
+  | { layer: 'external'; description: string };
+
+export interface ManifestStyleContract {
+  /** Literal Stencil stylesheet associations, relative to the library root. */
+  styles: string[];
+  /** References outside the generated definitions; local declarations are not public hooks. */
+  unregistered: { name: string; kind: 'external' | 'local' | 'unknown'; allOccurrencesHaveFallback: boolean }[];
+}
+
 export type ComponentCategory = 'actions' | 'forms' | 'navigation' | 'date-time' | 'data-display' | 'layout' | 'feedback';
 
 export interface ComponentDiscovery {
@@ -89,6 +103,8 @@ export interface ManifestSlot {
 }
 
 export interface ManifestComponent {
+  /** Present from v0.0.94; static source inventory, not computed CSS. */
+  styleContract?: ManifestStyleContract;
   /** Present from v0.0.93; optional for older manifests. */
   slots?: ManifestSlot[];
   /** Present from v0.0.92; optional for older manifests. */
@@ -103,5 +119,7 @@ export interface ManifestComponent {
 
 export interface EnsembleUIManifest {
   schemaVersion: number;
+  /** Present from v0.0.94; includes supported external overrides. */
+  tokenCatalog?: Record<string, ManifestTokenDefinition>;
   components: Record<string, ManifestComponent>;
 }
