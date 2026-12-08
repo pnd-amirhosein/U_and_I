@@ -26,10 +26,14 @@ The icon generator reads the SVGs already in `packages/icons/`. No sibling icon 
 | `npm run test:tooling` | Run dependency-free tooling regression tests |
 | `npm run test:unit` | Run TypeScript unit tests for shared library behavior |
 | `npm run generate:examples` | Regenerate the framework usage guide from authored recipes |
+| `npm run playground` | Start the local metadata-driven component playground (after build) |
+| `npm run test:playground:browser` | Exercise actual compiled previews and interactive contracts in Chromium |
 | `npm run check:examples:types` | Check native examples against existing packaged declarations |
 | `npm run verify:package` | Verify existing build outputs and core module resolution |
 | `npm run pack:check` | Verify outputs and npm's dry-run tarball contents without rebuilding |
 | `npm run dev:angular` / `dev:angular:web` / `dev:react` / `dev:vue` | Build and start the corresponding sibling showcase |
+
+See the [interactive playground guide](docs/INTERACTIVE-PLAYGROUND.md) for editing policies, local launch and browser verification. The playground scripts are repository-only developer tooling.
 
 ## Consume the library
 

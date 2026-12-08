@@ -1,6 +1,6 @@
 {
   "name": "ensemble-ui",
-  "version": "0.0.95",
+  "version": "0.0.96",
   "description": "Framework-independent Ensemble UI component library built with Stencil.",
   "types": "dist/types/index.d.ts",
   "main": "dist/cjs/ensemble-ui.cjs.js",
@@ -159,7 +159,8 @@
     "docs/EVENT-METHOD-REFERENCE.md",
     "docs/SLOT-COMPOSITION-REFERENCE.md",
     "docs/TOKEN-STYLE-REFERENCE.md",
-    "docs/FRAMEWORK-USAGE-REFERENCE.md"
+    "docs/FRAMEWORK-USAGE-REFERENCE.md",
+    "docs/INTERACTIVE-PLAYGROUND.md"
   ],
   "scripts": {
     "start": "npm run generate:assets && stencil build --dev --watch --serve",
@@ -192,7 +193,9 @@
     "verify:package": "node scripts/verify-package.mjs",
     "generate:examples": "node scripts/generate-examples.mjs",
     "check:examples:types": "node scripts/check-example-types.mjs",
-    "test:tooling": "node --test scripts/tests/package-exports.test.mjs scripts/tests/cleanup.test.mjs scripts/tests/angular-dev-package.test.mjs scripts/tests/performance-audit.test.mjs scripts/tests/icon-loading.test.mjs scripts/tests/font-delivery.test.mjs scripts/tests/performance-budgets.test.mjs scripts/tests/framework-audit.test.mjs scripts/tests/native-integration.test.mjs scripts/tests/angular-wrapper-contracts.test.mjs scripts/tests/react-forms.test.mjs scripts/tests/vue-forms.test.mjs scripts/tests/ssr-contracts.test.mjs scripts/tests/package-layout.test.mjs scripts/tests/framework-review.test.mjs scripts/tests/metadata-audit.test.mjs scripts/tests/metadata-discovery.test.mjs scripts/tests/property-documentation.test.mjs scripts/tests/member-documentation.test.mjs scripts/tests/slot-documentation.test.mjs scripts/tests/token-style-reference.test.mjs scripts/tests/framework-examples.test.mjs",
+    "playground": "node scripts/playground/server.mjs",
+    "test:playground:browser": "node scripts/test-playground-browser.mjs",
+    "test:tooling": "node --test scripts/tests/package-exports.test.mjs scripts/tests/cleanup.test.mjs scripts/tests/angular-dev-package.test.mjs scripts/tests/performance-audit.test.mjs scripts/tests/icon-loading.test.mjs scripts/tests/font-delivery.test.mjs scripts/tests/performance-budgets.test.mjs scripts/tests/framework-audit.test.mjs scripts/tests/native-integration.test.mjs scripts/tests/angular-wrapper-contracts.test.mjs scripts/tests/react-forms.test.mjs scripts/tests/vue-forms.test.mjs scripts/tests/ssr-contracts.test.mjs scripts/tests/package-layout.test.mjs scripts/tests/framework-review.test.mjs scripts/tests/metadata-audit.test.mjs scripts/tests/metadata-discovery.test.mjs scripts/tests/property-documentation.test.mjs scripts/tests/member-documentation.test.mjs scripts/tests/slot-documentation.test.mjs scripts/tests/token-style-reference.test.mjs scripts/tests/framework-examples.test.mjs scripts/tests/playground.test.mjs",
     "pack:check": "node scripts/verify-package.mjs --pack",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test:unit": "tsx --test scripts/tests/native-attributes.test.ts scripts/tests/class-names.test.ts scripts/tests/parse-style.test.ts scripts/tests/events.test.ts scripts/tests/icon-paint.test.ts scripts/tests/values.test.ts scripts/tests/lifecycle.test.ts scripts/tests/overlay-position.test.ts scripts/tests/type-contracts.test.ts scripts/tests/shared-architecture.test.ts scripts/tests/property-contracts.test.mjs scripts/tests/event-contracts.test.mjs scripts/tests/value-ownership.test.mjs scripts/tests/interaction-states.test.mjs scripts/tests/validation-contracts.test.mjs scripts/tests/public-methods.test.mjs scripts/tests/api-compatibility.test.mjs scripts/tests/token-audit.test.mjs scripts/tests/token-references.test.mjs scripts/tests/semantic-tokens.test.mjs scripts/tests/component-tokens.test.mjs scripts/tests/runtime-theme.test.mjs scripts/tests/color-scheme.test.mjs scripts/tests/custom-branding.test.mjs scripts/tests/typography-theme.test.mjs scripts/tests/token-generation.test.mjs scripts/tests/css-audit.test.mjs scripts/tests/css-isolation.test.mjs scripts/tests/css-specificity.test.mjs scripts/tests/css-foundations.test.mjs scripts/tests/token-adoption.test.mjs scripts/tests/css-responsive.test.mjs scripts/tests/css-rtl.test.mjs scripts/tests/css-compatibility.test.mjs scripts/tests/accessibility-audit.test.mjs scripts/tests/accessibility-semantics.test.mjs scripts/tests/ui-regressions.test.mjs scripts/tests/focus-calendar.test.mjs scripts/tests/selection-accessibility.test.mjs scripts/tests/navigation-accessibility.test.mjs scripts/tests/overlay-accessibility.test.mjs scripts/tests/native-forms.test.mjs scripts/tests/angular-forms.test.mjs scripts/tests/visual-accessibility.test.mjs scripts/tests/accessibility-review.test.mjs scripts/tests/text-hardening.test.mjs scripts/tests/navigation-hardening.test.mjs scripts/tests/calendar-hardening.test.mjs scripts/tests/numeric-hardening.test.mjs scripts/tests/feedback-hardening.test.mjs scripts/tests/presentation-hardening.test.mjs scripts/tests/rendering-performance.test.mjs scripts/tests/list-performance.test.mjs scripts/tests/calendar-performance.test.mjs scripts/tests/resource-lifetimes.test.mjs",

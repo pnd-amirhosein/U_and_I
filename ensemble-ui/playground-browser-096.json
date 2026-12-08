@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.96",
+  "freshnessVerified": false,
+  "browser": "Chrome/157.0.8103.79",
+  "passed": true,
+  "checks": [
+    "30 hydrated primary previews and 120 generated source selections",
+    "Button enum, slot, code, event, disabled and reset",
+    "Controlled input feedback and event log",
+    "Application-owned Snackbar dismissal",
+    "Calendar date objects and local date edit",
+    "Structured data edit and rejection",
+    "Scoped theme override/reset, document scheme and RTL",
+    "Public method invocation",
+    "Component discovery search"
+  ],
+  "browserErrors": []
+}

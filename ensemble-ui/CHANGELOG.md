@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.96
+
+### EUI-10.08 · Interactive playgrounds
+
+- Add a repository-only metadata-driven playground with 30 real Web Component previews, 128 curated property controls, slot text editing, live native/React/Angular/Vue source generation, bounded event inspection, public method invocation, scoped theme overrides, scheme and direction switching, and reset. Add metadata parity, tooling regressions and a local Chromium browser gate. Preserve published manifest, runtime, CSS, dependencies and export targets.
+
 ## 0.0.95
 
 ### EUI-10.07 · Framework usage examples

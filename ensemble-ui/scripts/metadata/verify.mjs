@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { comparePlayground } from '../playground/catalog.mjs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { compareArtifact, sourceComponents } from './audit.mjs';
 import { compareDiscovery, readCatalog } from './catalog.mjs';
@@ -36,6 +37,8 @@ export function verifyMetadata(root, manifest = JSON.parse(readFileSync(join(roo
   if (!tokenReference.passed) throw Error(`Metadata token/style parity failed: ${JSON.stringify(tokenReference)}`);
   const exampleReference = compareExampleReference(root, catalog, source, manifest);
   if (!exampleReference.passed) throw Error(`Metadata framework example parity failed: ${JSON.stringify(exampleReference)}`);
+  const playgroundReference = existsSync(join(root,'scripts/playground/policy.mjs')) ? comparePlayground(root,source,manifest) : undefined;
+  if (playgroundReference && !playgroundReference.passed) throw Error(`Playground parity failed: ${JSON.stringify(playgroundReference)}`);
   if (!readFileSync(join(root, 'dist/metadata/index.d.ts')).equals(readFileSync(join(root, 'scripts/metadata/types/manifest.ts')))) throw Error('Stale metadata type contract');
-  return { components: source.length, props: source.reduce((n, c) => n + c.members.Prop.length, 0), discovery, propertyReference, memberReference, slotReference, tokenReference, exampleReference };
+  return { components: source.length, props: source.reduce((n, c) => n + c.members.Prop.length, 0), discovery, propertyReference, memberReference, slotReference, tokenReference, exampleReference, ...(playgroundReference?{playgroundReference}:{}) };
 }
