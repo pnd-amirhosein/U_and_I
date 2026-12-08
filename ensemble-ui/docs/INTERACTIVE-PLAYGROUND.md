@@ -2,6 +2,8 @@
 
 The repository playground renders the real lazy Stencil components using the same build and styles as native consumers. It is not a new public component, export, production documentation website, or framework runtime compiler. The guide is packaged; the server and playground UI are deliberately not packaged.
 
+**Scope clarification (v0.0.97):** this UI is an experimental metadata consumer, not a public product deliverable. Preserve its reusable recipes, renderer, policies and static checks; do not extend the standalone UI as part of Overdrive. Its browser diagnostic remains available and is not certified by static metadata parity.
+
 ## Start locally
 
 From `ensemble-ui/`, with Node.js 22.12+ and installed project dependencies:

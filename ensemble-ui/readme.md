@@ -26,18 +26,19 @@ The icon generator reads the SVGs already in `packages/icons/`. No sibling icon 
 | `npm run test:tooling` | Run dependency-free tooling regression tests |
 | `npm run test:unit` | Run TypeScript unit tests for shared library behavior |
 | `npm run generate:examples` | Regenerate the framework usage guide from authored recipes |
-| `npm run playground` | Start the local metadata-driven component playground (after build) |
+| `npm run generate:installation` | Regenerate installation compatibility and migration tables |
+| `npm run playground` | Start the experimental local metadata consumer (after build) |
 | `npm run test:playground:browser` | Exercise actual compiled previews and interactive contracts in Chromium |
 | `npm run check:examples:types` | Check native examples against existing packaged declarations |
 | `npm run verify:package` | Verify existing build outputs and core module resolution |
 | `npm run pack:check` | Verify outputs and npm's dry-run tarball contents without rebuilding |
 | `npm run dev:angular` / `dev:angular:web` / `dev:react` / `dev:vue` | Build and start the corresponding sibling showcase |
 
-See the [interactive playground guide](docs/INTERACTIVE-PLAYGROUND.md) for editing policies, local launch and browser verification. The playground scripts are repository-only developer tooling.
+See the [interactive playground guide](docs/INTERACTIVE-PLAYGROUND.md) for editing policies, local launch and browser verification. The playground is a frozen proof of concept for interactive metadata consumption, not a public documentation product. Its scripts remain repository-only developer tooling.
 
 ## Consume the library
 
-See [installation.md](installation.md) for local setup and [ANGULAR-APF.md](ANGULAR-APF.md) for the Angular packaging flow. The [framework usage reference](docs/FRAMEWORK-USAGE-REFERENCE.md) includes native, React, Angular and Vue examples for all 30 primary components, plus Forms, slots, methods and theming.
+See [installation.md](installation.md) for installation, compatibility, migration and troubleshooting, and [ANGULAR-APF.md](ANGULAR-APF.md) for the Angular packaging flow. The [framework usage reference](docs/FRAMEWORK-USAGE-REFERENCE.md) includes native, React, Angular and Vue examples for all 30 primary components, plus Forms, slots, methods and theming.
 
 | Entry | Purpose |
 | --- | --- |
@@ -73,6 +74,6 @@ Monochrome icons follow inherited CSS `color` (or `--icon-color`), and filled ic
 
 ## Releases
 
-See [CHANGELOG.md](CHANGELOG.md) for versioned changes.
+See `CHANGELOG.md` in the source repository for versioned changes.
 
 The package stays private while under development. Local tarballs can be produced with `npm pack` (which runs a full build). `npm run pack:check` checks the existing output without producing a tarball. Keep the package version and lockfile synchronized; use semantic versioning and record breaking public API changes. Before public distribution, verify font and other asset redistribution rights, complete cross-framework installation tests and explicitly approve removal of `private: true`. Do not publish the internal Angular build project separately.

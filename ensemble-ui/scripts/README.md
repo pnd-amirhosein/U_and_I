@@ -141,3 +141,7 @@ Run `npm run --silent audit:metadata > metadata-audit-089.json` from `ensemble-u
 ### Property documentation (EUI-10.03)
 
 `metadata` extracts JSDoc and source type spelling with a syntax-only initializer classification. `verify:metadata` rejects missing or stale property documentation as well as discovery drift. `audit:metadata` exposes `propertyReference` with counts, missing descriptions and manifest differences. No initializer code is evaluated.
+
+### Installation reference
+
+`npm run generate:installation` regenerates the marked compatibility and migration tables in `installation.md` from package declarations and `metadata/installation.json`. Metadata audit/verification checks the tables, named source members, documented commands, entrypoints and guide links; pack verification also checks linked files in the actual npm inventory. This is static guidance parity, not a consumer install or runtime certificate.

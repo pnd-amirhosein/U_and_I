@@ -1,3 +1,4 @@
+import { inspectInstallation, installationContractPath } from './installation-reference.mjs';
 import { comparePlayground } from '../playground/catalog.mjs';
 import { compareExampleReference, examplePath } from './example-reference.mjs';
 import { compareTokenReference, tokenSourcePath } from './token-reference.mjs';
@@ -198,8 +199,9 @@ export function auditDocumentation(root) {
     ? { available: existsSync(manifestPath), ...compareExampleReference(root, readCatalog(root, tags), components, existsSync(manifestPath) ? JSON.parse(read(manifestPath)) : undefined) }
     : { available: false, passed: false };
   const playgroundReference = existsSync(join(root,'scripts/playground/policy.mjs')) ? comparePlayground(root,components,existsSync(manifestPath)?JSON.parse(read(manifestPath)):undefined) : undefined;
-  return {schema:1,propertyReference,memberReference,slotReference,tokenReference,exampleReference,...(playgroundReference?{playgroundReference}:{}),sourceVersion:JSON.parse(read(join(root,'package.json'))).version,freshnessVerified:false,
-    method:'Read-only source AST, literal showcase occurrence inventory and playground recipe transpilation when available; existing generated artifacts only. Not a template compiler, type checker, runtime or documentation quality certification.',
+  const installationReference = existsSync(join(root,installationContractPath)) ? inspectInstallation(root,components) : undefined;
+  return {schema:1,propertyReference,memberReference,slotReference,tokenReference,exampleReference,...(playgroundReference?{playgroundReference}:{}),...(installationReference?{installationReference}:{}),sourceVersion:JSON.parse(read(join(root,'package.json'))).version,freshnessVerified:false,
+    method:'Read-only source AST, literal showcase occurrence inventory and playground recipe transpilation / installation guide parity when available; existing generated artifacts only. Not a template compiler, type checker, runtime or documentation quality certification.',
     source, ...(discovery ? { discovery } : {}), generator:{pattern, included:components.filter(c=>generatorMatches(c.sourceFile,pattern)).map(c=>c.tag), omitted:components.filter(c=>!generatorMatches(c.sourceFile,pattern)).map(c=>c.tag)},
     artifacts:{manifest:artifact(root,'dist/metadata/manifest.json',components,'manifest'),stencil:artifact(root,'dist/components.json',components,'stencil')},readmes,showcases:apps.map(app=>showcase(root,app,tags)),components};
 }

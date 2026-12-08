@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "peers": {
+    "@angular/core": "Angular wrappers; align the Angular application packages.",
+    "@angular/forms": "Only needed for the Angular Forms integration.",
+    "rxjs": "Angular integration; share the application peer instance.",
+    "react": "React wrappers and optional Forms hook.",
+    "react-dom": "React rendering; align with React.",
+    "vue": "Vue wrappers and optional Forms composable."
+  },
+  "entries": [
+    "ensemble-ui",
+    "ensemble-ui/loader",
+    "ensemble-ui/components",
+    "ensemble-ui/components/eui-button.js",
+    "ensemble-ui/components/eui-button",
+    "ensemble-ui/styles.css",
+    "ensemble-ui/angular",
+    "ensemble-ui/angular/forms",
+    "ensemble-ui/react",
+    "ensemble-ui/react/forms",
+    "ensemble-ui/vue",
+    "ensemble-ui/vue/forms",
+    "ensemble-ui/theme",
+    "ensemble-ui/metadata",
+    "ensemble-ui/metadata/manifest.json"
+  ],
+  "commands": [
+    "build",
+    "pack:check",
+    "verify:metadata",
+    "test:package:consumer",
+    "sync:angular",
+    "sync:react",
+    "sync:vue"
+  ],
+  "references": [
+    "ANGULAR-APF.md",
+    "docs/NATIVE-INTEGRATION.md",
+    "docs/ANGULAR-FORMS.md",
+    "docs/REACT-FORMS.md",
+    "docs/VUE-FORMS.md",
+    "docs/SSR-AND-HYDRATION.md",
+    "docs/API-MIGRATION-0.0.18.md",
+    "docs/API-MIGRATION-0.0.19.md",
+    "docs/API-MIGRATION-0.0.20.md",
+    "docs/FRAMEWORK-USAGE-REFERENCE.md",
+    "docs/PACKAGE-PORTABILITY.md"
+  ],
+  "migrations": [
+    {
+      "tags": [
+        "eui-radio-group"
+      ],
+      "kind": "property",
+      "from": [
+        "alignment"
+      ],
+      "to": [
+        "orientation"
+      ],
+      "note": "Canonical orientation takes precedence when supplied."
+    },
+    {
+      "tags": [
+        "eui-radio-group"
+      ],
+      "kind": "property",
+      "from": [
+        "selected"
+      ],
+      "to": [
+        "value"
+      ],
+      "note": "Null clears; empty string is a valid radio value."
+    },
+    {
+      "tags": [
+        "eui-tab"
+      ],
+      "kind": "property",
+      "from": [
+        "selectedTab"
+      ],
+      "to": [
+        "value"
+      ],
+      "note": "Zero-based index; legacy selectedTab is initialization-only."
+    },
+    {
+      "tags": [
+        "eui-stepper"
+      ],
+      "kind": "property",
+      "from": [
+        "currentStep"
+      ],
+      "to": [
+        "value"
+      ],
+      "note": "Zero-based index; steps.length denotes completion. Requests require acceptance in controlled mode."
+    },
+    {
+      "tags": [
+        "eui-paginator"
+      ],
+      "kind": "property",
+      "from": [
+        "defaultCurrentPage"
+      ],
+      "to": [
+        "value"
+      ],
+      "note": "One-based page; use defaultValue for uncontrolled initialization."
+    },
+    {
+      "tags": [
+        "eui-dropdown",
+        "eui-datepicker"
+      ],
+      "kind": "property",
+      "from": [
+        "defaultValue"
+      ],
+      "to": [
+        "defaultSelection"
+      ],
+      "note": "Legacy display string is not a domain selection. Datepicker requires Date or null."
+    },
+    {
+      "tags": [
+        "eui-input",
+        "eui-textarea"
+      ],
+      "kind": "event",
+      "from": [
+        "change",
+        "clear"
+      ],
+      "to": [
+        "valueChange"
+      ],
+      "note": "String payload, including numeric text; clearing yields an empty string."
+    },
+    {
+      "tags": [
+        "eui-dropdown",
+        "eui-auto-complete"
+      ],
+      "kind": "event",
+      "from": [
+        "itemSelected"
+      ],
+      "to": [
+        "valueChange"
+      ],
+      "note": "Selected domain item or null, not query text."
+    },
+    {
+      "tags": [
+        "eui-chips"
+      ],
+      "kind": "event",
+      "from": [
+        "itemSelected"
+      ],
+      "to": [
+        "valueChange"
+      ],
+      "note": "Fresh selection array; legacy itemSelected is declared but not emitted."
+    },
+    {
+      "tags": [
+        "eui-radio-group",
+        "eui-color-picker"
+      ],
+      "kind": "event",
+      "from": [
+        "changed"
+      ],
+      "to": [
+        "valueChange"
+      ],
+      "note": "Radio Group string or null; Color Picker confirmed hex string."
+    },
+    {
+      "tags": [
+        "eui-slider"
+      ],
+      "kind": "event",
+      "from": [
+        "change"
+      ],
+      "to": [
+        "valueChange"
+      ],
+      "note": "Normalized number between 0 and 1, not a percentage."
+    },
+    {
+      "tags": [
+        "eui-toggle"
+      ],
+      "kind": "event",
+      "from": [
+        "valueChanged"
+      ],
+      "to": [
+        "valueChange"
+      ],
+      "note": "Zero-based selection index."
+    },
+    {
+      "tags": [
+        "eui-tab"
+      ],
+      "kind": "event",
+      "from": [
+        "itemSelected"
+      ],
+      "to": [
+        "valueChange"
+      ],
+      "note": "Zero-based tab index."
+    },
+    {
+      "tags": [
+        "eui-stepper"
+      ],
+      "kind": "event",
+      "from": [
+        "stepSelect"
+      ],
+      "to": [
+        "valueChange"
+      ],
+      "note": "Requested zero-based index."
+    },
+    {
+      "tags": [
+        "eui-paginator"
+      ],
+      "kind": "event",
+      "from": [
+        "currentPage"
+      ],
+      "to": [
+        "valueChange"
+      ],
+      "note": "One-based page number."
+    },
+    {
+      "tags": [
+        "eui-datepicker"
+      ],
+      "kind": "event",
+      "from": [
+        "dateChanged"
+      ],
+      "to": [
+        "valueChange"
+      ],
+      "note": "Date or null on clear; legacy event does not emit null."
+    }
+  ]
+}

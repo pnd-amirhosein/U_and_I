@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.97
+
+### EUI-10.09 · Installation and migration
+
+- Consolidate installation, registration ownership, declared peer ranges, forms, SSR boundaries, upgrade migration and troubleshooting for native, Angular, React and Vue. Generate compatibility and migration tables from package declarations and a source-validated migration inventory; verify documented scripts, public entries and packaged guide links. Retain the v0.0.96 playground as an experimental metadata consumer, with its browser gate separate from static acceptance. No runtime, manifest schema, dependency or export changes.
+
 ## 0.0.96
 
 ### EUI-10.08 · Interactive playgrounds
