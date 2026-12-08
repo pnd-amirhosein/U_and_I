@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.95
+
+### EUI-10.07 · Framework usage examples
+
+- Add 120 native, React, Angular and Vue examples for all 30 primary components, source-validated recipes, additive schema-1 example metadata and the packaged framework usage reference. Keep supporting registrations, runtime, CSS, dependencies and exports unchanged.
+
 ## 0.0.94
 
 ### EUI-10.06 · Tokens and style contracts

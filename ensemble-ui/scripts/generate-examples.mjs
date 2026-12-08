@@ -1,0 +1,12 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { sourceComponents } from './metadata/audit.mjs';
+import { readCatalog } from './metadata/catalog.mjs';
+import { readRecipes, buildExamples, renderExampleGuide, exampleGuidePath, exampleIntroPath } from './metadata/example-reference.mjs';
+const root = fileURLToPath(new URL('../',import.meta.url));
+const source = sourceComponents(root);
+const catalog = readCatalog(root,source.map(c=>c.tag));
+const examples = buildExamples(readRecipes(root,catalog,source),catalog);
+writeFileSync(join(root,exampleGuidePath),renderExampleGuide(examples,readFileSync(join(root,exampleIntroPath),'utf8').replaceAll('\r\n','\n')));
+console.log(`Generated ${Object.values(examples).flat().length} framework examples in ${exampleGuidePath}.`);

@@ -70,7 +70,7 @@ await runMain('Package verification', async () => {
     for (const file of [...files, ...themeFiles, 'dist-react/forms/shared/field.js', 'dist-react/forms/shared/field.d.ts', 'dist-vue/forms/shared/field.js', 'dist-vue/forms/shared/field.d.ts', 'docs/VUE-FORMS.md']) assert.ok(packed.has(file), `Missing from npm tarball: ${file}`);
     const fonts = await readdir(new URL('../src/fonts/', import.meta.url), { withFileTypes: true });
     const fontFiles = fonts.filter(entry => entry.isFile()).map(entry => `dist/ensemble-ui/fonts/${entry.name}`);
-    for (const file of ['package.json', 'LICENSE', 'readme.md', 'installation.md', 'overview.md', 'ANGULAR-APF.md', 'docs/ANGULAR-FORMS.md', 'docs/ACCESSIBLE-VISUAL-STATES.md', 'docs/ACCESSIBILITY-COMPATIBILITY.md', 'docs/SLOT-COMPOSITION-REFERENCE.md', 'docs/TOKEN-STYLE-REFERENCE.md', ...fontFiles]) {
+    for (const file of ['package.json', 'LICENSE', 'readme.md', 'installation.md', 'overview.md', 'ANGULAR-APF.md', 'docs/ANGULAR-FORMS.md', 'docs/ACCESSIBLE-VISUAL-STATES.md', 'docs/ACCESSIBILITY-COMPATIBILITY.md', 'docs/SLOT-COMPOSITION-REFERENCE.md', 'docs/TOKEN-STYLE-REFERENCE.md', 'docs/FRAMEWORK-USAGE-REFERENCE.md', ...fontFiles]) {
       assert.ok(packed.has(file), `Missing from npm tarball: ${file}`);
     }
     for (const file of packed) {

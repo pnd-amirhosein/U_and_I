@@ -1,0 +1,526 @@
+{
+  "eui-auto-complete": {
+    "title": "Search and select",
+    "notes": "The callback returns suggestions; the accepted selection is not the query. Initial null is omitted for uncontrolled ownership.",
+    "node": {
+      "tag": "eui-auto-complete",
+      "props": {
+        "placeholder": "\"Search cities\"",
+        "displayField": "\"name\"",
+        "fetchSuggestions": "async (query: string) => [{ name: \"Berlin\" }, { name: \"Kassel\" }].filter(city => city.name.toLowerCase().includes(query.toLowerCase()))",
+        "nativeAttrs": "{ \"aria-label\": \"Search cities\" }"
+      }
+    },
+    "event": {
+      "name": "valueChange",
+      "action": "log"
+    }
+  },
+  "eui-badge": {
+    "title": "Status badge",
+    "notes": "Choose a matching presentation for the slotted text.",
+    "node": {
+      "tag": "eui-badge",
+      "props": {
+        "type": "\"text\"",
+        "color": "\"success\""
+      },
+      "text": "Ready"
+    }
+  },
+  "eui-breadcrumb": {
+    "title": "Navigate a hierarchy",
+    "notes": "Each item has a numeric id and title; the itemClick detail is the activated record.",
+    "node": {
+      "tag": "eui-breadcrumb",
+      "props": {
+        "data": "[{ id: 1, title: \"Home\" }, { id: 2, title: \"Projects\" }]"
+      }
+    },
+    "event": {
+      "name": "itemClick",
+      "action": "log"
+    }
+  },
+  "eui-button": {
+    "title": "Primary action",
+    "notes": "Use the native click event; keep interactive elements outside the button slot.",
+    "node": {
+      "tag": "eui-button",
+      "props": {
+        "variant": "\"primary\"",
+        "size": "\"md\"",
+        "nativeAttrs": "{ type: \"button\" }"
+      },
+      "text": "Save"
+    },
+    "event": {
+      "name": "click",
+      "action": "log"
+    }
+  },
+  "eui-calendar": {
+    "title": "Show a scheduled event",
+    "notes": "Use actual Date objects for the local calendar dates, not JSON attributes. The default Calendar navigation is application-independent.",
+    "node": {
+      "tag": "eui-calendar",
+      "props": {
+        "selectedDate": "new Date(2026, 11, 8)",
+        "calendarEvents": "[{ startDate: new Date(2026, 11, 8, 10), dueDate: new Date(2026, 11, 8, 11), title: \"Planning\" }]",
+        "calendarViewMode": "\"month\" as Components.EuiCalendar[\"calendarViewMode\"]"
+      }
+    }
+  },
+  "eui-card": {
+    "title": "Compose a card",
+    "notes": "Supply an application-owned image and a .content wrapper for the body.",
+    "node": {
+      "tag": "eui-card",
+      "props": {
+        "img": "\"/images/card.jpg\"",
+        "mode": "\"classic\""
+      },
+      "children": [
+        {
+          "tag": "div",
+          "children": [
+            {
+              "tag": "p",
+              "text": "Project overview"
+            }
+          ],
+          "attrs": {
+            "class": "content"
+          }
+        }
+      ]
+    }
+  },
+  "eui-checkbox": {
+    "title": "Uncontrolled consent",
+    "notes": "Checkbox values are string states; limiting states to false and true produces a binary control.",
+    "node": {
+      "tag": "eui-checkbox",
+      "props": {
+        "defaultValue": "\"false\"",
+        "states": "[\"false\", \"true\"]",
+        "valueMode": "\"uncontrolled\""
+      },
+      "text": "Accept terms"
+    },
+    "event": {
+      "name": "valueChange",
+      "action": "log"
+    }
+  },
+  "eui-chips": {
+    "title": "Select multiple options",
+    "notes": "Pass arrays as properties and listen to valueChange for the replacement selection.",
+    "node": {
+      "tag": "eui-chips",
+      "props": {
+        "data": "[{ name: \"Design\" }, { name: \"Engineering\" }]",
+        "displayField": "\"name\"",
+        "defaultValue": "[]",
+        "nativeAttrs": "{ \"aria-label\": \"Teams\" }"
+      }
+    },
+    "event": {
+      "name": "valueChange",
+      "action": "log"
+    }
+  },
+  "eui-color-picker": {
+    "title": "Pick a color",
+    "notes": "The initial hex is uncontrolled; only confirmed values are emitted.",
+    "node": {
+      "tag": "eui-color-picker",
+      "props": {
+        "defaultValue": "\"#6750A4\"",
+        "nativeAttrs": "{ \"aria-label\": \"Accent color\" }"
+      }
+    },
+    "event": {
+      "name": "valueChange",
+      "action": "log"
+    }
+  },
+  "eui-datepicker": {
+    "title": "Choose a local date",
+    "notes": "Use defaultSelection for uncontrolled Date selection, not the legacy defaultValue string.",
+    "node": {
+      "tag": "eui-datepicker",
+      "props": {
+        "defaultSelection": "new Date(2026, 11, 8)",
+        "nativeAttrs": "{ \"aria-label\": \"Start date\" }"
+      }
+    },
+    "event": {
+      "name": "valueChange",
+      "action": "log"
+    }
+  },
+  "eui-dialogue": {
+    "title": "Compose an inline message",
+    "notes": "Dialogue is an inline panel; the application owns footer actions and any modal behavior.",
+    "node": {
+      "tag": "eui-dialogue",
+      "props": {
+        "headerMessage": "\"Project saved\"",
+        "variant": "\"success\""
+      },
+      "children": [
+        {
+          "tag": "p",
+          "text": "Your changes are ready.",
+          "attrs": {
+            "slot": "body"
+          }
+        },
+        {
+          "tag": "span",
+          "text": "All changes synced.",
+          "attrs": {
+            "slot": "footer"
+          }
+        }
+      ]
+    }
+  },
+  "eui-dropdown": {
+    "title": "Choose an object",
+    "notes": "Use defaultSelection for uncontrolled ownership and displayField for the visible name.",
+    "node": {
+      "tag": "eui-dropdown",
+      "props": {
+        "data": "[{ code: \"DE\", name: \"Germany\" }, { code: \"FR\", name: \"France\" }]",
+        "displayField": "\"name\"",
+        "defaultSelection": "null",
+        "nativeAttrs": "{ \"aria-label\": \"Country\" }"
+      }
+    },
+    "event": {
+      "name": "valueChange",
+      "action": "log"
+    }
+  },
+  "eui-empty-state": {
+    "title": "Handle an empty list",
+    "notes": "The component renders the action button from primaryAction; the app handles primaryClick.",
+    "node": {
+      "tag": "eui-empty-state",
+      "props": {
+        "icon": "\"inbox\"",
+        "primaryAction": "\"Create project\""
+      },
+      "text": "No projects yet."
+    },
+    "event": {
+      "name": "primaryClick",
+      "action": "log"
+    }
+  },
+  "eui-feed": {
+    "title": "Display activity",
+    "notes": "Feed records currently use capitalized Title and lowercase description.",
+    "node": {
+      "tag": "eui-feed",
+      "props": {
+        "data": "[{ Title: \"Build completed\", description: \"CI pipeline\", icon: \"check\" }]"
+      }
+    }
+  },
+  "eui-icon": {
+    "title": "Display an icon",
+    "notes": "Decorative icon; place it beside visible text in the application. Use a supported name and type.",
+    "node": {
+      "tag": "eui-icon",
+      "props": {
+        "name": "\"check\"",
+        "type": "\"outline\""
+      },
+      "attrs": {
+        "aria-hidden": "true"
+      }
+    }
+  },
+  "eui-input": {
+    "title": "Controlled text field",
+    "notes": "The owner accepts valueChange.detail; a programmatic write does not emit a new user request.",
+    "node": {
+      "tag": "eui-input",
+      "props": {
+        "valueMode": "\"controlled\"",
+        "value": "\"\"",
+        "placeholder": "\"Name\"",
+        "nativeAttrs": "{ \"aria-label\": \"Name\" }"
+      }
+    },
+    "event": {
+      "name": "valueChange",
+      "action": "accept",
+      "prop": "value"
+    }
+  },
+  "eui-knob": {
+    "title": "Display a bounded metric",
+    "notes": "Knob is display-only, with an explicit range and percentage presentation.",
+    "node": {
+      "tag": "eui-knob",
+      "props": {
+        "value": "75",
+        "min": "0",
+        "max": "100",
+        "isPercent": "true",
+        "nativeAttrs": "{ \"aria-label\": \"Completion\" }"
+      }
+    }
+  },
+  "eui-paginator": {
+    "title": "Select a page",
+    "notes": "Page numbers are one-based; defaultValue seeds uncontrolled ownership.",
+    "node": {
+      "tag": "eui-paginator",
+      "props": {
+        "totalPages": "12",
+        "defaultValue": "1",
+        "valueMode": "\"uncontrolled\"",
+        "nativeAttrs": "{ \"aria-label\": \"Result pages\" }"
+      }
+    },
+    "event": {
+      "name": "valueChange",
+      "action": "log"
+    }
+  },
+  "eui-progressbar": {
+    "title": "Display progress",
+    "notes": "Progressbar uses a ratio between 0 and 1, not a percent integer.",
+    "node": {
+      "tag": "eui-progressbar",
+      "props": {
+        "value": "0.65",
+        "nativeAttrs": "{ \"aria-label\": \"Upload progress\" }"
+      }
+    }
+  },
+  "eui-radio": {
+    "title": "Standalone radio",
+    "notes": "Use Radio Group for managed mutually exclusive choices. This standalone option exposes selected.",
+    "node": {
+      "tag": "eui-radio",
+      "props": {
+        "value": "\"email\"",
+        "nativeAttrs": "{ name: \"notification\" }"
+      },
+      "text": "Email"
+    },
+    "event": {
+      "name": "selected",
+      "action": "log"
+    }
+  },
+  "eui-radio-group": {
+    "title": "Select a grouped option",
+    "notes": "Use direct radio children with distinct values; the group owns the accepted selection.",
+    "node": {
+      "tag": "eui-radio-group",
+      "props": {
+        "defaultValue": "\"email\"",
+        "valueMode": "\"uncontrolled\"",
+        "nativeAttrs": "{ \"aria-label\": \"Contact method\" }"
+      },
+      "children": [
+        {
+          "tag": "eui-radio",
+          "props": {
+            "value": "\"email\""
+          },
+          "text": "Email"
+        },
+        {
+          "tag": "eui-radio",
+          "props": {
+            "value": "\"sms\""
+          },
+          "text": "SMS"
+        }
+      ]
+    },
+    "event": {
+      "name": "valueChange",
+      "action": "log"
+    }
+  },
+  "eui-side-nav": {
+    "title": "Compose navigation",
+    "notes": "Use direct slot wrappers and the documented .item and .text structure. The app owns navigation.",
+    "node": {
+      "tag": "eui-side-nav",
+      "props": {
+        "size": "\"full\""
+      },
+      "children": [
+        {
+          "tag": "div",
+          "children": [
+            {
+              "tag": "a",
+              "children": [
+                {
+                  "tag": "eui-icon",
+                  "props": {
+                    "name": "\"home\""
+                  },
+                  "attrs": {
+                    "aria-hidden": "true"
+                  }
+                },
+                {
+                  "tag": "span",
+                  "text": "Overview",
+                  "attrs": {
+                    "class": "text"
+                  }
+                }
+              ],
+              "attrs": {
+                "class": "item",
+                "href": "#overview"
+              }
+            }
+          ],
+          "attrs": {
+            "slot": "top"
+          }
+        }
+      ]
+    }
+  },
+  "eui-slider": {
+    "title": "Set a normalized ratio",
+    "notes": "Slider uses a value between 0 and 1; defaultValue initializes uncontrolled ownership.",
+    "node": {
+      "tag": "eui-slider",
+      "props": {
+        "defaultValue": "0.4",
+        "valueMode": "\"uncontrolled\"",
+        "nativeAttrs": "{ \"aria-label\": \"Volume\" }"
+      }
+    },
+    "event": {
+      "name": "valueChange",
+      "action": "log"
+    }
+  },
+  "eui-snackbar": {
+    "title": "Dismiss a notification",
+    "notes": "Visibility belongs to the application. A dismissing request must set open to false; zero awakeTime disables automatic dismissal.",
+    "node": {
+      "tag": "eui-snackbar",
+      "props": {
+        "open": "true",
+        "dismiss": "true",
+        "awakeTime": "0",
+        "variant": "\"success\"",
+        "header": "\"Saved\"",
+        "message": "\"Project updated.\""
+      }
+    },
+    "event": {
+      "name": "dismissing",
+      "action": "close",
+      "prop": "open"
+    }
+  },
+  "eui-stat": {
+    "title": "Display named statistics",
+    "notes": "Object keys are the visible labels.",
+    "node": {
+      "tag": "eui-stat",
+      "props": {
+        "data": "{ Projects: \"12\", Completed: \"8\" }"
+      }
+    }
+  },
+  "eui-stepper": {
+    "title": "Choose a workflow step",
+    "notes": "The selected step is a zero-based index; the consumer owns the step content.",
+    "node": {
+      "tag": "eui-stepper",
+      "props": {
+        "steps": "[\"Details\", \"Review\", \"Finish\"]",
+        "defaultValue": "0",
+        "valueMode": "\"uncontrolled\"",
+        "nativeAttrs": "{ \"aria-label\": \"Workflow\" }"
+      }
+    },
+    "event": {
+      "name": "valueChange",
+      "action": "log"
+    }
+  },
+  "eui-tab": {
+    "title": "Select a tab",
+    "notes": "Use canonical lowercase title and icon fields. The application owns the associated content.",
+    "node": {
+      "tag": "eui-tab",
+      "props": {
+        "data": "[{ title: \"Overview\" }, { title: \"Activity\" }]",
+        "defaultValue": "0",
+        "valueMode": "\"uncontrolled\"",
+        "nativeAttrs": "{ \"aria-label\": \"Project sections\" }"
+      }
+    },
+    "event": {
+      "name": "valueChange",
+      "action": "log"
+    }
+  },
+  "eui-textarea": {
+    "title": "Enter multiline text",
+    "notes": "Use defaultValue for uncontrolled initial text, and nativeAttrs for its accessible name.",
+    "node": {
+      "tag": "eui-textarea",
+      "props": {
+        "defaultValue": "\"\"",
+        "valueMode": "\"uncontrolled\"",
+        "placeholder": "\"Notes\"",
+        "nativeAttrs": "{ \"aria-label\": \"Notes\" }"
+      }
+    },
+    "event": {
+      "name": "valueChange",
+      "action": "log"
+    }
+  },
+  "eui-toggle": {
+    "title": "Choose a filter",
+    "notes": "Toggle accepts a zero-based index; pass the option records via a property.",
+    "node": {
+      "tag": "eui-toggle",
+      "props": {
+        "data": "[{ text: \"All\" }, { text: \"Unread\" }]",
+        "defaultValue": "0",
+        "valueMode": "\"uncontrolled\"",
+        "nativeAttrs": "{ \"aria-label\": \"Message filter\" }"
+      }
+    },
+    "event": {
+      "name": "valueChange",
+      "action": "log"
+    }
+  },
+  "eui-tree": {
+    "title": "Display a nested hierarchy",
+    "notes": "Tree currently uses capitalized Title, Children and Action fields.",
+    "node": {
+      "tag": "eui-tree",
+      "props": {
+        "data": "[{ id: \"projects\", Title: \"Projects\", Children: [{ id: \"current\", Title: \"Current\", Action: () => console.log(\"Current\") }] }]",
+        "collapse": "true",
+        "nativeAttrs": "{ \"aria-label\": \"Project tree\" }"
+      }
+    }
+  }
+}

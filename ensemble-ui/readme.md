@@ -25,13 +25,15 @@ The icon generator reads the SVGs already in `packages/icons/`. No sibling icon 
 | `npm run clean` | Remove library-generated outputs only |
 | `npm run test:tooling` | Run dependency-free tooling regression tests |
 | `npm run test:unit` | Run TypeScript unit tests for shared library behavior |
+| `npm run generate:examples` | Regenerate the framework usage guide from authored recipes |
+| `npm run check:examples:types` | Check native examples against existing packaged declarations |
 | `npm run verify:package` | Verify existing build outputs and core module resolution |
 | `npm run pack:check` | Verify outputs and npm's dry-run tarball contents without rebuilding |
 | `npm run dev:angular` / `dev:angular:web` / `dev:react` / `dev:vue` | Build and start the corresponding sibling showcase |
 
 ## Consume the library
 
-See [installation.md](installation.md) for local setup and import examples, and [ANGULAR-APF.md](ANGULAR-APF.md) for the Angular packaging flow.
+See [installation.md](installation.md) for local setup and [ANGULAR-APF.md](ANGULAR-APF.md) for the Angular packaging flow. The [framework usage reference](docs/FRAMEWORK-USAGE-REFERENCE.md) includes native, React, Angular and Vue examples for all 30 primary components, plus Forms, slots, methods and theming.
 
 | Entry | Purpose |
 | --- | --- |

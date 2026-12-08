@@ -102,7 +102,17 @@ export interface ManifestSlot {
   description: string;
 }
 
+/** Authored framework usage snippet; static reference, not a compiled consumer. */
+export interface ManifestExample {
+  framework: 'native' | 'react' | 'angular' | 'vue';
+  title: string;
+  description: string;
+  code: string;
+}
+
 export interface ManifestComponent {
+  /** Present from v0.0.95; supporting components have an empty array. */
+  examples?: ManifestExample[];
   /** Present from v0.0.94; static source inventory, not computed CSS. */
   styleContract?: ManifestStyleContract;
   /** Present from v0.0.93; optional for older manifests. */

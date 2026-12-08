@@ -3,6 +3,8 @@ import fs from 'node:fs/promises';
 import { log } from '../../_shared/logger.mjs';
 import { PATHS, ROOT } from '../config';
 import { readTokenCatalog } from '../token-reference.mjs';
+import { sourceComponents } from '../audit.mjs';
+import { readRecipes, buildExamples } from '../example-reference.mjs';
 import { readCatalog } from '../catalog.mjs';
 import type { EnsembleUIManifest, ManifestProp } from '../types/manifest';
 import type { NormalizedComponent } from '../types/pipeline';
@@ -14,6 +16,8 @@ export async function buildManifest(): Promise<void> {
   const components = await readJson<NormalizedComponent[]>(PATHS.normalizedProps);
 
   const catalog = readCatalog(ROOT, components.map(component => component.tag));
+
+  const examples = buildExamples(readRecipes(ROOT, catalog, sourceComponents(ROOT)), catalog);
 
   const manifest: EnsembleUIManifest = {
     schemaVersion: 1,
@@ -29,7 +33,8 @@ export async function buildManifest(): Promise<void> {
           events: component.events,
           methods: component.methods,
           slots: component.slots,
-          styleContract: component.styleContract
+          styleContract: component.styleContract,
+          examples: examples[component.tag]
         }
       ])
     )

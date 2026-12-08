@@ -1,3 +1,4 @@
+import { compareExampleReference, examplePath } from './example-reference.mjs';
 import { compareTokenReference, tokenSourcePath } from './token-reference.mjs';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -192,7 +193,10 @@ export function auditDocumentation(root) {
   const tokenReference = existsSync(join(root, tokenSourcePath))
     ? { available: existsSync(manifestPath), ...compareTokenReference(root, components, existsSync(manifestPath) ? JSON.parse(read(manifestPath)) : undefined) }
     : { available: false, passed: false };
-  return {schema:1,propertyReference,memberReference,slotReference,tokenReference,sourceVersion:JSON.parse(read(join(root,'package.json'))).version,freshnessVerified:false,
+  const exampleReference = existsSync(join(root, examplePath))
+    ? { available: existsSync(manifestPath), ...compareExampleReference(root, readCatalog(root, tags), components, existsSync(manifestPath) ? JSON.parse(read(manifestPath)) : undefined) }
+    : { available: false, passed: false };
+  return {schema:1,propertyReference,memberReference,slotReference,tokenReference,exampleReference,sourceVersion:JSON.parse(read(join(root,'package.json'))).version,freshnessVerified:false,
     method:'Read-only source AST and literal showcase occurrence inventory; existing generated artifacts only. Not a template compiler, type checker, runtime or documentation quality certification.',
     source, ...(discovery ? { discovery } : {}), generator:{pattern, included:components.filter(c=>generatorMatches(c.sourceFile,pattern)).map(c=>c.tag), omitted:components.filter(c=>!generatorMatches(c.sourceFile,pattern)).map(c=>c.tag)},
     artifacts:{manifest:artifact(root,'dist/metadata/manifest.json',components,'manifest'),stencil:artifact(root,'dist/components.json',components,'stencil')},readmes,showcases:apps.map(app=>showcase(root,app,tags)),components};

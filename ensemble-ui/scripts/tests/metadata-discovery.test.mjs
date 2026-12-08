@@ -9,6 +9,7 @@ import { validateCatalog, readCatalog, compareDiscovery } from '../metadata/cata
 import { compareSlotDocumentation } from '../metadata/slot-docs.mjs';
 import { sourceComponents, auditDocumentation } from '../metadata/audit.mjs';
 import { verifyMetadata } from '../metadata/verify.mjs';
+import { buildExamples, renderExampleGuide, compareExampleReference } from '../metadata/example-reference.mjs';
 import { readTokenCatalog } from '../metadata/token-reference.mjs';
 import * as tokens from '../audit-tokens.mjs';
 
@@ -112,6 +113,7 @@ test('actual complete generation is deterministic and preserves property shape a
   assert.ok(Object.values(m.components).every(c=>Array.isArray(c.tokens)&&c.props.every(p=>!Object.hasOwn(p,'decoratorArgs'))));
   assert.equal(compareDiscovery(catalog,m.components).passed,true);
   assert.equal(compareSlotDocumentation(sourceComponents(root),m.components).passed,true);
+  assert.equal(compareExampleReference(root,catalog,sourceComponents(root),m).passed,true);
 }));
 test('package metadata verifier and advisory audit detect stale or missing discovery and property drift',async()=>temporary(async dir=>{
   // Copy only the small source fixture required by the verifier, not the repository.
@@ -128,6 +130,12 @@ test('package metadata verifier and advisory audit detect stale or missing disco
   put(dir,'scripts/metadata/types/manifest.ts','export interface Example {}');
   put(dir,'dist/metadata/index.d.ts','export interface Example {}');
   const manifest={schemaVersion:1,tokenCatalog:readTokenCatalog(dir),components:{'eui-demo':{sourceFile:'src/components/demo/demo.tsx',discovery:entry,props:[{name:'value',defaultValue:"'seed'",optional:false,documentation:{description:'Initial demo value.',declaredType:'string',defaultKind:'literal',deprecated:false}}],tokens:[],events:[],methods:[],slots:[],styleContract:{styles:[],unregistered:[]}}}};
+  const recipes={'eui-demo':{title:'Demo',notes:'Set the initial value.',node:{tag:'eui-demo',props:{value:'"seed"'}}}};
+  put(dir,'scripts/metadata/examples.json',JSON.stringify(recipes));
+  put(dir,'scripts/metadata/example-guide-intro.md','# Demo');
+  const examples=buildExamples(recipes,{'eui-demo':entry});
+  manifest.components['eui-demo'].examples=examples['eui-demo'];
+  put(dir,'docs/FRAMEWORK-USAGE-REFERENCE.md',renderExampleGuide(examples,'# Demo'));
   put(dir,'dist/metadata/manifest.json',JSON.stringify(manifest));
   assert.equal(verifyMetadata(dir).components,1);
   assert.equal(auditDocumentation(dir).discovery.manifest.passed,true);
