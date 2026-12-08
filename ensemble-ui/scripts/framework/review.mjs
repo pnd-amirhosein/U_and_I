@@ -1,3 +1,4 @@
+import { inspectE2eReport } from '../qa/e2e-report.mjs';
 import { inspectCompiledReport } from '../qa/compiled-report.mjs';
 // Phase 9 acceptance composition. Existing diagnostics remain individually usable.
 import assert from 'node:assert/strict';
@@ -7,7 +8,7 @@ import { checkBudgets } from '../performance/check-budgets.mjs';
 export const reviewStages = [
     ['pack:check', 'text'], ['audit:frameworks', 'audit'],
     ['test:browser:a11y', 'text'], ['test:browser:native', 'native'],
-    ['test:browser:compiled', 'compiled'], ['test:browser:upgrade', 'upgrade'], ['test:angular:wrappers', 'angular-wrappers'],
+    ['test:browser:compiled', 'compiled'], ['test:browser:e2e', 'e2e'], ['test:browser:upgrade', 'upgrade'], ['test:angular:wrappers', 'angular-wrappers'],
     ['test:angular:forms', 'angular-forms'], ['test:react:forms', 'react'],
     ['test:vue:forms', 'vue'], ['test:ssr', 'ssr'],
     ['test:package:consumer', 'consumer'], ['audit:performance', 'performance'],
@@ -61,6 +62,7 @@ export function inspectStage(kind, report, {version,tags,policy,metadata,compile
         return {budgets,package:report.npmPack};
     }
     assert.equal(report.passed,true,`${kind}: diagnostic did not pass`);
+    if(kind==='e2e')return inspectE2eReport(report,version,tags);
     if(kind==='compiled'){assert.ok(compiledPlan,'Missing compiled plan');return inspectCompiledReport(report,version,compiledPlan);}
     if(kind==='native'||kind==='upgrade') {
         same(report.tags,tags,`${kind}: component tags`);

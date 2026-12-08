@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.101
+
+### EUI-11.03 · End-to-end testing
+
+- Add eight browser-driven workflows in two independent registration modes, fresh page per workflow, trusted input counters, ordered checkpoints, explicit failure diagnostics and aggregate QA verification. Exercise native forms, controlled text, Dropdown, Chips, Datepicker, Calendar mapping and navigation, Tab/Paginator/Stepper and Side Nav hover. No runtime, CSS, dependency or API changes; actual browser execution remains required.
+
 ## 0.0.100
 
 ### EUI-11.02 · Compiled Stencil integration

@@ -91,6 +91,10 @@ Run `npm run audit:tokens` (or `node scripts/audit-tokens.mjs` for JSON without 
 
 `packages/core/tokens/component.json` defines component owner directories and fallback targets. `audit:tokens` reports `componentDefinitions`, `componentReferences`, `componentMismatches`, `componentMissingFallbacks` and `componentNameCollisions`. These checks are static; the existing semantic scheme tests still verify the inner color fallback. Component metadata values preserve the complete light fallback expression; the manifest shape is unchanged. See `docs/COMPONENT-TOKENS.md`.
 
+## End-to-end workflows
+
+After a complete fresh build, run `npm run --silent test:browser:e2e > e2e.json`. Eight representative workflows use actual browser-driven actions with fresh pages in both registration modes. Ordered checkpoints, trusted event counts and browser errors are validated by the aggregate framework review. See `docs/END-TO-END-TESTING.md` for scope and remaining obligations.
+
 ## Runtime theme build
 
 `npm run build:theme` compiles the independent ESM entry into `dist/theme`, including declaration files and module-format descriptor. The core build invokes it after Stencil. `npm run tokens` regenerates both token outputs through `generate-design-tokens.mjs` using fresh temporary TypeScript compilation. The runtime regression suite verifies that the generated name list matches all canonical registries. `verify:package` imports the theme entry without DOM globals and checks supporting files; `pack:check` includes them. See `docs/RUNTIME-THEMES.md`.
@@ -136,7 +140,7 @@ Use `npm run --silent audit:performance -- --label "fresh local build"` after `n
 
 ## Phase 9 integration acceptance
 
-After `npm run build`, `npm run sync:angular`, `npm run sync:react` and `npm run sync:vue`, run `npm run --silent test:frameworks > framework-review.json`. As of v0.0.100 this sequentially runs thirteen diagnostics (including compiled integration), validates named checks and current report versions, applies unchanged performance budgets, and compares packed and audited file counts. It does not rebuild or synchronize. The disposable packed consumer installs offline by default; `-- --online` explicitly enables registry access for that stage. Progress goes to stderr, combined JSON to stdout. Failed pack/audit preflight stops downstream checks; other failures are recorded and the runner continues. Existing individual commands remain available. Not a mandatory build gate. See the Phase 9 report for scope and limitations.
+After `npm run build`, `npm run sync:angular`, `npm run sync:react` and `npm run sync:vue`, run `npm run --silent test:frameworks > framework-review.json`. As of v0.0.101 this sequentially runs fourteen diagnostics (including compiled integration and end-to-end testing), validates named checks and current report versions, applies unchanged performance budgets, and compares packed and audited file counts. It does not rebuild or synchronize. The disposable packed consumer installs offline by default; `-- --online` explicitly enables registry access for that stage. Progress goes to stderr, combined JSON to stdout. Failed pack/audit preflight stops downstream checks; other failures are recorded and the runner continues. Existing individual commands remain available. Not a mandatory build gate. See the Phase 9 report for scope and limitations.
 
 
 ## Metadata and documentation audit (Phase 10)

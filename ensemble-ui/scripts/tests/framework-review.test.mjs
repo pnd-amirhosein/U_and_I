@@ -71,9 +71,9 @@ test('package inventory reconciliation rejects missing and contradictory counts'
     assert.equal(reconcilePackage(stages).files,697);
     stages[1].summary.package.fileCount=696;assert.throws(()=>reconcilePackage(stages));assert.throws(()=>reconcilePackage([]));
 });
-test('review runs thirteen existing commands; build and synchronization remain explicit',()=>{
+test('review runs fourteen existing commands; build and synchronization remain explicit',()=>{
     const pkg=JSON.parse(readFileSync(resolve(root,'package.json'),'utf8'));
-    assert.equal(reviewStages.length,13);assert.equal(new Set(reviewStages.map(([name])=>name)).size,13);
+    assert.equal(reviewStages.length,14);assert.equal(new Set(reviewStages.map(([name])=>name)).size,14);
     assert.ok(reviewStages.every(([name])=>pkg.scripts[name]&&!/^(build|sync|dev):/.test(name)));
     assert.ok(!pkg.scripts.build.includes('test:frameworks'));
 });

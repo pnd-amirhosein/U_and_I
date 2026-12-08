@@ -82,7 +82,8 @@
     "scripts/tests/value-ownership.test.mjs": "mocked-source",
     "scripts/tests/values.test.ts": "direct-unit",
     "scripts/tests/visual-accessibility.test.mjs": "mocked-source",
-    "scripts/tests/vue-forms.test.mjs": "mocked-source"
+    "scripts/tests/vue-forms.test.mjs": "mocked-source",
+    "scripts/tests/e2e-integration.test.mjs": "mixed-tooling"
   },
   "commands": {
     "audit:accessibility": {
@@ -269,6 +270,11 @@
       "layer": "static-audit",
       "prerequisite": "source and existing generated artifacts where applicable",
       "scope": "Source, configuration or generated-artifact consistency."
+    },
+    "test:browser:e2e": {
+      "layer": "compiled-browser",
+      "prerequisite": "complete build and Chromium",
+      "scope": "Fresh page per workflow in both registration modes, browser-driven clicks, keyboard and hover with application-level outcomes; representative only."
     }
   },
   "external": [
@@ -323,23 +329,25 @@
     },
     {
       "id": "native-forms",
-      "scope": "Nine form-associated elements; representative radio behavior plus form serialization.",
+      "scope": "Nine form-associated elements; representative radio behavior plus form serialization. Representative browser-driven workflows.",
       "existing": [
         "test:browser:a11y",
-        "test:browser:native"
+        "test:browser:native",
+        "test:browser:e2e"
       ],
       "mission": "11.03",
-      "gap": "Complete user-driven validity, reset, disabled/readonly, autofill and owner transitions."
+      "gap": "Remaining exhaustive component behaviors, touch, pen, IME, autofill, native resize dragging and browser-specific interactions."
     },
     {
       "id": "interaction",
-      "scope": "Source fixtures and selected real-browser interactions.",
+      "scope": "Source fixtures and selected real-browser interactions. Representative browser-driven workflows.",
       "existing": [
         "test:unit",
-        "test:browser:native"
+        "test:browser:native",
+        "test:browser:e2e"
       ],
       "mission": "11.03",
-      "gap": "All primary components, historical scroll/Calendar/Side Nav and lifecycle regressions."
+      "gap": "Remaining exhaustive component behaviors, touch, pen, IME, autofill, native resize dragging and browser-specific interactions."
     },
     {
       "id": "browsers",
