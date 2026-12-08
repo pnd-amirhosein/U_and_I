@@ -150,13 +150,18 @@ export class EUISidenav {
 
     render() {
 
-        const attrs = getNativeAttributes(this.hostEl.attributes, ['size', 'mode', 'direction']);
+        // Host styles (including the measured rail-width variable) belong to
+        // the host. A raw CSS declaration string must never reach Stencil's
+        // style-object diff as an attribute spread on the inner panel.
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['size', 'mode', 'direction', 'style']);
+        const { style: explicitStyle, ...nativeAttrs } = this.nativeAttrs ?? {};
+        const panelStyle = typeof explicitStyle === 'string' ? parseStyleString(explicitStyle) : explicitStyle;
 
         return (
             <Host>
                 <div
-                    style={parseStyleString(this.styleValue)}
-                    {...attrs} {...this.nativeAttrs}
+                    {...attrs} {...nativeAttrs}
+                    style={panelStyle ?? parseStyleString(this.styleValue)}
                     role={this.nativeAttrs?.role ?? attrs.role ?? "navigation"}
                     aria-label={this.nativeAttrs?.['aria-label'] ?? attrs['aria-label'] ?? navigationName(this.hostEl, 'Side navigation', 'ناوبری جانبی')}
                     class={{

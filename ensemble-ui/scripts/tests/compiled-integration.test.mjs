@@ -22,7 +22,7 @@ test('supporting fixture values retain real, independent dates and arrays',()=>{
   const a=supportingProps('eui-day-view'),b=supportingProps('eui-day-view');assert.ok(a.selectedDate instanceof Date);assert.notEqual(a.selectedDate,b.selectedDate);assert.notEqual(a.calendarEvents,b.calendarEvents);assert.ok(a.calendarEvents[0].startDate instanceof Date);assert.throws(()=>supportingProps('eui-icon'),/Missing supporting/);
 });
 const version='0.0.100';
-function evidence(){return {schema:1,sourceVersion:version,browser:'Synthetic browser fixture (not executed)',passed:true,tags:plan.map(r=>r.tag),results:['lazy','individual'].map(mode=>({mode,registered:39,passed:true,browserErrors:[],rows:plan.map(r=>({tag:r.tag,passed:true,properties:[...r.props],methods:[...r.methods],slots:[...r.slots],eventProbes:[...r.eventProbes],methodProbes:[...r.methodProbes],propertyUpdate:true,removed:true,remounted:true,popupCleanup:r.popupTarget?true:null}))}))};}
+function evidence(){return {schema:1,sourceVersion:version,browser:'Synthetic browser fixture (not executed)',passed:true,tags:plan.map(r=>r.tag),results:['lazy','individual'].map(mode=>({mode,registered:39,passed:true,browserErrors:[],rows:plan.map(r=>({tag:r.tag,passed:true,properties:[...r.props],methods:[...r.methods],slots:[...r.slots],eventProbes:[...r.eventProbes],methodProbes:[...r.methodProbes],propertyUpdate:true,removed:true,remounted:true,popupCleanup:r.popupTarget?true:null,...(r.tag==='eui-side-nav'?{styleProbe:true}:{})}))}))};}
 test('complete-shaped synthetic report is reconciled against the independent source plan',()=>{
   assert.deepEqual(inspectCompiledReport(evidence(),version,plan),{modes:2,components:39,mountCycles:156,propertyPresence:672,methodPresence:48,slotPlacements:28,eventProbes:14,methodProbes:48,popupCleanups:10});
 });
@@ -38,3 +38,8 @@ test('compiled report rejects failed updates, removals, remounts, browser errors
 });
 
 test('compiled report requires removal of detached popup DOM for each popup owner',()=>{const r=evidence();r.results[0].rows.find(row=>row.popupCleanup===true).popupCleanup=false;assert.throws(()=>inspectCompiledReport(r,version,plan),/popupCleanup/);});
+
+
+test('compiled report requires Side Nav measured-host and panel-style regression evidence in both modes',()=>{
+  for(const mode of [0,1]){const r=evidence();delete r.results[mode].rows.find(row=>row.tag==='eui-side-nav').styleProbe;assert.throws(()=>inspectCompiledReport(r,version,plan),/styleProbe/);}
+});

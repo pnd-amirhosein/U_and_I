@@ -24,6 +24,7 @@ function createHost(row,recipes,factories){
   const {tag}=row;
   const host=row.role==='primary'?construct(recipes[tag].node,factories[tag]()):Object.assign(document.createElement(tag),supportingProps(tag));
   if(tag==='eui-card')host.img='/qa/card.svg';
+  if(tag==='eui-side-nav')host.styleValue='--eui-qa-panel-style: base';
   // Nonempty initial selections make clearValue an observable domain change.
   if(tag==='eui-auto-complete')host.defaultValue={name:'Berlin'};
   if(tag==='eui-dropdown')host.defaultSelection=host.data[0];
@@ -51,6 +52,23 @@ async function rendered(host,row){
 function slotPlaced(host,target,child){
   const outlet=find(host,target);
   return !!outlet&&(outlet.localName==='slot'?outlet.assignedNodes({flatten:true}).includes(child):outlet.contains(child));
+}
+// The first measurement writes a real style attribute onto the host. Test
+// that subsequent VDOM updates do not forward its raw string into Stencil.
+async function sideNavStyles(host,seed){
+  const panel=find(host,'.snv');
+  const rail=()=>host.style.getPropertyValue('--snv-rail-width');
+  const panelValue=key=>panel.style.getPropertyValue(key).trim();
+  await waitForCondition(()=>!!rail(),'Side Nav measured host rail width');
+  assert(panelValue('--eui-qa-panel-style')==='base','Side Nav initial styleValue');
+  host.style.setProperty('--eui-qa-host-style','host-only');
+  host.nativeAttrs={...seed,'data-eui-compiled-probe':'styled',style:'--eui-qa-panel-style: string'};
+  await waitForCondition(()=>panel.dataset.euiCompiledProbe==='styled'&&panelValue('--eui-qa-panel-style')==='string','Side Nav explicit CSS string update');
+  host.nativeAttrs={...seed,'data-eui-compiled-probe':'object',style:{'--eui-qa-panel-style':'object'}};
+  await waitForCondition(()=>panel.dataset.euiCompiledProbe==='object'&&panelValue('--eui-qa-panel-style')==='object','Side Nav explicit CSS object update');
+  host.nativeAttrs={...seed,'data-eui-compiled-probe':'after'};
+  await waitForCondition(()=>panel.dataset.euiCompiledProbe==='after'&&panelValue('--eui-qa-panel-style')==='base','Side Nav styleValue restored');
+  assert(rail()&&host.style.getPropertyValue('--eui-qa-host-style').trim()==='host-only'&&!panelValue('--snv-rail-width')&&!panelValue('--eui-qa-host-style'),'Side Nav host styles stay on the host');
 }
 async function behavioral(host,row){
   const events=[],methods=[];
@@ -127,8 +145,10 @@ export async function runCompiledContracts(mode,plan,recipes,factories){
         for(const name of row.methods){assert(typeof host[name]==='function',`${row.tag}.${name} missing method`);result.methods.push(name);}
         for(const {name,child} of fixture.supplied){await waitForCondition(()=>slotPlaced(host,row.slotTargets[name],child),`${row.tag} slot ${name||'default'}`);result.slots.push(name);}
         stage=`${row.tag}: rendered property update`;
+        if(row.tag==='eui-side-nav')await waitForCondition(()=>!!host.style.getPropertyValue('--snv-rail-width'),'Side Nav measured before nativeAttrs replacement');
         host.nativeAttrs={...seed,'data-eui-compiled-probe':'after'};
         await waitForCondition(()=>!!find(host,'[data-eui-compiled-probe="after"]')&&!find(host,'[data-eui-compiled-probe="before"]'),`${row.tag} nativeAttrs replacement`);result.propertyUpdate=true;
+        if(row.tag==='eui-side-nav'){stage=`${row.tag}: measured host and panel styles`;await sideNavStyles(host,seed);result.styleProbe=true;}
         stage=`${row.tag}: representative behavior`;
         const probes=await behavioral(host,row);result.eventProbes=probes.events;result.methodProbes=probes.methods;
         stage=`${row.tag}: remove and fresh remount`;

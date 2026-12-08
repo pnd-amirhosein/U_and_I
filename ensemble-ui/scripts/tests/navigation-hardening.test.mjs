@@ -166,3 +166,33 @@ test('Navigation focus recovery restores an owned stop only after a focused row 
         owned.isConnected=true;host.ownerDocument.activeElement=owned;c.componentWillRender();owned.isConnected=false;host.ownerDocument.activeElement={};c.componentDidRender();assert.equal(focuses,1);
     }
 });
+
+
+test('Side Nav never forwards host measurement CSS as a Stencil style string on rerender', () => {
+    const c=component('side-nav','EUISidenav');
+    const panel=()=>nodes(c.render(),withClass('snv'))[0].props;
+    c.styleValue='background-color: red; --panel-accent: blue';
+    c.nativeAttrs={'data-qa':'before'};
+    assert.deepEqual(panel().style,{backgroundColor:'red','--panel-accent':'blue'});
+    // The real measurement writes to host.style, which becomes an HTML style
+    // attribute before the next reactive nativeAttrs update.
+    c.hostEl.attributes=[{name:'style',value:'--snv-rail-width: calc(44px + var(--space-2xl)); color: green;'},{name:'title',value:'Navigation'}];
+    c.nativeAttrs={'data-qa':'after'};
+    const after=panel();
+    assert.deepEqual(after.style,{backgroundColor:'red','--panel-accent':'blue'});
+    assert.equal(after['data-qa'],'after');assert.equal(after.title,'Navigation');
+    assert.equal(after.style['--snv-rail-width'],undefined);
+    assert.equal(c.hostEl.attributes[0].value,'--snv-rail-width: calc(44px + var(--space-2xl)); color: green;');
+    c.styleValue=undefined;assert.equal(panel().style,undefined);
+});
+
+test('Side Nav normalizes explicit CSS strings and preserves style-object overrides and fallback', () => {
+    const c=component('side-nav','EUISidenav');
+    const panel=()=>nodes(c.render(),withClass('snv'))[0].props;
+    c.styleValue='color: red';
+    c.nativeAttrs={style:'min-width: 20px; --panel-accent: blue','aria-label':'Projects'};
+    assert.deepEqual(panel().style,{minWidth:'20px','--panel-accent':'blue'});
+    assert.equal(panel()['aria-label'],'Projects');
+    const style={color:'green'};c.nativeAttrs={style};assert.deepEqual(panel().style,style);
+    c.nativeAttrs={};assert.deepEqual(panel().style,{color:'red'});
+});

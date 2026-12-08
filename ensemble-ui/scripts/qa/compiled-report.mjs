@@ -19,6 +19,7 @@ export function inspectCompiledReport(report,version,plan){
       for(const field of ['methods','slots','eventProbes','methodProbes'])same(actual[field],row[field],`${label}: ${field}`);
       same(actual.properties,row.props,`${label}: properties`);
       assert.equal(actual.popupCleanup,row.popupTarget?true:null,`${label}: popupCleanup`);
+      if(row.tag==='eui-side-nav')assert.equal(actual.styleProbe,true,`${label}: styleProbe`);
       assert.equal(actual.error,undefined,`${label}: unexpected error`);
     }
   }

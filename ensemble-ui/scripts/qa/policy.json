@@ -173,7 +173,7 @@
     "test:browser:compiled": {
       "layer": "compiled-browser",
       "prerequisite": "complete build and Chromium",
-      "scope": "All 39 concrete render, nativeAttrs update, property/method presence, slot placement, all public method invocations, selected event behavior, open-popup disposal and fresh remount in two modes."
+      "scope": "All 39 concrete render, nativeAttrs update, property/method presence, slot placement, all public method invocations, selected event behavior, open-popup disposal, measured Side Nav style updates and fresh remount in two modes."
     },
     "test:browser:native": {
       "layer": "compiled-browser",

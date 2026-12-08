@@ -6,6 +6,10 @@
 
 - Add a source-reconciled compiled fixture matrix for all 39 registrations in lazy and individual modes. Assert rendered DOM, all 336 public property names and 24 method names, nativeAttrs replacement, 14 slot placements, all public method invocations, seven selected event contracts, Icon artwork replacement, Year child updates and fresh remounts. Remove five popup owners while open and verify detached DOM cleanup. Reject incomplete or contradictory reports; require the new gate in aggregate framework review. Reuse existing reviewed recipes without a playground UI or new dependencies. Preserve accepted v0.0.99 runtime and CSS fixes. Fresh browser execution remains a separate acceptance requirement.
 
+### v0.0.100 compiled-integration correction
+
+- Fix Side Nav rerender after host rail measurement: keep the host's raw style attribute on the host, apply parsed `styleValue` or explicit normalized `nativeAttrs.style` to the inner panel. Require the measured-width/nativeAttrs regression and string/object panel style transitions in both compiled registration modes. No test exclusion, API change or dependency change. Fresh compiled verification still required.
+
 ## 0.0.99
 
 ### EUI-11.01 · Testing infrastructure and coverage

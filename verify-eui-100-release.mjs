@@ -10,9 +10,9 @@ const expected = {
   "ensemble-angular/src/app/wrapper-contracts.spec.ts": "b6c2fee109935f7db5c136d0d8159a818966394c4d3db4cf30181a76bdc18c61",
   "ensemble-react/src/pages/calendar.tsx": "a304b87b18d84978d705fbcf39a9532ffa564a6a6f9da26f37cb66de7d073c01",
   "ensemble-react/src/pages/feed.tsx": "166d2325dda4453003962863421e8694c3a844cb4b1f6e825f5e03a6751fea23",
-  "ensemble-ui/CHANGELOG.md": "200b11ad45a4749931b631340c4fa82eff794c49c823a42470683ed3b3c4ce1c",
+  "ensemble-ui/CHANGELOG.md": "4e4a6dea91501ceb19aeef18ed7f4172c51c42f5e558f63ea9a6c86be868a209",
   "ensemble-ui/dist/metadata/manifest.json": "8a18446e7648a31ab0bcf38155fcc245734cef6d93987e34dc7cc0eaf230a2fb",
-  "ensemble-ui/docs/COMPILED-INTEGRATION.md": "fa4f75c32fbef43c34ee7abf5d731c7ed71f30193cc0e41d1d5ec39fa5f0fecd",
+  "ensemble-ui/docs/COMPILED-INTEGRATION.md": "340cf8d7a5b310e88f1a41a27d22ce7df314faef24d12eee1a5dddbca9bd9eff",
   "ensemble-ui/docs/METADATA-CONSUMER.md": "cdea2f68a76153685139121d122652eb02556ddb2006a6791e97384cf29adf24",
   "ensemble-ui/docs/OVERDRIVE-PHASE-10-REPORT.md": "41e8028d263e5bf05810bf37e420b37c6726eaf5176faa71aaefc3a068bb27f0",
   "ensemble-ui/docs/QA-INFRASTRUCTURE.md": "995ca7eb3b8b0ce6ded3430e65347baa6a5171f7b3163dd76d46d981d4b21054",
@@ -23,12 +23,12 @@ const expected = {
   "ensemble-ui/scripts/framework/native-fixture.mjs": "300584b42d390ab8ddbd3cfab1cd84fc7b52aa8b4e517339a77202a1a6dc1673",
   "ensemble-ui/scripts/framework/review.mjs": "7b4d0aa254ebee08298e2a356bf0a020bcae78229c7927719e677d46fa3e5a30",
   "ensemble-ui/scripts/framework/upgrade-fixture.mjs": "331aee36f387f2622b22e6067020e33e1707159208d84045fc41a58163cf892f",
-  "ensemble-ui/scripts/qa/compiled-fixture.mjs": "627629c6886cbb28b3636412d3ccb411731c272d9702f1019038e73137072d87",
+  "ensemble-ui/scripts/qa/compiled-fixture.mjs": "560d2e2dea0b132ad69ccdb961911ce6ef5c999afe798223835c3a2b41c035a0",
   "ensemble-ui/scripts/qa/compiled-plan.mjs": "5d25d937db8a478c098e7edfc3279fcbca585c7bfa1bb8d6491457f48a89eda4",
-  "ensemble-ui/scripts/qa/compiled-report.mjs": "e563837a7e84db9aaf1b8179e842fe44056721d658c516f429c56308ccf879c4",
+  "ensemble-ui/scripts/qa/compiled-report.mjs": "83c61fd25670eb0704d52e789ff36ae93e9538ea69a1b33d46509841bc911fc6",
   "ensemble-ui/scripts/qa/deadline.mjs": "92cd84c9092c298b77aac2ee2424a2c876a707a412effe68e7220ac28df01266",
   "ensemble-ui/scripts/qa/inventory.mjs": "85ae761104060d6468343b0ab070e829518e27659fbf7e1a1bd720bd47f1095e",
-  "ensemble-ui/scripts/qa/policy.json": "2641974d97ba2e6521a42fd421aae6cffbdc055fc946b79129027e91b2a4ecbc",
+  "ensemble-ui/scripts/qa/policy.json": "7006699aaaa3fda63d455eafe2ec419d53ab2927af559f1da8ce2f0109b6149f",
   "ensemble-ui/scripts/qa/reporter.mjs": "1c536265759c4d9be4308ee1462c8debe799dbd46ec6d76047adb2be20be92d8",
   "ensemble-ui/scripts/qa/results.mjs": "789f018ae682530799431519606940dafe79f7938fefaa48074fb2d88b9af5fb",
   "ensemble-ui/scripts/qa/run-node-tests.mjs": "e9cef6d31d5a57556261c9c7e6e5057ba220ffdda61d628fc9a27b59ab9d2d14",
@@ -37,10 +37,11 @@ const expected = {
   "ensemble-ui/scripts/test-compiled-components-browser.mjs": "c09787b71c6a56e733671573388b9b03bed89601cd31dd75f901bedee7b19557",
   "ensemble-ui/scripts/test-frameworks.mjs": "637dcfbed50365223603ccb0235c41efc1bb14a5417c7ed882378d96cac80270",
   "ensemble-ui/scripts/test-native-contracts-browser.mjs": "75f31e1a533caadea7cd038c46275fae10bd97735d4e413df2ed63e1dc0a03ec",
-  "ensemble-ui/scripts/tests/compiled-integration.test.mjs": "5be985aefee0f8b2247f073bb55065a1020832c788b52836fc8cdbfef3d519c8",
+  "ensemble-ui/scripts/tests/compiled-integration.test.mjs": "8eb632e7a516f890fa3366e639c39cb1085e0072bcbf13728df5318f06430c9b",
   "ensemble-ui/scripts/tests/css-isolation.test.mjs": "5720ec953190f0c23c7a2ad9fcc604b361884717720607a4de9a91244f7d3e4a",
   "ensemble-ui/scripts/tests/framework-review.test.mjs": "b61916ed05a598871e63ff2b6ac73a86f340502f43b003cc4d0a10f715a4a446",
   "ensemble-ui/scripts/tests/helpers/component-source.mjs": "b66b91481c93a95ead58413e86a59a77b485d53c3f0951747739c6e9e3d37a94",
+  "ensemble-ui/scripts/tests/navigation-hardening.test.mjs": "4d77ae298a9189ff1825bed85eac923a69f5ffe8f900c930ed303dbe4fea1f44",
   "ensemble-ui/scripts/tests/qa-infrastructure.test.mjs": "bb206cfe6b5e32d39d79100460199ba24e161cb287b45ed0300e676d117f4251",
   "ensemble-ui/scripts/tests/selection-accessibility.test.mjs": "3db2bad83dba3bbfb53b24468f7ae8440973c704a9dfefea9599c37baf10da81",
   "ensemble-ui/scripts/tests/token-style-reference.test.mjs": "948dda49703ae3308d881579c40a7cb9d06619242b0c818b13d9dd93b0fbaede",
@@ -50,6 +51,7 @@ const expected = {
   "ensemble-ui/src/components/chips/chips.tsx": "8e50f4e72ae03ce5e71a8a774daebeb3b833ce789a924612be6b936b82ddc701",
   "ensemble-ui/src/components/datepicker/datepicker.scss": "fbb393c654ce5a9251cdcc69ccfbe24ed535f05dac48136d0320e79287711b32",
   "ensemble-ui/src/components/datepicker/datepicker.tsx": "3d6f2dfe59dfb0db8ee0b2e41bbf4ae50cfc60a37819e081b989d99bbf280a5f",
+  "ensemble-ui/src/components/side-nav/side-nav.tsx": "351119b7112805caa3241298955e307404a6bceb2d5d850fab83043bf041a9fe",
   "ensemble-ui/src/components/textarea/textarea.scss": "f69cec7361544c3d3a62c37938127979ddc7d0feedca718fc4aabf819e845c7f",
   "ensemble-vue/src/pages/calendar.vue": "539506f4272ba7eaa8260e849cea84b18df384cdbd4f047aa3903d7536bc4f9a",
   "ensemble-vue/src/pages/feed.vue": "2718dcdebb43992af4d27773205e7d7295158fc9688bb1bb09b0d5a7be9788b6"
@@ -65,4 +67,4 @@ try {
   if([pkg.version,lock.version,lock.packages?.['']?.version,manifest.packageVersion].some(v=>v!=='0.0.100'))failures.push('Package, lockfile and metadata versions must all be 0.0.100');
 }catch(e){failures.push(`Version check: ${e.message}`);}
 if(failures.length){console.error(`Release verification failed (${failures.length}):\n${failures.join('\n')}`);process.exitCode=1;}
-else console.log(`Release verified: ${Object.keys(expected).length}/${Object.keys(expected).length} files match the cumulative v0.0.100 release.\nPackage, lockfile and metadata versions agree. File integrity only; runtime still requires a fresh build.`);
+else console.log(`Release verified: ${Object.keys(expected).length}/${Object.keys(expected).length} files match the corrected cumulative v0.0.100 release.\nPackage, lockfile and metadata versions agree. File integrity only; runtime still requires a fresh build.`);
