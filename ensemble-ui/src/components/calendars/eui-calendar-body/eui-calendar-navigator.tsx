@@ -6,6 +6,7 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { monthNumberToText, daysInMonth, weeksInMonth, getWeekOfMonth, validDate, civilDate } from 'packages/core/utils/helpers/date/calendar.utils'
 import { NavigatorInfo } from 'packages/core/utils/helpers/types';
 
+/** Provides date navigation controls for the selected calendar view. */
 @Component({
     tag: 'eui-calendar-navigator',
     styleUrl: "../calendars.scss",

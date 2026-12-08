@@ -127,8 +127,41 @@ export interface ManifestComponent {
   tokens: ManifestToken[];
 }
 
+/** Bounded source type descriptor, not a runtime validator. */
+export type ManifestTypeDescriptor =
+  | { kind: 'string' | 'number' | 'boolean' | 'bigint' | 'symbol' | 'any' | 'unknown' | 'never' | 'void' | 'undefined' | 'null' }
+  | { kind: 'literal'; value: string | number | boolean | null }
+  | { kind: 'union'; types: ManifestTypeDescriptor[] }
+  | { kind: 'array'; items: ManifestTypeDescriptor }
+  | { kind: 'object'; fields?: { name: string; optional?: boolean; readonly?: boolean; deprecated?: boolean; type: ManifestTypeDescriptor }[] }
+  | { kind: 'record'; keys: ManifestTypeDescriptor; values: ManifestTypeDescriptor }
+  | { kind: 'reference'; name: string }
+  | { kind: 'enum'; members: { name: string; value: string | number | boolean | null }[] }
+  | { kind: 'native'; name: string }
+  | { kind: 'native-indexed'; object: string; index: string | number | boolean | null }
+  | { kind: 'function'; signature: string };
+
+/** Authored source recipe. Property strings are source text, never eval input. */
+export interface ManifestRecipeNode {
+  tag: string;
+  props?: Record<string, string>;
+  attrs?: Record<string, string>;
+  text?: string;
+  children?: ManifestRecipeNode[];
+}
+export interface ManifestInteractiveReference {
+  recipe: { title: string; notes: string; node: ManifestRecipeNode; event?: { name: string; action: 'log' | 'accept' | 'close'; prop?: string } };
+  /** Curated hints for a sample editor, not full runtime validation. */
+  controls: { name: string; kind: 'boolean' | 'string' | 'number' | 'select' | 'date' | 'json' | 'color'; choices?: string[] }[];
+  slotTextPaths: { path: number[]; slot: string }[];
+}
+
 export interface EnsembleUIManifest {
   schemaVersion: number;
+  /** Additive schema-1 fields from v0.0.98. */
+  packageVersion?: string;
+  typeCatalog?: Record<string, ManifestTypeDescriptor>;
+  interactive?: Record<string, ManifestInteractiveReference>;
   /** Present from v0.0.94; includes supported external overrides. */
   tokenCatalog?: Record<string, ManifestTokenDefinition>;
   components: Record<string, ManifestComponent>;

@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Displays and selects steps in an ordered workflow.
+
 ## Properties
 
 | Property       | Attribute       | Description                                                                                                                                                                           | Type                                          | Default        |

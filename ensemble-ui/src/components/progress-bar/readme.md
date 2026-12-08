@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Displays determinate progress using a horizontal indicator.
+
 ## Properties
 
 | Property      | Attribute    | Description                                                                                                                              | Type                         | Default     |

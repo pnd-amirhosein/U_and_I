@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Coordinates selection among radio options and exposes the selected form value.
+
 ## Properties
 
 | Property       | Attribute       | Description                                                                                                                                         | Type                                          | Default        |

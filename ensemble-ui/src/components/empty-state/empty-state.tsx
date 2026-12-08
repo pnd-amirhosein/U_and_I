@@ -3,6 +3,8 @@ import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttribute
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
 /**
+ * Presents an empty-content message with optional icon and action buttons.
+ *
  * @slot - Empty-state message between the component-owned icon and action buttons.
  */
 @Component({

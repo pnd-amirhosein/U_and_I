@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Organizes navigation content into top, middle and bottom regions.
+
 ## Properties
 
 | Property      | Attribute    | Description                                                                                                                              | Type                         | Default     |

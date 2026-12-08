@@ -26,6 +26,7 @@ export interface ToggleItem {
     disabled?: boolean;
 }
 
+/** Selects an option from a supplied set using its index value. */
 @Component({
     tag: 'eui-toggle',
     styleUrl: './toggle.scss',

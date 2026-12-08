@@ -1,3 +1,4 @@
+import { waitForCondition, withDeadline } from '../qa/deadline.mjs';
 // Actual compiled elements, not Stencil decorator mocks. Imported in a fresh
 // browser page per registration mode. Keep registration independently testable.
 export async function registerNative(mode, tags, registry, load, win) {
@@ -25,13 +26,7 @@ export async function registerNative(mode, tags, registry, load, win) {
     return tags.length;
 }
 const settle = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-async function until(predicate, label) {
-    const deadline = performance.now() + 10000;
-    while (!predicate()) {
-        if (performance.now() >= deadline) throw new Error(`Timed out: ${label}`);
-        await new Promise(resolve => requestAnimationFrame(resolve));
-    }
-}
+const until = (predicate,label) => waitForCondition(predicate,label);
 function equal(actual, expected, label) {
     if (JSON.stringify(actual) !== JSON.stringify(expected)) throw new Error(`${label}: expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`);
 }
@@ -39,7 +34,7 @@ const field = host => host.querySelector('input,textarea');
 async function ready(host, selector) {
     // componentOnReady is specific to lazy output; individual elements do
     // not need to expose it. Assert concrete rendered DOM in both modes.
-    if (typeof host.componentOnReady === 'function') await host.componentOnReady();
+    if (typeof host.componentOnReady === 'function') await withDeadline(()=>host.componentOnReady(),`${host.localName} componentOnReady`,10000);
     if (selector) await until(() => !!host.querySelector(selector), `${host.localName} rendered ${selector}`);
     await settle();
 }
@@ -135,6 +130,78 @@ export async function runNativeContracts(mode, tags) {
         fields.disabled=true;await settle();equal(entries(profile),[JSON.stringify(['accent','#AABBCC'])],'disabled fieldset omits owned values, not external field');
         fields.disabled=false;await settle();equal(entries(profile),expectedEntries,'fieldset reenabling');
         profile.remove();color.remove();await settle();equal(!!popup(),false,'no connected dropdown portal after removal');
+        checks.push({name:stage});
+        stage='datepicker, textarea, chips and calendar UI regressions';
+        const ui = add(main,'eui-datepicker',{defaultSelection:date});
+        await ready(ui,'eui-input input');
+        const dateMenu=()=>document.querySelector('.eui-datepicker-menu');
+        const assertClosed=label=>{
+            const el=dateMenu();
+            equal(!!el&&ui.contains(el),true,`${label}: restored popup`);
+            equal([getComputedStyle(el).display,getComputedStyle(el).visibility,getComputedStyle(el).pointerEvents,el.getClientRects().length],['none','hidden','none',0],label);
+            const cell=el.querySelector('[tabindex="0"]');
+            cell?.focus();
+            equal(el.contains(document.activeElement),false,`${label}: cannot receive focus`);
+        };
+        await until(()=>!!dateMenu(),'initial retained Datepicker menu');
+        assertClosed('Datepicker initial closed state');
+        for(let i=0;i<2;i++){
+            await ui.open();
+            await until(()=>dateMenu()?.parentElement===document.body&&getComputedStyle(dateMenu()).visibility==='visible'&&!dateMenu().inert,'Datepicker positioned and interactive');
+            equal(getComputedStyle(dateMenu()).pointerEvents,'auto','positioned Datepicker pointer events');
+            await ui.close();await settle();assertClosed(`Datepicker close ${i+1}`);
+        }
+        await ui.open();await ui.close();await settle();assertClosed('Datepicker immediate close');
+        ui.remove();await settle();equal(!!dateMenu(),false,'Datepicker disconnect cleanup');
+        const resize=add(main,'eui-textarea',{defaultValue:'Resize'});
+        await ready(resize,'textarea');
+        const frame=resize.querySelector('.textarea');
+        equal([getComputedStyle(frame).resize,getComputedStyle(frame).transitionProperty],['vertical','none'],'Textarea wrapper resize transition');
+        frame.style.height='160px';
+        equal(getComputedStyle(frame).height,'160px','Textarea height updates immediately');
+        resize.remove();
+        const scheme=document.documentElement.getAttribute('data-eui-scheme');
+        document.documentElement.setAttribute('data-eui-scheme','dark');
+        const pills=add(main,'eui-chips',{defaultValue:['One','Two'],data:['One','Two']});
+        pills.style.display='block';pills.style.width='360px';
+        await ready(pills,'.chips-box .chip > eui-icon svg');
+        const dimensions=el=>{const r=el.getBoundingClientRect();return [Math.round(r.width*100)/100,Math.round(r.height*100)/100];};
+        const preview=pills.querySelector('.chips-box .chip > eui-icon');
+        const inspectRemove=icon=>{
+            const svg=icon.querySelector('svg'),chip=icon.closest('.chip');
+            const color=getComputedStyle(chip).color;
+            equal(getComputedStyle(svg.querySelector('path')).fill,color,'chip remove foreground');
+            equal(getComputedStyle(icon).padding,'0px','chip remove padding');
+            const size=dimensions(svg);
+            if(size[0]<=0||size[1]<=0)throw new Error('Empty chip artwork box');
+            if(parseFloat(getComputedStyle(chip).columnGap)<=0)throw new Error('Missing chip remove gap');
+            return {size,path:svg.querySelector('path').getAttribute('d'),type:icon.type};
+        };
+        const previewArt=inspectRemove(preview);
+        pills.querySelector('.counter').click();
+        const selectedMenu=()=>document.querySelector('.eui-chips-selected-menu');
+        await until(()=>selectedMenu()?.querySelectorAll('.chip > eui-icon svg').length===2&&getComputedStyle(selectedMenu()).visibility==='visible','Chips selected menu');
+        // The first item receives focus on open; compare an unfocused item.
+        const menuIcon=selectedMenu().querySelectorAll('.chip > eui-icon')[1];
+        equal(inspectRemove(menuIcon),previewArt,'same chip artwork, variant and dimensions');
+        await pills.close();pills.remove();await settle();
+        if(scheme===null)document.documentElement.removeAttribute('data-eui-scheme');else document.documentElement.setAttribute('data-eui-scheme',scheme);
+        const header=add(main,'eui-calendar-header',{selectedDate:new Date(2024,1,8),calendarViewMode:'week'});
+        header.style.display='block';header.style.width='640px';
+        await ready(header,'.previous-button eui-icon svg');
+        await until(()=>!!header.querySelector('.next-button eui-icon svg'),'both Calendar arrows rendered');
+        const calendarArrows=()=>['.previous-button','.next-button'].map(sel=>{
+            const icon=header.querySelector(`${sel} eui-icon`),svg=icon.querySelector('svg');
+            const size=dimensions(svg);
+            if(size[0]<=0||size[1]<=0)throw new Error('Empty Calendar arrow artwork');
+            return {size,path:svg.querySelector('path').getAttribute('d'),type:icon.type};
+        });
+        const weekArrows=calendarArrows();
+        equal(weekArrows[0].size,weekArrows[1].size,'week left/right dimensions');
+        header.calendarViewMode='month';
+        await until(()=>header.querySelector('.current-value')?.textContent.trim()==='Feb','Calendar switched to month');
+        await settle();equal(calendarArrows(),weekArrows,'week/month arrow geometry and shape');
+        header.remove();await settle();
         checks.push({name:stage});
         return {mode,passed:true,checks};
     } catch (error) {

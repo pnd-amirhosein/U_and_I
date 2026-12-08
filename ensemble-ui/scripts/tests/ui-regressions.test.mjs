@@ -154,3 +154,53 @@ test('Side Nav measures intrinsic group widths, restores inline styles, refreshe
     const reduced = css.nodes.find(n => n.params === '(prefers-reduced-motion: reduce)');
     assert.equal(value(reduced.nodes[0], 'transition'), 'none');
 });
+
+
+test('Datepicker retained popup is absent from layout and hit testing until positioned', () => {
+    const css = sheet('datepicker');
+    const shell = rule(css, '.eui-datepicker-menu');
+    assert.equal(value(shell, 'display'), 'none');
+    assert.equal(value(shell, 'visibility'), 'hidden');
+    assert.equal(value(shell, 'pointer-events'), 'none');
+    assert.equal(value(rule(css, '&[style*="visibility: visible"]', shell.selector), 'pointer-events'), 'auto');
+});
+
+test('Textarea resize wrapper has no transition even without reduced motion', () => {
+    const css = sheet('textarea');
+    assert.equal(value(rule(css, '.textarea'), 'transition'), 'none');
+    assert.equal(value(rule(css, 'textarea', '.textarea'), 'transition'), 'none');
+});
+
+test('Chip remove artwork shares a fixed unpadded box and chip foreground across field and portal', () => {
+    const css = sheet('chips');
+    const pill = rule(css, ':where(eui-chips, .eui-chips-selected-menu) .chip');
+    assert.equal(value(pill, 'gap'), 'var(--space-xs)');
+    const icons = rule(css, '.eui-chips-selected-menu .chip > eui-icon,\n:where(eui-chips) .chips .input-wrapper .input .chips-box .chip > eui-icon');
+    for (const prop of ['width', 'height']) assert.equal(value(icons, prop), 'var(--space-2xl)');
+    assert.equal(value(icons, 'flex'), '0 0 var(--space-2xl)');
+    assert.equal(value(icons, 'padding'), '0');
+    assert.equal(value(icons, 'color'), 'inherit');
+    const artwork = rule(css, '> eui-icon > .icon-wrapper', pill.selector);
+    assert.equal(value(artwork, 'color'), 'inherit');
+    assert.equal(value(rule(css, 'svg', artwork.selector), 'fill'), 'currentColor');
+    const chips = component('chips', 'EUIChips');
+    chips.selectedChips = ['one'];
+    const remove = nodes(chips.render(), n => n.tag === 'eui-icon' && n.props.name === 'x-mark');
+    assert.equal(remove.length, 1);
+    assert.equal(remove[0].props.type, 'solid');
+});
+
+test('Calendar navigator arrows have identical artwork and fixed geometry independent of view label', () => {
+    const css = sheet('calendars');
+    const arrows = rule(css, ':is(.previous-button, .next-button)', ':where(eui-calendar-navigator) > .eui--calendar-navigator');
+    assert.equal(value(arrows, 'flex'), '0 0 auto');
+    const icon = rule(css, '> eui-icon', arrows.selector);
+    assert.equal(value(icon, 'width'), 'calc(var(--space-2xl) + var(--space-sm))');
+    assert.equal(value(icon, 'height'), value(icon, 'width'));
+    const nav = component('calendars/eui-calendar-body/eui-calendar-navigator', 'EUICalendarNavigator');
+    nav.currentDate = new Date(2024, 1, 8);
+    for (const mode of ['day', 'week', 'month', 'year']) {
+        nav.calendarViewMode = mode;
+        assert.deepEqual(nodes(nav.render(), n => n.tag === 'eui-icon').map(n => [n.props.name, n.props.type]), [['chevron-left', 'mini'], ['chevron-right', 'mini']]);
+    }
+});

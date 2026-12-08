@@ -16,3 +16,16 @@ field.value = 42;
 // @ts-expect-error a boolean is not a checkbox state
 const wrong: CheckboxValue = true;
 void wrong;
+
+// Metadata is a type-only entry; consumers may feature-detect the additive data.
+import type { EnsembleUIManifest, ManifestTypeDescriptor, ManifestInteractiveReference } from 'ensemble-ui/metadata';
+declare const manifest: EnsembleUIManifest;
+const property = manifest.components['eui-button']?.props.find(p => p.name === 'size');
+const descriptor: ManifestTypeDescriptor | undefined = property?.documentation?.declaredType
+  ? manifest.typeCatalog?.[property.documentation.declaredType] : undefined;
+const recipe: ManifestInteractiveReference | undefined = manifest.interactive?.['eui-button'];
+if (descriptor?.kind === 'union') descriptor.types.forEach(t => { if (t.kind === 'literal') void t.value; });
+void [manifest.packageVersion, recipe?.controls, recipe?.recipe.node];
+// @ts-expect-error a reference requires a catalog name
+const badDescriptor: ManifestTypeDescriptor = { kind: 'reference' };
+void badDescriptor;

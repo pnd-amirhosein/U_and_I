@@ -7,6 +7,8 @@ import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttribute
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
 /**
+ * Displays a selectable radio option, commonly composed inside Radio Group.
+ *
  * @slot - Visible radio label inside the native label; avoid nested interactive controls.
  */
 @Component({

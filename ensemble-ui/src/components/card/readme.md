@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Groups content in a card with optional image and layout variations.
+
 ## Properties
 
 | Property      | Attribute     | Description                                                                                                                              | Type                                                   | Default      |

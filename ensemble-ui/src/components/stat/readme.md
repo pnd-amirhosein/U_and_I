@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Presents supplied statistical data in a compact layout.
+
 ## Properties
 
 | Property      | Attribute     | Description                                                                                                                              | Type                                      | Default        |

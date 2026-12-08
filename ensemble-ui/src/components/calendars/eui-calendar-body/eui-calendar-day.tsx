@@ -12,6 +12,7 @@ import { dayTimeHours } from 'packages/core/utils/helpers/date/holiday.data';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
 
+/** Displays a calendar day and its time-based event layout. */
 @Component({
     tag: 'eui-day-view',
     shadow: false,

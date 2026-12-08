@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Displays a numeric value within a circular range indicator.
+
 ## Properties
 
 | Property      | Attribute    | Description                                                                                                                              | Type                         | Default     |

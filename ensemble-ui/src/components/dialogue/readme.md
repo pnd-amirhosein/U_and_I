@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Presents a message with body and footer content in a dialogue.
+
 ## Properties
 
 | Property        | Attribute       | Description                                                                                                                              | Type                                                        | Default      |

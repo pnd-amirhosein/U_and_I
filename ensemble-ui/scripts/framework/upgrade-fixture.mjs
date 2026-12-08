@@ -1,3 +1,4 @@
+import { waitForCondition } from '../qa/deadline.mjs';
 import { registerNative } from './native-fixture.mjs';
 
 // Parsed as ordinary HTML before any EUI code is evaluated. This is native
@@ -8,13 +9,7 @@ export const serverMarkup = `<form id="server-form">
   <eui-checkbox id="server-checkbox" value="true">Server consent</eui-checkbox>
 </form>`;
 const settle = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-async function until(predicate, label) {
-    const deadline = performance.now() + 10000;
-    while (!predicate()) {
-        if (performance.now() >= deadline) throw new Error(`Timed out: ${label}`);
-        await new Promise(resolve => requestAnimationFrame(resolve));
-    }
-}
+const until = (predicate,label) => waitForCondition(predicate,label);
 function equal(actual, expected, label) {
     if (JSON.stringify(actual) !== JSON.stringify(expected)) throw new Error(`${label}: expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`);
 }

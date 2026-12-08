@@ -15,6 +15,7 @@ import { withoutId } from 'packages/core/utils/helpers/accessibility';
 import { navigationName } from 'packages/core/utils/helpers/navigationAccessibility';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
+/** Displays a notification with configurable visibility, duration and dismissal. */
 @Component({
     tag: 'eui-snackbar',
     styleUrl: './snackbar.scss',

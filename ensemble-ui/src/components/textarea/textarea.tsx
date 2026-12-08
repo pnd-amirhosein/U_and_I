@@ -13,6 +13,8 @@ import { classNames } from 'packages/core/utils/helpers/classNames';
 import type { Alert, Validation, ValidationDisplay, ValidationResult } from "packages/core/utils/helpers/types";
 
 /**
+ * Edits multiline text with validation and interaction-state options.
+ *
  * @slot icon-end - Trailing adornment in the editor icon area; consumer-supplied actions require their own accessible name, keyboard behavior and disabled-state handling.
  */
 @Component({

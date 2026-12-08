@@ -12,6 +12,10 @@ examples:
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Triggers actions through a styled button with size, mode, variant, disabled and loading options.
+
 ## Properties
 
 | Property      | Attribute    | Description                                                                                                                              | Type                                                                     | Default     |

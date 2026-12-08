@@ -5,6 +5,7 @@ import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttribute
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { HolidayEventType } from 'packages/core/utils/helpers/types';
 
+/** Displays a set of years for decade-level calendar selection. */
 @Component({
     tag: 'eui-decade-card',
     shadow: false,

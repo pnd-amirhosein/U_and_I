@@ -14,11 +14,14 @@ try {
     if(args.length&&!online)throw Error('Usage: npm run test:frameworks -- [--online]');
     const npm=process.env.npm_execpath;
     if(!npm)throw Error('Run through npm run test:frameworks');
-    const context={version:pkg.version,tags:Object.keys(inventory(root).components),policy:JSON.parse(readFileSync(new URL('./performance/budgets.json',import.meta.url),'utf8'))};
+    const manifest=JSON.parse(readFileSync(new URL('../dist/metadata/manifest.json',import.meta.url),'utf8'));
+    if(manifest.packageVersion!==pkg.version)throw Error('Metadata version mismatch; run a complete build first');
+    const metadata={components:Object.keys(manifest.components).length,properties:Object.values(manifest.components).reduce((n,c)=>n+c.props.length,0),typeCatalogEntries:Object.keys(manifest.typeCatalog).length,recipes:Object.keys(manifest.interactive).length};
+    const context={metadata,version:pkg.version,tags:Object.keys(inventory(root).components),policy:JSON.parse(readFileSync(new URL('./performance/budgets.json',import.meta.url),'utf8'))};
     for(const [command,kind] of reviewStages){
         console.error(`RUN ${command}`);
         const extra=command==='test:package:consumer'&&online?['--','--online']:[];
-        const result=spawnSync(process.execPath,[npm,'run','--silent',command,...extra],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024,windowsHide:true,env:{...process.env,NO_COLOR:'1'}});
+        const result=spawnSync(process.execPath,[npm,'run','--silent',command,...extra],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024,windowsHide:true,timeout:15*60*1000,env:{...process.env,NO_COLOR:'1'}});
         const stage={command,...inspectProcess(kind,result,context)};
         report.stages.push(stage);
         console.error(`${stage.passed?'PASS':'FAIL'} ${command}${stage.error?`: ${stage.error}`:''}`);

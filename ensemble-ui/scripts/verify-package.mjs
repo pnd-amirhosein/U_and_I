@@ -73,6 +73,7 @@ await runMain('Package verification', async () => {
     for (const file of ['package.json', 'LICENSE', 'readme.md', 'installation.md', 'overview.md', 'ANGULAR-APF.md', 'docs/ANGULAR-FORMS.md', 'docs/ACCESSIBLE-VISUAL-STATES.md', 'docs/ACCESSIBILITY-COMPATIBILITY.md', 'docs/SLOT-COMPOSITION-REFERENCE.md', 'docs/TOKEN-STYLE-REFERENCE.md', 'docs/FRAMEWORK-USAGE-REFERENCE.md', 'docs/INTERACTIVE-PLAYGROUND.md', ...fontFiles]) {
       assert.ok(packed.has(file), `Missing from npm tarball: ${file}`);
     }
+    for (const file of [...(metadata.documentationReference?.linkedFiles ?? []), 'docs/METADATA-CONSUMER.md']) assert.ok(packed.has(file), `Metadata guide link missing from npm tarball: ${file}`);
     for (const file of metadata.installationReference?.linkedFiles ?? []) assert.ok(packed.has(file), `Installation guide link missing from npm tarball: ${file}`);
     for (const file of packed) {
       assert.ok(!/^(src|scripts|packages|angular-build|node_modules)\//.test(file), `Internal file leaked: ${file}`);

@@ -5,6 +5,7 @@ import { clampNumber } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
+/** Displays determinate progress using a horizontal indicator. */
 @Component({
     tag: 'eui-progressbar',
     styleUrl: "./progress-bar.scss",

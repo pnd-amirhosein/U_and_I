@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Displays hierarchical data with expandable and collapsible branches.
+
 ## Properties
 
 | Property      | Attribute    | Description                                                                                                                              | Type                         | Default     |

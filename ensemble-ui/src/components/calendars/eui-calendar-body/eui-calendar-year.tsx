@@ -4,6 +4,7 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { HolidayEventType } from 'packages/core/utils/helpers/types'
 import { monthNumberToText } from 'packages/core/utils/helpers/date/calendar.utils'
 
+/** Displays a year using calendar month grids. */
 @Component({
     tag: 'eui-year',
     styleUrl: "../calendars.scss",

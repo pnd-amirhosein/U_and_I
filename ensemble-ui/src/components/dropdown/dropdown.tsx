@@ -12,6 +12,7 @@ import { isEventInside, readInputValue, internalValueChangeListener } from 'pack
 import { positionInputOverlay } from 'packages/core/utils/helpers/floatingOverlay';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
+/** Selects an item from a supplied collection using an editor and popup list. */
 @Component({
     tag: 'eui-dropdown',
     styleUrl: './dropdown.scss',

@@ -78,9 +78,9 @@ test('review runs twelve existing commands; build and synchronization remain exp
     assert.ok(!pkg.scripts.build.includes('test:frameworks'));
 });
 test('native review requires all groups and twelve serialized entries in each mode',()=>{
-    const names=['registration','primitive properties, slot and native attributes','controlled text, event propagation and methods','native form serialization and complex properties','popup methods, selection payload, reset and fieldset'];
+    const names=['registration','primitive properties, slot and native attributes','controlled text, event propagation and methods','native form serialization and complex properties','popup methods, selection payload, reset and fieldset','datepicker, textarea, chips and calendar UI regressions'];
     const r={...base(),tags:context.tags,results:['lazy','individual'].map(mode=>({mode,passed:true,browserErrors:[],checks:names.map((name,i)=>({name,...(i===0?{registered:2}:i===3?{entries:12}:{})}))}))};
-    assert.equal(inspectStage('native',r,context).checks,10);
+    assert.equal(inspectStage('native',r,context).checks,12);
     r.results[1].checks[3].entries=11;assert.throws(()=>inspectStage('native',r,context),/Native form entries/);
 });
 test('review applies unchanged performance policy plus the complete Phase 9 export count',()=>{
@@ -94,4 +94,12 @@ test('review applies unchanged performance policy plus the complete Phase 9 expo
     assert.equal(inspectStage('performance',r,{...context,policy}).budgets.passed,true);
     r.exportVerification.targets=102;assert.throws(()=>inspectStage('performance',r,{...context,policy}),/Performance export count/);
     r.exportVerification.targets=106;r.npmPack.tarballBytes=policy.package.tarballBytes+1;assert.throws(()=>inspectStage('performance',r,{...context,policy}),/Performance budgets/);
+});
+test('current framework review requires the installed metadata contract and exact expected counts',()=>{
+    const metadata={components:2,properties:5,typeCatalogEntries:3,recipes:2};
+    const ctx={...context,metadata};const r=packed();
+    assert.throws(()=>inspectStage('consumer',r,ctx),/Packed consumer checks/);
+    r.checks.push({name:'metadata consumer contract',...metadata});
+    assert.equal(inspectStage('consumer',r,ctx).package.files,697);
+    r.checks.at(-1).properties=4;assert.throws(()=>inspectStage('consumer',r,ctx),/Packed metadata properties/);
 });

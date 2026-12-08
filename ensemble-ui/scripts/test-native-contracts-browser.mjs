@@ -3,9 +3,10 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { withDeadline } from './qa/deadline.mjs';
 import { inventory } from './_shared/api-contracts.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
-const fixture=resolve(root,'scripts/framework/native-fixture.mjs');
+const fixtures=new Set(['scripts/framework/native-fixture.mjs','scripts/qa/deadline.mjs'].map(file=>resolve(root,file)));
 const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.woff2':'font/woff2'};
 const server=createServer(async(req,res)=>{
     try {
@@ -15,13 +16,10 @@ const server=createServer(async(req,res)=>{
             res.end('<!doctype html><html lang="en" dir="ltr" data-eui-scheme="light"><head><meta charset="utf-8"><link rel="icon" href="data:,"><link rel="stylesheet" href="/dist/ensemble-ui/ensemble-ui.css"></head><body><main></main></body></html>');return;
         }
         const file=resolve(root,'.'+path);
-        if(file!==fixture&&![resolve(root,'dist'),resolve(root,'loader')].some(dir=>file.startsWith(dir+sep))){res.writeHead(404).end();return;}
+        if(!fixtures.has(file)&&![resolve(root,'dist'),resolve(root,'loader')].some(dir=>file.startsWith(dir+sep))){res.writeHead(404).end();return;}
         const bytes=await readFile(file);res.writeHead(200,{'Content-Type':mime[extname(file)]??'application/octet-stream','Cache-Control':'no-store'});res.end(bytes);
     } catch {res.writeHead(404).end();}
 });
-async function deadline(promise,label){
-    let timer;try{return await Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(`Timed out: ${label}`)),90000);})]);}finally{clearTimeout(timer);}
-}
 let browser;
 try {
     const pkg=JSON.parse(await readFile(resolve(root,'package.json'),'utf8'));
@@ -43,10 +41,10 @@ try {
             await page.setViewport({width:1280,height:900,deviceScaleFactor:1});
             await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
             await page.goto(`http://127.0.0.1:${server.address().port}/`,{waitUntil:'load'});
-            result=await deadline(page.evaluate(async ({mode,tags})=>{
+            result=await withDeadline(()=>page.evaluate(async ({mode,tags})=>{
                 const fixture=await import('/scripts/framework/native-fixture.mjs');
                 return fixture.runNativeContracts(mode,tags);
-            },{mode,tags}),mode);
+            },{mode,tags}),`native ${mode}`,90000);
         }catch(error){result={mode,passed:false,checks:[],stage:'browser execution',error:error.message};}
         finally {await page.close();}
         result.browserErrors=errors;

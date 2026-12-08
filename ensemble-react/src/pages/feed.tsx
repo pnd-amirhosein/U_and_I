@@ -1,4 +1,5 @@
 import { EuiFeed } from 'ensemble-ui/react'
+import type { Components } from 'ensemble-ui/components';
 
 type CareerData = {
   Title: string
@@ -154,12 +155,12 @@ export default function FeedPage() {
     <div className="doc">
       <span className="flex">
         <h4 className="title">time line mode:</h4>
-        <EuiFeed mode="timeLine" data={data} />
+        <EuiFeed mode={"timeLine" as Components.EuiFeed["mode"]} data={data} />
       </span>
 
       <span className="flex">
         <h4 className="title">events mode:</h4>
-        <EuiFeed mode="events" data={data} />
+        <EuiFeed mode={"events" as Components.EuiFeed["mode"]} data={data} />
       </span>
 
       <span
@@ -167,12 +168,12 @@ export default function FeedPage() {
         style={{ width: '40vw' }}
       >
         <h4 className="title">Comment mode:</h4>
-        <EuiFeed mode="comment" data={data2} />
+        <EuiFeed mode={"comment" as Components.EuiFeed["mode"]} data={data2} />
       </span>
 
       <span className="flex">
         <h4 className="title">Career mode:</h4>
-        <EuiFeed mode="career" data={data2} />
+        <EuiFeed mode={"career" as Components.EuiFeed["mode"]} data={data2} />
       </span>
     </div>
   )

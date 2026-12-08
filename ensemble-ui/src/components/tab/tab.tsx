@@ -7,6 +7,7 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { classNames } from 'packages/core/utils/helpers/classNames';
 import { TabData } from 'packages/core/utils/helpers/types';
 
+/** Displays tab choices and reports the selected tab. */
 @Component({
     tag: 'eui-tab',
     styleUrl: "./tab.scss",

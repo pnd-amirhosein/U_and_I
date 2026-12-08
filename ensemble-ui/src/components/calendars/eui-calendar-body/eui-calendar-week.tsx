@@ -13,6 +13,7 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { classNames } from 'packages/core/utils/helpers/classNames';
 
 
+/** Displays calendar days and time-based events for a week. */
 @Component({
     tag: 'eui-week-view',
     shadow: false,

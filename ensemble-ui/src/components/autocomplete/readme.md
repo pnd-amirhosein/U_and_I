@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Suggests matching items as the user types, with application-provided asynchronous suggestions.
+
 ## Properties
 
 | Property           | Attribute      | Description                                                                                                                              | Type                                               | Default     |

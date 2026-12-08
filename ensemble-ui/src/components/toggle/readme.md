@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Selects an option from a supplied set using its index value.
+
 ## Properties
 
 | Property       | Attribute       | Description                                                                                                                              | Type                                          | Default     |

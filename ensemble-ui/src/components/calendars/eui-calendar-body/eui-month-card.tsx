@@ -8,6 +8,7 @@ import { classNames } from 'packages/core/utils/helpers/classNames';
 import { HolidayEventType } from 'packages/core/utils/helpers/types';
 import { Holiday } from 'packages/core/utils/helpers/types';
 
+/** Displays a compact month grid for date selection. */
 @Component({
     tag: 'eui-month-card',
     shadow: false,

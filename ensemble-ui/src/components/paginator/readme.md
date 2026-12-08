@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Provides page selection controls for a collection split into pages.
+
 ## Properties
 
 | Property             | Attribute            | Description                                                                                                                                                                        | Type                                          | Default     |

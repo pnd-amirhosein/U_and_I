@@ -9,6 +9,7 @@ import { isEventInside, internalValueChangeListener } from 'packages/core/utils/
 import { positionOverlay } from 'packages/core/utils/helpers/floatingOverlay';
 import { parseStyleString } from "packages/core/utils/helpers/parseStyle";
 
+/** Selects a color through a configurable picker interface. */
 @Component({
     tag: "eui-color-picker",
     styleUrl: "./color-picker.scss",

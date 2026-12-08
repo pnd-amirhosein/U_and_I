@@ -11,6 +11,7 @@ import { isEventInside, readInputValue, internalValueChangeListener } from 'pack
 import { positionInputOverlay } from 'packages/core/utils/helpers/floatingOverlay';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
+/** Suggests matching items as the user types, with application-provided asynchronous suggestions. */
 @Component({
   tag: 'eui-auto-complete',
   styleUrl: './autocomplete.scss',

@@ -49,6 +49,11 @@ This folder contains the repository's internal build, development, verification,
 - `npm run test:tooling` runs Node’s built-in test runner.
 - `npm run test:unit` runs shared library unit tests with the existing `tsx` dependency and Node’s test runner. Both test commands run before compilation in `npm run build`.
 - Tests use temporary fixtures and do not delete real source files or build output.
+
+### Phase 11 QA inventory and strict evidence
+
+From the complete repository, run `npm run --silent audit:qa > qa-audit.json` for the reviewed test/diagnostic/consumer inventory. A missing sibling consumer is reported as an audit failure, not silently counted as coverage. The library build's inventory regression checks the library files independently of sibling consumers. `npm run --silent test:qa:node > qa-node.json` runs both registered Node suites in isolated child processes, requires complete per-file and overall results and rejects failures, cancellations, skips and todos. Use `-- tooling` or `-- unit` for a single suite. `npm run --silent test:qa:coverage > qa-coverage.json` runs the tooling suite with Node V8 coverage for loaded `.mjs` implementation modules in `scripts/`, excluding tests and the reporter. This does not measure all source files, transpiled mocked component methods, compiled browser coverage, or browser runtime behavior. The optional temporary mocked-instance trace shows which source component classes were constructed; no percentage implies behavioral certification. Run these commands on a full developer install (including Dart Sass and tsx); Node 22 is the tested QA reporter environment. See `docs/QA-INFRASTRUCTURE.md` (repository-only) for the scope, baselines, gaps and next mission.
+
 - `npm run pack:check` verifies the existing artifacts without running prepack or publishing.
 
 ## API compatibility gate

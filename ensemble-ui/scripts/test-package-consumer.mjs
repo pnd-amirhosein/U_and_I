@@ -18,7 +18,7 @@ const pkg = JSON.parse(readFileSync(join(root,'package.json'),'utf8'));
 const lock = JSON.parse(readFileSync(join(root,'package-lock.json'),'utf8'));
 const offline = !process.argv.includes('--online');
 const report = { schema: 1, sourceVersion: pkg.version, freshnessVerified: false, node: process.version,
-    method: 'Actual npm tarball installed in a separate temporary directory; pinned direct framework peers; transitive dependencies resolved by npm; no lifecycle scripts; native strict typing, framework consumer typing and DOM-free server probes. No browser hydration.', offline, passed: false, checks: [] };
+    method: 'Actual npm tarball installed in a separate temporary directory; pinned direct framework peers; transitive dependencies resolved by npm; no lifecycle scripts; public metadata JSON, native strict typing, framework consumer typing and DOM-free server probes. No browser hydration.', offline, passed: false, checks: [] };
 const npm = process.env.npm_execpath;
 const work = mkdtempSync(join(tmpdir(), 'eui-packed-consumer-'));
 function run(file, args, cwd, label, timeout=180000) {
@@ -53,6 +53,18 @@ try {
     // Both producer and installed copy have the same inventory and bytes.
     for(const file of packed) assert.ok(readFileSync(join(root,file)).equals(readFileSync(join(installed,file))),`Installed byte mismatch: ${file}`);
     report.checks.push({name:'independent installation',dependencies,verifiedFiles:packed.size});
+    // Read through the public package export from the independent consumer,
+    // without importing a framework, Stencil runtime, or repository scripts.
+    const metadataRequire=createRequire(join(consumer,'package.json'));
+    const manifest=metadataRequire('ensemble-ui/metadata/manifest.json');
+    assert.equal(manifest.schemaVersion,1);
+    assert.equal(manifest.packageVersion,pkg.version);
+    const registrations=Object.keys(manifest.components);
+    const props=Object.values(manifest.components).flatMap(c=>c.props);
+    assert.ok(props.every(p=>Object.hasOwn(manifest.typeCatalog,p.documentation.declaredType)));
+    const primary=registrations.filter(tag=>manifest.components[tag].discovery.role==='primary');
+    assert.deepEqual(Object.keys(manifest.interactive).sort(),primary.sort());
+    report.checks.push({name:'metadata consumer contract',components:registrations.length,properties:props.length,typeCatalogEntries:Object.keys(manifest.typeCatalog).length,recipes:primary.length});
     for(const file of ['native-consumer.mts','framework-consumer.tsx','ssr-worker.mjs','ssr-contracts.mjs']) copyFileSync(join(root,'scripts/framework',file),join(consumer,file));
     const tsc = createRequire(import.meta.url).resolve('typescript/bin/tsc');
     for(const [name,file,options] of [

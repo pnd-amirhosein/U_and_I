@@ -8,6 +8,7 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { classNames } from 'packages/core/utils/helpers/classNames';
 import { numberToWords } from 'packages/core/utils/helpers/numberToText'
 
+/** Displays and selects steps in an ordered workflow. */
 @Component({
     tag: 'eui-stepper',
     styleUrl: "./stepper.scss",

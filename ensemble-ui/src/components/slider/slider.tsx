@@ -10,6 +10,7 @@ import { clampNumber } from 'packages/core/utils/helpers/values';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
+/** Edits a numeric ratio through a slider track and thumb. */
 @Component({
     tag: 'eui-slider',
     styleUrl: "./slider.scss",

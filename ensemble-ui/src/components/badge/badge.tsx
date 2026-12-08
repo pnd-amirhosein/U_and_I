@@ -4,6 +4,8 @@ import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttribute
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
 /**
+ * Displays compact status, text, count or icon indicators.
+ *
  * @slot - Badge text, count or decorative icon; match content to the selected type.
  */
 @Component({

@@ -5,6 +5,8 @@ import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttribute
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
 /**
+ * Groups content in a card with optional image and layout variations.
+ *
  * @slot - Card body following the component-owned image; use a .content wrapper for the provided layout and typography.
  */
 @Component({

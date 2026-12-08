@@ -10,6 +10,7 @@ interface TreeRow {
     children: TreeRow[];
 }
 
+/** Displays hierarchical data with expandable and collapsible branches. */
 @Component({
     tag: 'eui-tree',
     styleUrl: './tree.scss',

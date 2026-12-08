@@ -11,6 +11,7 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { DatepickerViewEnum } from 'packages/core/utils/helpers/enums';
 import { monthNumberToText, civilDate, validDate, validCalendarMonth } from 'packages/core/utils/helpers/date/calendar.utils';
 
+/** Selects a date through an editor and calendar popup. */
 @Component({
     tag: 'eui-datepicker',
     styleUrl: './datepicker.scss',
@@ -173,6 +174,9 @@ export class EUIDatepicker {
         this.returnTarget = focused && this.hostEl.contains?.(focused) ? focused : trigger;
         this.popupParent = popup.parentNode;
         this.popupNextSibling = popup.nextSibling;
+        // Reset visibility before moving the retained popup, including on reopen.
+        popup.inert = true;
+        popup.style.visibility = 'hidden';
         document.body.appendChild(popup);
         const signal = this.popupScope.reset();
         popup.addEventListener('mousedown', () => {
@@ -189,6 +193,8 @@ export class EUIDatepicker {
         const transfer = this.keyboardOpen;
         this.keyboardOpen = false;
         positionInputOverlay(this.positionScope, trigger, popup, () => {
+            if (this.datepickerEl !== popup) return;
+            popup.inert = false;
             if (transfer) this.focusPopupDate(popup);
         });
     }
@@ -215,6 +221,8 @@ export class EUIDatepicker {
         this.isOpen = false;
         this.datepickerClicked = false;
         if (this.datepickerEl) {
+            this.datepickerEl.inert = true;
+            this.datepickerEl.style.visibility = 'hidden';
             this.datepickerEl.style.display = 'none';
             if (this.popupParent) {
                 const next = this.popupNextSibling?.parentNode === this.popupParent

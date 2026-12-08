@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Edits a numeric ratio through a slider track and thumb.
+
 ## Properties
 
 | Property       | Attribute       | Description                                                                                                                              | Type                                          | Default     |

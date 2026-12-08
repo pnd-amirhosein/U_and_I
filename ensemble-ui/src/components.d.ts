@@ -12,6 +12,9 @@ export { Alert, BreadcrumbData, CalendarEventType, CheckboxValue, ComponentSize,
 export { CalendarViewEnum, FeedMode } from "../packages/core/utils/helpers/enums";
 export { ToggleItem } from "./components/toggle/toggle";
 export namespace Components {
+    /**
+     * Suggests matching items as the user types, with application-provided asynchronous suggestions.
+     */
     interface EuiAutoComplete {
         /**
           * Request an empty selection and cancel outstanding suggestion work.
@@ -87,6 +90,9 @@ export namespace Components {
          */
         "value"?: unknown;
     }
+    /**
+     * Displays compact status, text, count or icon indicators.
+     */
     interface EuiBadge {
         /**
           * Badge color and border treatment.
@@ -107,6 +113,9 @@ export namespace Components {
          */
         "type": 'blank' | 'icon' | 'number' | 'text-icon' | 'text';
     }
+    /**
+     * Displays a path of navigation items and reports item selection.
+     */
     interface EuiBreadcrumb {
         /**
           * Ordered breadcrumb entries with id, title and optional icon/action.
@@ -122,6 +131,9 @@ export namespace Components {
          */
         "styleValue"?: string;
     }
+    /**
+     * Triggers actions through a styled button with size, mode, variant, disabled and loading options.
+     */
     interface EuiButton {
         /**
           * Prevent user interaction.
@@ -157,6 +169,9 @@ export namespace Components {
          */
         "variant": 'primary' | 'danger' | 'success' | 'warning' | 'neutral' | 'info';
     }
+    /**
+     * Displays calendar dates and events across its supported calendar views.
+     */
     interface EuiCalendar {
         /**
           * Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days.
@@ -192,6 +207,9 @@ export namespace Components {
          */
         "styleValue"?: string;
     }
+    /**
+     * Displays calendar header controls for navigating dates and changing the view.
+     */
     interface EuiCalendarHeader {
         /**
           * Calendar view granularity: year, month, week or day.
@@ -216,6 +234,9 @@ export namespace Components {
          */
         "styleValue"?: string;
     }
+    /**
+     * Provides date navigation controls for the selected calendar view.
+     */
     interface EuiCalendarNavigator {
         /**
           * Calendar view granularity: year, month, week or day.
@@ -241,6 +262,9 @@ export namespace Components {
          */
         "styleValue"?: string;
     }
+    /**
+     * Groups content in a card with optional image and layout variations.
+     */
     interface EuiCard {
         /**
           * Image source used by the card layout.
@@ -266,6 +290,9 @@ export namespace Components {
          */
         "styleValue"?: string;
     }
+    /**
+     * Cycles through configurable checkbox states for selection and form input.
+     */
     interface EuiCheckbox {
         /**
           * Initial value for self-managed controls.
@@ -327,6 +354,9 @@ export namespace Components {
          */
         "valueMode"?: ValueMode;
     }
+    /**
+     * Edits a collection of selected items with optional suggestions.
+     */
     interface EuiChips {
         /**
           * Request an empty selection array, not merely an empty search query.
@@ -408,6 +438,9 @@ export namespace Components {
          */
         "value"?: unknown[];
     }
+    /**
+     * Selects a color through a configurable picker interface.
+     */
     interface EuiColorPicker {
         /**
           * Close the editor and discard its unconfirmed draft.
@@ -462,6 +495,9 @@ export namespace Components {
          */
         "value"?: string;
     }
+    /**
+     * Selects a date through an editor and calendar popup.
+     */
     interface EuiDatepicker {
         /**
           * Request an empty selection and close the popup.
@@ -553,6 +589,9 @@ export namespace Components {
          */
         "value"?: Date | null;
     }
+    /**
+     * Displays a calendar day and its time-based event layout.
+     */
     interface EuiDayView {
         /**
           * Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days.
@@ -598,6 +637,9 @@ export namespace Components {
          */
         "year": number;
     }
+    /**
+     * Displays a set of years for decade-level calendar selection.
+     */
     interface EuiDecadeCard {
         /**
           * Holiday dataset selection: none, international, persian or both.
@@ -631,6 +673,9 @@ export namespace Components {
          */
         "styleValue"?: string;
     }
+    /**
+     * Presents a message with body and footer content in a dialogue.
+     */
     interface EuiDialogue {
         /**
           * Text displayed in the dialogue heading.
@@ -651,6 +696,9 @@ export namespace Components {
          */
         "variant": 'primary' | 'danger' | 'success' | 'warning' | 'info';
     }
+    /**
+     * Selects an item from a supplied collection using an editor and popup list.
+     */
     interface EuiDropdown {
         /**
           * Request an empty selection and close the popup.
@@ -747,6 +795,9 @@ export namespace Components {
          */
         "value"?: unknown;
     }
+    /**
+     * Presents an empty-content message with optional icon and action buttons.
+     */
     interface EuiEmptyState {
         /**
           * Name of the icon displayed above the empty-state content.
@@ -769,6 +820,9 @@ export namespace Components {
          */
         "styleValue"?: string;
     }
+    /**
+     * Displays supplied feed entries using the selected feed presentation mode.
+     */
     interface EuiFeed {
         /**
           * Feed entries with Title, description and optional icon, avatar, dates and career information.
@@ -789,6 +843,9 @@ export namespace Components {
          */
         "styleValue"?: string;
     }
+    /**
+     * Displays an icon by name and artwork variant from the EUI icon registry.
+     */
     interface EuiIcon {
         /**
           * Name of the artwork in the EUI icon registry.
@@ -809,6 +866,9 @@ export namespace Components {
          */
         "type": 'solid' | 'outline' | 'mini' | 'micro';
     }
+    /**
+     * Edits a single-line input value with validation and interaction-state options.
+     */
     interface EuiInput {
         /**
           * Fallback validation feedback configuration with a message and danger or success type.
@@ -925,6 +985,9 @@ export namespace Components {
          */
         "valueMode"?: ValueMode;
     }
+    /**
+     * Displays a numeric value within a circular range indicator.
+     */
     interface EuiKnob {
         /**
           * Displays the numeric indicator with a percent presentation.
@@ -955,6 +1018,9 @@ export namespace Components {
          */
         "value": number;
     }
+    /**
+     * Displays a compact month grid for date selection.
+     */
     interface EuiMonthCard {
         /**
           * Holiday dataset selection: none, international, persian or both.
@@ -997,6 +1063,9 @@ export namespace Components {
          */
         "year": number;
     }
+    /**
+     * Displays a month grid with calendar event membership.
+     */
     interface EuiMonthView {
         /**
           * Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days.
@@ -1034,6 +1103,9 @@ export namespace Components {
          */
         "year": number;
     }
+    /**
+     * Provides page selection controls for a collection split into pages.
+     */
     interface EuiPaginator {
         /**
           * Legacy initial one-based page number; defaultValue takes precedence in uncontrolled mode.
@@ -1077,6 +1149,9 @@ export namespace Components {
          */
         "valueMode"?: ValueMode;
     }
+    /**
+     * Displays determinate progress using a horizontal indicator.
+     */
     interface EuiProgressbar {
         /**
           * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
@@ -1097,6 +1172,9 @@ export namespace Components {
          */
         "value": number;
     }
+    /**
+     * Displays a selectable radio option, commonly composed inside Radio Group.
+     */
     interface EuiRadio {
         /**
           * Whether this radio option is selected.
@@ -1126,6 +1204,9 @@ export namespace Components {
          */
         "value": string;
     }
+    /**
+     * Coordinates selection among radio options and exposes the selected form value.
+     */
     interface EuiRadioGroup {
         /**
           * Legacy layout axis; orientation takes precedence when supplied.
@@ -1191,6 +1272,9 @@ export namespace Components {
          */
         "valueMode"?: ValueMode;
     }
+    /**
+     * Organizes navigation content into top, middle and bottom regions.
+     */
     interface EuiSideNav {
         /**
           * Left-to-right or right-to-left navigation direction.
@@ -1216,6 +1300,9 @@ export namespace Components {
          */
         "styleValue"?: string;
     }
+    /**
+     * Edits a numeric ratio through a slider track and thumb.
+     */
     interface EuiSlider {
         /**
           * Initial value for self-managed controls.
@@ -1267,6 +1354,9 @@ export namespace Components {
          */
         "valueMode"?: ValueMode;
     }
+    /**
+     * Displays a notification with configurable visibility, duration and dismissal.
+     */
     interface EuiSnackbar {
         /**
           * Automatic dismissal delay in milliseconds; nonpositive or nonfinite values disable the timer.
@@ -1310,6 +1400,9 @@ export namespace Components {
          */
         "variant": 'danger' | 'success' | 'warning' | 'neutral' | 'info';
     }
+    /**
+     * Presents supplied statistical data in a compact layout.
+     */
     interface EuiStat {
         /**
           * Record of named statistics; keys supply labels and values supply displayed content.
@@ -1329,6 +1422,9 @@ export namespace Components {
          */
         "styleValue"?: string;
     }
+    /**
+     * Displays and selects steps in an ordered workflow.
+     */
     interface EuiStepper {
         /**
           * Legacy zero-based step index; the canonical value takes precedence when supplied.
@@ -1377,6 +1473,9 @@ export namespace Components {
          */
         "valueMode"?: ValueMode;
     }
+    /**
+     * Displays tab choices and reports the selected tab.
+     */
     interface EuiTab {
         /**
           * Collapses the titles of unselected tabs.
@@ -1425,6 +1524,9 @@ export namespace Components {
          */
         "valueMode"?: ValueMode;
     }
+    /**
+     * Edits multiline text with validation and interaction-state options.
+     */
     interface EuiTextarea {
         /**
           * Fallback validation feedback configuration with a message and danger or success type.
@@ -1536,6 +1638,9 @@ export namespace Components {
          */
         "valueMode"?: ValueMode;
     }
+    /**
+     * Selects an option from a supplied set using its index value.
+     */
     interface EuiToggle {
         /**
           * Ordered toggle options with text and optional icon and disabled flag.
@@ -1587,6 +1692,9 @@ export namespace Components {
          */
         "valueMode"?: ValueMode;
     }
+    /**
+     * Displays hierarchical data with expandable and collapsible branches.
+     */
     interface EuiTree {
         /**
           * Enables expandable/collapsible branches; expandable nodes use their id.
@@ -1607,6 +1715,9 @@ export namespace Components {
          */
         "styleValue"?: string;
     }
+    /**
+     * Displays calendar days and time-based events for a week.
+     */
     interface EuiWeekView {
         /**
           * Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days.
@@ -1648,6 +1759,9 @@ export namespace Components {
          */
         "year": number;
     }
+    /**
+     * Displays a year using calendar month grids.
+     */
     interface EuiYear {
         /**
           * Holiday dataset selection: none, international, persian or both.
@@ -1673,6 +1787,9 @@ export namespace Components {
          */
         "year": number | string;
     }
+    /**
+     * Displays month choices for a year-level calendar selection.
+     */
     interface EuiYearCard {
         /**
           * Holiday dataset selection: none, international, persian or both.
@@ -1812,6 +1929,9 @@ declare global {
         "itemSelected": any;
         "valueChange": unknown;
     }
+    /**
+     * Suggests matching items as the user types, with application-provided asynchronous suggestions.
+     */
     interface HTMLEuiAutoCompleteElement extends Components.EuiAutoComplete, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiAutoCompleteElementEventMap>(type: K, listener: (this: HTMLEuiAutoCompleteElement, ev: EuiAutoCompleteCustomEvent<HTMLEuiAutoCompleteElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1826,6 +1946,9 @@ declare global {
         prototype: HTMLEuiAutoCompleteElement;
         new (): HTMLEuiAutoCompleteElement;
     };
+    /**
+     * Displays compact status, text, count or icon indicators.
+     */
     interface HTMLEuiBadgeElement extends Components.EuiBadge, HTMLStencilElement {
     }
     var HTMLEuiBadgeElement: {
@@ -1835,6 +1958,9 @@ declare global {
     interface HTMLEuiBreadcrumbElementEventMap {
         "itemClick": BreadcrumbData;
     }
+    /**
+     * Displays a path of navigation items and reports item selection.
+     */
     interface HTMLEuiBreadcrumbElement extends Components.EuiBreadcrumb, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiBreadcrumbElementEventMap>(type: K, listener: (this: HTMLEuiBreadcrumbElement, ev: EuiBreadcrumbCustomEvent<HTMLEuiBreadcrumbElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1849,12 +1975,18 @@ declare global {
         prototype: HTMLEuiBreadcrumbElement;
         new (): HTMLEuiBreadcrumbElement;
     };
+    /**
+     * Triggers actions through a styled button with size, mode, variant, disabled and loading options.
+     */
     interface HTMLEuiButtonElement extends Components.EuiButton, HTMLStencilElement {
     }
     var HTMLEuiButtonElement: {
         prototype: HTMLEuiButtonElement;
         new (): HTMLEuiButtonElement;
     };
+    /**
+     * Displays calendar dates and events across its supported calendar views.
+     */
     interface HTMLEuiCalendarElement extends Components.EuiCalendar, HTMLStencilElement {
     }
     var HTMLEuiCalendarElement: {
@@ -1865,6 +1997,9 @@ declare global {
         "dateChange": Date;
         "viewChange": CalendarViewEnum;
     }
+    /**
+     * Displays calendar header controls for navigating dates and changing the view.
+     */
     interface HTMLEuiCalendarHeaderElement extends Components.EuiCalendarHeader, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiCalendarHeaderElementEventMap>(type: K, listener: (this: HTMLEuiCalendarHeaderElement, ev: EuiCalendarHeaderCustomEvent<HTMLEuiCalendarHeaderElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1882,6 +2017,9 @@ declare global {
     interface HTMLEuiCalendarNavigatorElementEventMap {
         "dateChange": Date;
     }
+    /**
+     * Provides date navigation controls for the selected calendar view.
+     */
     interface HTMLEuiCalendarNavigatorElement extends Components.EuiCalendarNavigator, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiCalendarNavigatorElementEventMap>(type: K, listener: (this: HTMLEuiCalendarNavigatorElement, ev: EuiCalendarNavigatorCustomEvent<HTMLEuiCalendarNavigatorElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1896,6 +2034,9 @@ declare global {
         prototype: HTMLEuiCalendarNavigatorElement;
         new (): HTMLEuiCalendarNavigatorElement;
     };
+    /**
+     * Groups content in a card with optional image and layout variations.
+     */
     interface HTMLEuiCardElement extends Components.EuiCard, HTMLStencilElement {
     }
     var HTMLEuiCardElement: {
@@ -1905,6 +2046,9 @@ declare global {
     interface HTMLEuiCheckboxElementEventMap {
         "valueChange": 'null' | 'false' | 'partial' | 'true';
     }
+    /**
+     * Cycles through configurable checkbox states for selection and form input.
+     */
     interface HTMLEuiCheckboxElement extends Components.EuiCheckbox, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiCheckboxElementEventMap>(type: K, listener: (this: HTMLEuiCheckboxElement, ev: EuiCheckboxCustomEvent<HTMLEuiCheckboxElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1923,6 +2067,9 @@ declare global {
         "itemSelected": any;
         "valueChange": unknown[];
     }
+    /**
+     * Edits a collection of selected items with optional suggestions.
+     */
     interface HTMLEuiChipsElement extends Components.EuiChips, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiChipsElementEventMap>(type: K, listener: (this: HTMLEuiChipsElement, ev: EuiChipsCustomEvent<HTMLEuiChipsElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1941,6 +2088,9 @@ declare global {
         "changed": string;
         "valueChange": string;
     }
+    /**
+     * Selects a color through a configurable picker interface.
+     */
     interface HTMLEuiColorPickerElement extends Components.EuiColorPicker, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiColorPickerElementEventMap>(type: K, listener: (this: HTMLEuiColorPickerElement, ev: EuiColorPickerCustomEvent<HTMLEuiColorPickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1959,6 +2109,9 @@ declare global {
         "dateChanged": Date;
         "valueChange": Date | null;
     }
+    /**
+     * Selects a date through an editor and calendar popup.
+     */
     interface HTMLEuiDatepickerElement extends Components.EuiDatepicker, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiDatepickerElementEventMap>(type: K, listener: (this: HTMLEuiDatepickerElement, ev: EuiDatepickerCustomEvent<HTMLEuiDatepickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1976,6 +2129,9 @@ declare global {
     interface HTMLEuiDayViewElementEventMap {
         "dayClick": Date;
     }
+    /**
+     * Displays a calendar day and its time-based event layout.
+     */
     interface HTMLEuiDayViewElement extends Components.EuiDayView, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiDayViewElementEventMap>(type: K, listener: (this: HTMLEuiDayViewElement, ev: EuiDayViewCustomEvent<HTMLEuiDayViewElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1993,6 +2149,9 @@ declare global {
     interface HTMLEuiDecadeCardElementEventMap {
         "yearClick": Date;
     }
+    /**
+     * Displays a set of years for decade-level calendar selection.
+     */
     interface HTMLEuiDecadeCardElement extends Components.EuiDecadeCard, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiDecadeCardElementEventMap>(type: K, listener: (this: HTMLEuiDecadeCardElement, ev: EuiDecadeCardCustomEvent<HTMLEuiDecadeCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -2007,6 +2166,9 @@ declare global {
         prototype: HTMLEuiDecadeCardElement;
         new (): HTMLEuiDecadeCardElement;
     };
+    /**
+     * Presents a message with body and footer content in a dialogue.
+     */
     interface HTMLEuiDialogueElement extends Components.EuiDialogue, HTMLStencilElement {
     }
     var HTMLEuiDialogueElement: {
@@ -2017,6 +2179,9 @@ declare global {
         "itemSelected": any;
         "valueChange": unknown;
     }
+    /**
+     * Selects an item from a supplied collection using an editor and popup list.
+     */
     interface HTMLEuiDropdownElement extends Components.EuiDropdown, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiDropdownElementEventMap>(type: K, listener: (this: HTMLEuiDropdownElement, ev: EuiDropdownCustomEvent<HTMLEuiDropdownElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -2035,6 +2200,9 @@ declare global {
         "primaryClick": any;
         "secondaryClick": any;
     }
+    /**
+     * Presents an empty-content message with optional icon and action buttons.
+     */
     interface HTMLEuiEmptyStateElement extends Components.EuiEmptyState, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiEmptyStateElementEventMap>(type: K, listener: (this: HTMLEuiEmptyStateElement, ev: EuiEmptyStateCustomEvent<HTMLEuiEmptyStateElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -2049,12 +2217,18 @@ declare global {
         prototype: HTMLEuiEmptyStateElement;
         new (): HTMLEuiEmptyStateElement;
     };
+    /**
+     * Displays supplied feed entries using the selected feed presentation mode.
+     */
     interface HTMLEuiFeedElement extends Components.EuiFeed, HTMLStencilElement {
     }
     var HTMLEuiFeedElement: {
         prototype: HTMLEuiFeedElement;
         new (): HTMLEuiFeedElement;
     };
+    /**
+     * Displays an icon by name and artwork variant from the EUI icon registry.
+     */
     interface HTMLEuiIconElement extends Components.EuiIcon, HTMLStencilElement {
     }
     var HTMLEuiIconElement: {
@@ -2069,6 +2243,9 @@ declare global {
         "keyDown": any;
         "keyPress": any;
     }
+    /**
+     * Edits a single-line input value with validation and interaction-state options.
+     */
     interface HTMLEuiInputElement extends Components.EuiInput, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiInputElementEventMap>(type: K, listener: (this: HTMLEuiInputElement, ev: EuiInputCustomEvent<HTMLEuiInputElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -2083,6 +2260,9 @@ declare global {
         prototype: HTMLEuiInputElement;
         new (): HTMLEuiInputElement;
     };
+    /**
+     * Displays a numeric value within a circular range indicator.
+     */
     interface HTMLEuiKnobElement extends Components.EuiKnob, HTMLStencilElement {
     }
     var HTMLEuiKnobElement: {
@@ -2092,6 +2272,9 @@ declare global {
     interface HTMLEuiMonthCardElementEventMap {
         "dayClick": Date;
     }
+    /**
+     * Displays a compact month grid for date selection.
+     */
     interface HTMLEuiMonthCardElement extends Components.EuiMonthCard, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiMonthCardElementEventMap>(type: K, listener: (this: HTMLEuiMonthCardElement, ev: EuiMonthCardCustomEvent<HTMLEuiMonthCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -2109,6 +2292,9 @@ declare global {
     interface HTMLEuiMonthViewElementEventMap {
         "dayClick": Date;
     }
+    /**
+     * Displays a month grid with calendar event membership.
+     */
     interface HTMLEuiMonthViewElement extends Components.EuiMonthView, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiMonthViewElementEventMap>(type: K, listener: (this: HTMLEuiMonthViewElement, ev: EuiMonthViewCustomEvent<HTMLEuiMonthViewElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -2127,6 +2313,9 @@ declare global {
         "currentPage": any;
         "valueChange": number;
     }
+    /**
+     * Provides page selection controls for a collection split into pages.
+     */
     interface HTMLEuiPaginatorElement extends Components.EuiPaginator, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiPaginatorElementEventMap>(type: K, listener: (this: HTMLEuiPaginatorElement, ev: EuiPaginatorCustomEvent<HTMLEuiPaginatorElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -2141,6 +2330,9 @@ declare global {
         prototype: HTMLEuiPaginatorElement;
         new (): HTMLEuiPaginatorElement;
     };
+    /**
+     * Displays determinate progress using a horizontal indicator.
+     */
     interface HTMLEuiProgressbarElement extends Components.EuiProgressbar, HTMLStencilElement {
     }
     var HTMLEuiProgressbarElement: {
@@ -2150,6 +2342,9 @@ declare global {
     interface HTMLEuiRadioElementEventMap {
         "selected": string;
     }
+    /**
+     * Displays a selectable radio option, commonly composed inside Radio Group.
+     */
     interface HTMLEuiRadioElement extends Components.EuiRadio, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiRadioElementEventMap>(type: K, listener: (this: HTMLEuiRadioElement, ev: EuiRadioCustomEvent<HTMLEuiRadioElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -2168,6 +2363,9 @@ declare global {
         "changed": string;
         "valueChange": string | null;
     }
+    /**
+     * Coordinates selection among radio options and exposes the selected form value.
+     */
     interface HTMLEuiRadioGroupElement extends Components.EuiRadioGroup, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiRadioGroupElementEventMap>(type: K, listener: (this: HTMLEuiRadioGroupElement, ev: EuiRadioGroupCustomEvent<HTMLEuiRadioGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -2182,6 +2380,9 @@ declare global {
         prototype: HTMLEuiRadioGroupElement;
         new (): HTMLEuiRadioGroupElement;
     };
+    /**
+     * Organizes navigation content into top, middle and bottom regions.
+     */
     interface HTMLEuiSideNavElement extends Components.EuiSideNav, HTMLStencilElement {
     }
     var HTMLEuiSideNavElement: {
@@ -2192,6 +2393,9 @@ declare global {
         "change": number;
         "valueChange": number;
     }
+    /**
+     * Edits a numeric ratio through a slider track and thumb.
+     */
     interface HTMLEuiSliderElement extends Components.EuiSlider, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiSliderElementEventMap>(type: K, listener: (this: HTMLEuiSliderElement, ev: EuiSliderCustomEvent<HTMLEuiSliderElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -2209,6 +2413,9 @@ declare global {
     interface HTMLEuiSnackbarElementEventMap {
         "dismissing": void;
     }
+    /**
+     * Displays a notification with configurable visibility, duration and dismissal.
+     */
     interface HTMLEuiSnackbarElement extends Components.EuiSnackbar, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiSnackbarElementEventMap>(type: K, listener: (this: HTMLEuiSnackbarElement, ev: EuiSnackbarCustomEvent<HTMLEuiSnackbarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -2223,6 +2430,9 @@ declare global {
         prototype: HTMLEuiSnackbarElement;
         new (): HTMLEuiSnackbarElement;
     };
+    /**
+     * Presents supplied statistical data in a compact layout.
+     */
     interface HTMLEuiStatElement extends Components.EuiStat, HTMLStencilElement {
     }
     var HTMLEuiStatElement: {
@@ -2233,6 +2443,9 @@ declare global {
         "stepSelect": number;
         "valueChange": number;
     }
+    /**
+     * Displays and selects steps in an ordered workflow.
+     */
     interface HTMLEuiStepperElement extends Components.EuiStepper, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiStepperElementEventMap>(type: K, listener: (this: HTMLEuiStepperElement, ev: EuiStepperCustomEvent<HTMLEuiStepperElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -2251,6 +2464,9 @@ declare global {
         "itemSelected": any;
         "valueChange": number;
     }
+    /**
+     * Displays tab choices and reports the selected tab.
+     */
     interface HTMLEuiTabElement extends Components.EuiTab, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiTabElementEventMap>(type: K, listener: (this: HTMLEuiTabElement, ev: EuiTabCustomEvent<HTMLEuiTabElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -2273,6 +2489,9 @@ declare global {
         "keyDown": any;
         "keyPress": any;
     }
+    /**
+     * Edits multiline text with validation and interaction-state options.
+     */
     interface HTMLEuiTextareaElement extends Components.EuiTextarea, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiTextareaElementEventMap>(type: K, listener: (this: HTMLEuiTextareaElement, ev: EuiTextareaCustomEvent<HTMLEuiTextareaElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -2291,6 +2510,9 @@ declare global {
         "valueChanged": number;
         "valueChange": number;
     }
+    /**
+     * Selects an option from a supplied set using its index value.
+     */
     interface HTMLEuiToggleElement extends Components.EuiToggle, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiToggleElementEventMap>(type: K, listener: (this: HTMLEuiToggleElement, ev: EuiToggleCustomEvent<HTMLEuiToggleElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -2305,6 +2527,9 @@ declare global {
         prototype: HTMLEuiToggleElement;
         new (): HTMLEuiToggleElement;
     };
+    /**
+     * Displays hierarchical data with expandable and collapsible branches.
+     */
     interface HTMLEuiTreeElement extends Components.EuiTree, HTMLStencilElement {
     }
     var HTMLEuiTreeElement: {
@@ -2314,6 +2539,9 @@ declare global {
     interface HTMLEuiWeekViewElementEventMap {
         "dayClick": Date;
     }
+    /**
+     * Displays calendar days and time-based events for a week.
+     */
     interface HTMLEuiWeekViewElement extends Components.EuiWeekView, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiWeekViewElementEventMap>(type: K, listener: (this: HTMLEuiWeekViewElement, ev: EuiWeekViewCustomEvent<HTMLEuiWeekViewElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -2328,6 +2556,9 @@ declare global {
         prototype: HTMLEuiWeekViewElement;
         new (): HTMLEuiWeekViewElement;
     };
+    /**
+     * Displays a year using calendar month grids.
+     */
     interface HTMLEuiYearElement extends Components.EuiYear, HTMLStencilElement {
     }
     var HTMLEuiYearElement: {
@@ -2337,6 +2568,9 @@ declare global {
     interface HTMLEuiYearCardElementEventMap {
         "monthClick": Date;
     }
+    /**
+     * Displays month choices for a year-level calendar selection.
+     */
     interface HTMLEuiYearCardElement extends Components.EuiYearCard, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiYearCardElementEventMap>(type: K, listener: (this: HTMLEuiYearCardElement, ev: EuiYearCardCustomEvent<HTMLEuiYearCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -2396,6 +2630,9 @@ declare global {
 declare namespace LocalJSX {
     type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K]?: never };
 
+    /**
+     * Suggests matching items as the user types, with application-provided asynchronous suggestions.
+     */
     interface EuiAutoComplete {
         /**
           * Initial uncontrolled selection.
@@ -2463,6 +2700,9 @@ declare namespace LocalJSX {
          */
         "value"?: unknown;
     }
+    /**
+     * Displays compact status, text, count or icon indicators.
+     */
     interface EuiBadge {
         /**
           * Badge color and border treatment.
@@ -2483,6 +2723,9 @@ declare namespace LocalJSX {
          */
         "type"?: 'blank' | 'icon' | 'number' | 'text-icon' | 'text';
     }
+    /**
+     * Displays a path of navigation items and reports item selection.
+     */
     interface EuiBreadcrumb {
         /**
           * Ordered breadcrumb entries with id, title and optional icon/action.
@@ -2502,6 +2745,9 @@ declare namespace LocalJSX {
          */
         "styleValue"?: string;
     }
+    /**
+     * Triggers actions through a styled button with size, mode, variant, disabled and loading options.
+     */
     interface EuiButton {
         /**
           * Prevent user interaction.
@@ -2537,6 +2783,9 @@ declare namespace LocalJSX {
          */
         "variant"?: 'primary' | 'danger' | 'success' | 'warning' | 'neutral' | 'info';
     }
+    /**
+     * Displays calendar dates and events across its supported calendar views.
+     */
     interface EuiCalendar {
         /**
           * Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days.
@@ -2572,6 +2821,9 @@ declare namespace LocalJSX {
          */
         "styleValue"?: string;
     }
+    /**
+     * Displays calendar header controls for navigating dates and changing the view.
+     */
     interface EuiCalendarHeader {
         /**
           * Calendar view granularity: year, month, week or day.
@@ -2604,6 +2856,9 @@ declare namespace LocalJSX {
          */
         "styleValue"?: string;
     }
+    /**
+     * Provides date navigation controls for the selected calendar view.
+     */
     interface EuiCalendarNavigator {
         /**
           * Calendar view granularity: year, month, week or day.
@@ -2633,6 +2888,9 @@ declare namespace LocalJSX {
          */
         "styleValue"?: string;
     }
+    /**
+     * Groups content in a card with optional image and layout variations.
+     */
     interface EuiCard {
         /**
           * Image source used by the card layout.
@@ -2658,6 +2916,9 @@ declare namespace LocalJSX {
          */
         "styleValue"?: string;
     }
+    /**
+     * Cycles through configurable checkbox states for selection and form input.
+     */
     interface EuiCheckbox {
         /**
           * Initial value for self-managed controls.
@@ -2723,6 +2984,9 @@ declare namespace LocalJSX {
          */
         "valueMode"?: ValueMode;
     }
+    /**
+     * Edits a collection of selected items with optional suggestions.
+     */
     interface EuiChips {
         /**
           * Available options used to populate and filter the suggestion menu.
@@ -2796,6 +3060,9 @@ declare namespace LocalJSX {
          */
         "value"?: unknown[];
     }
+    /**
+     * Selects a color through a configurable picker interface.
+     */
     interface EuiColorPicker {
         /**
           * Initial confirmed hex color in uncontrolled mode; invalid values leave the existing color unchanged.
@@ -2850,6 +3117,9 @@ declare namespace LocalJSX {
          */
         "value"?: string;
     }
+    /**
+     * Selects a date through an editor and calendar popup.
+     */
     interface EuiDatepicker {
         /**
           * Legacy navigation and selection date; updates apply when managed selection is not enabled.
@@ -2933,6 +3203,9 @@ declare namespace LocalJSX {
          */
         "value"?: Date | null;
     }
+    /**
+     * Displays a calendar day and its time-based event layout.
+     */
     interface EuiDayView {
         /**
           * Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days.
@@ -2982,6 +3255,9 @@ declare namespace LocalJSX {
          */
         "year": number;
     }
+    /**
+     * Displays a set of years for decade-level calendar selection.
+     */
     interface EuiDecadeCard {
         /**
           * Holiday dataset selection: none, international, persian or both.
@@ -3019,6 +3295,9 @@ declare namespace LocalJSX {
          */
         "styleValue"?: string;
     }
+    /**
+     * Presents a message with body and footer content in a dialogue.
+     */
     interface EuiDialogue {
         /**
           * Text displayed in the dialogue heading.
@@ -3039,6 +3318,9 @@ declare namespace LocalJSX {
          */
         "variant"?: 'primary' | 'danger' | 'success' | 'warning' | 'info';
     }
+    /**
+     * Selects an item from a supplied collection using an editor and popup list.
+     */
     interface EuiDropdown {
         /**
           * Uses the compact visual layout.
@@ -3127,6 +3409,9 @@ declare namespace LocalJSX {
          */
         "value"?: unknown;
     }
+    /**
+     * Presents an empty-content message with optional icon and action buttons.
+     */
     interface EuiEmptyState {
         /**
           * Name of the icon displayed above the empty-state content.
@@ -3157,6 +3442,9 @@ declare namespace LocalJSX {
          */
         "styleValue"?: string;
     }
+    /**
+     * Displays supplied feed entries using the selected feed presentation mode.
+     */
     interface EuiFeed {
         /**
           * Feed entries with Title, description and optional icon, avatar, dates and career information.
@@ -3177,6 +3465,9 @@ declare namespace LocalJSX {
          */
         "styleValue"?: string;
     }
+    /**
+     * Displays an icon by name and artwork variant from the EUI icon registry.
+     */
     interface EuiIcon {
         /**
           * Name of the artwork in the EUI icon registry.
@@ -3197,6 +3488,9 @@ declare namespace LocalJSX {
          */
         "type"?: 'solid' | 'outline' | 'mini' | 'micro';
     }
+    /**
+     * Edits a single-line input value with validation and interaction-state options.
+     */
     interface EuiInput {
         /**
           * Fallback validation feedback configuration with a message and danger or success type.
@@ -3325,6 +3619,9 @@ declare namespace LocalJSX {
          */
         "valueMode"?: ValueMode;
     }
+    /**
+     * Displays a numeric value within a circular range indicator.
+     */
     interface EuiKnob {
         /**
           * Displays the numeric indicator with a percent presentation.
@@ -3355,6 +3652,9 @@ declare namespace LocalJSX {
          */
         "value"?: number;
     }
+    /**
+     * Displays a compact month grid for date selection.
+     */
     interface EuiMonthCard {
         /**
           * Holiday dataset selection: none, international, persian or both.
@@ -3401,6 +3701,9 @@ declare namespace LocalJSX {
          */
         "year": number;
     }
+    /**
+     * Displays a month grid with calendar event membership.
+     */
     interface EuiMonthView {
         /**
           * Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days.
@@ -3442,6 +3745,9 @@ declare namespace LocalJSX {
          */
         "year": number;
     }
+    /**
+     * Provides page selection controls for a collection split into pages.
+     */
     interface EuiPaginator {
         /**
           * Legacy initial one-based page number; defaultValue takes precedence in uncontrolled mode.
@@ -3493,6 +3799,9 @@ declare namespace LocalJSX {
          */
         "valueMode"?: ValueMode;
     }
+    /**
+     * Displays determinate progress using a horizontal indicator.
+     */
     interface EuiProgressbar {
         /**
           * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
@@ -3513,6 +3822,9 @@ declare namespace LocalJSX {
          */
         "value"?: number;
     }
+    /**
+     * Displays a selectable radio option, commonly composed inside Radio Group.
+     */
     interface EuiRadio {
         /**
           * Whether this radio option is selected.
@@ -3546,6 +3858,9 @@ declare namespace LocalJSX {
          */
         "value": string;
     }
+    /**
+     * Coordinates selection among radio options and exposes the selected form value.
+     */
     interface EuiRadioGroup {
         /**
           * Legacy layout axis; orientation takes precedence when supplied.
@@ -3619,6 +3934,9 @@ declare namespace LocalJSX {
          */
         "valueMode"?: ValueMode;
     }
+    /**
+     * Organizes navigation content into top, middle and bottom regions.
+     */
     interface EuiSideNav {
         /**
           * Left-to-right or right-to-left navigation direction.
@@ -3644,6 +3962,9 @@ declare namespace LocalJSX {
          */
         "styleValue"?: string;
     }
+    /**
+     * Edits a numeric ratio through a slider track and thumb.
+     */
     interface EuiSlider {
         /**
           * Initial value for self-managed controls.
@@ -3703,6 +4024,9 @@ declare namespace LocalJSX {
          */
         "valueMode"?: ValueMode;
     }
+    /**
+     * Displays a notification with configurable visibility, duration and dismissal.
+     */
     interface EuiSnackbar {
         /**
           * Automatic dismissal delay in milliseconds; nonpositive or nonfinite values disable the timer.
@@ -3750,6 +4074,9 @@ declare namespace LocalJSX {
          */
         "variant"?: 'danger' | 'success' | 'warning' | 'neutral' | 'info';
     }
+    /**
+     * Presents supplied statistical data in a compact layout.
+     */
     interface EuiStat {
         /**
           * Record of named statistics; keys supply labels and values supply displayed content.
@@ -3769,6 +4096,9 @@ declare namespace LocalJSX {
          */
         "styleValue"?: string;
     }
+    /**
+     * Displays and selects steps in an ordered workflow.
+     */
     interface EuiStepper {
         /**
           * Legacy zero-based step index; the canonical value takes precedence when supplied.
@@ -3825,6 +4155,9 @@ declare namespace LocalJSX {
          */
         "valueMode"?: ValueMode;
     }
+    /**
+     * Displays tab choices and reports the selected tab.
+     */
     interface EuiTab {
         /**
           * Collapses the titles of unselected tabs.
@@ -3881,6 +4214,9 @@ declare namespace LocalJSX {
          */
         "valueMode"?: ValueMode;
     }
+    /**
+     * Edits multiline text with validation and interaction-state options.
+     */
     interface EuiTextarea {
         /**
           * Fallback validation feedback configuration with a message and danger or success type.
@@ -4004,6 +4340,9 @@ declare namespace LocalJSX {
          */
         "valueMode"?: ValueMode;
     }
+    /**
+     * Selects an option from a supplied set using its index value.
+     */
     interface EuiToggle {
         /**
           * Ordered toggle options with text and optional icon and disabled flag.
@@ -4063,6 +4402,9 @@ declare namespace LocalJSX {
          */
         "valueMode"?: ValueMode;
     }
+    /**
+     * Displays hierarchical data with expandable and collapsible branches.
+     */
     interface EuiTree {
         /**
           * Enables expandable/collapsible branches; expandable nodes use their id.
@@ -4083,6 +4425,9 @@ declare namespace LocalJSX {
          */
         "styleValue"?: string;
     }
+    /**
+     * Displays calendar days and time-based events for a week.
+     */
     interface EuiWeekView {
         /**
           * Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days.
@@ -4128,6 +4473,9 @@ declare namespace LocalJSX {
          */
         "year": number;
     }
+    /**
+     * Displays a year using calendar month grids.
+     */
     interface EuiYear {
         /**
           * Holiday dataset selection: none, international, persian or both.
@@ -4153,6 +4501,9 @@ declare namespace LocalJSX {
          */
         "year"?: number | string;
     }
+    /**
+     * Displays month choices for a year-level calendar selection.
+     */
     interface EuiYearCard {
         /**
           * Holiday dataset selection: none, international, persian or both.
@@ -4570,44 +4921,161 @@ export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
+            /**
+             * Suggests matching items as the user types, with application-provided asynchronous suggestions.
+             */
             "eui-auto-complete": LocalJSX.IntrinsicElements["eui-auto-complete"] & JSXBase.HTMLAttributes<HTMLEuiAutoCompleteElement>;
+            /**
+             * Displays compact status, text, count or icon indicators.
+             */
             "eui-badge": LocalJSX.IntrinsicElements["eui-badge"] & JSXBase.HTMLAttributes<HTMLEuiBadgeElement>;
+            /**
+             * Displays a path of navigation items and reports item selection.
+             */
             "eui-breadcrumb": LocalJSX.IntrinsicElements["eui-breadcrumb"] & JSXBase.HTMLAttributes<HTMLEuiBreadcrumbElement>;
+            /**
+             * Triggers actions through a styled button with size, mode, variant, disabled and loading options.
+             */
             "eui-button": LocalJSX.IntrinsicElements["eui-button"] & JSXBase.HTMLAttributes<HTMLEuiButtonElement>;
+            /**
+             * Displays calendar dates and events across its supported calendar views.
+             */
             "eui-calendar": LocalJSX.IntrinsicElements["eui-calendar"] & JSXBase.HTMLAttributes<HTMLEuiCalendarElement>;
+            /**
+             * Displays calendar header controls for navigating dates and changing the view.
+             */
             "eui-calendar-header": LocalJSX.IntrinsicElements["eui-calendar-header"] & JSXBase.HTMLAttributes<HTMLEuiCalendarHeaderElement>;
+            /**
+             * Provides date navigation controls for the selected calendar view.
+             */
             "eui-calendar-navigator": LocalJSX.IntrinsicElements["eui-calendar-navigator"] & JSXBase.HTMLAttributes<HTMLEuiCalendarNavigatorElement>;
+            /**
+             * Groups content in a card with optional image and layout variations.
+             */
             "eui-card": LocalJSX.IntrinsicElements["eui-card"] & JSXBase.HTMLAttributes<HTMLEuiCardElement>;
+            /**
+             * Cycles through configurable checkbox states for selection and form input.
+             */
             "eui-checkbox": LocalJSX.IntrinsicElements["eui-checkbox"] & JSXBase.HTMLAttributes<HTMLEuiCheckboxElement>;
+            /**
+             * Edits a collection of selected items with optional suggestions.
+             */
             "eui-chips": LocalJSX.IntrinsicElements["eui-chips"] & JSXBase.HTMLAttributes<HTMLEuiChipsElement>;
+            /**
+             * Selects a color through a configurable picker interface.
+             */
             "eui-color-picker": LocalJSX.IntrinsicElements["eui-color-picker"] & JSXBase.HTMLAttributes<HTMLEuiColorPickerElement>;
+            /**
+             * Selects a date through an editor and calendar popup.
+             */
             "eui-datepicker": LocalJSX.IntrinsicElements["eui-datepicker"] & JSXBase.HTMLAttributes<HTMLEuiDatepickerElement>;
+            /**
+             * Displays a calendar day and its time-based event layout.
+             */
             "eui-day-view": LocalJSX.IntrinsicElements["eui-day-view"] & JSXBase.HTMLAttributes<HTMLEuiDayViewElement>;
+            /**
+             * Displays a set of years for decade-level calendar selection.
+             */
             "eui-decade-card": LocalJSX.IntrinsicElements["eui-decade-card"] & JSXBase.HTMLAttributes<HTMLEuiDecadeCardElement>;
+            /**
+             * Presents a message with body and footer content in a dialogue.
+             */
             "eui-dialogue": LocalJSX.IntrinsicElements["eui-dialogue"] & JSXBase.HTMLAttributes<HTMLEuiDialogueElement>;
+            /**
+             * Selects an item from a supplied collection using an editor and popup list.
+             */
             "eui-dropdown": LocalJSX.IntrinsicElements["eui-dropdown"] & JSXBase.HTMLAttributes<HTMLEuiDropdownElement>;
+            /**
+             * Presents an empty-content message with optional icon and action buttons.
+             */
             "eui-empty-state": LocalJSX.IntrinsicElements["eui-empty-state"] & JSXBase.HTMLAttributes<HTMLEuiEmptyStateElement>;
+            /**
+             * Displays supplied feed entries using the selected feed presentation mode.
+             */
             "eui-feed": LocalJSX.IntrinsicElements["eui-feed"] & JSXBase.HTMLAttributes<HTMLEuiFeedElement>;
+            /**
+             * Displays an icon by name and artwork variant from the EUI icon registry.
+             */
             "eui-icon": LocalJSX.IntrinsicElements["eui-icon"] & JSXBase.HTMLAttributes<HTMLEuiIconElement>;
+            /**
+             * Edits a single-line input value with validation and interaction-state options.
+             */
             "eui-input": LocalJSX.IntrinsicElements["eui-input"] & JSXBase.HTMLAttributes<HTMLEuiInputElement>;
+            /**
+             * Displays a numeric value within a circular range indicator.
+             */
             "eui-knob": LocalJSX.IntrinsicElements["eui-knob"] & JSXBase.HTMLAttributes<HTMLEuiKnobElement>;
+            /**
+             * Displays a compact month grid for date selection.
+             */
             "eui-month-card": LocalJSX.IntrinsicElements["eui-month-card"] & JSXBase.HTMLAttributes<HTMLEuiMonthCardElement>;
+            /**
+             * Displays a month grid with calendar event membership.
+             */
             "eui-month-view": LocalJSX.IntrinsicElements["eui-month-view"] & JSXBase.HTMLAttributes<HTMLEuiMonthViewElement>;
+            /**
+             * Provides page selection controls for a collection split into pages.
+             */
             "eui-paginator": LocalJSX.IntrinsicElements["eui-paginator"] & JSXBase.HTMLAttributes<HTMLEuiPaginatorElement>;
+            /**
+             * Displays determinate progress using a horizontal indicator.
+             */
             "eui-progressbar": LocalJSX.IntrinsicElements["eui-progressbar"] & JSXBase.HTMLAttributes<HTMLEuiProgressbarElement>;
+            /**
+             * Displays a selectable radio option, commonly composed inside Radio Group.
+             */
             "eui-radio": LocalJSX.IntrinsicElements["eui-radio"] & JSXBase.HTMLAttributes<HTMLEuiRadioElement>;
+            /**
+             * Coordinates selection among radio options and exposes the selected form value.
+             */
             "eui-radio-group": LocalJSX.IntrinsicElements["eui-radio-group"] & JSXBase.HTMLAttributes<HTMLEuiRadioGroupElement>;
+            /**
+             * Organizes navigation content into top, middle and bottom regions.
+             */
             "eui-side-nav": LocalJSX.IntrinsicElements["eui-side-nav"] & JSXBase.HTMLAttributes<HTMLEuiSideNavElement>;
+            /**
+             * Edits a numeric ratio through a slider track and thumb.
+             */
             "eui-slider": LocalJSX.IntrinsicElements["eui-slider"] & JSXBase.HTMLAttributes<HTMLEuiSliderElement>;
+            /**
+             * Displays a notification with configurable visibility, duration and dismissal.
+             */
             "eui-snackbar": LocalJSX.IntrinsicElements["eui-snackbar"] & JSXBase.HTMLAttributes<HTMLEuiSnackbarElement>;
+            /**
+             * Presents supplied statistical data in a compact layout.
+             */
             "eui-stat": LocalJSX.IntrinsicElements["eui-stat"] & JSXBase.HTMLAttributes<HTMLEuiStatElement>;
+            /**
+             * Displays and selects steps in an ordered workflow.
+             */
             "eui-stepper": LocalJSX.IntrinsicElements["eui-stepper"] & JSXBase.HTMLAttributes<HTMLEuiStepperElement>;
+            /**
+             * Displays tab choices and reports the selected tab.
+             */
             "eui-tab": LocalJSX.IntrinsicElements["eui-tab"] & JSXBase.HTMLAttributes<HTMLEuiTabElement>;
+            /**
+             * Edits multiline text with validation and interaction-state options.
+             */
             "eui-textarea": LocalJSX.IntrinsicElements["eui-textarea"] & JSXBase.HTMLAttributes<HTMLEuiTextareaElement>;
+            /**
+             * Selects an option from a supplied set using its index value.
+             */
             "eui-toggle": LocalJSX.IntrinsicElements["eui-toggle"] & JSXBase.HTMLAttributes<HTMLEuiToggleElement>;
+            /**
+             * Displays hierarchical data with expandable and collapsible branches.
+             */
             "eui-tree": LocalJSX.IntrinsicElements["eui-tree"] & JSXBase.HTMLAttributes<HTMLEuiTreeElement>;
+            /**
+             * Displays calendar days and time-based events for a week.
+             */
             "eui-week-view": LocalJSX.IntrinsicElements["eui-week-view"] & JSXBase.HTMLAttributes<HTMLEuiWeekViewElement>;
+            /**
+             * Displays a year using calendar month grids.
+             */
             "eui-year": LocalJSX.IntrinsicElements["eui-year"] & JSXBase.HTMLAttributes<HTMLEuiYearElement>;
+            /**
+             * Displays month choices for a year-level calendar selection.
+             */
             "eui-year-card": LocalJSX.IntrinsicElements["eui-year-card"] & JSXBase.HTMLAttributes<HTMLEuiYearCardElement>;
         }
     }

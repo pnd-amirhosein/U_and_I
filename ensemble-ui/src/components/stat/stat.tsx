@@ -4,6 +4,7 @@ import { Component, Prop, h, Host, Element } from '@stencil/core';
 import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
+/** Presents supplied statistical data in a compact layout. */
 @Component({
     tag: 'eui-stat',
     styleUrl: "./stat.scss",

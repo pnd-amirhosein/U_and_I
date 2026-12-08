@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Edits a collection of selected items with optional suggestions.
+
 ## Properties
 
 | Property       | Attribute      | Description                                                                                                                              | Type                         | Default     |

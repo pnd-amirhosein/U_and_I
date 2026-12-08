@@ -4,6 +4,7 @@ import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttribute
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { BreadcrumbData } from 'packages/core/utils/helpers/types';
 
+/** Displays a path of navigation items and reports item selection. */
 @Component({
     tag: 'eui-breadcrumb',
     styleUrl: "./breadcrumb.scss",

@@ -4,6 +4,7 @@ import { CalendarViewEnum, isCalendarView } from 'packages/core/utils/helpers/en
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { getCurrentWeekIndex, validDate } from 'packages/core/utils/helpers/date/calendar.utils'
 import type { CalendarEventType, HolidayEventType } from 'packages/core/utils/helpers/types';
+/** Displays calendar dates and events across its supported calendar views. */
 @Component({
     tag: 'eui-calendar',
     styleUrl: "./calendars.scss",

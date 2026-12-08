@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Edits a single-line input value with validation and interaction-state options.
+
 ## Properties
 
 | Property            | Attribute            | Description                                                                                                                              | Type                                                                                                                                                                                                                 | Default                                            |

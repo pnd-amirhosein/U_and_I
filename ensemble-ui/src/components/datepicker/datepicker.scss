@@ -20,12 +20,17 @@
     font-size: var(--font-paragraph-fontSize);
     font-weight: var(--font-paragraph-fontWeight);
     font-family: inherit;
+    // The retained Stencil-owned popup must not render or receive input until opened.
+    display: none;
+    visibility: hidden;
+    pointer-events: none;
     opacity: 0;
     transform: translateY(calc(var(--space-sm) * -1));
     transition: opacity var(--transition-fast), transform var(--transition-fast);
     @media (prefers-reduced-motion: reduce) { transition: none; }
 
     &[style*="visibility: visible"] {
+        pointer-events: auto;
         opacity: 1;
         transform: translateY(0);
     }

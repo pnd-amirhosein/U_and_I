@@ -7,6 +7,7 @@ import { monthNumberToText, validDate } from 'packages/core/utils/helpers/date/c
 import { internalValueChangeListener } from 'packages/core/utils/helpers/events';
 import { readField } from 'packages/core/utils/helpers/deep';
 
+/** Displays calendar header controls for navigating dates and changing the view. */
 @Component({
     tag: 'eui-calendar-header',
     styleUrl: "../calendars.scss",

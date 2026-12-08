@@ -75,11 +75,7 @@
             }
           },
           "options": {
-            "prebundle": {
-              "exclude": [
-                "ensemble-ui"
-              ]
-            }
+            "prebundle": false
           },
           "defaultConfiguration": "development"
         },

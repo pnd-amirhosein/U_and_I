@@ -7,6 +7,7 @@ import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttribute
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { classNames } from 'packages/core/utils/helpers/classNames';
 
+/** Provides page selection controls for a collection split into pages. */
 @Component({
     tag: 'eui-paginator',
     styleUrl: "./paginator.scss",

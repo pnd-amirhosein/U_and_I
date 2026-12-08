@@ -1,5 +1,6 @@
 import { Component } from "@angular/core";
 import { EuiCalendar } from "ensemble-ui/angular";
+import type { Components } from 'ensemble-ui/components';
 
 @Component({
     selector: 'app-root',
@@ -11,13 +12,14 @@ import { EuiCalendar } from "ensemble-ui/angular";
         <span class="flex flex-col">
             <h2 class="title">calendar</h2>
             <span class="calendar-wrapper" style="width: 80vw;">
-                <eui-calendar [selectedDate]="now" [calendarEvents]="events" holidayEventType="both" calendarViewMode="month"/> 
+                <eui-calendar [selectedDate]="now" [calendarEvents]="events" holidayEventType="both" [calendarViewMode]="calendarViewMode"/>
             </span>
         </span>
     </div>
     `
 })
 export class CalendarComponent {
+    readonly calendarViewMode = "month" as Components.EuiCalendar["calendarViewMode"];
 
     public now: Date;
 

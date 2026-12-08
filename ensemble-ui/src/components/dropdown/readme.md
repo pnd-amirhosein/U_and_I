@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Selects an item from a supplied collection using an editor and popup list.
+
 ## Properties
 
 | Property           | Attribute       | Description                                                                                                                              | Type                         | Default     |

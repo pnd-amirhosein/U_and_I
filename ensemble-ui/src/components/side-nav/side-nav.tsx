@@ -4,6 +4,8 @@ import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttribute
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
 /**
+ * Organizes navigation content into top, middle and bottom regions.
+ *
  * @slot top - Top navigation region; use the documented item and text classes for the rail layout.
  * @slot middle - Middle navigation region; use the documented item and text classes for the rail layout.
  * @slot bottom - Bottom navigation region; use the documented item and text classes for the rail layout.

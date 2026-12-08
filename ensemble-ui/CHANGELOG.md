@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.0.99
+
+### EUI-11.01 · Testing infrastructure and coverage
+
+- Inventory all registered Node test files, diagnostic commands, consumer fixtures and source contracts. Separate static/source/mocked/compiled evidence; track representative native fixture mounts and outstanding QA scenarios. Add an opt-in strict JSON Node runner, bounded execution, fixture instantiation trace and loaded-tooling V8 coverage. Reject incomplete, skipped or failed runs. Share native browser deadlines and readiness polling; update the aggregate framework review to require the installed metadata contract. Preserve runtime, CSS, dependencies, public exports and metadata schema.
+
+### v0.0.99 UI regression hotfix (mission 11.01 remains open)
+
+- Hide retained Datepicker menu before its first open; block focus and pointer input while positioning, reset visibility and inert state on close/reopen, and retain the original Stencil-owned DOM location. Disable Textarea resize-wrapper transitions. Use matching solid, fixed-size Chip remove icons in both preview and portal with chip-foreground paint and token-based spacing. Fix Calendar navigator arrow geometry across view modes. Extend source and compiled-native regression checks; regenerate token usage metadata (1,080 references, same token and public API inventories). No dependency or export changes. Fresh browser acceptance remains required.
+
+## 0.0.98
+
+### EUI-10.10 · Documentation generation and metadata readiness
+
+- Complete component-level source descriptions and additive schema-1 package-version, bounded source type catalog, authored interactive recipe and curated editor-hint metadata. Add a generated metadata consumer index, unified documentation command, read-only parity verification and regressions. Keep the playground experimental and LAB outside the roadmap. Preserve all existing manifest data, runtime API, dependencies and exports. Serialize each catalog entry compactly to recover package headroom without changing prior JSON values.
+
 ## 0.0.97
 
 ### EUI-10.09 · Installation and migration

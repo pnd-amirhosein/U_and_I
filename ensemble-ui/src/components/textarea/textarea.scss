@@ -30,7 +30,8 @@
         background-color: var(--color-neutral-50);
         background-color: inherit;
         color: var(--eui-textarea-text, var(--eui-text-secondary, var(--color-neutral-800)));
-        transition: all 0.2s ease;
+        // Native resize dragging must track the pointer without interpolating height.
+        transition: none;
 
         textarea {
             font-size: var(--font-form-fontSize);

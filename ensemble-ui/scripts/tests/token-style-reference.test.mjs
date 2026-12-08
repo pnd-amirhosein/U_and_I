@@ -90,7 +90,7 @@ test('declared stylesheet association follows shared relative paths and rejects 
 test('published style inventory retains all 39 components and classifies existing Side Nav measurements',()=>{
   const report=compareTokenReference(root,source,manifest);
   assert.equal(report.passed,true);
-  assert.equal(report.usages,1078);
+  assert.equal(report.usages,1080);
   assert.equal(report.components,39);
   assert.equal(report.documented,264);
   assert.equal(report.unregistered.filter(r=>r.kind==='local').length,4);

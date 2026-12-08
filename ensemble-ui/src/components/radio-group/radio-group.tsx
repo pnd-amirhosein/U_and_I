@@ -9,6 +9,8 @@ import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttribute
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
 /**
+ * Coordinates selection among radio options and exposes the selected form value.
+ *
  * @slot - Radio options using eui-radio children with distinct values; the nearest group owns selection.
  */
 @Component({

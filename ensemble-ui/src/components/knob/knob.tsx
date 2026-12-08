@@ -7,6 +7,7 @@ import { parseStyleString } from "packages/core/utils/helpers/parseStyle";
 const KNOB_PATH =
     "M15.3 56.7C10.7 54.5 1.5 46.38 1.5 31.5C1.5 12.9 15.3 1.5 31.5 1.5C47.7 1.5 61.5 12.9 61.5 31.5C61.5 46.38 52.3 54.5 47.7 56.7";
 
+/** Displays a numeric value within a circular range indicator. */
 @Component({
     tag: "eui-knob",
     styleUrl: "./knob.scss",

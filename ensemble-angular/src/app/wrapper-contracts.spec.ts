@@ -1,6 +1,6 @@
 import { Component, ViewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { EuiAutoComplete, EuiButton, EuiDatepicker, EuiDropdown, EuiInput } from 'ensemble-ui/angular';
+import { EuiAutoComplete, EuiButton, EuiDatepicker, EuiDropdown, EuiIcon, EuiInput, EuiTab } from 'ensemble-ui/angular';
 import { EuiButton as NativeButton } from 'ensemble-ui/components/eui-button.js';
 import { EuiInput as NativeInput } from 'ensemble-ui/components/eui-input.js';
 
@@ -181,4 +181,43 @@ describe('EUI generated Angular wrapper contracts', () => {
     await until(() => !portal.isConnected && !popup(),
       `teardown removes portal (host connected immediately after fixture.destroy(): ${connectedAfterDestroy})`);
   }, 20000);
+});
+
+// Regression for deferred artwork in the Angular wrapper and nested Tab path.
+@Component({
+  standalone: true,
+  imports: [EuiIcon, EuiTab],
+  template: `
+    <eui-tab id="icon-tabs" [data]="tabs" />
+    <eui-icon id="micro-icon" name="user" type="micro" />
+    <eui-icon id="mini-icon" name="user" type="mini" />
+    <eui-icon id="outline-icon" name="user" type="outline" />
+    <eui-icon id="solid-icon" name="user" type="solid" />
+  `,
+})
+class DeferredIconFixture {
+  readonly tabs = [
+    { Title: 'Personal info', Icon: 'user' },
+    { Title: 'Stock data', Icon: 'arrow-trending-up' },
+    { Title: 'Contact', Icon: 'phone', badgeCounter: '5' },
+    { Title: 'Other info', Icon: 'ellipsis-horizontal' },
+  ];
+}
+
+describe('EUI Angular deferred icon contracts', () => {
+  it('renders actual SVG artwork in every variant and in all four Tab items', async () => {
+    const fixture = TestBed.createComponent(DeferredIconFixture);
+    const root = fixture.nativeElement as HTMLElement;
+    try {
+      fixture.detectChanges();
+      const icons = () => Array.from(root.querySelectorAll('eui-icon'));
+      await until(() => icons().length === 8 && icons().every(icon => !!icon.querySelector('svg')),
+        'eight deferred SVGs (four variants and four Tab items)');
+      expect(root.querySelectorAll('#icon-tabs eui-icon svg').length).toBe(4);
+      expect(root.textContent).not.toContain('Icon not found');
+    } finally {
+      fixture.destroy();
+      root.remove();
+    }
+  }, 15000);
 });

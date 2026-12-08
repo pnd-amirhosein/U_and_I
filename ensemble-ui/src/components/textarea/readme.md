@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Edits multiline text with validation and interaction-state options.
+
 ## Properties
 
 | Property            | Attribute            | Description                                                                                                                              | Type                                                                                                                                                                                                                 | Default                                            |

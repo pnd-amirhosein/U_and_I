@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Displays compact status, text, count or icon indicators.
+
 ## Properties
 
 | Property      | Attribute    | Description                                                                                                                              | Type                                                                                            | Default     |

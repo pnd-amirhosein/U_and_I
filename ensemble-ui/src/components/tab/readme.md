@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Displays tab choices and reports the selected tab.
+
 ## Properties
 
 | Property       | Attribute       | Description                                                                                                                                                                     | Type                                          | Default     |

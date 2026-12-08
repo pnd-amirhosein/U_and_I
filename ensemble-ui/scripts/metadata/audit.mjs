@@ -1,3 +1,4 @@
+import { compareDocumentationReference } from './documentation-reference.mjs';
 import { inspectInstallation, installationContractPath } from './installation-reference.mjs';
 import { comparePlayground } from '../playground/catalog.mjs';
 import { compareExampleReference, examplePath } from './example-reference.mjs';
@@ -48,7 +49,7 @@ export function inspectDocumentationSource(file, text) {
           defaultExpression: node.initializer?.getText(ast) ?? null, optional: Boolean(node.questionToken) } : { documentation: kind === 'Event' ? eventDocumentation(node, ast) : methodDocumentation(node, ast) }),
       })).sort((a, b) => a.name.localeCompare(b.name));
     }
-    return { tag, sourceFile: file, documented: docs(cls), members, slots: api.slots, slotDocumentation: slotDocumentation(cls, ast), customEvents: api.customEvents };
+    return { tag, sourceFile: file, documented: docs(cls), description: (cls.jsDoc ?? []).map(doc => ts.getTextOfJSDocComment(doc.comment)?.trim()).filter(Boolean).join('\n\n').replaceAll('\r\n', '\n'), members, slots: api.slots, slotDocumentation: slotDocumentation(cls, ast), customEvents: api.customEvents };
   });
 }
 
@@ -200,8 +201,9 @@ export function auditDocumentation(root) {
     : { available: false, passed: false };
   const playgroundReference = existsSync(join(root,'scripts/playground/policy.mjs')) ? comparePlayground(root,components,existsSync(manifestPath)?JSON.parse(read(manifestPath)):undefined) : undefined;
   const installationReference = existsSync(join(root,installationContractPath)) ? inspectInstallation(root,components) : undefined;
-  return {schema:1,propertyReference,memberReference,slotReference,tokenReference,exampleReference,...(playgroundReference?{playgroundReference}:{}),...(installationReference?{installationReference}:{}),sourceVersion:JSON.parse(read(join(root,'package.json'))).version,freshnessVerified:false,
-    method:'Read-only source AST, literal showcase occurrence inventory and playground recipe transpilation / installation guide parity when available; existing generated artifacts only. Not a template compiler, type checker, runtime or documentation quality certification.',
+  const documentationReference = existsSync(join(root,'scripts/metadata/documentation-reference.mjs')) ? compareDocumentationReference(root,components,readCatalog(root,tags),existsSync(manifestPath)?JSON.parse(read(manifestPath)):undefined) : undefined;
+  return {schema:1,...(documentationReference?{documentationReference}:{}),propertyReference,memberReference,slotReference,tokenReference,exampleReference,...(playgroundReference?{playgroundReference}:{}),...(installationReference?{installationReference}:{}),sourceVersion:JSON.parse(read(join(root,'package.json'))).version,freshnessVerified:false,
+    method:'Read-only source AST, literal showcase occurrence inventory and playground recipe transpilation / installation guide and documentation/type/recipe parity when available; existing generated artifacts only. Not a template compiler, type checker, runtime or documentation quality certification.',
     source, ...(discovery ? { discovery } : {}), generator:{pattern, included:components.filter(c=>generatorMatches(c.sourceFile,pattern)).map(c=>c.tag), omitted:components.filter(c=>!generatorMatches(c.sourceFile,pattern)).map(c=>c.tag)},
     artifacts:{manifest:artifact(root,'dist/metadata/manifest.json',components,'manifest'),stencil:artifact(root,'dist/components.json',components,'stencil')},readmes,showcases:apps.map(app=>showcase(root,app,tags)),components};
 }

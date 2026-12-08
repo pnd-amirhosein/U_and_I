@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { EuiCalendar } from 'ensemble-ui/vue'
+import type { Components } from 'ensemble-ui/components';
+
+const calendarViewMode = "month" as Components.EuiCalendar["calendarViewMode"];
 
 type CalEvent = {
   startDate: Date
@@ -59,7 +62,7 @@ const events: CalEvent[] = [
 
       <span class="calendar-wrapper" style="width: 80vw">
         <EuiCalendar :selected-date="new Date('2026-06-13 19:00:00')" :calendar-events="events"
-          holiday-event-type="both" calendar-view-mode="month" />
+          holiday-event-type="both" :calendar-view-mode="calendarViewMode" />
       </span>
     </span>
   </div>

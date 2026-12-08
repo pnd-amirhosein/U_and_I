@@ -13,6 +13,7 @@ import { deepEqual } from '../../../packages/core/utils/helpers/deep'
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { classNames } from 'packages/core/utils/helpers/classNames';
 
+/** Edits a collection of selected items with optional suggestions. */
 @Component({
     tag: 'eui-chips',
     styleUrl: './chips.scss',
@@ -369,7 +370,7 @@ export class EUIChips {
             chip.classList.add("chip");
 
             const icon = document.createElement('eui-icon');
-            icon.type = "mini";
+            icon.type = "solid";
             icon.name = "x-mark"
             const remove = () => { if (this.chipsMenuEl?.contains(contanier) && !contanier.hidden) this.deleteChip(chipItem, contanier); };
             if (!this.interactionReadonly) {

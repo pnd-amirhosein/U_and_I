@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Displays calendar dates and events across its supported calendar views.
+
 ## Properties
 
 | Property           | Attribute          | Description                                                                                                                              | Type                                                                                               | Default                 |

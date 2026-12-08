@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Displays supplied feed entries using the selected feed presentation mode.
+
 ## Properties
 
 | Property      | Attribute    | Description                                                                                                                              | Type                                                                          | Default                                                                    |

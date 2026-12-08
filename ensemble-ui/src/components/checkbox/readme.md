@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Cycles through configurable checkbox states for selection and form input.
+
 ## Properties
 
 | Property       | Attribute       | Description                                                                                                                              | Type                                                    | Default                                |

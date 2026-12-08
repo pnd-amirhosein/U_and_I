@@ -114,8 +114,13 @@ test('Datepicker renders and locates its namespaced popup, and restores it to th
     const queries = [];
     c.hostEl.querySelector = selector => { queries.push(selector); return selector === '.eui-datepicker-menu' ? popup : f.element('input'); };
     c.renderDatepicker(); assert.equal(queries[0], '.eui-datepicker-menu'); assert.equal(f.appended[0], popup);
+    assert.equal(popup.inert, true); assert.equal(popup.style.visibility, 'hidden'); assert.equal(popup.style.display, 'block');
     c.cleanupDatepicker(); assert.equal(popup.parentNode, parent); assert.equal(popup.style.display, 'none');
     assert.equal(popup.className, 'date-context-menu eui-datepicker-menu');
+    assert.equal(popup.inert, true); assert.equal(popup.style.visibility, 'hidden');
+    popup.style.visibility = 'visible'; // A previous positioned opening must not leak into a new one.
+    c.renderDatepicker(); assert.equal(popup.inert, true); assert.equal(popup.style.visibility, 'hidden');
+    c.cleanupDatepicker(); assert.equal(popup.style.display, 'none');
 });
 
 test('Color Picker creates its own popup class and retains close cleanup', t => {

@@ -38,6 +38,13 @@ await runMain(label, async () => {
       if (existsSync(executable)) env.CHROME_BIN = executable;
     } catch { /* system Chrome or explicitly configured CHROME_BIN */ }
   }
+  if (!forms) {
+    // Strict template compilation of the whole showcase catches errors outside
+    // the focused wrapper spec (for example Calendar and Feed enum inputs).
+    const build = spawnSync(process.execPath, [cli, 'build', '--configuration=development'], { cwd: app, env, stdio: 'inherit' });
+    if (build.error) throw build.error;
+    if (build.status !== 0) throw new Error(`Angular showcase compilation failed (${build.signal ?? build.status})`);
+  }
   const specs = forms ? ['forms.component.spec.ts', 'forms-consumer-contracts.spec.ts'] : ['wrapper-contracts.spec.ts'];
   const result = spawnSync(process.execPath, [cli, 'test', '--watch=false', '--browsers=ChromeHeadless', ...specs.map(spec => `--include=src/app/${spec}`)], { cwd: app, env, stdio: 'inherit' });
   if (result.error) throw result.error;

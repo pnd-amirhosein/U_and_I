@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Displays an icon by name and artwork variant from the EUI icon registry.
+
 ## Properties
 
 | Property      | Attribute    | Description                                                                                                                              | Type                                        | Default     |

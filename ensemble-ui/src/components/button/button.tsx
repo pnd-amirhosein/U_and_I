@@ -6,6 +6,8 @@ import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttribute
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
 /**
+ * Triggers actions through a styled button with size, mode, variant, disabled and loading options.
+ *
  * @slot - Button label and decorative icon content inside the native button; do not nest interactive controls.
  */
 @Component({

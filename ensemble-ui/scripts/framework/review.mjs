@@ -13,7 +13,7 @@ export const reviewStages = [
 ];
 const expectedExports = 106;
 const fieldTags = ['eui-input','eui-textarea','eui-dropdown','eui-auto-complete','eui-chips','eui-datepicker','eui-checkbox','eui-radio-group','eui-slider','eui-toggle','eui-color-picker'];
-const nativeChecks = ['registration','primitive properties, slot and native attributes','controlled text, event propagation and methods','native form serialization and complex properties','popup methods, selection payload, reset and fieldset'];
+const nativeChecks = ['registration','primitive properties, slot and native attributes','controlled text, event propagation and methods','native form serialization and complex properties','popup methods, selection payload, reset and fieldset','datepicker, textarea, chips and calendar UI regressions'];
 const upgradeChecks = ['server markup before definition','upgrade existing hosts and rendered values','interaction after upgrade and silent external write','client-only complex properties after definition'];
 const formChecks = ['mount','controlled text, focus and exactly-once events','selection object, popup and nested event filtering','all eleven domain event boundaries, external writes and reset'];
 const consumerChecks = ['tarball','independent installation','native NodeNext declarations','native bundler declarations','framework bundler consumer declarations'];
@@ -36,7 +36,7 @@ function servers(results, tags) {
     assert.equal(evidence?.components,tags.length,'SSR component count');
     assert.equal(evidence?.registrationCalls,tags.length*2,'SSR registration calls');
 }
-export function inspectStage(kind, report, {version,tags,policy}) {
+export function inspectStage(kind, report, {version,tags,policy,metadata}) {
     assert.equal(report?.schema,1,`${kind}: schema`);
     assert.equal(report.sourceVersion,version,`${kind}: version`);
     if(kind==='audit') {
@@ -84,7 +84,12 @@ export function inspectStage(kind, report, {version,tags,policy}) {
         return {cases:serverCases.length};
     }
     if(kind==='consumer') {
-        same(report.checks?.map(c=>c.name),consumerChecks,'Packed consumer checks');
+        const expected=metadata?[...consumerChecks,'metadata consumer contract']:consumerChecks;
+        same(report.checks?.map(c=>c.name),expected,'Packed consumer checks');
+        if(metadata){
+            const actual=report.checks.find(c=>c.name==='metadata consumer contract');
+            for(const [key,value] of Object.entries(metadata))assert.equal(actual[key],value,`Packed metadata ${key}`);
+        }
         const pack=report.checks.find(c=>c.name==='tarball');
         assert.equal(pack.exportTargets,expectedExports,'Packed export count');
         assert.ok(Number.isSafeInteger(pack.files)&&pack.files>0&&Number.isSafeInteger(pack.bytes)&&pack.bytes>0,'Invalid tarball inventory');

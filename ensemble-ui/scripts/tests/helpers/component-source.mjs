@@ -1,6 +1,6 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, appendFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { dirname, resolve } from 'node:path';
+import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // Exercise the handwritten methods and JSX output without claiming to run
@@ -42,9 +42,17 @@ function loadSource(file) {
     modules.set(path, exports);
     return exports;
 }
+const traced=new Set();
 export function component(folder, name) {
     const file = folder.includes('/') ? folder : `${folder}/${folder}`;
     const instance = new (loadSource(`src/components/${file}.tsx`)[name])();
+    if(process.env.EUI_QA_TRACE_DIR){
+        const sourceFile=`src/components/${file}.tsx`;
+        if(!traced.has(sourceFile)){
+            appendFileSync(join(process.env.EUI_QA_TRACE_DIR,`${process.pid}.jsonl`),JSON.stringify({sourceFile})+'\n','utf8');
+            traced.add(sourceFile);
+        }
+    }
     instance.hostEl = { attributes: [], isConnected: true, setAttribute() {}, getAttribute: () => null, querySelector: () => null, querySelectorAll: () => [] };
     return instance;
 }

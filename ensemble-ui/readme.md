@@ -26,6 +26,7 @@ The icon generator reads the SVGs already in `packages/icons/`. No sibling icon 
 | `npm run test:tooling` | Run dependency-free tooling regression tests |
 | `npm run test:unit` | Run TypeScript unit tests for shared library behavior |
 | `npm run generate:examples` | Regenerate the framework usage guide from authored recipes |
+| `npm run generate:docs` | Regenerate manifest, framework examples, installation tables and metadata consumer index |
 | `npm run generate:installation` | Regenerate installation compatibility and migration tables |
 | `npm run playground` | Start the experimental local metadata consumer (after build) |
 | `npm run test:playground:browser` | Exercise actual compiled previews and interactive contracts in Chromium |
@@ -53,6 +54,8 @@ See [installation.md](installation.md) for installation, compatibility, migratio
 | `ensemble-ui/vue` | Vue wrappers |
 | `ensemble-ui/metadata` | Metadata types only |
 | `ensemble-ui/metadata/manifest.json` | Generated JSON manifest |
+
+Read the [metadata consumer contract](docs/METADATA-CONSUMER.md) for the versioned type catalog, structured example recipes and editor hints.
 
 `ensemble-ui/dist/components` and its per-component paths remain compatible with generated React wrappers. Framework wrappers use ESM; CommonJS support is limited to the core and loader entry points. The adapters depend on their Stencil runtime packages, and their upstream dependencies may install React/Vue even for a consumer using only the core.
 

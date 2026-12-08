@@ -4,6 +4,7 @@ import { lookupIcon } from '../../../packages/icons/lookup';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { inheritIconPaint } from './iconPaint';
 
+/** Displays an icon by name and artwork variant from the EUI icon registry. */
 @Component({ tag: 'eui-icon', shadow: false, styleUrl: "./icon.scss" })
 export class EUIIcon {
   @Element() hostEl!: HTMLElement;

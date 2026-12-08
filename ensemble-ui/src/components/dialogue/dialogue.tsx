@@ -5,6 +5,8 @@ import { navigationName } from 'packages/core/utils/helpers/navigationAccessibil
 import { parseStyleString } from '../../../packages/core/utils/helpers/parseStyle'
 
 /**
+ * Presents a message with body and footer content in a dialogue.
+ *
  * @slot body - Main message or application-owned content below the heading.
  * @slot footer - Application-owned actions or supporting content below the body.
  */

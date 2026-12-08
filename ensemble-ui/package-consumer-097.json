@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.97",
+  "freshnessVerified": false,
+  "node": "v22.23.2",
+  "method": "Actual npm tarball installed in a separate temporary directory; pinned direct framework peers; transitive dependencies resolved by npm; no lifecycle scripts; native strict typing, framework consumer typing and DOM-free server probes. No browser hydration.",
+  "offline": true,
+  "passed": true,
+  "checks": [
+    {
+      "name": "tarball",
+      "files": 706,
+      "bytes": 3225047,
+      "exportTargets": 106
+    },
+    {
+      "name": "independent installation",
+      "dependencies": {
+        "@angular/core": "20.3.30",
+        "@angular/common": "20.3.30",
+        "@angular/compiler": "20.3.30",
+        "@angular/forms": "20.3.30",
+        "@angular/platform-browser": "20.3.30",
+        "rxjs": "7.8.2",
+        "react": "19.2.8",
+        "react-dom": "19.2.8",
+        "vue": "3.5.42",
+        "@types/react": "19.2.18",
+        "@types/react-dom": "19.2.5"
+      },
+      "verifiedFiles": 706
+    },
+    {
+      "name": "native NodeNext declarations"
+    },
+    {
+      "name": "native bundler declarations"
+    },
+    {
+      "name": "framework bundler consumer declarations"
+    }
+  ],
+  "serverResults": [
+    {
+      "name": "root-import",
+      "passed": true,
+      "stdout": "",
+      "stderr": "Stencil: No document found. Skipping bootstrapping lazy components.",
+      "evidence": {}
+    },
+    {
+      "name": "root-require",
+      "passed": true,
+      "stdout": "",
+      "stderr": "Stencil: No document found. Skipping bootstrapping lazy components.",
+      "evidence": {}
+    },
+    {
+      "name": "loader-import",
+      "passed": true,
+      "stdout": "",
+      "stderr": "",
+      "evidence": {}
+    },
+    {
+      "name": "loader-require",
+      "passed": true,
+      "stdout": "",
+      "stderr": "",
+      "evidence": {}
+    },
+    {
+      "name": "individual-components",
+      "passed": true,
+      "stdout": "",
+      "stderr": "",
+      "evidence": {
+        "components": 39,
+        "registrationCalls": 78
+      }
+    },
+    {
+      "name": "theme",
+      "passed": true,
+      "stdout": "",
+      "stderr": "",
+      "evidence": {}
+    },
+    {
+      "name": "angular-import",
+      "passed": true,
+      "stdout": "",
+      "stderr": "",
+      "evidence": {
+        "compilerPreloaded": true
+      }
+    },
+    {
+      "name": "angular-forms-import",
+      "passed": true,
+      "stdout": "",
+      "stderr": "",
+      "evidence": {
+        "compilerPreloaded": true
+      }
+    },
+    {
+      "name": "react-import",
+      "passed": true,
+      "stdout": "",
+      "stderr": "",
+      "evidence": {}
+    },
+    {
+      "name": "react-server-render",
+      "passed": true,
+      "stdout": "",
+      "stderr": "",
+      "evidence": {
+        "firstMarkup": "<form><eui-input></eui-input><eui-button>Server profile</eui-button></form>",
+        "secondMarkup": "<form><eui-input></eui-input><eui-button>Server profile</eui-button></form>",
+        "primitiveValueSerialized": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "name": "vue-import",
+      "passed": true,
+      "stdout": "",
+      "stderr": "",
+      "evidence": {}
+    },
+    {
+      "name": "vue-server-render",
+      "passed": true,
+      "stdout": "",
+      "stderr": "",
+      "evidence": {
+        "firstMarkup": "<form><eui-input class=\"\" value=\"server-one\" valueMode=\"controlled\"></eui-input><eui-button class=\"\">Server profile</eui-button></form>",
+        "secondMarkup": "<form><eui-input class=\"\" value=\"server-two\" valueMode=\"controlled\"></eui-input><eui-button class=\"\">Server profile</eui-button></form>",
+        "primitiveValueSerialized": [
+          true,
+          true
+        ]
+      }
+    }
+  ]
+}

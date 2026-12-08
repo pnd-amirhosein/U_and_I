@@ -1,5 +1,6 @@
 import { Component } from "@angular/core";
 import { EuiFeed } from "ensemble-ui/angular";
+import type { Components } from 'ensemble-ui/components';
 
 @Component({
   selector: 'app-root',
@@ -10,24 +11,30 @@ import { EuiFeed } from "ensemble-ui/angular";
     <div class="doc">
         <span class="flex">
           <h4 class="title">time line mode:</h4>
-          <eui-feed mode="timeLine" [data]="data"/>
+          <eui-feed [mode]="modes.timeLine" [data]="data"/>
         </span>
         <span class="flex">
         <h4 class="title">events mode:</h4>
-          <eui-feed mode="events" [data]="data"/>
+          <eui-feed [mode]="modes.events" [data]="data"/>
         </span>
         <span class="flex" style="width: 40vw;">
         <h4 class="title">Comment mode:</h4>
-          <eui-feed mode="comment" [data]="data2"/>
+          <eui-feed [mode]="modes.comment" [data]="data2"/>
         </span>
         <span class="flex">
         <h4 class="title">Career mode:</h4>
-          <eui-feed mode="career" [data]="data2"/>
+          <eui-feed [mode]="modes.career" [data]="data2"/>
         </span>
     </div>
     `
 })
 export class FeedComponent {
+  readonly modes = {
+    timeLine: "timeLine" as Components.EuiFeed["mode"],
+    events: "events" as Components.EuiFeed["mode"],
+    comment: "comment" as Components.EuiFeed["mode"],
+    career: "career" as Components.EuiFeed["mode"],
+  };
 
   public data: FeedData[] = [
     {

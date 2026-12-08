@@ -1,0 +1,423 @@
+{
+  "schema": 1,
+  "layers": {
+    "scripts/tests/accessibility-audit.test.mjs": "static-contract",
+    "scripts/tests/accessibility-review.test.mjs": "static-contract",
+    "scripts/tests/accessibility-semantics.test.mjs": "mocked-source",
+    "scripts/tests/angular-dev-package.test.mjs": "mixed-tooling",
+    "scripts/tests/angular-forms.test.mjs": "mocked-source",
+    "scripts/tests/angular-wrapper-contracts.test.mjs": "mixed-tooling",
+    "scripts/tests/api-compatibility.test.mjs": "static-contract",
+    "scripts/tests/calendar-hardening.test.mjs": "mocked-source",
+    "scripts/tests/calendar-performance.test.mjs": "mocked-source",
+    "scripts/tests/class-names.test.ts": "direct-unit",
+    "scripts/tests/cleanup.test.mjs": "mixed-tooling",
+    "scripts/tests/color-scheme.test.mjs": "static-contract",
+    "scripts/tests/component-tokens.test.mjs": "mocked-source",
+    "scripts/tests/css-audit.test.mjs": "static-contract",
+    "scripts/tests/css-compatibility.test.mjs": "static-contract",
+    "scripts/tests/css-foundations.test.mjs": "static-contract",
+    "scripts/tests/css-isolation.test.mjs": "mocked-source",
+    "scripts/tests/css-responsive.test.mjs": "mocked-source",
+    "scripts/tests/css-rtl.test.mjs": "mocked-source",
+    "scripts/tests/css-specificity.test.mjs": "mocked-source",
+    "scripts/tests/custom-branding.test.mjs": "mocked-source",
+    "scripts/tests/documentation-reference.test.mjs": "mixed-tooling",
+    "scripts/tests/event-contracts.test.mjs": "mocked-source",
+    "scripts/tests/events.test.ts": "direct-unit",
+    "scripts/tests/feedback-hardening.test.mjs": "mocked-source",
+    "scripts/tests/focus-calendar.test.mjs": "mocked-source",
+    "scripts/tests/font-delivery.test.mjs": "mixed-tooling",
+    "scripts/tests/framework-audit.test.mjs": "mixed-tooling",
+    "scripts/tests/framework-examples.test.mjs": "mixed-tooling",
+    "scripts/tests/framework-review.test.mjs": "mocked-source",
+    "scripts/tests/icon-loading.test.mjs": "mocked-source",
+    "scripts/tests/icon-paint.test.ts": "direct-unit",
+    "scripts/tests/installation-reference.test.mjs": "mixed-tooling",
+    "scripts/tests/interaction-states.test.mjs": "mocked-source",
+    "scripts/tests/lifecycle.test.ts": "direct-unit",
+    "scripts/tests/list-performance.test.mjs": "mocked-source",
+    "scripts/tests/member-documentation.test.mjs": "mixed-tooling",
+    "scripts/tests/metadata-audit.test.mjs": "mixed-tooling",
+    "scripts/tests/metadata-discovery.test.mjs": "mocked-source",
+    "scripts/tests/native-attributes.test.ts": "direct-unit",
+    "scripts/tests/native-forms.test.mjs": "mocked-source",
+    "scripts/tests/native-integration.test.mjs": "mixed-tooling",
+    "scripts/tests/navigation-accessibility.test.mjs": "mocked-source",
+    "scripts/tests/navigation-hardening.test.mjs": "mocked-source",
+    "scripts/tests/numeric-hardening.test.mjs": "mocked-source",
+    "scripts/tests/overlay-accessibility.test.mjs": "mocked-source",
+    "scripts/tests/overlay-position.test.ts": "direct-unit",
+    "scripts/tests/package-exports.test.mjs": "mixed-tooling",
+    "scripts/tests/package-layout.test.mjs": "mixed-tooling",
+    "scripts/tests/parse-style.test.ts": "direct-unit",
+    "scripts/tests/performance-audit.test.mjs": "mixed-tooling",
+    "scripts/tests/performance-budgets.test.mjs": "mixed-tooling",
+    "scripts/tests/playground.test.mjs": "mixed-tooling",
+    "scripts/tests/presentation-hardening.test.mjs": "mocked-source",
+    "scripts/tests/property-contracts.test.mjs": "mocked-source",
+    "scripts/tests/property-documentation.test.mjs": "mixed-tooling",
+    "scripts/tests/public-methods.test.mjs": "mocked-source",
+    "scripts/tests/qa-infrastructure.test.mjs": "mixed-tooling",
+    "scripts/tests/react-forms.test.mjs": "mocked-source",
+    "scripts/tests/rendering-performance.test.mjs": "mocked-source",
+    "scripts/tests/resource-lifetimes.test.mjs": "mocked-source",
+    "scripts/tests/runtime-theme.test.mjs": "mocked-source",
+    "scripts/tests/selection-accessibility.test.mjs": "mocked-source",
+    "scripts/tests/semantic-tokens.test.mjs": "mocked-source",
+    "scripts/tests/shared-architecture.test.ts": "direct-unit",
+    "scripts/tests/slot-documentation.test.mjs": "mixed-tooling",
+    "scripts/tests/ssr-contracts.test.mjs": "mocked-source",
+    "scripts/tests/text-hardening.test.mjs": "mocked-source",
+    "scripts/tests/token-adoption.test.mjs": "mocked-source",
+    "scripts/tests/token-audit.test.mjs": "static-contract",
+    "scripts/tests/token-generation.test.mjs": "mocked-source",
+    "scripts/tests/token-references.test.mjs": "mocked-source",
+    "scripts/tests/token-style-reference.test.mjs": "mixed-tooling",
+    "scripts/tests/type-contracts.test.ts": "direct-unit",
+    "scripts/tests/typography-theme.test.mjs": "mocked-source",
+    "scripts/tests/ui-regressions.test.mjs": "mocked-source",
+    "scripts/tests/validation-contracts.test.mjs": "mocked-source",
+    "scripts/tests/value-ownership.test.mjs": "mocked-source",
+    "scripts/tests/values.test.ts": "direct-unit",
+    "scripts/tests/visual-accessibility.test.mjs": "mocked-source",
+    "scripts/tests/vue-forms.test.mjs": "mocked-source"
+  },
+  "commands": {
+    "audit:accessibility": {
+      "layer": "static-audit",
+      "prerequisite": "source and existing generated artifacts where applicable",
+      "scope": "Source, configuration or generated-artifact consistency."
+    },
+    "audit:css": {
+      "layer": "static-audit",
+      "prerequisite": "source and existing generated artifacts where applicable",
+      "scope": "Source, configuration or generated-artifact consistency."
+    },
+    "audit:frameworks": {
+      "layer": "static-audit",
+      "prerequisite": "source and existing generated artifacts where applicable",
+      "scope": "Source, configuration or generated-artifact consistency."
+    },
+    "audit:metadata": {
+      "layer": "static-audit",
+      "prerequisite": "source and existing generated artifacts where applicable",
+      "scope": "Source, configuration or generated-artifact consistency."
+    },
+    "audit:performance": {
+      "layer": "performance",
+      "prerequisite": "development dependencies; compiled output/browser where applicable",
+      "scope": "Performance diagnostic or budget gate; no runtime behavior certification."
+    },
+    "audit:qa": {
+      "layer": "static-audit",
+      "prerequisite": "source and existing generated artifacts where applicable",
+      "scope": "Source, configuration or generated-artifact consistency."
+    },
+    "audit:resources": {
+      "layer": "performance",
+      "prerequisite": "development dependencies; compiled output/browser where applicable",
+      "scope": "Performance diagnostic or budget gate; no runtime behavior certification."
+    },
+    "audit:tokens": {
+      "layer": "static-audit",
+      "prerequisite": "source and existing generated artifacts where applicable",
+      "scope": "Source, configuration or generated-artifact consistency."
+    },
+    "benchmark:browser": {
+      "layer": "performance",
+      "prerequisite": "development dependencies; compiled output/browser where applicable",
+      "scope": "Performance diagnostic or budget gate; no runtime behavior certification."
+    },
+    "benchmark:computation": {
+      "layer": "performance",
+      "prerequisite": "development dependencies; compiled output/browser where applicable",
+      "scope": "Performance diagnostic or budget gate; no runtime behavior certification."
+    },
+    "benchmark:lists": {
+      "layer": "performance",
+      "prerequisite": "development dependencies; compiled output/browser where applicable",
+      "scope": "Performance diagnostic or budget gate; no runtime behavior certification."
+    },
+    "benchmark:rendering": {
+      "layer": "performance",
+      "prerequisite": "development dependencies; compiled output/browser where applicable",
+      "scope": "Performance diagnostic or budget gate; no runtime behavior certification."
+    },
+    "check:examples:types": {
+      "layer": "type-contract",
+      "prerequisite": "generated declarations and TypeScript",
+      "scope": "Example compilation checks, not rendered behavior."
+    },
+    "pack:check": {
+      "layer": "distribution",
+      "prerequisite": "complete compiled output",
+      "scope": "Package layout and export evidence, not fresh compilation."
+    },
+    "test:angular:forms": {
+      "layer": "framework-browser",
+      "prerequisite": "complete build and synchronized Angular consumer with Karma/Chrome",
+      "scope": "Actual wrappers or form integration; pinned consumer environment."
+    },
+    "test:angular:wrappers": {
+      "layer": "framework-browser",
+      "prerequisite": "complete build and synchronized Angular consumer with Karma/Chrome",
+      "scope": "Actual wrappers or form integration; pinned consumer environment."
+    },
+    "test:browser:a11y": {
+      "layer": "compiled-browser",
+      "prerequisite": "complete build and Chromium",
+      "scope": "Representative accessibility and native form smoke, not AT certification."
+    },
+    "test:browser:native": {
+      "layer": "compiled-browser",
+      "prerequisite": "complete build and Chromium",
+      "scope": "All registrations, representative rendered contracts in two registration modes."
+    },
+    "test:browser:upgrade": {
+      "layer": "compiled-browser",
+      "prerequisite": "complete build and Chromium",
+      "scope": "Native pre-definition HTML upgrade, not framework hydration."
+    },
+    "test:frameworks": {
+      "layer": "aggregate",
+      "prerequisite": "fresh complete build and synced consumers",
+      "scope": "Existing framework acceptance stages; no full hydration."
+    },
+    "test:package:consumer": {
+      "layer": "isolated-package",
+      "prerequisite": "complete build, npm cache or explicit online mode",
+      "scope": "Installed package, declaration typing, metadata and DOM-free server probes."
+    },
+    "test:playground:browser": {
+      "layer": "compiled-browser",
+      "prerequisite": "complete build and Chromium",
+      "scope": "Experimental metadata consumer only; not core acceptance."
+    },
+    "test:qa:coverage": {
+      "layer": "node-regression",
+      "prerequisite": "source and development dependencies",
+      "scope": "Executed Node tests; not compiled browser behavior."
+    },
+    "test:qa:node": {
+      "layer": "node-regression",
+      "prerequisite": "source and development dependencies",
+      "scope": "Executed Node tests; not compiled browser behavior."
+    },
+    "test:react:forms": {
+      "layer": "framework-browser",
+      "prerequisite": "complete build, linked consumer and browser",
+      "scope": "Actual wrappers and adapters, representative interactions and synthetic events."
+    },
+    "test:ssr": {
+      "layer": "server",
+      "prerequisite": "complete build and framework peers",
+      "scope": "DOM-free imports and server markup; no browser hydration."
+    },
+    "test:tooling": {
+      "layer": "node-regression",
+      "prerequisite": "source and development dependencies",
+      "scope": "Executed Node tests; not compiled browser behavior."
+    },
+    "test:unit": {
+      "layer": "node-regression",
+      "prerequisite": "source and development dependencies",
+      "scope": "Executed Node tests; not compiled browser behavior."
+    },
+    "test:vue:forms": {
+      "layer": "framework-browser",
+      "prerequisite": "complete build, linked consumer and browser",
+      "scope": "Actual wrappers and adapters, representative interactions and synthetic events."
+    },
+    "verify:accessibility": {
+      "layer": "static-audit",
+      "prerequisite": "source and existing generated artifacts where applicable",
+      "scope": "Source, configuration or generated-artifact consistency."
+    },
+    "verify:api": {
+      "layer": "static-audit",
+      "prerequisite": "source and existing generated artifacts where applicable",
+      "scope": "Source, configuration or generated-artifact consistency."
+    },
+    "verify:css": {
+      "layer": "static-audit",
+      "prerequisite": "source and existing generated artifacts where applicable",
+      "scope": "Source, configuration or generated-artifact consistency."
+    },
+    "verify:metadata": {
+      "layer": "static-audit",
+      "prerequisite": "source and existing generated artifacts where applicable",
+      "scope": "Source, configuration or generated-artifact consistency."
+    },
+    "verify:package": {
+      "layer": "distribution",
+      "prerequisite": "complete compiled output",
+      "scope": "Package layout and export evidence, not fresh compilation."
+    },
+    "verify:performance": {
+      "layer": "performance",
+      "prerequisite": "development dependencies; compiled output/browser where applicable",
+      "scope": "Performance diagnostic or budget gate; no runtime behavior certification."
+    },
+    "verify:tokens": {
+      "layer": "static-audit",
+      "prerequisite": "source and existing generated artifacts where applicable",
+      "scope": "Source, configuration or generated-artifact consistency."
+    }
+  },
+  "external": [
+    "ensemble-angular-web/src/app/app.spec.ts",
+    "ensemble-angular/src/app/app.spec.ts",
+    "ensemble-angular/src/app/forms-consumer-contracts.spec.ts",
+    "ensemble-angular/src/app/forms.component.spec.ts",
+    "ensemble-angular/src/app/wrapper-contracts.spec.ts",
+    "ensemble-react/src/react-contracts.tsx",
+    "ensemble-vue/src/vue-contracts.ts",
+    "ensemble-vue/src/vue-contracts.vue"
+  ],
+  "nativeRenderedTags": [
+    "eui-button",
+    "eui-input",
+    "eui-textarea",
+    "eui-dropdown",
+    "eui-auto-complete",
+    "eui-chips",
+    "eui-datepicker",
+    "eui-checkbox",
+    "eui-radio-group",
+    "eui-radio",
+    "eui-slider",
+    "eui-toggle",
+    "eui-color-picker",
+    "eui-calendar-header"
+  ],
+  "contracts": [
+    {
+      "id": "registration",
+      "scope": "All 39 registered tags; registration is not rendering.",
+      "existing": [
+        "test:browser:native",
+        "test:browser:upgrade"
+      ],
+      "mission": "11.02",
+      "gap": "Render and dispose all 39 in both registration modes with concrete host assertions."
+    },
+    {
+      "id": "public-api",
+      "scope": "336 properties, 49 decorated events, 24 methods, 14 slots; current checks are representative.",
+      "existing": [
+        "verify:api",
+        "verify:metadata",
+        "test:browser:native"
+      ],
+      "mission": "11.02",
+      "gap": "Map each applicable contract to runtime scenarios; record exclusions rather than infer coverage."
+    },
+    {
+      "id": "native-forms",
+      "scope": "Nine form-associated elements; representative radio behavior plus form serialization.",
+      "existing": [
+        "test:browser:a11y",
+        "test:browser:native"
+      ],
+      "mission": "11.03",
+      "gap": "Complete user-driven validity, reset, disabled/readonly, autofill and owner transitions."
+    },
+    {
+      "id": "interaction",
+      "scope": "Source fixtures and selected real-browser interactions.",
+      "existing": [
+        "test:unit",
+        "test:browser:native"
+      ],
+      "mission": "11.03",
+      "gap": "All primary components, historical scroll/Calendar/Side Nav and lifecycle regressions."
+    },
+    {
+      "id": "browsers",
+      "scope": "Existing Chromium-only fixtures.",
+      "existing": [
+        "test:browser:native"
+      ],
+      "mission": "11.04",
+      "gap": "Firefox and WebKit automation; real Safari separate; touch, pen and IME."
+    },
+    {
+      "id": "visual",
+      "scope": "Static CSS rules and limited rendered checks.",
+      "existing": [
+        "verify:css",
+        "test:browser:a11y"
+      ],
+      "mission": "11.05",
+      "gap": "Deterministic screenshots across themes, direction, viewports and state."
+    },
+    {
+      "id": "accessibility",
+      "scope": "Static contracts and representative browser smoke.",
+      "existing": [
+        "verify:accessibility",
+        "test:browser:a11y"
+      ],
+      "mission": "11.06",
+      "gap": "Keyboard, names/roles, contrast, zoom, forced colors and manual AT evidence."
+    },
+    {
+      "id": "frameworks",
+      "scope": "Existing pinned Angular/React/Vue consumer paths; eleven form adapters.",
+      "existing": [
+        "test:angular:wrappers",
+        "test:angular:forms",
+        "test:react:forms",
+        "test:vue:forms",
+        "test:package:consumer"
+      ],
+      "mission": "11.07",
+      "gap": "Minimum/alternate peers, real RHF/VeeValidate, complete consumer behavior."
+    },
+    {
+      "id": "hydration",
+      "scope": "DOM-free SSR and native upgrade only; React initial value absent in SSR HTML.",
+      "existing": [
+        "test:ssr",
+        "test:browser:upgrade",
+        "test:package:consumer"
+      ],
+      "mission": "11.07",
+      "gap": "Actual framework hydration and client value preservation; no substitution with native upgrade."
+    },
+    {
+      "id": "performance",
+      "scope": "Existing budget diagnostics; historical Dropdown and memory gaps.",
+      "existing": [
+        "audit:performance",
+        "audit:resources",
+        "verify:performance"
+      ],
+      "mission": "11.08",
+      "gap": "Fresh full matrix, styled Dropdown diagnostic and extended memory lifetime."
+    },
+    {
+      "id": "quality-gates",
+      "scope": "Existing build and opt-in acceptance runners.",
+      "existing": [
+        "test:tooling",
+        "test:unit",
+        "test:frameworks",
+        "pack:check"
+      ],
+      "mission": "11.09",
+      "gap": "Freshness, strict skips, complete diagnostic evidence, CI matrix and artifact provenance."
+    },
+    {
+      "id": "experimental-playground",
+      "scope": "Static metadata accepted; browser prototype unverified, LAB deferred.",
+      "existing": [
+        "test:playground:browser",
+        "verify:metadata"
+      ],
+      "mission": "outside core QA",
+      "gap": "No LAB implementation; optional independent diagnostic only."
+    }
+  ]
+}

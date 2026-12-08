@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Presents an empty-content message with optional icon and action buttons.
+
 ## Properties
 
 | Property          | Attribute         | Description                                                                                                                              | Type                         | Default     |

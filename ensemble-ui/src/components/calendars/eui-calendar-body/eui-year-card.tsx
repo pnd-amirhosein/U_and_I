@@ -6,6 +6,7 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { HolidayEventType } from 'packages/core/utils/helpers/types';
 import { Holiday } from 'packages/core/utils/helpers/types';
 
+/** Displays month choices for a year-level calendar selection. */
 @Component({
     tag: 'eui-year-card',
     shadow: false,

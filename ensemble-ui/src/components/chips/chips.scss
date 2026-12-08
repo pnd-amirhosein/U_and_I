@@ -156,6 +156,7 @@
     text-overflow: ellipsis;
     display: flex;
     align-items: center;
+    gap: var(--space-xs);
     height: 100%;
     background-color: var(--eui-chips-chip-background, var(--eui-selection-surface, var(--color-secondary-100)));
     color: var(--eui-chips-chip-text, var(--eui-selection-text, var(--color-secondary-500)));
@@ -163,27 +164,17 @@
     border-radius: var(--eui-chips-radius, var(--radius-md));
     cursor: pointer;
 
-    eui-icon {
-        height: 100%;
-        padding: .2rem;
-        box-sizing: border-box;
+    // Remove controls follow the chip foreground in both schemes, not the
+    // surrounding input's icon paint. Filled x-mark artwork needs fill, not stroke.
+    > eui-icon > .icon-wrapper {
+        color: inherit;
 
-        .icon-wrapper {
-            aspect-ratio: 1 / 1;
-
-            svg path {
-                stroke: var(--eui-chips-chip-text, var(--eui-selection-text, var(--color-secondary-500)));
-            }
-        }
+        svg { fill: currentColor; }
     }
 
     @include scheme.dark {
         background-color: var(--eui-chips-chip-background, var(--eui-selection-surface, var(--color-secondary-400)));
         color: var(--eui-chips-chip-text, var(--eui-selection-text, var(--color-neutral-50)));
-
-        svg path {
-            stroke: var(--eui-chips-chip-text, var(--eui-selection-text, var(--color-neutral-50)));
-        }
     }
 }
 
@@ -208,11 +199,6 @@
     }
 
     .chip > span { min-width: 0; }
-    .chip > eui-icon {
-        flex: 0 0 var(--space-xl);
-        width: var(--space-xl);
-        height: var(--space-xl);
-    }
 }
 
 // Match the enclosing Input's icon-rule specificity deliberately; delete icons
@@ -236,11 +222,15 @@
     text-overflow: ellipsis;
 }
 
+// One fixed artwork box for preview and portaled menu, with no extra inset.
+.eui-chips-selected-menu .chip > eui-icon,
 :where(eui-chips) .chips .input-wrapper .input .chips-box .chip > eui-icon {
-    flex: 0 0 var(--space-xl);
-    width: var(--space-xl);
-    height: var(--space-xl);
+    flex: 0 0 var(--space-2xl);
+    width: var(--space-2xl);
+    height: var(--space-2xl);
     padding: 0;
+    box-sizing: border-box;
+    color: inherit;
 }
 eui-chips .chips[data-eui-disabled="true"] .counter,
 eui-chips .chips[data-eui-disabled="true"] .menu-opener { cursor: not-allowed; }

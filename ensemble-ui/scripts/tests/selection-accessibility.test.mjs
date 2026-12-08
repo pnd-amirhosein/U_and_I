@@ -95,7 +95,7 @@ test('Chips counter owns a separate named group, deletion focuses the next actio
     const {c,field,counter,document,changes}=fixture(t,'chips','EUIChips');c.defaultValue=['one','two','three'];c.componentWillLoad();
     const counterProps=()=>nodes(c.render(),withClass('counter'))[0].props;
     assert.equal(counterProps().role,'button');assert.equal(counterProps()['aria-expanded'],'false');assert.equal(counterProps()['aria-label'],'Selected items (3)');
-    counter.focus();counterProps().onKeyDown(key(counter,'Enter'));const popup=c.chipsMenuEl;assert.equal(popup.getAttribute('role'),'group');assert.equal(counterProps()['aria-controls'],popup.id);
+    counter.focus();counterProps().onKeyDown(key(counter,'Enter'));const popup=c.chipsMenuEl;assert.equal(popup.getAttribute('role'),'group');assert.ok(c.menuActions().every(icon=>icon.type==='solid'&&icon.name==='x-mark'));assert.equal(counterProps()['aria-controls'],popup.id);
     assert.ok(popup.classList.contains(resourceScenarios.find(s=>s.name==='chips-menu').popup.slice(1)));
     const actions=c.menuActions();assert.deepEqual(actions.map(x=>x.getAttribute('aria-label')),['Remove one','Remove two','Remove three']);
     actions[0].focus();actions[0].click();assert.deepEqual(c.selectedChips,['two','three']);assert.equal(document.activeElement,actions[1]);assert.deepEqual(changes,[['two','three']]);

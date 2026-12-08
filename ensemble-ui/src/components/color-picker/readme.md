@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Selects a color through a configurable picker interface.
+
 ## Properties
 
 | Property       | Attribute       | Description                                                                                                                                                  | Type                                | Default     |

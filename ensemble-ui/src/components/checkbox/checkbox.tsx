@@ -10,6 +10,8 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { getThemeScheme } from 'packages/core/theme/themeScheme';
 
 /**
+ * Cycles through configurable checkbox states for selection and form input.
+ *
  * @slot - Visible checkbox label inside the native label; avoid nested interactive controls.
  */
 @Component({

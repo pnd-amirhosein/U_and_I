@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Displays a notification with configurable visibility, duration and dismissal.
+
 ## Properties
 
 | Property      | Attribute    | Description                                                                                                                              | Type                                                        | Default                     |

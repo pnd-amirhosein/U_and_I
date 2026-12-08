@@ -1,4 +1,5 @@
 import { EuiCalendar } from 'ensemble-ui/react'
+import type { Components } from 'ensemble-ui/components';
 
 type CalEvent = {
   startDate: Date
@@ -63,7 +64,7 @@ export default function CalendarPage() {
             selectedDate={new Date("2026-06-14 19:00:00")}
             calendarEvents={events}
             holidayEventType="both"
-            calendarViewMode="month"
+            calendarViewMode={"month" as Components.EuiCalendar["calendarViewMode"]}
           />
         </span>
       </span>

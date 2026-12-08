@@ -6,6 +6,7 @@ import { FeedMode } from 'packages/core/utils/helpers/enums';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { FeedData } from 'packages/core/utils/helpers/types';
 
+/** Displays supplied feed entries using the selected feed presentation mode. */
 @Component({
     tag: 'eui-feed',
     styleUrl: "./feed.scss",

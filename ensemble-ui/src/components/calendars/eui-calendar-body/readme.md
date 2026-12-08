@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Displays month choices for a year-level calendar selection.
+
 ## Properties
 
 | Property           | Attribute          | Description                                                                                                                              | Type                                               | Default     |

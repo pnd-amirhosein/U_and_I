@@ -9,6 +9,7 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 import { classNames } from 'packages/core/utils/helpers/classNames';
 
 
+/** Displays a month grid with calendar event membership. */
 @Component({
     tag: 'eui-month-view',
     shadow: false,

@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Displays a path of navigation items and reports item selection.
+
 ## Properties
 
 | Property      | Attribute    | Description                                                                                                                              | Type                            | Default     |

@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Selects a date through an editor and calendar popup.
+
 ## Properties
 
 | Property           | Attribute       | Description                                                                                                                              | Type                         | Default      |

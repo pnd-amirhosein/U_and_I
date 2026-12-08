@@ -1,5 +1,13 @@
 <script setup lang="ts">
 import { EuiFeed } from 'ensemble-ui/vue'
+import type { Components } from 'ensemble-ui/components';
+
+const modes = {
+  timeLine: "timeLine" as Components.EuiFeed["mode"],
+  events: "events" as Components.EuiFeed["mode"],
+  comment: "comment" as Components.EuiFeed["mode"],
+  career: "career" as Components.EuiFeed["mode"],
+};
 
 type CareerData = {
   Title: string
@@ -161,7 +169,7 @@ const data2: FeedData[] = [
       <h4 class="title">time line mode:</h4>
 
       <EuiFeed
-        mode="timeLine"
+        :mode="modes.timeLine"
         :data="data"
       />
     </span>
@@ -170,7 +178,7 @@ const data2: FeedData[] = [
       <h4 class="title">events mode:</h4>
 
       <EuiFeed
-        mode="events"
+        :mode="modes.events"
         :data="data"
       />
     </span>
@@ -182,7 +190,7 @@ const data2: FeedData[] = [
       <h4 class="title">Comment mode:</h4>
 
       <EuiFeed
-        mode="comment"
+        :mode="modes.comment"
         :data="data2"
       />
     </span>
@@ -191,7 +199,7 @@ const data2: FeedData[] = [
       <h4 class="title">Career mode:</h4>
 
       <EuiFeed
-        mode="career"
+        :mode="modes.career"
         :data="data2"
       />
     </span>
