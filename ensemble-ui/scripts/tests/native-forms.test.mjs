@@ -71,6 +71,24 @@ test('Dropdown controlled values submit accepted selection synchronously and res
     c.formResetCallback(); assert.equal(internals.value, JSON.stringify(next)); assert.deepEqual(changes, [next]);
 });
 
+test('Dropdown uncontrolled object reset restores label and form entry after repeated outside dismissal without another event', () => {
+    const {c, internals, changes} = formFixture('dropdown','EUIDropdown','choice');
+    const initial = {id:1,name:'Alpha'}, next = {id:2,name:'Beta'}, editor = {value:''};
+    c.hostEl.querySelector = selector => selector === 'eui-input' ? editor : null;
+    c.data = [initial,next]; c.displayField = 'name'; c.defaultSelection = initial;
+    c.componentWillLoad();
+    assert.equal(internals.value, JSON.stringify(initial)); assert.equal(editor.value, 'Alpha');
+    c.selectItem(next); assert.equal(internals.value, JSON.stringify(next));
+    c.handleOutsideClick({composedPath:()=>[]}); c.handleBlur();
+    assert.equal(editor.value,'Beta'); assert.deepEqual(changes,[next]);
+    c.formResetCallback(); c.componentDidRender();
+    assert.equal(internals.value, JSON.stringify(initial)); assert.equal(editor.value,'Alpha');
+    assert.equal(c.selectedItem,initial); assert.deepEqual(changes,[next]);
+    c.handleOutsideClick({composedPath:()=>[]}); c.formResetCallback();
+    assert.equal(internals.value, JSON.stringify(initial)); assert.equal(editor.value,'Alpha');
+    assert.deepEqual(changes,[next]);
+});
+
 test('Dropdown legacy query is never a successful value and unmanaged reset restores initial display', () => {
     const { c, internals, changes } = formFixture('dropdown','EUIDropdown');
     c.defaultValue = 'Initial query'; c.componentWillLoad(); assert.equal(internals.value, null);

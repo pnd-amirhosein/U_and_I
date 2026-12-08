@@ -8,7 +8,7 @@ import { sourceComponents } from './metadata/audit.mjs';
 import { verifyMetadata } from './metadata/verify.mjs';
 import { e2ePlan } from './qa/e2e-plan.mjs';
 import { inspectE2eReport } from './qa/e2e-report.mjs';
-import { executeWorkflow } from './qa/e2e-fixture.mjs';
+import { executeWorkflow,selectionFailureEvidence } from './qa/e2e-fixture.mjs';
 import { withDeadline } from './qa/deadline.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const pkg=JSON.parse(readFileSync(resolve(root,'package.json'),'utf8'));
@@ -52,7 +52,7 @@ try{
         await page.goto(`http://127.0.0.1:${server.address().port}/`,{waitUntil:'load'});
         row.registered=await withDeadline(()=>page.evaluate(async({mode,tags})=>{const {registerNative}=await import('/scripts/framework/native-fixture.mjs');return registerNative(mode,tags,customElements,p=>import(p),window);},{mode,tags:report.tags}),`register ${mode}/${scenario.id}`,30000);
         row.trusted=await executeWorkflow(page,scenario.id,row.checks);row.passed=true;
-      }catch(error){row.error=error.message;try{row.trusted=await page?.evaluate(()=>window.qa?.trusted??null);}catch{} }
+      }catch(error){row.error=error.message;try{row.trusted=await page?.evaluate(()=>window.qa?.trusted??null);}catch{} if(page)try{const evidence=await withDeadline(()=>selectionFailureEvidence(page,scenario.id),'selection failure evidence',3000);if(evidence)row.diagnostics=evidence;}catch(e){row.diagnosticsError=e.message;} }
       finally{try{await page?.close();}catch(error){row.error=error.message;row.passed=false;}}
       if(row.browserErrors.length)row.passed=false;
       console.error(`${row.passed?'PASS':'FAIL'} ${mode}/${scenario.id}: ${row.checks.length}/${scenario.checks.length}${row.error?`; ${row.error}`:''}`);

@@ -108,6 +108,7 @@ test('Datepicker renders and locates its namespaced popup, and restores it to th
     const markup = c.render();
     const popupNode = nodes(markup, withClass('eui-datepicker-menu'))[0];
     assert.ok(popupNode); assert.ok(withClass('date-context-menu')(popupNode));
+    assert.equal(popupNode.props.inert, true, 'initial retained menu must be inert before any opening');
     const popup = f.element('span'); popup.className = popupNode.props.class;
     const sibling = f.element('div'); const parent = { insertBefore(node, before) { assert.equal(node, popup); assert.equal(before, sibling); node.parentNode = this; } };
     sibling.parentNode = parent; popup.parentNode = parent; popup.nextSibling = sibling;
@@ -115,7 +116,11 @@ test('Datepicker renders and locates its namespaced popup, and restores it to th
     c.hostEl.querySelector = selector => { queries.push(selector); return selector === '.eui-datepicker-menu' ? popup : f.element('input'); };
     c.renderDatepicker(); assert.equal(queries[0], '.eui-datepicker-menu'); assert.equal(f.appended[0], popup);
     assert.equal(popup.inert, true); assert.equal(popup.style.visibility, 'hidden'); assert.equal(popup.style.display, 'block');
+    // Simulate successful positioning, then ensure cleanup restores declarative state.
+    c.popupPositioned = true; popup.inert = false;
+    assert.equal(nodes(c.render(), withClass('eui-datepicker-menu'))[0].props.inert, undefined);
     c.cleanupDatepicker(); assert.equal(popup.parentNode, parent); assert.equal(popup.style.display, 'none');
+    assert.equal(nodes(c.render(), withClass('eui-datepicker-menu'))[0].props.inert, true);
     assert.equal(popup.className, 'date-context-menu eui-datepicker-menu');
     assert.equal(popup.inert, true); assert.equal(popup.style.visibility, 'hidden');
     popup.style.visibility = 'visible'; // A previous positioned opening must not leak into a new one.

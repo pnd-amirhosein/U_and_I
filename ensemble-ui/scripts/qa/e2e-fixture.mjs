@@ -7,11 +7,20 @@ async function mount(page,id){
   await page.evaluate(id=>{
     const main=document.querySelector('main');
     const add=(parent,tag,props={},attrs={},text)=>{const el=document.createElement(tag);Object.assign(el,props);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);if(text!==undefined)el.textContent=text;parent.append(el);return el;};
-    const log=window.qa={values:[],submissions:[],accept:false,items:[],trusted:{click:0,key:0,input:0,move:0}};
+    const log=window.qa={values:[],submissions:[],accept:false,items:[],resets:[],resetClicks:0,trusted:{click:0,key:0,input:0,move:0}};
     for(const [event,key] of [['click','click'],['keydown','key'],['input','input'],['pointermove','move']])document.addEventListener(event,e=>{if(e.isTrusted)log.trusted[key]++;},true);
     main.addEventListener('valueChange',e=>{if(e.target.matches('eui-input,eui-textarea,eui-dropdown,eui-chips,eui-datepicker,eui-tab,eui-paginator,eui-stepper')&&e.target.closest('main'))log.values.push({tag:e.target.localName,detail:e.detail});});
     const form=()=>add(main,'form');
     const button=(p,type,text)=>add(p,'button',{}, {type},text);
+    // Keep action targets separate from compound fields and their portals.
+    // Observe the native reset action rather than assuming a pointer click reset the form.
+    const resetAction=f=>{
+      f.style.display='grid';f.style.gap='12px';
+      const reset=button(f,'reset','Reset');reset.id='qa-reset';reset.style.justifySelf='start';
+      reset.addEventListener('click',e=>{if(e.isTrusted)log.resetClicks++;});
+      f.addEventListener('reset',e=>log.resets.push(e));
+      return reset;
+    };
     if(id==='profile-form'){
       const f=form();const fs=add(f,'fieldset');add(fs,'eui-input',{defaultValue:'',valueMode:'uncontrolled'},{name:'name',required:''});add(fs,'eui-textarea',{defaultValue:'',valueMode:'uncontrolled'},{name:'notes'});
       add(f,'eui-button',{nativeAttrs:{type:'submit'}},{},'Save');button(f,'reset','Reset');
@@ -20,11 +29,11 @@ async function mount(page,id){
       const f=form();const host=add(f,'eui-input',{value:'A',valueMode:'controlled'},{name:'controlled'});
       host.addEventListener('valueChange',e=>{if(e.target===host&&log.accept)host.value=e.detail;});
     }else if(id==='dropdown-selection'){
-      const f=form();log.items=[{id:1,name:'Alpha'},{id:2,name:'Beta'}];const host=add(f,'eui-dropdown',{data:log.items,displayField:'name',defaultSelection:log.items[0]},{name:'choice'});host.addEventListener('valueChange',e=>{if(e.target===host)log.selected=e.detail;});button(f,'reset','Reset');button(main,'button','Outside');
+      const f=form();log.items=[{id:1,name:'Alpha'},{id:2,name:'Beta'}];const host=add(f,'eui-dropdown',{data:log.items,displayField:'name',defaultSelection:log.items[0]},{name:'choice'});host.addEventListener('valueChange',e=>{if(e.target===host)log.selected=e.detail;});resetAction(f);const outside=button(main,'button','Outside');outside.id='qa-outside';outside.style.marginTop='12px';
     }else if(id==='chips-selection'){
       const f=form();add(f,'eui-chips',{data:['One','Two','Three'],defaultValue:['One','Two','Three']},{name:'tags'});
     }else if(id==='datepicker-selection'){
-      const f=form();add(f,'eui-datepicker',{defaultSelection:new Date(2024,1,8)},{name:'date'});button(f,'reset','Reset');
+      const f=form();add(f,'eui-datepicker',{defaultSelection:new Date(2024,1,8)},{name:'date'});resetAction(f);
     }else if(id==='calendar-navigation'){
       add(main,'eui-calendar',{selectedDate:new Date(2024,1,8),calendarViewMode:'month',calendarEvents:[{title:'QA meeting',startDate:new Date(2024,1,8,10),dueDate:new Date(2024,1,8,11)},{title:'QA next day',startDate:new Date(2024,1,9,12),dueDate:new Date(2024,1,9,13)},{title:'QA distant',startDate:new Date(2024,2,20,10),dueDate:new Date(2024,2,20,11)}]});
     }else if(id==='navigation'){
@@ -67,11 +76,12 @@ export async function runWorkflow(page,id,completed){
     await page.evaluate(()=>{document.querySelector('eui-input').value='External';});await settle();await check('external-write-silent',()=>document.querySelector('eui-input input').value==='External'&&qa.values.length===2);
     await page.evaluate(()=>{document.querySelector('eui-input').readonly=true;});await wait(()=>document.querySelector('eui-input input').readOnly);await click('eui-input input');await key('End');await page.keyboard.type('Z');await settle();await check('readonly-blocked',()=>document.querySelector('eui-input input').value==='External'&&qa.values.length===2);
   }else if(id==='dropdown-selection'){
+    await wait(()=>{const f=document.querySelector('form'),reset=document.querySelector('#qa-reset');return reset?.form===f&&document.querySelector('eui-dropdown input')?.value==='Alpha'&&new FormData(f).get('choice')===JSON.stringify(qa.items[0]);});
     await click('eui-dropdown .menu-opener');await check('open-options',()=>document.querySelectorAll('.eui-dropdown-suggestions [role=option]').length===2&&getComputedStyle(document.querySelector('.eui-dropdown-suggestions')).visibility==='visible');
     await key('Escape');await check('escape-closes',()=>!document.querySelector('.eui-dropdown-suggestions')&&qa.values.length===0);
     await click('eui-dropdown .menu-opener');await wait(()=>document.querySelectorAll('.eui-dropdown-suggestions [role=option]').length===2&&getComputedStyle(document.querySelector('.eui-dropdown-suggestions')).visibility==='visible');await click('.eui-dropdown-suggestions [role=option]:nth-child(2)');await check('object-selection',()=>qa.selected===qa.items[1]&&qa.values.filter(v=>v.tag==='eui-dropdown').length===1&&new FormData(document.querySelector('form')).get('choice')===JSON.stringify(qa.items[1])&&!document.querySelector('.eui-dropdown-suggestions'));
-    await click('eui-dropdown .menu-opener');await wait(()=>document.querySelector('.eui-dropdown-suggestions')&&getComputedStyle(document.querySelector('.eui-dropdown-suggestions')).visibility==='visible');await click('main > button');await check('outside-closes',()=>!document.querySelector('.eui-dropdown-suggestions'));
-    await click('button[type=reset]');await settle();await check('reset-silent',()=>new FormData(document.querySelector('form')).get('choice')===JSON.stringify(qa.items[0])&&qa.values.length===1);
+    await click('eui-dropdown .menu-opener');await wait(()=>document.querySelector('.eui-dropdown-suggestions')&&getComputedStyle(document.querySelector('.eui-dropdown-suggestions')).visibility==='visible');await click('#qa-outside');await check('outside-closes',()=>!document.querySelector('.eui-dropdown-suggestions'));
+    await click('#qa-reset');await settle();await check('reset-silent',()=>qa.resetClicks===1&&qa.resets.length===1&&qa.resets[0].isTrusted&&!qa.resets[0].defaultPrevented&&new FormData(document.querySelector('form')).get('choice')===JSON.stringify(qa.items[0])&&document.querySelector('eui-dropdown input')?.value==='Alpha'&&qa.values.length===1);
   }else if(id==='chips-selection'){
     await check('initial-selection',()=>document.querySelectorAll('eui-chips .chips-box .chip').length>0&&new FormData(document.querySelector('form')).getAll('tags').join(',')==='One,Two,Three');
     await click('eui-chips .counter');await wait(()=>{const p=document.querySelector('.eui-chips-selected-menu');return p&&getComputedStyle(p).visibility==='visible'&&p.querySelector('eui-icon svg');});await click('.eui-chips-selected-menu .chip-container:first-child eui-icon[role=button]');await check('menu-removal',()=>qa.values.length===1&&qa.values[0].detail.join(',')==='Two,Three');
@@ -80,7 +90,7 @@ export async function runWorkflow(page,id,completed){
     await click('eui-chips .chips-box .chip eui-icon');await check('input-removal',()=>qa.values.length===2&&qa.values[1].detail.join(',')==='Three');
     await check('form-data',()=>new FormData(document.querySelector('form')).getAll('tags').join(',')==='Three');
   }else if(id==='datepicker-selection'){
-    const closed=()=>{const p=document.querySelector('.eui-datepicker-menu');return !!p&&!!p.closest('eui-datepicker')&&p.inert&&getComputedStyle(p).display==='none'&&p.getClientRects().length===0;};
+    const closed=()=>{const p=document.querySelector('.eui-datepicker-menu');return !!p&&!!p.closest('eui-datepicker')&&p.inert&&getComputedStyle(p).display==='none'&&getComputedStyle(p).visibility==='hidden'&&getComputedStyle(p).pointerEvents==='none'&&p.getClientRects().length===0;};
     await check('initial-inert',closed);await click('eui-datepicker eui-input .menu-opener');
     await check('open-visible',()=>{const p=document.querySelector('.eui-datepicker-menu');return p?.parentElement===document.body&&!p.inert&&getComputedStyle(p).visibility==='visible'&&[...p.querySelectorAll('.day-cell.is-current')].some(d=>d.textContent.trim()==='9');});
     const cells=await page.$$('.eui-datepicker-menu .day-cell.is-current');try{const index=await page.evaluate(()=>[...document.querySelectorAll('.eui-datepicker-menu .day-cell.is-current')].findIndex(d=>d.textContent.trim()==='9'));if(index<0)throw Error('Datepicker February 9 target missing');await cells[index].click();}finally{for(const cell of cells)await cell.dispose();}
@@ -88,7 +98,7 @@ export async function runWorkflow(page,id,completed){
     await wait(closed);await click('eui-datepicker eui-input .menu-opener');await wait(()=>{const p=document.querySelector('.eui-datepicker-menu');return p?.parentElement===document.body&&!p.inert&&getComputedStyle(p).visibility==='visible';});
     // Place focus on the editor before sending a browser keyboard event; this is a focus setup, not a user-driven tab-order assertion.
     await page.focus('eui-datepicker input');await key('Escape');await check('escape-closes',closed);
-    await click('button[type=reset]');await settle();await check('reset-silent',()=>new FormData(document.querySelector('form')).get('date')==='2024-02-08'&&qa.values.filter(v=>v.tag==='eui-datepicker').length===1);
+    await click('#qa-reset');await settle();await check('reset-silent',()=>qa.resetClicks===1&&qa.resets.length===1&&qa.resets[0].isTrusted&&!qa.resets[0].defaultPrevented&&new FormData(document.querySelector('form')).get('date')==='2024-02-08'&&document.querySelector('eui-datepicker input')?.value===new Date(2024,1,8).toDateString()&&qa.values.filter(v=>v.tag==='eui-datepicker').length===1);
   }else if(id==='calendar-navigation'){
     const titles=(selector,expected)=>{const el=document.querySelector(selector);return !!el&&JSON.stringify([...el.querySelectorAll('.event-title')].map(e=>e.textContent.trim()).sort())===JSON.stringify([...expected].sort());};
     await check('month-events',titles,'eui-month-view',['QA meeting','QA next day']);
@@ -113,3 +123,21 @@ export async function runWorkflow(page,id,completed){
   return page.evaluate(()=>({...qa.trusted}));
 }
 export async function executeWorkflow(page,id,completed){return withDeadline(()=>runWorkflow(page,id,completed),`E2E ${id}`,120000);}
+
+// Capture only bounded, fixture-owned data on a failed selection workflow.
+// A failed snapshot never replaces the original workflow error or makes it pass.
+export async function selectionFailureEvidence(page,id){
+  if(!['dropdown-selection','datepicker-selection'].includes(id))return undefined;
+  return page.evaluate(id=>{
+    const dropdown=id==='dropdown-selection';
+    const host=document.querySelector(dropdown?'eui-dropdown':'eui-datepicker');
+    const popup=document.querySelector(dropdown?'.eui-dropdown-suggestions':'.eui-datepicker-menu');
+    const form=document.querySelector('form'),reset=document.querySelector('#qa-reset'),rect=reset?.getBoundingClientRect();
+    const hit=rect&&document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
+    const log=window.qa;
+    return {formEntries:form?[...new FormData(form)]:[],editor:host?.querySelector('input')?.value??null,defaultSelection:host?.defaultSelection??null,
+      values:log?.values.slice(-12)??[],resetClicks:log?.resetClicks??0,resets:log?.resets.map(e=>({trusted:e.isTrusted,cancelled:e.defaultPrevented}))??[],
+      resetOwnsForm:!!reset&&reset.form===form,resetHit:hit?{tag:hit.localName,id:hit.id}:null,
+      popup:popup?{owned:!!host?.contains(popup),inert:popup.inert,display:getComputedStyle(popup).display,visibility:getComputedStyle(popup).visibility,pointerEvents:getComputedStyle(popup).pointerEvents,rects:popup.getClientRects().length}:null};
+  },id);
+}

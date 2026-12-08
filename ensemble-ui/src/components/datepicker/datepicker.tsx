@@ -116,6 +116,8 @@ export class EUIDatepicker {
     private datepickerClicked = false;
     private isOpen = false;
     @State() private popupExpanded = false;
+    // The retained menu is inert from its first render until positioning succeeds.
+    @State() private popupPositioned = false;
     private keyboardOpen = false;
     private returnTarget?: HTMLElement;
     private focusView = false;
@@ -170,6 +172,7 @@ export class EUIDatepicker {
 
         this.datepickerEl = popup;
         this.popupExpanded = true;
+        this.popupPositioned = false;
         const focused = popup.ownerDocument?.activeElement as HTMLElement | null;
         this.returnTarget = focused && this.hostEl.contains?.(focused) ? focused : trigger;
         this.popupParent = popup.parentNode;
@@ -195,6 +198,7 @@ export class EUIDatepicker {
         positionInputOverlay(this.positionScope, trigger, popup, () => {
             if (this.datepickerEl !== popup) return;
             popup.inert = false;
+            this.popupPositioned = true;
             if (transfer) this.focusPopupDate(popup);
         });
     }
@@ -213,6 +217,7 @@ export class EUIDatepicker {
         const restore = restoreFocus && !!active && !!popup?.contains(active);
         const target = this.returnTarget;
         this.popupExpanded = false;
+        this.popupPositioned = false;
         this.keyboardOpen = false;
         this.focusView = false;
         this.returnTarget = undefined;
@@ -509,7 +514,7 @@ export class EUIDatepicker {
                 data-eui-readonly={this.interactionReadonly ? "true" : undefined}
                 style={parseStyleString(this.styleValue)}
             >
-                <span class="date-context-menu eui-datepicker-menu" id={popupId} lang={this.hostEl.closest?.('[lang]')?.getAttribute('lang') ?? undefined} role="dialog" aria-label={name('Choose date', 'انتخاب تاریخ')}>{
+                <span class="date-context-menu eui-datepicker-menu" inert={!this.popupPositioned ? true : undefined} id={popupId} lang={this.hostEl.closest?.('[lang]')?.getAttribute('lang') ?? undefined} role="dialog" aria-label={name('Choose date', 'انتخاب تاریخ')}>{
                     (() => {
 
                         const year = this.currentYear ?? new Date(this.currentDate).getFullYear();

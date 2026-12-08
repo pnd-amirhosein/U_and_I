@@ -6,7 +6,7 @@ import {e2ePlan} from '../qa/e2e-plan.mjs';
 import {inspectE2eReport} from '../qa/e2e-report.mjs';
 import {inspectStage,reviewStages} from '../framework/review.mjs';
 import {sourceComponents} from '../metadata/audit.mjs';
-import {executeWorkflow} from '../qa/e2e-fixture.mjs';
+import {executeWorkflow,selectionFailureEvidence} from '../qa/e2e-fixture.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const version=JSON.parse(readFileSync(new URL('../../package.json',import.meta.url),'utf8')).version;
 const tags=sourceComponents(root).map(c=>c.tag).sort();
@@ -35,4 +35,23 @@ test('workflow implementation routes actual actions through browser automation A
   for(const api of ['page.click(','.keyboard.press(','.keyboard.type(','.mouse.move(','page.hover(','e.isTrusted'])assert.ok(src.includes(api),api);
   assert.doesNotMatch(src,/\.dispatchEvent\s*\(/); // setup and observations are not synthetic user events
   for(const s of e2ePlan)for(const name of s.checks)assert.ok(src.includes(`check('${name}'`),name);
+});
+
+test('selection failure diagnostics are limited to the two selection workflows and preserve actual browser evidence',async()=>{
+  let calls=0;
+  const page={evaluate:async(fn,id)=>{calls++;assert.equal(typeof fn,'function');return {id,resetClicks:0,resets:[],formEntries:[['choice','Beta']]};}};
+  assert.equal(await selectionFailureEvidence(page,'profile-form'),undefined);
+  assert.deepEqual(await selectionFailureEvidence(page,'dropdown-selection'),{id:'dropdown-selection',resetClicks:0,resets:[],formEntries:[['choice','Beta']]});
+  assert.equal(calls,1);
+  await assert.rejects(selectionFailureEvidence({evaluate:async()=>{throw Error('page closed');}},'datepicker-selection'),/page closed/);
+});
+
+test('selection reset checkpoints require native button activation, uncancelled reset and restored editor and form data',()=>{
+  const src=readFileSync(new URL('../qa/e2e-fixture.mjs',import.meta.url),'utf8');
+  for(const expression of ["await click('#qa-reset')","qa.resetClicks===1","qa.resets.length===1","qa.resets[0].isTrusted","!qa.resets[0].defaultPrevented"]){
+    assert.equal(src.split(expression).length-1,2,expression);
+  }
+  assert.ok(src.includes("document.querySelector('eui-dropdown input')?.value==='Alpha'"));
+  assert.ok(src.includes("document.querySelector('eui-datepicker input')?.value===new Date(2024,1,8).toDateString()"));
+  assert.doesNotMatch(src,/\.reset\(\)/); // no programmatic form reset fallback
 });

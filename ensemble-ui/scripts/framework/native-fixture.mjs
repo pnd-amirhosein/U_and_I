@@ -138,7 +138,7 @@ export async function runNativeContracts(mode, tags) {
         const assertClosed=label=>{
             const el=dateMenu();
             equal(!!el&&ui.contains(el),true,`${label}: restored popup`);
-            equal([getComputedStyle(el).display,getComputedStyle(el).visibility,getComputedStyle(el).pointerEvents,el.getClientRects().length],['none','hidden','none',0],label);
+            equal([el.inert,getComputedStyle(el).display,getComputedStyle(el).visibility,getComputedStyle(el).pointerEvents,el.getClientRects().length],[true,'none','hidden','none',0],label);
             const cell=el.querySelector('[tabindex="0"]');
             cell?.focus();
             equal(el.contains(document.activeElement),false,`${label}: cannot receive focus`);

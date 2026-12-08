@@ -6,6 +6,10 @@
 
 - Add eight browser-driven workflows in two independent registration modes, fresh page per workflow, trusted input counters, ordered checkpoints, explicit failure diagnostics and aggregate QA verification. Exercise native forms, controlled text, Dropdown, Chips, Datepicker, Calendar mapping and navigation, Tab/Paginator/Stepper and Side Nav hover. No runtime, CSS, dependency or API changes; actual browser execution remains required.
 
+### v0.0.101 E2E correction
+
+- Initialize Datepicker's retained popup as inert in JSX and keep it inert through positioning; restore declarative state on close. Native browser regression now also requires initial inertness. Isolate native reset action targets in Dropdown and Datepicker E2E fixtures, require actual trusted reset activation and restored editor/form values, and report bounded failure evidence. The Dropdown source reset contract passes a new uncontrolled-object regression; the original browser timeout cause remains unconfirmed pending local rerun. No API, token, dependency or export changes.
+
 ## 0.0.100
 
 ### EUI-11.02 · Compiled Stencil integration
