@@ -1,0 +1,2045 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.100",
+  "freshnessVerified": false,
+  "method": "Real compiled custom elements in separate fresh Chromium pages; two registration modes. Concrete rendered selectors, nativeAttrs replacement, property/method presence, slot placement, selected behavior and removal/fresh remount and detached popup cleanup. Not exhaustive event/property behavior or resource-leak proof.",
+  "browser": "Chrome/157.0.8103.79",
+  "tags": [
+    "eui-auto-complete",
+    "eui-badge",
+    "eui-breadcrumb",
+    "eui-button",
+    "eui-calendar",
+    "eui-calendar-header",
+    "eui-calendar-navigator",
+    "eui-card",
+    "eui-checkbox",
+    "eui-chips",
+    "eui-color-picker",
+    "eui-datepicker",
+    "eui-day-view",
+    "eui-decade-card",
+    "eui-dialogue",
+    "eui-dropdown",
+    "eui-empty-state",
+    "eui-feed",
+    "eui-icon",
+    "eui-input",
+    "eui-knob",
+    "eui-month-card",
+    "eui-month-view",
+    "eui-paginator",
+    "eui-progressbar",
+    "eui-radio",
+    "eui-radio-group",
+    "eui-side-nav",
+    "eui-slider",
+    "eui-snackbar",
+    "eui-stat",
+    "eui-stepper",
+    "eui-tab",
+    "eui-textarea",
+    "eui-toggle",
+    "eui-tree",
+    "eui-week-view",
+    "eui-year",
+    "eui-year-card"
+  ],
+  "results": [
+    {
+      "mode": "lazy",
+      "registered": 39,
+      "passed": false,
+      "rows": [
+        {
+          "tag": "eui-auto-complete",
+          "passed": true,
+          "properties": [
+            "defaultValue",
+            "disabled",
+            "displayField",
+            "fetchSuggestions",
+            "form",
+            "loading",
+            "name",
+            "nativeAttrs",
+            "placeholder",
+            "readonly",
+            "required",
+            "styleValue",
+            "value"
+          ],
+          "methods": [
+            "clearValue",
+            "close",
+            "open",
+            "setFocus"
+          ],
+          "slots": [],
+          "eventProbes": [
+            "valueChange"
+          ],
+          "methodProbes": [
+            "setFocus",
+            "open",
+            "close",
+            "clearValue"
+          ],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": true
+        },
+        {
+          "tag": "eui-badge",
+          "passed": true,
+          "properties": [
+            "color",
+            "nativeAttrs",
+            "styleValue",
+            "type"
+          ],
+          "methods": [],
+          "slots": [
+            ""
+          ],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-breadcrumb",
+          "passed": true,
+          "properties": [
+            "data",
+            "nativeAttrs",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-button",
+          "passed": true,
+          "properties": [
+            "disabled",
+            "loading",
+            "mode",
+            "nativeAttrs",
+            "size",
+            "styleValue",
+            "variant"
+          ],
+          "methods": [],
+          "slots": [
+            ""
+          ],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-calendar",
+          "passed": true,
+          "properties": [
+            "calendarEvents",
+            "calendarViewMode",
+            "holidayEventType",
+            "interactive",
+            "nativeAttrs",
+            "selectedDate",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-calendar-header",
+          "passed": true,
+          "properties": [
+            "calendarViewMode",
+            "interactive",
+            "nativeAttrs",
+            "selectedDate",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-calendar-navigator",
+          "passed": true,
+          "properties": [
+            "calendarViewMode",
+            "interactive",
+            "nativeAttrs",
+            "selectedDate",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [
+            "dateChange"
+          ],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-card",
+          "passed": true,
+          "properties": [
+            "img",
+            "mode",
+            "nativeAttrs",
+            "orientation",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [
+            ""
+          ],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-checkbox",
+          "passed": true,
+          "properties": [
+            "defaultValue",
+            "disabled",
+            "form",
+            "mode",
+            "name",
+            "nativeAttrs",
+            "readonly",
+            "required",
+            "size",
+            "states",
+            "styleValue",
+            "value",
+            "valueMode"
+          ],
+          "methods": [],
+          "slots": [
+            ""
+          ],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-chips",
+          "passed": true,
+          "properties": [
+            "data",
+            "defaultValue",
+            "disabled",
+            "displayField",
+            "form",
+            "loading",
+            "name",
+            "nativeAttrs",
+            "placeholder",
+            "readonly",
+            "required",
+            "styleValue",
+            "suggestions",
+            "value"
+          ],
+          "methods": [
+            "clearValue",
+            "close",
+            "open",
+            "setFocus"
+          ],
+          "slots": [],
+          "eventProbes": [
+            "valueChange"
+          ],
+          "methodProbes": [
+            "setFocus",
+            "open",
+            "close",
+            "clearValue"
+          ],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": true
+        },
+        {
+          "tag": "eui-color-picker",
+          "passed": true,
+          "properties": [
+            "defaultValue",
+            "disabled",
+            "form",
+            "mode",
+            "name",
+            "nativeAttrs",
+            "readonly",
+            "required",
+            "styleValue",
+            "value"
+          ],
+          "methods": [
+            "close",
+            "open"
+          ],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [
+            "open",
+            "close"
+          ],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": true
+        },
+        {
+          "tag": "eui-datepicker",
+          "passed": true,
+          "properties": [
+            "date",
+            "defaultSelection",
+            "defaultValue",
+            "disabled",
+            "displayField",
+            "form",
+            "loading",
+            "name",
+            "nativeAttrs",
+            "noClearButton",
+            "placeholder",
+            "readonly",
+            "required",
+            "styleValue",
+            "suggestions",
+            "value"
+          ],
+          "methods": [
+            "clearValue",
+            "close",
+            "open",
+            "setFocus"
+          ],
+          "slots": [],
+          "eventProbes": [
+            "valueChange"
+          ],
+          "methodProbes": [
+            "setFocus",
+            "open",
+            "close",
+            "clearValue"
+          ],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": true
+        },
+        {
+          "tag": "eui-day-view",
+          "passed": true,
+          "properties": [
+            "calendarEvents",
+            "day",
+            "holidayEventType",
+            "interactive",
+            "month",
+            "nativeAttrs",
+            "selectedDate",
+            "styleValue",
+            "week",
+            "year"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-decade-card",
+          "passed": true,
+          "properties": [
+            "holidayEventType",
+            "interactive",
+            "nativeAttrs",
+            "selectedDate",
+            "showHeader",
+            "startingYear",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-dialogue",
+          "passed": true,
+          "properties": [
+            "headerMessage",
+            "nativeAttrs",
+            "styleValue",
+            "variant"
+          ],
+          "methods": [],
+          "slots": [
+            "body",
+            "footer"
+          ],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-dropdown",
+          "passed": true,
+          "properties": [
+            "compact",
+            "data",
+            "defaultSelection",
+            "defaultValue",
+            "disabled",
+            "displayField",
+            "form",
+            "loading",
+            "name",
+            "nativeAttrs",
+            "noClearButton",
+            "placeholder",
+            "readonly",
+            "required",
+            "styleValue",
+            "suggestions",
+            "value"
+          ],
+          "methods": [
+            "clearValue",
+            "close",
+            "open",
+            "setFocus"
+          ],
+          "slots": [],
+          "eventProbes": [
+            "valueChange"
+          ],
+          "methodProbes": [
+            "setFocus",
+            "open",
+            "close",
+            "clearValue"
+          ],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": true
+        },
+        {
+          "tag": "eui-empty-state",
+          "passed": true,
+          "properties": [
+            "icon",
+            "nativeAttrs",
+            "primaryAction",
+            "secondaryAction",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [
+            ""
+          ],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-feed",
+          "passed": true,
+          "properties": [
+            "data",
+            "mode",
+            "nativeAttrs",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-icon",
+          "passed": true,
+          "properties": [
+            "name",
+            "nativeAttrs",
+            "styleValue",
+            "type"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-input",
+          "passed": true,
+          "properties": [
+            "alert",
+            "compact",
+            "defaultValue",
+            "disabled",
+            "errorMessage",
+            "invalid",
+            "loading",
+            "max",
+            "min",
+            "mode",
+            "nativeAttrs",
+            "noClearButton",
+            "placeholder",
+            "readonly",
+            "showClear",
+            "step",
+            "styleValue",
+            "type",
+            "validation",
+            "validationDisplay",
+            "value",
+            "valueMode"
+          ],
+          "methods": [
+            "clearValue",
+            "setFocus",
+            "validate"
+          ],
+          "slots": [
+            "icon-end"
+          ],
+          "eventProbes": [],
+          "methodProbes": [
+            "validate",
+            "setFocus",
+            "clearValue"
+          ],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-knob",
+          "passed": true,
+          "properties": [
+            "isPercent",
+            "max",
+            "min",
+            "nativeAttrs",
+            "styleValue",
+            "value"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-month-card",
+          "passed": true,
+          "properties": [
+            "holidayEventType",
+            "interactive",
+            "month",
+            "nativeAttrs",
+            "selectedDate",
+            "selectionControlled",
+            "showHeader",
+            "styleValue",
+            "year"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [
+            "dayClick"
+          ],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-month-view",
+          "passed": true,
+          "properties": [
+            "calendarEvents",
+            "holidayEventType",
+            "interactive",
+            "month",
+            "nativeAttrs",
+            "selectedDate",
+            "styleValue",
+            "year"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-paginator",
+          "passed": true,
+          "properties": [
+            "defaultCurrentPage",
+            "defaultValue",
+            "disabled",
+            "nativeAttrs",
+            "readonly",
+            "styleValue",
+            "totalPages",
+            "value",
+            "valueMode"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-progressbar",
+          "passed": true,
+          "properties": [
+            "nativeAttrs",
+            "size",
+            "styleValue",
+            "value"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-radio",
+          "passed": true,
+          "properties": [
+            "checked",
+            "disabled",
+            "nativeAttrs",
+            "readonly",
+            "styleValue",
+            "value"
+          ],
+          "methods": [],
+          "slots": [
+            ""
+          ],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-radio-group",
+          "passed": true,
+          "properties": [
+            "alignment",
+            "defaultValue",
+            "disabled",
+            "form",
+            "name",
+            "nativeAttrs",
+            "orientation",
+            "readonly",
+            "required",
+            "selected",
+            "stacked",
+            "styleValue",
+            "value",
+            "valueMode"
+          ],
+          "methods": [],
+          "slots": [
+            ""
+          ],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-side-nav",
+          "passed": false,
+          "properties": [
+            "direction",
+            "mode",
+            "nativeAttrs",
+            "size",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [
+            "bottom",
+            "middle",
+            "top"
+          ],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": false,
+          "removed": false,
+          "remounted": false,
+          "popupCleanup": null,
+          "error": "Timed out after 10000ms: eui-side-nav nativeAttrs replacement",
+          "stage": "eui-side-nav: rendered property update"
+        },
+        {
+          "tag": "eui-slider",
+          "passed": true,
+          "properties": [
+            "defaultValue",
+            "disabled",
+            "form",
+            "name",
+            "nativeAttrs",
+            "readonly",
+            "required",
+            "size",
+            "styleValue",
+            "value",
+            "valueMode"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-snackbar",
+          "passed": true,
+          "properties": [
+            "awakeTime",
+            "dismiss",
+            "header",
+            "icon",
+            "message",
+            "nativeAttrs",
+            "open",
+            "styleValue",
+            "variant"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-stat",
+          "passed": true,
+          "properties": [
+            "data",
+            "nativeAttrs",
+            "orientation",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-stepper",
+          "passed": true,
+          "properties": [
+            "currentStep",
+            "defaultValue",
+            "disabled",
+            "nativeAttrs",
+            "orientation",
+            "readonly",
+            "steps",
+            "styleValue",
+            "value",
+            "valueMode"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-tab",
+          "passed": true,
+          "properties": [
+            "collapse",
+            "data",
+            "defaultValue",
+            "disabled",
+            "nativeAttrs",
+            "readonly",
+            "selectedTab",
+            "styleValue",
+            "value",
+            "valueMode"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-textarea",
+          "passed": true,
+          "properties": [
+            "alert",
+            "defaultValue",
+            "disabled",
+            "errorMessage",
+            "invalid",
+            "loading",
+            "max",
+            "min",
+            "mode",
+            "nativeAttrs",
+            "noClearButton",
+            "placeholder",
+            "readonly",
+            "showClear",
+            "step",
+            "styleValue",
+            "type",
+            "validation",
+            "validationDisplay",
+            "value",
+            "valueMode"
+          ],
+          "methods": [
+            "clearValue",
+            "setFocus",
+            "validate"
+          ],
+          "slots": [
+            "icon-end"
+          ],
+          "eventProbes": [],
+          "methodProbes": [
+            "validate",
+            "setFocus",
+            "clearValue"
+          ],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-toggle",
+          "passed": true,
+          "properties": [
+            "data",
+            "defaultValue",
+            "disabled",
+            "form",
+            "name",
+            "nativeAttrs",
+            "readonly",
+            "required",
+            "styleValue",
+            "value",
+            "valueMode"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-tree",
+          "passed": true,
+          "properties": [
+            "collapse",
+            "data",
+            "nativeAttrs",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-week-view",
+          "passed": true,
+          "properties": [
+            "calendarEvents",
+            "holidayEventType",
+            "interactive",
+            "month",
+            "nativeAttrs",
+            "selectedDate",
+            "styleValue",
+            "week",
+            "year"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-year",
+          "passed": true,
+          "properties": [
+            "holidayEventType",
+            "interactive",
+            "nativeAttrs",
+            "styleValue",
+            "year"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-year-card",
+          "passed": true,
+          "properties": [
+            "holidayEventType",
+            "interactive",
+            "nativeAttrs",
+            "selectedDate",
+            "showHeader",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [
+            "monthClick"
+          ],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        }
+      ],
+      "stage": "component matrix",
+      "error": "eui-side-nav: Timed out after 10000ms: eui-side-nav nativeAttrs replacement",
+      "browserErrors": [
+        "TypeError: Failed to set an indexed property [0] on 'CSSStyleDeclaration': Indexed property setter is not supported. [node HostElement]"
+      ]
+    },
+    {
+      "mode": "individual",
+      "registered": 39,
+      "passed": false,
+      "rows": [
+        {
+          "tag": "eui-auto-complete",
+          "passed": true,
+          "properties": [
+            "defaultValue",
+            "disabled",
+            "displayField",
+            "fetchSuggestions",
+            "form",
+            "loading",
+            "name",
+            "nativeAttrs",
+            "placeholder",
+            "readonly",
+            "required",
+            "styleValue",
+            "value"
+          ],
+          "methods": [
+            "clearValue",
+            "close",
+            "open",
+            "setFocus"
+          ],
+          "slots": [],
+          "eventProbes": [
+            "valueChange"
+          ],
+          "methodProbes": [
+            "setFocus",
+            "open",
+            "close",
+            "clearValue"
+          ],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": true
+        },
+        {
+          "tag": "eui-badge",
+          "passed": true,
+          "properties": [
+            "color",
+            "nativeAttrs",
+            "styleValue",
+            "type"
+          ],
+          "methods": [],
+          "slots": [
+            ""
+          ],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-breadcrumb",
+          "passed": true,
+          "properties": [
+            "data",
+            "nativeAttrs",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-button",
+          "passed": true,
+          "properties": [
+            "disabled",
+            "loading",
+            "mode",
+            "nativeAttrs",
+            "size",
+            "styleValue",
+            "variant"
+          ],
+          "methods": [],
+          "slots": [
+            ""
+          ],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-calendar",
+          "passed": true,
+          "properties": [
+            "calendarEvents",
+            "calendarViewMode",
+            "holidayEventType",
+            "interactive",
+            "nativeAttrs",
+            "selectedDate",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-calendar-header",
+          "passed": true,
+          "properties": [
+            "calendarViewMode",
+            "interactive",
+            "nativeAttrs",
+            "selectedDate",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-calendar-navigator",
+          "passed": true,
+          "properties": [
+            "calendarViewMode",
+            "interactive",
+            "nativeAttrs",
+            "selectedDate",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [
+            "dateChange"
+          ],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-card",
+          "passed": true,
+          "properties": [
+            "img",
+            "mode",
+            "nativeAttrs",
+            "orientation",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [
+            ""
+          ],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-checkbox",
+          "passed": true,
+          "properties": [
+            "defaultValue",
+            "disabled",
+            "form",
+            "mode",
+            "name",
+            "nativeAttrs",
+            "readonly",
+            "required",
+            "size",
+            "states",
+            "styleValue",
+            "value",
+            "valueMode"
+          ],
+          "methods": [],
+          "slots": [
+            ""
+          ],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-chips",
+          "passed": true,
+          "properties": [
+            "data",
+            "defaultValue",
+            "disabled",
+            "displayField",
+            "form",
+            "loading",
+            "name",
+            "nativeAttrs",
+            "placeholder",
+            "readonly",
+            "required",
+            "styleValue",
+            "suggestions",
+            "value"
+          ],
+          "methods": [
+            "clearValue",
+            "close",
+            "open",
+            "setFocus"
+          ],
+          "slots": [],
+          "eventProbes": [
+            "valueChange"
+          ],
+          "methodProbes": [
+            "setFocus",
+            "open",
+            "close",
+            "clearValue"
+          ],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": true
+        },
+        {
+          "tag": "eui-color-picker",
+          "passed": true,
+          "properties": [
+            "defaultValue",
+            "disabled",
+            "form",
+            "mode",
+            "name",
+            "nativeAttrs",
+            "readonly",
+            "required",
+            "styleValue",
+            "value"
+          ],
+          "methods": [
+            "close",
+            "open"
+          ],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [
+            "open",
+            "close"
+          ],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": true
+        },
+        {
+          "tag": "eui-datepicker",
+          "passed": true,
+          "properties": [
+            "date",
+            "defaultSelection",
+            "defaultValue",
+            "disabled",
+            "displayField",
+            "form",
+            "loading",
+            "name",
+            "nativeAttrs",
+            "noClearButton",
+            "placeholder",
+            "readonly",
+            "required",
+            "styleValue",
+            "suggestions",
+            "value"
+          ],
+          "methods": [
+            "clearValue",
+            "close",
+            "open",
+            "setFocus"
+          ],
+          "slots": [],
+          "eventProbes": [
+            "valueChange"
+          ],
+          "methodProbes": [
+            "setFocus",
+            "open",
+            "close",
+            "clearValue"
+          ],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": true
+        },
+        {
+          "tag": "eui-day-view",
+          "passed": true,
+          "properties": [
+            "calendarEvents",
+            "day",
+            "holidayEventType",
+            "interactive",
+            "month",
+            "nativeAttrs",
+            "selectedDate",
+            "styleValue",
+            "week",
+            "year"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-decade-card",
+          "passed": true,
+          "properties": [
+            "holidayEventType",
+            "interactive",
+            "nativeAttrs",
+            "selectedDate",
+            "showHeader",
+            "startingYear",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-dialogue",
+          "passed": true,
+          "properties": [
+            "headerMessage",
+            "nativeAttrs",
+            "styleValue",
+            "variant"
+          ],
+          "methods": [],
+          "slots": [
+            "body",
+            "footer"
+          ],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-dropdown",
+          "passed": true,
+          "properties": [
+            "compact",
+            "data",
+            "defaultSelection",
+            "defaultValue",
+            "disabled",
+            "displayField",
+            "form",
+            "loading",
+            "name",
+            "nativeAttrs",
+            "noClearButton",
+            "placeholder",
+            "readonly",
+            "required",
+            "styleValue",
+            "suggestions",
+            "value"
+          ],
+          "methods": [
+            "clearValue",
+            "close",
+            "open",
+            "setFocus"
+          ],
+          "slots": [],
+          "eventProbes": [
+            "valueChange"
+          ],
+          "methodProbes": [
+            "setFocus",
+            "open",
+            "close",
+            "clearValue"
+          ],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": true
+        },
+        {
+          "tag": "eui-empty-state",
+          "passed": true,
+          "properties": [
+            "icon",
+            "nativeAttrs",
+            "primaryAction",
+            "secondaryAction",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [
+            ""
+          ],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-feed",
+          "passed": true,
+          "properties": [
+            "data",
+            "mode",
+            "nativeAttrs",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-icon",
+          "passed": true,
+          "properties": [
+            "name",
+            "nativeAttrs",
+            "styleValue",
+            "type"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-input",
+          "passed": true,
+          "properties": [
+            "alert",
+            "compact",
+            "defaultValue",
+            "disabled",
+            "errorMessage",
+            "invalid",
+            "loading",
+            "max",
+            "min",
+            "mode",
+            "nativeAttrs",
+            "noClearButton",
+            "placeholder",
+            "readonly",
+            "showClear",
+            "step",
+            "styleValue",
+            "type",
+            "validation",
+            "validationDisplay",
+            "value",
+            "valueMode"
+          ],
+          "methods": [
+            "clearValue",
+            "setFocus",
+            "validate"
+          ],
+          "slots": [
+            "icon-end"
+          ],
+          "eventProbes": [],
+          "methodProbes": [
+            "validate",
+            "setFocus",
+            "clearValue"
+          ],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-knob",
+          "passed": true,
+          "properties": [
+            "isPercent",
+            "max",
+            "min",
+            "nativeAttrs",
+            "styleValue",
+            "value"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-month-card",
+          "passed": true,
+          "properties": [
+            "holidayEventType",
+            "interactive",
+            "month",
+            "nativeAttrs",
+            "selectedDate",
+            "selectionControlled",
+            "showHeader",
+            "styleValue",
+            "year"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [
+            "dayClick"
+          ],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-month-view",
+          "passed": true,
+          "properties": [
+            "calendarEvents",
+            "holidayEventType",
+            "interactive",
+            "month",
+            "nativeAttrs",
+            "selectedDate",
+            "styleValue",
+            "year"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-paginator",
+          "passed": true,
+          "properties": [
+            "defaultCurrentPage",
+            "defaultValue",
+            "disabled",
+            "nativeAttrs",
+            "readonly",
+            "styleValue",
+            "totalPages",
+            "value",
+            "valueMode"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-progressbar",
+          "passed": true,
+          "properties": [
+            "nativeAttrs",
+            "size",
+            "styleValue",
+            "value"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-radio",
+          "passed": true,
+          "properties": [
+            "checked",
+            "disabled",
+            "nativeAttrs",
+            "readonly",
+            "styleValue",
+            "value"
+          ],
+          "methods": [],
+          "slots": [
+            ""
+          ],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-radio-group",
+          "passed": true,
+          "properties": [
+            "alignment",
+            "defaultValue",
+            "disabled",
+            "form",
+            "name",
+            "nativeAttrs",
+            "orientation",
+            "readonly",
+            "required",
+            "selected",
+            "stacked",
+            "styleValue",
+            "value",
+            "valueMode"
+          ],
+          "methods": [],
+          "slots": [
+            ""
+          ],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-side-nav",
+          "passed": false,
+          "properties": [
+            "direction",
+            "mode",
+            "nativeAttrs",
+            "size",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [
+            "bottom",
+            "middle",
+            "top"
+          ],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": false,
+          "removed": false,
+          "remounted": false,
+          "popupCleanup": null,
+          "error": "Timed out after 10000ms: eui-side-nav nativeAttrs replacement",
+          "stage": "eui-side-nav: rendered property update"
+        },
+        {
+          "tag": "eui-slider",
+          "passed": true,
+          "properties": [
+            "defaultValue",
+            "disabled",
+            "form",
+            "name",
+            "nativeAttrs",
+            "readonly",
+            "required",
+            "size",
+            "styleValue",
+            "value",
+            "valueMode"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-snackbar",
+          "passed": true,
+          "properties": [
+            "awakeTime",
+            "dismiss",
+            "header",
+            "icon",
+            "message",
+            "nativeAttrs",
+            "open",
+            "styleValue",
+            "variant"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-stat",
+          "passed": true,
+          "properties": [
+            "data",
+            "nativeAttrs",
+            "orientation",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-stepper",
+          "passed": true,
+          "properties": [
+            "currentStep",
+            "defaultValue",
+            "disabled",
+            "nativeAttrs",
+            "orientation",
+            "readonly",
+            "steps",
+            "styleValue",
+            "value",
+            "valueMode"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-tab",
+          "passed": true,
+          "properties": [
+            "collapse",
+            "data",
+            "defaultValue",
+            "disabled",
+            "nativeAttrs",
+            "readonly",
+            "selectedTab",
+            "styleValue",
+            "value",
+            "valueMode"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-textarea",
+          "passed": true,
+          "properties": [
+            "alert",
+            "defaultValue",
+            "disabled",
+            "errorMessage",
+            "invalid",
+            "loading",
+            "max",
+            "min",
+            "mode",
+            "nativeAttrs",
+            "noClearButton",
+            "placeholder",
+            "readonly",
+            "showClear",
+            "step",
+            "styleValue",
+            "type",
+            "validation",
+            "validationDisplay",
+            "value",
+            "valueMode"
+          ],
+          "methods": [
+            "clearValue",
+            "setFocus",
+            "validate"
+          ],
+          "slots": [
+            "icon-end"
+          ],
+          "eventProbes": [],
+          "methodProbes": [
+            "validate",
+            "setFocus",
+            "clearValue"
+          ],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-toggle",
+          "passed": true,
+          "properties": [
+            "data",
+            "defaultValue",
+            "disabled",
+            "form",
+            "name",
+            "nativeAttrs",
+            "readonly",
+            "required",
+            "styleValue",
+            "value",
+            "valueMode"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-tree",
+          "passed": true,
+          "properties": [
+            "collapse",
+            "data",
+            "nativeAttrs",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-week-view",
+          "passed": true,
+          "properties": [
+            "calendarEvents",
+            "holidayEventType",
+            "interactive",
+            "month",
+            "nativeAttrs",
+            "selectedDate",
+            "styleValue",
+            "week",
+            "year"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-year",
+          "passed": true,
+          "properties": [
+            "holidayEventType",
+            "interactive",
+            "nativeAttrs",
+            "styleValue",
+            "year"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        },
+        {
+          "tag": "eui-year-card",
+          "passed": true,
+          "properties": [
+            "holidayEventType",
+            "interactive",
+            "nativeAttrs",
+            "selectedDate",
+            "showHeader",
+            "styleValue"
+          ],
+          "methods": [],
+          "slots": [],
+          "eventProbes": [
+            "monthClick"
+          ],
+          "methodProbes": [],
+          "propertyUpdate": true,
+          "removed": true,
+          "remounted": true,
+          "popupCleanup": null
+        }
+      ],
+      "stage": "component matrix",
+      "error": "eui-side-nav: Timed out after 10000ms: eui-side-nav nativeAttrs replacement",
+      "browserErrors": [
+        "TypeError: Failed to set an indexed property [0] on 'CSSStyleDeclaration': Indexed property setter is not supported. [node e.styleValue]"
+      ]
+    }
+  ],
+  "passed": false
+}

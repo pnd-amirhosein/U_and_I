@@ -1,0 +1,861 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.99",
+  "node": "v22.23.2",
+  "freshnessVerified": false,
+  "passed": false,
+  "method": "Strict Node regression execution; fixture trace records mocked instance creation, not assertions or compiled behavior. Optional V8 coverage is limited to loaded tooling modules, not whole-library coverage.",
+  "suites": [
+    {
+      "name": "tooling",
+      "passed": false,
+      "errors": [
+        "Runner exit 1; signal none",
+        "Missing or unsuccessful overall summary",
+        "Strict QA requires zero failed, cancelled, skipped or todo tests",
+        "Unsuccessful or empty test file"
+      ],
+      "counts": {
+        "tests": 218,
+        "failed": 2,
+        "passed": 216,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 218,
+        "suites": 0
+      },
+      "files": [
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/angular-dev-package.test.mjs",
+          "counts": {
+            "tests": 15,
+            "failed": 0,
+            "passed": 15,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 15,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 2191.9666
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/angular-wrapper-contracts.test.mjs",
+          "counts": {
+            "tests": 6,
+            "failed": 0,
+            "passed": 6,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 149.4601
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/cleanup.test.mjs",
+          "counts": {
+            "tests": 1,
+            "failed": 0,
+            "passed": 1,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 703.7555
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/documentation-reference.test.mjs",
+          "counts": {
+            "tests": 12,
+            "failed": 0,
+            "passed": 12,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 12,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 2820.9257
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/font-delivery.test.mjs",
+          "counts": {
+            "tests": 5,
+            "failed": 0,
+            "passed": 5,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 5,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 700.5629
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/framework-audit.test.mjs",
+          "counts": {
+            "tests": 7,
+            "failed": 0,
+            "passed": 7,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 39.6144
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/framework-examples.test.mjs",
+          "counts": {
+            "tests": 8,
+            "failed": 0,
+            "passed": 8,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 8,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 2823.4308
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/framework-review.test.mjs",
+          "counts": {
+            "tests": 12,
+            "failed": 0,
+            "passed": 12,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 12,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 37.3476
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/icon-loading.test.mjs",
+          "counts": {
+            "tests": 9,
+            "failed": 0,
+            "passed": 9,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 9,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 706.3498
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/installation-reference.test.mjs",
+          "counts": {
+            "tests": 10,
+            "failed": 0,
+            "passed": 10,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 10,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 3668.355
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/member-documentation.test.mjs",
+          "counts": {
+            "tests": 7,
+            "failed": 0,
+            "passed": 7,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 1114.1129
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/metadata-audit.test.mjs",
+          "counts": {
+            "tests": 10,
+            "failed": 0,
+            "passed": 10,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 10,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 1966.1013
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/metadata-discovery.test.mjs",
+          "counts": {
+            "tests": 9,
+            "failed": 0,
+            "passed": 9,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 9,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 9877.8504
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/native-integration.test.mjs",
+          "counts": {
+            "tests": 5,
+            "failed": 0,
+            "passed": 5,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 5,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 11.0994
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/package-exports.test.mjs",
+          "counts": {
+            "tests": 8,
+            "failed": 0,
+            "passed": 8,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 8,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 322.7791
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/package-layout.test.mjs",
+          "counts": {
+            "tests": 9,
+            "failed": 0,
+            "passed": 9,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 9,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 657.3628
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/performance-audit.test.mjs",
+          "counts": {
+            "tests": 6,
+            "failed": 0,
+            "passed": 6,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 38.1929
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/performance-budgets.test.mjs",
+          "counts": {
+            "tests": 9,
+            "failed": 0,
+            "passed": 9,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 9,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 27.2373
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/playground.test.mjs",
+          "counts": {
+            "tests": 12,
+            "failed": 1,
+            "passed": 11,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 12,
+            "suites": 0
+          },
+          "success": false,
+          "durationMs": 4160.8555
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/property-documentation.test.mjs",
+          "counts": {
+            "tests": 7,
+            "failed": 0,
+            "passed": 7,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 818.6409
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/qa-infrastructure.test.mjs",
+          "counts": {
+            "tests": 10,
+            "failed": 0,
+            "passed": 10,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 10,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 1476.6289
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/react-forms.test.mjs",
+          "counts": {
+            "tests": 10,
+            "failed": 0,
+            "passed": 10,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 10,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 17.0906
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/slot-documentation.test.mjs",
+          "counts": {
+            "tests": 7,
+            "failed": 0,
+            "passed": 7,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 1432.8234
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/ssr-contracts.test.mjs",
+          "counts": {
+            "tests": 10,
+            "failed": 0,
+            "passed": 10,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 10,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 1377.4001
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/token-style-reference.test.mjs",
+          "counts": {
+            "tests": 7,
+            "failed": 1,
+            "passed": 6,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "success": false,
+          "durationMs": 325.3284
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/vue-forms.test.mjs",
+          "counts": {
+            "tests": 7,
+            "failed": 0,
+            "passed": 7,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 250.2014
+        }
+      ],
+      "failures": [
+        {
+          "type": "test:fail",
+          "file": "scripts/tests/playground.test.mjs",
+          "name": "server serves only local allowlisted browser assets, no private project files",
+          "skip": false,
+          "todo": false,
+          "error": "Error [ERR_TEST_FAILURE]: Metadata token/style parity failed: {\"total\":264,\"layers\":{\"primitive\":94,\"semantic\":52,\"component\":117,\"external\":1},\"documented\":264,\"usages\":1080,\"components\":39,\"usedCatalogTokens\":244,\"unregistered\":[{\"tag\":\"eui-icon\",\"name\":\"--icon-color\",\"kind\":\"external\",\"allOccurrencesHaveFallback\":true},{\"tag\":\"eui-side-nav\",\"name\":\"--snv-available-width\",\"kind\":\"local\",\"allOccurrencesHaveFallback\":false},{\"tag\":\"eui-side-nav\",\"name\":\"--snv-expanded-width\",\"kind\":\"local\",\"allOccurrencesHaveFallback\":false},{\"tag\":\"eui-side-nav\",\"name\":\"--snv-panel-edges\",\"kind\":\"local\",\"allOccurrencesHaveFallback\":false},{\"tag\":\"eui-side-nav\",\"name\":\"--snv-rail-width\",\"kind\":\"local\",\"allOccurrencesHaveFallback\":false}],\"missing\":[],\"extra\":[],\"differences\":[],\"componentDifferences\":[\"eui-chips\"],\"passed\":false}"
+        },
+        {
+          "type": "test:fail",
+          "file": "scripts/tests/token-style-reference.test.mjs",
+          "name": "published style inventory retains all 39 components and classifies existing Side Nav measurements",
+          "skip": false,
+          "todo": false,
+          "error": "Error [ERR_TEST_FAILURE]: Expected values to be strictly equal:\n\nfalse !== true\n"
+        }
+      ],
+      "coverage": {
+        "files": [
+          {
+            "path": "scripts/_shared/angular-dev-package.mjs",
+            "totalLineCount": 185,
+            "totalBranchCount": 81,
+            "totalFunctionCount": 10,
+            "coveredLineCount": 170,
+            "coveredBranchCount": 64,
+            "coveredFunctionCount": 10
+          },
+          {
+            "path": "scripts/_shared/api-contracts.mjs",
+            "totalLineCount": 126,
+            "totalBranchCount": 40,
+            "totalFunctionCount": 14,
+            "coveredLineCount": 73,
+            "coveredBranchCount": 32,
+            "coveredFunctionCount": 11
+          },
+          {
+            "path": "scripts/_shared/font-delivery.mjs",
+            "totalLineCount": 43,
+            "totalBranchCount": 19,
+            "totalFunctionCount": 6,
+            "coveredLineCount": 42,
+            "coveredBranchCount": 18,
+            "coveredFunctionCount": 6
+          },
+          {
+            "path": "scripts/_shared/framework-audit.mjs",
+            "totalLineCount": 180,
+            "totalBranchCount": 109,
+            "totalFunctionCount": 38,
+            "coveredLineCount": 136,
+            "coveredBranchCount": 80,
+            "coveredFunctionCount": 33
+          },
+          {
+            "path": "scripts/_shared/framework-outputs.mjs",
+            "totalLineCount": 44,
+            "totalBranchCount": 22,
+            "totalFunctionCount": 3,
+            "coveredLineCount": 42,
+            "coveredBranchCount": 21,
+            "coveredFunctionCount": 3
+          },
+          {
+            "path": "scripts/_shared/package-exports.mjs",
+            "totalLineCount": 75,
+            "totalBranchCount": 35,
+            "totalFunctionCount": 8,
+            "coveredLineCount": 67,
+            "coveredBranchCount": 29,
+            "coveredFunctionCount": 7
+          },
+          {
+            "path": "scripts/_shared/package-layout.mjs",
+            "totalLineCount": 180,
+            "totalBranchCount": 117,
+            "totalFunctionCount": 26,
+            "coveredLineCount": 180,
+            "coveredBranchCount": 112,
+            "coveredFunctionCount": 25
+          },
+          {
+            "path": "scripts/_shared/ssr-process.mjs",
+            "totalLineCount": 20,
+            "totalBranchCount": 19,
+            "totalFunctionCount": 3,
+            "coveredLineCount": 20,
+            "coveredBranchCount": 17,
+            "coveredFunctionCount": 3
+          },
+          {
+            "path": "scripts/audit-tokens.mjs",
+            "totalLineCount": 191,
+            "totalBranchCount": 47,
+            "totalFunctionCount": 20,
+            "coveredLineCount": 119,
+            "coveredBranchCount": 41,
+            "coveredFunctionCount": 17
+          },
+          {
+            "path": "scripts/framework/native-fixture.mjs",
+            "totalLineCount": 138,
+            "totalBranchCount": 28,
+            "totalFunctionCount": 13,
+            "coveredLineCount": 33,
+            "coveredBranchCount": 28,
+            "coveredFunctionCount": 5
+          },
+          {
+            "path": "scripts/framework/review.mjs",
+            "totalLineCount": 131,
+            "totalBranchCount": 79,
+            "totalFunctionCount": 19,
+            "coveredLineCount": 130,
+            "coveredBranchCount": 74,
+            "coveredFunctionCount": 19
+          },
+          {
+            "path": "scripts/framework/ssr-contracts.mjs",
+            "totalLineCount": 119,
+            "totalBranchCount": 34,
+            "totalFunctionCount": 12,
+            "coveredLineCount": 74,
+            "coveredBranchCount": 28,
+            "coveredFunctionCount": 6
+          },
+          {
+            "path": "scripts/framework/upgrade-fixture.mjs",
+            "totalLineCount": 77,
+            "totalBranchCount": 1,
+            "totalFunctionCount": 4,
+            "coveredLineCount": 13,
+            "coveredBranchCount": 1,
+            "coveredFunctionCount": 0
+          },
+          {
+            "path": "scripts/metadata/audit.mjs",
+            "totalLineCount": 209,
+            "totalBranchCount": 183,
+            "totalFunctionCount": 72,
+            "coveredLineCount": 209,
+            "coveredBranchCount": 172,
+            "coveredFunctionCount": 71
+          },
+          {
+            "path": "scripts/metadata/catalog.mjs",
+            "totalLineCount": 42,
+            "totalBranchCount": 50,
+            "totalFunctionCount": 13,
+            "coveredLineCount": 42,
+            "coveredBranchCount": 48,
+            "coveredFunctionCount": 13
+          },
+          {
+            "path": "scripts/metadata/documentation-reference.mjs",
+            "totalLineCount": 39,
+            "totalBranchCount": 34,
+            "totalFunctionCount": 17,
+            "coveredLineCount": 39,
+            "coveredBranchCount": 29,
+            "coveredFunctionCount": 17
+          },
+          {
+            "path": "scripts/metadata/example-reference.mjs",
+            "totalLineCount": 94,
+            "totalBranchCount": 121,
+            "totalFunctionCount": 29,
+            "coveredLineCount": 94,
+            "coveredBranchCount": 104,
+            "coveredFunctionCount": 29
+          },
+          {
+            "path": "scripts/metadata/example-renderer.mjs",
+            "totalLineCount": 71,
+            "totalBranchCount": 134,
+            "totalFunctionCount": 27,
+            "coveredLineCount": 71,
+            "coveredBranchCount": 131,
+            "coveredFunctionCount": 27
+          },
+          {
+            "path": "scripts/metadata/installation-reference.mjs",
+            "totalLineCount": 75,
+            "totalBranchCount": 58,
+            "totalFunctionCount": 19,
+            "coveredLineCount": 75,
+            "coveredBranchCount": 50,
+            "coveredFunctionCount": 19
+          },
+          {
+            "path": "scripts/metadata/member-docs.mjs",
+            "totalLineCount": 68,
+            "totalBranchCount": 57,
+            "totalFunctionCount": 9,
+            "coveredLineCount": 68,
+            "coveredBranchCount": 49,
+            "coveredFunctionCount": 8
+          },
+          {
+            "path": "scripts/metadata/property-docs.mjs",
+            "totalLineCount": 43,
+            "totalBranchCount": 44,
+            "totalFunctionCount": 9,
+            "coveredLineCount": 43,
+            "coveredBranchCount": 44,
+            "coveredFunctionCount": 9
+          },
+          {
+            "path": "scripts/metadata/slot-docs.mjs",
+            "totalLineCount": 52,
+            "totalBranchCount": 48,
+            "totalFunctionCount": 6,
+            "coveredLineCount": 52,
+            "coveredBranchCount": 46,
+            "coveredFunctionCount": 6
+          },
+          {
+            "path": "scripts/metadata/token-reference.mjs",
+            "totalLineCount": 150,
+            "totalBranchCount": 109,
+            "totalFunctionCount": 31,
+            "coveredLineCount": 149,
+            "coveredBranchCount": 99,
+            "coveredFunctionCount": 31
+          },
+          {
+            "path": "scripts/metadata/type-reference.mjs",
+            "totalLineCount": 118,
+            "totalBranchCount": 122,
+            "totalFunctionCount": 18,
+            "coveredLineCount": 113,
+            "coveredBranchCount": 100,
+            "coveredFunctionCount": 17
+          },
+          {
+            "path": "scripts/metadata/verify.mjs",
+            "totalLineCount": 50,
+            "totalBranchCount": 47,
+            "totalFunctionCount": 5,
+            "coveredLineCount": 50,
+            "coveredBranchCount": 29,
+            "coveredFunctionCount": 5
+          },
+          {
+            "path": "scripts/performance/browser-fixture.mjs",
+            "totalLineCount": 63,
+            "totalBranchCount": 2,
+            "totalFunctionCount": 6,
+            "coveredLineCount": 6,
+            "coveredBranchCount": 2,
+            "coveredFunctionCount": 1
+          },
+          {
+            "path": "scripts/performance/check-budgets.mjs",
+            "totalLineCount": 65,
+            "totalBranchCount": 60,
+            "totalFunctionCount": 14,
+            "coveredLineCount": 65,
+            "coveredBranchCount": 59,
+            "coveredFunctionCount": 14
+          },
+          {
+            "path": "scripts/performance/fixtures.mjs",
+            "totalLineCount": 21,
+            "totalBranchCount": 11,
+            "totalFunctionCount": 5,
+            "coveredLineCount": 21,
+            "coveredBranchCount": 11,
+            "coveredFunctionCount": 5
+          },
+          {
+            "path": "scripts/performance/inventory.mjs",
+            "totalLineCount": 70,
+            "totalBranchCount": 61,
+            "totalFunctionCount": 22,
+            "coveredLineCount": 70,
+            "coveredBranchCount": 55,
+            "coveredFunctionCount": 21
+          },
+          {
+            "path": "scripts/performance/metrics.mjs",
+            "totalLineCount": 27,
+            "totalBranchCount": 27,
+            "totalFunctionCount": 5,
+            "coveredLineCount": 27,
+            "coveredBranchCount": 25,
+            "coveredFunctionCount": 5
+          },
+          {
+            "path": "scripts/performance/resource-fixture.mjs",
+            "totalLineCount": 71,
+            "totalBranchCount": 2,
+            "totalFunctionCount": 9,
+            "coveredLineCount": 13,
+            "coveredBranchCount": 2,
+            "coveredFunctionCount": 1
+          },
+          {
+            "path": "scripts/playground/catalog.mjs",
+            "totalLineCount": 34,
+            "totalBranchCount": 19,
+            "totalFunctionCount": 9,
+            "coveredLineCount": 34,
+            "coveredBranchCount": 17,
+            "coveredFunctionCount": 8
+          },
+          {
+            "path": "scripts/playground/policy.mjs",
+            "totalLineCount": 157,
+            "totalBranchCount": 165,
+            "totalFunctionCount": 31,
+            "coveredLineCount": 155,
+            "coveredBranchCount": 143,
+            "coveredFunctionCount": 30
+          },
+          {
+            "path": "scripts/playground/server.mjs",
+            "totalLineCount": 50,
+            "totalBranchCount": 12,
+            "totalFunctionCount": 5,
+            "coveredLineCount": 26,
+            "coveredBranchCount": 8,
+            "coveredFunctionCount": 3
+          },
+          {
+            "path": "scripts/qa/deadline.mjs",
+            "totalLineCount": 20,
+            "totalBranchCount": 14,
+            "totalFunctionCount": 6,
+            "coveredLineCount": 20,
+            "coveredBranchCount": 13,
+            "coveredFunctionCount": 4
+          },
+          {
+            "path": "scripts/qa/inventory.mjs",
+            "totalLineCount": 87,
+            "totalBranchCount": 65,
+            "totalFunctionCount": 28,
+            "coveredLineCount": 80,
+            "coveredBranchCount": 45,
+            "coveredFunctionCount": 26
+          },
+          {
+            "path": "scripts/qa/results.mjs",
+            "totalLineCount": 23,
+            "totalBranchCount": 44,
+            "totalFunctionCount": 15,
+            "coveredLineCount": 23,
+            "coveredBranchCount": 40,
+            "coveredFunctionCount": 14
+          }
+        ],
+        "totals": {
+          "totalLineCount": 3208,
+          "totalBranchCount": 2120,
+          "totalFunctionCount": 586,
+          "coveredLineCount": 2644,
+          "coveredBranchCount": 1866,
+          "coveredFunctionCount": 529,
+          "coveredLinePercent": 82.41895261845387,
+          "coveredBranchPercent": 88.0188679245283,
+          "coveredFunctionPercent": 90.27303754266211
+        }
+      },
+      "stderr": ""
+    }
+  ],
+  "mockedInstances": {
+    "meaning": "Instances constructed by the mocked-source helper in the selected Node suites; not proof of executed component methods or passing assertions.",
+    "tags": [],
+    "unobserved": [
+      "eui-auto-complete",
+      "eui-badge",
+      "eui-breadcrumb",
+      "eui-button",
+      "eui-calendar",
+      "eui-calendar-header",
+      "eui-calendar-navigator",
+      "eui-card",
+      "eui-checkbox",
+      "eui-chips",
+      "eui-color-picker",
+      "eui-datepicker",
+      "eui-day-view",
+      "eui-decade-card",
+      "eui-dialogue",
+      "eui-dropdown",
+      "eui-empty-state",
+      "eui-feed",
+      "eui-icon",
+      "eui-input",
+      "eui-knob",
+      "eui-month-card",
+      "eui-month-view",
+      "eui-paginator",
+      "eui-progressbar",
+      "eui-radio",
+      "eui-radio-group",
+      "eui-side-nav",
+      "eui-slider",
+      "eui-snackbar",
+      "eui-stat",
+      "eui-stepper",
+      "eui-tab",
+      "eui-textarea",
+      "eui-toggle",
+      "eui-tree",
+      "eui-week-view",
+      "eui-year",
+      "eui-year-card"
+    ],
+    "sourceFiles": []
+  }
+}

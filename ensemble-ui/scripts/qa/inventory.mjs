@@ -2,6 +2,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import { sourceComponents } from '../metadata/audit.mjs';
+import { readCatalog } from '../metadata/catalog.mjs';
+import { readRecipes } from '../metadata/example-reference.mjs';
+import { makeCompiledPlan } from './compiled-plan.mjs';
 const ts=createRequire(import.meta.url)('typescript');
 const posix=p=>p.replaceAll('\\','/');
 const read=(root,file)=>JSON.parse(readFileSync(join(root,file),'utf8'));
@@ -82,6 +85,8 @@ export function inspectInventory(root,{includeConsumers=true}={}) {
   }
   inspectMount(fixture);
   if(JSON.stringify([...mounts].sort())!==JSON.stringify([...nativeTags].sort()))differences.push('Representative native fixture mount inventory differs from policy');
-  const components=source.map(c=>({tag:c.tag,props:c.members.Prop.length,events:c.members.Event.length,methods:c.members.Method.length,slots:c.slots.length,registrationTarget:true,representativeNativeFixture:nativeTags.includes(c.tag),compiledBehavior:'not-measured-by-this-audit'}));
-  return {schema:1,sourceVersion:pkg.version,freshnessVerified:false,consumerInventoryChecked:includeConsumers,passed:!differences.length,differences,method:'Read-only source inventory, explicit file/diagnostic classification and reviewed fixture scope. Lexical declarations are not executed test totals; no browser, code coverage or behavioral certification.',totals:{testFiles:tests.length,lexicalDeclarations:tests.reduce((n,t)=>n+t.lexicalDeclarations,0),layers:Object.fromEntries(allowedLayers.map(l=>[l,tests.filter(t=>t.layer===l).length])),diagnostics:commands.length,externalFixtures:external.length,components:components.length,representativeNativeFixtures:nativeTags.length,withoutRepresentativeNativeFixture:tags.length-nativeTags.length},tests,commands,external,components,contracts};
+  let compiledPlan=[];
+  try{const catalog=readCatalog(root,tags);compiledPlan=makeCompiledPlan(source,catalog,readRecipes(root,catalog,source));}catch(error){differences.push(`Compiled plan: ${error.message}`);}
+  const components=source.map(c=>({tag:c.tag,props:c.members.Prop.length,events:c.members.Event.length,methods:c.members.Method.length,slots:c.slots.length,registrationTarget:true,representativeNativeFixture:nativeTags.includes(c.tag),compiledFixturePlanned:compiledPlan.some(r=>r.tag===c.tag),compiledBehavior:'not-measured-by-this-audit'}));
+  return {schema:1,sourceVersion:pkg.version,freshnessVerified:false,consumerInventoryChecked:includeConsumers,passed:!differences.length,differences,method:'Read-only source inventory, explicit file/diagnostic classification and reviewed fixture scope. Lexical declarations are not executed test totals; no browser, code coverage or behavioral certification.',totals:{testFiles:tests.length,lexicalDeclarations:tests.reduce((n,t)=>n+t.lexicalDeclarations,0),layers:Object.fromEntries(allowedLayers.map(l=>[l,tests.filter(t=>t.layer===l).length])),diagnostics:commands.length,externalFixtures:external.length,components:components.length,compiledFixturesPlanned:compiledPlan.length,representativeNativeFixtures:nativeTags.length,withoutRepresentativeNativeFixture:tags.length-nativeTags.length},tests,commands,external,components,contracts,compiledPlan};
 }

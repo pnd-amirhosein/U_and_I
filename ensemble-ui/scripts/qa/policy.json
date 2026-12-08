@@ -13,6 +13,7 @@
     "scripts/tests/class-names.test.ts": "direct-unit",
     "scripts/tests/cleanup.test.mjs": "mixed-tooling",
     "scripts/tests/color-scheme.test.mjs": "static-contract",
+    "scripts/tests/compiled-integration.test.mjs": "mixed-tooling",
     "scripts/tests/component-tokens.test.mjs": "mocked-source",
     "scripts/tests/css-audit.test.mjs": "static-contract",
     "scripts/tests/css-compatibility.test.mjs": "static-contract",
@@ -169,6 +170,11 @@
       "prerequisite": "complete build and Chromium",
       "scope": "Representative accessibility and native form smoke, not AT certification."
     },
+    "test:browser:compiled": {
+      "layer": "compiled-browser",
+      "prerequisite": "complete build and Chromium",
+      "scope": "All 39 concrete render, nativeAttrs update, property/method presence, slot placement, all public method invocations, selected event behavior, open-popup disposal and fresh remount in two modes."
+    },
     "test:browser:native": {
       "layer": "compiled-browser",
       "prerequisite": "complete build and Chromium",
@@ -297,10 +303,11 @@
       "scope": "All 39 registered tags; registration is not rendering.",
       "existing": [
         "test:browser:native",
-        "test:browser:upgrade"
+        "test:browser:upgrade",
+        "test:browser:compiled"
       ],
       "mission": "11.02",
-      "gap": "Render and dispose all 39 in both registration modes with concrete host assertions."
+      "gap": "Execute the compiled gate locally; cross-browser and longer resource-lifetime evidence remain pending."
     },
     {
       "id": "public-api",
@@ -308,10 +315,11 @@
       "existing": [
         "verify:api",
         "verify:metadata",
-        "test:browser:native"
+        "test:browser:native",
+        "test:browser:compiled"
       ],
       "mission": "11.02",
-      "gap": "Map each applicable contract to runtime scenarios; record exclusions rather than infer coverage."
+      "gap": "Property/method presence, all public method invocations and slot placements plus selected event behavior; exhaustive event/property semantics remain outside this gate."
     },
     {
       "id": "native-forms",

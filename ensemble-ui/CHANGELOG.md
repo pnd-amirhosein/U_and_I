@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.100
+
+### EUI-11.02 · Compiled Stencil integration
+
+- Add a source-reconciled compiled fixture matrix for all 39 registrations in lazy and individual modes. Assert rendered DOM, all 336 public property names and 24 method names, nativeAttrs replacement, 14 slot placements, all public method invocations, seven selected event contracts, Icon artwork replacement, Year child updates and fresh remounts. Remove five popup owners while open and verify detached DOM cleanup. Reject incomplete or contradictory reports; require the new gate in aggregate framework review. Reuse existing reviewed recipes without a playground UI or new dependencies. Preserve accepted v0.0.99 runtime and CSS fixes. Fresh browser execution remains a separate acceptance requirement.
+
 ## 0.0.99
 
 ### EUI-11.01 · Testing infrastructure and coverage
