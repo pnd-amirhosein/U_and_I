@@ -58,6 +58,10 @@ From the complete repository, run `npm run --silent audit:qa > qa-audit.json` fo
 
 After a complete fresh build, run `npm run --silent test:browser:compiled > compiled-components.json`. The separate Chromium diagnostic uses the same reviewed primary recipes, plus explicit supporting Calendar fixtures and rendered selectors. It checks every registration in two fresh documents, including open shadow DOM for Checkbox, public property/method presence, nativeAttrs replacement, every slot placement, all public methods, selected real DOM events, open-popup disposal and fresh remount. The QA audit exposes the plan, not executed coverage. The aggregate `test:frameworks` also requires the report and independently reconciles it against source. See `docs/COMPILED-INTEGRATION.md` for limits and acceptance.
 
+### Phase 11 cross-browser matrix
+
+After a complete fresh build, run `npm run --silent verify:browser-build`. The targeted guard requires the corrected styled-host helper signature in all four known output families and records a SHA-256 digest of `dist/` and `loader/` contents. It does not prove complete source-to-build provenance. Install Playwright 1.58.2 in an isolated directory and set `EUI_QA_PLAYWRIGHT_ROOT` to that directory. Run `npm run --silent test:browser:matrix -- --engine=chromium` (or `firefox` or `webkit`); each engine executes the unchanged native, compiled and E2E fixtures in both registration modes. A failing gate stops subsequent work. Run without arguments for all three engines, or combine three successful single-engine JSON reports with `-- --review <chromium.json> <firefox.json> <webkit.json>`. Review requires identical build and helper digests, host platform and source version, and revalidates nested evidence. This opt-in matrix is separate from the existing 14-stage Puppeteer/framework aggregate. See `docs/CROSS-BROWSER-COMPATIBILITY.md` for exact setup and acceptance.
+
 - `npm run pack:check` verifies the existing artifacts without running prepack or publishing.
 
 ## API compatibility gate

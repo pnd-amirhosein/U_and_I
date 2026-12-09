@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.102
+
+### EUI-11.04 · Cross-browser compatibility
+
+- Carry forward the accepted v0.0.101 source and runtime fixes. Add an opt-in pinned Playwright Chromium, Firefox and WebKit matrix using the existing native, styled compiled and trusted E2E contracts; preserve the default Puppeteer paths. Add a targeted host-style build guard and distribution byte digest before/after each run, strict per-engine evidence review and a combined review of three same-build reports. Missing tools, failed gates, incomplete reports and engine mismatches fail explicitly. No runtime, CSS, API, package exports or existing dependency changes. Full provenance, real Safari, mobile and wider platform/version certification remain outside this mission; actual browser execution is required.
+
 ## 0.0.101
 
 ### EUI-11.03 · End-to-end testing

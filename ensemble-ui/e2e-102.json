@@ -1,0 +1,373 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.102",
+  "freshnessVerified": false,
+  "method": "Browser-driven pointer, keyboard and hover workflows; fresh page for every workflow in both registration modes. Setup and assertions use DOM APIs. Not exhaustive behavioral coverage.",
+  "browser": "Chrome/157.0.8103.79",
+  "tags": [
+    "eui-auto-complete",
+    "eui-badge",
+    "eui-breadcrumb",
+    "eui-button",
+    "eui-calendar",
+    "eui-calendar-header",
+    "eui-calendar-navigator",
+    "eui-card",
+    "eui-checkbox",
+    "eui-chips",
+    "eui-color-picker",
+    "eui-datepicker",
+    "eui-day-view",
+    "eui-decade-card",
+    "eui-dialogue",
+    "eui-dropdown",
+    "eui-empty-state",
+    "eui-feed",
+    "eui-icon",
+    "eui-input",
+    "eui-knob",
+    "eui-month-card",
+    "eui-month-view",
+    "eui-paginator",
+    "eui-progressbar",
+    "eui-radio",
+    "eui-radio-group",
+    "eui-side-nav",
+    "eui-slider",
+    "eui-snackbar",
+    "eui-stat",
+    "eui-stepper",
+    "eui-tab",
+    "eui-textarea",
+    "eui-toggle",
+    "eui-tree",
+    "eui-week-view",
+    "eui-year",
+    "eui-year-card"
+  ],
+  "results": [
+    {
+      "mode": "lazy",
+      "passed": true,
+      "scenarios": [
+        {
+          "id": "profile-form",
+          "registered": 39,
+          "passed": true,
+          "checks": [
+            "initial-invalid",
+            "invalid-submit-blocked",
+            "typed-values",
+            "valid-submit",
+            "disabled-omission",
+            "reset-silent"
+          ],
+          "trusted": {
+            "click": 5,
+            "key": 8,
+            "input": 8,
+            "move": 5
+          },
+          "browserErrors": []
+        },
+        {
+          "id": "controlled-input",
+          "registered": 39,
+          "passed": true,
+          "checks": [
+            "rejected-request",
+            "accepted-request",
+            "external-write-silent",
+            "readonly-blocked"
+          ],
+          "trusted": {
+            "click": 2,
+            "key": 6,
+            "input": 2,
+            "move": 2
+          },
+          "browserErrors": []
+        },
+        {
+          "id": "dropdown-selection",
+          "registered": 39,
+          "passed": true,
+          "checks": [
+            "open-options",
+            "escape-closes",
+            "object-selection",
+            "outside-closes",
+            "reset-silent"
+          ],
+          "trusted": {
+            "click": 6,
+            "key": 1,
+            "input": 0,
+            "move": 6
+          },
+          "browserErrors": []
+        },
+        {
+          "id": "chips-selection",
+          "registered": 39,
+          "passed": true,
+          "checks": [
+            "initial-selection",
+            "menu-removal",
+            "input-removal",
+            "form-data"
+          ],
+          "trusted": {
+            "click": 3,
+            "key": 1,
+            "input": 0,
+            "move": 3
+          },
+          "browserErrors": []
+        },
+        {
+          "id": "datepicker-selection",
+          "registered": 39,
+          "passed": true,
+          "checks": [
+            "initial-inert",
+            "open-visible",
+            "date-selected",
+            "escape-closes",
+            "reset-silent"
+          ],
+          "trusted": {
+            "click": 4,
+            "key": 1,
+            "input": 0,
+            "move": 4
+          },
+          "browserErrors": []
+        },
+        {
+          "id": "calendar-navigation",
+          "registered": 39,
+          "passed": true,
+          "checks": [
+            "month-events",
+            "week-events",
+            "day-events",
+            "next-day-events",
+            "previous-day-events"
+          ],
+          "trusted": {
+            "click": 6,
+            "key": 0,
+            "input": 0,
+            "move": 6
+          },
+          "browserErrors": []
+        },
+        {
+          "id": "navigation",
+          "registered": 39,
+          "passed": true,
+          "checks": [
+            "tab-pointer",
+            "tab-keyboard",
+            "page-next",
+            "page-previous",
+            "step-pointer",
+            "stepper-fit"
+          ],
+          "trusted": {
+            "click": 4,
+            "key": 2,
+            "input": 0,
+            "move": 4
+          },
+          "browserErrors": []
+        },
+        {
+          "id": "side-nav-hover",
+          "registered": 39,
+          "passed": true,
+          "checks": [
+            "collapsed",
+            "expanded",
+            "single-line",
+            "collapsed-again",
+            "remount"
+          ],
+          "trusted": {
+            "click": 0,
+            "key": 0,
+            "input": 0,
+            "move": 3
+          },
+          "browserErrors": []
+        }
+      ]
+    },
+    {
+      "mode": "individual",
+      "passed": true,
+      "scenarios": [
+        {
+          "id": "profile-form",
+          "registered": 39,
+          "passed": true,
+          "checks": [
+            "initial-invalid",
+            "invalid-submit-blocked",
+            "typed-values",
+            "valid-submit",
+            "disabled-omission",
+            "reset-silent"
+          ],
+          "trusted": {
+            "click": 5,
+            "key": 8,
+            "input": 8,
+            "move": 5
+          },
+          "browserErrors": []
+        },
+        {
+          "id": "controlled-input",
+          "registered": 39,
+          "passed": true,
+          "checks": [
+            "rejected-request",
+            "accepted-request",
+            "external-write-silent",
+            "readonly-blocked"
+          ],
+          "trusted": {
+            "click": 2,
+            "key": 6,
+            "input": 2,
+            "move": 2
+          },
+          "browserErrors": []
+        },
+        {
+          "id": "dropdown-selection",
+          "registered": 39,
+          "passed": true,
+          "checks": [
+            "open-options",
+            "escape-closes",
+            "object-selection",
+            "outside-closes",
+            "reset-silent"
+          ],
+          "trusted": {
+            "click": 6,
+            "key": 1,
+            "input": 0,
+            "move": 6
+          },
+          "browserErrors": []
+        },
+        {
+          "id": "chips-selection",
+          "registered": 39,
+          "passed": true,
+          "checks": [
+            "initial-selection",
+            "menu-removal",
+            "input-removal",
+            "form-data"
+          ],
+          "trusted": {
+            "click": 3,
+            "key": 1,
+            "input": 0,
+            "move": 3
+          },
+          "browserErrors": []
+        },
+        {
+          "id": "datepicker-selection",
+          "registered": 39,
+          "passed": true,
+          "checks": [
+            "initial-inert",
+            "open-visible",
+            "date-selected",
+            "escape-closes",
+            "reset-silent"
+          ],
+          "trusted": {
+            "click": 4,
+            "key": 1,
+            "input": 0,
+            "move": 4
+          },
+          "browserErrors": []
+        },
+        {
+          "id": "calendar-navigation",
+          "registered": 39,
+          "passed": true,
+          "checks": [
+            "month-events",
+            "week-events",
+            "day-events",
+            "next-day-events",
+            "previous-day-events"
+          ],
+          "trusted": {
+            "click": 6,
+            "key": 0,
+            "input": 0,
+            "move": 6
+          },
+          "browserErrors": []
+        },
+        {
+          "id": "navigation",
+          "registered": 39,
+          "passed": true,
+          "checks": [
+            "tab-pointer",
+            "tab-keyboard",
+            "page-next",
+            "page-previous",
+            "step-pointer",
+            "stepper-fit"
+          ],
+          "trusted": {
+            "click": 4,
+            "key": 2,
+            "input": 0,
+            "move": 4
+          },
+          "browserErrors": []
+        },
+        {
+          "id": "side-nav-hover",
+          "registered": 39,
+          "passed": true,
+          "checks": [
+            "collapsed",
+            "expanded",
+            "single-line",
+            "collapsed-again",
+            "remount"
+          ],
+          "trusted": {
+            "click": 0,
+            "key": 0,
+            "input": 0,
+            "move": 3
+          },
+          "browserErrors": []
+        }
+      ]
+    }
+  ],
+  "passed": true,
+  "summary": {
+    "modes": 2,
+    "scenarios": 16,
+    "checkpoints": 80,
+    "coveredTags": 18
+  }
+}

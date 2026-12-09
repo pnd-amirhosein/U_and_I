@@ -83,7 +83,8 @@
     "scripts/tests/values.test.ts": "direct-unit",
     "scripts/tests/visual-accessibility.test.mjs": "mocked-source",
     "scripts/tests/vue-forms.test.mjs": "mocked-source",
-    "scripts/tests/e2e-integration.test.mjs": "mixed-tooling"
+    "scripts/tests/e2e-integration.test.mjs": "mixed-tooling",
+    "scripts/tests/browser-matrix.test.mjs": "mixed-tooling"
   },
   "commands": {
     "audit:accessibility": {
@@ -275,6 +276,16 @@
       "layer": "compiled-browser",
       "prerequisite": "complete build and Chromium",
       "scope": "Fresh page per workflow in both registration modes, browser-driven clicks, keyboard and hover with application-level outcomes; representative only."
+    },
+    "verify:browser-build": {
+      "layer": "static-audit",
+      "prerequisite": "complete build",
+      "scope": "Targeted styled-host helper signature; hashes browser distribution bytes, not complete build provenance."
+    },
+    "test:browser:matrix": {
+      "layer": "compiled-browser",
+      "prerequisite": "verified fresh build; isolated Playwright 1.58.2 and selected engines",
+      "scope": "Native, compiled and E2E gates for Chromium, Firefox and WebKit; independent of Puppeteer aggregate."
     }
   },
   "external": [
@@ -351,12 +362,16 @@
     },
     {
       "id": "browsers",
-      "scope": "Existing Chromium-only fixtures.",
+      "scope": "Planned real Chromium, Firefox and WebKit matrix using existing compiled, native and E2E contracts.",
       "existing": [
-        "test:browser:native"
+        "verify:browser-build",
+        "test:browser:matrix",
+        "test:browser:native",
+        "test:browser:compiled",
+        "test:browser:e2e"
       ],
       "mission": "11.04",
-      "gap": "Firefox and WebKit automation; real Safari separate; touch, pen and IME."
+      "gap": "Actual per-engine execution and acceptance; real Safari, mobile devices, touch, pen, IME and wider OS/version coverage remain separate."
     },
     {
       "id": "visual",

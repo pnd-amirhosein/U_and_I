@@ -29,7 +29,11 @@ async function mount(page,id){
       const f=form();const host=add(f,'eui-input',{value:'A',valueMode:'controlled'},{name:'controlled'});
       host.addEventListener('valueChange',e=>{if(e.target===host&&log.accept)host.value=e.detail;});
     }else if(id==='dropdown-selection'){
-      const f=form();log.items=[{id:1,name:'Alpha'},{id:2,name:'Beta'}];const host=add(f,'eui-dropdown',{data:log.items,displayField:'name',defaultSelection:log.items[0]},{name:'choice'});host.addEventListener('valueChange',e=>{if(e.target===host)log.selected=e.detail;});resetAction(f);const outside=button(main,'button','Outside');outside.id='qa-outside';outside.style.marginTop='12px';
+      const f=form();log.items=[{id:1,name:'Alpha'},{id:2,name:'Beta'}];const host=add(f,'eui-dropdown',{data:log.items,displayField:'name',defaultSelection:log.items[0]},{name:'choice'});host.addEventListener('valueChange',e=>{if(e.target===host)log.selected=e.detail;});resetAction(f);const outside=button(main,'button','Outside');outside.id='qa-outside';Object.assign(outside.style, {
+    position: 'fixed',
+    right: '24px',
+    bottom: '24px'
+});
     }else if(id==='chips-selection'){
       const f=form();add(f,'eui-chips',{data:['One','Two','Three'],defaultValue:['One','Two','Three']},{name:'tags'});
     }else if(id==='datepicker-selection'){

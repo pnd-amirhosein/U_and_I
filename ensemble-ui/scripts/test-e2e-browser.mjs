@@ -10,6 +10,7 @@ import { e2ePlan } from './qa/e2e-plan.mjs';
 import { inspectE2eReport } from './qa/e2e-report.mjs';
 import { executeWorkflow,selectionFailureEvidence } from './qa/e2e-fixture.mjs';
 import { withDeadline } from './qa/deadline.mjs';
+import { launchDiagnosticBrowser } from './qa/browser-adapter.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const pkg=JSON.parse(readFileSync(resolve(root,'package.json'),'utf8'));
 const report={schema:1,sourceVersion:pkg.version,freshnessVerified:false,method:'Browser-driven pointer, keyboard and hover workflows; fresh page for every workflow in both registration modes. Setup and assertions use DOM APIs. Not exhaustive behavioral coverage.',browser:null,tags:[],results:[],passed:false};
@@ -28,7 +29,14 @@ try{
     const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
     try{
       if(!['GET','HEAD'].includes(req.method))return res.writeHead(405,headers).end();
-      const path=decodeURIComponent(req.url.split('?')[0]);
+      const requestedPath = decodeURIComponent(req.url.split('?')[0]);
+
+const path = [
+    '/fonts/HubotSans[slnt,wdth,wght].woff2',
+    '/fonts/YekanBakhNoEn-VF.woff2'
+].includes(requestedPath)
+    ? '/dist/ensemble-ui' + requestedPath
+    : requestedPath;
       if(path.includes('\\')||path.split('/').some(s=>s==='.'||s==='..'))return res.writeHead(404,headers).end();
       if(path==='/')return res.writeHead(200,{...headers,'Content-Type':'text/html; charset=utf-8'}).end(req.method==='HEAD'?undefined:'<!doctype html><html lang="en" dir="ltr" data-eui-scheme="light"><head><meta charset="utf-8"><link rel="icon" href="data:,"><link rel="stylesheet" href="/dist/ensemble-ui/ensemble-ui.css"></head><body><main style="display:block;width:960px;margin:20px"></main></body></html>');
       const relative=files.get(path)??(/^\/(?:dist|loader)\/[\w./\[\],-]+$/.test(path)&&mime[extname(path)]?path.slice(1):null);
@@ -37,8 +45,7 @@ try{
       const bytes=await readFile(actual);res.writeHead(200,{...headers,'Content-Type':mime[extname(actual)]}).end(req.method==='HEAD'?undefined:bytes);
     }catch{res.writeHead(404,headers).end();}
   });
-  const {default:puppeteer}=await import('puppeteer');
-  browser=await puppeteer.launch({headless:true,...(process.env.EUI_BROWSER_EXECUTABLE?{executablePath:process.env.EUI_BROWSER_EXECUTABLE}:{})});report.browser=await browser.version();
+  browser=await launchDiagnosticBrowser(process.argv.slice(2));report.browser=await browser.version();
   await new Promise((ok,fail)=>{server.once('error',fail);server.listen(0,'127.0.0.1',ok);});
   for(const mode of ['lazy','individual']){
     const result={mode,passed:false,scenarios:[]};report.results.push(result);

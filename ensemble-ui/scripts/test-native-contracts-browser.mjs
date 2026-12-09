@@ -4,13 +4,23 @@ import { readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { withDeadline } from './qa/deadline.mjs';
+import { launchDiagnosticBrowser } from './qa/browser-adapter.mjs';
 import { inventory } from './_shared/api-contracts.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const fixtures=new Set(['scripts/framework/native-fixture.mjs','scripts/qa/deadline.mjs'].map(file=>resolve(root,file)));
 const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.woff2':'font/woff2'};
 const server=createServer(async(req,res)=>{
     try {
-        const path=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
+        const requestedPath = decodeURIComponent(
+    new URL(req.url, 'http://127.0.0.1').pathname
+);
+
+const path = [
+    '/fonts/HubotSans[slnt,wdth,wght].woff2',
+    '/fonts/YekanBakhNoEn-VF.woff2'
+].includes(requestedPath)
+    ? '/dist/ensemble-ui' + requestedPath
+    : requestedPath;
         if(path==='/'){
             res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
             res.end('<!doctype html><html lang="en" dir="ltr" data-eui-scheme="light"><head><meta charset="utf-8"><link rel="icon" href="data:,"><link rel="stylesheet" href="/dist/ensemble-ui/ensemble-ui.css"></head><body><main></main></body></html>');return;
@@ -26,8 +36,7 @@ try {
     const tags=Object.keys(inventory(root).components);
     // Fail explicitly instead of silently checking fewer than all source tags.
     for(const path of ['loader/index.js','dist/ensemble-ui/ensemble-ui.css',...tags.map(tag=>`dist/components/${tag}.js`)])await readFile(resolve(root,path));
-    const {default:puppeteer}=await import('puppeteer');
-    browser=await puppeteer.launch({headless:true,...(process.env.EUI_BROWSER_EXECUTABLE?{executablePath:process.env.EUI_BROWSER_EXECUTABLE}:{})});
+    browser=await launchDiagnosticBrowser(process.argv.slice(2));
     await new Promise((ok,fail)=>{server.once('error',fail);server.listen(0,'127.0.0.1',ok);});
     const results=[];
     for(const mode of ['lazy','individual']){
