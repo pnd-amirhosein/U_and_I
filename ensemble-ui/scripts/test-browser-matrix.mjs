@@ -10,7 +10,7 @@ import {readRecipes} from './metadata/example-reference.mjs';
 import {verifyMetadata} from './metadata/verify.mjs';
 import {makeCompiledPlan} from './qa/compiled-plan.mjs';
 import {inspectBrowserBuild} from './qa/browser-build.mjs';
-import {engines,playwrightVersion} from './qa/browser-adapter.mjs';
+import {engines,playwrightVersion,launchMode} from './qa/browser-adapter.mjs';
 import {gateScripts,inspectEngine,inspectMatrix,parseMatrixArgs,decodeReport} from './qa/browser-matrix-report.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const pkg=JSON.parse(readFileSync(join(root,'package.json'),'utf8'));
@@ -31,7 +31,7 @@ try{
       inspectMatrix(previous,context,build,previous.requestedEngines,host);report.results.push(...previous.results);
     }
   }else for(const engine of args.engines){
-    const result={engine,browser:null,gates:[],passed:false};report.results.push(result);
+    const result={engine,launchMode:launchMode(engine),browser:null,gates:[],passed:false};report.results.push(result);
     for(const [kind,script] of Object.entries(gateScripts)){
       console.error(`RUN ${engine}/${kind}`);
       const child=spawnSync(process.execPath,[join(root,'scripts',script),`--qa-engine=${engine}`],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024,timeout:15*60*1000,windowsHide:true,env:{...process.env,NO_COLOR:'1'}});

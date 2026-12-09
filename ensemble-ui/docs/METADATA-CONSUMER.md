@@ -1,6 +1,6 @@
 # Metadata consumer contract
 
-Ensemble UI 0.0.102 · manifest schema 1. Generated; do not edit.
+Ensemble UI 0.0.103 · manifest schema 1. Generated; do not edit.
 
 Import JSON from `ensemble-ui/metadata/manifest.json` and public TypeScript interfaces from `ensemble-ui/metadata` (type-only). No Stencil source tree or framework runtime is needed to read the metadata.
 

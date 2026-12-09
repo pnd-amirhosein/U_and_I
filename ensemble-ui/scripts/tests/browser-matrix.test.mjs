@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {runInNewContext} from 'node:vm';
-import {adaptPage,engines,parseEngine,predicateExpression,playwrightVersion} from '../qa/browser-adapter.mjs';
+import {adaptPage,engines,parseEngine,predicateExpression,playwrightVersion,launchMode} from '../qa/browser-adapter.mjs';
 import {inspectBrowserBuild} from '../qa/browser-build.mjs';
 import {inspectMatrix,parseMatrixArgs,decodeReport} from '../qa/browser-matrix-report.mjs';
 import {e2ePlan} from '../qa/e2e-plan.mjs';
@@ -51,7 +51,7 @@ function reportFixture(selected=[...engines]){
     const native={...base,results:modes.map(mode=>({mode,passed:true,browserErrors:[],checks:nativeChecks.map((name,i)=>({name,...(i===0?{registered:tags.length}:i===3?{entries:12}:{})}))}))};
     const compiled={...base,results:modes.map(mode=>({mode,registered:tags.length,passed:true,browserErrors:[],rows:compiledPlan.map(r=>({tag:r.tag,passed:true,properties:r.props,methods:r.methods,slots:r.slots,eventProbes:r.eventProbes,methodProbes:r.methodProbes,propertyUpdate:true,hostStyleProbe:true,removed:true,remounted:true,popupCleanup:r.popupTarget?true:null,...(r.tag==='eui-side-nav'?{styleProbe:true}:{})}))}))};
     const e2e={...base,results:modes.map(mode=>({mode,passed:true,scenarios:e2ePlan.map(s=>({id:s.id,registered:tags.length,passed:true,checks:s.checks,trusted:{...s.minimum},browserErrors:[]}))}))};
-    return {engine,browser,passed:true,gates:[{kind:'native',exitCode:0,report:native},{kind:'compiled',exitCode:0,report:compiled},{kind:'e2e',exitCode:0,report:e2e}]};
+    return {engine,launchMode:launchMode(engine),browser,passed:true,gates:[{kind:'native',exitCode:0,report:native},{kind:'compiled',exitCode:0,report:compiled},{kind:'e2e',exitCode:0,report:e2e}]};
   })};
 }
 const validate=r=>inspectMatrix(r,context,build,[...engines],platform);
@@ -60,7 +60,7 @@ test('matrix reconciles complete native, compiled and E2E evidence across all th
   const one=reportFixture(['firefox']);assert.equal(inspectMatrix(one,context,build,['firefox'],platform).compiledRows,78);assert.throws(()=>validate(one),/Requested engines/);
 });
 test('matrix rejects engine substitution, missing engines, incomplete gates and failed subprocesses',()=>{
-  for(const mutate of [r=>r.results.pop(),r=>r.results[1].engine='chromium',r=>r.results[1].browser='chromium/fixture',r=>r.results[0].gates.pop(),r=>r.results[0].gates[0].exitCode=1,r=>r.results[0].gates[0].report.browser='chromium/other',r=>r.results[0].gates[0].report.results[0].checks.pop(),r=>r.results[0].gates[1].report.results[0].rows[0].hostStyleProbe=false,r=>r.results[0].gates[2].report.results[0].scenarios[0].trusted.click=0]){const r=reportFixture();mutate(r);assert.throws(()=>validate(r));}
+  for(const mutate of [r=>r.results.pop(),r=>r.results[1].engine='chromium',r=>r.results[1].browser='chromium/fixture',r=>r.results[0].launchMode='headless',r=>r.results[0].gates.pop(),r=>r.results[0].gates[0].exitCode=1,r=>r.results[0].gates[0].report.browser='chromium/other',r=>r.results[0].gates[0].report.results[0].checks.pop(),r=>r.results[0].gates[1].report.results[0].rows[0].hostStyleProbe=false,r=>r.results[0].gates[2].report.results[0].scenarios[0].trusted.click=0]){const r=reportFixture();mutate(r);assert.throws(()=>validate(r));}
 });
 test('matrix rejects different artifact digests, source version, tool version or platform',()=>{
   for(const mutate of [r=>r.artifactDigest='wrong',r=>r.helperDigest='wrong',r=>r.sourceVersion='0.0.101',r=>r.playwrightVersion='other',r=>r.platform.os='linux',r=>r.fullMatrix=false]){const r=reportFixture();mutate(r);assert.throws(()=>validate(r));}

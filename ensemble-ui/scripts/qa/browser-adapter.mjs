@@ -39,6 +39,15 @@ export function adaptPage(page){
 export async function launchDiagnosticBrowser(args=[]){
   const engine=parseEngine(args);
   if(!engine){const {default:puppeteer}=await import('puppeteer');return puppeteer.launch({headless:true,...(process.env.EUI_BROWSER_EXECUTABLE?{executablePath:process.env.EUI_BROWSER_EXECUTABLE}:{})});}
+  const browser=await launchPlaywrightBrowser(engine);
+  return {version:()=>`${engine}/${browser.version()}`,newPage:async()=>adaptPage(await browser.newPage({viewport:{width:1280,height:900},deviceScaleFactor:1})),close:()=>browser.close()};
+}
+export function launchMode(engine){
+  if(!engines.includes(engine))throw Error('Unknown browser engine');
+  return engine==='chromium'?'full-browser-headless':'headless';
+}
+export async function launchPlaywrightBrowser(engine){
+  launchMode(engine);
   const toolRoot=process.env.EUI_QA_PLAYWRIGHT_ROOT;
   if(!toolRoot)throw Error('Set EUI_QA_PLAYWRIGHT_ROOT to the isolated Playwright installation directory');
   const packagePath=join(resolve(toolRoot),'node_modules','playwright','package.json');
@@ -46,13 +55,7 @@ export async function launchDiagnosticBrowser(args=[]){
   const require=createRequire(packagePath);
   if(version!==playwrightVersion)throw Error(`Expected Playwright ${playwrightVersion}; found ${version}`);
   const playwright=require(dirname(packagePath));
-  const browser = await playwright[engine].launch({
-    headless: true,
-    timeout: 30000,
-    ...(engine === 'chromium'
-        ? { channel: 'chromium' }
-        : {})
-});
+  const browser=await playwright[engine].launch({headless:true,timeout:30000,...(engine==='chromium'?{channel:'chromium'}:{})});
   if(browser.browserType().name()!==engine){await browser.close();throw Error('Browser engine mismatch');}
-  return {version:()=>`${engine}/${browser.version()}`,newPage:async()=>adaptPage(await browser.newPage({viewport:{width:1280,height:900},deviceScaleFactor:1})),close:()=>browser.close()};
+  return browser;
 }

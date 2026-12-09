@@ -84,7 +84,8 @@
     "scripts/tests/visual-accessibility.test.mjs": "mocked-source",
     "scripts/tests/vue-forms.test.mjs": "mocked-source",
     "scripts/tests/e2e-integration.test.mjs": "mixed-tooling",
-    "scripts/tests/browser-matrix.test.mjs": "mixed-tooling"
+    "scripts/tests/browser-matrix.test.mjs": "mixed-tooling",
+    "scripts/tests/visual-regression.test.mjs": "mixed-tooling"
   },
   "commands": {
     "audit:accessibility": {
@@ -286,6 +287,11 @@
       "layer": "compiled-browser",
       "prerequisite": "verified fresh build; isolated Playwright 1.58.2 and selected engines",
       "scope": "Native, compiled and E2E gates for Chromium, Firefox and WebKit; independent of Puppeteer aggregate."
+    },
+    "test:browser:visual": {
+      "layer": "compiled-browser",
+      "prerequisite": "verified fresh build; isolated Playwright 1.58.2; explicit new evidence directory and reviewed baseline for comparison",
+      "scope": "Representative 80-state visual plan per engine, geometry/state checks, stable PNG capture, explicit approval and same-environment comparison."
     }
   },
   "external": [
@@ -375,13 +381,14 @@
     },
     {
       "id": "visual",
-      "scope": "Static CSS rules and limited rendered checks.",
+      "scope": "Representative real-browser screenshot and geometry/state evidence in two registration modes.",
       "existing": [
         "verify:css",
-        "test:browser:a11y"
+        "test:browser:a11y",
+        "test:browser:visual"
       ],
       "mission": "11.05",
-      "gap": "Deterministic screenshots across themes, direction, viewports and state."
+      "gap": "Actual local baseline review and repeat comparison; exhaustive component variants, zoom, touch, device and wider engine/platform screenshots remain separate."
     },
     {
       "id": "accessibility",

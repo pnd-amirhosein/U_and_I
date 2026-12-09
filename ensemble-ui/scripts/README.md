@@ -162,3 +162,7 @@ Run `npm run --silent audit:metadata > metadata-audit-089.json` from `ensemble-u
 ### Installation reference
 
 `npm run generate:installation` regenerates the marked compatibility and migration tables in `installation.md` from package declarations and `metadata/installation.json`. Metadata audit/verification checks the tables, named source members, documented commands, entrypoints and guide links; pack verification also checks linked files in the actual npm inventory. This is static guidance parity, not a consumer install or runtime certificate.
+
+## Visual regression (EUI-11.05)
+
+Use `npm run test:browser:visual -- capture <engine> <new-candidate-dir>` after a verified fresh build; review `index.html` and explicitly `approve <candidate-dir> <new-baseline-dir>`, then `compare <engine> <baseline-dir> <new-result-dir>`. No automatic baseline updates. See `docs/VISUAL-REGRESSION.md` for the reviewed plan, output-directory requirements and acceptance sequence.

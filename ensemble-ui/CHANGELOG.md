@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.103
+
+### EUI-11.05 · Visual regression testing
+
+- Carry forward the five 0.0.102 QA corrections: full-browser Chromium headless mode, fixed outside-click target and exact packaged font aliases in three diagnostic servers. Record and validate launch mode in new matrix evidence. Add representative visual capture, explicit baseline approval and same-environment comparison using isolated Playwright, fixed Date and fonts, 80 states per engine, geometry/state checks, stable PNG comparison, local galleries and strict hashes. Reject incomplete evidence and never overwrite a baseline. No runtime, CSS, API, package exports or dependency changes. Actual maintainer screenshots and review remain required.
+
 ## 0.0.102
 
 ### EUI-11.04 · Cross-browser compatibility

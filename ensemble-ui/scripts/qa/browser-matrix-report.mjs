@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import {engines,playwrightVersion} from './browser-adapter.mjs';
+import {engines,playwrightVersion,launchMode} from './browser-adapter.mjs';
 import {inspectStage} from '../framework/review.mjs';
 export const gateScripts=Object.freeze({native:'test-native-contracts-browser.mjs',compiled:'test-compiled-components-browser.mjs',e2e:'test-e2e-browser.mjs'});
 const same=(a,b,label)=>{assert.ok(Array.isArray(a),label);assert.deepEqual([...a].sort(),[...b].sort(),label);};
 export function inspectEngine(result,context){
-  assert.ok(engines.includes(result?.engine),'Unknown engine');assert.equal(result.passed,true,`${result.engine} failed`);
+  assert.ok(engines.includes(result?.engine),'Unknown engine');assert.equal(result.passed,true,`${result.engine} failed`);assert.equal(result.launchMode,launchMode(result.engine),'Launch mode mismatch');
   assert.ok(typeof result.browser==='string'&&result.browser.startsWith(`${result.engine}/`)&&result.browser.length>result.engine.length+1,'Browser identity mismatch');
   same(result.gates?.map(g=>g.kind),Object.keys(gateScripts),'Gate inventory');
   const summaries={};
