@@ -31,7 +31,7 @@ test('preserves native attribute names and raw values', () => {
         attr('id', 'field'), attr('name', 'email'), attr('disabled'),
         attr('required', 'required'), attr('readonly', 'false'),
         attr('tabindex', '-1'), attr('aria-describedby', 'hint'),
-        attr('data-test', 'field'), attr('style', 'color:red'), attr('value', 'hello'),
+        attr('data-test', 'field'), attr('value', 'hello'),
     ];
     assert.deepEqual(getNativeAttributes(attributes), Object.fromEntries(attributes.map(a => [a.name, a.value])));
 });
@@ -64,4 +64,14 @@ test('keeps explicit nativeAttrs precedence available at the component call site
     const attrs = getNativeAttributes([attr('title', 'host'), attr('disabled')]);
     const nativeAttrs = { title: 'explicit', disabled: false };
     assert.deepEqual({ ...attrs, ...nativeAttrs }, { title: 'explicit', disabled: false });
+});
+
+
+test('keeps ordinary host style on the host instead of forwarding CSS strings', () => {
+    const attrs = [attr('style', 'display:block;width:360px;--brand:blue'), attr('title', 'field')];
+    assert.deepEqual(getNativeAttributes(attrs), { title: 'field' });
+    attrs[0] = attr('STYLE', 'width:400px');
+    assert.deepEqual(getNativeAttributes(attrs, ['disabled']), { title: 'field' });
+    assert.equal(attrs[0].value, 'width:400px');
+    assert.deepEqual(getNativeAttributes([attr('style'), attr('data-style', 'kept')]), { 'data-style': 'kept' });
 });

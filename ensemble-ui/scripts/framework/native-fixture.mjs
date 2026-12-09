@@ -162,9 +162,13 @@ export async function runNativeContracts(mode, tags) {
         resize.remove();
         const scheme=document.documentElement.getAttribute('data-eui-scheme');
         document.documentElement.setAttribute('data-eui-scheme','dark');
-        const pills=add(main,'eui-chips',{defaultValue:['One','Two'],data:['One','Two']});
-        pills.style.display='block';pills.style.width='360px';
+        const pills=add(main,'eui-chips',{defaultValue:['One','Two'],data:['One','Two'],styleValue:'--eui-qa-chip-internal: retained'},{style:'display:block;width:360px;--eui-qa-host-only: chips'});
         await ready(pills,'.chips-box .chip > eui-icon svg');
+        const chipFrame=pills.querySelector('.chips');
+        equal([pills.style.width,pills.style.display,pills.style.getPropertyValue('--eui-qa-host-only').trim(),chipFrame.style.getPropertyValue('--eui-qa-chip-internal').trim(),pills.querySelector('eui-input').style.getPropertyValue('--eui-qa-host-only')],['360px','block','chips','retained',''],'Chips host and internal CSS separation');
+        pills.nativeAttrs={'data-eui-qa-styled':'updated'};
+        await until(()=>pills.querySelector('input')?.getAttribute('data-eui-qa-styled')==='updated','styled Chips reactive update');
+        equal(pills.style.width,'360px','styled Chips host width retained');
         const dimensions=el=>{const r=el.getBoundingClientRect();return [Math.round(r.width*100)/100,Math.round(r.height*100)/100];};
         const preview=pills.querySelector('.chips-box .chip > eui-icon');
         const inspectRemove=icon=>{
@@ -186,8 +190,7 @@ export async function runNativeContracts(mode, tags) {
         equal(inspectRemove(menuIcon),previewArt,'same chip artwork, variant and dimensions');
         await pills.close();pills.remove();await settle();
         if(scheme===null)document.documentElement.removeAttribute('data-eui-scheme');else document.documentElement.setAttribute('data-eui-scheme',scheme);
-        const header=add(main,'eui-calendar-header',{selectedDate:new Date(2024,1,8),calendarViewMode:'week'});
-        header.style.display='block';header.style.width='640px';
+        const header=add(main,'eui-calendar-header',{selectedDate:new Date(2024,1,8),calendarViewMode:'week'},{style:'display:block;width:640px'});
         await ready(header,'.previous-button eui-icon svg');
         await until(()=>!!header.querySelector('.next-button eui-icon svg'),'both Calendar arrows rendered');
         const calendarArrows=()=>['.previous-button','.next-button'].map(sel=>{

@@ -1,0 +1,76 @@
+{
+  "root": "C:\\TReop\\U_and_I - Copy\\ensemble-ui",
+  "node": "v22.23.2",
+  "version": "0.0.101",
+  "source": {
+    "file": "packages/core/utils/helpers/nativeAttributes.ts",
+    "old": 0,
+    "corrected": 1,
+    "sha256": "10054541aa89528ae1680ec6c41bcc3bec9a132a857543a221fbf2dbdb200d00",
+    "modified": "2026-12-08T13:42:35.765Z"
+  },
+  "groups": [
+    {
+      "name": "lazy",
+      "dir": "dist/esm",
+      "required": true,
+      "files": [
+        {
+          "file": "dist/esm/parseStyle-DaA7xqBK.js",
+          "old": 1,
+          "corrected": 0,
+          "sha256": "ee188174c68f4c4062e02c061e3bafd2a8f0713f070ee501046a5b0934d364f7",
+          "modified": "2026-12-08T13:23:03.962Z"
+        }
+      ],
+      "status": "old-signature-found"
+    },
+    {
+      "name": "individual",
+      "dir": "dist/components",
+      "required": true,
+      "files": [
+        {
+          "file": "dist/components/p-D3eU8x-G.js",
+          "old": 1,
+          "corrected": 0,
+          "sha256": "da831615f93ab580200517691ea86e56e8d43e2472bf6ffd7c6c393242de8440",
+          "modified": "2026-12-08T13:23:03.965Z"
+        }
+      ],
+      "status": "old-signature-found"
+    },
+    {
+      "name": "public-esm",
+      "dir": "dist/ensemble-ui",
+      "required": false,
+      "files": [
+        {
+          "file": "dist/ensemble-ui/p-DaA7xqBK.js",
+          "old": 1,
+          "corrected": 0,
+          "sha256": "e29fd6b6878b44fc47576ade03bccbbe9cacb1d4592820260a6706e2e7db7998",
+          "modified": "2026-12-08T13:23:03.968Z"
+        }
+      ],
+      "status": "old-signature-found"
+    },
+    {
+      "name": "compiled-helper",
+      "dir": "dist/packages",
+      "required": false,
+      "files": [
+        {
+          "file": "dist/packages/core/utils/helpers/nativeAttributes.js",
+          "old": 1,
+          "corrected": 0,
+          "sha256": "8166d0e900b31aa3257671b85792eda594a79f669ce5c2f95b6ab6abad768bcf",
+          "modified": "2026-12-08T13:23:03.957Z"
+        }
+      ],
+      "status": "old-signature-found"
+    }
+  ],
+  "passed": false,
+  "scope": "Static signature scan of this repository, not a proof of loaded browser modules or freshness. Unknown means inconclusive."
+}

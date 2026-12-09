@@ -1,4 +1,4 @@
-const sharedExclusions = ['class', 'styleValue', 'nativeAttrs'] as const;
+const sharedExclusions = ['class', 'style', 'styleValue', 'nativeAttrs'] as const;
 const exclusionCache = new Map<string, Set<string>>();
 
 // Call sites often supply a fresh array of the same component-owned names on
@@ -23,7 +23,9 @@ function excludedNames(exclusions: readonly string[]): Set<string> {
 /**
  * Copy host attributes to an internal element, excluding component-owned attributes.
  * HTML attribute names are case-insensitive; Stencil also uses kebab-case aliases.
- * Keep native values as strings (including empty boolean attributes).
+ * Keep forwarded native values as strings (including empty boolean attributes).
+ * Host CSS stays on the host: a raw style attribute is not a Stencil style object.
+ * Internal styling is supplied separately through styleValue/nativeAttrs.
  * Explicit nativeAttrs are applied separately by the component.
  */
 export function getNativeAttributes(

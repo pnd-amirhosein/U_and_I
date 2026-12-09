@@ -10,6 +10,10 @@
 
 - Initialize Datepicker's retained popup as inert in JSX and keep it inert through positioning; restore declarative state on close. Native browser regression now also requires initial inertness. Isolate native reset action targets in Dropdown and Datepicker E2E fixtures, require actual trusted reset activation and restored editor/form values, and report bounded failure evidence. The Dropdown source reset contract passes a new uncontrolled-object regression; the original browser timeout cause remains unconfirmed pending local rerun. No API, token, dependency or export changes.
 
+### v0.0.101 styled-host regression correction
+
+- Maintainer verified 830/830 strict Node tests, 78/78 compiled rows and 16/16 E2E workflows (80/80 checkpoints) after the E2E correction. The representative native diagnostic still failed for styled Chips in both registration modes with an indexed CSSStyleDeclaration setter error. Exclude the raw HTML `style` attribute at the shared host-attribute forwarding boundary, keeping host CSS on the host, `styleValue` on its existing internal target and explicit `nativeAttrs` precedence unchanged. Add direct and source-render regression tests, require styled-host initial/update evidence for all 39 compiled registrations in both modes, and retain the original native chip artwork, Datepicker, Textarea and Calendar checks. Fresh compiled browser confirmation is still required; explicit raw `nativeAttrs.style` strings outside Side Nav are not certified by this host-style fix.
+
 ## 0.0.100
 
 ### EUI-11.02 · Compiled Stencil integration

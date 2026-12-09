@@ -15,7 +15,7 @@ export function inspectCompiledReport(report,version,plan){
     assert.deepEqual(mode.browserErrors,[],`${mode.mode}: browser errors`);same(mode.rows?.map(r=>r.tag),tags,`${mode.mode}: completed rows`);
     for(const row of plan){
       const actual=mode.rows.find(r=>r.tag===row.tag),label=`${mode.mode}/${row.tag}`;
-      for(const field of ['passed','propertyUpdate','removed','remounted'])assert.equal(actual[field],true,`${label}: ${field}`);
+      for(const field of ['passed','propertyUpdate','hostStyleProbe','removed','remounted'])assert.equal(actual[field],true,`${label}: ${field}`);
       for(const field of ['methods','slots','eventProbes','methodProbes'])same(actual[field],row[field],`${label}: ${field}`);
       same(actual.properties,row.props,`${label}: properties`);
       assert.equal(actual.popupCleanup,row.popupTarget?true:null,`${label}: popupCleanup`);
@@ -23,5 +23,5 @@ export function inspectCompiledReport(report,version,plan){
       assert.equal(actual.error,undefined,`${label}: unexpected error`);
     }
   }
-  return {modes:2,components:tags.length,mountCycles:tags.length*4,propertyPresence:plan.reduce((n,r)=>n+r.props.length,0)*2,methodPresence:plan.reduce((n,r)=>n+r.methods.length,0)*2,slotPlacements:plan.reduce((n,r)=>n+r.slots.length,0)*2,eventProbes:plan.reduce((n,r)=>n+r.eventProbes.length,0)*2,methodProbes:plan.reduce((n,r)=>n+r.methodProbes.length,0)*2,popupCleanups:plan.filter(r=>r.popupTarget).length*2};
+  return {modes:2,components:tags.length,mountCycles:tags.length*4,hostStyleProbes:tags.length*2,propertyPresence:plan.reduce((n,r)=>n+r.props.length,0)*2,methodPresence:plan.reduce((n,r)=>n+r.methods.length,0)*2,slotPlacements:plan.reduce((n,r)=>n+r.slots.length,0)*2,eventProbes:plan.reduce((n,r)=>n+r.eventProbes.length,0)*2,methodProbes:plan.reduce((n,r)=>n+r.methodProbes.length,0)*2,popupCleanups:plan.filter(r=>r.popupTarget).length*2};
 }

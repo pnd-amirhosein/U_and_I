@@ -30,6 +30,8 @@ Use explicit property types, meaningful defaults and JSDoc for units, nullabilit
 
 `nativeAttrs` remains an escape hatch, not a substitute for core interaction props. Future migration must define a forwarding allow/exclusion policy, prevent duplicated IDs and ensure forwarded attributes cannot bypass disabled/readonly behavior. Preserve current precedence until reviewed. Do not claim ARIA or native form support solely because attributes are forwarded.
 
+Normal HTML `style` belongs to the custom-element host, including layout and inherited custom properties. It must not be copied as a raw CSS string into rendered Stencil VDOM. Use `styleValue` for declaration text on the component's documented internal target. Explicit `nativeAttrs` remains a separate escape hatch with component-specific precedence; raw CSS strings in `nativeAttrs.style` are not a universally verified contract.
+
 Use `unknown` for arbitrary input internally, narrow before reading and preserve original objects in selection events. Export named public types through supported package entry points when implemented. Narrowing public `any` to `unknown` can break TypeScript consumers; review examples and declarations before changing it. Do not advertise generic component type inference unless every supported wrapper actually supports it.
 
 ## 3. Value contracts (EUI-3.02 / 3.04)

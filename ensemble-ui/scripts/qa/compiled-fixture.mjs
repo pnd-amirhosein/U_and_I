@@ -49,6 +49,18 @@ async function rendered(host,row){
   await waitForCondition(()=>!!find(host,row.selector),`${row.tag} rendered ${row.selector}`);
   await settle();
 }
+// Inline declarations on a host belong to that host, not its rendered VDOM.
+const hostStyleKey='--eui-qa-host-only';
+function assertHostStyle(host,value){
+  assert(host.style.getPropertyValue(hostStyleKey).trim()===value,`${host.localName}: host style retained`);
+  const inspect=root=>{
+    for(const node of root.querySelectorAll('*')){
+      assert(!node.style?.getPropertyValue(hostStyleKey),`${host.localName}: host CSS copied to ${node.localName}`);
+      if(node.shadowRoot)inspect(node.shadowRoot);
+    }
+  };
+  inspect(host);if(host.shadowRoot)inspect(host.shadowRoot);
+}
 function slotPlaced(host,target,child){
   const outlet=find(host,target);
   return !!outlet&&(outlet.localName==='slot'?outlet.assignedNodes({flatten:true}).includes(child):outlet.contains(child));
@@ -133,12 +145,15 @@ export async function runCompiledContracts(mode,plan,recipes,factories){
   try{
     registered=await registerNative(mode,plan.map(r=>r.tag),customElements,path=>import(path),window);
     for(const row of plan){
-      let host;const result={tag:row.tag,passed:false,properties:[],methods:[],slots:[],eventProbes:[],methodProbes:[],propertyUpdate:false,removed:false,remounted:false,popupCleanup:row.popupTarget?false:null};rows.push(result);
+      let host;const result={tag:row.tag,passed:false,properties:[],methods:[],slots:[],eventProbes:[],methodProbes:[],propertyUpdate:false,hostStyleProbe:false,removed:false,remounted:false,popupCleanup:row.popupTarget?false:null};rows.push(result);
       try{
         stage=`${row.tag}: initial render`;
         const fixture=createHost(row,recipes,factories);host=fixture.host;
         const seed={...(host.nativeAttrs??{})};host.nativeAttrs={...seed,'data-eui-compiled-probe':'before'};
+        host.style.setProperty(hostStyleKey,'initial');
+        if(row.tag==='eui-chips'||row.tag==='eui-dropdown'){host.style.display='block';host.style.width='360px';}
         main.append(host);await rendered(host,row);
+        assertHostStyle(host,'initial');
         await waitForCondition(()=>!!find(host,'[data-eui-compiled-probe="before"]'),`${row.tag} initial nativeAttrs forwarding`);
         stage=`${row.tag}: public surface`;
         for(const name of row.props){assert(name in host,`${row.tag}.${name} missing property`);result.properties.push(name);}
@@ -146,8 +161,12 @@ export async function runCompiledContracts(mode,plan,recipes,factories){
         for(const {name,child} of fixture.supplied){await waitForCondition(()=>slotPlaced(host,row.slotTargets[name],child),`${row.tag} slot ${name||'default'}`);result.slots.push(name);}
         stage=`${row.tag}: rendered property update`;
         if(row.tag==='eui-side-nav')await waitForCondition(()=>!!host.style.getPropertyValue('--snv-rail-width'),'Side Nav measured before nativeAttrs replacement');
+        host.style.setProperty(hostStyleKey,'updated');
         host.nativeAttrs={...seed,'data-eui-compiled-probe':'after'};
         await waitForCondition(()=>!!find(host,'[data-eui-compiled-probe="after"]')&&!find(host,'[data-eui-compiled-probe="before"]'),`${row.tag} nativeAttrs replacement`);result.propertyUpdate=true;
+        assertHostStyle(host,'updated');
+        if(row.tag==='eui-chips'||row.tag==='eui-dropdown')assert(host.style.width==='360px'&&host.style.display==='block',`${row.tag}: styled host geometry retained`);
+        result.hostStyleProbe=true;
         if(row.tag==='eui-side-nav'){stage=`${row.tag}: measured host and panel styles`;await sideNavStyles(host,seed);result.styleProbe=true;}
         stage=`${row.tag}: representative behavior`;
         const probes=await behavioral(host,row);result.eventProbes=probes.events;result.methodProbes=probes.methods;

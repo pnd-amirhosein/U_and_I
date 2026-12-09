@@ -14,7 +14,7 @@ import { inspectCompiledReport } from './qa/compiled-report.mjs';
 import { withDeadline } from './qa/deadline.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const pkg=JSON.parse(readFileSync(resolve(root,'package.json'),'utf8'));
-const report={schema:1,sourceVersion:pkg.version,freshnessVerified:false,method:'Real compiled custom elements in separate fresh Chromium pages; two registration modes. Concrete rendered selectors, nativeAttrs replacement, property/method presence, slot placement, selected behavior and removal/fresh remount and detached popup cleanup. Not exhaustive event/property behavior or resource-leak proof.',browser:null,tags:[],results:[],passed:false};
+const report={schema:1,sourceVersion:pkg.version,freshnessVerified:false,method:'Real compiled custom elements in separate fresh Chromium pages; two registration modes. Concrete rendered selectors, styled host initial render and update, nativeAttrs replacement, property/method presence, slot placement, selected behavior and removal/fresh remount and detached popup cleanup. Not exhaustive event/property behavior or resource-leak proof.',browser:null,tags:[],results:[],passed:false};
 let server,browser;
 const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.woff2':'font/woff2','.woff':'font/woff','.svg':'image/svg+xml'};
 const files=new Map(['/scripts/qa/compiled-fixture.mjs','/scripts/qa/compiled-plan.mjs','/scripts/qa/deadline.mjs','/scripts/framework/native-fixture.mjs'].map(p=>[p,p.slice(1)]));files.set('/qa/card.svg','scripts/playground/card.svg');

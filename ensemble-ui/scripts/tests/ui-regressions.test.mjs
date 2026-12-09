@@ -204,3 +204,40 @@ test('Calendar navigator arrows have identical artwork and fixed geometry indepe
         assert.deepEqual(nodes(nav.render(), n => n.tag === 'eui-icon').map(n => [n.props.name, n.props.type]), [['chevron-left', 'mini'], ['chevron-right', 'mini']]);
     }
 });
+
+
+test('styled selector hosts never forward CSS strings into nested Stencil editors', () => {
+    for (const [folder, name] of [['chips','EUIChips'],['dropdown','EUIDropdown'],['autocomplete','EUIAutoComplete'],['datepicker','EUIDatepicker']]) {
+        const c = component(folder,name);
+        c.styleValue = 'color: red; --qa-internal: yes';
+        c.nativeAttrs = { 'data-qa': 'initial' };
+        c.hostEl.attributes = [{name:'style',value:'display:block;width:360px;--qa-host:yes'},{name:'title',value:'Host title'}];
+        for (const state of ['initial','updated']) {
+            c.nativeAttrs = {'data-qa':state};
+            const view = c.render();
+            const editor = nodes(view,n=>n.tag==='eui-input')[0];
+            assert.ok(editor,folder);
+            assert.equal(editor.props.style,undefined,folder);
+            assert.equal(editor.props.title,'Host title',folder);
+            assert.equal(editor.props['data-qa'],state,folder);
+            assert.deepEqual(view.props.style,{color:'red','--qa-internal':'yes'},folder);
+            c.hostEl.attributes[0].value='width:400px;--qa-host:changed';
+        }
+    }
+});
+
+test('styled primitive and Calendar hosts keep their own styleValue object and native attributes', () => {
+    for (const [folder,name,tag] of [['button','EUIButton','button'],['input','EUIInput','input'],['textarea','EUITextarea','textarea'],['calendars/eui-calendar-body/eui-calendar-header','EUICalendarHeader','div']]) {
+        const c=component(folder,name);
+        c.hostEl.attributes=[{name:'style',value:'width:640px;--qa-host:yes'},{name:'data-qa-host',value:'kept'}];
+        c.styleValue='color: red; --qa-internal: yes';
+        c.nativeAttrs={'data-qa-explicit':'kept'};
+        const view=c.render();
+        const all=nodes(view,()=>true);
+        assert.ok(all.some(n=>n.tag===tag),folder);
+        assert.ok(all.every(n=>typeof n.props.style!=='string'),folder);
+        assert.ok(all.some(n=>n.props.style?.['--qa-internal']==='yes'),folder);
+        assert.ok(all.some(n=>n.props['data-qa-host']==='kept'&&n.props['data-qa-explicit']==='kept'),folder);
+        assert.ok(all.every(n=>!n.props.style?.['--qa-host']),folder);
+    }
+});
