@@ -16,7 +16,7 @@ import {readRecipes} from '../metadata/example-reference.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url)),version=JSON.parse(readFileSync(join(root,'package.json'),'utf8')).version;
 const source=sourceComponents(root),tags=source.map(c=>c.tag).sort(),catalog=readCatalog(root,tags),compiledPlan=makeCompiledPlan(source,catalog,readRecipes(root,catalog,source));
 const context={version,tags,compiledPlan};
-const old="const x=['class','styleValue','nativeAttrs'];",corrected="const x=['class','style','styleValue','nativeAttrs'];";
+const old="const x=['class','styleValue','nativeAttrs'];",styleOnly="const x=['class','style','styleValue','nativeAttrs'];",corrected="const x=['class','style','styleValue','nativeAttrs','ref','key'];";
 const helper='packages/core/utils/helpers/nativeAttributes.ts',families=['dist/esm','dist/components','dist/ensemble-ui','dist/packages'];
 function buildFixture(t){
   const dir=mkdtempSync(join(tmpdir(),'eui-browser-build-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));
@@ -27,10 +27,10 @@ function buildFixture(t){
 }
 test('browser build guard rejects the exact stale helper incident in every output family',t=>{
   const {dir,write}=buildFixture(t);assert.equal(inspectBrowserBuild(dir).passed,true);
-  for(const f of families){write(`${f}/helper.js`,old);const r=inspectBrowserBuild(dir);assert.equal(r.passed,false);assert.equal(r.families.find(x=>x.dir===f).passed,false);write(`${f}/helper.js`,corrected);}
+  for(const f of families)for(const stale of [old,styleOnly]){write(`${f}/helper.js`,stale);const r=inspectBrowserBuild(dir);assert.equal(r.passed,false);assert.equal(r.families.find(x=>x.dir===f).passed,false);write(`${f}/helper.js`,corrected);}
 });
 test('browser build guard rejects missing or unrecognizable signatures and mixed leftovers',t=>{
-  const {dir,write}=buildFixture(t);write('dist/esm/old.js',old);assert.equal(inspectBrowserBuild(dir).passed,false);rmSync(join(dir,'dist/esm/old.js'));write('dist/esm/helper.js','export {};');assert.equal(inspectBrowserBuild(dir).passed,false);write('dist/esm/helper.js',corrected);rmSync(join(dir,'loader/index.js'));assert.equal(inspectBrowserBuild(dir).passed,false);
+  const {dir,write}=buildFixture(t);write('dist/esm/old.js',styleOnly);assert.equal(inspectBrowserBuild(dir).passed,false);rmSync(join(dir,'dist/esm/old.js'));write('dist/esm/helper.js','export {};');assert.equal(inspectBrowserBuild(dir).passed,false);write('dist/esm/helper.js',corrected);rmSync(join(dir,'loader/index.js'));assert.equal(inspectBrowserBuild(dir).passed,false);
 });
 test('browser build guard records stable bytes, detects changes and rejects metadata version mismatch',t=>{
   const {dir,write}=buildFixture(t),a=inspectBrowserBuild(dir);assert.equal(a.passed,true);assert.equal(a.freshnessVerified,false);assert.equal(inspectBrowserBuild(dir).artifactDigest,a.artifactDigest);write('dist/ensemble-ui/ensemble-ui.css','body{color:red}');assert.notEqual(inspectBrowserBuild(dir).artifactDigest,a.artifactDigest);write('dist/metadata/manifest.json',JSON.stringify({packageVersion:'0.0.101',components:{}}));assert.match(inspectBrowserBuild(dir).error,/Metadata version mismatch/);

@@ -7,17 +7,17 @@
     "file": "packages/core/utils/helpers/nativeAttributes.ts",
     "old": 0,
     "corrected": 1,
-    "sha256": "10054541aa89528ae1680ec6c41bcc3bec9a132a857543a221fbf2dbdb200d00"
+    "sha256": "8291c0eb119fadc109eaeabf8f1f5ba71d9145612433ef08a32fd1a5fa2ff69b"
   },
   "families": [
     {
       "dir": "dist/esm",
       "files": [
         {
-          "file": "dist/esm/parseStyle-CqP05mio.js",
+          "file": "dist/esm/parseStyle-DGXrWp65.js",
           "old": 0,
           "corrected": 1,
-          "sha256": "331b499ba56a81c08da4dc3df400b531bead972c702d1de4485bb3d59243849b"
+          "sha256": "0ef5bde676128b946aa4759006f3d910f7a47aff8162338b3b56e9b9ccffd679"
         }
       ],
       "passed": true
@@ -26,10 +26,10 @@
       "dir": "dist/components",
       "files": [
         {
-          "file": "dist/components/p-CySH5bBD.js",
+          "file": "dist/components/p-Bjf8KBrD.js",
           "old": 0,
           "corrected": 1,
-          "sha256": "7c269a33ac8ec41d2172750bec79dd8dc4b6c8f23cf5b5eadbdfe70e049c8881"
+          "sha256": "621467a8f99a4a7d8c71a5f2bce7413d319932e4988d430617eddf2eb810cf49"
         }
       ],
       "passed": true
@@ -38,10 +38,10 @@
       "dir": "dist/ensemble-ui",
       "files": [
         {
-          "file": "dist/ensemble-ui/p-CqP05mio.js",
+          "file": "dist/ensemble-ui/p-DGXrWp65.js",
           "old": 0,
           "corrected": 1,
-          "sha256": "ddf39cca7355a21865b171e889a4f59ca4912fa732033748b7fca8868f37c2e7"
+          "sha256": "74e12dcd1cedca721a4bb79b7a07b2cc80f9340606cf78c41cf925c3591e0534"
         }
       ],
       "passed": true
@@ -53,13 +53,13 @@
           "file": "dist/packages/core/utils/helpers/nativeAttributes.js",
           "old": 0,
           "corrected": 1,
-          "sha256": "9808c917e86d31d99870b0eb74469849b88ee84871f6a28ae2b98fb0cda94e95"
+          "sha256": "be6ae5ed606764fe14bb9d3747747d528d34e1f4a62348f9379e8bbbf5a93aa7"
         }
       ],
       "passed": true
     }
   ],
-  "artifactDigest": "eae784a6fa63c45d35f1515ba6985846a13f13d708cf85e36dd03429ac892138",
+  "artifactDigest": "e59fedf6ff03420f6effdcc0ea7a3582ae395dc954b47bd37b5fa15bae21fda5",
   "artifactFiles": 535,
-  "scope": "Targeted host-style helper signature and hash of dist/loader bytes; not comprehensive source-to-build provenance."
+  "scope": "Targeted host-style and ref/key helper signature and hash of dist/loader bytes; not comprehensive source-to-build provenance."
 }

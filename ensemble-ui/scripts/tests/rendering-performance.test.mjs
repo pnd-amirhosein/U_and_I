@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import { component, evaluateSource, root } from './helpers/component-source.mjs';
+import { component, evaluateSource, nodes, root } from './helpers/component-source.mjs';
 const modules = new Map();
 function helper(name) {
     if (!modules.has(name)) modules.set(name, evaluateSource(join(root, `packages/core/utils/helpers/${name}.ts`), id => helper(id.slice(2))));
@@ -83,4 +83,22 @@ test('radio tab-stop synchronization avoids redundant writes and repairs selecti
     entries[0].checked=false;entries[1].checked=true;syncRadioTabStops(group);assert.equal(writes,5);assert.deepEqual(entries.map(e=>e.input.tabIndex),[-1,0,-1]);
     entries[1].disabled=true;syncRadioTabStops(group);assert.equal(writes,7);assert.deepEqual(entries.map(e=>e.input.tabIndex),[0,-1,-1]);
     entries[2]=make();syncRadioTabStops(group);assert.equal(writes,8);
+});
+
+// An older framework hydration path can serialize a reserved ref onto a custom host.
+test('Input keeps its actual JSX ref callback when the host contains framework metadata', () => {
+    const c=component('input','EUIInput');
+    const attributes=[{name:'ref',value:'[object Object]'},{name:'key',value:'row-1'},
+        {name:'name',value:'customer'},{name:'aria-label',value:'Customer'},{name:'data-test',value:'kept'}];
+    c.hostEl.attributes=attributes;
+    const [editor]=nodes(c.render(),node=>node.tag==='input');
+    assert.equal(typeof editor.props.ref,'function');
+    assert.equal(editor.props.key,undefined);
+    assert.equal(editor.props.name,'customer');
+    assert.equal(editor.props['aria-label'],'Customer');
+    assert.equal(editor.props['data-test'],'kept');
+    const native={value:'seed'};
+    editor.props.ref(native);
+    assert.equal(c.inputEl,native);
+    assert.equal(attributes[0].value,'[object Object]');
 });

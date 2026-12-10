@@ -75,3 +75,14 @@ test('keeps ordinary host style on the host instead of forwarding CSS strings', 
     assert.equal(attrs[0].value, 'width:400px');
     assert.deepEqual(getNativeAttributes([attr('style'), attr('data-style', 'kept')]), { 'data-style': 'kept' });
 });
+
+
+test('does not forward framework ref and key metadata as native attributes', () => {
+    const attributes = [attr('ref', '[object Object]'), attr('REF', 'callback'),
+        attr('key', 'item'), attr('KEY', 'item-2'), attr('data-ref', 'kept'),
+        attr('data-key', 'kept'), attr('aria-label', 'Field'), attr('name', 'customer')];
+    assert.deepEqual(getNativeAttributes(attributes), {
+        'data-ref': 'kept', 'data-key': 'kept', 'aria-label': 'Field', name: 'customer',
+    });
+    assert.equal(attributes[0].value, '[object Object]');
+});
