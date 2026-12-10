@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.0.105
+
+### EUI-11.07 · Framework consumer matrix
+
+- Extend actual isolated npm tarball consumer diagnostics with locked and selected lower/alternate framework profiles, strict peer resolution and version evidence, Angular raw/wrapper Forms, React Hook Form and VeeValidate hydration with trusted edit, accepted model and teardown checks. Carry forward the boxless Slider accessibility measurement correction. No runtime, CSS, public API or library/showcase dependency changes. Local install/browser evidence required; no exhaustive peer or Angular SSR certification.
+
+## 0.0.104
+
+### EUI-11.06 · Accessibility verification
+
+- Add opt-in Chromium rendered accessibility matrix, 40 cases in both registration modes, role/name matching, real keyboard focus and states, sampled solid text contrast, 320px reflow, forced-colors emulation and explicit manual review. Preserve accepted visual fixture bytes and all existing diagnostics. No runtime, CSS, public API or dependency changes. Local browser and human evidence required; not WCAG certification.
+
 ## 0.0.103
 
 ### EUI-11.05 · Visual regression testing

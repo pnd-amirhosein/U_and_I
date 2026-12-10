@@ -1,0 +1,6086 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.105",
+  "freshnessVerified": false,
+  "consumerInventoryChecked": true,
+  "passed": true,
+  "differences": [],
+  "method": "Read-only source inventory, explicit file/diagnostic classification and reviewed fixture scope. Lexical declarations are not executed test totals; no browser, code coverage or behavioral certification.",
+  "totals": {
+    "testFiles": 87,
+    "lexicalDeclarations": 823,
+    "layers": {
+      "direct-unit": 10,
+      "mocked-source": 43,
+      "static-contract": 8,
+      "mixed-tooling": 26
+    },
+    "diagnostics": 43,
+    "externalFixtures": 8,
+    "components": 39,
+    "compiledFixturesPlanned": 39,
+    "representativeNativeFixtures": 14,
+    "withoutRepresentativeNativeFixture": 25
+  },
+  "tests": [
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/package-exports.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 8,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/cleanup.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 1,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/angular-dev-package.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 15,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/performance-audit.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 6,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/icon-loading.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 9,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/font-delivery.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 5,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/performance-budgets.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 9,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/framework-audit.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 7,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/native-integration.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 5,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/angular-wrapper-contracts.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 6,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/react-forms.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 10,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/vue-forms.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 7,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/ssr-contracts.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 10,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/package-layout.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 9,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/framework-review.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 12,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/metadata-audit.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 10,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/metadata-discovery.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 9,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/property-documentation.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 7,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/member-documentation.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 7,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/slot-documentation.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 7,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/token-style-reference.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 7,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/framework-examples.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 8,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/playground.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 12,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/installation-reference.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 10,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/documentation-reference.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 12,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/qa-infrastructure.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 10,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/compiled-integration.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 10,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/e2e-integration.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 9,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/browser-matrix.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 9,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/visual-regression.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 12,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/a11y-matrix.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 12,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "tooling",
+      "file": "scripts/tests/consumer-matrix.test.mjs",
+      "layer": "mixed-tooling",
+      "lexicalDeclarations": 10,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/native-attributes.test.ts",
+      "layer": "direct-unit",
+      "lexicalDeclarations": 8,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/class-names.test.ts",
+      "layer": "direct-unit",
+      "lexicalDeclarations": 5,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/parse-style.test.ts",
+      "layer": "direct-unit",
+      "lexicalDeclarations": 11,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/events.test.ts",
+      "layer": "direct-unit",
+      "lexicalDeclarations": 7,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/icon-paint.test.ts",
+      "layer": "direct-unit",
+      "lexicalDeclarations": 7,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/values.test.ts",
+      "layer": "direct-unit",
+      "lexicalDeclarations": 15,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/lifecycle.test.ts",
+      "layer": "direct-unit",
+      "lexicalDeclarations": 8,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/overlay-position.test.ts",
+      "layer": "direct-unit",
+      "lexicalDeclarations": 12,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/type-contracts.test.ts",
+      "layer": "direct-unit",
+      "lexicalDeclarations": 8,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/shared-architecture.test.ts",
+      "layer": "direct-unit",
+      "lexicalDeclarations": 8,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/property-contracts.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 10,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/event-contracts.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 14,
+      "nonLiteralNames": 2
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/value-ownership.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 21,
+      "nonLiteralNames": 4
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/interaction-states.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 14,
+      "nonLiteralNames": 3
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/validation-contracts.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 9,
+      "nonLiteralNames": 7
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/public-methods.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 13,
+      "nonLiteralNames": 6
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/api-compatibility.test.mjs",
+      "layer": "static-contract",
+      "lexicalDeclarations": 9,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/token-audit.test.mjs",
+      "layer": "static-contract",
+      "lexicalDeclarations": 6,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/token-references.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 4,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/semantic-tokens.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 6,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/component-tokens.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 6,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/runtime-theme.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 25,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/color-scheme.test.mjs",
+      "layer": "static-contract",
+      "lexicalDeclarations": 4,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/custom-branding.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 7,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/typography-theme.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 5,
+      "nonLiteralNames": 1
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/token-generation.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 10,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/css-audit.test.mjs",
+      "layer": "static-contract",
+      "lexicalDeclarations": 6,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/css-isolation.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 9,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/css-specificity.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 7,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/css-foundations.test.mjs",
+      "layer": "static-contract",
+      "lexicalDeclarations": 6,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/token-adoption.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 4,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/css-responsive.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 7,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/css-rtl.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 4,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/css-compatibility.test.mjs",
+      "layer": "static-contract",
+      "lexicalDeclarations": 9,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/accessibility-audit.test.mjs",
+      "layer": "static-contract",
+      "lexicalDeclarations": 6,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/accessibility-semantics.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 9,
+      "nonLiteralNames": 3
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/ui-regressions.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 13,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/focus-calendar.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 11,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/selection-accessibility.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 15,
+      "nonLiteralNames": 5
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/navigation-accessibility.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 10,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/overlay-accessibility.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 8,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/native-forms.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 16,
+      "nonLiteralNames": 1
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/angular-forms.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 16,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/visual-accessibility.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 14,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/accessibility-review.test.mjs",
+      "layer": "static-contract",
+      "lexicalDeclarations": 8,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/text-hardening.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 12,
+      "nonLiteralNames": 8
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/navigation-hardening.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 19,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/calendar-hardening.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 15,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/numeric-hardening.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 15,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/feedback-hardening.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 13,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/presentation-hardening.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 15,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/rendering-performance.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 6,
+      "nonLiteralNames": 1
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/list-performance.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 7,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/calendar-performance.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 7,
+      "nonLiteralNames": 0
+    },
+    {
+      "suite": "unit",
+      "file": "scripts/tests/resource-lifetimes.test.mjs",
+      "layer": "mocked-source",
+      "lexicalDeclarations": 4,
+      "nonLiteralNames": 0
+    }
+  ],
+  "commands": [
+    {
+      "name": "audit:accessibility",
+      "layer": "static-audit",
+      "prerequisite": "source and existing generated artifacts where applicable",
+      "scope": "Source, configuration or generated-artifact consistency."
+    },
+    {
+      "name": "audit:css",
+      "layer": "static-audit",
+      "prerequisite": "source and existing generated artifacts where applicable",
+      "scope": "Source, configuration or generated-artifact consistency."
+    },
+    {
+      "name": "audit:frameworks",
+      "layer": "static-audit",
+      "prerequisite": "source and existing generated artifacts where applicable",
+      "scope": "Source, configuration or generated-artifact consistency."
+    },
+    {
+      "name": "audit:metadata",
+      "layer": "static-audit",
+      "prerequisite": "source and existing generated artifacts where applicable",
+      "scope": "Source, configuration or generated-artifact consistency."
+    },
+    {
+      "name": "audit:performance",
+      "layer": "performance",
+      "prerequisite": "development dependencies; compiled output/browser where applicable",
+      "scope": "Performance diagnostic or budget gate; no runtime behavior certification."
+    },
+    {
+      "name": "audit:qa",
+      "layer": "static-audit",
+      "prerequisite": "source and existing generated artifacts where applicable",
+      "scope": "Source, configuration or generated-artifact consistency."
+    },
+    {
+      "name": "audit:resources",
+      "layer": "performance",
+      "prerequisite": "development dependencies; compiled output/browser where applicable",
+      "scope": "Performance diagnostic or budget gate; no runtime behavior certification."
+    },
+    {
+      "name": "audit:tokens",
+      "layer": "static-audit",
+      "prerequisite": "source and existing generated artifacts where applicable",
+      "scope": "Source, configuration or generated-artifact consistency."
+    },
+    {
+      "name": "benchmark:browser",
+      "layer": "performance",
+      "prerequisite": "development dependencies; compiled output/browser where applicable",
+      "scope": "Performance diagnostic or budget gate; no runtime behavior certification."
+    },
+    {
+      "name": "benchmark:computation",
+      "layer": "performance",
+      "prerequisite": "development dependencies; compiled output/browser where applicable",
+      "scope": "Performance diagnostic or budget gate; no runtime behavior certification."
+    },
+    {
+      "name": "benchmark:lists",
+      "layer": "performance",
+      "prerequisite": "development dependencies; compiled output/browser where applicable",
+      "scope": "Performance diagnostic or budget gate; no runtime behavior certification."
+    },
+    {
+      "name": "benchmark:rendering",
+      "layer": "performance",
+      "prerequisite": "development dependencies; compiled output/browser where applicable",
+      "scope": "Performance diagnostic or budget gate; no runtime behavior certification."
+    },
+    {
+      "name": "check:examples:types",
+      "layer": "type-contract",
+      "prerequisite": "generated declarations and TypeScript",
+      "scope": "Example compilation checks, not rendered behavior."
+    },
+    {
+      "name": "pack:check",
+      "layer": "distribution",
+      "prerequisite": "complete compiled output",
+      "scope": "Package layout and export evidence, not fresh compilation."
+    },
+    {
+      "name": "test:angular:forms",
+      "layer": "framework-browser",
+      "prerequisite": "complete build and synchronized Angular consumer with Karma/Chrome",
+      "scope": "Actual wrappers or form integration; pinned consumer environment."
+    },
+    {
+      "name": "test:angular:wrappers",
+      "layer": "framework-browser",
+      "prerequisite": "complete build and synchronized Angular consumer with Karma/Chrome",
+      "scope": "Actual wrappers or form integration; pinned consumer environment."
+    },
+    {
+      "name": "test:browser:a11y",
+      "layer": "compiled-browser",
+      "prerequisite": "complete build and Chromium",
+      "scope": "Representative accessibility and native form smoke, not AT certification."
+    },
+    {
+      "name": "test:browser:a11y:matrix",
+      "layer": "compiled-browser",
+      "prerequisite": "verified fresh build; isolated Playwright 1.58.2 Chromium; human review for manual checks",
+      "scope": "40 representative accessibility cases in two registration modes, role/name, keyboard, focus, sampled contrast, reflow and forced colors; manual template and review separate."
+    },
+    {
+      "name": "test:browser:compiled",
+      "layer": "compiled-browser",
+      "prerequisite": "complete build and Chromium",
+      "scope": "All 39 concrete render, styled host initial render and update, nativeAttrs update, property/method presence, slot placement, all public method invocations, selected event behavior, open-popup disposal, measured Side Nav style updates and fresh remount in two modes."
+    },
+    {
+      "name": "test:browser:e2e",
+      "layer": "compiled-browser",
+      "prerequisite": "complete build and Chromium",
+      "scope": "Fresh page per workflow in both registration modes, browser-driven clicks, keyboard and hover with application-level outcomes; representative only."
+    },
+    {
+      "name": "test:browser:matrix",
+      "layer": "compiled-browser",
+      "prerequisite": "verified fresh build; isolated Playwright 1.58.2 and selected engines",
+      "scope": "Native, compiled and E2E gates for Chromium, Firefox and WebKit; independent of Puppeteer aggregate."
+    },
+    {
+      "name": "test:browser:native",
+      "layer": "compiled-browser",
+      "prerequisite": "complete build and Chromium",
+      "scope": "All registrations, representative rendered contracts in two registration modes."
+    },
+    {
+      "name": "test:browser:upgrade",
+      "layer": "compiled-browser",
+      "prerequisite": "complete build and Chromium",
+      "scope": "Native pre-definition HTML upgrade, not framework hydration."
+    },
+    {
+      "name": "test:browser:visual",
+      "layer": "compiled-browser",
+      "prerequisite": "verified fresh build; isolated Playwright 1.58.2; explicit new evidence directory and reviewed baseline for comparison",
+      "scope": "Representative 80-state visual plan per engine, geometry/state checks, stable PNG capture, explicit approval and same-environment comparison."
+    },
+    {
+      "name": "test:framework:matrix",
+      "layer": "framework-browser",
+      "prerequisite": "fresh complete build, isolated Playwright Chromium and disposable npm consumer dependency cache",
+      "scope": "Two exact direct peer profiles of actual tarball, representative Angular Forms and React/Vue form-library hydration; no exhaustive peer certification."
+    },
+    {
+      "name": "test:frameworks",
+      "layer": "aggregate",
+      "prerequisite": "fresh complete build and synced consumers",
+      "scope": "Existing framework acceptance stages; no full hydration."
+    },
+    {
+      "name": "test:package:consumer",
+      "layer": "isolated-package",
+      "prerequisite": "complete build, npm cache or explicit online mode",
+      "scope": "Installed package, declaration typing, metadata and DOM-free server probes."
+    },
+    {
+      "name": "test:playground:browser",
+      "layer": "compiled-browser",
+      "prerequisite": "complete build and Chromium",
+      "scope": "Experimental metadata consumer only; not core acceptance."
+    },
+    {
+      "name": "test:qa:coverage",
+      "layer": "node-regression",
+      "prerequisite": "source and development dependencies",
+      "scope": "Executed Node tests; not compiled browser behavior."
+    },
+    {
+      "name": "test:qa:node",
+      "layer": "node-regression",
+      "prerequisite": "source and development dependencies",
+      "scope": "Executed Node tests; not compiled browser behavior."
+    },
+    {
+      "name": "test:react:forms",
+      "layer": "framework-browser",
+      "prerequisite": "complete build, linked consumer and browser",
+      "scope": "Actual wrappers and adapters, representative interactions and synthetic events."
+    },
+    {
+      "name": "test:ssr",
+      "layer": "server",
+      "prerequisite": "complete build and framework peers",
+      "scope": "DOM-free imports and server markup; no browser hydration."
+    },
+    {
+      "name": "test:tooling",
+      "layer": "node-regression",
+      "prerequisite": "source and development dependencies",
+      "scope": "Executed Node tests; not compiled browser behavior."
+    },
+    {
+      "name": "test:unit",
+      "layer": "node-regression",
+      "prerequisite": "source and development dependencies",
+      "scope": "Executed Node tests; not compiled browser behavior."
+    },
+    {
+      "name": "test:vue:forms",
+      "layer": "framework-browser",
+      "prerequisite": "complete build, linked consumer and browser",
+      "scope": "Actual wrappers and adapters, representative interactions and synthetic events."
+    },
+    {
+      "name": "verify:accessibility",
+      "layer": "static-audit",
+      "prerequisite": "source and existing generated artifacts where applicable",
+      "scope": "Source, configuration or generated-artifact consistency."
+    },
+    {
+      "name": "verify:api",
+      "layer": "static-audit",
+      "prerequisite": "source and existing generated artifacts where applicable",
+      "scope": "Source, configuration or generated-artifact consistency."
+    },
+    {
+      "name": "verify:browser-build",
+      "layer": "static-audit",
+      "prerequisite": "complete build",
+      "scope": "Targeted styled-host helper signature; hashes browser distribution bytes, not complete build provenance."
+    },
+    {
+      "name": "verify:css",
+      "layer": "static-audit",
+      "prerequisite": "source and existing generated artifacts where applicable",
+      "scope": "Source, configuration or generated-artifact consistency."
+    },
+    {
+      "name": "verify:metadata",
+      "layer": "static-audit",
+      "prerequisite": "source and existing generated artifacts where applicable",
+      "scope": "Source, configuration or generated-artifact consistency."
+    },
+    {
+      "name": "verify:package",
+      "layer": "distribution",
+      "prerequisite": "complete compiled output",
+      "scope": "Package layout and export evidence, not fresh compilation."
+    },
+    {
+      "name": "verify:performance",
+      "layer": "performance",
+      "prerequisite": "development dependencies; compiled output/browser where applicable",
+      "scope": "Performance diagnostic or budget gate; no runtime behavior certification."
+    },
+    {
+      "name": "verify:tokens",
+      "layer": "static-audit",
+      "prerequisite": "source and existing generated artifacts where applicable",
+      "scope": "Source, configuration or generated-artifact consistency."
+    }
+  ],
+  "external": [
+    {
+      "app": "ensemble-angular",
+      "file": "src/app/app.spec.ts",
+      "lexicalDeclarations": 2
+    },
+    {
+      "app": "ensemble-angular",
+      "file": "src/app/forms-consumer-contracts.spec.ts",
+      "lexicalDeclarations": 5
+    },
+    {
+      "app": "ensemble-angular",
+      "file": "src/app/forms.component.spec.ts",
+      "lexicalDeclarations": 2
+    },
+    {
+      "app": "ensemble-angular",
+      "file": "src/app/wrapper-contracts.spec.ts",
+      "lexicalDeclarations": 4
+    },
+    {
+      "app": "ensemble-angular-web",
+      "file": "src/app/app.spec.ts",
+      "lexicalDeclarations": 2
+    },
+    {
+      "app": "ensemble-react",
+      "file": "src/react-contracts.tsx",
+      "lexicalDeclarations": null
+    },
+    {
+      "app": "ensemble-vue",
+      "file": "src/vue-contracts.ts",
+      "lexicalDeclarations": null
+    },
+    {
+      "app": "ensemble-vue",
+      "file": "src/vue-contracts.vue",
+      "lexicalDeclarations": null
+    }
+  ],
+  "components": [
+    {
+      "tag": "eui-auto-complete",
+      "props": 13,
+      "events": 2,
+      "methods": 4,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": true,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-badge",
+      "props": 4,
+      "events": 0,
+      "methods": 0,
+      "slots": 1,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-breadcrumb",
+      "props": 3,
+      "events": 1,
+      "methods": 0,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-button",
+      "props": 7,
+      "events": 0,
+      "methods": 0,
+      "slots": 1,
+      "registrationTarget": true,
+      "representativeNativeFixture": true,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-calendar",
+      "props": 7,
+      "events": 0,
+      "methods": 0,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-calendar-header",
+      "props": 5,
+      "events": 2,
+      "methods": 0,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": true,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-calendar-navigator",
+      "props": 5,
+      "events": 1,
+      "methods": 0,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-card",
+      "props": 5,
+      "events": 0,
+      "methods": 0,
+      "slots": 1,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-checkbox",
+      "props": 13,
+      "events": 1,
+      "methods": 0,
+      "slots": 1,
+      "registrationTarget": true,
+      "representativeNativeFixture": true,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-chips",
+      "props": 14,
+      "events": 2,
+      "methods": 4,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": true,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-color-picker",
+      "props": 10,
+      "events": 2,
+      "methods": 2,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": true,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-datepicker",
+      "props": 16,
+      "events": 2,
+      "methods": 4,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": true,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-day-view",
+      "props": 10,
+      "events": 1,
+      "methods": 0,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-decade-card",
+      "props": 7,
+      "events": 1,
+      "methods": 0,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-dialogue",
+      "props": 4,
+      "events": 0,
+      "methods": 0,
+      "slots": 2,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-dropdown",
+      "props": 17,
+      "events": 2,
+      "methods": 4,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": true,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-empty-state",
+      "props": 5,
+      "events": 2,
+      "methods": 0,
+      "slots": 1,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-feed",
+      "props": 4,
+      "events": 0,
+      "methods": 0,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-icon",
+      "props": 4,
+      "events": 0,
+      "methods": 0,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-input",
+      "props": 22,
+      "events": 6,
+      "methods": 3,
+      "slots": 1,
+      "registrationTarget": true,
+      "representativeNativeFixture": true,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-knob",
+      "props": 6,
+      "events": 0,
+      "methods": 0,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-month-card",
+      "props": 9,
+      "events": 1,
+      "methods": 0,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-month-view",
+      "props": 8,
+      "events": 1,
+      "methods": 0,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-paginator",
+      "props": 9,
+      "events": 2,
+      "methods": 0,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-progressbar",
+      "props": 4,
+      "events": 0,
+      "methods": 0,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-radio",
+      "props": 6,
+      "events": 1,
+      "methods": 0,
+      "slots": 1,
+      "registrationTarget": true,
+      "representativeNativeFixture": true,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-radio-group",
+      "props": 14,
+      "events": 2,
+      "methods": 0,
+      "slots": 1,
+      "registrationTarget": true,
+      "representativeNativeFixture": true,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-side-nav",
+      "props": 5,
+      "events": 0,
+      "methods": 0,
+      "slots": 3,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-slider",
+      "props": 11,
+      "events": 2,
+      "methods": 0,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": true,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-snackbar",
+      "props": 9,
+      "events": 1,
+      "methods": 0,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-stat",
+      "props": 4,
+      "events": 0,
+      "methods": 0,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-stepper",
+      "props": 10,
+      "events": 2,
+      "methods": 0,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-tab",
+      "props": 10,
+      "events": 2,
+      "methods": 0,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-textarea",
+      "props": 21,
+      "events": 6,
+      "methods": 3,
+      "slots": 1,
+      "registrationTarget": true,
+      "representativeNativeFixture": true,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-toggle",
+      "props": 11,
+      "events": 2,
+      "methods": 0,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": true,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-tree",
+      "props": 4,
+      "events": 0,
+      "methods": 0,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-week-view",
+      "props": 9,
+      "events": 1,
+      "methods": 0,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-year",
+      "props": 5,
+      "events": 0,
+      "methods": 0,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    },
+    {
+      "tag": "eui-year-card",
+      "props": 6,
+      "events": 1,
+      "methods": 0,
+      "slots": 0,
+      "registrationTarget": true,
+      "representativeNativeFixture": false,
+      "compiledFixturePlanned": true,
+      "compiledBehavior": "not-measured-by-this-audit"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "registration",
+      "scope": "All 39 registered tags; registration is not rendering.",
+      "existing": [
+        "test:browser:native",
+        "test:browser:upgrade",
+        "test:browser:compiled"
+      ],
+      "mission": "11.02",
+      "gap": "Execute the compiled gate locally; cross-browser and longer resource-lifetime evidence remain pending."
+    },
+    {
+      "id": "public-api",
+      "scope": "336 properties, 49 decorated events, 24 methods, 14 slots; current checks are representative.",
+      "existing": [
+        "verify:api",
+        "verify:metadata",
+        "test:browser:native",
+        "test:browser:compiled"
+      ],
+      "mission": "11.02",
+      "gap": "Property/method presence, all public method invocations and slot placements plus selected event behavior; exhaustive event/property semantics remain outside this gate."
+    },
+    {
+      "id": "native-forms",
+      "scope": "Nine form-associated elements; representative radio behavior plus form serialization. Representative browser-driven workflows.",
+      "existing": [
+        "test:browser:a11y",
+        "test:browser:native",
+        "test:browser:e2e"
+      ],
+      "mission": "11.03",
+      "gap": "Remaining exhaustive component behaviors, touch, pen, IME, autofill, native resize dragging and browser-specific interactions."
+    },
+    {
+      "id": "interaction",
+      "scope": "Source fixtures and selected real-browser interactions. Representative browser-driven workflows.",
+      "existing": [
+        "test:unit",
+        "test:browser:native",
+        "test:browser:e2e"
+      ],
+      "mission": "11.03",
+      "gap": "Remaining exhaustive component behaviors, touch, pen, IME, autofill, native resize dragging and browser-specific interactions."
+    },
+    {
+      "id": "browsers",
+      "scope": "Planned real Chromium, Firefox and WebKit matrix using existing compiled, native and E2E contracts.",
+      "existing": [
+        "verify:browser-build",
+        "test:browser:matrix",
+        "test:browser:native",
+        "test:browser:compiled",
+        "test:browser:e2e"
+      ],
+      "mission": "11.04",
+      "gap": "Actual per-engine execution and acceptance; real Safari, mobile devices, touch, pen, IME and wider OS/version coverage remain separate."
+    },
+    {
+      "id": "visual",
+      "scope": "Representative real-browser screenshot and geometry/state evidence in two registration modes.",
+      "existing": [
+        "verify:css",
+        "test:browser:a11y",
+        "test:browser:visual"
+      ],
+      "mission": "11.05",
+      "gap": "Actual local baseline review and repeat comparison; exhaustive component variants, zoom, touch, device and wider engine/platform screenshots remain separate."
+    },
+    {
+      "id": "accessibility",
+      "scope": "Static contracts, representative browser smoke and rendered Chromium accessibility matrix.",
+      "existing": [
+        "verify:accessibility",
+        "test:browser:a11y",
+        "test:browser:a11y:matrix"
+      ],
+      "mission": "11.06",
+      "gap": "Local rendered and manual evidence required; full WCAG conformance, broader controls/variants, actual zoom, OS contrast and AT not certified by automation."
+    },
+    {
+      "id": "frameworks",
+      "scope": "Existing pinned Angular/React/Vue consumer paths; eleven form adapters.",
+      "existing": [
+        "test:angular:wrappers",
+        "test:angular:forms",
+        "test:react:forms",
+        "test:vue:forms",
+        "test:package:consumer",
+        "test:framework:matrix"
+      ],
+      "mission": "11.07",
+      "gap": "Real packed browser evidence pending local execution; representative selected versions only; Angular SSR/hydration not covered."
+    },
+    {
+      "id": "hydration",
+      "scope": "DOM-free SSR and native upgrade only; React initial value absent in SSR HTML.",
+      "existing": [
+        "test:ssr",
+        "test:browser:upgrade",
+        "test:package:consumer",
+        "test:framework:matrix"
+      ],
+      "mission": "11.07",
+      "gap": "Real packed browser evidence pending local execution; representative selected versions only; Angular SSR/hydration not covered."
+    },
+    {
+      "id": "performance",
+      "scope": "Existing budget diagnostics; historical Dropdown and memory gaps.",
+      "existing": [
+        "audit:performance",
+        "audit:resources",
+        "verify:performance"
+      ],
+      "mission": "11.08",
+      "gap": "Fresh full matrix, styled Dropdown diagnostic and extended memory lifetime."
+    },
+    {
+      "id": "quality-gates",
+      "scope": "Existing build and opt-in acceptance runners.",
+      "existing": [
+        "test:tooling",
+        "test:unit",
+        "test:frameworks",
+        "pack:check"
+      ],
+      "mission": "11.09",
+      "gap": "Freshness, strict skips, complete diagnostic evidence, CI matrix and artifact provenance."
+    },
+    {
+      "id": "experimental-playground",
+      "scope": "Static metadata accepted; browser prototype unverified, LAB deferred.",
+      "existing": [
+        "test:playground:browser",
+        "verify:metadata"
+      ],
+      "mission": "outside core QA",
+      "gap": "No LAB implementation; optional independent diagnostic only."
+    }
+  ],
+  "compiledPlan": [
+    {
+      "tag": "eui-auto-complete",
+      "role": "primary",
+      "selector": "input",
+      "props": [
+        "defaultValue",
+        "disabled",
+        "displayField",
+        "fetchSuggestions",
+        "form",
+        "loading",
+        "name",
+        "nativeAttrs",
+        "placeholder",
+        "readonly",
+        "required",
+        "styleValue",
+        "value"
+      ],
+      "methods": [
+        "clearValue",
+        "close",
+        "open",
+        "setFocus"
+      ],
+      "events": [
+        "itemSelected",
+        "valueChange"
+      ],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [
+        "valueChange"
+      ],
+      "methodProbes": [
+        "setFocus",
+        "open",
+        "close",
+        "clearValue"
+      ],
+      "popupTarget": ".eui-autocomplete-suggestions"
+    },
+    {
+      "tag": "eui-badge",
+      "role": "primary",
+      "selector": ".bdg",
+      "props": [
+        "color",
+        "nativeAttrs",
+        "styleValue",
+        "type"
+      ],
+      "methods": [],
+      "events": [],
+      "slots": [
+        ""
+      ],
+      "slotTargets": {
+        "": ".bdg"
+      },
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-breadcrumb",
+      "role": "primary",
+      "selector": "[role=\"navigation\"]",
+      "props": [
+        "data",
+        "nativeAttrs",
+        "styleValue"
+      ],
+      "methods": [],
+      "events": [
+        "itemClick"
+      ],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-button",
+      "role": "primary",
+      "selector": "button",
+      "props": [
+        "disabled",
+        "loading",
+        "mode",
+        "nativeAttrs",
+        "size",
+        "styleValue",
+        "variant"
+      ],
+      "methods": [],
+      "events": [],
+      "slots": [
+        ""
+      ],
+      "slotTargets": {
+        "": "button"
+      },
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-calendar",
+      "role": "primary",
+      "selector": ".eui--calendar eui-month-view .days-grid",
+      "props": [
+        "calendarEvents",
+        "calendarViewMode",
+        "holidayEventType",
+        "interactive",
+        "nativeAttrs",
+        "selectedDate",
+        "styleValue"
+      ],
+      "methods": [],
+      "events": [],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-calendar-header",
+      "role": "supporting",
+      "selector": ".toolbar",
+      "props": [
+        "calendarViewMode",
+        "interactive",
+        "nativeAttrs",
+        "selectedDate",
+        "styleValue"
+      ],
+      "methods": [],
+      "events": [
+        "dateChange",
+        "viewChange"
+      ],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-calendar-navigator",
+      "role": "supporting",
+      "selector": ".current-value",
+      "props": [
+        "calendarViewMode",
+        "interactive",
+        "nativeAttrs",
+        "selectedDate",
+        "styleValue"
+      ],
+      "methods": [],
+      "events": [
+        "dateChange"
+      ],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [
+        "dateChange"
+      ],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-card",
+      "role": "primary",
+      "selector": ".crd .image",
+      "props": [
+        "img",
+        "mode",
+        "nativeAttrs",
+        "orientation",
+        "styleValue"
+      ],
+      "methods": [],
+      "events": [],
+      "slots": [
+        ""
+      ],
+      "slotTargets": {
+        "": ".crd"
+      },
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-checkbox",
+      "role": "primary",
+      "selector": "label[role=\"checkbox\"]",
+      "props": [
+        "defaultValue",
+        "disabled",
+        "form",
+        "mode",
+        "name",
+        "nativeAttrs",
+        "readonly",
+        "required",
+        "size",
+        "states",
+        "styleValue",
+        "value",
+        "valueMode"
+      ],
+      "methods": [],
+      "events": [
+        "valueChange"
+      ],
+      "slots": [
+        ""
+      ],
+      "slotTargets": {
+        "": "label slot"
+      },
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-chips",
+      "role": "primary",
+      "selector": "input",
+      "props": [
+        "data",
+        "defaultValue",
+        "disabled",
+        "displayField",
+        "form",
+        "loading",
+        "name",
+        "nativeAttrs",
+        "placeholder",
+        "readonly",
+        "required",
+        "styleValue",
+        "suggestions",
+        "value"
+      ],
+      "methods": [
+        "clearValue",
+        "close",
+        "open",
+        "setFocus"
+      ],
+      "events": [
+        "itemSelected",
+        "valueChange"
+      ],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [
+        "valueChange"
+      ],
+      "methodProbes": [
+        "setFocus",
+        "open",
+        "close",
+        "clearValue"
+      ],
+      "popupTarget": ".eui-chips-suggestions"
+    },
+    {
+      "tag": "eui-color-picker",
+      "role": "primary",
+      "selector": ".preview",
+      "props": [
+        "defaultValue",
+        "disabled",
+        "form",
+        "mode",
+        "name",
+        "nativeAttrs",
+        "readonly",
+        "required",
+        "styleValue",
+        "value"
+      ],
+      "methods": [
+        "close",
+        "open"
+      ],
+      "events": [
+        "changed",
+        "valueChange"
+      ],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [],
+      "methodProbes": [
+        "open",
+        "close"
+      ],
+      "popupTarget": ".eui-color-picker-popup"
+    },
+    {
+      "tag": "eui-datepicker",
+      "role": "primary",
+      "selector": "input",
+      "props": [
+        "date",
+        "defaultSelection",
+        "defaultValue",
+        "disabled",
+        "displayField",
+        "form",
+        "loading",
+        "name",
+        "nativeAttrs",
+        "noClearButton",
+        "placeholder",
+        "readonly",
+        "required",
+        "styleValue",
+        "suggestions",
+        "value"
+      ],
+      "methods": [
+        "clearValue",
+        "close",
+        "open",
+        "setFocus"
+      ],
+      "events": [
+        "dateChanged",
+        "valueChange"
+      ],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [
+        "valueChange"
+      ],
+      "methodProbes": [
+        "setFocus",
+        "open",
+        "close",
+        "clearValue"
+      ],
+      "popupTarget": ".eui-datepicker-menu"
+    },
+    {
+      "tag": "eui-day-view",
+      "role": "supporting",
+      "selector": ".eui--day .days-grid",
+      "props": [
+        "calendarEvents",
+        "day",
+        "holidayEventType",
+        "interactive",
+        "month",
+        "nativeAttrs",
+        "selectedDate",
+        "styleValue",
+        "week",
+        "year"
+      ],
+      "methods": [],
+      "events": [
+        "dayClick"
+      ],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-decade-card",
+      "role": "supporting",
+      "selector": ".decade-grid",
+      "props": [
+        "holidayEventType",
+        "interactive",
+        "nativeAttrs",
+        "selectedDate",
+        "showHeader",
+        "startingYear",
+        "styleValue"
+      ],
+      "methods": [],
+      "events": [
+        "yearClick"
+      ],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-dialogue",
+      "role": "primary",
+      "selector": ".dlg--header",
+      "props": [
+        "headerMessage",
+        "nativeAttrs",
+        "styleValue",
+        "variant"
+      ],
+      "methods": [],
+      "events": [],
+      "slots": [
+        "body",
+        "footer"
+      ],
+      "slotTargets": {
+        "body": ".dlg--body",
+        "footer": ".dlg--footer"
+      },
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-dropdown",
+      "role": "primary",
+      "selector": "input",
+      "props": [
+        "compact",
+        "data",
+        "defaultSelection",
+        "defaultValue",
+        "disabled",
+        "displayField",
+        "form",
+        "loading",
+        "name",
+        "nativeAttrs",
+        "noClearButton",
+        "placeholder",
+        "readonly",
+        "required",
+        "styleValue",
+        "suggestions",
+        "value"
+      ],
+      "methods": [
+        "clearValue",
+        "close",
+        "open",
+        "setFocus"
+      ],
+      "events": [
+        "itemSelected",
+        "valueChange"
+      ],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [
+        "valueChange"
+      ],
+      "methodProbes": [
+        "setFocus",
+        "open",
+        "close",
+        "clearValue"
+      ],
+      "popupTarget": ".eui-dropdown-suggestions"
+    },
+    {
+      "tag": "eui-empty-state",
+      "role": "primary",
+      "selector": ".empst .content",
+      "props": [
+        "icon",
+        "nativeAttrs",
+        "primaryAction",
+        "secondaryAction",
+        "styleValue"
+      ],
+      "methods": [],
+      "events": [
+        "primaryClick",
+        "secondaryClick"
+      ],
+      "slots": [
+        ""
+      ],
+      "slotTargets": {
+        "": ".empst .content"
+      },
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-feed",
+      "role": "primary",
+      "selector": ".fd--time-line .title",
+      "props": [
+        "data",
+        "mode",
+        "nativeAttrs",
+        "styleValue"
+      ],
+      "methods": [],
+      "events": [],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-icon",
+      "role": "primary",
+      "selector": "svg path",
+      "props": [
+        "name",
+        "nativeAttrs",
+        "styleValue",
+        "type"
+      ],
+      "methods": [],
+      "events": [],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-input",
+      "role": "primary",
+      "selector": "input",
+      "props": [
+        "alert",
+        "compact",
+        "defaultValue",
+        "disabled",
+        "errorMessage",
+        "invalid",
+        "loading",
+        "max",
+        "min",
+        "mode",
+        "nativeAttrs",
+        "noClearButton",
+        "placeholder",
+        "readonly",
+        "showClear",
+        "step",
+        "styleValue",
+        "type",
+        "validation",
+        "validationDisplay",
+        "value",
+        "valueMode"
+      ],
+      "methods": [
+        "clearValue",
+        "setFocus",
+        "validate"
+      ],
+      "events": [
+        "change",
+        "clear",
+        "keyDown",
+        "keyPress",
+        "keyUp",
+        "valueChange"
+      ],
+      "slots": [
+        "icon-end"
+      ],
+      "slotTargets": {
+        "icon-end": ".icon-bar"
+      },
+      "eventProbes": [],
+      "methodProbes": [
+        "validate",
+        "setFocus",
+        "clearValue"
+      ],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-knob",
+      "role": "primary",
+      "selector": "svg .progress",
+      "props": [
+        "isPercent",
+        "max",
+        "min",
+        "nativeAttrs",
+        "styleValue",
+        "value"
+      ],
+      "methods": [],
+      "events": [],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-month-card",
+      "role": "supporting",
+      "selector": ".eui--mntcard .days-grid",
+      "props": [
+        "holidayEventType",
+        "interactive",
+        "month",
+        "nativeAttrs",
+        "selectedDate",
+        "selectionControlled",
+        "showHeader",
+        "styleValue",
+        "year"
+      ],
+      "methods": [],
+      "events": [
+        "dayClick"
+      ],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [
+        "dayClick"
+      ],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-month-view",
+      "role": "supporting",
+      "selector": ".eui--mnv .days-grid",
+      "props": [
+        "calendarEvents",
+        "holidayEventType",
+        "interactive",
+        "month",
+        "nativeAttrs",
+        "selectedDate",
+        "styleValue",
+        "year"
+      ],
+      "methods": [],
+      "events": [
+        "dayClick"
+      ],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-paginator",
+      "role": "primary",
+      "selector": ".next-button",
+      "props": [
+        "defaultCurrentPage",
+        "defaultValue",
+        "disabled",
+        "nativeAttrs",
+        "readonly",
+        "styleValue",
+        "totalPages",
+        "value",
+        "valueMode"
+      ],
+      "methods": [],
+      "events": [
+        "currentPage",
+        "valueChange"
+      ],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-progressbar",
+      "role": "primary",
+      "selector": ".prg--value",
+      "props": [
+        "nativeAttrs",
+        "size",
+        "styleValue",
+        "value"
+      ],
+      "methods": [],
+      "events": [],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-radio",
+      "role": "primary",
+      "selector": "input[type=\"radio\"]",
+      "props": [
+        "checked",
+        "disabled",
+        "nativeAttrs",
+        "readonly",
+        "styleValue",
+        "value"
+      ],
+      "methods": [],
+      "events": [
+        "selected"
+      ],
+      "slots": [
+        ""
+      ],
+      "slotTargets": {
+        "": ".content"
+      },
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-radio-group",
+      "role": "primary",
+      "selector": "fieldset input[type=\"radio\"]",
+      "props": [
+        "alignment",
+        "defaultValue",
+        "disabled",
+        "form",
+        "name",
+        "nativeAttrs",
+        "orientation",
+        "readonly",
+        "required",
+        "selected",
+        "stacked",
+        "styleValue",
+        "value",
+        "valueMode"
+      ],
+      "methods": [],
+      "events": [
+        "changed",
+        "valueChange"
+      ],
+      "slots": [
+        ""
+      ],
+      "slotTargets": {
+        "": "fieldset"
+      },
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-side-nav",
+      "role": "primary",
+      "selector": ".snv--top",
+      "props": [
+        "direction",
+        "mode",
+        "nativeAttrs",
+        "size",
+        "styleValue"
+      ],
+      "methods": [],
+      "events": [],
+      "slots": [
+        "bottom",
+        "middle",
+        "top"
+      ],
+      "slotTargets": {
+        "top": ".snv--top",
+        "middle": ".snv--middle",
+        "bottom": ".snv--bottom"
+      },
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-slider",
+      "role": "primary",
+      "selector": "[role=\"slider\"]",
+      "props": [
+        "defaultValue",
+        "disabled",
+        "form",
+        "name",
+        "nativeAttrs",
+        "readonly",
+        "required",
+        "size",
+        "styleValue",
+        "value",
+        "valueMode"
+      ],
+      "methods": [],
+      "events": [
+        "change",
+        "valueChange"
+      ],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-snackbar",
+      "role": "primary",
+      "selector": ".snck--visible .message",
+      "props": [
+        "awakeTime",
+        "dismiss",
+        "header",
+        "icon",
+        "message",
+        "nativeAttrs",
+        "open",
+        "styleValue",
+        "variant"
+      ],
+      "methods": [],
+      "events": [
+        "dismissing"
+      ],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-stat",
+      "role": "primary",
+      "selector": ".stat--data",
+      "props": [
+        "data",
+        "nativeAttrs",
+        "orientation",
+        "styleValue"
+      ],
+      "methods": [],
+      "events": [],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-stepper",
+      "role": "primary",
+      "selector": ".step .title",
+      "props": [
+        "currentStep",
+        "defaultValue",
+        "disabled",
+        "nativeAttrs",
+        "orientation",
+        "readonly",
+        "steps",
+        "styleValue",
+        "value",
+        "valueMode"
+      ],
+      "methods": [],
+      "events": [
+        "stepSelect",
+        "valueChange"
+      ],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-tab",
+      "role": "primary",
+      "selector": "[role=\"tab\"]",
+      "props": [
+        "collapse",
+        "data",
+        "defaultValue",
+        "disabled",
+        "nativeAttrs",
+        "readonly",
+        "selectedTab",
+        "styleValue",
+        "value",
+        "valueMode"
+      ],
+      "methods": [],
+      "events": [
+        "itemSelected",
+        "valueChange"
+      ],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-textarea",
+      "role": "primary",
+      "selector": "textarea",
+      "props": [
+        "alert",
+        "defaultValue",
+        "disabled",
+        "errorMessage",
+        "invalid",
+        "loading",
+        "max",
+        "min",
+        "mode",
+        "nativeAttrs",
+        "noClearButton",
+        "placeholder",
+        "readonly",
+        "showClear",
+        "step",
+        "styleValue",
+        "type",
+        "validation",
+        "validationDisplay",
+        "value",
+        "valueMode"
+      ],
+      "methods": [
+        "clearValue",
+        "setFocus",
+        "validate"
+      ],
+      "events": [
+        "change",
+        "clear",
+        "keyDown",
+        "keyPress",
+        "keyUp",
+        "valueChange"
+      ],
+      "slots": [
+        "icon-end"
+      ],
+      "slotTargets": {
+        "icon-end": ".icon-bar"
+      },
+      "eventProbes": [],
+      "methodProbes": [
+        "validate",
+        "setFocus",
+        "clearValue"
+      ],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-toggle",
+      "role": "primary",
+      "selector": "[role=\"radio\"]",
+      "props": [
+        "data",
+        "defaultValue",
+        "disabled",
+        "form",
+        "name",
+        "nativeAttrs",
+        "readonly",
+        "required",
+        "styleValue",
+        "value",
+        "valueMode"
+      ],
+      "methods": [],
+      "events": [
+        "valueChange",
+        "valueChanged"
+      ],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-tree",
+      "role": "primary",
+      "selector": "[role=\"treeitem\"]",
+      "props": [
+        "collapse",
+        "data",
+        "nativeAttrs",
+        "styleValue"
+      ],
+      "methods": [],
+      "events": [],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-week-view",
+      "role": "supporting",
+      "selector": ".eui--wkv .days-grid",
+      "props": [
+        "calendarEvents",
+        "holidayEventType",
+        "interactive",
+        "month",
+        "nativeAttrs",
+        "selectedDate",
+        "styleValue",
+        "week",
+        "year"
+      ],
+      "methods": [],
+      "events": [
+        "dayClick"
+      ],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-year",
+      "role": "supporting",
+      "selector": ".eui--yrv .month-box eui-month-card .days-grid",
+      "props": [
+        "holidayEventType",
+        "interactive",
+        "nativeAttrs",
+        "styleValue",
+        "year"
+      ],
+      "methods": [],
+      "events": [],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [],
+      "methodProbes": [],
+      "popupTarget": null
+    },
+    {
+      "tag": "eui-year-card",
+      "role": "supporting",
+      "selector": ".months-grid",
+      "props": [
+        "holidayEventType",
+        "interactive",
+        "nativeAttrs",
+        "selectedDate",
+        "showHeader",
+        "styleValue"
+      ],
+      "methods": [],
+      "events": [
+        "monthClick"
+      ],
+      "slots": [],
+      "slotTargets": {},
+      "eventProbes": [
+        "monthClick"
+      ],
+      "methodProbes": [],
+      "popupTarget": null
+    }
+  ],
+  "e2ePlan": [
+    {
+      "id": "profile-form",
+      "tags": [
+        "eui-input",
+        "eui-textarea",
+        "eui-button"
+      ],
+      "checks": [
+        "initial-invalid",
+        "invalid-submit-blocked",
+        "typed-values",
+        "valid-submit",
+        "disabled-omission",
+        "reset-silent"
+      ],
+      "minimum": {
+        "click": 3,
+        "key": 2,
+        "input": 2
+      }
+    },
+    {
+      "id": "controlled-input",
+      "tags": [
+        "eui-input"
+      ],
+      "checks": [
+        "rejected-request",
+        "accepted-request",
+        "external-write-silent",
+        "readonly-blocked"
+      ],
+      "minimum": {
+        "click": 2,
+        "key": 3,
+        "input": 2
+      }
+    },
+    {
+      "id": "dropdown-selection",
+      "tags": [
+        "eui-dropdown"
+      ],
+      "checks": [
+        "open-options",
+        "escape-closes",
+        "object-selection",
+        "outside-closes",
+        "reset-silent"
+      ],
+      "minimum": {
+        "click": 4,
+        "key": 1,
+        "input": 0
+      }
+    },
+    {
+      "id": "chips-selection",
+      "tags": [
+        "eui-chips"
+      ],
+      "checks": [
+        "initial-selection",
+        "menu-removal",
+        "input-removal",
+        "form-data"
+      ],
+      "minimum": {
+        "click": 3,
+        "key": 1,
+        "input": 0
+      }
+    },
+    {
+      "id": "datepicker-selection",
+      "tags": [
+        "eui-datepicker",
+        "eui-month-card"
+      ],
+      "checks": [
+        "initial-inert",
+        "open-visible",
+        "date-selected",
+        "escape-closes",
+        "reset-silent"
+      ],
+      "minimum": {
+        "click": 4,
+        "key": 1,
+        "input": 0
+      }
+    },
+    {
+      "id": "calendar-navigation",
+      "tags": [
+        "eui-calendar",
+        "eui-calendar-header",
+        "eui-calendar-navigator",
+        "eui-dropdown",
+        "eui-month-view",
+        "eui-week-view",
+        "eui-day-view"
+      ],
+      "checks": [
+        "month-events",
+        "week-events",
+        "day-events",
+        "next-day-events",
+        "previous-day-events"
+      ],
+      "minimum": {
+        "click": 6,
+        "key": 0,
+        "input": 0
+      }
+    },
+    {
+      "id": "navigation",
+      "tags": [
+        "eui-tab",
+        "eui-paginator",
+        "eui-stepper"
+      ],
+      "checks": [
+        "tab-pointer",
+        "tab-keyboard",
+        "page-next",
+        "page-previous",
+        "step-pointer",
+        "stepper-fit"
+      ],
+      "minimum": {
+        "click": 4,
+        "key": 1,
+        "input": 0
+      }
+    },
+    {
+      "id": "side-nav-hover",
+      "tags": [
+        "eui-side-nav",
+        "eui-icon"
+      ],
+      "checks": [
+        "collapsed",
+        "expanded",
+        "single-line",
+        "collapsed-again",
+        "remount"
+      ],
+      "minimum": {
+        "click": 0,
+        "key": 0,
+        "input": 0,
+        "move": 2
+      }
+    }
+  ],
+  "visualCases": [
+    {
+      "id": "lazy--desktop-light-ltr--text-controls",
+      "mode": "lazy",
+      "profile": {
+        "id": "desktop-light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "text-controls",
+        "tags": [
+          "eui-input",
+          "eui-textarea",
+          "eui-button"
+        ],
+        "checks": [
+          "text-controls",
+          "textarea-layout",
+          "keyboard-focus"
+        ]
+      }
+    },
+    {
+      "id": "lazy--desktop-light-ltr--stepper",
+      "mode": "lazy",
+      "profile": {
+        "id": "desktop-light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "stepper",
+        "tags": [
+          "eui-stepper"
+        ],
+        "checks": [
+          "stepper-fit"
+        ]
+      }
+    },
+    {
+      "id": "lazy--desktop-light-ltr--chips-menu",
+      "mode": "lazy",
+      "profile": {
+        "id": "desktop-light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "chips-menu",
+        "tags": [
+          "eui-chips",
+          "eui-icon"
+        ],
+        "checks": [
+          "chips-menu",
+          "chip-artwork"
+        ]
+      }
+    },
+    {
+      "id": "lazy--desktop-light-ltr--datepicker-hover",
+      "mode": "lazy",
+      "profile": {
+        "id": "desktop-light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "datepicker-hover",
+        "tags": [
+          "eui-datepicker",
+          "eui-month-card"
+        ],
+        "checks": [
+          "datepicker-popup",
+          "day-hover"
+        ]
+      }
+    },
+    {
+      "id": "lazy--desktop-light-ltr--calendar-month",
+      "mode": "lazy",
+      "profile": {
+        "id": "desktop-light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "calendar-month",
+        "tags": [
+          "eui-calendar",
+          "eui-month-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "lazy--desktop-light-ltr--calendar-week",
+      "mode": "lazy",
+      "profile": {
+        "id": "desktop-light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "calendar-week",
+        "tags": [
+          "eui-calendar",
+          "eui-week-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "lazy--desktop-light-ltr--calendar-day",
+      "mode": "lazy",
+      "profile": {
+        "id": "desktop-light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "calendar-day",
+        "tags": [
+          "eui-calendar",
+          "eui-day-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "lazy--desktop-light-ltr--side-nav-collapsed",
+      "mode": "lazy",
+      "profile": {
+        "id": "desktop-light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "side-nav-collapsed",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-collapsed"
+        ]
+      }
+    },
+    {
+      "id": "lazy--desktop-light-ltr--side-nav-midpoint",
+      "mode": "lazy",
+      "profile": {
+        "id": "desktop-light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "side-nav-midpoint",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-midpoint"
+        ]
+      }
+    },
+    {
+      "id": "lazy--desktop-light-ltr--side-nav-expanded",
+      "mode": "lazy",
+      "profile": {
+        "id": "desktop-light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "side-nav-expanded",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-expanded"
+        ]
+      }
+    },
+    {
+      "id": "lazy--desktop-dark-rtl--text-controls",
+      "mode": "lazy",
+      "profile": {
+        "id": "desktop-dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "text-controls",
+        "tags": [
+          "eui-input",
+          "eui-textarea",
+          "eui-button"
+        ],
+        "checks": [
+          "text-controls",
+          "textarea-layout",
+          "keyboard-focus"
+        ]
+      }
+    },
+    {
+      "id": "lazy--desktop-dark-rtl--stepper",
+      "mode": "lazy",
+      "profile": {
+        "id": "desktop-dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "stepper",
+        "tags": [
+          "eui-stepper"
+        ],
+        "checks": [
+          "stepper-fit"
+        ]
+      }
+    },
+    {
+      "id": "lazy--desktop-dark-rtl--chips-menu",
+      "mode": "lazy",
+      "profile": {
+        "id": "desktop-dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "chips-menu",
+        "tags": [
+          "eui-chips",
+          "eui-icon"
+        ],
+        "checks": [
+          "chips-menu",
+          "chip-artwork"
+        ]
+      }
+    },
+    {
+      "id": "lazy--desktop-dark-rtl--datepicker-hover",
+      "mode": "lazy",
+      "profile": {
+        "id": "desktop-dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "datepicker-hover",
+        "tags": [
+          "eui-datepicker",
+          "eui-month-card"
+        ],
+        "checks": [
+          "datepicker-popup",
+          "day-hover"
+        ]
+      }
+    },
+    {
+      "id": "lazy--desktop-dark-rtl--calendar-month",
+      "mode": "lazy",
+      "profile": {
+        "id": "desktop-dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "calendar-month",
+        "tags": [
+          "eui-calendar",
+          "eui-month-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "lazy--desktop-dark-rtl--calendar-week",
+      "mode": "lazy",
+      "profile": {
+        "id": "desktop-dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "calendar-week",
+        "tags": [
+          "eui-calendar",
+          "eui-week-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "lazy--desktop-dark-rtl--calendar-day",
+      "mode": "lazy",
+      "profile": {
+        "id": "desktop-dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "calendar-day",
+        "tags": [
+          "eui-calendar",
+          "eui-day-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "lazy--desktop-dark-rtl--side-nav-collapsed",
+      "mode": "lazy",
+      "profile": {
+        "id": "desktop-dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "side-nav-collapsed",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-collapsed"
+        ]
+      }
+    },
+    {
+      "id": "lazy--desktop-dark-rtl--side-nav-midpoint",
+      "mode": "lazy",
+      "profile": {
+        "id": "desktop-dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "side-nav-midpoint",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-midpoint"
+        ]
+      }
+    },
+    {
+      "id": "lazy--desktop-dark-rtl--side-nav-expanded",
+      "mode": "lazy",
+      "profile": {
+        "id": "desktop-dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "side-nav-expanded",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-expanded"
+        ]
+      }
+    },
+    {
+      "id": "lazy--narrow-dark-ltr--text-controls",
+      "mode": "lazy",
+      "profile": {
+        "id": "narrow-dark-ltr",
+        "width": 390,
+        "height": 844,
+        "scheme": "dark",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "text-controls",
+        "tags": [
+          "eui-input",
+          "eui-textarea",
+          "eui-button"
+        ],
+        "checks": [
+          "text-controls",
+          "textarea-layout",
+          "keyboard-focus"
+        ]
+      }
+    },
+    {
+      "id": "lazy--narrow-dark-ltr--stepper",
+      "mode": "lazy",
+      "profile": {
+        "id": "narrow-dark-ltr",
+        "width": 390,
+        "height": 844,
+        "scheme": "dark",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "stepper",
+        "tags": [
+          "eui-stepper"
+        ],
+        "checks": [
+          "stepper-fit"
+        ]
+      }
+    },
+    {
+      "id": "lazy--narrow-dark-ltr--chips-menu",
+      "mode": "lazy",
+      "profile": {
+        "id": "narrow-dark-ltr",
+        "width": 390,
+        "height": 844,
+        "scheme": "dark",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "chips-menu",
+        "tags": [
+          "eui-chips",
+          "eui-icon"
+        ],
+        "checks": [
+          "chips-menu",
+          "chip-artwork"
+        ]
+      }
+    },
+    {
+      "id": "lazy--narrow-dark-ltr--datepicker-hover",
+      "mode": "lazy",
+      "profile": {
+        "id": "narrow-dark-ltr",
+        "width": 390,
+        "height": 844,
+        "scheme": "dark",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "datepicker-hover",
+        "tags": [
+          "eui-datepicker",
+          "eui-month-card"
+        ],
+        "checks": [
+          "datepicker-popup",
+          "day-hover"
+        ]
+      }
+    },
+    {
+      "id": "lazy--narrow-dark-ltr--calendar-month",
+      "mode": "lazy",
+      "profile": {
+        "id": "narrow-dark-ltr",
+        "width": 390,
+        "height": 844,
+        "scheme": "dark",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "calendar-month",
+        "tags": [
+          "eui-calendar",
+          "eui-month-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "lazy--narrow-dark-ltr--calendar-week",
+      "mode": "lazy",
+      "profile": {
+        "id": "narrow-dark-ltr",
+        "width": 390,
+        "height": 844,
+        "scheme": "dark",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "calendar-week",
+        "tags": [
+          "eui-calendar",
+          "eui-week-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "lazy--narrow-dark-ltr--calendar-day",
+      "mode": "lazy",
+      "profile": {
+        "id": "narrow-dark-ltr",
+        "width": 390,
+        "height": 844,
+        "scheme": "dark",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "calendar-day",
+        "tags": [
+          "eui-calendar",
+          "eui-day-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "lazy--narrow-dark-ltr--side-nav-collapsed",
+      "mode": "lazy",
+      "profile": {
+        "id": "narrow-dark-ltr",
+        "width": 390,
+        "height": 844,
+        "scheme": "dark",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "side-nav-collapsed",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-collapsed"
+        ]
+      }
+    },
+    {
+      "id": "lazy--narrow-dark-ltr--side-nav-midpoint",
+      "mode": "lazy",
+      "profile": {
+        "id": "narrow-dark-ltr",
+        "width": 390,
+        "height": 844,
+        "scheme": "dark",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "side-nav-midpoint",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-midpoint"
+        ]
+      }
+    },
+    {
+      "id": "lazy--narrow-dark-ltr--side-nav-expanded",
+      "mode": "lazy",
+      "profile": {
+        "id": "narrow-dark-ltr",
+        "width": 390,
+        "height": 844,
+        "scheme": "dark",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "side-nav-expanded",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-expanded"
+        ]
+      }
+    },
+    {
+      "id": "lazy--narrow-light-rtl--text-controls",
+      "mode": "lazy",
+      "profile": {
+        "id": "narrow-light-rtl",
+        "width": 390,
+        "height": 844,
+        "scheme": "light",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "text-controls",
+        "tags": [
+          "eui-input",
+          "eui-textarea",
+          "eui-button"
+        ],
+        "checks": [
+          "text-controls",
+          "textarea-layout",
+          "keyboard-focus"
+        ]
+      }
+    },
+    {
+      "id": "lazy--narrow-light-rtl--stepper",
+      "mode": "lazy",
+      "profile": {
+        "id": "narrow-light-rtl",
+        "width": 390,
+        "height": 844,
+        "scheme": "light",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "stepper",
+        "tags": [
+          "eui-stepper"
+        ],
+        "checks": [
+          "stepper-fit"
+        ]
+      }
+    },
+    {
+      "id": "lazy--narrow-light-rtl--chips-menu",
+      "mode": "lazy",
+      "profile": {
+        "id": "narrow-light-rtl",
+        "width": 390,
+        "height": 844,
+        "scheme": "light",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "chips-menu",
+        "tags": [
+          "eui-chips",
+          "eui-icon"
+        ],
+        "checks": [
+          "chips-menu",
+          "chip-artwork"
+        ]
+      }
+    },
+    {
+      "id": "lazy--narrow-light-rtl--datepicker-hover",
+      "mode": "lazy",
+      "profile": {
+        "id": "narrow-light-rtl",
+        "width": 390,
+        "height": 844,
+        "scheme": "light",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "datepicker-hover",
+        "tags": [
+          "eui-datepicker",
+          "eui-month-card"
+        ],
+        "checks": [
+          "datepicker-popup",
+          "day-hover"
+        ]
+      }
+    },
+    {
+      "id": "lazy--narrow-light-rtl--calendar-month",
+      "mode": "lazy",
+      "profile": {
+        "id": "narrow-light-rtl",
+        "width": 390,
+        "height": 844,
+        "scheme": "light",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "calendar-month",
+        "tags": [
+          "eui-calendar",
+          "eui-month-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "lazy--narrow-light-rtl--calendar-week",
+      "mode": "lazy",
+      "profile": {
+        "id": "narrow-light-rtl",
+        "width": 390,
+        "height": 844,
+        "scheme": "light",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "calendar-week",
+        "tags": [
+          "eui-calendar",
+          "eui-week-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "lazy--narrow-light-rtl--calendar-day",
+      "mode": "lazy",
+      "profile": {
+        "id": "narrow-light-rtl",
+        "width": 390,
+        "height": 844,
+        "scheme": "light",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "calendar-day",
+        "tags": [
+          "eui-calendar",
+          "eui-day-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "lazy--narrow-light-rtl--side-nav-collapsed",
+      "mode": "lazy",
+      "profile": {
+        "id": "narrow-light-rtl",
+        "width": 390,
+        "height": 844,
+        "scheme": "light",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "side-nav-collapsed",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-collapsed"
+        ]
+      }
+    },
+    {
+      "id": "lazy--narrow-light-rtl--side-nav-midpoint",
+      "mode": "lazy",
+      "profile": {
+        "id": "narrow-light-rtl",
+        "width": 390,
+        "height": 844,
+        "scheme": "light",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "side-nav-midpoint",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-midpoint"
+        ]
+      }
+    },
+    {
+      "id": "lazy--narrow-light-rtl--side-nav-expanded",
+      "mode": "lazy",
+      "profile": {
+        "id": "narrow-light-rtl",
+        "width": 390,
+        "height": 844,
+        "scheme": "light",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "side-nav-expanded",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-expanded"
+        ]
+      }
+    },
+    {
+      "id": "individual--desktop-light-ltr--text-controls",
+      "mode": "individual",
+      "profile": {
+        "id": "desktop-light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "text-controls",
+        "tags": [
+          "eui-input",
+          "eui-textarea",
+          "eui-button"
+        ],
+        "checks": [
+          "text-controls",
+          "textarea-layout",
+          "keyboard-focus"
+        ]
+      }
+    },
+    {
+      "id": "individual--desktop-light-ltr--stepper",
+      "mode": "individual",
+      "profile": {
+        "id": "desktop-light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "stepper",
+        "tags": [
+          "eui-stepper"
+        ],
+        "checks": [
+          "stepper-fit"
+        ]
+      }
+    },
+    {
+      "id": "individual--desktop-light-ltr--chips-menu",
+      "mode": "individual",
+      "profile": {
+        "id": "desktop-light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "chips-menu",
+        "tags": [
+          "eui-chips",
+          "eui-icon"
+        ],
+        "checks": [
+          "chips-menu",
+          "chip-artwork"
+        ]
+      }
+    },
+    {
+      "id": "individual--desktop-light-ltr--datepicker-hover",
+      "mode": "individual",
+      "profile": {
+        "id": "desktop-light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "datepicker-hover",
+        "tags": [
+          "eui-datepicker",
+          "eui-month-card"
+        ],
+        "checks": [
+          "datepicker-popup",
+          "day-hover"
+        ]
+      }
+    },
+    {
+      "id": "individual--desktop-light-ltr--calendar-month",
+      "mode": "individual",
+      "profile": {
+        "id": "desktop-light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "calendar-month",
+        "tags": [
+          "eui-calendar",
+          "eui-month-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "individual--desktop-light-ltr--calendar-week",
+      "mode": "individual",
+      "profile": {
+        "id": "desktop-light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "calendar-week",
+        "tags": [
+          "eui-calendar",
+          "eui-week-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "individual--desktop-light-ltr--calendar-day",
+      "mode": "individual",
+      "profile": {
+        "id": "desktop-light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "calendar-day",
+        "tags": [
+          "eui-calendar",
+          "eui-day-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "individual--desktop-light-ltr--side-nav-collapsed",
+      "mode": "individual",
+      "profile": {
+        "id": "desktop-light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "side-nav-collapsed",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-collapsed"
+        ]
+      }
+    },
+    {
+      "id": "individual--desktop-light-ltr--side-nav-midpoint",
+      "mode": "individual",
+      "profile": {
+        "id": "desktop-light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "side-nav-midpoint",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-midpoint"
+        ]
+      }
+    },
+    {
+      "id": "individual--desktop-light-ltr--side-nav-expanded",
+      "mode": "individual",
+      "profile": {
+        "id": "desktop-light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "side-nav-expanded",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-expanded"
+        ]
+      }
+    },
+    {
+      "id": "individual--desktop-dark-rtl--text-controls",
+      "mode": "individual",
+      "profile": {
+        "id": "desktop-dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "text-controls",
+        "tags": [
+          "eui-input",
+          "eui-textarea",
+          "eui-button"
+        ],
+        "checks": [
+          "text-controls",
+          "textarea-layout",
+          "keyboard-focus"
+        ]
+      }
+    },
+    {
+      "id": "individual--desktop-dark-rtl--stepper",
+      "mode": "individual",
+      "profile": {
+        "id": "desktop-dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "stepper",
+        "tags": [
+          "eui-stepper"
+        ],
+        "checks": [
+          "stepper-fit"
+        ]
+      }
+    },
+    {
+      "id": "individual--desktop-dark-rtl--chips-menu",
+      "mode": "individual",
+      "profile": {
+        "id": "desktop-dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "chips-menu",
+        "tags": [
+          "eui-chips",
+          "eui-icon"
+        ],
+        "checks": [
+          "chips-menu",
+          "chip-artwork"
+        ]
+      }
+    },
+    {
+      "id": "individual--desktop-dark-rtl--datepicker-hover",
+      "mode": "individual",
+      "profile": {
+        "id": "desktop-dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "datepicker-hover",
+        "tags": [
+          "eui-datepicker",
+          "eui-month-card"
+        ],
+        "checks": [
+          "datepicker-popup",
+          "day-hover"
+        ]
+      }
+    },
+    {
+      "id": "individual--desktop-dark-rtl--calendar-month",
+      "mode": "individual",
+      "profile": {
+        "id": "desktop-dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "calendar-month",
+        "tags": [
+          "eui-calendar",
+          "eui-month-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "individual--desktop-dark-rtl--calendar-week",
+      "mode": "individual",
+      "profile": {
+        "id": "desktop-dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "calendar-week",
+        "tags": [
+          "eui-calendar",
+          "eui-week-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "individual--desktop-dark-rtl--calendar-day",
+      "mode": "individual",
+      "profile": {
+        "id": "desktop-dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "calendar-day",
+        "tags": [
+          "eui-calendar",
+          "eui-day-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "individual--desktop-dark-rtl--side-nav-collapsed",
+      "mode": "individual",
+      "profile": {
+        "id": "desktop-dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "side-nav-collapsed",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-collapsed"
+        ]
+      }
+    },
+    {
+      "id": "individual--desktop-dark-rtl--side-nav-midpoint",
+      "mode": "individual",
+      "profile": {
+        "id": "desktop-dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "side-nav-midpoint",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-midpoint"
+        ]
+      }
+    },
+    {
+      "id": "individual--desktop-dark-rtl--side-nav-expanded",
+      "mode": "individual",
+      "profile": {
+        "id": "desktop-dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "side-nav-expanded",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-expanded"
+        ]
+      }
+    },
+    {
+      "id": "individual--narrow-dark-ltr--text-controls",
+      "mode": "individual",
+      "profile": {
+        "id": "narrow-dark-ltr",
+        "width": 390,
+        "height": 844,
+        "scheme": "dark",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "text-controls",
+        "tags": [
+          "eui-input",
+          "eui-textarea",
+          "eui-button"
+        ],
+        "checks": [
+          "text-controls",
+          "textarea-layout",
+          "keyboard-focus"
+        ]
+      }
+    },
+    {
+      "id": "individual--narrow-dark-ltr--stepper",
+      "mode": "individual",
+      "profile": {
+        "id": "narrow-dark-ltr",
+        "width": 390,
+        "height": 844,
+        "scheme": "dark",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "stepper",
+        "tags": [
+          "eui-stepper"
+        ],
+        "checks": [
+          "stepper-fit"
+        ]
+      }
+    },
+    {
+      "id": "individual--narrow-dark-ltr--chips-menu",
+      "mode": "individual",
+      "profile": {
+        "id": "narrow-dark-ltr",
+        "width": 390,
+        "height": 844,
+        "scheme": "dark",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "chips-menu",
+        "tags": [
+          "eui-chips",
+          "eui-icon"
+        ],
+        "checks": [
+          "chips-menu",
+          "chip-artwork"
+        ]
+      }
+    },
+    {
+      "id": "individual--narrow-dark-ltr--datepicker-hover",
+      "mode": "individual",
+      "profile": {
+        "id": "narrow-dark-ltr",
+        "width": 390,
+        "height": 844,
+        "scheme": "dark",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "datepicker-hover",
+        "tags": [
+          "eui-datepicker",
+          "eui-month-card"
+        ],
+        "checks": [
+          "datepicker-popup",
+          "day-hover"
+        ]
+      }
+    },
+    {
+      "id": "individual--narrow-dark-ltr--calendar-month",
+      "mode": "individual",
+      "profile": {
+        "id": "narrow-dark-ltr",
+        "width": 390,
+        "height": 844,
+        "scheme": "dark",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "calendar-month",
+        "tags": [
+          "eui-calendar",
+          "eui-month-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "individual--narrow-dark-ltr--calendar-week",
+      "mode": "individual",
+      "profile": {
+        "id": "narrow-dark-ltr",
+        "width": 390,
+        "height": 844,
+        "scheme": "dark",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "calendar-week",
+        "tags": [
+          "eui-calendar",
+          "eui-week-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "individual--narrow-dark-ltr--calendar-day",
+      "mode": "individual",
+      "profile": {
+        "id": "narrow-dark-ltr",
+        "width": 390,
+        "height": 844,
+        "scheme": "dark",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "calendar-day",
+        "tags": [
+          "eui-calendar",
+          "eui-day-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "individual--narrow-dark-ltr--side-nav-collapsed",
+      "mode": "individual",
+      "profile": {
+        "id": "narrow-dark-ltr",
+        "width": 390,
+        "height": 844,
+        "scheme": "dark",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "side-nav-collapsed",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-collapsed"
+        ]
+      }
+    },
+    {
+      "id": "individual--narrow-dark-ltr--side-nav-midpoint",
+      "mode": "individual",
+      "profile": {
+        "id": "narrow-dark-ltr",
+        "width": 390,
+        "height": 844,
+        "scheme": "dark",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "side-nav-midpoint",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-midpoint"
+        ]
+      }
+    },
+    {
+      "id": "individual--narrow-dark-ltr--side-nav-expanded",
+      "mode": "individual",
+      "profile": {
+        "id": "narrow-dark-ltr",
+        "width": 390,
+        "height": 844,
+        "scheme": "dark",
+        "direction": "ltr"
+      },
+      "scene": {
+        "id": "side-nav-expanded",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-expanded"
+        ]
+      }
+    },
+    {
+      "id": "individual--narrow-light-rtl--text-controls",
+      "mode": "individual",
+      "profile": {
+        "id": "narrow-light-rtl",
+        "width": 390,
+        "height": 844,
+        "scheme": "light",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "text-controls",
+        "tags": [
+          "eui-input",
+          "eui-textarea",
+          "eui-button"
+        ],
+        "checks": [
+          "text-controls",
+          "textarea-layout",
+          "keyboard-focus"
+        ]
+      }
+    },
+    {
+      "id": "individual--narrow-light-rtl--stepper",
+      "mode": "individual",
+      "profile": {
+        "id": "narrow-light-rtl",
+        "width": 390,
+        "height": 844,
+        "scheme": "light",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "stepper",
+        "tags": [
+          "eui-stepper"
+        ],
+        "checks": [
+          "stepper-fit"
+        ]
+      }
+    },
+    {
+      "id": "individual--narrow-light-rtl--chips-menu",
+      "mode": "individual",
+      "profile": {
+        "id": "narrow-light-rtl",
+        "width": 390,
+        "height": 844,
+        "scheme": "light",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "chips-menu",
+        "tags": [
+          "eui-chips",
+          "eui-icon"
+        ],
+        "checks": [
+          "chips-menu",
+          "chip-artwork"
+        ]
+      }
+    },
+    {
+      "id": "individual--narrow-light-rtl--datepicker-hover",
+      "mode": "individual",
+      "profile": {
+        "id": "narrow-light-rtl",
+        "width": 390,
+        "height": 844,
+        "scheme": "light",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "datepicker-hover",
+        "tags": [
+          "eui-datepicker",
+          "eui-month-card"
+        ],
+        "checks": [
+          "datepicker-popup",
+          "day-hover"
+        ]
+      }
+    },
+    {
+      "id": "individual--narrow-light-rtl--calendar-month",
+      "mode": "individual",
+      "profile": {
+        "id": "narrow-light-rtl",
+        "width": 390,
+        "height": 844,
+        "scheme": "light",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "calendar-month",
+        "tags": [
+          "eui-calendar",
+          "eui-month-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "individual--narrow-light-rtl--calendar-week",
+      "mode": "individual",
+      "profile": {
+        "id": "narrow-light-rtl",
+        "width": 390,
+        "height": 844,
+        "scheme": "light",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "calendar-week",
+        "tags": [
+          "eui-calendar",
+          "eui-week-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "individual--narrow-light-rtl--calendar-day",
+      "mode": "individual",
+      "profile": {
+        "id": "narrow-light-rtl",
+        "width": 390,
+        "height": 844,
+        "scheme": "light",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "calendar-day",
+        "tags": [
+          "eui-calendar",
+          "eui-day-view",
+          "eui-calendar-header"
+        ],
+        "checks": [
+          "calendar-events",
+          "calendar-arrows"
+        ]
+      }
+    },
+    {
+      "id": "individual--narrow-light-rtl--side-nav-collapsed",
+      "mode": "individual",
+      "profile": {
+        "id": "narrow-light-rtl",
+        "width": 390,
+        "height": 844,
+        "scheme": "light",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "side-nav-collapsed",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-collapsed"
+        ]
+      }
+    },
+    {
+      "id": "individual--narrow-light-rtl--side-nav-midpoint",
+      "mode": "individual",
+      "profile": {
+        "id": "narrow-light-rtl",
+        "width": 390,
+        "height": 844,
+        "scheme": "light",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "side-nav-midpoint",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-midpoint"
+        ]
+      }
+    },
+    {
+      "id": "individual--narrow-light-rtl--side-nav-expanded",
+      "mode": "individual",
+      "profile": {
+        "id": "narrow-light-rtl",
+        "width": 390,
+        "height": 844,
+        "scheme": "light",
+        "direction": "rtl"
+      },
+      "scene": {
+        "id": "side-nav-expanded",
+        "tags": [
+          "eui-side-nav",
+          "eui-icon"
+        ],
+        "checks": [
+          "nav-layout",
+          "nav-expanded"
+        ]
+      }
+    }
+  ],
+  "a11yCases": [
+    {
+      "id": "lazy--light-ltr--text",
+      "mode": "lazy",
+      "profile": {
+        "id": "light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "text",
+        "tags": [
+          "eui-input",
+          "eui-textarea",
+          "eui-button"
+        ],
+        "checks": [
+          "names-and-states",
+          "forward-tab",
+          "input-focus-style",
+          "reverse-tab",
+          "keyboard-activation",
+          "text-contrast"
+        ]
+      },
+      "checks": [
+        "names-and-states",
+        "forward-tab",
+        "input-focus-style",
+        "reverse-tab",
+        "keyboard-activation",
+        "text-contrast",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "lazy--light-ltr--checkbox",
+      "mode": "lazy",
+      "profile": {
+        "id": "light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "checkbox",
+        "tags": [
+          "eui-checkbox"
+        ],
+        "checks": [
+          "named-mixed-checkbox",
+          "keyboard-focus",
+          "space-checked",
+          "disabled-tab-skip"
+        ]
+      },
+      "checks": [
+        "named-mixed-checkbox",
+        "keyboard-focus",
+        "space-checked",
+        "disabled-tab-skip",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "lazy--light-ltr--slider",
+      "mode": "lazy",
+      "profile": {
+        "id": "light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "slider",
+        "tags": [
+          "eui-slider"
+        ],
+        "checks": [
+          "named-range",
+          "keyboard-focus",
+          "directional-arrow",
+          "end-max",
+          "home-min",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-range",
+        "keyboard-focus",
+        "directional-arrow",
+        "end-max",
+        "home-min",
+        "tab-exit",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "lazy--light-ltr--tabs",
+      "mode": "lazy",
+      "profile": {
+        "id": "light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "tabs",
+        "tags": [
+          "eui-tab"
+        ],
+        "checks": [
+          "named-tablist",
+          "roving-entry",
+          "directional-focus",
+          "selection-deferred",
+          "enter-selection",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-tablist",
+        "roving-entry",
+        "directional-focus",
+        "selection-deferred",
+        "enter-selection",
+        "tab-exit",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "lazy--light-ltr--dropdown",
+      "mode": "lazy",
+      "profile": {
+        "id": "light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "dropdown",
+        "tags": [
+          "eui-dropdown",
+          "eui-input"
+        ],
+        "checks": [
+          "named-combobox",
+          "keyboard-focus",
+          "arrow-open",
+          "active-option",
+          "escape-close",
+          "focus-retained",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-combobox",
+        "keyboard-focus",
+        "arrow-open",
+        "active-option",
+        "escape-close",
+        "focus-retained",
+        "tab-exit",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "lazy--dark-rtl--text",
+      "mode": "lazy",
+      "profile": {
+        "id": "dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "text",
+        "tags": [
+          "eui-input",
+          "eui-textarea",
+          "eui-button"
+        ],
+        "checks": [
+          "names-and-states",
+          "forward-tab",
+          "input-focus-style",
+          "reverse-tab",
+          "keyboard-activation",
+          "text-contrast"
+        ]
+      },
+      "checks": [
+        "names-and-states",
+        "forward-tab",
+        "input-focus-style",
+        "reverse-tab",
+        "keyboard-activation",
+        "text-contrast",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "lazy--dark-rtl--checkbox",
+      "mode": "lazy",
+      "profile": {
+        "id": "dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "checkbox",
+        "tags": [
+          "eui-checkbox"
+        ],
+        "checks": [
+          "named-mixed-checkbox",
+          "keyboard-focus",
+          "space-checked",
+          "disabled-tab-skip"
+        ]
+      },
+      "checks": [
+        "named-mixed-checkbox",
+        "keyboard-focus",
+        "space-checked",
+        "disabled-tab-skip",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "lazy--dark-rtl--slider",
+      "mode": "lazy",
+      "profile": {
+        "id": "dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "slider",
+        "tags": [
+          "eui-slider"
+        ],
+        "checks": [
+          "named-range",
+          "keyboard-focus",
+          "directional-arrow",
+          "end-max",
+          "home-min",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-range",
+        "keyboard-focus",
+        "directional-arrow",
+        "end-max",
+        "home-min",
+        "tab-exit",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "lazy--dark-rtl--tabs",
+      "mode": "lazy",
+      "profile": {
+        "id": "dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "tabs",
+        "tags": [
+          "eui-tab"
+        ],
+        "checks": [
+          "named-tablist",
+          "roving-entry",
+          "directional-focus",
+          "selection-deferred",
+          "enter-selection",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-tablist",
+        "roving-entry",
+        "directional-focus",
+        "selection-deferred",
+        "enter-selection",
+        "tab-exit",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "lazy--dark-rtl--dropdown",
+      "mode": "lazy",
+      "profile": {
+        "id": "dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "dropdown",
+        "tags": [
+          "eui-dropdown",
+          "eui-input"
+        ],
+        "checks": [
+          "named-combobox",
+          "keyboard-focus",
+          "arrow-open",
+          "active-option",
+          "escape-close",
+          "focus-retained",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-combobox",
+        "keyboard-focus",
+        "arrow-open",
+        "active-option",
+        "escape-close",
+        "focus-retained",
+        "tab-exit",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "lazy--reflow-320--text",
+      "mode": "lazy",
+      "profile": {
+        "id": "reflow-320",
+        "width": 320,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "text",
+        "tags": [
+          "eui-input",
+          "eui-textarea",
+          "eui-button"
+        ],
+        "checks": [
+          "names-and-states",
+          "forward-tab",
+          "input-focus-style",
+          "reverse-tab",
+          "keyboard-activation",
+          "text-contrast"
+        ]
+      },
+      "checks": [
+        "names-and-states",
+        "forward-tab",
+        "input-focus-style",
+        "reverse-tab",
+        "keyboard-activation",
+        "text-contrast",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "lazy--reflow-320--checkbox",
+      "mode": "lazy",
+      "profile": {
+        "id": "reflow-320",
+        "width": 320,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "checkbox",
+        "tags": [
+          "eui-checkbox"
+        ],
+        "checks": [
+          "named-mixed-checkbox",
+          "keyboard-focus",
+          "space-checked",
+          "disabled-tab-skip"
+        ]
+      },
+      "checks": [
+        "named-mixed-checkbox",
+        "keyboard-focus",
+        "space-checked",
+        "disabled-tab-skip",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "lazy--reflow-320--slider",
+      "mode": "lazy",
+      "profile": {
+        "id": "reflow-320",
+        "width": 320,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "slider",
+        "tags": [
+          "eui-slider"
+        ],
+        "checks": [
+          "named-range",
+          "keyboard-focus",
+          "directional-arrow",
+          "end-max",
+          "home-min",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-range",
+        "keyboard-focus",
+        "directional-arrow",
+        "end-max",
+        "home-min",
+        "tab-exit",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "lazy--reflow-320--tabs",
+      "mode": "lazy",
+      "profile": {
+        "id": "reflow-320",
+        "width": 320,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "tabs",
+        "tags": [
+          "eui-tab"
+        ],
+        "checks": [
+          "named-tablist",
+          "roving-entry",
+          "directional-focus",
+          "selection-deferred",
+          "enter-selection",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-tablist",
+        "roving-entry",
+        "directional-focus",
+        "selection-deferred",
+        "enter-selection",
+        "tab-exit",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "lazy--reflow-320--dropdown",
+      "mode": "lazy",
+      "profile": {
+        "id": "reflow-320",
+        "width": 320,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "dropdown",
+        "tags": [
+          "eui-dropdown",
+          "eui-input"
+        ],
+        "checks": [
+          "named-combobox",
+          "keyboard-focus",
+          "arrow-open",
+          "active-option",
+          "escape-close",
+          "focus-retained",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-combobox",
+        "keyboard-focus",
+        "arrow-open",
+        "active-option",
+        "escape-close",
+        "focus-retained",
+        "tab-exit",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "lazy--forced-colors--text",
+      "mode": "lazy",
+      "profile": {
+        "id": "forced-colors",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "active"
+      },
+      "scene": {
+        "id": "text",
+        "tags": [
+          "eui-input",
+          "eui-textarea",
+          "eui-button"
+        ],
+        "checks": [
+          "names-and-states",
+          "forward-tab",
+          "input-focus-style",
+          "reverse-tab",
+          "keyboard-activation",
+          "text-contrast"
+        ]
+      },
+      "checks": [
+        "names-and-states",
+        "forward-tab",
+        "input-focus-style",
+        "reverse-tab",
+        "keyboard-activation",
+        "forced-colors-active",
+        "forced-focus-indicator",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "lazy--forced-colors--checkbox",
+      "mode": "lazy",
+      "profile": {
+        "id": "forced-colors",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "active"
+      },
+      "scene": {
+        "id": "checkbox",
+        "tags": [
+          "eui-checkbox"
+        ],
+        "checks": [
+          "named-mixed-checkbox",
+          "keyboard-focus",
+          "space-checked",
+          "disabled-tab-skip"
+        ]
+      },
+      "checks": [
+        "named-mixed-checkbox",
+        "keyboard-focus",
+        "space-checked",
+        "disabled-tab-skip",
+        "forced-colors-active",
+        "forced-focus-indicator",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "lazy--forced-colors--slider",
+      "mode": "lazy",
+      "profile": {
+        "id": "forced-colors",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "active"
+      },
+      "scene": {
+        "id": "slider",
+        "tags": [
+          "eui-slider"
+        ],
+        "checks": [
+          "named-range",
+          "keyboard-focus",
+          "directional-arrow",
+          "end-max",
+          "home-min",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-range",
+        "keyboard-focus",
+        "directional-arrow",
+        "end-max",
+        "home-min",
+        "tab-exit",
+        "forced-colors-active",
+        "forced-focus-indicator",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "lazy--forced-colors--tabs",
+      "mode": "lazy",
+      "profile": {
+        "id": "forced-colors",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "active"
+      },
+      "scene": {
+        "id": "tabs",
+        "tags": [
+          "eui-tab"
+        ],
+        "checks": [
+          "named-tablist",
+          "roving-entry",
+          "directional-focus",
+          "selection-deferred",
+          "enter-selection",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-tablist",
+        "roving-entry",
+        "directional-focus",
+        "selection-deferred",
+        "enter-selection",
+        "tab-exit",
+        "forced-colors-active",
+        "forced-focus-indicator",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "lazy--forced-colors--dropdown",
+      "mode": "lazy",
+      "profile": {
+        "id": "forced-colors",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "active"
+      },
+      "scene": {
+        "id": "dropdown",
+        "tags": [
+          "eui-dropdown",
+          "eui-input"
+        ],
+        "checks": [
+          "named-combobox",
+          "keyboard-focus",
+          "arrow-open",
+          "active-option",
+          "escape-close",
+          "focus-retained",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-combobox",
+        "keyboard-focus",
+        "arrow-open",
+        "active-option",
+        "escape-close",
+        "focus-retained",
+        "tab-exit",
+        "forced-colors-active",
+        "forced-focus-indicator",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "individual--light-ltr--text",
+      "mode": "individual",
+      "profile": {
+        "id": "light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "text",
+        "tags": [
+          "eui-input",
+          "eui-textarea",
+          "eui-button"
+        ],
+        "checks": [
+          "names-and-states",
+          "forward-tab",
+          "input-focus-style",
+          "reverse-tab",
+          "keyboard-activation",
+          "text-contrast"
+        ]
+      },
+      "checks": [
+        "names-and-states",
+        "forward-tab",
+        "input-focus-style",
+        "reverse-tab",
+        "keyboard-activation",
+        "text-contrast",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "individual--light-ltr--checkbox",
+      "mode": "individual",
+      "profile": {
+        "id": "light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "checkbox",
+        "tags": [
+          "eui-checkbox"
+        ],
+        "checks": [
+          "named-mixed-checkbox",
+          "keyboard-focus",
+          "space-checked",
+          "disabled-tab-skip"
+        ]
+      },
+      "checks": [
+        "named-mixed-checkbox",
+        "keyboard-focus",
+        "space-checked",
+        "disabled-tab-skip",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "individual--light-ltr--slider",
+      "mode": "individual",
+      "profile": {
+        "id": "light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "slider",
+        "tags": [
+          "eui-slider"
+        ],
+        "checks": [
+          "named-range",
+          "keyboard-focus",
+          "directional-arrow",
+          "end-max",
+          "home-min",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-range",
+        "keyboard-focus",
+        "directional-arrow",
+        "end-max",
+        "home-min",
+        "tab-exit",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "individual--light-ltr--tabs",
+      "mode": "individual",
+      "profile": {
+        "id": "light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "tabs",
+        "tags": [
+          "eui-tab"
+        ],
+        "checks": [
+          "named-tablist",
+          "roving-entry",
+          "directional-focus",
+          "selection-deferred",
+          "enter-selection",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-tablist",
+        "roving-entry",
+        "directional-focus",
+        "selection-deferred",
+        "enter-selection",
+        "tab-exit",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "individual--light-ltr--dropdown",
+      "mode": "individual",
+      "profile": {
+        "id": "light-ltr",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "dropdown",
+        "tags": [
+          "eui-dropdown",
+          "eui-input"
+        ],
+        "checks": [
+          "named-combobox",
+          "keyboard-focus",
+          "arrow-open",
+          "active-option",
+          "escape-close",
+          "focus-retained",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-combobox",
+        "keyboard-focus",
+        "arrow-open",
+        "active-option",
+        "escape-close",
+        "focus-retained",
+        "tab-exit",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "individual--dark-rtl--text",
+      "mode": "individual",
+      "profile": {
+        "id": "dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "text",
+        "tags": [
+          "eui-input",
+          "eui-textarea",
+          "eui-button"
+        ],
+        "checks": [
+          "names-and-states",
+          "forward-tab",
+          "input-focus-style",
+          "reverse-tab",
+          "keyboard-activation",
+          "text-contrast"
+        ]
+      },
+      "checks": [
+        "names-and-states",
+        "forward-tab",
+        "input-focus-style",
+        "reverse-tab",
+        "keyboard-activation",
+        "text-contrast",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "individual--dark-rtl--checkbox",
+      "mode": "individual",
+      "profile": {
+        "id": "dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "checkbox",
+        "tags": [
+          "eui-checkbox"
+        ],
+        "checks": [
+          "named-mixed-checkbox",
+          "keyboard-focus",
+          "space-checked",
+          "disabled-tab-skip"
+        ]
+      },
+      "checks": [
+        "named-mixed-checkbox",
+        "keyboard-focus",
+        "space-checked",
+        "disabled-tab-skip",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "individual--dark-rtl--slider",
+      "mode": "individual",
+      "profile": {
+        "id": "dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "slider",
+        "tags": [
+          "eui-slider"
+        ],
+        "checks": [
+          "named-range",
+          "keyboard-focus",
+          "directional-arrow",
+          "end-max",
+          "home-min",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-range",
+        "keyboard-focus",
+        "directional-arrow",
+        "end-max",
+        "home-min",
+        "tab-exit",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "individual--dark-rtl--tabs",
+      "mode": "individual",
+      "profile": {
+        "id": "dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "tabs",
+        "tags": [
+          "eui-tab"
+        ],
+        "checks": [
+          "named-tablist",
+          "roving-entry",
+          "directional-focus",
+          "selection-deferred",
+          "enter-selection",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-tablist",
+        "roving-entry",
+        "directional-focus",
+        "selection-deferred",
+        "enter-selection",
+        "tab-exit",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "individual--dark-rtl--dropdown",
+      "mode": "individual",
+      "profile": {
+        "id": "dark-rtl",
+        "width": 1000,
+        "height": 840,
+        "scheme": "dark",
+        "direction": "rtl",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "dropdown",
+        "tags": [
+          "eui-dropdown",
+          "eui-input"
+        ],
+        "checks": [
+          "named-combobox",
+          "keyboard-focus",
+          "arrow-open",
+          "active-option",
+          "escape-close",
+          "focus-retained",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-combobox",
+        "keyboard-focus",
+        "arrow-open",
+        "active-option",
+        "escape-close",
+        "focus-retained",
+        "tab-exit",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "individual--reflow-320--text",
+      "mode": "individual",
+      "profile": {
+        "id": "reflow-320",
+        "width": 320,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "text",
+        "tags": [
+          "eui-input",
+          "eui-textarea",
+          "eui-button"
+        ],
+        "checks": [
+          "names-and-states",
+          "forward-tab",
+          "input-focus-style",
+          "reverse-tab",
+          "keyboard-activation",
+          "text-contrast"
+        ]
+      },
+      "checks": [
+        "names-and-states",
+        "forward-tab",
+        "input-focus-style",
+        "reverse-tab",
+        "keyboard-activation",
+        "text-contrast",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "individual--reflow-320--checkbox",
+      "mode": "individual",
+      "profile": {
+        "id": "reflow-320",
+        "width": 320,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "checkbox",
+        "tags": [
+          "eui-checkbox"
+        ],
+        "checks": [
+          "named-mixed-checkbox",
+          "keyboard-focus",
+          "space-checked",
+          "disabled-tab-skip"
+        ]
+      },
+      "checks": [
+        "named-mixed-checkbox",
+        "keyboard-focus",
+        "space-checked",
+        "disabled-tab-skip",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "individual--reflow-320--slider",
+      "mode": "individual",
+      "profile": {
+        "id": "reflow-320",
+        "width": 320,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "slider",
+        "tags": [
+          "eui-slider"
+        ],
+        "checks": [
+          "named-range",
+          "keyboard-focus",
+          "directional-arrow",
+          "end-max",
+          "home-min",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-range",
+        "keyboard-focus",
+        "directional-arrow",
+        "end-max",
+        "home-min",
+        "tab-exit",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "individual--reflow-320--tabs",
+      "mode": "individual",
+      "profile": {
+        "id": "reflow-320",
+        "width": 320,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "tabs",
+        "tags": [
+          "eui-tab"
+        ],
+        "checks": [
+          "named-tablist",
+          "roving-entry",
+          "directional-focus",
+          "selection-deferred",
+          "enter-selection",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-tablist",
+        "roving-entry",
+        "directional-focus",
+        "selection-deferred",
+        "enter-selection",
+        "tab-exit",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "individual--reflow-320--dropdown",
+      "mode": "individual",
+      "profile": {
+        "id": "reflow-320",
+        "width": 320,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "none"
+      },
+      "scene": {
+        "id": "dropdown",
+        "tags": [
+          "eui-dropdown",
+          "eui-input"
+        ],
+        "checks": [
+          "named-combobox",
+          "keyboard-focus",
+          "arrow-open",
+          "active-option",
+          "escape-close",
+          "focus-retained",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-combobox",
+        "keyboard-focus",
+        "arrow-open",
+        "active-option",
+        "escape-close",
+        "focus-retained",
+        "tab-exit",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "individual--forced-colors--text",
+      "mode": "individual",
+      "profile": {
+        "id": "forced-colors",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "active"
+      },
+      "scene": {
+        "id": "text",
+        "tags": [
+          "eui-input",
+          "eui-textarea",
+          "eui-button"
+        ],
+        "checks": [
+          "names-and-states",
+          "forward-tab",
+          "input-focus-style",
+          "reverse-tab",
+          "keyboard-activation",
+          "text-contrast"
+        ]
+      },
+      "checks": [
+        "names-and-states",
+        "forward-tab",
+        "input-focus-style",
+        "reverse-tab",
+        "keyboard-activation",
+        "forced-colors-active",
+        "forced-focus-indicator",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "individual--forced-colors--checkbox",
+      "mode": "individual",
+      "profile": {
+        "id": "forced-colors",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "active"
+      },
+      "scene": {
+        "id": "checkbox",
+        "tags": [
+          "eui-checkbox"
+        ],
+        "checks": [
+          "named-mixed-checkbox",
+          "keyboard-focus",
+          "space-checked",
+          "disabled-tab-skip"
+        ]
+      },
+      "checks": [
+        "named-mixed-checkbox",
+        "keyboard-focus",
+        "space-checked",
+        "disabled-tab-skip",
+        "forced-colors-active",
+        "forced-focus-indicator",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "individual--forced-colors--slider",
+      "mode": "individual",
+      "profile": {
+        "id": "forced-colors",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "active"
+      },
+      "scene": {
+        "id": "slider",
+        "tags": [
+          "eui-slider"
+        ],
+        "checks": [
+          "named-range",
+          "keyboard-focus",
+          "directional-arrow",
+          "end-max",
+          "home-min",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-range",
+        "keyboard-focus",
+        "directional-arrow",
+        "end-max",
+        "home-min",
+        "tab-exit",
+        "forced-colors-active",
+        "forced-focus-indicator",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "individual--forced-colors--tabs",
+      "mode": "individual",
+      "profile": {
+        "id": "forced-colors",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "active"
+      },
+      "scene": {
+        "id": "tabs",
+        "tags": [
+          "eui-tab"
+        ],
+        "checks": [
+          "named-tablist",
+          "roving-entry",
+          "directional-focus",
+          "selection-deferred",
+          "enter-selection",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-tablist",
+        "roving-entry",
+        "directional-focus",
+        "selection-deferred",
+        "enter-selection",
+        "tab-exit",
+        "forced-colors-active",
+        "forced-focus-indicator",
+        "viewport-reflow"
+      ]
+    },
+    {
+      "id": "individual--forced-colors--dropdown",
+      "mode": "individual",
+      "profile": {
+        "id": "forced-colors",
+        "width": 1000,
+        "height": 840,
+        "scheme": "light",
+        "direction": "ltr",
+        "forcedColors": "active"
+      },
+      "scene": {
+        "id": "dropdown",
+        "tags": [
+          "eui-dropdown",
+          "eui-input"
+        ],
+        "checks": [
+          "named-combobox",
+          "keyboard-focus",
+          "arrow-open",
+          "active-option",
+          "escape-close",
+          "focus-retained",
+          "tab-exit"
+        ]
+      },
+      "checks": [
+        "named-combobox",
+        "keyboard-focus",
+        "arrow-open",
+        "active-option",
+        "escape-close",
+        "focus-retained",
+        "tab-exit",
+        "forced-colors-active",
+        "forced-focus-indicator",
+        "viewport-reflow"
+      ]
+    }
+  ],
+  "consumerMatrix": [
+    {
+      "profile": "locked",
+      "id": "angular-raw",
+      "hydration": false,
+      "checks": [
+        "initial-model",
+        "trusted-edit",
+        "touched",
+        "external-model",
+        "disabled",
+        "reset",
+        "unmount"
+      ]
+    },
+    {
+      "profile": "locked",
+      "id": "angular-wrapper",
+      "hydration": false,
+      "checks": [
+        "initial-model",
+        "trusted-edit",
+        "touched",
+        "external-model",
+        "disabled",
+        "reset",
+        "unmount"
+      ]
+    },
+    {
+      "profile": "locked",
+      "id": "react-rhf-hydration",
+      "hydration": true,
+      "checks": [
+        "server-host-retained",
+        "initial-model",
+        "trusted-edit",
+        "touched",
+        "external-model",
+        "disabled",
+        "reset",
+        "unmount"
+      ]
+    },
+    {
+      "profile": "locked",
+      "id": "vue-vee-hydration",
+      "hydration": true,
+      "checks": [
+        "server-host-retained",
+        "initial-model",
+        "trusted-edit",
+        "touched",
+        "external-model",
+        "disabled",
+        "reset",
+        "unmount"
+      ]
+    },
+    {
+      "profile": "compatibility",
+      "id": "angular-raw",
+      "hydration": false,
+      "checks": [
+        "initial-model",
+        "trusted-edit",
+        "touched",
+        "external-model",
+        "disabled",
+        "reset",
+        "unmount"
+      ]
+    },
+    {
+      "profile": "compatibility",
+      "id": "angular-wrapper",
+      "hydration": false,
+      "checks": [
+        "initial-model",
+        "trusted-edit",
+        "touched",
+        "external-model",
+        "disabled",
+        "reset",
+        "unmount"
+      ]
+    },
+    {
+      "profile": "compatibility",
+      "id": "react-rhf-hydration",
+      "hydration": true,
+      "checks": [
+        "server-host-retained",
+        "initial-model",
+        "trusted-edit",
+        "touched",
+        "external-model",
+        "disabled",
+        "reset",
+        "unmount"
+      ]
+    },
+    {
+      "profile": "compatibility",
+      "id": "vue-vee-hydration",
+      "hydration": true,
+      "checks": [
+        "server-host-retained",
+        "initial-model",
+        "trusted-edit",
+        "touched",
+        "external-model",
+        "disabled",
+        "reset",
+        "unmount"
+      ]
+    }
+  ]
+}

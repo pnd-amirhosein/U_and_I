@@ -1,0 +1,389 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.104",
+  "freshnessVerified": false,
+  "passed": false,
+  "method": "Representative rendered accessibility checks via Playwright role/name locators, trusted keyboard input, sampled solid text contrast, viewport reflow and forced-colors emulation. Not a WCAG conformance or screen-reader certification.",
+  "engine": "chromium",
+  "launchMode": "full-browser-headless",
+  "playwrightVersion": "1.58.2",
+  "platform": {
+    "os": "win32",
+    "arch": "x64",
+    "release": "10.0.26300"
+  },
+  "rows": [
+    {
+      "id": "lazy--light-ltr--text",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "names-and-states",
+        "forward-tab",
+        "input-focus-style",
+        "reverse-tab",
+        "keyboard-activation",
+        "text-contrast",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [
+        {
+          "target": "input",
+          "foreground": [
+            31,
+            31,
+            31
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "fontSize": 16,
+          "fontWeight": 400,
+          "ratio": 16.48297747532879,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "target": "textarea",
+          "foreground": [
+            31,
+            31,
+            31
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "fontSize": 16,
+          "fontWeight": 400,
+          "ratio": 16.48297747532879,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "target": "button",
+          "foreground": [
+            255,
+            255,
+            255
+          ],
+          "background": [
+            0,
+            102,
+            255
+          ],
+          "fontSize": 14,
+          "fontWeight": 600,
+          "ratio": 4.833643849926121,
+          "minimum": 4.5,
+          "passed": true
+        }
+      ],
+      "trustedKeys": 8,
+      "forcedColorsActive": false,
+      "focus": {
+        "resting": {
+          "borderColor": "rgb(204, 204, 204)",
+          "borderWidth": "1px",
+          "borderStyle": "solid",
+          "outlineColor": "rgb(31, 31, 31)",
+          "outlineWidth": "0px",
+          "outlineStyle": "none",
+          "shadow": "none",
+          "w": 968,
+          "h": 45,
+          "focusVisible": false,
+          "focusWithin": false
+        },
+        "active": {
+          "borderColor": "rgb(0, 102, 255)",
+          "borderWidth": "1px",
+          "borderStyle": "solid",
+          "outlineColor": "rgb(31, 31, 31)",
+          "outlineWidth": "0px",
+          "outlineStyle": "none",
+          "shadow": "none",
+          "w": 968,
+          "h": 45,
+          "focusVisible": false,
+          "focusWithin": true
+        }
+      },
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-input",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-input",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-input",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-textarea",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "lazy--light-ltr--checkbox",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-mixed-checkbox",
+        "keyboard-focus",
+        "space-checked",
+        "disabled-tab-skip",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 3,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-checkbox",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-checkbox",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "lazy--light-ltr--slider",
+      "passed": false,
+      "registered": 39,
+      "checks": [
+        "named-range",
+        "keyboard-focus",
+        "directional-arrow",
+        "end-max",
+        "home-min",
+        "tab-exit"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 0,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-slider",
+            "left": 0,
+            "right": 0,
+            "width": 0,
+            "clientWidth": 0,
+            "scrollWidth": 0
+          },
+          {
+            "tag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      },
+      "error": "Control overflow: eui-slider",
+      "diagnostics": {
+        "active": {
+          "tag": "button",
+          "id": "qa-a11y-end",
+          "role": null,
+          "label": null,
+          "focusVisible": true
+        },
+        "keys": 5,
+        "width": 1000,
+        "scrollWidth": 1000,
+        "forcedColors": false,
+        "main": "<eui-slider class=\"hydrated\"><div aria-label=\"Volume\" role=\"slider\" tabindex=\"0\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"0\" class=\"sld sld--md sld--bar\"><div class=\"sld--track\"><div class=\"sld--value\" style=\"width: 0%;\"></div></div></div></eui-slider><button id=\"qa-a11y-end\" type=\"button\" style=\"justify-self: start;\">After controls</button>"
+      }
+    }
+  ],
+  "build": {
+    "schema": 1,
+    "sourceVersion": "0.0.104",
+    "freshnessVerified": false,
+    "passed": true,
+    "source": {
+      "file": "packages/core/utils/helpers/nativeAttributes.ts",
+      "old": 0,
+      "corrected": 1,
+      "sha256": "10054541aa89528ae1680ec6c41bcc3bec9a132a857543a221fbf2dbdb200d00"
+    },
+    "families": [
+      {
+        "dir": "dist/esm",
+        "files": [
+          {
+            "file": "dist/esm/parseStyle-CqP05mio.js",
+            "old": 0,
+            "corrected": 1,
+            "sha256": "331b499ba56a81c08da4dc3df400b531bead972c702d1de4485bb3d59243849b"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "dir": "dist/components",
+        "files": [
+          {
+            "file": "dist/components/p-CySH5bBD.js",
+            "old": 0,
+            "corrected": 1,
+            "sha256": "7c269a33ac8ec41d2172750bec79dd8dc4b6c8f23cf5b5eadbdfe70e049c8881"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "dir": "dist/ensemble-ui",
+        "files": [
+          {
+            "file": "dist/ensemble-ui/p-CqP05mio.js",
+            "old": 0,
+            "corrected": 1,
+            "sha256": "ddf39cca7355a21865b171e889a4f59ca4912fa732033748b7fca8868f37c2e7"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "dir": "dist/packages",
+        "files": [
+          {
+            "file": "dist/packages/core/utils/helpers/nativeAttributes.js",
+            "old": 0,
+            "corrected": 1,
+            "sha256": "9808c917e86d31d99870b0eb74469849b88ee84871f6a28ae2b98fb0cda94e95"
+          }
+        ],
+        "passed": true
+      }
+    ],
+    "artifactDigest": "24aa8b6a922f3ddac31fd59d54c8df73ff7ca919d5d1b8105701fc7203c8fea6",
+    "artifactFiles": 535,
+    "scope": "Targeted host-style helper signature and hash of dist/loader bytes; not comprehensive source-to-build provenance."
+  },
+  "artifactDigest": "24aa8b6a922f3ddac31fd59d54c8df73ff7ca919d5d1b8105701fc7203c8fea6",
+  "fixtureDigest": "2d3572590acc1a03ec7bf6b4bc71e8e1f02bdcb32926da3f6f6165f0426cd664",
+  "tags": [
+    "eui-auto-complete",
+    "eui-badge",
+    "eui-breadcrumb",
+    "eui-button",
+    "eui-calendar",
+    "eui-calendar-header",
+    "eui-calendar-navigator",
+    "eui-card",
+    "eui-checkbox",
+    "eui-chips",
+    "eui-color-picker",
+    "eui-datepicker",
+    "eui-day-view",
+    "eui-decade-card",
+    "eui-dialogue",
+    "eui-dropdown",
+    "eui-empty-state",
+    "eui-feed",
+    "eui-icon",
+    "eui-input",
+    "eui-knob",
+    "eui-month-card",
+    "eui-month-view",
+    "eui-paginator",
+    "eui-progressbar",
+    "eui-radio",
+    "eui-radio-group",
+    "eui-side-nav",
+    "eui-slider",
+    "eui-snackbar",
+    "eui-stat",
+    "eui-stepper",
+    "eui-tab",
+    "eui-textarea",
+    "eui-toggle",
+    "eui-tree",
+    "eui-week-view",
+    "eui-year",
+    "eui-year-card"
+  ],
+  "browser": "145.0.7632.6",
+  "sameArtifacts": true,
+  "sameFixtures": true
+}

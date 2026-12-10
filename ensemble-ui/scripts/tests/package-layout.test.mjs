@@ -77,3 +77,123 @@ test('layout verification protects packed module scopes, relocated public types 
     packed.add('dist-react/package.json');packed.add('dist/types/secret/.stencil/config.d.ts');assert.throws(()=>verifyPackageLayout(f.root,packed),/Private build output packed/);
     f.put('loader/index.mjs','changed');assert.throws(()=>verifyPackageLayout(f.root),/ESM loader differs/);
 });
+
+// React light-DOM hosts must not be upgraded before the framework's commit.
+import { finalizeReactHydration } from '../_shared/react-hydration.mjs';
+import { pathToFileURL } from 'node:url';
+
+const generatedWrapper = tag => `'use client';\nimport { createComponent } from '@stencil/react-output-target/runtime';\nexport const Wrapper = createComponent({ tagName: '${tag}', defineCustomElement: defineElement });\n`;
+function reactHydrationFixture(t) {
+    const f = fixture(t);
+    f.put('dist-react/components.js', 'export { A } from "./eui-input.js";\nexport { B } from "./eui-button.js";');
+    for (const tag of ['eui-input','eui-button']) f.put(`dist-react/${tag}.js`, generatedWrapper(tag));
+    f.put('dist-react/eui-input.d.ts', 'export declare const A: unknown;');
+    return f;
+}
+test('React hydration finalization redirects every barrel wrapper without changing declarations', t => {
+    const f = reactHydrationFixture(t);
+    assert.deepEqual(finalizeReactHydration(f.root), { wrappers: 2, changed: 2 });
+    for (const tag of ['eui-input','eui-button']) assert.equal(f.get(`dist-react/${tag}.js`), generatedWrapper(tag).replace('@stencil/react-output-target/runtime','./hydration-runtime.js'));
+    assert.equal(f.get('dist-react/eui-input.d.ts'), 'export declare const A: unknown;');
+    assert.match(f.get('dist-react/hydration-runtime.js'), /^'use client';/);
+    assert.deepEqual(finalizeReactHydration(f.root), { wrappers: 2, changed: 0 });
+});
+test('React hydration finalization refuses incomplete or unfamiliar wrapper shapes before rewriting', t => {
+    const f = reactHydrationFixture(t);
+    f.put('dist-react/eui-button.js', 'export const B = 1;');
+    assert.throws(() => finalizeReactHydration(f.root), /Unexpected React wrapper import/);
+    assert.equal(f.get('dist-react/eui-input.js'), generatedWrapper('eui-input'));
+    assert.equal(f.exists('dist-react/hydration-runtime.js'), false);
+    f.put('dist-react/eui-button.js', generatedWrapper('eui-button'));
+    f.put('dist-react/eui-extra.js', generatedWrapper('eui-extra'));
+    assert.throws(() => finalizeReactHydration(f.root), /inventory mismatch/);
+});
+test('React hydration runtime defers eager factory registration until the committed non-null ref', async t => {
+    const f = reactHydrationFixture(t);
+    finalizeReactHydration(f.root);
+    f.put('dist-react/package.json', '{"type":"module"}');
+    f.put('node_modules/@stencil/react-output-target/package.json', '{"type":"module","exports":{"./runtime":"./runtime.js"}}');
+    f.put('node_modules/@stencil/react-output-target/runtime.js', `export function createComponent(options) { options.defineCustomElement(); return {displayName: 'Upstream', options}; }`);
+    const {createComponent} = await import(pathToFileURL(join(f.root,'dist-react/hydration-runtime.js')).href);
+    const calls = [];
+    const React = { forwardRef: render => render, useCallback: fn => fn, createElement: (type, props) => ({type, props}) };
+    const events = {onValueChange:'valueChange'}, elementClass = class {};
+    const Wrapped = createComponent({react:React,tagName:'eui-input',elementClass,events,defineCustomElement:()=>calls.push('register')});
+    assert.equal(Wrapped.displayName,'Upstream');
+    assert.deepEqual(calls,[]);
+    const changed = () => {};
+    const node = {};
+    const render = Wrapped({value:'seed',onValueChange:changed,className:'sample'}, value => calls.push(value));
+    assert.deepEqual(calls,[]); // render/SSR has not committed a ref
+    assert.equal(render.type.options.elementClass,elementClass);
+    assert.equal(render.type.options.events,events);
+    assert.equal(render.props.value,'seed');
+    assert.equal(render.props.onValueChange,changed);
+    assert.equal(render.props.className,'sample');
+    render.props.ref(node); assert.deepEqual(calls,['register',node]);
+    render.props.ref(null); assert.deepEqual(calls,['register',node,null]);
+    render.props.ref(node); assert.deepEqual(calls,['register',node,null,'register',node]);
+    const objectRef = {current:null};
+    const next = Wrapped({},objectRef);
+    next.props.ref(node); assert.equal(objectRef.current,node);
+    next.props.ref(null); assert.equal(objectRef.current,null);
+    assert.throws(()=>createComponent({tagName:'eui-input',react:React}),/Missing registration callback/);
+});
+
+// Vue hydration must match the server host before Stencil adds its own class.
+import { finalizeVueHydration } from '../_shared/vue-hydration.mjs';
+const vueGenerated = `import { defineContainer } from '@stencil/vue-output-target/runtime';
+import { defineCustomElement as defineInput } from "../dist/components/eui-input.js";
+import { defineCustomElement as defineButton } from "../dist/components/eui-button.js";
+export const EuiInput = defineContainer('eui-input', defineInput, ['value']);
+export const EuiButton = defineContainer('eui-button', defineButton, []);`;
+function vueHydrationFixture(t) {
+    const f = fixture(t);
+    f.put('dist-vue/components.js', vueGenerated);
+    f.put('dist-vue/components.d.ts', 'export declare const EuiInput: unknown;');
+    return f;
+}
+test('Vue hydration finalization redirects the complete barrel and preserves declarations', t=>{
+    const f=vueHydrationFixture(t);
+    assert.deepEqual(finalizeVueHydration(f.root), {wrappers:2,changed:2});
+    assert.equal(f.get('dist-vue/components.js'),vueGenerated.replace('@stencil/vue-output-target/runtime','./hydration-runtime.js'));
+    assert.equal(f.get('dist-vue/components.d.ts'),'export declare const EuiInput: unknown;');
+    assert.deepEqual(finalizeVueHydration(f.root), {wrappers:2,changed:0});
+});
+test('Vue hydration finalization rejects missing wrappers and unrecognized factory imports before writing', t=>{
+    const f=vueHydrationFixture(t);
+    f.put('dist-vue/components.js',vueGenerated.replace("defineContainer('eui-button', defineButton, [])",'null'));
+    assert.throws(()=>finalizeVueHydration(f.root),/inventory mismatch/);
+    assert.equal(f.exists('dist-vue/hydration-runtime.js'),false);
+    f.put('dist-vue/components.js',vueGenerated.replace('@stencil/vue-output-target/runtime','other'));
+    assert.throws(()=>finalizeVueHydration(f.root),/Unexpected Vue wrapper runtime import/);
+    assert.equal(f.exists('dist-vue/hydration-runtime.js'),false);
+});
+test('Vue hydration runtime preserves original factory options and replays typed props only on mounted host', async t=>{
+    const f=vueHydrationFixture(t); finalizeVueHydration(f.root);
+    f.put('dist-vue/package.json','{"type":"module"}');
+    f.put('node_modules/vue/package.json','{"type":"module","exports":"./index.js"}');
+    f.put('node_modules/vue/index.js',`export const hooks=[]; export let instance; export const setInstance=x=>instance=x; export const getCurrentInstance=()=>instance; export const onMounted=fn=>hooks.push(fn);`);
+    f.put('node_modules/@stencil/vue-output-target/package.json','{"type":"module","exports":{"./runtime":"./runtime.js"}}');
+    f.put('node_modules/@stencil/vue-output-target/runtime.js',`export function defineContainer(tag,register,props,events,...rest){register();return {tag,props,events,rest,setup(values,ctx){return ()=>({type:tag,props:values,children:ctx.slots});}};}`);
+    const {defineContainer}=await import(pathToFileURL(join(f.root,'dist-vue/hydration-runtime.js')).href);
+    const vue=await import(pathToFileURL(join(f.root,'node_modules/vue/index.js')).href);
+    const saved=globalThis.customElements;
+    t.after(()=>{if(saved===undefined)delete globalThis.customElements;else globalThis.customElements=saved;});
+    const calls=[];let registered=false;
+    const host={localName:'eui-input',value:'',valueMode:'',disabled:true,options:null,amount:9,change:'unchanged'};
+    const names=['value','valueMode','disabled','options','amount','change','unknown'];
+    const events=['change'];
+    const wrapped=defineContainer('eui-input',()=>{calls.push('register');registered=true;},names,events,'value','change','detail');
+    assert.deepEqual(calls,[]); assert.equal(wrapped.props,names);assert.equal(wrapped.events,events);assert.deepEqual(wrapped.rest,['value','change','detail']);
+    vue.setInstance({proxy:{$el:host}});
+    const items=[{id:1}], values={value:'seed',valueMode:'controlled',disabled:false,options:items,amount:0,change:()=>{},unknown:123};
+    const slots={default:()=>[]};
+    const server=wrapped.setup(values,{slots});assert.equal(server().props,values);assert.deepEqual(calls,[]);
+    vue.hooks.length=0; // SSR never executes mounted hooks.
+    globalThis.customElements={get:()=>registered?class{}:undefined};
+    const render=wrapped.setup(values,{slots});assert.equal(render().children,slots);assert.deepEqual(calls,[]);
+    vue.hooks[0]();assert.deepEqual(calls,['register']);assert.equal(host.value,'seed');assert.equal(host.valueMode,'controlled');assert.equal(host.disabled,false);assert.equal(host.options,items);assert.equal(host.amount,0);assert.equal(host.change,'unchanged');assert.equal('unknown' in host,false);
+    values.value='next';assert.equal(render().props.value,'next');assert.deepEqual(calls,['register']);
+    assert.throws(()=>defineContainer('eui-input',undefined),/Missing registration callback/);
+});

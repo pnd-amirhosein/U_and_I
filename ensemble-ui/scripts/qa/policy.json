@@ -85,7 +85,9 @@
     "scripts/tests/vue-forms.test.mjs": "mocked-source",
     "scripts/tests/e2e-integration.test.mjs": "mixed-tooling",
     "scripts/tests/browser-matrix.test.mjs": "mixed-tooling",
-    "scripts/tests/visual-regression.test.mjs": "mixed-tooling"
+    "scripts/tests/visual-regression.test.mjs": "mixed-tooling",
+    "scripts/tests/a11y-matrix.test.mjs": "mixed-tooling",
+    "scripts/tests/consumer-matrix.test.mjs": "mixed-tooling"
   },
   "commands": {
     "audit:accessibility": {
@@ -292,6 +294,16 @@
       "layer": "compiled-browser",
       "prerequisite": "verified fresh build; isolated Playwright 1.58.2; explicit new evidence directory and reviewed baseline for comparison",
       "scope": "Representative 80-state visual plan per engine, geometry/state checks, stable PNG capture, explicit approval and same-environment comparison."
+    },
+    "test:browser:a11y:matrix": {
+      "layer": "compiled-browser",
+      "prerequisite": "verified fresh build; isolated Playwright 1.58.2 Chromium; human review for manual checks",
+      "scope": "40 representative accessibility cases in two registration modes, role/name, keyboard, focus, sampled contrast, reflow and forced colors; manual template and review separate."
+    },
+    "test:framework:matrix": {
+      "layer": "framework-browser",
+      "prerequisite": "fresh complete build, isolated Playwright Chromium and disposable npm consumer dependency cache",
+      "scope": "Two exact direct peer profiles of actual tarball, representative Angular Forms and React/Vue form-library hydration; no exhaustive peer certification."
     }
   },
   "external": [
@@ -392,13 +404,14 @@
     },
     {
       "id": "accessibility",
-      "scope": "Static contracts and representative browser smoke.",
+      "scope": "Static contracts, representative browser smoke and rendered Chromium accessibility matrix.",
       "existing": [
         "verify:accessibility",
-        "test:browser:a11y"
+        "test:browser:a11y",
+        "test:browser:a11y:matrix"
       ],
       "mission": "11.06",
-      "gap": "Keyboard, names/roles, contrast, zoom, forced colors and manual AT evidence."
+      "gap": "Local rendered and manual evidence required; full WCAG conformance, broader controls/variants, actual zoom, OS contrast and AT not certified by automation."
     },
     {
       "id": "frameworks",
@@ -408,10 +421,11 @@
         "test:angular:forms",
         "test:react:forms",
         "test:vue:forms",
-        "test:package:consumer"
+        "test:package:consumer",
+        "test:framework:matrix"
       ],
       "mission": "11.07",
-      "gap": "Minimum/alternate peers, real RHF/VeeValidate, complete consumer behavior."
+      "gap": "Real packed browser evidence pending local execution; representative selected versions only; Angular SSR/hydration not covered."
     },
     {
       "id": "hydration",
@@ -419,10 +433,11 @@
       "existing": [
         "test:ssr",
         "test:browser:upgrade",
-        "test:package:consumer"
+        "test:package:consumer",
+        "test:framework:matrix"
       ],
       "mission": "11.07",
-      "gap": "Actual framework hydration and client value preservation; no substitution with native upgrade."
+      "gap": "Real packed browser evidence pending local execution; representative selected versions only; Angular SSR/hydration not covered."
     },
     {
       "id": "performance",

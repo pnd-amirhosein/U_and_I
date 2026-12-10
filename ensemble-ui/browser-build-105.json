@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.105",
+  "freshnessVerified": false,
+  "passed": true,
+  "source": {
+    "file": "packages/core/utils/helpers/nativeAttributes.ts",
+    "old": 0,
+    "corrected": 1,
+    "sha256": "10054541aa89528ae1680ec6c41bcc3bec9a132a857543a221fbf2dbdb200d00"
+  },
+  "families": [
+    {
+      "dir": "dist/esm",
+      "files": [
+        {
+          "file": "dist/esm/parseStyle-CqP05mio.js",
+          "old": 0,
+          "corrected": 1,
+          "sha256": "331b499ba56a81c08da4dc3df400b531bead972c702d1de4485bb3d59243849b"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "dir": "dist/components",
+      "files": [
+        {
+          "file": "dist/components/p-CySH5bBD.js",
+          "old": 0,
+          "corrected": 1,
+          "sha256": "7c269a33ac8ec41d2172750bec79dd8dc4b6c8f23cf5b5eadbdfe70e049c8881"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "dir": "dist/ensemble-ui",
+      "files": [
+        {
+          "file": "dist/ensemble-ui/p-CqP05mio.js",
+          "old": 0,
+          "corrected": 1,
+          "sha256": "ddf39cca7355a21865b171e889a4f59ca4912fa732033748b7fca8868f37c2e7"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "dir": "dist/packages",
+      "files": [
+        {
+          "file": "dist/packages/core/utils/helpers/nativeAttributes.js",
+          "old": 0,
+          "corrected": 1,
+          "sha256": "9808c917e86d31d99870b0eb74469849b88ee84871f6a28ae2b98fb0cda94e95"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "artifactDigest": "eae784a6fa63c45d35f1515ba6985846a13f13d708cf85e36dd03429ac892138",
+  "artifactFiles": 535,
+  "scope": "Targeted host-style helper signature and hash of dist/loader bytes; not comprehensive source-to-build provenance."
+}

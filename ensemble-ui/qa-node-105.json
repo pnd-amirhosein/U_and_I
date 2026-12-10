@@ -1,0 +1,1527 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.105",
+  "node": "v22.23.2",
+  "freshnessVerified": false,
+  "passed": true,
+  "method": "Strict Node regression execution; fixture trace records mocked instance creation, not assertions or compiled behavior. Optional V8 coverage is limited to loaded tooling modules, not whole-library coverage.",
+  "suites": [
+    {
+      "name": "tooling",
+      "passed": true,
+      "errors": [],
+      "counts": {
+        "tests": 280,
+        "failed": 0,
+        "passed": 280,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 280,
+        "suites": 0
+      },
+      "files": [
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/a11y-matrix.test.mjs",
+          "counts": {
+            "tests": 12,
+            "failed": 0,
+            "passed": 12,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 12,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 2845.2972
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/angular-dev-package.test.mjs",
+          "counts": {
+            "tests": 15,
+            "failed": 0,
+            "passed": 15,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 15,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 3220.164
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/angular-wrapper-contracts.test.mjs",
+          "counts": {
+            "tests": 6,
+            "failed": 0,
+            "passed": 6,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 434.8921
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/browser-matrix.test.mjs",
+          "counts": {
+            "tests": 9,
+            "failed": 0,
+            "passed": 9,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 9,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 134.8992
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/cleanup.test.mjs",
+          "counts": {
+            "tests": 1,
+            "failed": 0,
+            "passed": 1,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 846.2727
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/compiled-integration.test.mjs",
+          "counts": {
+            "tests": 10,
+            "failed": 0,
+            "passed": 10,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 10,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 33.0385
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/consumer-matrix.test.mjs",
+          "counts": {
+            "tests": 10,
+            "failed": 0,
+            "passed": 10,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 10,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 26.4255
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/documentation-reference.test.mjs",
+          "counts": {
+            "tests": 12,
+            "failed": 0,
+            "passed": 12,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 12,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 878.9793
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/e2e-integration.test.mjs",
+          "counts": {
+            "tests": 9,
+            "failed": 0,
+            "passed": 9,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 9,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 42.0007
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/font-delivery.test.mjs",
+          "counts": {
+            "tests": 5,
+            "failed": 0,
+            "passed": 5,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 5,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 832.8951
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/framework-audit.test.mjs",
+          "counts": {
+            "tests": 7,
+            "failed": 0,
+            "passed": 7,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 34.1532
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/framework-examples.test.mjs",
+          "counts": {
+            "tests": 8,
+            "failed": 0,
+            "passed": 8,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 8,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 990.7805
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/framework-review.test.mjs",
+          "counts": {
+            "tests": 12,
+            "failed": 0,
+            "passed": 12,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 12,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 29.7306
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/icon-loading.test.mjs",
+          "counts": {
+            "tests": 9,
+            "failed": 0,
+            "passed": 9,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 9,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 539.146
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/installation-reference.test.mjs",
+          "counts": {
+            "tests": 10,
+            "failed": 0,
+            "passed": 10,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 10,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 1333.8602
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/member-documentation.test.mjs",
+          "counts": {
+            "tests": 7,
+            "failed": 0,
+            "passed": 7,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 454.5992
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/metadata-audit.test.mjs",
+          "counts": {
+            "tests": 10,
+            "failed": 0,
+            "passed": 10,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 10,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 963.2876
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/metadata-discovery.test.mjs",
+          "counts": {
+            "tests": 9,
+            "failed": 0,
+            "passed": 9,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 9,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 3173.5635
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/native-integration.test.mjs",
+          "counts": {
+            "tests": 5,
+            "failed": 0,
+            "passed": 5,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 5,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 15.4679
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/package-exports.test.mjs",
+          "counts": {
+            "tests": 8,
+            "failed": 0,
+            "passed": 8,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 8,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 426.7098
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/package-layout.test.mjs",
+          "counts": {
+            "tests": 9,
+            "failed": 0,
+            "passed": 9,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 9,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 585.4895
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/performance-audit.test.mjs",
+          "counts": {
+            "tests": 6,
+            "failed": 0,
+            "passed": 6,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 71.3725
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/performance-budgets.test.mjs",
+          "counts": {
+            "tests": 9,
+            "failed": 0,
+            "passed": 9,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 9,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 29.1336
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/playground.test.mjs",
+          "counts": {
+            "tests": 12,
+            "failed": 0,
+            "passed": 12,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 12,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 2156.8466
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/property-documentation.test.mjs",
+          "counts": {
+            "tests": 7,
+            "failed": 0,
+            "passed": 7,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 394.1189
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/qa-infrastructure.test.mjs",
+          "counts": {
+            "tests": 10,
+            "failed": 0,
+            "passed": 10,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 10,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 644.1803
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/react-forms.test.mjs",
+          "counts": {
+            "tests": 10,
+            "failed": 0,
+            "passed": 10,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 10,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 24.0549
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/slot-documentation.test.mjs",
+          "counts": {
+            "tests": 7,
+            "failed": 0,
+            "passed": 7,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 499.0508
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/ssr-contracts.test.mjs",
+          "counts": {
+            "tests": 10,
+            "failed": 0,
+            "passed": 10,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 10,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 1280.4138
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/token-style-reference.test.mjs",
+          "counts": {
+            "tests": 7,
+            "failed": 0,
+            "passed": 7,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 237.5623
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/visual-regression.test.mjs",
+          "counts": {
+            "tests": 12,
+            "failed": 0,
+            "passed": 12,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 12,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 933.2943
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/vue-forms.test.mjs",
+          "counts": {
+            "tests": 7,
+            "failed": 0,
+            "passed": 7,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 161.277
+        }
+      ],
+      "failures": [],
+      "coverage": null,
+      "stderr": ""
+    },
+    {
+      "name": "unit",
+      "passed": true,
+      "errors": [],
+      "counts": {
+        "tests": 597,
+        "failed": 0,
+        "passed": 597,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 597,
+        "suites": 0
+      },
+      "files": [
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/accessibility-audit.test.mjs",
+          "counts": {
+            "tests": 6,
+            "failed": 0,
+            "passed": 6,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 1284.9915
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/accessibility-review.test.mjs",
+          "counts": {
+            "tests": 8,
+            "failed": 0,
+            "passed": 8,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 8,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 284.7202
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/accessibility-semantics.test.mjs",
+          "counts": {
+            "tests": 12,
+            "failed": 0,
+            "passed": 12,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 12,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 739.6136
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/angular-forms.test.mjs",
+          "counts": {
+            "tests": 16,
+            "failed": 0,
+            "passed": 16,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 16,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 67.5365
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/api-compatibility.test.mjs",
+          "counts": {
+            "tests": 9,
+            "failed": 0,
+            "passed": 9,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 9,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 270.6757
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/calendar-hardening.test.mjs",
+          "counts": {
+            "tests": 15,
+            "failed": 0,
+            "passed": 15,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 15,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 469.5921
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/calendar-performance.test.mjs",
+          "counts": {
+            "tests": 7,
+            "failed": 0,
+            "passed": 7,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 502.18
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/class-names.test.ts",
+          "counts": {
+            "tests": 5,
+            "failed": 0,
+            "passed": 5,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 5,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 9.6698
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/color-scheme.test.mjs",
+          "counts": {
+            "tests": 4,
+            "failed": 0,
+            "passed": 4,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 4,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 1018.9571
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/component-tokens.test.mjs",
+          "counts": {
+            "tests": 6,
+            "failed": 0,
+            "passed": 6,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 103.184
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/css-audit.test.mjs",
+          "counts": {
+            "tests": 6,
+            "failed": 0,
+            "passed": 6,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 334.6454
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/css-compatibility.test.mjs",
+          "counts": {
+            "tests": 9,
+            "failed": 0,
+            "passed": 9,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 9,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 1222.6242
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/css-foundations.test.mjs",
+          "counts": {
+            "tests": 6,
+            "failed": 0,
+            "passed": 6,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 693.0886
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/css-isolation.test.mjs",
+          "counts": {
+            "tests": 9,
+            "failed": 0,
+            "passed": 9,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 9,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 681.7609
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/css-responsive.test.mjs",
+          "counts": {
+            "tests": 7,
+            "failed": 0,
+            "passed": 7,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 560.9396
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/css-rtl.test.mjs",
+          "counts": {
+            "tests": 4,
+            "failed": 0,
+            "passed": 4,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 4,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 309.7486
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/css-specificity.test.mjs",
+          "counts": {
+            "tests": 7,
+            "failed": 0,
+            "passed": 7,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 1207.8304
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/custom-branding.test.mjs",
+          "counts": {
+            "tests": 7,
+            "failed": 0,
+            "passed": 7,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 16.9487
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/event-contracts.test.mjs",
+          "counts": {
+            "tests": 16,
+            "failed": 0,
+            "passed": 16,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 16,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 816.9126
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/events.test.ts",
+          "counts": {
+            "tests": 7,
+            "failed": 0,
+            "passed": 7,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 12.6679
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/feedback-hardening.test.mjs",
+          "counts": {
+            "tests": 13,
+            "failed": 0,
+            "passed": 13,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 13,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 444.9154
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/focus-calendar.test.mjs",
+          "counts": {
+            "tests": 11,
+            "failed": 0,
+            "passed": 11,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 11,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 477.5697
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/icon-paint.test.ts",
+          "counts": {
+            "tests": 7,
+            "failed": 0,
+            "passed": 7,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 98.8408
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/interaction-states.test.mjs",
+          "counts": {
+            "tests": 19,
+            "failed": 0,
+            "passed": 19,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 19,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 997.7344
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/lifecycle.test.ts",
+          "counts": {
+            "tests": 8,
+            "failed": 0,
+            "passed": 8,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 8,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 23.7953
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/list-performance.test.mjs",
+          "counts": {
+            "tests": 7,
+            "failed": 0,
+            "passed": 7,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 132.5972
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/native-attributes.test.ts",
+          "counts": {
+            "tests": 8,
+            "failed": 0,
+            "passed": 8,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 8,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 14.0548
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/native-forms.test.mjs",
+          "counts": {
+            "tests": 17,
+            "failed": 0,
+            "passed": 17,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 17,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 844.3745
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/navigation-accessibility.test.mjs",
+          "counts": {
+            "tests": 10,
+            "failed": 0,
+            "passed": 10,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 10,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 766.4472
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/navigation-hardening.test.mjs",
+          "counts": {
+            "tests": 19,
+            "failed": 0,
+            "passed": 19,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 19,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 444.5792
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/numeric-hardening.test.mjs",
+          "counts": {
+            "tests": 15,
+            "failed": 0,
+            "passed": 15,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 15,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 289.1317
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/overlay-accessibility.test.mjs",
+          "counts": {
+            "tests": 8,
+            "failed": 0,
+            "passed": 8,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 8,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 335.3752
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/overlay-position.test.ts",
+          "counts": {
+            "tests": 12,
+            "failed": 0,
+            "passed": 12,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 12,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 17.6238
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/parse-style.test.ts",
+          "counts": {
+            "tests": 11,
+            "failed": 0,
+            "passed": 11,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 11,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 15.4508
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/presentation-hardening.test.mjs",
+          "counts": {
+            "tests": 15,
+            "failed": 0,
+            "passed": 15,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 15,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 425.1586
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/property-contracts.test.mjs",
+          "counts": {
+            "tests": 10,
+            "failed": 0,
+            "passed": 10,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 10,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 692.9552
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/public-methods.test.mjs",
+          "counts": {
+            "tests": 25,
+            "failed": 0,
+            "passed": 25,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 25,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 698.0515
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/rendering-performance.test.mjs",
+          "counts": {
+            "tests": 7,
+            "failed": 0,
+            "passed": 7,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 411.9503
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/resource-lifetimes.test.mjs",
+          "counts": {
+            "tests": 4,
+            "failed": 0,
+            "passed": 4,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 4,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 261.6481
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/runtime-theme.test.mjs",
+          "counts": {
+            "tests": 25,
+            "failed": 0,
+            "passed": 25,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 25,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 176.3763
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/selection-accessibility.test.mjs",
+          "counts": {
+            "tests": 25,
+            "failed": 0,
+            "passed": 25,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 25,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 492.7604
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/semantic-tokens.test.mjs",
+          "counts": {
+            "tests": 6,
+            "failed": 0,
+            "passed": 6,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 236.0347
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/shared-architecture.test.ts",
+          "counts": {
+            "tests": 8,
+            "failed": 0,
+            "passed": 8,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 8,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 16.9324
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/text-hardening.test.mjs",
+          "counts": {
+            "tests": 20,
+            "failed": 0,
+            "passed": 20,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 20,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 351.5859
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/token-adoption.test.mjs",
+          "counts": {
+            "tests": 4,
+            "failed": 0,
+            "passed": 4,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 4,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 121.0571
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/token-audit.test.mjs",
+          "counts": {
+            "tests": 6,
+            "failed": 0,
+            "passed": 6,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 20.9729
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/token-generation.test.mjs",
+          "counts": {
+            "tests": 10,
+            "failed": 0,
+            "passed": 10,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 10,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 410.6028
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/token-references.test.mjs",
+          "counts": {
+            "tests": 4,
+            "failed": 0,
+            "passed": 4,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 4,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 239.4133
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/type-contracts.test.ts",
+          "counts": {
+            "tests": 8,
+            "failed": 0,
+            "passed": 8,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 8,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 14.8024
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/typography-theme.test.mjs",
+          "counts": {
+            "tests": 6,
+            "failed": 0,
+            "passed": 6,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 395.7478
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/ui-regressions.test.mjs",
+          "counts": {
+            "tests": 13,
+            "failed": 0,
+            "passed": 13,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 13,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 749.9947
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/validation-contracts.test.mjs",
+          "counts": {
+            "tests": 16,
+            "failed": 0,
+            "passed": 16,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 16,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 283.874
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/value-ownership.test.mjs",
+          "counts": {
+            "tests": 25,
+            "failed": 0,
+            "passed": 25,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 25,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 752.7534
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/values.test.ts",
+          "counts": {
+            "tests": 15,
+            "failed": 0,
+            "passed": 15,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 15,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 20.9158
+        },
+        {
+          "type": "test:summary",
+          "file": "scripts/tests/visual-accessibility.test.mjs",
+          "counts": {
+            "tests": 14,
+            "failed": 0,
+            "passed": 14,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 14,
+            "suites": 0
+          },
+          "success": true,
+          "durationMs": 346.9123
+        }
+      ],
+      "failures": [],
+      "coverage": null,
+      "stderr": ""
+    }
+  ],
+  "mockedInstances": {
+    "meaning": "Instances constructed by the mocked-source helper in the selected Node suites; not proof of executed component methods or passing assertions.",
+    "tags": [
+      "eui-auto-complete",
+      "eui-badge",
+      "eui-breadcrumb",
+      "eui-button",
+      "eui-calendar",
+      "eui-calendar-header",
+      "eui-calendar-navigator",
+      "eui-card",
+      "eui-checkbox",
+      "eui-chips",
+      "eui-color-picker",
+      "eui-datepicker",
+      "eui-day-view",
+      "eui-decade-card",
+      "eui-dialogue",
+      "eui-dropdown",
+      "eui-empty-state",
+      "eui-feed",
+      "eui-input",
+      "eui-knob",
+      "eui-month-card",
+      "eui-month-view",
+      "eui-paginator",
+      "eui-progressbar",
+      "eui-radio",
+      "eui-radio-group",
+      "eui-side-nav",
+      "eui-slider",
+      "eui-snackbar",
+      "eui-stat",
+      "eui-stepper",
+      "eui-tab",
+      "eui-textarea",
+      "eui-toggle",
+      "eui-tree",
+      "eui-week-view",
+      "eui-year-card"
+    ],
+    "unobserved": [
+      "eui-icon",
+      "eui-year"
+    ],
+    "sourceFiles": [
+      "src/components/autocomplete/autocomplete.tsx",
+      "src/components/badge/badge.tsx",
+      "src/components/breadcrumb/breadcrumb.tsx",
+      "src/components/button/button.tsx",
+      "src/components/calendars/eui-calendar-body/eui-calendar-day.tsx",
+      "src/components/calendars/eui-calendar-body/eui-calendar-header.tsx",
+      "src/components/calendars/eui-calendar-body/eui-calendar-month.tsx",
+      "src/components/calendars/eui-calendar-body/eui-calendar-navigator.tsx",
+      "src/components/calendars/eui-calendar-body/eui-calendar-week.tsx",
+      "src/components/calendars/eui-calendar-body/eui-decade-card.tsx",
+      "src/components/calendars/eui-calendar-body/eui-month-card.tsx",
+      "src/components/calendars/eui-calendar-body/eui-year-card.tsx",
+      "src/components/calendars/eui-calendar.tsx",
+      "src/components/card/card.tsx",
+      "src/components/checkbox/checkbox.tsx",
+      "src/components/chips/chips.tsx",
+      "src/components/color-picker/color-picker.tsx",
+      "src/components/datepicker/datepicker.tsx",
+      "src/components/dialogue/dialogue.tsx",
+      "src/components/dropdown/dropdown.tsx",
+      "src/components/empty-state/empty-state.tsx",
+      "src/components/feed/feed.tsx",
+      "src/components/input/input.tsx",
+      "src/components/knob/knob.tsx",
+      "src/components/paginator/paginator.tsx",
+      "src/components/progress-bar/progress-bar.tsx",
+      "src/components/radio-group/radio-group.tsx",
+      "src/components/radio-group/radio.tsx",
+      "src/components/side-nav/side-nav.tsx",
+      "src/components/slider/slider.tsx",
+      "src/components/snackbar/snackbar.tsx",
+      "src/components/stat/stat.tsx",
+      "src/components/stepper/stepper.tsx",
+      "src/components/tab/tab.tsx",
+      "src/components/textarea/textarea.tsx",
+      "src/components/toggle/toggle.tsx",
+      "src/components/tree/tree.tsx"
+    ]
+  }
+}

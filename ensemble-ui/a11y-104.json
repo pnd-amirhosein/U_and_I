@@ -1,0 +1,2822 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.104",
+  "freshnessVerified": false,
+  "passed": true,
+  "method": "Representative rendered accessibility checks via Playwright role/name locators, trusted keyboard input, sampled solid text contrast, viewport reflow and forced-colors emulation. Not a WCAG conformance or screen-reader certification.",
+  "engine": "chromium",
+  "launchMode": "full-browser-headless",
+  "playwrightVersion": "1.58.2",
+  "platform": {
+    "os": "win32",
+    "arch": "x64",
+    "release": "10.0.26300"
+  },
+  "rows": [
+    {
+      "id": "lazy--light-ltr--text",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "names-and-states",
+        "forward-tab",
+        "input-focus-style",
+        "reverse-tab",
+        "keyboard-activation",
+        "text-contrast",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [
+        {
+          "target": "input",
+          "foreground": [
+            31,
+            31,
+            31
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "fontSize": 16,
+          "fontWeight": 400,
+          "ratio": 16.48297747532879,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "target": "textarea",
+          "foreground": [
+            31,
+            31,
+            31
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "fontSize": 16,
+          "fontWeight": 400,
+          "ratio": 16.48297747532879,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "target": "button",
+          "foreground": [
+            255,
+            255,
+            255
+          ],
+          "background": [
+            0,
+            102,
+            255
+          ],
+          "fontSize": 14,
+          "fontWeight": 600,
+          "ratio": 4.833643849926121,
+          "minimum": 4.5,
+          "passed": true
+        }
+      ],
+      "trustedKeys": 8,
+      "forcedColorsActive": false,
+      "focus": {
+        "resting": {
+          "borderColor": "rgb(204, 204, 204)",
+          "borderWidth": "1px",
+          "borderStyle": "solid",
+          "outlineColor": "rgb(31, 31, 31)",
+          "outlineWidth": "0px",
+          "outlineStyle": "none",
+          "shadow": "none",
+          "w": 968,
+          "h": 45,
+          "focusVisible": false,
+          "focusWithin": false
+        },
+        "active": {
+          "borderColor": "rgb(0, 102, 255)",
+          "borderWidth": "1px",
+          "borderStyle": "solid",
+          "outlineColor": "rgb(31, 31, 31)",
+          "outlineWidth": "0px",
+          "outlineStyle": "none",
+          "shadow": "none",
+          "w": 968,
+          "h": 45,
+          "focusVisible": false,
+          "focusWithin": true
+        }
+      },
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-textarea",
+            "measuredTag": "eui-textarea",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-button",
+            "measuredTag": "eui-button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "lazy--light-ltr--checkbox",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-mixed-checkbox",
+        "keyboard-focus",
+        "space-checked",
+        "disabled-tab-skip",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 3,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-checkbox",
+            "measuredTag": "eui-checkbox",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-checkbox",
+            "measuredTag": "eui-checkbox",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "lazy--light-ltr--slider",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-range",
+        "keyboard-focus",
+        "directional-arrow",
+        "end-max",
+        "home-min",
+        "tab-exit",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 5,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-slider",
+            "measuredTag": "div",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "lazy--light-ltr--tabs",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-tablist",
+        "roving-entry",
+        "directional-focus",
+        "selection-deferred",
+        "enter-selection",
+        "tab-exit",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 4,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-tab",
+            "measuredTag": "eui-tab",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "lazy--light-ltr--dropdown",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-combobox",
+        "keyboard-focus",
+        "arrow-open",
+        "active-option",
+        "escape-close",
+        "focus-retained",
+        "tab-exit",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 5,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-dropdown",
+            "measuredTag": "eui-dropdown",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "lazy--dark-rtl--text",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "names-and-states",
+        "forward-tab",
+        "input-focus-style",
+        "reverse-tab",
+        "keyboard-activation",
+        "text-contrast",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [
+        {
+          "target": "input",
+          "foreground": [
+            245,
+            245,
+            245
+          ],
+          "background": [
+            30,
+            30,
+            30
+          ],
+          "fontSize": 16,
+          "fontWeight": 400,
+          "ratio": 15.291398587497588,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "target": "textarea",
+          "foreground": [
+            245,
+            245,
+            245
+          ],
+          "background": [
+            30,
+            30,
+            30
+          ],
+          "fontSize": 16,
+          "fontWeight": 400,
+          "ratio": 15.291398587497588,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "target": "button",
+          "foreground": [
+            255,
+            255,
+            255
+          ],
+          "background": [
+            0,
+            102,
+            255
+          ],
+          "fontSize": 14,
+          "fontWeight": 600,
+          "ratio": 4.833643849926121,
+          "minimum": 4.5,
+          "passed": true
+        }
+      ],
+      "trustedKeys": 8,
+      "forcedColorsActive": false,
+      "focus": {
+        "resting": {
+          "borderColor": "rgb(68, 68, 68)",
+          "borderWidth": "1px",
+          "borderStyle": "solid",
+          "outlineColor": "rgb(245, 245, 245)",
+          "outlineWidth": "0px",
+          "outlineStyle": "none",
+          "shadow": "none",
+          "w": 968,
+          "h": 45,
+          "focusVisible": false,
+          "focusWithin": false
+        },
+        "active": {
+          "borderColor": "rgb(0, 102, 255)",
+          "borderWidth": "1px",
+          "borderStyle": "solid",
+          "outlineColor": "rgb(245, 245, 245)",
+          "outlineWidth": "0px",
+          "outlineStyle": "none",
+          "shadow": "none",
+          "w": 968,
+          "h": 45,
+          "focusVisible": false,
+          "focusWithin": true
+        }
+      },
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-textarea",
+            "measuredTag": "eui-textarea",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-button",
+            "measuredTag": "eui-button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "lazy--dark-rtl--checkbox",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-mixed-checkbox",
+        "keyboard-focus",
+        "space-checked",
+        "disabled-tab-skip",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 3,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-checkbox",
+            "measuredTag": "eui-checkbox",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-checkbox",
+            "measuredTag": "eui-checkbox",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "lazy--dark-rtl--slider",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-range",
+        "keyboard-focus",
+        "directional-arrow",
+        "end-max",
+        "home-min",
+        "tab-exit",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 5,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-slider",
+            "measuredTag": "div",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "lazy--dark-rtl--tabs",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-tablist",
+        "roving-entry",
+        "directional-focus",
+        "selection-deferred",
+        "enter-selection",
+        "tab-exit",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 4,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-tab",
+            "measuredTag": "eui-tab",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "lazy--dark-rtl--dropdown",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-combobox",
+        "keyboard-focus",
+        "arrow-open",
+        "active-option",
+        "escape-close",
+        "focus-retained",
+        "tab-exit",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 5,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-dropdown",
+            "measuredTag": "eui-dropdown",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "lazy--reflow-320--text",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "names-and-states",
+        "forward-tab",
+        "input-focus-style",
+        "reverse-tab",
+        "keyboard-activation",
+        "text-contrast",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [
+        {
+          "target": "input",
+          "foreground": [
+            31,
+            31,
+            31
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "fontSize": 16,
+          "fontWeight": 400,
+          "ratio": 16.48297747532879,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "target": "textarea",
+          "foreground": [
+            31,
+            31,
+            31
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "fontSize": 16,
+          "fontWeight": 400,
+          "ratio": 16.48297747532879,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "target": "button",
+          "foreground": [
+            255,
+            255,
+            255
+          ],
+          "background": [
+            0,
+            102,
+            255
+          ],
+          "fontSize": 14,
+          "fontWeight": 600,
+          "ratio": 4.833643849926121,
+          "minimum": 4.5,
+          "passed": true
+        }
+      ],
+      "trustedKeys": 8,
+      "forcedColorsActive": false,
+      "focus": {
+        "resting": {
+          "borderColor": "rgb(204, 204, 204)",
+          "borderWidth": "1px",
+          "borderStyle": "solid",
+          "outlineColor": "rgb(31, 31, 31)",
+          "outlineWidth": "0px",
+          "outlineStyle": "none",
+          "shadow": "none",
+          "w": 288,
+          "h": 45,
+          "focusVisible": false,
+          "focusWithin": false
+        },
+        "active": {
+          "borderColor": "rgb(0, 102, 255)",
+          "borderWidth": "1px",
+          "borderStyle": "solid",
+          "outlineColor": "rgb(31, 31, 31)",
+          "outlineWidth": "0px",
+          "outlineStyle": "none",
+          "shadow": "none",
+          "w": 288,
+          "h": 45,
+          "focusVisible": false,
+          "focusWithin": true
+        }
+      },
+      "reflow": {
+        "width": 320,
+        "documentScrollWidth": 320,
+        "mainWidth": 288,
+        "mainScrollWidth": 288,
+        "controls": [
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 288,
+            "scrollWidth": 288
+          },
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 288,
+            "scrollWidth": 288
+          },
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 288,
+            "scrollWidth": 288
+          },
+          {
+            "tag": "eui-textarea",
+            "measuredTag": "eui-textarea",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 288,
+            "scrollWidth": 288
+          },
+          {
+            "tag": "eui-button",
+            "measuredTag": "eui-button",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 288,
+            "scrollWidth": 288
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 284,
+            "scrollWidth": 284
+          }
+        ]
+      }
+    },
+    {
+      "id": "lazy--reflow-320--checkbox",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-mixed-checkbox",
+        "keyboard-focus",
+        "space-checked",
+        "disabled-tab-skip",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 3,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 320,
+        "documentScrollWidth": 320,
+        "mainWidth": 288,
+        "mainScrollWidth": 288,
+        "controls": [
+          {
+            "tag": "eui-checkbox",
+            "measuredTag": "eui-checkbox",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 288,
+            "scrollWidth": 288
+          },
+          {
+            "tag": "eui-checkbox",
+            "measuredTag": "eui-checkbox",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 288,
+            "scrollWidth": 288
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 284,
+            "scrollWidth": 284
+          }
+        ]
+      }
+    },
+    {
+      "id": "lazy--reflow-320--slider",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-range",
+        "keyboard-focus",
+        "directional-arrow",
+        "end-max",
+        "home-min",
+        "tab-exit",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 5,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 320,
+        "documentScrollWidth": 320,
+        "mainWidth": 288,
+        "mainScrollWidth": 288,
+        "controls": [
+          {
+            "tag": "eui-slider",
+            "measuredTag": "div",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 288,
+            "scrollWidth": 288
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 284,
+            "scrollWidth": 284
+          }
+        ]
+      }
+    },
+    {
+      "id": "lazy--reflow-320--tabs",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-tablist",
+        "roving-entry",
+        "directional-focus",
+        "selection-deferred",
+        "enter-selection",
+        "tab-exit",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 4,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 320,
+        "documentScrollWidth": 320,
+        "mainWidth": 288,
+        "mainScrollWidth": 288,
+        "controls": [
+          {
+            "tag": "eui-tab",
+            "measuredTag": "eui-tab",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 288,
+            "scrollWidth": 288
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 284,
+            "scrollWidth": 284
+          }
+        ]
+      }
+    },
+    {
+      "id": "lazy--reflow-320--dropdown",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-combobox",
+        "keyboard-focus",
+        "arrow-open",
+        "active-option",
+        "escape-close",
+        "focus-retained",
+        "tab-exit",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 5,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 320,
+        "documentScrollWidth": 320,
+        "mainWidth": 288,
+        "mainScrollWidth": 288,
+        "controls": [
+          {
+            "tag": "eui-dropdown",
+            "measuredTag": "eui-dropdown",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 288,
+            "scrollWidth": 288
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 284,
+            "scrollWidth": 284
+          }
+        ]
+      }
+    },
+    {
+      "id": "lazy--forced-colors--text",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "names-and-states",
+        "forward-tab",
+        "input-focus-style",
+        "reverse-tab",
+        "keyboard-activation",
+        "forced-colors-active",
+        "forced-focus-indicator",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 8,
+      "forcedColorsActive": true,
+      "focus": {
+        "resting": {
+          "borderColor": "rgb(0, 0, 0)",
+          "borderWidth": "1px",
+          "borderStyle": "solid",
+          "outlineColor": "rgb(0, 0, 0)",
+          "outlineWidth": "0px",
+          "outlineStyle": "none",
+          "shadow": "none",
+          "w": 968,
+          "h": 45,
+          "focusVisible": false,
+          "focusWithin": false
+        },
+        "active": {
+          "borderColor": "rgb(55, 0, 110)",
+          "borderWidth": "1px",
+          "borderStyle": "solid",
+          "outlineColor": "rgb(0, 0, 0)",
+          "outlineWidth": "0px",
+          "outlineStyle": "none",
+          "shadow": "none",
+          "w": 968,
+          "h": 45,
+          "focusVisible": false,
+          "focusWithin": true
+        }
+      },
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-textarea",
+            "measuredTag": "eui-textarea",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-button",
+            "measuredTag": "eui-button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "lazy--forced-colors--checkbox",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-mixed-checkbox",
+        "keyboard-focus",
+        "space-checked",
+        "disabled-tab-skip",
+        "forced-colors-active",
+        "forced-focus-indicator",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 3,
+      "forcedColorsActive": true,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-checkbox",
+            "measuredTag": "eui-checkbox",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-checkbox",
+            "measuredTag": "eui-checkbox",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "lazy--forced-colors--slider",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-range",
+        "keyboard-focus",
+        "directional-arrow",
+        "end-max",
+        "home-min",
+        "tab-exit",
+        "forced-colors-active",
+        "forced-focus-indicator",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 5,
+      "forcedColorsActive": true,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-slider",
+            "measuredTag": "div",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "lazy--forced-colors--tabs",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-tablist",
+        "roving-entry",
+        "directional-focus",
+        "selection-deferred",
+        "enter-selection",
+        "tab-exit",
+        "forced-colors-active",
+        "forced-focus-indicator",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 4,
+      "forcedColorsActive": true,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-tab",
+            "measuredTag": "eui-tab",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "lazy--forced-colors--dropdown",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-combobox",
+        "keyboard-focus",
+        "arrow-open",
+        "active-option",
+        "escape-close",
+        "focus-retained",
+        "tab-exit",
+        "forced-colors-active",
+        "forced-focus-indicator",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 5,
+      "forcedColorsActive": true,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-dropdown",
+            "measuredTag": "eui-dropdown",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "individual--light-ltr--text",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "names-and-states",
+        "forward-tab",
+        "input-focus-style",
+        "reverse-tab",
+        "keyboard-activation",
+        "text-contrast",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [
+        {
+          "target": "input",
+          "foreground": [
+            31,
+            31,
+            31
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "fontSize": 16,
+          "fontWeight": 400,
+          "ratio": 16.48297747532879,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "target": "textarea",
+          "foreground": [
+            31,
+            31,
+            31
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "fontSize": 16,
+          "fontWeight": 400,
+          "ratio": 16.48297747532879,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "target": "button",
+          "foreground": [
+            255,
+            255,
+            255
+          ],
+          "background": [
+            0,
+            102,
+            255
+          ],
+          "fontSize": 14,
+          "fontWeight": 600,
+          "ratio": 4.833643849926121,
+          "minimum": 4.5,
+          "passed": true
+        }
+      ],
+      "trustedKeys": 8,
+      "forcedColorsActive": false,
+      "focus": {
+        "resting": {
+          "borderColor": "rgb(204, 204, 204)",
+          "borderWidth": "1px",
+          "borderStyle": "solid",
+          "outlineColor": "rgb(31, 31, 31)",
+          "outlineWidth": "0px",
+          "outlineStyle": "none",
+          "shadow": "none",
+          "w": 968,
+          "h": 45,
+          "focusVisible": false,
+          "focusWithin": false
+        },
+        "active": {
+          "borderColor": "rgb(0, 102, 255)",
+          "borderWidth": "1px",
+          "borderStyle": "solid",
+          "outlineColor": "rgb(31, 31, 31)",
+          "outlineWidth": "0px",
+          "outlineStyle": "none",
+          "shadow": "none",
+          "w": 968,
+          "h": 45,
+          "focusVisible": false,
+          "focusWithin": true
+        }
+      },
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-textarea",
+            "measuredTag": "eui-textarea",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-button",
+            "measuredTag": "eui-button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "individual--light-ltr--checkbox",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-mixed-checkbox",
+        "keyboard-focus",
+        "space-checked",
+        "disabled-tab-skip",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 3,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-checkbox",
+            "measuredTag": "eui-checkbox",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-checkbox",
+            "measuredTag": "eui-checkbox",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "individual--light-ltr--slider",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-range",
+        "keyboard-focus",
+        "directional-arrow",
+        "end-max",
+        "home-min",
+        "tab-exit",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 5,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-slider",
+            "measuredTag": "div",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "individual--light-ltr--tabs",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-tablist",
+        "roving-entry",
+        "directional-focus",
+        "selection-deferred",
+        "enter-selection",
+        "tab-exit",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 4,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-tab",
+            "measuredTag": "eui-tab",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "individual--light-ltr--dropdown",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-combobox",
+        "keyboard-focus",
+        "arrow-open",
+        "active-option",
+        "escape-close",
+        "focus-retained",
+        "tab-exit",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 5,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-dropdown",
+            "measuredTag": "eui-dropdown",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "individual--dark-rtl--text",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "names-and-states",
+        "forward-tab",
+        "input-focus-style",
+        "reverse-tab",
+        "keyboard-activation",
+        "text-contrast",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [
+        {
+          "target": "input",
+          "foreground": [
+            245,
+            245,
+            245
+          ],
+          "background": [
+            30,
+            30,
+            30
+          ],
+          "fontSize": 16,
+          "fontWeight": 400,
+          "ratio": 15.291398587497588,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "target": "textarea",
+          "foreground": [
+            245,
+            245,
+            245
+          ],
+          "background": [
+            30,
+            30,
+            30
+          ],
+          "fontSize": 16,
+          "fontWeight": 400,
+          "ratio": 15.291398587497588,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "target": "button",
+          "foreground": [
+            255,
+            255,
+            255
+          ],
+          "background": [
+            0,
+            102,
+            255
+          ],
+          "fontSize": 14,
+          "fontWeight": 600,
+          "ratio": 4.833643849926121,
+          "minimum": 4.5,
+          "passed": true
+        }
+      ],
+      "trustedKeys": 8,
+      "forcedColorsActive": false,
+      "focus": {
+        "resting": {
+          "borderColor": "rgb(68, 68, 68)",
+          "borderWidth": "1px",
+          "borderStyle": "solid",
+          "outlineColor": "rgb(245, 245, 245)",
+          "outlineWidth": "0px",
+          "outlineStyle": "none",
+          "shadow": "none",
+          "w": 968,
+          "h": 45,
+          "focusVisible": false,
+          "focusWithin": false
+        },
+        "active": {
+          "borderColor": "rgb(0, 102, 255)",
+          "borderWidth": "1px",
+          "borderStyle": "solid",
+          "outlineColor": "rgb(245, 245, 245)",
+          "outlineWidth": "0px",
+          "outlineStyle": "none",
+          "shadow": "none",
+          "w": 968,
+          "h": 45,
+          "focusVisible": false,
+          "focusWithin": true
+        }
+      },
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-textarea",
+            "measuredTag": "eui-textarea",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-button",
+            "measuredTag": "eui-button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "individual--dark-rtl--checkbox",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-mixed-checkbox",
+        "keyboard-focus",
+        "space-checked",
+        "disabled-tab-skip",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 3,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-checkbox",
+            "measuredTag": "eui-checkbox",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-checkbox",
+            "measuredTag": "eui-checkbox",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "individual--dark-rtl--slider",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-range",
+        "keyboard-focus",
+        "directional-arrow",
+        "end-max",
+        "home-min",
+        "tab-exit",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 5,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-slider",
+            "measuredTag": "div",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "individual--dark-rtl--tabs",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-tablist",
+        "roving-entry",
+        "directional-focus",
+        "selection-deferred",
+        "enter-selection",
+        "tab-exit",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 4,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-tab",
+            "measuredTag": "eui-tab",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "individual--dark-rtl--dropdown",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-combobox",
+        "keyboard-focus",
+        "arrow-open",
+        "active-option",
+        "escape-close",
+        "focus-retained",
+        "tab-exit",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 5,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-dropdown",
+            "measuredTag": "eui-dropdown",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "individual--reflow-320--text",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "names-and-states",
+        "forward-tab",
+        "input-focus-style",
+        "reverse-tab",
+        "keyboard-activation",
+        "text-contrast",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [
+        {
+          "target": "input",
+          "foreground": [
+            31,
+            31,
+            31
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "fontSize": 16,
+          "fontWeight": 400,
+          "ratio": 16.48297747532879,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "target": "textarea",
+          "foreground": [
+            31,
+            31,
+            31
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "fontSize": 16,
+          "fontWeight": 400,
+          "ratio": 16.48297747532879,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "target": "button",
+          "foreground": [
+            255,
+            255,
+            255
+          ],
+          "background": [
+            0,
+            102,
+            255
+          ],
+          "fontSize": 14,
+          "fontWeight": 600,
+          "ratio": 4.833643849926121,
+          "minimum": 4.5,
+          "passed": true
+        }
+      ],
+      "trustedKeys": 8,
+      "forcedColorsActive": false,
+      "focus": {
+        "resting": {
+          "borderColor": "rgb(204, 204, 204)",
+          "borderWidth": "1px",
+          "borderStyle": "solid",
+          "outlineColor": "rgb(31, 31, 31)",
+          "outlineWidth": "0px",
+          "outlineStyle": "none",
+          "shadow": "none",
+          "w": 288,
+          "h": 45,
+          "focusVisible": false,
+          "focusWithin": false
+        },
+        "active": {
+          "borderColor": "rgb(0, 102, 255)",
+          "borderWidth": "1px",
+          "borderStyle": "solid",
+          "outlineColor": "rgb(31, 31, 31)",
+          "outlineWidth": "0px",
+          "outlineStyle": "none",
+          "shadow": "none",
+          "w": 288,
+          "h": 45,
+          "focusVisible": false,
+          "focusWithin": true
+        }
+      },
+      "reflow": {
+        "width": 320,
+        "documentScrollWidth": 320,
+        "mainWidth": 288,
+        "mainScrollWidth": 288,
+        "controls": [
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 288,
+            "scrollWidth": 288
+          },
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 288,
+            "scrollWidth": 288
+          },
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 288,
+            "scrollWidth": 288
+          },
+          {
+            "tag": "eui-textarea",
+            "measuredTag": "eui-textarea",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 288,
+            "scrollWidth": 288
+          },
+          {
+            "tag": "eui-button",
+            "measuredTag": "eui-button",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 288,
+            "scrollWidth": 288
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 284,
+            "scrollWidth": 284
+          }
+        ]
+      }
+    },
+    {
+      "id": "individual--reflow-320--checkbox",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-mixed-checkbox",
+        "keyboard-focus",
+        "space-checked",
+        "disabled-tab-skip",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 3,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 320,
+        "documentScrollWidth": 320,
+        "mainWidth": 288,
+        "mainScrollWidth": 288,
+        "controls": [
+          {
+            "tag": "eui-checkbox",
+            "measuredTag": "eui-checkbox",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 288,
+            "scrollWidth": 288
+          },
+          {
+            "tag": "eui-checkbox",
+            "measuredTag": "eui-checkbox",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 288,
+            "scrollWidth": 288
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 284,
+            "scrollWidth": 284
+          }
+        ]
+      }
+    },
+    {
+      "id": "individual--reflow-320--slider",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-range",
+        "keyboard-focus",
+        "directional-arrow",
+        "end-max",
+        "home-min",
+        "tab-exit",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 5,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 320,
+        "documentScrollWidth": 320,
+        "mainWidth": 288,
+        "mainScrollWidth": 288,
+        "controls": [
+          {
+            "tag": "eui-slider",
+            "measuredTag": "div",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 288,
+            "scrollWidth": 288
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 284,
+            "scrollWidth": 284
+          }
+        ]
+      }
+    },
+    {
+      "id": "individual--reflow-320--tabs",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-tablist",
+        "roving-entry",
+        "directional-focus",
+        "selection-deferred",
+        "enter-selection",
+        "tab-exit",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 4,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 320,
+        "documentScrollWidth": 320,
+        "mainWidth": 288,
+        "mainScrollWidth": 288,
+        "controls": [
+          {
+            "tag": "eui-tab",
+            "measuredTag": "eui-tab",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 288,
+            "scrollWidth": 288
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 284,
+            "scrollWidth": 284
+          }
+        ]
+      }
+    },
+    {
+      "id": "individual--reflow-320--dropdown",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-combobox",
+        "keyboard-focus",
+        "arrow-open",
+        "active-option",
+        "escape-close",
+        "focus-retained",
+        "tab-exit",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 5,
+      "forcedColorsActive": false,
+      "reflow": {
+        "width": 320,
+        "documentScrollWidth": 320,
+        "mainWidth": 288,
+        "mainScrollWidth": 288,
+        "controls": [
+          {
+            "tag": "eui-dropdown",
+            "measuredTag": "eui-dropdown",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 288,
+            "scrollWidth": 288
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 304,
+            "width": 288,
+            "clientWidth": 284,
+            "scrollWidth": 284
+          }
+        ]
+      }
+    },
+    {
+      "id": "individual--forced-colors--text",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "names-and-states",
+        "forward-tab",
+        "input-focus-style",
+        "reverse-tab",
+        "keyboard-activation",
+        "forced-colors-active",
+        "forced-focus-indicator",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 8,
+      "forcedColorsActive": true,
+      "focus": {
+        "resting": {
+          "borderColor": "rgb(0, 0, 0)",
+          "borderWidth": "1px",
+          "borderStyle": "solid",
+          "outlineColor": "rgb(0, 0, 0)",
+          "outlineWidth": "0px",
+          "outlineStyle": "none",
+          "shadow": "none",
+          "w": 968,
+          "h": 45,
+          "focusVisible": false,
+          "focusWithin": false
+        },
+        "active": {
+          "borderColor": "rgb(55, 0, 110)",
+          "borderWidth": "1px",
+          "borderStyle": "solid",
+          "outlineColor": "rgb(0, 0, 0)",
+          "outlineWidth": "0px",
+          "outlineStyle": "none",
+          "shadow": "none",
+          "w": 968,
+          "h": 45,
+          "focusVisible": false,
+          "focusWithin": true
+        }
+      },
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-input",
+            "measuredTag": "eui-input",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-textarea",
+            "measuredTag": "eui-textarea",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-button",
+            "measuredTag": "eui-button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "individual--forced-colors--checkbox",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-mixed-checkbox",
+        "keyboard-focus",
+        "space-checked",
+        "disabled-tab-skip",
+        "forced-colors-active",
+        "forced-focus-indicator",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 3,
+      "forcedColorsActive": true,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-checkbox",
+            "measuredTag": "eui-checkbox",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "eui-checkbox",
+            "measuredTag": "eui-checkbox",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "individual--forced-colors--slider",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-range",
+        "keyboard-focus",
+        "directional-arrow",
+        "end-max",
+        "home-min",
+        "tab-exit",
+        "forced-colors-active",
+        "forced-focus-indicator",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 5,
+      "forcedColorsActive": true,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-slider",
+            "measuredTag": "div",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "individual--forced-colors--tabs",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-tablist",
+        "roving-entry",
+        "directional-focus",
+        "selection-deferred",
+        "enter-selection",
+        "tab-exit",
+        "forced-colors-active",
+        "forced-focus-indicator",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 4,
+      "forcedColorsActive": true,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-tab",
+            "measuredTag": "eui-tab",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    },
+    {
+      "id": "individual--forced-colors--dropdown",
+      "passed": true,
+      "registered": 39,
+      "checks": [
+        "named-combobox",
+        "keyboard-focus",
+        "arrow-open",
+        "active-option",
+        "escape-close",
+        "focus-retained",
+        "tab-exit",
+        "forced-colors-active",
+        "forced-focus-indicator",
+        "viewport-reflow"
+      ],
+      "browserErrors": [],
+      "contrast": [],
+      "trustedKeys": 5,
+      "forcedColorsActive": true,
+      "reflow": {
+        "width": 1000,
+        "documentScrollWidth": 1000,
+        "mainWidth": 968,
+        "mainScrollWidth": 968,
+        "controls": [
+          {
+            "tag": "eui-dropdown",
+            "measuredTag": "eui-dropdown",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 968,
+            "scrollWidth": 968
+          },
+          {
+            "tag": "button",
+            "measuredTag": "button",
+            "left": 16,
+            "right": 984,
+            "width": 968,
+            "clientWidth": 964,
+            "scrollWidth": 964
+          }
+        ]
+      }
+    }
+  ],
+  "build": {
+    "schema": 1,
+    "sourceVersion": "0.0.104",
+    "freshnessVerified": false,
+    "passed": true,
+    "source": {
+      "file": "packages/core/utils/helpers/nativeAttributes.ts",
+      "old": 0,
+      "corrected": 1,
+      "sha256": "10054541aa89528ae1680ec6c41bcc3bec9a132a857543a221fbf2dbdb200d00"
+    },
+    "families": [
+      {
+        "dir": "dist/esm",
+        "files": [
+          {
+            "file": "dist/esm/parseStyle-CqP05mio.js",
+            "old": 0,
+            "corrected": 1,
+            "sha256": "331b499ba56a81c08da4dc3df400b531bead972c702d1de4485bb3d59243849b"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "dir": "dist/components",
+        "files": [
+          {
+            "file": "dist/components/p-CySH5bBD.js",
+            "old": 0,
+            "corrected": 1,
+            "sha256": "7c269a33ac8ec41d2172750bec79dd8dc4b6c8f23cf5b5eadbdfe70e049c8881"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "dir": "dist/ensemble-ui",
+        "files": [
+          {
+            "file": "dist/ensemble-ui/p-CqP05mio.js",
+            "old": 0,
+            "corrected": 1,
+            "sha256": "ddf39cca7355a21865b171e889a4f59ca4912fa732033748b7fca8868f37c2e7"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "dir": "dist/packages",
+        "files": [
+          {
+            "file": "dist/packages/core/utils/helpers/nativeAttributes.js",
+            "old": 0,
+            "corrected": 1,
+            "sha256": "9808c917e86d31d99870b0eb74469849b88ee84871f6a28ae2b98fb0cda94e95"
+          }
+        ],
+        "passed": true
+      }
+    ],
+    "artifactDigest": "24aa8b6a922f3ddac31fd59d54c8df73ff7ca919d5d1b8105701fc7203c8fea6",
+    "artifactFiles": 535,
+    "scope": "Targeted host-style helper signature and hash of dist/loader bytes; not comprehensive source-to-build provenance."
+  },
+  "artifactDigest": "24aa8b6a922f3ddac31fd59d54c8df73ff7ca919d5d1b8105701fc7203c8fea6",
+  "fixtureDigest": "3f58a3c1841c3e36ab40860fdc25907902491fc71e347a5aa068399f972355fa",
+  "tags": [
+    "eui-auto-complete",
+    "eui-badge",
+    "eui-breadcrumb",
+    "eui-button",
+    "eui-calendar",
+    "eui-calendar-header",
+    "eui-calendar-navigator",
+    "eui-card",
+    "eui-checkbox",
+    "eui-chips",
+    "eui-color-picker",
+    "eui-datepicker",
+    "eui-day-view",
+    "eui-decade-card",
+    "eui-dialogue",
+    "eui-dropdown",
+    "eui-empty-state",
+    "eui-feed",
+    "eui-icon",
+    "eui-input",
+    "eui-knob",
+    "eui-month-card",
+    "eui-month-view",
+    "eui-paginator",
+    "eui-progressbar",
+    "eui-radio",
+    "eui-radio-group",
+    "eui-side-nav",
+    "eui-slider",
+    "eui-snackbar",
+    "eui-stat",
+    "eui-stepper",
+    "eui-tab",
+    "eui-textarea",
+    "eui-toggle",
+    "eui-tree",
+    "eui-week-view",
+    "eui-year",
+    "eui-year-card"
+  ],
+  "browser": "145.0.7632.6",
+  "sameArtifacts": true,
+  "sameFixtures": true,
+  "summary": {
+    "cases": 40,
+    "profiles": 4,
+    "scenes": 5,
+    "modes": 2,
+    "checks": 290,
+    "contrastSamples": 18,
+    "forcedColorsCases": 10,
+    "reflow320Cases": 10
+  }
+}

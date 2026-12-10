@@ -8,6 +8,9 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {consumerDependencies,profileIds} from './qa/consumer-plan.mjs';
+import {runConsumerBrowserProcess} from './qa/consumer-browser-process.mjs';
 import { inventory } from './_shared/api-contracts.mjs';
 import { collectPackageFiles } from './_shared/package-exports.mjs';
 import { verifyPackageLayout } from './_shared/package-layout.mjs';
@@ -16,7 +19,9 @@ import { runSsrProcess } from './_shared/ssr-process.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pkg = JSON.parse(readFileSync(join(root,'package.json'),'utf8'));
 const lock = JSON.parse(readFileSync(join(root,'package-lock.json'),'utf8'));
-const offline = !process.argv.includes('--online');
+const args=process.argv.slice(2);
+const offline = !args.includes('--online');
+const profile=args.find(a=>a.startsWith('--matrix-profile='))?.slice(17);
 const report = { schema: 1, sourceVersion: pkg.version, freshnessVerified: false, node: process.version,
     method: 'Actual npm tarball installed in a separate temporary directory; pinned direct framework peers; transitive dependencies resolved by npm; no lifecycle scripts; public metadata JSON, native strict typing, framework consumer typing and DOM-free server probes. No browser hydration.', offline, passed: false, checks: [] };
 const npm = process.env.npm_execpath;
@@ -28,6 +33,8 @@ function run(file, args, cwd, label, timeout=180000) {
 }
 try {
     assert.ok(npm,'Run through npm run test:package:consumer');
+    assert.ok(args.every(a=>a==='--online'||a===`--matrix-profile=${profile}`)&&new Set(args).size===args.length&&(!args.some(a=>a.startsWith('--matrix-profile='))||profileIds.includes(profile)),'Invalid packed consumer arguments');
+    if(profile){report.profile=profile;report.method='Independent npm tarball consumer with exact direct peer profile, strict declarations, DOM-free server probes and real Chromium Angular Forms / React and Vue form-library hydration.';}
     const expected = await collectPackageFiles(root,pkg);
     verifyPackageLayout(root);
     const [pack] = JSON.parse(run(npm,['pack','--offline','--ignore-scripts','--json','--pack-destination',work],root,'npm pack'));
@@ -39,12 +46,12 @@ try {
     report.checks.push({ name:'tarball',files:pack.files.length,bytes:pack.size,exportTargets:expected.length });
     const consumer = join(work,'consumer'); mkdirSync(consumer);
     const names = ['@angular/core','@angular/common','@angular/compiler','@angular/forms','@angular/platform-browser','rxjs','react','react-dom','vue','@types/react','@types/react-dom'];
-    const dependencies = Object.fromEntries(names.map(name=>{
+    const dependencies = profile?consumerDependencies(lock,profile):Object.fromEntries(names.map(name=>{
         const version = lock.packages?.[`node_modules/${name}`]?.version;
         assert.ok(version,`Missing locked consumer dependency: ${name}`); return [name,version];
     }));
     writeFileSync(join(consumer,'package.json'),JSON.stringify({name:'eui-packed-consumer',private:true,type:'module',dependencies:{...dependencies,'ensemble-ui':`file:../${pack.filename}`}},null,2));
-    run(npm,['install',...(offline?['--offline']:[]),'--ignore-scripts','--no-audit','--no-fund','--no-package-lock'],consumer,'npm install');
+    run(npm,['install','--loglevel=error',...(offline?['--offline']:[]),'--ignore-scripts','--no-audit','--no-fund',...(profile?['--package-lock','--strict-peer-deps','--legacy-peer-deps=false','--force=false']:['--no-package-lock'])],consumer,'npm install');
     const installed = join(consumer,'node_modules','ensemble-ui');
     assert.ok(!lstatSync(installed).isSymbolicLink(),'Tarball installation must not be a link');
     assert.notEqual(realpathSync(installed),realpathSync(root));
@@ -53,6 +60,15 @@ try {
     // Both producer and installed copy have the same inventory and bytes.
     for(const file of packed) assert.ok(readFileSync(join(root,file)).equals(readFileSync(join(installed,file))),`Installed byte mismatch: ${file}`);
     report.checks.push({name:'independent installation',dependencies,verifiedFiles:packed.size});
+    const digest=base=>createHash('sha256').update(JSON.stringify([...packed].sort().map(file=>[file,createHash('sha256').update(readFileSync(join(base,file))).digest('hex')]))).digest('hex');
+    if(profile){
+        report.packageDigest=digest(installed);
+        report.resolvedDependencies=Object.fromEntries(Object.keys(dependencies).map(name=>[name,JSON.parse(readFileSync(join(consumer,'node_modules',name,'package.json'),'utf8')).version]));
+        assert.deepEqual(report.resolvedDependencies,dependencies,'Installed direct versions differ from plan');
+        const installedLock=readFileSync(join(consumer,'package-lock.json'));
+        report.dependencyLockDigest=createHash('sha256').update(installedLock).digest('hex');
+        report.resolvedTree=Object.entries(JSON.parse(installedLock).packages).filter(([path])=>path).map(([path,pkg])=>({path,version:pkg.version,integrity:pkg.integrity??null}));
+    }
     // Read through the public package export from the independent consumer,
     // without importing a framework, Stencil runtime, or repository scripts.
     const metadataRequire=createRequire(join(consumer,'package.json'));
@@ -79,6 +95,13 @@ try {
     report.serverResults=serverCases.map(name=>runSsrProcess({root:consumer,worker:join(consumer,'ssr-worker.mjs'),name,tags}));
     report.passed=report.serverResults.every(result=>result.passed && !result.stderr.includes('MODULE_TYPELESS_PACKAGE_JSON'));
     if(!report.passed) throw Error('Packed server contract or module-format warning failed');
+    if(profile){
+        report.passed=false;
+        runConsumerBrowserProcess({root,consumer,report});
+        report.samePackage=digest(root)===report.packageDigest&&digest(installed)===report.packageDigest;
+        assert.equal(report.samePackage,true,'Producer or installed package changed during run');
+        report.passed=true;
+    }
 } catch(error) { report.passed=false; report.error=error.message; process.exitCode=1; }
-finally { rmSync(work,{recursive:true,force:true,maxRetries:3}); }
+finally { try{rmSync(work,{recursive:true,force:true,maxRetries:5,retryDelay:200});}catch(error){report.passed=false;report.cleanupError=error.message;process.exitCode=1;} }
 console.log(JSON.stringify(report,null,2));
