@@ -10,10 +10,10 @@ async function until(predicate,description) {
 }
 async function ready(host) {
   // The outer driver has a hard timeout as a backstop for unresolved hydration.
-  await customElements.whenDefined(host.localName);await host.componentOnReady();
+  await customElements.whenDefined(host.localName);if(typeof host.componentOnReady==='function')await host.componentOnReady();
   // Child hydration may be asynchronous independently of the parent.
   for(let pass=0;pass<10;pass++) {
-    const pending=[...host.querySelectorAll('*')].filter(el=>el.localName.startsWith('eui-')&&!el.classList.contains('hydrated'));
+    const pending=[...host.querySelectorAll('*')].filter(el=>el.localName.startsWith('eui-')&&typeof el.componentOnReady==='function'&&!el.classList.contains('hydrated'));
     if(!pending.length)break;
     await Promise.all(pending.map(async el=>{await customElements.whenDefined(el.localName);await el.componentOnReady();}));
   }
@@ -38,7 +38,7 @@ export async function runSample(name,size) {
       {const replacement=makeTree(size);replacement[0].Title='Changed node';update=()=>{host.data=replacement;};}
       verifyUpdate=()=>host.querySelector('[role=treeitem]')?.getAttribute('aria-label')==='Changed node';break;
     case 'dropdown':
-      host=add('eui-dropdown',{data:makeOptions(size),displayField:'label'});verifyMount=()=>!!host.querySelector('input');
+      host=add('eui-dropdown',{data:makeOptions(size),displayField:'label'});host.style.width='360px';host.style.setProperty('--eui-qa-host-only','performance');verifyMount=()=>!!host.querySelector('input')&&Math.abs(host.getBoundingClientRect().width-360)<1;
       update=()=>host.open();verifyUpdate=()=>{const popup=document.querySelector('.eui-dropdown-suggestions');return !!popup&&popup.querySelectorAll('[role=option]').length===size&&getComputedStyle(popup).visibility==='visible';};
       close=()=>host.close();break;
     case 'calendar':

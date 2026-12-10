@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.106
+
+### EUI-11.08 · Performance regression
+
+- Preserve the accepted 0.0.105 React/Vue hydration, host ref/key, peer-resolution, feature-flag, tracing and worker-cleanup corrections. Add compiled Chromium rendering and resource lifetime matrix, 16 rendering cases and 12 lifetime cases, cold/warm timing, 240 recorded overlay cycles, forced-GC retention checks, explicit budgets and optional same-environment timing comparison. Retain existing package size budgets and visual fixture bytes. No new dependencies. Browser evidence pending local execution.
+
 ## 0.0.105
 
 ### EUI-11.07 · Framework consumer matrix

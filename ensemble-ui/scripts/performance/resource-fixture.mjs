@@ -17,10 +17,10 @@ async function until(predicate,label){
 }
 function detachedPopups(){return [...document.body.children].filter(el=>el.matches(portals));}
 async function ready(host){
-    await customElements.whenDefined(host.localName);await host.componentOnReady();
+    await customElements.whenDefined(host.localName);if(typeof host.componentOnReady==='function')await host.componentOnReady();
     await until(()=>host.childElementCount>0,`${host.localName} rendered`);
     for(let i=0;i<10;i++){
-        const pending=[...host.querySelectorAll('*')].filter(el=>el.localName.startsWith('eui-')&&!el.classList.contains('hydrated'));
+        const pending=[...host.querySelectorAll('*')].filter(el=>el.localName.startsWith('eui-')&&typeof el.componentOnReady==='function'&&!el.classList.contains('hydrated'));
         if(!pending.length)return;
         await Promise.all(pending.map(async el=>{await customElements.whenDefined(el.localName);await el.componentOnReady();}));
     }
@@ -64,7 +64,7 @@ export async function resourceCycle(scenario){
 }
 async function readyChildren(parent){
     for(let i=0;i<10;i++){
-        const pending=[...parent.querySelectorAll('*')].filter(el=>el.localName.startsWith('eui-')&&!el.classList.contains('hydrated'));
+        const pending=[...parent.querySelectorAll('*')].filter(el=>el.localName.startsWith('eui-')&&typeof el.componentOnReady==='function'&&!el.classList.contains('hydrated'));
         if(!pending.length)return;
         await Promise.all(pending.map(async el=>{await customElements.whenDefined(el.localName);await el.componentOnReady();}));
     }

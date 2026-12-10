@@ -87,7 +87,8 @@
     "scripts/tests/browser-matrix.test.mjs": "mixed-tooling",
     "scripts/tests/visual-regression.test.mjs": "mixed-tooling",
     "scripts/tests/a11y-matrix.test.mjs": "mixed-tooling",
-    "scripts/tests/consumer-matrix.test.mjs": "mixed-tooling"
+    "scripts/tests/consumer-matrix.test.mjs": "mixed-tooling",
+    "scripts/tests/performance-matrix.test.mjs": "mixed-tooling"
   },
   "commands": {
     "audit:accessibility": {
@@ -304,6 +305,11 @@
       "layer": "framework-browser",
       "prerequisite": "fresh complete build, isolated Playwright Chromium and disposable npm consumer dependency cache",
       "scope": "Two exact direct peer profiles of actual tarball, representative Angular Forms and React/Vue form-library hydration; no exhaustive peer certification."
+    },
+    "test:browser:performance": {
+      "layer": "performance",
+      "prerequisite": "Fresh compiled output and pinned isolated Playwright Chromium",
+      "scope": "Strict compiled render and resource-lifetime matrix, optional same-environment comparison; not leak-freedom certification."
     }
   },
   "external": [
@@ -441,14 +447,15 @@
     },
     {
       "id": "performance",
-      "scope": "Existing budget diagnostics; historical Dropdown and memory gaps.",
+      "scope": "Fresh compiled render and lifetime matrix in both modes; existing package budgets and historical source benchmarks.",
       "existing": [
         "audit:performance",
         "audit:resources",
-        "verify:performance"
+        "verify:performance",
+        "test:browser:performance"
       ],
       "mission": "11.08",
-      "gap": "Fresh full matrix, styled Dropdown diagnostic and extended memory lifetime."
+      "gap": "Actual local Chromium performance evidence and same-environment comparison required; process-level counters do not prove leak freedom."
     },
     {
       "id": "quality-gates",

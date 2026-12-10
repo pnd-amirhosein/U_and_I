@@ -1,0 +1,658 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.106",
+  "baselineVersion": "0.0.77",
+  "artifactLabel": "0.0.106 fresh local build",
+  "freshnessVerified": false,
+  "passed": true,
+  "checks": [
+    {
+      "name": "source version",
+      "passed": true,
+      "actual": "0.0.106",
+      "expected": "0.0.106"
+    },
+    {
+      "name": "inventory file count",
+      "passed": true,
+      "actual": 709,
+      "expected": "matches total and npm pack"
+    },
+    {
+      "name": "unpacked byte count",
+      "passed": true,
+      "actual": 14927928,
+      "expected": 14927928
+    },
+    {
+      "name": "inventory raw reconciliation",
+      "passed": true,
+      "actual": 14927928,
+      "expected": 14927928
+    },
+    {
+      "name": "package raw bytes",
+      "passed": true,
+      "actual": 14927928,
+      "expected": "<= 15000000"
+    },
+    {
+      "name": "inventory gzip reconciliation",
+      "passed": true,
+      "actual": 3584911,
+      "expected": 3584911
+    },
+    {
+      "name": "package gzip bytes",
+      "passed": true,
+      "actual": 3584911,
+      "expected": "<= 3700000"
+    },
+    {
+      "name": "inventory brotli reconciliation",
+      "passed": true,
+      "actual": 3343004,
+      "expected": 3343004
+    },
+    {
+      "name": "package brotli bytes",
+      "passed": true,
+      "actual": 3343004,
+      "expected": "<= 3500000"
+    },
+    {
+      "name": "npm tarball bytes",
+      "passed": true,
+      "actual": 3240180,
+      "expected": "<= 3350000"
+    },
+    {
+      "name": "export verification",
+      "passed": true,
+      "actual": {
+        "passed": true,
+        "targets": 106
+      },
+      "expected": "passed, no missing exports"
+    },
+    {
+      "name": "export targets",
+      "passed": true,
+      "actual": 106,
+      "expected": ">= 102"
+    },
+    {
+      "name": "published font paths",
+      "passed": true,
+      "actual": [
+        "dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2",
+        "dist/ensemble-ui/fonts/YekanBakhNoEn-VF.woff2"
+      ],
+      "expected": [
+        "dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2",
+        "dist/ensemble-ui/fonts/YekanBakhNoEn-VF.woff2"
+      ]
+    },
+    {
+      "name": "published font bytes",
+      "passed": true,
+      "actual": 294808,
+      "expected": "<= 320000"
+    },
+    {
+      "name": "split icon architecture",
+      "passed": true,
+      "actual": "essential-plus-type-modules",
+      "expected": "essential-plus-type-modules"
+    },
+    {
+      "name": "icon count",
+      "passed": true,
+      "actual": 1288,
+      "expected": ">= 1288"
+    },
+    {
+      "name": "registry completeness",
+      "passed": true,
+      "actual": 1288,
+      "expected": 1288
+    },
+    {
+      "name": "eager icon source bytes",
+      "passed": true,
+      "actual": 53407,
+      "expected": "<= 64000"
+    },
+    {
+      "name": "separated icon groups: dist/cjs/eui-button_2.cjs.entry.js",
+      "passed": true,
+      "actual": [
+        "essential"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "essential raw: dist/cjs/eui-button_2.cjs.entry.js",
+      "passed": true,
+      "actual": 92162,
+      "expected": "<= 110000"
+    },
+    {
+      "name": "essential gzip: dist/cjs/eui-button_2.cjs.entry.js",
+      "passed": true,
+      "actual": 19077,
+      "expected": "<= 24000"
+    },
+    {
+      "name": "separated icon groups: dist/cjs/micro-C5Eby2Wk.js",
+      "passed": true,
+      "actual": [
+        "micro"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "deferred raw: dist/cjs/micro-C5Eby2Wk.js",
+      "passed": true,
+      "actual": 298258,
+      "expected": "<= 420000"
+    },
+    {
+      "name": "separated icon groups: dist/cjs/mini-BAxIZP3w.js",
+      "passed": true,
+      "actual": [
+        "mini"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "deferred raw: dist/cjs/mini-BAxIZP3w.js",
+      "passed": true,
+      "actual": 322656,
+      "expected": "<= 420000"
+    },
+    {
+      "name": "separated icon groups: dist/cjs/outline-C8kzptwn.js",
+      "passed": true,
+      "actual": [
+        "outline"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "deferred raw: dist/cjs/outline-C8kzptwn.js",
+      "passed": true,
+      "actual": 221109,
+      "expected": "<= 420000"
+    },
+    {
+      "name": "separated icon groups: dist/cjs/solid-726LtlMz.js",
+      "passed": true,
+      "actual": [
+        "solid"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "deferred raw: dist/cjs/solid-726LtlMz.js",
+      "passed": true,
+      "actual": 357836,
+      "expected": "<= 420000"
+    },
+    {
+      "name": "separated icon groups: dist/components/p-BhLHdebV.js",
+      "passed": true,
+      "actual": [
+        "mini"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "deferred raw: dist/components/p-BhLHdebV.js",
+      "passed": true,
+      "actual": 320752,
+      "expected": "<= 420000"
+    },
+    {
+      "name": "separated icon groups: dist/components/p-CKHggZRc.js",
+      "passed": true,
+      "actual": [
+        "micro"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "deferred raw: dist/components/p-CKHggZRc.js",
+      "passed": true,
+      "actual": 296354,
+      "expected": "<= 420000"
+    },
+    {
+      "name": "separated icon groups: dist/components/p-CMWc7bOe.js",
+      "passed": true,
+      "actual": [
+        "essential"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "essential raw: dist/components/p-CMWc7bOe.js",
+      "passed": true,
+      "actual": 54878,
+      "expected": "<= 110000"
+    },
+    {
+      "name": "essential gzip: dist/components/p-CMWc7bOe.js",
+      "passed": true,
+      "actual": 14334,
+      "expected": "<= 24000"
+    },
+    {
+      "name": "separated icon groups: dist/components/p-DFeRnym_.js",
+      "passed": true,
+      "actual": [
+        "solid"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "deferred raw: dist/components/p-DFeRnym_.js",
+      "passed": true,
+      "actual": 355932,
+      "expected": "<= 420000"
+    },
+    {
+      "name": "separated icon groups: dist/components/p-DHYSYId5.js",
+      "passed": true,
+      "actual": [
+        "outline"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "deferred raw: dist/components/p-DHYSYId5.js",
+      "passed": true,
+      "actual": 219205,
+      "expected": "<= 420000"
+    },
+    {
+      "name": "separated icon groups: dist/ensemble-ui/p-BhLHdebV.js",
+      "passed": true,
+      "actual": [
+        "mini"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "deferred raw: dist/ensemble-ui/p-BhLHdebV.js",
+      "passed": true,
+      "actual": 320752,
+      "expected": "<= 420000"
+    },
+    {
+      "name": "separated icon groups: dist/ensemble-ui/p-CKHggZRc.js",
+      "passed": true,
+      "actual": [
+        "micro"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "deferred raw: dist/ensemble-ui/p-CKHggZRc.js",
+      "passed": true,
+      "actual": 296354,
+      "expected": "<= 420000"
+    },
+    {
+      "name": "separated icon groups: dist/ensemble-ui/p-DFeRnym_.js",
+      "passed": true,
+      "actual": [
+        "solid"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "deferred raw: dist/ensemble-ui/p-DFeRnym_.js",
+      "passed": true,
+      "actual": 355932,
+      "expected": "<= 420000"
+    },
+    {
+      "name": "separated icon groups: dist/ensemble-ui/p-DHYSYId5.js",
+      "passed": true,
+      "actual": [
+        "outline"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "deferred raw: dist/ensemble-ui/p-DHYSYId5.js",
+      "passed": true,
+      "actual": 219205,
+      "expected": "<= 420000"
+    },
+    {
+      "name": "separated icon groups: dist/ensemble-ui/p-fed2aadd.entry.js",
+      "passed": true,
+      "actual": [
+        "essential"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "essential raw: dist/ensemble-ui/p-fed2aadd.entry.js",
+      "passed": true,
+      "actual": 86063,
+      "expected": "<= 110000"
+    },
+    {
+      "name": "essential gzip: dist/ensemble-ui/p-fed2aadd.entry.js",
+      "passed": true,
+      "actual": 17389,
+      "expected": "<= 24000"
+    },
+    {
+      "name": "separated icon groups: dist/esm/eui-button_2.entry.js",
+      "passed": true,
+      "actual": [
+        "essential"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "essential raw: dist/esm/eui-button_2.entry.js",
+      "passed": true,
+      "actual": 91892,
+      "expected": "<= 110000"
+    },
+    {
+      "name": "essential gzip: dist/esm/eui-button_2.entry.js",
+      "passed": true,
+      "actual": 19062,
+      "expected": "<= 24000"
+    },
+    {
+      "name": "separated icon groups: dist/esm/micro-CKHggZRc.js",
+      "passed": true,
+      "actual": [
+        "micro"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "deferred raw: dist/esm/micro-CKHggZRc.js",
+      "passed": true,
+      "actual": 298238,
+      "expected": "<= 420000"
+    },
+    {
+      "name": "separated icon groups: dist/esm/mini-BhLHdebV.js",
+      "passed": true,
+      "actual": [
+        "mini"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "deferred raw: dist/esm/mini-BhLHdebV.js",
+      "passed": true,
+      "actual": 322636,
+      "expected": "<= 420000"
+    },
+    {
+      "name": "separated icon groups: dist/esm/outline-DHYSYId5.js",
+      "passed": true,
+      "actual": [
+        "outline"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "deferred raw: dist/esm/outline-DHYSYId5.js",
+      "passed": true,
+      "actual": 221089,
+      "expected": "<= 420000"
+    },
+    {
+      "name": "separated icon groups: dist/esm/solid-DFeRnym_.js",
+      "passed": true,
+      "actual": [
+        "solid"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "deferred raw: dist/esm/solid-DFeRnym_.js",
+      "passed": true,
+      "actual": 357816,
+      "expected": "<= 420000"
+    },
+    {
+      "name": "separated icon groups: dist/packages/icons/generated/essential.js",
+      "passed": true,
+      "actual": [
+        "essential"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "essential raw: dist/packages/icons/generated/essential.js",
+      "passed": true,
+      "actual": 46913,
+      "expected": "<= 110000"
+    },
+    {
+      "name": "essential gzip: dist/packages/icons/generated/essential.js",
+      "passed": true,
+      "actual": 10702,
+      "expected": "<= 24000"
+    },
+    {
+      "name": "separated icon groups: dist/packages/icons/generated/micro.js",
+      "passed": true,
+      "actual": [
+        "micro"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "deferred raw: dist/packages/icons/generated/micro.js",
+      "passed": true,
+      "actual": 298226,
+      "expected": "<= 420000"
+    },
+    {
+      "name": "separated icon groups: dist/packages/icons/generated/mini.js",
+      "passed": true,
+      "actual": [
+        "mini"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "deferred raw: dist/packages/icons/generated/mini.js",
+      "passed": true,
+      "actual": 322624,
+      "expected": "<= 420000"
+    },
+    {
+      "name": "separated icon groups: dist/packages/icons/generated/outline.js",
+      "passed": true,
+      "actual": [
+        "outline"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "deferred raw: dist/packages/icons/generated/outline.js",
+      "passed": true,
+      "actual": 221077,
+      "expected": "<= 420000"
+    },
+    {
+      "name": "separated icon groups: dist/packages/icons/generated/solid.js",
+      "passed": true,
+      "actual": [
+        "solid"
+      ],
+      "expected": "one group"
+    },
+    {
+      "name": "deferred raw: dist/packages/icons/generated/solid.js",
+      "passed": true,
+      "actual": 357804,
+      "expected": "<= 420000"
+    },
+    {
+      "name": "dist/cjs/ essential chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/cjs/ micro chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/cjs/ mini chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/cjs/ outline chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/cjs/ solid chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/esm/ essential chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/esm/ micro chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/esm/ mini chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/esm/ outline chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/esm/ solid chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/components/ essential chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/components/ micro chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/components/ mini chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/components/ outline chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/components/ solid chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/ensemble-ui/ essential chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/ensemble-ui/ micro chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/ensemble-ui/ mini chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/ensemble-ui/ outline chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/ensemble-ui/ solid chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/packages/icons/generated/ essential chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/packages/icons/generated/ micro chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/packages/icons/generated/ mini chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/packages/icons/generated/ outline chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "dist/packages/icons/generated/ solid chunk",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    }
+  ],
+  "failures": []
+}

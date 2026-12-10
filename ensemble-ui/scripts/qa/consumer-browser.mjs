@@ -28,64 +28,16 @@ export async function runConsumerBrowser({root,consumer,run,report}){
   const {createServer}=await import(pathToFileURL(require.resolve('vite')).href);
   let server,browser;
   try{
-    const vueFlags = {
-    __VUE_OPTIONS_API__: 'true',
-    __VUE_PROD_DEVTOOLS__: 'false',
-    __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'true'
-};
-
-server = await createServer({
-    root: consumer,
-    configFile: false,
-    logLevel: 'silent',
-    clearScreen: false,
-
-    define: vueFlags,
-
-    optimizeDeps: {
-        rolldownOptions: {
-            transform: {
-                define: vueFlags
-            }
-        }
-    },
-
-    server: {
-        host: '127.0.0.1',
-        port: 0,
-        strictPort: true,
-        open: false,
-        hmr: false
-    },
-
-    resolve: {
-        dedupe: [
-            'react',
-            'react-dom',
-            'vue',
-            '@angular/core',
-            '@angular/forms'
-        ]
-    }
-});
+    const vueFlags={__VUE_OPTIONS_API__:'true',__VUE_PROD_DEVTOOLS__:'false',__VUE_PROD_HYDRATION_MISMATCH_DETAILS__:'true'};
+    server=await createServer({root:consumer,configFile:false,logLevel:'silent',clearScreen:false,define:vueFlags,optimizeDeps:{rolldownOptions:{transform:{define:vueFlags}}},server:{host:'127.0.0.1',port:0,strictPort:true,open:false,hmr:false},resolve:{dedupe:['react','react-dom','vue','@angular/core','@angular/forms']}});
     await server.listen();const address=server.httpServer?.address();assert.ok(address&&typeof address!=='string');
     browser=await launchPlaywrightBrowser('chromium');browserReport.browser=browser.version();
     for(const scene of consumerScenes){
       const row={id:scene.id,passed:false,checks:[],browserErrors:[],trustedInputs:0,hydrationErrors:[]};browserReport.rows.push(row);
       const context=await browser.newContext({viewport:{width:1000,height:840},locale:'en-US'});
       try{
-        if (scene.id === 'vue-vee-hydration') {
-    await context.addInitScript(() => {
-        Object.assign(globalThis, {
-            __VUE_OPTIONS_API__: true,
-            __VUE_PROD_DEVTOOLS__: false,
-            __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: true
-        });
-    });
-}
-
-const page = await context.newPage();
-page.setDefaultTimeout(15000);
+        if(scene.id==='vue-vee-hydration')await context.addInitScript(()=>Object.assign(globalThis,{__VUE_OPTIONS_API__:true,__VUE_PROD_DEVTOOLS__:false,__VUE_PROD_HYDRATION_MISMATCH_DETAILS__:true}));
+        const page=await context.newPage();page.setDefaultTimeout(15000);
         page.on('pageerror',e=>row.browserErrors.push(e.message));
         page.on('console',m=>{if(m.type()==='error'||m.type()==='warning'&&/hydrat|mismatch/i.test(m.text()))row.browserErrors.push(m.text());});
         page.on('response',r=>{if(r.status()>=400)row.browserErrors.push(`${r.status()} ${r.url()}`);});
@@ -96,32 +48,11 @@ page.setDefaultTimeout(15000);
           const check=async(id,fn)=>{await fn();row.checks.push(id);};
           const field=page.locator('eui-input input');
           const expectValue=async(value)=>page.waitForFunction(v=>{const h=document.querySelector('eui-input');return h?.value===v&&h.querySelector('input')?.value===v&&window.euiConsumer.state().value===v;},value);
-          if (scene.hydration) {
-    await check('server-host-retained', async () => {
-        const evidence = await page.evaluate(() => {
-            const api = window.euiConsumer;
-
-            api.captureHydration('after-render');
-
-            return {
-                retained: api.retained(),
-                errors: [...api.hydrationErrors],
-                trace: api.hydrationTrace,
-                state: api.state()
-            };
-        });
-
-        row.hydrationErrors = evidence.errors;
-        row.hydrationTrace = evidence.trace;
-        row.hydrationState = evidence.state;
-
-        assert.equal(
-            evidence.retained,
-            true,
-            'Server-rendered host was not retained'
-        );
-    });
-}
+          if(scene.hydration)await check('server-host-retained',async()=>{
+            const evidence=await page.evaluate(()=>{const api=window.euiConsumer;api.captureHydration('after-render');return {retained:api.retained(),errors:[...api.hydrationErrors],trace:api.hydrationTrace,state:api.state()};});
+            row.hydrationErrors=evidence.errors;row.hydrationTrace=evidence.trace;row.hydrationState=evidence.state;
+            assert.equal(evidence.retained,true,'Server-rendered host was not retained');
+          });
           await check('initial-model',()=>expectValue('server-seed'));
           await check('trusted-edit',async()=>{await field.fill('edited');await expectValue('edited');row.trustedInputs=await page.evaluate(()=>window.euiConsumer.trustedInputs);assert.ok(row.trustedInputs>0);});
           await check('touched',async()=>{await page.locator('#outside').click();await page.waitForFunction(()=>window.euiConsumer.state().touched===true);});
