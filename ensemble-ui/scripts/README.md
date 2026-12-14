@@ -34,7 +34,7 @@ Terminal output and process execution use `_shared/logger.mjs` and `_shared/proc
 ### Tooling regression tests
 
 - `npm run test:tooling` runs Node’s built-in test runner.
-- `npm run test:unit` runs shared library unit tests with the existing `tsx` dependency and Node’s test runner. Both test commands run before compilation in `npm run build`.
+- `npm run test:unit` runs shared library unit tests with the existing `tsx` dependency and Node’s test runner. Both test commands run after compilation in `npm run build`, because some registered tooling tests consume generated metadata. The build-input preflight and source token, CSS and accessibility checks run before cleanup. Do not run standalone tooling tests against a missing or stale manifest.
 - Tests use temporary fixtures and do not delete real source files or build output.
 
 ### Phase 11 QA inventory and strict evidence

@@ -1,5 +1,7 @@
 # Repository structure
 
+Current layout: v0.0.109. See [tooling organization](scripts/README.md) and [production readiness](docs/PRODUCTION-READINESS.md) for the maintained build workflow and release boundaries. The phase-specific notes below preserve historical architectural rationale; they are not current acceptance reports.
+
 ```text
 EUI/
   ensemble-ui/               Core library and adapter build pipeline
@@ -46,7 +48,7 @@ The compact Input clear icon uses a token-sized square independently of the inpu
 
 Phase 2 audit: all 39 component implementations use the common attribute and style utilities; the six body-mounted positioning paths use `positionOverlay()`. Keep component-specific state, selection behavior and rendering in components. Public event/value conventions, native form integration, general selector scoping, full overlay viewport sizing, accessibility and performance remain scheduled for subsequent phases. No generic component base class or overlay manager is needed for the current architecture.
 
-For source changes, run `npm run typecheck` with installed dependencies before `npm run build`. Transpilation/syntax checks and helper tests alone do not catch missing component members.
+For source changes, run `npm run build` with installed dependencies and local font assets; then run `npm run typecheck` against the generated declarations. Transpilation/syntax checks and helper tests alone do not catch missing component members.
 
 ## Component API standardization (EUI-3.01)
 
@@ -76,7 +78,7 @@ See [v0.0.24 method migration](docs/API-MIGRATION-0.0.24.md). Public Stencil met
 
 ### Compatibility review (v0.0.25)
 
-See [Phase 3 final API audit and migration guide](docs/API-MIGRATION-0.0.25.md). Run `npm run verify:api` to compare source contracts against `scripts/validation/api-baseline.json`, the approved v0.0.24 declaration snapshot. The compatibility tests also run before builds through `test:unit`. Review any changes to the baseline explicitly; regenerate wrappers and validate actual framework consumers for runtime changes. Phase 3 intentionally retains legacy contracts and documented behavior exceptions.
+See [Phase 3 final API audit and migration guide](docs/API-MIGRATION-0.0.25.md). Run `npm run verify:api` to compare source contracts against `scripts/validation/api-baseline.json`, the approved v0.0.24 declaration snapshot. The compatibility tests run through `test:unit` after compilation in the full build. Review any changes to the baseline explicitly; regenerate wrappers and validate actual framework consumers for runtime changes. Phase 3 intentionally retains legacy contracts and documented behavior exceptions.
 
 
 ## Design tokens and theming (EUI-4.01)
@@ -206,7 +208,7 @@ See [accessible visual states](docs/ACCESSIBLE-VISUAL-STATES.md). Default contra
 
 ## Accessibility compatibility review (EUI-6.10)
 
-See [the Phase 6 compatibility review](docs/ACCESSIBILITY-COMPATIBILITY.md) and [the visual-state reference](docs/ACCESSIBLE-VISUAL-STATES.md). `npm run verify:accessibility` checks reviewed source contracts before build cleanup; the syntax inventory remains informational. Run `npm run test:browser:a11y` after a fresh full build for the compiled native-form, keyboard and feedback smoke scenarios. Real cross-browser and assistive technology checks remain open; no conformance score is claimed. React/Vue forms integration remains planned in Phase 9.
+See [the Phase 6 compatibility review](docs/ACCESSIBILITY-COMPATIBILITY.md) and [the visual-state reference](docs/ACCESSIBLE-VISUAL-STATES.md). `npm run verify:accessibility` checks reviewed source contracts before build cleanup; the syntax inventory remains informational. Run `npm run test:browser:a11y` after a fresh full build for the compiled native-form, keyboard and feedback smoke scenarios. Real cross-browser and assistive technology checks remain open; no conformance score is claimed. React/Vue Forms integration was subsequently implemented in Phase 9; see [React Forms](docs/REACT-FORMS.md) and [Vue Forms](docs/VUE-FORMS.md).
 
 ## Phase 6 final focus styling correction (v0.0.58)
 

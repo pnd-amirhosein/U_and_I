@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.0.109
+
+### EUI-12.01 · Production audit and development workflow
+
+- Build current core and framework distributions before tests that consume generated metadata; preserve source gates before cleanup. Add a read-only local build input check for required executables and the existing WOFF2 assets. Align development, hydration and quality guidance with the reorganized repository. Keep distribution private, preserve public contracts and locked dependencies, and track deferred production obligations explicitly.
+
+## 0.0.108
+
+- Add read-only final compatibility reconciliation; correct Angular wrapper evidence to four tests and preserve Vue client-side registration before native host creation with deferred hydration. Reorganize scripts and separate historical documentation from active references. Strict final same-artifact and clean-install acceptance remains outstanding.
+
+## 0.0.107
+
+- Add unified scoped quality gates, observed clean-output provenance, source and published package fingerprints and opt-in core CI. Preserve the date-only performance clock correction.
+
 ## 0.0.106
 
 ### EUI-11.08 · Performance regression

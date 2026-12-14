@@ -1,0 +1,34 @@
+# Production readiness and development
+
+Ensemble UI remains private. The 0.0.109 milestone begins Phase 12; it is not a release candidate or an authorization to distribute the package. This guide is the maintained development and release-boundary reference, not a historical test report. User-facing documentation and machine-readable references remain available for the future LAB project.
+
+## Local development
+
+- Use a Node version allowed by `package.json`; Node 22 is the established QA environment. Keep the existing working dependencies. For a genuinely new checkout, use the reviewed lockfiles and an approved registry/cache, preferably in an isolated workspace. A failed `npm ci` can remove the previous installation. Do not run it in a working checkout merely to validate a change.
+- The build expects local npm executables (`stencil`, `tsc`, `tsx`, and for the full build `ng-packagr`) and the existing two WOFF2 assets under `src/fonts/`. Restore assets from your authorized local copy; a valid WOFF2 header is not a license check. Browser downloads are not needed for the normal build. For a deliberately provisioned browser-enabled environment see [Quality gates](QUALITY-GATES.md).
+- From `ensemble-ui/`, run `npm run build` followed by `npm run pack:check`. The normal build checks required local inputs, validates source tokens/CSS/accessibility, cleans generated output, generates assets and builds core metadata and all three adapters. Tooling and unit tests run on the fresh outputs before final export/package verification. Standalone tooling tests may require a current `dist/metadata/manifest.json`; do not expect them to pass against a clean source tree before compilation.
+- Use `npm run dev:angular`, `npm run dev:angular:web`, `npm run dev:react` or `npm run dev:vue` for the established showcase workflows. Stop watchers before a build that removes generated output. `npm run typecheck` may need generated declarations; run it after the first build of a clean checkout.
+- The preflight is intentionally local and read-only; it does not install missing dependencies, check every transitive package, prove that binaries execute or certify font integrity. A later compilation failure can leave partial generated output. No automatic rollback of compiled distributions is promised.
+
+## Ownership and documentation
+
+Core component sources, authored theme/asset sources, wrapper generation configuration, Forms adapters, the reviewed metadata catalog and examples, lockfiles, and regression fixtures are canonical. Generated Stencil declarations, distributions, wrappers, the metadata manifest, and the development website are rebuildable outputs. See [tooling organization](../scripts/README.md) for script responsibilities. Keep established npm command names, use reviewed API/token/CSS/accessibility baselines rather than refreshing them to hide regressions, and retain the approved visual and performance references.
+
+The `docs/archive` material is historical context, not a current compatibility claim and not published as part of the npm package. Preserve active reference guides until LAB has migrated and verified them. The generated consumer guide, installation tables and example reference are regenerated from their canonical data (`npm run generate:docs`) when relevant contracts/version change; do not hand-edit generated sections. Keep engineering evidence outside the checkout. See [documentation index](README.md) for the pre-LAB policy.
+
+## Release obligations
+
+A historical pass cannot certify a different compiled package. The following gates remain open until evidence for the intended candidate is reviewed. Passing a development build is not permission to publish.
+
+| Obligation | Owner milestone | Required resolution |
+| --- | --- | --- |
+| Font and asset redistribution rights | 12.02 | Confirm authorized distribution for each asset, including Yekan Bakh, or replace it with an authorized alternative. Review notice obligations. |
+| Dependencies and security | 12.03 | Review direct/transitive inventory, locked versions, advisories and lifecycle scripts in an appropriate environment. Do not infer safety from a successful build. |
+| Package contents and access | 12.04 | Review the publication whitelist, package exports, declarations, approved assets and registry/access policy. Keep `private: true` until explicit authorization. |
+| Public API and version policy | 12.05 | Formalize supported public contracts, compatibility ranges and deprecation handling. Do not narrow existing ranges without review. |
+| Isolated release preflight and recoverable validation | 12.06 | Check actual environment and dependencies before destructive steps, preserve failed logs and verify evidence before resuming; avoid install/browser downloads on the working checkout. |
+| Consumer guidance | 12.07 | Reconcile setup, registration ownership, SSR boundaries, Forms, migrations and troubleshooting with verified consumer behavior. |
+| Clean installation and exact candidate compatibility | 12.08 | Run the full mandatory suite against one candidate with matching source/package fingerprints, both framework profiles and all browser gates. Preserve approved references and record optional manual accessibility gaps honestly. |
+| Final approval | 12.09–12.10 | Resolve blocking obligations, document known limits, explicitly authorize distribution and establish maintenance. |
+
+Prior successful evidence covers representative browser engines and framework versions, not every peer combination, real Safari/mobile devices, arbitrary SSR ordering or complete WCAG conformance. See [compatibility matrix](COMPATIBILITY-MATRIX.md), [SSR and hydration](SSR-AND-HYDRATION.md), and [quality gates](QUALITY-GATES.md). Production readiness remains unconfirmed.

@@ -4,26 +4,23 @@ A framework-independent design system built with Stencil, TypeScript and SCSS. T
 
 ## Develop the library
 
-Use Node.js 22.12+ (or another version allowed by `package.json`) and npm. Run the following from `ensemble-ui/`:
+Use Node.js 22.12+ (or another version allowed by `package.json`) and npm. Run from `ensemble-ui/` in the complete repository. An existing working installation needs no reinstall. A source-only checkout needs its locked development dependencies and the two authorized local font assets in `src/fonts/` before building. See `docs/PRODUCTION-READINESS.md` in the source repository.
 
 ```sh
-npm ci
-npm run test:tooling
-npm run test:unit
 npm run build
 npm run pack:check
 ```
 
-The icon generator reads the SVGs already in `packages/icons/`. No sibling icon repository is required. The build generates design tokens, the icon registry, Web Components, metadata and framework wrappers. Do not hand-edit generated wrappers or files in `dist*/`.
+The icon generator reads the SVGs already in `packages/icons/`. No sibling icon repository is required. The build checks local tools and assets and verifies source tokens, CSS and accessibility before cleanup. It generates design tokens, the icon registry, Web Components, metadata and framework wrappers, then runs both regression suites against the new output before verifying package exports. Standalone test commands that consume generated metadata need a completed build. Do not hand-edit generated wrappers or files in `dist*/`.
 
 | Command | Purpose |
 | --- | --- |
 | `npm start` | Generate assets and launch the Stencil development server |
-| `npm run build` | Run tooling and unit tests, clean and build all outputs, then verify exports |
+| `npm run build` | Check prerequisites, clean and build all outputs, run both regression suites, verify exports |
 | `npm run build:core` | Generate assets, build Stencil and metadata (cleans previous outputs) |
 | `npm run build:react` / `build:vue` / `build:angular` | Build the selected wrapper after the core build |
 | `npm run clean` | Remove library-generated outputs only |
-| `npm run test:tooling` | Run dependency-free tooling regression tests |
+| `npm run test:tooling` | Run tooling regression tests with installed developer dependencies and current generated outputs |
 | `npm run test:unit` | Run TypeScript unit tests for shared library behavior |
 | `npm run generate:examples` | Regenerate the framework usage guide from authored recipes |
 | `npm run generate:docs` | Regenerate manifest, framework examples, installation tables and metadata consumer index |
@@ -52,6 +49,8 @@ See [installation.md](installation.md) for installation, compatibility, migratio
 | `ensemble-ui/angular` | Precompiled Angular standalone wrappers |
 | `ensemble-ui/react` | React wrappers |
 | `ensemble-ui/vue` | Vue wrappers |
+| `ensemble-ui/angular/forms`, `ensemble-ui/react/forms`, `ensemble-ui/vue/forms` | Optional framework Forms adapters |
+| `ensemble-ui/theme` | Independent runtime theme API |
 | `ensemble-ui/metadata` | Metadata types only |
 | `ensemble-ui/metadata/manifest.json` | Generated JSON manifest |
 
@@ -79,4 +78,4 @@ Monochrome icons follow inherited CSS `color` (or `--icon-color`), and filled ic
 
 See `CHANGELOG.md` in the source repository for versioned changes.
 
-The package stays private while under development. Local tarballs can be produced with `npm pack` (which runs a full build). `npm run pack:check` checks the existing output without producing a tarball. Keep the package version and lockfile synchronized; use semantic versioning and record breaking public API changes. Before public distribution, verify font and other asset redistribution rights, complete cross-framework installation tests and explicitly approve removal of `private: true`. Do not publish the internal Angular build project separately.
+The package stays private while under development. Current version 0.0.109 is a production-readiness milestone, not a production release. The source repository’s `docs/COMPATIBILITY-MATRIX.md` describes the evidence requirements; full same-artifact acceptance after the final Vue Forms correction is still outstanding. Local tarballs can be produced with `npm pack` (which runs a full build). `npm run pack:check` checks the existing output without producing a tarball. Keep the package version and lockfile synchronized; use semantic versioning and record breaking public API changes. Before public distribution, verify font and other asset redistribution rights, complete cross-framework installation tests and explicitly approve removal of `private: true`. Do not publish the internal Angular build project separately.

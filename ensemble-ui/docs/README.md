@@ -5,3 +5,5 @@ The active guides, generated reference documents and CI example remain at stable
 Historical audits and Overdrive phase reports are in `archive/`, retained as reference material for LAB and engineering history. The archive is not included in the published npm package. Versioned API migration guides remain active because the installation and API guides link to them. Some hardening guides contain current behavioral contracts and are retained for LAB.
 
 When LAB is ready, migrate user-facing prose there, retain machine-readable metadata and essential repository/maintenance guides here, and review publication contents. Do not treat old reports as current compatibility evidence.
+
+For the current development workflow and release blockers, see [Production readiness](PRODUCTION-READINESS.md). Engineering reports remain external or archived; do not add them to the published package.

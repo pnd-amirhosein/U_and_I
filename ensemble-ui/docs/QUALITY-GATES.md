@@ -27,6 +27,10 @@ $env:EUI_QA_PLAYWRIGHT_ROOT = $qaTools
 $env:PLAYWRIGHT_BROWSERS_PATH = Join-Path $qaTools 'browsers'
 $env:EUI_BROWSER_EXECUTABLE = Join-Path $env:PLAYWRIGHT_BROWSERS_PATH 'chromium-1208\chrome-win64\chrome.exe'
 $env:CHROME_BIN = $env:EUI_BROWSER_EXECUTABLE
+$env:PUPPETEER_EXECUTABLE_PATH = $env:EUI_BROWSER_EXECUTABLE
+$env:PUPPETEER_SKIP_DOWNLOAD = 'true'
+# Confirm the executable exists before continuing.
+if (!(Test-Path $env:EUI_BROWSER_EXECUTABLE)) { throw 'Provision Chromium first' }
 npm run --silent test:browser:a11y:matrix -- --manual-template > a11y-manual-107.json
 # Fill in the actual human observations before continuing.
 $baseline = Join-Path $env:LOCALAPPDATA 'EUI-visual\103-chromium-baseline'
@@ -36,7 +40,7 @@ $out = Join-Path $qualityRoot '107-full'
 npm run test:qa:quality -- --scope full --output "$out" --visual-baseline "$baseline" --performance-reference "$perf" --manual-review "$manual" --online
 ```
 
-Add `--install` only when intentionally exercising clean installation (npm ci replaces node_modules; use a clean checkout and approved registry). Full scope includes all three browser engines, native upgrade, showcase sync and Forms tests, two packed framework profiles, rendered and manual accessibility, approved visual comparison and same-environment performance comparison. It rejects different package bytes between the actual tarball consumers and the producer. Full scope requires all mandatory gates; no selective skip flags. Optional manual assistive technology or OS contrast gaps are reported, not counted as passes. `cleanFullGate` is true only for a successful full run with explicit clean installation. This is a QA gate, not a production release authorization. No publishing is performed.
+Add `--install` only when intentionally exercising clean installation (npm ci replaces node_modules; use a clean checkout and approved registry). A failed installation can leave incomplete dependencies. Do not use this flag on a working checkout in a restricted network. Full environment preflight and resumability are separate release-pipeline work; the current runner is fail-fast. Full scope includes all three browser engines, native upgrade, showcase sync and Forms tests, two packed framework profiles, rendered and manual accessibility, approved visual comparison and same-environment performance comparison. It rejects different package bytes between the actual tarball consumers and the producer. Full scope requires all mandatory gates; no selective skip flags. Optional manual assistive technology or OS contrast gaps are reported, not counted as passes. `cleanFullGate` is true only for a successful full run with explicit clean installation. This is a QA gate, not a production release authorization. No publishing is performed.
 
 ## Review and failures
 

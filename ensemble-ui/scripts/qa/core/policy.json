@@ -12,6 +12,7 @@
     "scripts/tests/unit/calendar-performance.test.mjs": "mocked-source",
     "scripts/tests/unit/class-names.test.ts": "direct-unit",
     "scripts/tests/tooling/cleanup.test.mjs": "mixed-tooling",
+    "scripts/tests/tooling/build-bootstrap.test.mjs": "mixed-tooling",
     "scripts/tests/unit/color-scheme.test.mjs": "static-contract",
     "scripts/tests/tooling/compiled-integration.test.mjs": "mixed-tooling",
     "scripts/tests/unit/component-tokens.test.mjs": "mocked-source",
