@@ -1,0 +1,99 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import { inspectLicenses, inspectPackedLicenses, noticePaths } from '../../validation/audit-licenses.mjs';
+const root = fileURLToPath(new URL('../../../', import.meta.url));
+const ledgerPath = 'scripts/validation/asset-licenses.json';
+const font = 'src/fonts/YekanBakhNoEn-VF.woff2';
+const packedFont = 'dist/ensemble-ui/fonts/YekanBakhNoEn-VF.woff2';
+const icon = 'packages/icons/outline/academic-cap.svg';
+function fixture(t) {
+  const dir = mkdtempSync(join(tmpdir(), 'eui-licenses-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  for (const path of ['src/fonts', 'packages/icons', 'package.json', 'package-lock.json', ledgerPath, ...noticePaths]) {
+    mkdirSync(dirname(join(dir,path)), { recursive: true });
+    cpSync(join(root,path), join(dir,path), { recursive: true });
+  }
+  const edit = (path, fn) => { const file = join(dir,path); const value = JSON.parse(readFileSync(file,'utf8')); fn(value); writeFileSync(file,JSON.stringify(value)); };
+  return { dir, edit };
+}
+test('all current library assets and notices are inventoried without claiming permission', () => {
+  const report = inspectLicenses(root);
+  assert.deepEqual(report.issues, []);
+  assert.equal(report.integrityPassed, true);
+  assert.equal(report.releaseReady, false);
+  assert.equal(report.assetCount, 1290);
+  assert.deepEqual(Object.fromEntries(Object.entries(report.groups).map(([id,row])=>[id,row.count])), {'hubot-sans':1,'yekan-bakh':1,'heroicons-candidates':1228,'additional-icons':60});
+  assert.equal(report.groups['hubot-sans'].license, 'OFL-1.1');
+  assert.ok(report.blockers.some(row=>row.id==='yekan-bakh'));
+  assert.ok(report.blockers.some(row=>row.id==='bundled-dependencies'));
+});
+test('lockfile audit reports declared licenses and unknowns without inventing approvals', () => {
+  const result = inspectLicenses(root).dependencyInventory;
+  const lock = JSON.parse(readFileSync(join(root,'package-lock.json'),'utf8'));
+  assert.equal(result.count, Object.keys(lock.packages).length-1);
+  assert.equal(Object.values(result.licenseCounts).reduce((a,b)=>a+b,0),result.count);
+  assert.ok(result.packages.some(row=>row.path==='node_modules/jalali-moment' && row.declaredLicense==='MIT'));
+  assert.ok(result.missing.every(row=>row.declaredLicense===null));
+});
+test('modified font bytes, added artwork and removed artwork fail inventory integrity', t => {
+  const {dir}=fixture(t);
+  writeFileSync(join(dir,font),'changed');
+  writeFileSync(join(dir,'packages/icons/outline/unreviewed.svg'),'<svg/>');
+  rmSync(join(dir,icon));
+  const report=inspectLicenses(dir);
+  assert.equal(report.integrityPassed,false);
+  assert.ok(report.issues.includes(`Digest mismatch: ${font}`));
+  assert.ok(report.issues.includes('Uninventoried asset: packages/icons/outline/unreviewed.svg'));
+  assert.ok(report.issues.includes(`Stale asset record: ${icon}`));
+});
+test('text checkout line endings do not invalidate SVG or notice identity', t => {
+  const {dir}=fixture(t);
+  for(const path of [icon,...noticePaths]) writeFileSync(join(dir,path),readFileSync(join(dir,path),'utf8').replace(/\r?\n/g,'\r\n'));
+  assert.deepEqual(inspectLicenses(dir).issues,[]);
+});
+test('missing, changed or unlisted notices fail integrity', t => {
+  const {dir,edit}=fixture(t);
+  rmSync(join(dir,noticePaths[1]));
+  writeFileSync(join(dir,noticePaths[2]),'changed');
+  edit('package.json',p=>{p.files=p.files.filter(x=>x!==noticePaths[0]);});
+  const r=inspectLicenses(dir);
+  assert.ok(r.issues.includes(`Missing or unreadable: ${noticePaths[1]}`));
+  assert.ok(r.issues.includes(`Digest mismatch: ${noticePaths[2]}`));
+  assert.ok(r.issues.includes(`Notice not explicitly allowlisted: ${noticePaths[0]}`));
+});
+test('missing reviews and removed publication protections cannot silently pass', t => {
+  const {dir,edit}=fixture(t);
+  edit(ledgerPath,l=>{delete l.releaseReviews['bundled-dependencies'];});
+  edit('package.json',p=>{p.private=false;delete p.scripts.prepublishOnly;});
+  const r=inspectLicenses(dir);
+  assert.equal(r.integrityPassed,false);
+  assert.ok(r.issues.includes('Missing review group: bundled-dependencies'));
+  assert.ok(r.issues.includes('Missing publish lifecycle license guard'));
+  assert.ok(r.issues.includes('Private package protection must remain enabled during this mission'));
+});
+test('packed notices and canonical font bytes are mandatory; other standalone assets are rejected', t => {
+  const {dir}=fixture(t);
+  const folder=join(dir,'dist/ensemble-ui/fonts'); mkdirSync(folder,{recursive:true});
+  cpSync(join(dir,'src/fonts'),folder,{recursive:true});
+  const packed=new Set([...noticePaths,packedFont,'dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2']);
+  assert.deepEqual(inspectPackedLicenses(dir,packed),[]);
+  packed.delete(noticePaths[1]); packed.add('dist/collection/fonts/YekanBakhNoEn-VF.woff2');
+  writeFileSync(join(dir,packedFont),'modified');
+  const issues=inspectPackedLicenses(dir,packed);
+  assert.ok(issues.includes(`Missing packed notice: ${noticePaths[1]}`));
+  assert.ok(issues.includes(`Digest mismatch: ${packedFont}`));
+  assert.ok(issues.includes('Unreviewed packed standalone asset: dist/collection/fonts/YekanBakhNoEn-VF.woff2'));
+});
+test('audit exits successfully for intact private development inventory but release mode fails closed', () => {
+  const path=join(root,'scripts/validation/audit-licenses.mjs');
+  for(const args of [[],['--release']]) {
+    const result=spawnSync(process.execPath,[path,...args],{encoding:'utf8',maxBuffer:4*1024*1024});
+    assert.equal(result.status,args.length?1:0,result.stderr);
+    const report=JSON.parse(result.stdout);assert.equal(report.integrityPassed,true);assert.equal(report.releaseReady,false);
+  }
+});

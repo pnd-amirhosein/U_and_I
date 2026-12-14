@@ -153,3 +153,7 @@ Run `npm run --silent audit:metadata > metadata-audit-089.json` from `ensemble-u
 ## Visual regression (EUI-11.05)
 
 Use `npm run test:browser:visual -- capture <engine> <new-candidate-dir>` after a verified fresh build; review `index.html` and explicitly `approve <candidate-dir> <new-baseline-dir>`, then `compare <engine> <baseline-dir> <new-result-dir>`. No automatic baseline updates. See `docs/VISUAL-REGRESSION.md` for the reviewed plan, output-directory requirements and acceptance sequence.
+
+## Asset licensing gate
+
+Run `npm run --silent audit:licenses` for the read-only asset and lockfile license inventory. `npm run verify:licenses` fails on open rights reviews and runs before npm publication; ordinary development builds only require integrity, not release authorization. See `docs/ASSET-LICENSING.md`. Keep reports outside the repository.

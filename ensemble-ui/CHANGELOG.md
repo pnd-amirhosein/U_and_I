@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.110
+
+### EUI-12.02 · Licensing and asset compliance
+
+- Inventory standalone source assets and declared dependency licenses; ship Hubot Sans OFL and Heroicons MIT notices, verify notice and asset integrity during packaging, and add a fail-closed release licensing guard. Preserve all existing artwork and typography. Yekan Bakh redistribution, local icon provenance, bundled-code notices and other source/demo rights remain open release blockers. No dependency upgrades or distribution authorization.
+
 ## 0.0.109
 
 ### EUI-12.01 · Production audit and development workflow

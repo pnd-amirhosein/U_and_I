@@ -13,6 +13,7 @@
     "scripts/tests/unit/class-names.test.ts": "direct-unit",
     "scripts/tests/tooling/cleanup.test.mjs": "mixed-tooling",
     "scripts/tests/tooling/build-bootstrap.test.mjs": "mixed-tooling",
+    "scripts/tests/tooling/asset-licenses.test.mjs": "mixed-tooling",
     "scripts/tests/unit/color-scheme.test.mjs": "static-contract",
     "scripts/tests/tooling/compiled-integration.test.mjs": "mixed-tooling",
     "scripts/tests/unit/component-tokens.test.mjs": "mocked-source",
@@ -94,6 +95,8 @@
     "scripts/tests/tooling/compatibility-report.test.mjs": "mixed-tooling"
   },
   "commands": {
+    "audit:licenses": {"layer": "static-audit", "prerequisite": "source, notices and lockfile", "scope": "Asset integrity and declared dependency licenses; open rights remain explicit."},
+    "verify:licenses": {"layer": "static-audit", "prerequisite": "source, notices and reviewed rights evidence", "scope": "Fail closed on unresolved licensing release blockers."},
     "audit:accessibility": {
       "layer": "static-audit",
       "prerequisite": "source and existing generated artifacts where applicable",

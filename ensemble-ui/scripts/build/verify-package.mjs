@@ -9,6 +9,7 @@ import { verifyPackageLayout } from '../_shared/package-layout.mjs';
 import { verifyMetadata } from '../metadata/verify.mjs';
 import { verifyFontDelivery } from '../_shared/font-delivery.mjs';
 import { collectPackageFiles } from '../_shared/package-exports.mjs';
+import { inspectLicenses, inspectPackedLicenses } from '../validation/audit-licenses.mjs';
 import { log, runMain } from '../_shared/logger.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -17,6 +18,10 @@ const require = createRequire(import.meta.url);
 await runMain('Package verification', async () => {
   log.title('Ensemble UI · Verify Package');
   const pkg = JSON.parse(await readFile(new URL('../../package.json', import.meta.url), 'utf8'));
+
+  const licensing = inspectLicenses(ROOT);
+  assert.deepEqual(licensing.issues, [], 'Asset/notice integrity failed');
+  if (!licensing.releaseReady) log.warn(`Distribution blocked by ${licensing.blockers.length} unresolved licensing reviews; development verification only.`);
 
   log.step('Checking export targets and legacy entry fields');
   const files = await collectPackageFiles(ROOT, pkg);
@@ -67,6 +72,7 @@ await runMain('Package verification', async () => {
     const [pack] = JSON.parse(output);
     const packed = new Set(pack.files.map(file => file.path));
     verifyPackageLayout(ROOT, packed);
+    assert.deepEqual(inspectPackedLicenses(ROOT, packed), [], 'Packed asset/notice integrity failed');
     for (const file of [...files, ...themeFiles, 'dist-react/forms/shared/field.js', 'dist-react/forms/shared/field.d.ts', 'dist-vue/forms/shared/field.js', 'dist-vue/forms/shared/field.d.ts', 'docs/VUE-FORMS.md']) assert.ok(packed.has(file), `Missing from npm tarball: ${file}`);
     const fonts = await readdir(new URL('../../src/fonts/', import.meta.url), { withFileTypes: true });
     const fontFiles = fonts.filter(entry => entry.isFile()).map(entry => `dist/ensemble-ui/fonts/${entry.name}`);

@@ -22,7 +22,7 @@ A historical pass cannot certify a different compiled package. The following gat
 
 | Obligation | Owner milestone | Required resolution |
 | --- | --- | --- |
-| Font and asset redistribution rights | 12.02 | Confirm authorized distribution for each asset, including Yekan Bakh, or replace it with an authorized alternative. Review notice obligations. |
+| Font and asset redistribution rights | 12.02 | Inventory and notice tooling delivered in 12.02; Yekan Bakh, icon provenance and source/bundle notices remain blocked. See [asset licensing](ASSET-LICENSING.md) and `npm run verify:licenses`. |
 | Dependencies and security | 12.03 | Review direct/transitive inventory, locked versions, advisories and lifecycle scripts in an appropriate environment. Do not infer safety from a successful build. |
 | Package contents and access | 12.04 | Review the publication whitelist, package exports, declarations, approved assets and registry/access policy. Keep `private: true` until explicit authorization. |
 | Public API and version policy | 12.05 | Formalize supported public contracts, compatibility ranges and deprecation handling. Do not narrow existing ranges without review. |
