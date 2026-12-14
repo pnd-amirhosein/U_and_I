@@ -49,3 +49,7 @@ Review is read-only with respect to the checkout/evidence. It rechecks exact ord
 Each stage has `*.stdout.log` and `*.stderr.log`, and `quality.json` records completed/failed stages, first error, scope and provenance. The process returns nonzero on any failure. A new run uses a new directory. No automatic retries of failed checks or baseline replacement. Logs may contain environment paths and registry information; inspect before sharing. Only send the failing stage's logs and `quality.json` when debugging. Keep evidence private.
 
 `docs/ci/quality-core.example.yml` is an opt-in GitHub Actions example for a private checkout. Copy it to the repository's `.github/workflows/` only if that is your CI platform, and configure the permitted registry and Node version. It is not activated automatically. Full acceptance remains a maintainer/CI workflow on a provisioned, comparable browser environment; the core CI example does not substitute for it.
+
+## Final Phase 11 compatibility evidence (11.10)
+
+After a successful **current full** quality run, use `npm run --silent test:qa:compatibility -- <evidence directory>` to perform read-only revalidation and emit the exact tested-version compatibility matrix. Core runs are intentionally rejected. See [Final compatibility matrix](COMPATIBILITY-MATRIX.md) for the full execution command and distinction between validated full scope and strict clean-install closure.

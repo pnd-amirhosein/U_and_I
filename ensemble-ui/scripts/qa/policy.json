@@ -89,7 +89,8 @@
     "scripts/tests/a11y-matrix.test.mjs": "mixed-tooling",
     "scripts/tests/consumer-matrix.test.mjs": "mixed-tooling",
     "scripts/tests/performance-matrix.test.mjs": "mixed-tooling",
-    "scripts/tests/quality-gates.test.mjs": "mixed-tooling"
+    "scripts/tests/quality-gates.test.mjs": "mixed-tooling",
+    "scripts/tests/compatibility-report.test.mjs": "mixed-tooling"
   },
   "commands": {
     "audit:accessibility": {
@@ -316,6 +317,11 @@
       "layer": "quality-gate",
       "prerequisite": "complete checkout and development dependencies; full scope also existing browsers, approved visual/performance references and current manual evidence",
       "scope": "Observed clean-output build, strict Node and package checks, optional clean installs, full-scope browser/framework/visual/accessibility/performance diagnostics and evidence reconciliation; not production certification."
+    },
+    "test:qa:compatibility": {
+      "layer": "quality-gate",
+      "prerequisite": "Successful current full quality evidence, current source and compiled package, approved references",
+      "scope": "Read-only exact-version compatibility summary, distinguishes clean full gate, explicit manual gaps and production limitations."
     }
   },
   "external": [
@@ -485,6 +491,16 @@
       ],
       "mission": "outside core QA",
       "gap": "No LAB implementation; optional independent diagnostic only."
+    },
+    {
+      "id": "final-compatibility",
+      "scope": "Reconcile actual full quality evidence on the same built package and host.",
+      "existing": [
+        "test:qa:quality",
+        "test:qa:compatibility"
+      ],
+      "mission": "11.10",
+      "gap": "Full clean-install quality run required for strict closure; representative versions and browser engines, not production certification."
     }
   ]
 }

@@ -11,6 +11,7 @@ export function defineContainer(tag, register, componentProps = [], emitProps = 
     if (typeof setup !== 'function') throw Error(`Unexpected Vue wrapper setup: ${tag}`);
     component.setup = function (props, context) {
         const instance = getCurrentInstance();
+        if (typeof customElements !== "undefined" && instance?.vnode?.el === null && !customElements.get(tag)) register();
         const render = setup.call(this, props, context);
         if (typeof render !== 'function') throw Error(`Unexpected Vue wrapper render: ${tag}`);
         let pendingProps;
