@@ -50,7 +50,7 @@ For source changes, run `npm run typecheck` with installed dependencies before `
 
 ## Component API standardization (EUI-3.01)
 
-See [API conventions](docs/API-CONVENTIONS.md) for the proposed Phase 3 development standard and [API audit](docs/API-AUDIT.md) for the source baseline inventory and migration risks. The maintainer approved the conventions in v0.0.17. See [v0.0.18 property migration](docs/API-MIGRATION-0.0.18.md) for the first additive runtime migrations. Existing legacy property names and event contracts remain supported.
+See [API conventions](docs/API-CONVENTIONS.md) for the proposed Phase 3 development standard and API audit (repository history) for the source baseline inventory and migration risks. The maintainer approved the conventions in v0.0.17. See [v0.0.18 property migration](docs/API-MIGRATION-0.0.18.md) for the first additive runtime migrations. Existing legacy property names and event contracts remain supported.
 
 ## Event standardization (EUI-3.03)
 
@@ -76,16 +76,16 @@ See [v0.0.24 method migration](docs/API-MIGRATION-0.0.24.md). Public Stencil met
 
 ### Compatibility review (v0.0.25)
 
-See [Phase 3 final API audit and migration guide](docs/API-MIGRATION-0.0.25.md). Run `npm run verify:api` to compare source contracts against `scripts/api-baseline.json`, the approved v0.0.24 declaration snapshot. The compatibility tests also run before builds through `test:unit`. Review any changes to the baseline explicitly; regenerate wrappers and validate actual framework consumers for runtime changes. Phase 3 intentionally retains legacy contracts and documented behavior exceptions.
+See [Phase 3 final API audit and migration guide](docs/API-MIGRATION-0.0.25.md). Run `npm run verify:api` to compare source contracts against `scripts/validation/api-baseline.json`, the approved v0.0.24 declaration snapshot. The compatibility tests also run before builds through `test:unit`. Review any changes to the baseline explicitly; regenerate wrappers and validate actual framework consumers for runtime changes. Phase 3 intentionally retains legacy contracts and documented behavior exceptions.
 
 
 ## Design tokens and theming (EUI-4.01)
 
-See [design token audit](docs/DESIGN-TOKEN-AUDIT.md) for the complete generated token inventory, source usage and Phase 4 priorities. Run `npm run audit:tokens` for a read-only static report. Existing CSS names and visual defaults are unchanged; the planned semantic/component layers and runtime theme selection are not implemented yet.
+See design token audit (repository history) for the complete generated token inventory, source usage and Phase 4 priorities. Run `npm run audit:tokens` for a read-only static report. Existing CSS names and visual defaults are unchanged; the planned semantic/component layers and runtime theme selection are not implemented yet.
 
 ### Token reference corrections (v0.0.27)
 
-See the [4.02 follow-up](docs/DESIGN-TOKEN-AUDIT.md#8-token-reference-corrections-v0027). Use typography tokens with their matching CSS properties. Calendar day/week hour height is based on `--font-form-fontSize` independently of caption labels. Preserve existing generated token names and values even when unused in core source. The audit distinguishes fallback-backed external references, locally declared names and missing required references; these are static classifications, not cascade guarantees. Metadata retains the existing manifest shape and reports external references with explicit fallbacks separately.
+See the 4.02 follow-up (repository history). Use typography tokens with their matching CSS properties. Calendar day/week hour height is based on `--font-form-fontSize` independently of caption labels. Preserve existing generated token names and values even when unused in core source. The audit distinguishes fallback-backed external references, locally declared names and missing required references; these are static classifications, not cascade guarantees. Metadata retains the existing manifest shape and reports external references with explicit fallbacks separately.
 
 ### Semantic design tokens (v0.0.28)
 
@@ -120,7 +120,7 @@ Run `npm run tokens` to regenerate the two checked-in token outputs from canonic
 
 ## CSS architecture audit (EUI-5.01)
 
-Run `npm run audit:css -- --summary` for source inventory totals or `node scripts/audit-css.mjs` for line-level JSON. The audit follows literal Stencil stylesheet declarations and distinguishes light DOM, shadow DOM, root selector shapes, nesting, literal and token-backed declarations, physical horizontal properties and repeated groups. It is informational, not a Sass/cascade evaluator. See `docs/CSS-ARCHITECTURE-AUDIT.md` for the v0.0.35 baseline and approved Phase 5 sequence. Preserve native Button/Badge contracts, global theme utilities, shared Calendar sheets and detached popup ownership during later changes.
+Run `npm run audit:css -- --summary` for source inventory totals or `node scripts/validation/audit-css.mjs` for line-level JSON. The audit follows literal Stencil stylesheet declarations and distinguishes light DOM, shadow DOM, root selector shapes, nesting, literal and token-backed declarations, physical horizontal properties and repeated groups. It is informational, not a Sass/cascade evaluator. See `docs/archive/CSS-ARCHITECTURE-AUDIT.md` for the v0.0.35 baseline and approved Phase 5 sequence. Preserve native Button/Badge contracts, global theme utilities, shared Calendar sheets and detached popup ownership during later changes.
 
 ## CSS selector ownership (EUI-5.02)
 
@@ -155,7 +155,7 @@ See [CSS compatibility and Phase 5 completion](docs/CSS-COMPATIBILITY.md). `npm 
 
 ## Accessibility and forms audit (EUI-6.01)
 
-Run `npm run audit:accessibility -- --summary` for source evidence counts, or `node scripts/audit-accessibility.mjs` for the line-level JSON inventory. See [the accessibility and forms audit](docs/ACCESSIBILITY-FORMS-AUDIT.md) for all 39 registrations, prioritized findings, representative browser reproductions and the approved Phase 6 sequence. This is informational, not an accessibility score or WCAG conformance gate. Prefer native semantics, preserve existing value ownership and avoid duplicate form entries. No runtime or style changes in v0.0.45.
+Run `npm run audit:accessibility -- --summary` for source evidence counts, or `node scripts/validation/audit-accessibility.mjs` for the line-level JSON inventory. See the accessibility and forms audit (repository history) for all 39 registrations, prioritized findings, representative browser reproductions and the approved Phase 6 sequence. This is informational, not an accessibility score or WCAG conformance gate. Prefer native semantics, preserve existing value ownership and avoid duplicate form entries. No runtime or style changes in v0.0.45.
 
 ## Accessible names and semantic ownership (EUI-6.02)
 
@@ -212,7 +212,7 @@ See [the Phase 6 compatibility review](docs/ACCESSIBILITY-COMPATIBILITY.md) and 
 
 See [accessible visual states](docs/ACCESSIBLE-VISUAL-STATES.md) and [Phase 6 compatibility review](docs/ACCESSIBILITY-COMPATIBILITY.md). Bordered fields use their existing border on focus; compound actions and navigation use visible hover surfaces without decorative outer outlines. Forced colors and color range controls retain necessary focus indicators. Phase 7 starts at projected v0.0.59 after acceptance.
 
-Full engineering retrospective and roadmap: [Overdrive Phases 1–6](docs/OVERDRIVE-PHASE-6-REPORT.md).
+Full engineering retrospective and roadmap: Overdrive Phases 1–6 (repository history).
 
 ## Text and validation control hardening (EUI-7.01)
 
@@ -241,7 +241,7 @@ EUI-8.09: [Performance budgets and Phase 8 review](docs/PERFORMANCE-BUDGETS.md).
 
 ## Framework integration audit
 
-See [Framework integration audit](docs/FRAMEWORK-INTEGRATION-AUDIT.md) for the EUI-9.01 baseline and optional `npm run audit:frameworks` inventory. Generated name parity is not consumer compatibility.
+See Framework integration audit (repository history) for the EUI-9.01 baseline and optional `npm run audit:frameworks` inventory. Generated name parity is not consumer compatibility.
 
 ## Native Web Component contracts
 
@@ -261,12 +261,12 @@ See [Package portability](docs/PACKAGE-PORTABILITY.md). The distribution build n
 
 ## Phase 9 cross-framework review (EUI-9.09)
 
-See [Phase 9 integration review](docs/OVERDRIVE-PHASE-9-REPORT.md) for verified compatibility boundaries, Forms parity, and the optional `npm run test:frameworks` acceptance runner. Run after a complete build and explicit showcase synchronization. Customers do not need any internal diagnostic fixture. Full framework hydration and broader compatibility remain unverified.
+See Phase 9 integration review (repository history) for verified compatibility boundaries, Forms parity, and the optional `npm run test:frameworks` acceptance runner. Run after a complete build and explicit showcase synchronization. Customers do not need any internal diagnostic fixture. Full framework hydration and broader compatibility remain unverified.
 
 
 ## Metadata and developer experience (EUI-10.01)
 
-See [metadata and documentation audit](docs/METADATA-DOCUMENTATION-AUDIT.md) for the actual source inventory, archived output comparison and prioritized Phase 10 gap register. Run `npm run --silent audit:metadata` for a read-only JSON report. It distinguishes missing source descriptions, shallow generator discovery, generated artifact drift, directory README ownership and literal showcase occurrences. No metadata schema or generator change yet; the audit is advisory and does not certify fresh artifacts, compiled examples or runtime behavior.
+See metadata and documentation audit (repository history) for the actual source inventory, archived output comparison and prioritized Phase 10 gap register. Run `npm run --silent audit:metadata` for a read-only JSON report. It distinguishes missing source descriptions, shallow generator discovery, generated artifact drift, directory README ownership and literal showcase occurrences. No metadata schema or generator change yet; the audit is advisory and does not certify fresh artifacts, compiled examples or runtime behavior.
 
 ## Complete component discovery (EUI-10.02)
 

@@ -1,5 +1,5 @@
-import { inspectE2eReport } from '../qa/e2e-report.mjs';
-import { inspectCompiledReport } from '../qa/compiled-report.mjs';
+import { inspectE2eReport } from '../qa/e2e/e2e-report.mjs';
+import { inspectCompiledReport } from '../qa/integration/compiled-report.mjs';
 // Phase 9 acceptance composition. Existing diagnostics remain individually usable.
 import assert from 'node:assert/strict';
 import { serverCases } from './ssr-contracts.mjs';

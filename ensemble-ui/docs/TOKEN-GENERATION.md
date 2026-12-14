@@ -5,7 +5,7 @@
 - `packages/core/tokens/{colors,spacing,radii,shadows,typography,transitions}.ts`: primitive values and case-sensitive names.
 - `packages/core/tokens/semantic.json`: light/dark primitive mappings for semantic hooks.
 - `packages/core/tokens/component.json`: component ownership and fallback mappings.
-- `scripts/audit-tokens.mjs`: the explicit external hook list (`--icon-color`), literal reference scanner and shared metadata definitions.
+- `scripts/validation/audit-tokens.mjs`: the explicit external hook list (`--icon-color`), literal reference scanner and shared metadata definitions.
 
 The 91 primitive definitions, 40 semantic roles, 67 component hooks and one external Icon hook are unchanged in v0.0.35. Semantic and component hooks remain unset in the generated root stylesheet, so local primitive overrides are not masked. The 23 unused primitives are retained for downstream applications.
 
@@ -16,9 +16,9 @@ The 91 primitive definitions, 40 semantic roles, 67 component hooks and one exte
 3. Review both generated outputs in Git. Run `npm run verify:tokens` to check the sources and compare the expected outputs without writing to the repository. Missing or stale output fails with a nonzero exit status. CRLF and LF checkout line endings are treated as equivalent, but other content differences are not ignored.
 4. Run `npm run test:unit`, `npm run verify:api` and `npm run build`. The new permanent source tests check generation from canonical sources. `build:prepare` invokes `verify:tokens` before cleaning or regenerating build artifacts, so stale checked-in output is not silently repaired by a normal production build. Development asset generation validates and updates outputs as before.
 
-`npm run audit:tokens` remains the read-only, non-failing inventory command for source statistics. For JSON without npm log output, run `node scripts/audit-tokens.mjs`. It is not a substitute for the strict gate.
+`npm run audit:tokens` remains the read-only, non-failing inventory command for source statistics. For JSON without npm log output, run `node scripts/validation/audit-tokens.mjs`. It is not a substitute for the strict gate.
 
-`generate:assets` now invokes the unified `tokens` command before icon generation. The old `generate:tokens` script is still available for compilation into the legacy `dist-tokens` scratch folder; `generate:dist-tokens` and the old `node scripts/generate-theme-token-names.mjs` entry both delegate to the unified generator, which always compiles fresh sources. The old direct invocation of compiled `dist-tokens/generate-tokens.js` is no longer a generation command: it exports pure rendering functions. No compiled generator artifacts are shipped in this source patch.
+`generate:assets` now invokes the unified `tokens` command before icon generation. The old `generate:tokens` script is still available for compilation into the legacy `dist-tokens` scratch folder; `generate:dist-tokens` and the old `node scripts/generation/generate-theme-token-names.mjs` entry both delegate to the unified generator, which always compiles fresh sources. The old direct invocation of compiled `dist-tokens/generate-tokens.js` is no longer a generation command: it exports pure rendering functions. No compiled generator artifacts are shipped in this source patch.
 
 ## What the gate checks
 

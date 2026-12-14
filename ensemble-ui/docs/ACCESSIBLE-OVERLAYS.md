@@ -46,7 +46,7 @@ The native dialog owns its modal behavior; this example requires a browser with 
 
 ## Regression and manual validation
 
-The permanent source-method and JSX fixture suite adds eight groups in `scripts/tests/overlay-accessibility.test.mjs`. It does not substitute for testing freshly built Stencil components and screen readers. Run the existing full validation suite, then check the following in a real consumer:
+The permanent source-method and JSX fixture suite adds eight groups in `scripts/tests/unit/overlay-accessibility.test.mjs`. It does not substitute for testing freshly built Stencil components and screen readers. Run the existing full validation suite, then check the following in a real consumer:
 
 1. Inline Dialogue body/footer actions retain normal Tab order; a consumer-owned native modal contains focus and closes normally.
 2. A closed Snackbar cannot be reached by Tab; polite and danger messages are announced without taking focus. Check manual dismissal, hover/focus suspension, parent-controlled close, reopening, and `awakeTime=0`.

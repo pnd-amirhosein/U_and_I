@@ -5589,7 +5589,7 @@
       "sha256": "d1672d447e2064e438fadb8b006db9ece7d1e0b9f4ef574ac7836f8456c7a1ae"
     },
     {
-      "path": "docs/ACCESSIBILITY-FORMS-AUDIT.md",
+      "path": "docs/archive/ACCESSIBILITY-FORMS-AUDIT.md",
       "group": "docs",
       "kind": "other",
       "raw": 23207,
@@ -5652,7 +5652,7 @@
       "sha256": "d061090a293a22e43dcaff6bc82d1872a037bc0d4c77e519602c2d799bbb6ca3"
     },
     {
-      "path": "docs/API-AUDIT.md",
+      "path": "docs/archive/API-AUDIT.md",
       "group": "docs",
       "kind": "other",
       "raw": 26083,
@@ -5751,7 +5751,7 @@
       "sha256": "dc36c8e6d2bfda51ab256d2b09122c69d4f2d6157de175e576bb9618adb4ed5e"
     },
     {
-      "path": "docs/CSS-ARCHITECTURE-AUDIT.md",
+      "path": "docs/archive/CSS-ARCHITECTURE-AUDIT.md",
       "group": "docs",
       "kind": "other",
       "raw": 21678,
@@ -5832,7 +5832,7 @@
       "sha256": "f24f6b90ca63f5a591c4dc228db6347ad2292c8c3c82413804daa0e5301b933b"
     },
     {
-      "path": "docs/DESIGN-TOKEN-AUDIT.md",
+      "path": "docs/archive/DESIGN-TOKEN-AUDIT.md",
       "group": "docs",
       "kind": "other",
       "raw": 24320,
@@ -5886,7 +5886,7 @@
       "sha256": "e07597af464f9add358d6202090c3eb26f472c02b22c133571c45bcc5f18a552"
     },
     {
-      "path": "docs/OVERDRIVE-PHASE-7-REPORT.md",
+      "path": "docs/archive/OVERDRIVE-PHASE-7-REPORT.md",
       "group": "docs",
       "kind": "other",
       "raw": 9478,
@@ -5895,7 +5895,7 @@
       "sha256": "f4a7426a04ec3fbe339810a5cd5877b6ec16e8227499d1a399461b91d4ffe6fd"
     },
     {
-      "path": "docs/PERFORMANCE-AUDIT.md",
+      "path": "docs/archive/PERFORMANCE-AUDIT.md",
       "group": "docs",
       "kind": "other",
       "raw": 6103,

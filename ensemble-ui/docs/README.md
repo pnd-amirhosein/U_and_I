@@ -1,0 +1,7 @@
+# EUI documentation (pre-LAB)
+
+The active guides, generated reference documents and CI example remain at stable paths until Ensemble LAB is built. They describe the library, integration contracts, accessibility, design tokens, maintenance workflows and compatibility scope. Keep generated metadata and authored reference data authoritative.
+
+Historical audits and Overdrive phase reports are in `archive/`, retained as reference material for LAB and engineering history. The archive is not included in the published npm package. Versioned API migration guides remain active because the installation and API guides link to them. Some hardening guides contain current behavioral contracts and are retained for LAB.
+
+When LAB is ready, migrate user-facing prose there, retain machine-readable metadata and essential repository/maintenance guides here, and review publication contents. Do not treat old reports as current compatibility evidence.

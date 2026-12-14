@@ -10,7 +10,7 @@ The older archived Stencil output also contains a machine-dependent `.stencil` d
 
 ## Generated-output finalization
 
-The normal complete build now invokes `scripts/finalize-package-layout.mjs` after each corresponding compiler stage. It never modifies Stencil components, handwritten Forms sources or generated wrapper source directories.
+The normal complete build now invokes `scripts/build/finalize-package-layout.mjs` after each corresponding compiler stage. It never modifies Stencil components, handwritten Forms sources or generated wrapper source directories.
 
 - Core: discover `.stencil` trees anywhere below `dist/types`, copy recognized `packages/core` and `packages/icons` declaration bytes to their canonical `dist/packages` locations, reject conflicting copies or unknown contents, and remove only the recognized generated temporary trees (including the unused generated `stencil.config.d.ts`). Refuse deletion if a retained declaration references a temporary tree. Require canonical shared `types.d.ts` and `enums.d.ts`. No hard-coded workstation path.
 - ESM: mark `dist/ensemble-ui`, `dist/esm`, `dist/components`, `dist-react` and `dist-vue` with explicit generated `package.json` files containing `type: module`. Existing `dist/theme` already has that marker. Leave the root package and CJS output scope unchanged. Use an AST to normalize relative declaration specifiers for individual components and generated wrapper output. Rewrite known React/Vue package self-imports to the equivalent relative compiled file, because adding a nested package scope would otherwise hide the enclosing package self-reference. Preserve directives, external imports and other source text. Unsupported or missing rewritten targets fail the build.

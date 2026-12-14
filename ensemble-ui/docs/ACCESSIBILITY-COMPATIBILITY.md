@@ -36,7 +36,7 @@ Counts are syntactic inventory only; native semantics, shared helper indirection
 
 ## Reviewed component matrix
 
-`../scripts/accessibility-review.json` is the canonical reviewed registry. Each row describes the current implementation contract and unresolved follow-up, not a component accessibility certification. Native and compound form ownership are separate; standalone Radio is native and is intentionally not an Angular CVA target. A slotted or presentation-only component does not need a synthetic role or tab stop.
+`../scripts/validation/accessibility-review.json` is the canonical reviewed registry. Each row describes the current implementation contract and unresolved follow-up, not a component accessibility certification. Native and compound form ownership are separate; standalone Radio is native and is intentionally not an Angular CVA target. A slotted or presentation-only component does not need a synthetic role or tab stop.
 
 | Registration | Native form ownership | Angular adapter | Reviewed responsibility | Remaining follow-up |
 | --- | --- | --- | --- | --- | --- |

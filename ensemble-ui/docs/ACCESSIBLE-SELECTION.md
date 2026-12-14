@@ -27,7 +27,7 @@ The counter exposes its count and expanded state, with Enter/Space activation. I
 
 ## Verification and limitations
 
-- `scripts/tests/selection-accessibility.test.mjs` exercises the actual source methods with a minimal DOM fixture: list/option identities and scrolling, single/multi selection, controlled rejection, async supersession and cancellation, ordinary editing keys and IME, localization, selected-item deletion and focus, and separate instance identities. The overlay-position test covers first accepted positioning and cancellation.
+- `scripts/tests/unit/selection-accessibility.test.mjs` exercises the actual source methods with a minimal DOM fixture: list/option identities and scrolling, single/multi selection, controlled rejection, async supersession and cancellation, ordinary editing keys and IME, localization, selected-item deletion and focus, and separate instance identities. The overlay-position test covers first accepted positioning and cancellation.
 - Targeted Chromium fixtures use transpiled handwritten methods, real DOM events, the existing bundled Floating UI implementation and temporary CSS expansions. They do not replace freshly hydrated Stencil, full Sass compilation, cross-browser tests or physical assistive-technology testing.
 - The body-mounted listbox relationship is intended for ordinary document Light DOM. Consumer-hosted Shadow DOM can require cross-tree ID-reference support and remains a compatibility review item. Names, dynamic consumer labels and true form association retain the limitations documented in `ACCESSIBLE-SEMANTICS.md`. Native form submission/reset/validity, Color Picker, Datepicker and navigation semantics are separate Phase 6 tasks. Contrast and reduced-motion review is also deferred.
 

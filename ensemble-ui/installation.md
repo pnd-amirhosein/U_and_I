@@ -18,7 +18,7 @@ The package is private during Overdrive. Do not assume a public registry release
 | `vue` | `^3.4.38` | Vue wrappers and optional Forms composable. |
 <!-- eui:compatibility:end -->
 
-The repository consumer applications use Angular 20, React 19 and Vue 3.5. Phase 9 evidence covers specific local builds, not the complete peer matrix (including React 18 and minimum Vue). See the [Phase 9 review](docs/OVERDRIVE-PHASE-9-REPORT.md). The package also depends on the Stencil adapter runtimes; optional framework peers do not guarantee that unused framework packages will never be installed transitively.
+The repository consumer applications use Angular 20, React 19 and Vue 3.5. Phase 9 evidence covers specific local builds, not the complete peer matrix (including React 18 and minimum Vue). The package also depends on the Stencil adapter runtimes; optional framework peers do not guarantee that unused framework packages will never be installed transitively.
 
 ### Build and install a local tarball
 

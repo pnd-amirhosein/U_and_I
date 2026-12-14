@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 
 import { log } from '../../_shared/logger.mjs';
-import { tokenMetadataDefinitions } from '../../audit-tokens.mjs';
+import { tokenMetadataDefinitions } from '../../validation/audit-tokens.mjs';
 import { PATHS, ROOT } from '../config';
 import { inspectComponentTokens } from '../token-reference.mjs';
 import type { NormalizedComponent } from '../types/pipeline';

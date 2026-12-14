@@ -3,12 +3,12 @@
 ## Commands and review process
 
 - `npm run audit:css -- --summary`: informational source inventory.
-- `npm run verify:css`: read-only architecture gate against `scripts/css-baseline.json`.
+- `npm run verify:css`: read-only architecture gate against `scripts/validation/css-baseline.json`.
 - `npm run verify:tokens`: generated registries and scheme-aware fallback checks.
 - `npm run verify:api`: public component compatibility checks.
 - `npm run build:prepare`: token and CSS verification **before** destructive cleanup.
 
-The baseline is a reviewed list of exceptions and per-stylesheet nesting budgets, not a byte-for-byte stylesheet snapshot. It allows simpler selectors, removed overrides, new correctly owned shallow rules and logical layout declarations. New stylesheets start with a maximum depth of three and zero deeply nested rules (four or more levels). Existing stylesheets have their individual Phase 5 closing budgets. A deliberate architectural change that exceeds a budget or requires a new exception must update the baseline with a documented reason. `node scripts/verify-css.mjs --snapshot` emits a **candidate** to stdout only; inspect the diff and retain only justified changes. Do not automatically regenerate the baseline to silence a failed check.
+The baseline is a reviewed list of exceptions and per-stylesheet nesting budgets, not a byte-for-byte stylesheet snapshot. It allows simpler selectors, removed overrides, new correctly owned shallow rules and logical layout declarations. New stylesheets start with a maximum depth of three and zero deeply nested rules (four or more levels). Existing stylesheets have their individual Phase 5 closing budgets. A deliberate architectural change that exceeds a budget or requires a new exception must update the baseline with a documented reason. `node scripts/validation/verify-css.mjs --snapshot` emits a **candidate** to stdout only; inspect the diff and retain only justified changes. Do not automatically regenerate the baseline to silence a failed check.
 
 ## Rules protected by the gate
 

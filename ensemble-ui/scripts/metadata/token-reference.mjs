@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import ts from 'typescript';
-import { tokenMetadataDefinitions, scanTokenSource, expandSharedStyles, readSemanticTokens, readComponentTokens, externalThemeTokenNames } from '../audit-tokens.mjs';
+import { tokenMetadataDefinitions, scanTokenSource, expandSharedStyles, readSemanticTokens, readComponentTokens, externalThemeTokenNames } from '../validation/audit-tokens.mjs';
 
 const portable = value => value.replaceAll('\\', '/');
 export const tokenSourcePath = 'packages/core/theme/tokens.scss';

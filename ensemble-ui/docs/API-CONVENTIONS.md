@@ -2,7 +2,7 @@
 
 EUI-3.01–3.08 | Approved by maintainer at v0.0.17 | Final Phase 3 review at v0.0.25
 
-This document defines the public API standard for new components and future migrations. Some target conventions are intentionally not implemented for all existing components; the versioned migration guides specify actual behavior and exceptions. See [the historical source API audit](API-AUDIT.md) for v0.0.16 and [the final Phase 3 compatibility review](API-MIGRATION-0.0.25.md) for the current inventory, compatibility policy and release gate.
+This document defines the public API standard for new components and future migrations. Some target conventions are intentionally not implemented for all existing components; the versioned migration guides specify actual behavior and exceptions. See the historical source API audit for v0.0.16 and [the final Phase 3 compatibility review](API-MIGRATION-0.0.25.md) for the current inventory, compatibility policy and release gate.
 
 ## 1. Principles
 

@@ -2,47 +2,34 @@
 
 This folder contains the repository's internal build, development, verification, generation, and metadata tooling.
 
-## Design rules
+## Structure and conventions
 
-- Existing root script filenames are preserved so current `package.json` commands keep working.
-- Terminal output is centralized through `_shared/logger.mjs`.
-- Child-process execution is centralized through `_shared/process.mjs`.
-- Scripts fail with a non-zero exit code and concise error output.
-- Set `EUI_DEBUG=1` to include stack traces on failures.
-- ANSI color is used only for interactive terminals and can be disabled with `NO_COLOR=1`.
-- Metadata remains a small internal project with a single executable entry point: `metadata/index.ts`.
+Use `npm run` commands as the stable interface. Entry points are grouped by responsibility; do not introduce new scripts at this directory's root.
 
-## Script groups
+| Directory | Responsibility |
+| --- | --- |
+| `build/` | Clean, finalize and verify compiled packages. |
+| `dev/` | Showcase orchestration and local package synchronization. |
+| `generation/` | Icon and design-token generation. |
+| `validation/` | Source API, accessibility, CSS and token contracts, including reviewed JSON baselines. |
+| `metadata/` | Discovery, metadata generation and verification, examples, documentation. |
+| `framework/` | Framework diagnostics, Forms, SSR and consumer fixtures. |
+| `performance/` | Source/browser benchmarks, resource fixtures and budgets. |
+| `playground/` | Experimental playground server, assets and diagnostics. |
+| `qa/core/` | Inventory, strict Node runner, reporter and browser-build entry point. |
+| `qa/browser/` | Browser matrix and native upgrade. |
+| `qa/integration/` | Native/compiled browser contracts and fixtures. |
+| `qa/e2e/` | End-to-end runner, workflows and reports. |
+| `qa/accessibility/` | Accessibility runners, plans and reports. |
+| `qa/consumers/` | Packed consumer matrix and browser worker. |
+| `qa/quality/` | Quality gate and final compatibility reporting. |
+| `tests/tooling/`, `tests/unit/` | The two explicitly registered Node test suites. |
+| `tests/helpers/` | Shared source-test fixtures. |
+| `_shared/` | Logging, process execution, packaging and hydration utilities. |
 
-### Development orchestration
+**Baseline-sensitive exceptions:** `test-visual-browser.mjs`, `test-performance-matrix.mjs`, their fingerprinted `qa/visual-*`, `qa/performance-*` files, and shared fixture paths stay in place until an explicitly reviewed baseline-format migration. Moving or editing them would invalidate existing approved references. Do not copy or replace references simply to bypass digest checks.
 
-- `angular-orchestrator.mjs`
-- `angular-web-orchestrator.mjs`
-- `react-orchestrator.mjs`
-- `vue-orchestrator.mjs`
-
-### Local development package links
-
-- `link-react-dev-package.mjs`
-- `link-vue-dev-package.mjs`
-
-### Build cleanup / preparation
-
-- `clean-output.mjs`
-- `delete-old.mjs`
-
-### Generation
-
-- `icon-generator.mjs`
-- `metadata/index.ts`
-
-### Build verification
-
-- `verify-angular-apf.mjs`
-- `verify-react-build.mjs`
-- `verify-vue-build.mjs`
-- `verify-package.mjs` (all exports, core resolution and optional npm pack check)
-- `verify-api.mjs` (conservative public source API check against `api-baseline.json`)
+Terminal output and process execution use `_shared/logger.mjs` and `_shared/process.mjs`. Set `EUI_DEBUG=1` for stack traces and `NO_COLOR=1` to disable ANSI color. New script paths must be reflected in `package.json`, internal imports, runtime URL paths and the QA inventory where applicable.
 
 ### Tooling regression tests
 
@@ -66,7 +53,7 @@ After a complete fresh build, run `npm run --silent verify:browser-build`. The t
 
 ## API compatibility gate
 
-Run `npm run verify:api` for a standalone source declaration check. It uses the existing TypeScript dependency and does not require generated bundles. `test:unit` includes the compatibility tests. To produce a candidate for a reviewed release, run `node scripts/verify-api.mjs --snapshot > api-candidate.json` from the package root, compare with `scripts/api-baseline.json`, then explicitly update the baseline after review. Do not commit the temporary candidate or refresh the baseline to bypass a failure. See `docs/API-MIGRATION-0.0.25.md` for scope and limitations.
+Run `npm run verify:api` for a standalone source declaration check. It uses the existing TypeScript dependency and does not require generated bundles. `test:unit` includes the compatibility tests. To produce a candidate for a reviewed release, run `node scripts/validation/verify-api.mjs --snapshot > api-candidate.json` from the package root, compare with `scripts/validation/api-baseline.json`, then explicitly update the baseline after review. Do not commit the temporary candidate or refresh the baseline to bypass a failure. See `docs/API-MIGRATION-0.0.25.md` for scope and limitations.
 
 ## Shared terminal format
 
@@ -85,7 +72,7 @@ No external logging package is required by these scripts.
 
 ## Design token audit
 
-Run `npm run audit:tokens` (or `node scripts/audit-tokens.mjs` for JSON without npm output) to inventory generated tokens and literal SCSS/TSX references, unused candidates, fallback hooks, duplicate definitions, dark-mode queries and font-size/font-family mismatches. This report is read-only, not a Sass parser or failure gate. The scanner and current-source regression tests run with `test:unit`. `outsideGenerated` is retained; `optionalExternal`, `missingRequired`, and `locallyDefinedReferences` distinguish literal fallback syntax and declaration presence. A fallback or a local declaration is not proof of computed validity. Metadata extraction reuses the scanner for SCSS usage and reports fallback-backed unresolved usages separately; import resolution and manifest expansion remain later work. See `docs/DESIGN-TOKEN-AUDIT.md` for findings and scope.
+Run `npm run audit:tokens` (or `node scripts/validation/audit-tokens.mjs` for JSON without npm output) to inventory generated tokens and literal SCSS/TSX references, unused candidates, fallback hooks, duplicate definitions, dark-mode queries and font-size/font-family mismatches. This report is read-only, not a Sass parser or failure gate. The scanner and current-source regression tests run with `test:unit`. `outsideGenerated` is retained; `optionalExternal`, `missingRequired`, and `locallyDefinedReferences` distinguish literal fallback syntax and declaration presence. A fallback or a local declaration is not proof of computed validity. Metadata extraction reuses the scanner for SCSS usage and reports fallback-backed unresolved usages separately; import resolution and manifest expansion remain later work. See `docs/archive/DESIGN-TOKEN-AUDIT.md` for findings and scope.
 
 ## Semantic role registry
 
@@ -113,7 +100,7 @@ After a complete fresh build, run `npm run --silent test:browser:e2e > e2e.json`
 
 ## CSS architecture audit
 
-`npm run audit:css -- --summary` prints aggregate source measurements; `node scripts/audit-css.mjs > css-audit.json` writes the full read-only report. The audit uses existing PostCSS and TypeScript dependencies; it inventories declared owners and unencapsulated selector roots, selector nesting, important declarations, layout/direction/literal candidates, token adoption and exact repeated groups. It is not a Sass compiler, computed specificity calculation or strict gate. Six fixture/source regressions are included in `test:unit`. See `docs/CSS-ARCHITECTURE-AUDIT.md` for definitions, exclusions and the Phase 5 migration plan.
+`npm run audit:css -- --summary` prints aggregate source measurements; `node scripts/validation/audit-css.mjs > css-audit.json` writes the full read-only report. The audit uses existing PostCSS and TypeScript dependencies; it inventories declared owners and unencapsulated selector roots, selector nesting, important declarations, layout/direction/literal candidates, token adoption and exact repeated groups. It is not a Sass compiler, computed specificity calculation or strict gate. Six fixture/source regressions are included in `test:unit`. See `docs/archive/CSS-ARCHITECTURE-AUDIT.md` for definitions, exclusions and the Phase 5 migration plan.
 
 The EUI-5.02 audit recognizes narrow `:where(eui-...)` owner guards and includes nine additional source/DOM-fixture tests in `css-isolation.test.mjs`. See `docs/CSS-ISOLATION.md` for the owner map and migration boundaries.
 
@@ -127,11 +114,11 @@ The token gate validates the two declaration-only shared styling modules and the
 
 ### CSS architecture verification
 
-Run `npm run verify:css` to check the authored core SCSS against `scripts/css-baseline.json`. The gate runs before build cleanup. `npm run audit:css -- --summary` is informational; `node scripts/verify-css.mjs --snapshot` prints a candidate baseline for explicit review only. See `docs/CSS-COMPATIBILITY.md` for exceptions, limitations and the Phase 5 review.
+Run `npm run verify:css` to check the authored core SCSS against `scripts/validation/css-baseline.json`. The gate runs before build cleanup. `npm run audit:css -- --summary` is informational; `node scripts/validation/verify-css.mjs --snapshot` prints a candidate baseline for explicit review only. See `docs/CSS-COMPATIBILITY.md` for exceptions, limitations and the Phase 5 review.
 
 ## Accessibility and forms inventory
 
-`npm run audit:accessibility -- --summary` prints source evidence counts; `node scripts/audit-accessibility.mjs` emits the full line-level report. The read-only audit uses the existing TypeScript and PostCSS dependencies, scans all registered TSX components recursively, records explicit JSX and imperative evidence separately, and reviews authored SCSS and Angular integration. It does not resolve arbitrary spreads/HTML, compiled DOM, transitive behavior, computed styles or assistive technology semantics. No build gate is added. See `docs/ACCESSIBILITY-FORMS-AUDIT.md`.
+`npm run audit:accessibility -- --summary` prints source evidence counts; `node scripts/validation/audit-accessibility.mjs` emits the full line-level report. The read-only audit uses the existing TypeScript and PostCSS dependencies, scans all registered TSX components recursively, records explicit JSX and imperative evidence separately, and reviews authored SCSS and Angular integration. It does not resolve arbitrary spreads/HTML, compiled DOM, transitive behavior, computed styles or assistive technology semantics. No build gate is added. See `docs/archive/ACCESSIBILITY-FORMS-AUDIT.md`.
 
 ## Accessibility compatibility gate and compiled smoke checks
 
@@ -140,7 +127,7 @@ Run `npm run verify:css` to check the authored core SCSS against `scripts/css-ba
 
 ## Performance audit (Phase 8)
 
-Use `npm run --silent audit:performance -- --label "fresh local build"` after `npm run build` and `npm run pack:check` to produce JSON for the exact package inventory. `npm run --silent benchmark:computation -- --runs 20 --warmups 5` measures source helpers; `npm run --silent benchmark:browser -- --runs 10 --warmups 2 --label "fresh local build"` exercises compiled components through Puppeteer. Redirect each output to a JSON file. These are informational commands, not timing gates. See `docs/PERFORMANCE-AUDIT.md` for measurement definitions and limitations.
+Use `npm run --silent audit:performance -- --label "fresh local build"` after `npm run build` and `npm run pack:check` to produce JSON for the exact package inventory. `npm run --silent benchmark:computation -- --runs 20 --warmups 5` measures source helpers; `npm run --silent benchmark:browser -- --runs 10 --warmups 2 --label "fresh local build"` exercises compiled components through Puppeteer. Redirect each output to a JSON file. These are informational commands, not timing gates. See `docs/archive/PERFORMANCE-AUDIT.md` for measurement definitions and limitations.
 
 ## Phase 9 integration acceptance
 
@@ -149,7 +136,7 @@ After `npm run build`, `npm run sync:angular`, `npm run sync:react` and `npm run
 
 ## Metadata and documentation audit (Phase 10)
 
-Run `npm run --silent audit:metadata > metadata-audit-089.json` from `ensemble-ui`. It inventories source AST declarations and descriptive JSDoc, the configured discovery glob, existing manifest and Stencil docs JSON, directory README ownership, and literal showcase routes and tag occurrences. Missing generated artifacts are reported as unavailable; source versions do not establish freshness. It neither generates documentation nor compiles templates, and gaps are advisory rather than build failures. Ten tooling regressions protect the scanner. See `docs/METADATA-DOCUMENTATION-AUDIT.md`.
+Run `npm run --silent audit:metadata > metadata-audit-089.json` from `ensemble-ui`. It inventories source AST declarations and descriptive JSDoc, the configured discovery glob, existing manifest and Stencil docs JSON, directory README ownership, and literal showcase routes and tag occurrences. Missing generated artifacts are reported as unavailable; source versions do not establish freshness. It neither generates documentation nor compiles templates, and gaps are advisory rather than build failures. Ten tooling regressions protect the scanner. See `docs/archive/METADATA-DOCUMENTATION-AUDIT.md`.
 
 ## Component discovery (EUI-10.02)
 

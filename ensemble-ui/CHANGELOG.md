@@ -122,14 +122,14 @@
 
 ### EUI-10.01 · Metadata and documentation audit
 
-- Inventory actual source descriptions, properties, events, methods, slots, existing generated metadata, directory README ownership and literal showcase navigation/examples. Record the shallow metadata discovery glob omitting nine Calendar registrations and 64 props; separate archived artifact drift from current source gaps. Add advisory `audit:metadata`, a detailed internal baseline and ten tooling regressions. See `docs/METADATA-DOCUMENTATION-AUDIT.md` for the prioritized Phase 10 gap register. No runtime, generator, CSS, dependency or public export changes.
+- Inventory actual source descriptions, properties, events, methods, slots, existing generated metadata, directory README ownership and literal showcase navigation/examples. Record the shallow metadata discovery glob omitting nine Calendar registrations and 64 props; separate archived artifact drift from current source gaps. Add advisory `audit:metadata`, a detailed internal baseline and ten tooling regressions. See `docs/archive/METADATA-DOCUMENTATION-AUDIT.md` for the prioritized Phase 10 gap register. No runtime, generator, CSS, dependency or public export changes.
 
 ## 0.0.88
 
 ### EUI-9.09 · Cross-framework review
 
 - Record maintainer-supplied v0.0.87 SSR, native upgrade and independent tarball evidence. Compare all eleven canonical Forms values across Angular and the shared React/Vue infrastructure; document normalization and ownership differences.
-- Add optional `test:frameworks` sequential acceptance composition of existing diagnostics, report completeness checks and unchanged Phase 8 performance budgets. Eleven regression groups; no component runtime, CSS, dependency or export changes. Phase 9 acceptance remains pending the complete v0.0.88 local run. See `docs/OVERDRIVE-PHASE-9-REPORT.md`.
+- Add optional `test:frameworks` sequential acceptance composition of existing diagnostics, report completeness checks and unchanged Phase 8 performance budgets. Eleven regression groups; no component runtime, CSS, dependency or export changes. Phase 9 acceptance remains pending the complete v0.0.88 local run. See `docs/archive/OVERDRIVE-PHASE-9-REPORT.md`.
 
 ## 0.0.87
 
@@ -183,7 +183,7 @@
 
 ### EUI-9.01 · Framework integration audit
 
-- Record native, Angular, React and Vue integration contracts, locked dependency versions, generated wrapper/declaration inventory and consumer compatibility gaps. Add advisory `audit:frameworks` and seven tooling regression groups. See `docs/FRAMEWORK-INTEGRATION-AUDIT.md`. No runtime, wrapper generator, exports or mandatory browser test changes.
+- Record native, Angular, React and Vue integration contracts, locked dependency versions, generated wrapper/declaration inventory and consumer compatibility gaps. Add advisory `audit:frameworks` and seven tooling regression groups. See `docs/archive/FRAMEWORK-INTEGRATION-AUDIT.md`. No runtime, wrapper generator, exports or mandatory browser test changes.
 
 ## 0.0.79
 
@@ -210,7 +210,7 @@
 ### EUI-8.06 · Overlay performance audit and retain
 
 - Resume from approved v0.0.72 after rolling back v0.0.73–v0.0.75. Retain the existing positioner, theme synchronization, runtime, browser tests and build pipeline unchanged.
-- Record operation counts, local browser evidence, unresolved styled-host hydration issue and conditions for a future profiling-led optimization. See `docs/OVERLAY-AUDIT.md`. Optional standalone diagnostic; no new build gate.
+- Record operation counts, local browser evidence, unresolved styled-host hydration issue and conditions for a future profiling-led optimization. See `docs/archive/OVERLAY-AUDIT.md`. Optional standalone diagnostic; no new build gate.
 
 ## 0.0.72
 
@@ -245,7 +245,7 @@
 
 - Close Phase 7 after approval. Add read-only package inventory with independent raw/gzip/Brotli sizes, file hashes, duplicate evidence and export completeness checks.
 - Add deterministic source computation and compiled browser benchmark commands, with warmups, raw samples, median and p95. Record archived bundle evidence separately from current-source measurements; fresh build and browser baseline still required.
-- No runtime component, CSS, dependency or public API changes. Six tooling regression groups. See `docs/PERFORMANCE-AUDIT.md`.
+- No runtime component, CSS, dependency or public API changes. Six tooling regression groups. See `docs/archive/PERFORMANCE-AUDIT.md`.
 
 ## 0.0.67
 
@@ -253,7 +253,7 @@
 
 - Normalize invalid presentation variants using existing defaults; quote image URLs and omit absent images; preserve consumer slots and native button semantics.
 - Harden Feed and Stat against malformed records and missing dates; remove redundant Stat render-time state. Empty State actions explicitly use non-submit buttons. Preserve trusted icon artwork and fallback attributes.
-- Guard invalid Checkbox state sequences and Toggle datasets without rewriting public values or renumbering valid options. Add 15 regression groups and compiled smoke scenarios. No CSS, public API, token or dependency changes. See `docs/PRESENTATION-HARDENING.md` and `docs/OVERDRIVE-PHASE-7-REPORT.md`.
+- Guard invalid Checkbox state sequences and Toggle datasets without rewriting public values or renumbering valid options. Add 15 regression groups and compiled smoke scenarios. No CSS, public API, token or dependency changes. See `docs/PRESENTATION-HARDENING.md` and `docs/archive/OVERDRIVE-PHASE-7-REPORT.md`.
 
 ## 0.0.66
 
@@ -416,7 +416,7 @@
 ### EUI-6.01 · Accessibility and forms audit
 
 - Add read-only TypeScript/SCSS accessibility evidence inventory across all 39 registrations and authored Angular integration.
-- Document component-level findings, browser reproduction recipes, contrast screening and the ten-mission Phase 6 plan. Add six audit regression groups. No component, stylesheet, API, token or dependency changes. See `docs/ACCESSIBILITY-FORMS-AUDIT.md`.
+- Document component-level findings, browser reproduction recipes, contrast screening and the ten-mission Phase 6 plan. Add six audit regression groups. No component, stylesheet, API, token or dependency changes. See `docs/archive/ACCESSIBILITY-FORMS-AUDIT.md`.
 
 ## 0.0.44
 
@@ -486,7 +486,7 @@
 ### EUI-5.01 · CSS architecture audit
 
 - Add read-only `audit:css` with declared stylesheet ownership, selector roots, nesting, important declarations, directional and layout candidates, token adoption and exact repeated groups.
-- Record the current CSS baseline, prioritized compatibility risks and Phase 5 migration conventions in `docs/CSS-ARCHITECTURE-AUDIT.md`. Add six source/fixture regression tests. No component, stylesheet, token or dependency changes.
+- Record the current CSS baseline, prioritized compatibility risks and Phase 5 migration conventions in `docs/archive/CSS-ARCHITECTURE-AUDIT.md`. Add six source/fixture regression tests. No component, stylesheet, token or dependency changes.
 
 ## 0.0.35
 
@@ -567,7 +567,7 @@
 ### EUI-4.01 · Design token audit
 
 - Inventory 91 generated CSS tokens, 1,013 source references, 23 unused candidates, 123 dark-mode blocks and 12 Calendar typography misuse locations. Retain all existing names and values; distinguish the intentional `--icon-color` fallback hook.
-- Document generator, runtime theme gaps, overlay inheritance risks, metadata limitations and Phase 4 migration priorities in `docs/DESIGN-TOKEN-AUDIT.md`.
+- Document generator, runtime theme gaps, overlay inheritance risks, metadata limitations and Phase 4 migration priorities in `docs/archive/DESIGN-TOKEN-AUDIT.md`.
 - Add read-only `npm run audit:tokens` and five regression tests. No runtime, stylesheet, dependency or public API changes.
 
 ## 0.0.25

@@ -2,7 +2,7 @@
 
 EUI-3.02 | Additive API naming and type standardization
 
-The approved [API conventions](API-CONVENTIONS.md) define the target. This release adds equivalent names without replacing the existing APIs. The original [API audit](API-AUDIT.md) is a historical snapshot.
+The approved [API conventions](API-CONVENTIONS.md) define the target. This release adds equivalent names without replacing the existing APIs. The original API audit (repository history) is a historical snapshot.
 
 ## New names and precedence
 
