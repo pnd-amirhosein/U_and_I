@@ -1,0 +1,28 @@
+# Optional: copy to repository root .github/workflows/eui-quality-core.yml.
+# Requires a complete authorized checkout and approved package registry.
+name: EUI core quality
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+      - name: Clean install and core quality gate
+        working-directory: ensemble-ui
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'eui-quality-core'
+          npm run test:qa:quality -- --scope core --install --online --output "$out"
+          exit $LASTEXITCODE
+      # Do not publish packages or browser screenshots from this job.
+      # Logs can contain private registry/environment details. Enable evidence
+      # upload only after deciding on an appropriate private retention policy.

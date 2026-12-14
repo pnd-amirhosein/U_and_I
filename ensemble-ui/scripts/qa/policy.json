@@ -88,7 +88,8 @@
     "scripts/tests/visual-regression.test.mjs": "mixed-tooling",
     "scripts/tests/a11y-matrix.test.mjs": "mixed-tooling",
     "scripts/tests/consumer-matrix.test.mjs": "mixed-tooling",
-    "scripts/tests/performance-matrix.test.mjs": "mixed-tooling"
+    "scripts/tests/performance-matrix.test.mjs": "mixed-tooling",
+    "scripts/tests/quality-gates.test.mjs": "mixed-tooling"
   },
   "commands": {
     "audit:accessibility": {
@@ -310,6 +311,11 @@
       "layer": "performance",
       "prerequisite": "Fresh compiled output and pinned isolated Playwright Chromium",
       "scope": "Strict compiled render and resource-lifetime matrix, optional same-environment comparison; not leak-freedom certification."
+    },
+    "test:qa:quality": {
+      "layer": "quality-gate",
+      "prerequisite": "complete checkout and development dependencies; full scope also existing browsers, approved visual/performance references and current manual evidence",
+      "scope": "Observed clean-output build, strict Node and package checks, optional clean installs, full-scope browser/framework/visual/accessibility/performance diagnostics and evidence reconciliation; not production certification."
     }
   },
   "external": [
@@ -464,10 +470,11 @@
         "test:tooling",
         "test:unit",
         "test:frameworks",
-        "pack:check"
+        "pack:check",
+        "test:qa:quality"
       ],
       "mission": "11.09",
-      "gap": "Freshness, strict skips, complete diagnostic evidence, CI matrix and artifact provenance."
+      "gap": "Full run and clean-install execution remain required in target CI/maintainer environment; evidence is local and unsigned."
     },
     {
       "id": "experimental-playground",
