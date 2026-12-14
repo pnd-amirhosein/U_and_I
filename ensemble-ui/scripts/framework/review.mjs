@@ -117,7 +117,7 @@ export function inspectProcess(kind, result, context) {
         assert.ok(!result.signal,'Diagnostic terminated by signal');
         if(kind.startsWith('angular-')) {
             // Karma prints its total to stdout; reject an empty or truncated run.
-            const expected=kind==='angular-wrappers'?3:7;
+            const expected=kind==='angular-wrappers'?4:7;
             const clean=stdout.replace(/\x1b\[[0-9;]*m/g,'');
             assert.match(clean,new RegExp(`TOTAL:\\s*${expected} SUCCESS\\b`),'Expected complete Karma success summary');
             stage.summary={cases:expected};

@@ -186,14 +186,25 @@ test('Vue hydration runtime preserves original factory options and replays typed
     const events=['change'];
     const wrapped=defineContainer('eui-input',()=>{calls.push('register');registered=true;},names,events,'value','change','detail');
     assert.deepEqual(calls,[]); assert.equal(wrapped.props,names);assert.equal(wrapped.events,events);assert.deepEqual(wrapped.rest,['value','change','detail']);
-    vue.setInstance({proxy:{$el:host}});
+    vue.setInstance({vnode:{el:null},proxy:{$el:host}});
     const items=[{id:1}], values={value:'seed',valueMode:'controlled',disabled:false,options:items,amount:0,change:()=>{},unknown:123};
     const slots={default:()=>[]};
     const server=wrapped.setup(values,{slots});assert.equal(server().props,values);assert.deepEqual(calls,[]);
     vue.hooks.length=0; // SSR never executes mounted hooks.
     globalThis.customElements={get:()=>registered?class{}:undefined};
+    // Hydration already has a server host; definition must wait until mount.
+    vue.setInstance({vnode:{el:host},proxy:{$el:host}});
     const render=wrapped.setup(values,{slots});assert.equal(render().children,slots);assert.deepEqual(calls,[]);
     vue.hooks[0]();assert.deepEqual(calls,['register']);assert.equal(host.value,'seed');assert.equal(host.valueMode,'controlled');assert.equal(host.disabled,false);assert.equal(host.options,items);assert.equal(host.amount,0);assert.equal(host.change,'unchanged');assert.equal('unknown' in host,false);
     values.value='next';assert.equal(render().props.value,'next');assert.deepEqual(calls,['register']);
+    // A client-only vnode has no existing element. Definition must happen in setup,
+    // before Vue creates its host, so form-associated elements can initialize normally.
+    calls.length=0; registered=false; vue.hooks.length=0;
+    vue.setInstance({vnode:{el:null},proxy:{$el:host}});
+    const client=wrapped.setup(values,{slots});
+    assert.deepEqual(calls,['register']);assert.equal(registered,true);
+    assert.equal(client().props,values);
+    host.value='native-client-write';vue.hooks[0]();
+    assert.equal(host.value,'native-client-write');
     assert.throws(()=>defineContainer('eui-input',undefined),/Missing registration callback/);
 });

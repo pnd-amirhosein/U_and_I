@@ -60,7 +60,9 @@ test('process inspection rejects failure status, invalid JSON, and incomplete An
     assert.equal(inspectProcess('react',ok(JSON.stringify(react())),context).passed,true);
     assert.equal(inspectProcess('react',{...ok(JSON.stringify(react())),status:1},context).passed,false);
     assert.equal(inspectProcess('react',ok('not json'),context).passed,false);
-    assert.equal(inspectProcess('angular-wrappers',ok('TOTAL: 3 SUCCESS'),context).passed,true);
+    assert.equal(inspectProcess('angular-wrappers',ok('TOTAL: 4 SUCCESS'),context).passed,true);
+    assert.equal(inspectProcess('angular-wrappers',ok('TOTAL: 3 SUCCESS'),context).passed,false);
+    assert.equal(inspectProcess('angular-wrappers',ok('TOTAL: 5 SUCCESS'),context).passed,false);
     assert.equal(inspectProcess('angular-forms',ok('TOTAL: 7 SUCCESS'),context).passed,true);
     assert.equal(inspectProcess('angular-forms',ok('TOTAL: 6 SUCCESS'),context).passed,false);
     assert.equal(inspectProcess('angular-wrappers',ok(''),context).passed,false);
