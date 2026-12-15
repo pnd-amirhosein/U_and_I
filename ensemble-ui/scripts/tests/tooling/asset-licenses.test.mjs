@@ -126,3 +126,9 @@ test('optional proprietary source may be absent but never becomes a packed font 
   writeFileSync(join(dir,devFont),'wrong bytes');
   assert.ok(inspectLicenses(dir).issues.includes(`Digest mismatch: ${devFont}`));
 });
+
+
+test('an approval status without named reviewer, date, scope and evidence cannot close a release review',t=>{
+  const {dir,edit}=fixture(t);edit(ledgerPath,l=>{for(const r of Object.values(l.releaseReviews))r.status='approved';l.groups['heroicons-candidates'].status='approved';l.groups['additional-icons'].status='approved';});
+  const r=inspectLicenses(dir);assert.equal(r.integrityPassed,false);assert.equal(r.releaseReady,false);for(const id of ['heroicons-candidates','additional-icons','bundled-dependencies','source-and-demo-provenance'])assert.ok(r.issues.includes(`Missing structured approval evidence: ${id}`));
+});

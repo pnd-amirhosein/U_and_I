@@ -54,6 +54,17 @@ export function inspectLicenses(root = ROOT) {
     for (const id of required) if (!Object.hasOwn(rows, id)) issues.push(`Missing ${kind} group: ${id}`);
     for (const [id, row] of Object.entries(rows)) {
       if (!['reviewed-license', 'blocked', 'approved', ...(kind === 'asset' && id === 'yekan-bakh' ? ['excluded'] : [])].includes(row.status) || typeof row.evidence !== 'string' || !row.evidence.trim()) issues.push(`Invalid ${kind} review: ${id}`);
+      // Status labels alone are not review evidence. Require explicit human
+      // ownership and nonsecret references; this validates shape, not legal rights.
+      if (row.status === 'approved') {
+        const review = row.approval;
+        if (!review || typeof review.reviewer !== 'string' || !review.reviewer.trim() ||
+            typeof review.reviewedOn !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(review.reviewedOn) ||
+            typeof review.scope !== 'string' || !review.scope.trim() ||
+            !Array.isArray(review.evidenceRefs) || !review.evidenceRefs.length || review.evidenceRefs.some(ref => typeof ref !== 'string' || !ref.trim())) {
+          issues.push(`Missing structured approval evidence: ${id}`);
+        }
+      }
       // A license identification is not a signed release review.
       if (row.status !== 'approved' && row.status !== 'reviewed-license' && row.status !== 'excluded') blockers.push({ id, reason: row.evidence });
       if (id === 'yekan-bakh' && (row.status !== 'excluded' || Object.entries(ledger.assets).some(([path, asset]) => asset.group === id && path !== devFont))) issues.push('Proprietary font must be excluded, not approved for distribution');

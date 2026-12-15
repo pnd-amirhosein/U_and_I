@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.118
+
+- EUI-12.09.02: collect read-only per-icon upstream comparison evidence, installed dependency license candidates, producer and showcase provenance inventories, and packed bundle clues. Require explicit human review metadata for approved rights records. Keep all four unresolved reviews blocked, preserve MIT and third-party terms pending owner/legal review, and retain private publication and proprietary-font exclusion.
+
 ## 0.0.117
 
 - EUI-12.09.01: retain optional proprietary Yekan Bakh in development source; exclude it from production compilation and distribution. Hubot Sans remains primary; applications may supply licensed Yekan Bakh independently. Preserve typography tokens, update font guards and fixture references, and require reviewed new visual/performance evidence. No production authorization.

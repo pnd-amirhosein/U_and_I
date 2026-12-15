@@ -14,6 +14,7 @@
     "scripts/tests/tooling/cleanup.test.mjs": "mixed-tooling",
     "scripts/tests/tooling/build-bootstrap.test.mjs": "mixed-tooling",
     "scripts/tests/tooling/asset-licenses.test.mjs": "mixed-tooling",
+    "scripts/tests/tooling/provenance.test.mjs": "mixed-tooling",
     "scripts/tests/tooling/dependency-security.test.mjs": "mixed-tooling",
     "scripts/tests/unit/color-scheme.test.mjs": "static-contract",
     "scripts/tests/tooling/compiled-integration.test.mjs": "mixed-tooling",
@@ -107,6 +108,7 @@
     "audit:dependencies": {"layer": "static-audit", "prerequisite": "five project manifests and lockfiles", "scope": "Read-only inventory and selected advisory matches; not exhaustive."},
     "audit:security": {"layer": "static-audit", "prerequisite": "approved online npm registry", "scope": "Read-only npm audit across five locked projects; unavailable or nonzero findings fail."},
     "verify:security": {"layer": "static-audit", "prerequisite": "approved registry and resolved static findings", "scope": "Fail closed on incomplete online audit or unresolved static dependency reviews."},
+    "audit:provenance": {"layer": "static-audit", "prerequisite": "five source projects, compiled pack inventory and optional local upstream tree", "scope": "Read-only icon comparison, installed license candidates, source/demo inventory and bundle clues; no approval."},
     "audit:licenses": {"layer": "static-audit", "prerequisite": "source, notices and lockfile", "scope": "Asset integrity and declared dependency licenses; open rights remain explicit."},
     "verify:licenses": {"layer": "static-audit", "prerequisite": "source, notices and reviewed rights evidence", "scope": "Fail closed on unresolved licensing release blockers."},
     "audit:accessibility": {

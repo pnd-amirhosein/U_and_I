@@ -14,12 +14,12 @@
     "heroicons-candidates": {
       "status": "blocked",
       "license": "MIT (upstream; local derivation unverified)",
-      "evidence": "Names and styles suggest Heroicons; https://github.com/tailwindlabs/heroicons/blob/master/LICENSE. Confirm exact source revision, modifications and local derivation."
+      "evidence": "Official Heroicons v2.2.0 tree and upstream MIT terms identified; exact local derivation and modified artwork remain unverified. Run audit:provenance with a separately verified upstream tree."
     },
     "additional-icons": {
       "status": "blocked",
       "license": "NOASSERTION",
-      "evidence": "Nonstandard names, framework/brand marks or custom shapes; obtain origin and applicable artwork/mark permission."
+      "evidence": "60 files across 15 names and four variants; seven brand/framework names and eight nonstandard artwork names. Confirm artwork origin and applicable license/mark permissions for each."
     }
   },
   "assets": {
@@ -5194,11 +5194,11 @@
   "releaseReviews": {
     "bundled-dependencies": {
       "status": "blocked",
-      "evidence": "12.04 archived pack audit records import, text-marker and source-map clues; exact fresh bundled code, installed license texts and complete notices remain unverified."
+      "evidence": "Read-only audit:provenance collects exact installed versions, candidate notice file hashes and pack bundle clues. Full fresh bundle-to-license reconciliation and complete notices remain unverified."
     },
     "source-and-demo-provenance": {
       "status": "blocked",
-      "evidence": "Review copied source, demo images/favicon and rights for repository/showcase distribution separately; no demo images are intended in the npm package."
+      "evidence": "Read-only producer and four showcase source/asset inventory available; source authorship, copied/demo material permissions, contribution terms and development font hosting rights remain unverified."
     }
   },
   "hashPolicy": "SHA-256; SVG and notice text normalize CRLF to LF, binary assets use raw bytes."
