@@ -55,7 +55,7 @@ export function inspectLicenses(root = ROOT) {
     if (!Object.hasOwn(ledger.notices, path)) issues.push(`Missing notice digest: ${path}`);
     else verifyBytes(root, path, ledger.notices[path], issues);
   }
-  if (pkg.scripts.prepublishOnly !== 'npm run verify:licenses') issues.push('Missing publish lifecycle license guard');
+  if (pkg.scripts.prepublishOnly !== 'npm run verify:licenses && npm run verify:security') issues.push('Missing publish lifecycle license guard');
   if (pkg.private !== true) issues.push('Private package protection must remain enabled during this mission');
   if (lock.lockfileVersion !== 3 || lock.version !== pkg.version || lock.packages?.['']?.version !== pkg.version) issues.push('Lockfile format or producer version mismatch');
   const dependencies = Object.entries(lock.packages ?? {}).filter(([path]) => path).map(([path, row]) => ({ path, version: row.version ?? null, declaredLicense: row.license ?? null, devOnly: row.dev === true, optional: row.optional === true }));

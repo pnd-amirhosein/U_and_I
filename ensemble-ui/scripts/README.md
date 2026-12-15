@@ -157,3 +157,7 @@ Use `npm run test:browser:visual -- capture <engine> <new-candidate-dir>` after 
 ## Asset licensing gate
 
 Run `npm run --silent audit:licenses` for the read-only asset and lockfile license inventory. `npm run verify:licenses` fails on open rights reviews and runs before npm publication; ordinary development builds only require integrity, not release authorization. See `docs/ASSET-LICENSING.md`. Keep reports outside the repository.
+
+### Dependency and security checks
+
+`npm run --silent audit:dependencies` reads all five project locks without network or install. `npm run --silent audit:security` explicitly contacts the approved configured npm registry and fails on findings or unavailable evidence; `npm run --silent verify:security` also requires all static reviews to be resolved. Both licensing and security gates protect npm publication; ordinary builds remain offline. See `docs/DEPENDENCY-SECURITY.md`. Keep reports external.

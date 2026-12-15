@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.111
+
+### EUI-12.03 · Dependency and security audit
+
+- Add five-project locked dependency inventory, selected reviewed advisory checks, explicit opt-in registry audits and a fail-closed publication security gate. Remove obsolete Angular wrapper lock references and explicitly keep showcase development servers on localhost. Preserve registry resolutions, public APIs and visual assets. Live registry acceptance, vulnerable package remediation, integrity recovery, install-script review and bundled dependency notices remain open.
+
 ## 0.0.110
 
 ### EUI-12.02 · Licensing and asset compliance

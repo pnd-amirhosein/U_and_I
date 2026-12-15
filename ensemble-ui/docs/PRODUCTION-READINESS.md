@@ -1,6 +1,6 @@
 # Production readiness and development
 
-Ensemble UI remains private. The 0.0.109 milestone begins Phase 12; it is not a release candidate or an authorization to distribute the package. This guide is the maintained development and release-boundary reference, not a historical test report. User-facing documentation and machine-readable references remain available for the future LAB project.
+Ensemble UI remains private. The 0.0.111 milestone continues Phase 12; it is not a release candidate or an authorization to distribute the package. This guide is the maintained development and release-boundary reference, not a historical test report. User-facing documentation and machine-readable references remain available for the future LAB project.
 
 ## Local development
 
@@ -23,7 +23,7 @@ A historical pass cannot certify a different compiled package. The following gat
 | Obligation | Owner milestone | Required resolution |
 | --- | --- | --- |
 | Font and asset redistribution rights | 12.02 | Inventory and notice tooling delivered in 12.02; Yekan Bakh, icon provenance and source/bundle notices remain blocked. See [asset licensing](ASSET-LICENSING.md) and `npm run verify:licenses`. |
-| Dependencies and security | 12.03 | Review direct/transitive inventory, locked versions, advisories and lifecycle scripts in an appropriate environment. Do not infer safety from a successful build. |
+| Dependencies and security | 12.03 | Inventory and security gates delivered in 12.03; selected advisories, missing integrity, lifecycle and live-registry acceptance remain open. See [dependency security](DEPENDENCY-SECURITY.md). Do not infer safety from a successful build. |
 | Package contents and access | 12.04 | Review the publication whitelist, package exports, declarations, approved assets and registry/access policy. Keep `private: true` until explicit authorization. |
 | Public API and version policy | 12.05 | Formalize supported public contracts, compatibility ranges and deprecation handling. Do not narrow existing ranges without review. |
 | Isolated release preflight and recoverable validation | 12.06 | Check actual environment and dependencies before destructive steps, preserve failed logs and verify evidence before resuming; avoid install/browser downloads on the working checkout. |

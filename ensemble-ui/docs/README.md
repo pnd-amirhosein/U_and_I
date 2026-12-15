@@ -8,4 +8,6 @@ When LAB is ready, migrate user-facing prose there, retain machine-readable meta
 
 For the current development workflow and release blockers, see [Production readiness](PRODUCTION-READINESS.md). Engineering reports remain external or archived; do not add them to the published package.
 
+For dependency inventories, advisory and lifecycle review, see [Dependency and security maintenance](DEPENDENCY-SECURITY.md).
+
 For asset provenance, third-party notices and the strict publication gate, see [Asset licensing](ASSET-LICENSING.md).

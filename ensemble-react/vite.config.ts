@@ -8,6 +8,7 @@ export default defineConfig({
   // The linked package serves its WOFF2 assets from outside this showcase.
   // Preserve workspace access and keep Vite filesystem restrictions enabled.
   server: {
+    host: 'localhost', // Local development only; do not expose unpatched dev servers.
     fs: {
       allow: [
         searchForWorkspaceRoot(fileURLToPath(new URL('.', import.meta.url))),

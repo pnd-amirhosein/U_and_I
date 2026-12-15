@@ -17,6 +17,7 @@ export default defineConfig({
 
   // Keep the filesystem guard enabled for linked font assets.
   server: {
+    host: 'localhost', // Local development only; do not expose unpatched dev servers.
     fs: {
       allow: [
         searchForWorkspaceRoot(fileURLToPath(new URL('.', import.meta.url))),

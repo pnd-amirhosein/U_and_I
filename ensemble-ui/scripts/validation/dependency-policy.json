@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "reviewedDate": "2026-12-14",
+  "scope": "Selected reviewed advisory ranges only. Online registry audit and installed/bundled review remain mandatory. Lifecycle approvals must identify exact path, version, integrity and review evidence.",
+  "advisories": [
+    {
+      "id": "GHSA-7fh5-64p2-3v2j",
+      "name": "postcss",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-7fh5-64p2-3v2j",
+      "ranges": [
+        {
+          "maxExclusive": "8.4.31"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-p9ff-h696-f583",
+      "name": "vite",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-p9ff-h696-f583",
+      "ranges": [
+        {
+          "min": "7.0.0",
+          "maxExclusive": "7.3.2"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "name": "vite",
+      "severity": "critical",
+      "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+      "ranges": [
+        {
+          "min": "4.0.0",
+          "maxExclusive": "6.4.6"
+        },
+        {
+          "min": "7.0.0",
+          "maxExclusive": "7.3.8"
+        },
+        {
+          "min": "8.0.0",
+          "maxExclusive": "8.1.7"
+        },
+        {
+          "min": "8.2.0",
+          "maxExclusive": "8.2.5"
+        },
+        {
+          "min": "8.3.0",
+          "maxExclusive": "8.3.7"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fxqj-rqcc-2cmp",
+      "name": "postcss",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-fxqj-rqcc-2cmp",
+      "ranges": [
+        {
+          "maxExclusive": "8.5.23"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rq7h-c2jc-7f22",
+      "name": "vite",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-rq7h-c2jc-7f22",
+      "ranges": [
+        {
+          "maxExclusive": "6.4.4"
+        },
+        {
+          "min": "7.0.0",
+          "maxExclusive": "7.3.7"
+        },
+        {
+          "min": "8.0.0",
+          "maxExclusive": "8.1.6"
+        },
+        {
+          "min": "8.2.0",
+          "maxExclusive": "8.2.4"
+        },
+        {
+          "min": "8.3.0",
+          "maxExclusive": "8.3.3"
+        }
+      ]
+    }
+  ],
+  "lifecycleApprovals": {}
+}
