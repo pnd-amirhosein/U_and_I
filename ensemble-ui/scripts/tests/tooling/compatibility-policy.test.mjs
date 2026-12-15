@@ -32,6 +32,20 @@ test('JSDoc declaration fingerprints use stable named kinds across compiler vers
   assert.notEqual(d(fn),d(fn.replace('@deprecated','@example')));
   assert.notEqual(d(variable),d(variable.replace('string','number')));
 });
+test('generated Angular string literal unions tolerate order only, not public value or other syntax changes',()=>{
+  const d=s=>declarationDigest('dist-angular/index.d.ts',s);
+  const windows='declare class EuiCheckbox { valueChange: EventEmitter<EuiCheckboxCustomEvent<"null" | "false" | "partial" | "true">>; }';
+  const mac=windows.replace('"false" | "partial" | "true"','"true" | "false" | "partial"');
+  assert.equal(d(windows),d(mac));
+  assert.notEqual(d(windows),d(windows.replace('"partial"','"other"')));
+  assert.notEqual(d(windows),d(windows.replace(' | "partial"','')));
+  assert.notEqual(d(windows),d(windows.replace('"partial"','"partial" | "partial"')));
+  assert.notEqual(d(windows),d(windows.replace('valueChange','changed')));
+  assert.notEqual(d('type A = "x" | number;'),d('type A = number | "x";'));
+  assert.notEqual(d('type A = ["x", "y"];'),d('type A = ["y", "x"];'));
+  assert.notEqual(d('declare function f(x: "x"): 1; declare function f(x: string): 2;'),d('declare function f(x: string): 2; declare function f(x: "x"): 1;'));
+  assert.notEqual(declarationDigest('other.d.ts',windows),declarationDigest('other.d.ts',mac));
+});
 test('removed or changed packaged declarations fail review independently of metadata',()=>{const r=change(s=>{const [a,b]=Object.keys(s.declarations);delete s.declarations[a];s.declarations[b]='0'.repeat(64);});assert.equal(r.changes.length,2);assert.equal(r.passed,false);});
 test('normal SemVer progression and zero resets are validated without treating a major bump as approval',()=>{assert.equal(versionTransition('1.2.3','1.2.4'),'patch');assert.equal(versionTransition('1.2.3','1.3.0'),'minor');assert.equal(versionTransition('1.2.3','2.0.0'),'major');assert.equal(versionTransition('1.2.3','2.1.0'),'invalid');assert.equal(versionTransition('1.2.3','1.2.2'),'invalid');assert.equal(parseVersion('01.2.3'),null);const c=next();c.version='1.0.0';delete c.sections.sourceComponents[first(c.sections.sourceComponents)];assert.equal(compareSnapshots(baseline,c).passed,false);});
 test('malformed baseline and missing sections fail closed',()=>{assert.throws(()=>compareSnapshots({...baseline,schema:2},next()),/Invalid/);const c=next();delete c.sections.declarations;assert.throws(()=>compareSnapshots(baseline,c),/Missing or invalid/);});

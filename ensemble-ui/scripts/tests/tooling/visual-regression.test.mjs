@@ -19,8 +19,8 @@ function png(p){const b=Buffer.alloc(33);Buffer.from([137,80,78,71,13,10,26,10])
 function fixture(t){
   const dir=mkdtempSync(join(tmpdir(),'eui-visual-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));
   const project=join(dir,'project'),candidate=join(dir,'candidate'),baseline=join(dir,'baseline');mkdirSync(project);mkdirSync(candidate);
-  const environment={engine:'chromium',browser:'fixture',launchMode:launchMode('chromium'),playwrightVersion,settings:visualSettings,platform:{os:'win32',arch:'x64',release:'fixture'},fonts:{hubot:digest,yekan:digest}};
-  const report={schema:1,action:'capture',passed:true,sourceVersion:version,freshnessVerified:false,artifactDigest:digest,fixtureDigest:digest,environment,tolerance:visualTolerance,rows:visualCases.map(c=>{const bytes=png(c.profile),file=screenshotName(c.id);writeFileSync(join(candidate,file),bytes);return {id:c.id,passed:true,registered:39,checks:c.scene.checks,fonts:['Hubot Sans','Yekan Bakh'],browserErrors:[],stability:zero(c.profile),file,sha256:sha256(bytes)};})};
+  const environment={engine:'chromium',browser:'fixture',launchMode:launchMode('chromium'),playwrightVersion,settings:visualSettings,platform:{os:'win32',arch:'x64',release:'fixture'},fonts:{hubot:digest,profile:'hubot-only'}};
+  const report={schema:1,action:'capture',passed:true,sourceVersion:version,freshnessVerified:false,artifactDigest:digest,fixtureDigest:digest,environment,tolerance:visualTolerance,rows:visualCases.map(c=>{const bytes=png(c.profile),file=screenshotName(c.id);writeFileSync(join(candidate,file),bytes);return {id:c.id,passed:true,registered:39,checks:c.scene.checks,fonts:['Hubot Sans'],browserErrors:[],stability:zero(c.profile),file,sha256:sha256(bytes)};})};
   const write=()=>writeFileSync(join(candidate,'manifest.json'),JSON.stringify(report));write();return {dir,project,candidate,baseline,environment,report,write};
 }
 test('visual plan uses unique source tags and both registration modes with reviewed theme and responsive profiles',()=>{
@@ -73,5 +73,13 @@ test('visual server serves encoded canonical fonts and rejects unrelated paths a
 test('accepted cross-browser fixture corrections are retained without forcing user clicks',()=>{
   const adapter=readFileSync(join(root,'scripts/qa/browser-adapter.mjs'),'utf8');assert.ok(adapter.includes("{channel:'chromium'}"));assert.equal(launchMode('chromium'),'full-browser-headless');assert.equal(launchMode('firefox'),'headless');
   const fixture=readFileSync(join(root,'scripts/qa/e2e/e2e-fixture.mjs'),'utf8');assert.ok(fixture.includes("position:'fixed',right:'24px',bottom:'24px'"));assert.doesNotMatch(fixture,/force:\s*true/);
-  for(const name of ['qa/integration/test-native-contracts-browser.mjs','qa/integration/test-compiled-components-browser.mjs','qa/e2e/test-e2e-browser.mjs']){const s=readFileSync(join(root,'scripts',name),'utf8');assert.ok(s.includes("'/fonts/HubotSans[slnt,wdth,wght].woff2','/fonts/YekanBakhNoEn-VF.woff2'"));assert.ok(s.includes("'/dist/ensemble-ui'+requestedPath"));}
+  for(const name of ['qa/integration/test-native-contracts-browser.mjs','qa/integration/test-compiled-components-browser.mjs','qa/e2e/test-e2e-browser.mjs']){const s=readFileSync(join(root,'scripts',name),'utf8');assert.ok(s.includes("'/fonts/HubotSans[slnt,wdth,wght].woff2'"));assert.ok(s.includes("'/dist/ensemble-ui'+requestedPath"));}
+});
+
+test('historical dual-font visual evidence stays readable but cannot compare as Hubot-only',t=>{
+  const f=fixture(t),current=structuredClone(f.environment);
+  f.report.environment.fonts={hubot:digest,yekan:digest};for(const row of f.report.rows)row.fonts=['Hubot Sans','Yekan Bakh'];f.write();
+  assert.equal(inspectVisualManifest(f.report,f.candidate).cases,80);
+  approveVisual(f.candidate,f.baseline,f.project);assert.throws(()=>readApprovedBaseline(f.baseline,{environment:current}),/environment mismatch/);
+  assert.equal(visualAssetPath('/fonts/YekanBakhNoEn-VF.woff2'),null);assert.equal(visualAssetPath('/dist/collection/fonts/YekanBakhNoEn-VF.woff2'),null);
 });

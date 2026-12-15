@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, existsSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, existsSync, symlinkSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
@@ -22,7 +22,7 @@ function inputs(root, platform, full = true) {
         write(root, `node_modules/.bin/${name}${platform === 'win32' ? '.cmd' : ''}`, 'fixture');
     }
     const header = Buffer.alloc(48); header.write('wOF2');
-    for (const name of ['HubotSans[slnt,wdth,wght].woff2', 'YekanBakhNoEn-VF.woff2']) write(root, `src/fonts/${name}`, header);
+    for (const name of ['HubotSans[slnt,wdth,wght].woff2']) write(root, `src/fonts/${name}`, header);
 }
 
 test('clean-source build generates core and all wrappers before reading compiled metadata in either suite', () => {
@@ -51,12 +51,10 @@ test('missing tools or font assets fail before cleanup and never modify existing
     const root = scratch(t); inputs(root, 'linux');
     write(root, 'dist/keep.txt', 'preserve');
     rmSync(join(root, 'node_modules/.bin/stencil'));
-    rmSync(join(root, 'src/fonts/YekanBakhNoEn-VF.woff2'));
     write(root, 'src/fonts/HubotSans[slnt,wdth,wght].woff2', 'not a font');
     const result = inspectBuildInputs(root, { full: true, platform: 'linux' });
-    assert.equal(result.passed, false); assert.equal(result.issues.length, 3);
+    assert.equal(result.passed, false); assert.equal(result.issues.length, 2);
     assert.match(result.issues.join('\n'), /Missing local build executable: stencil/);
-    assert.match(result.issues.join('\n'), /Missing local font asset/);
     assert.match(result.issues.join('\n'), /Invalid WOFF2 header/);
     assert.equal(readFileSync(join(root, 'dist/keep.txt'), 'utf8'), 'preserve');
 });
@@ -65,7 +63,24 @@ test('preflight executable returns nonzero on missing inputs independently of cw
     const script = 'scripts/build/check-build-inputs.mjs';
     write(root, script, readFileSync(new URL('../../build/check-build-inputs.mjs', import.meta.url)));
     write(root, 'dist/keep.txt', 'preserve');
-    const run = spawnSync(process.execPath, [join(root, script), '--full'], { cwd: tmpdir(), encoding: 'utf8' });
-    assert.equal(run.status, 1); assert.match(run.stderr, /No installation was attempted/);
+    const aliasRoot = scratch(t);
+    const alias = join(aliasRoot, 'linked-project');
+    symlinkSync(root, alias, 'junction');
+    for (const entry of [join(root, script), join(alias, script)]) {
+        const run = spawnSync(process.execPath, [entry, '--full'], { cwd: tmpdir(), encoding: 'utf8' });
+        assert.equal(run.status, 1, run.stdout + run.stderr);
+        assert.match(run.stderr, /No installation was attempted/);
+    }
     assert.equal(readFileSync(join(root, 'dist/keep.txt'), 'utf8'), 'preserve');
+});
+
+test('Hubot is required; optional Yekan source is allowed but unreviewed names fail', t => {
+    const root = scratch(t); inputs(root, 'linux');
+    rmSync(join(root, 'src/fonts/HubotSans[slnt,wdth,wght].woff2'));
+    assert.match(inspectBuildInputs(root, { platform: 'linux' }).issues.join('\n'), /Missing local font asset/);
+    inputs(root, 'linux');
+    write(root, 'src/fonts/YekanBakhNoEn-VF.woff2', 'fixture only');
+    assert.equal(inspectBuildInputs(root, { platform: 'linux' }).passed, true);
+    write(root, 'src/fonts/unknown.woff2', 'fixture only');
+    assert.match(inspectBuildInputs(root, { platform: 'linux' }).issues.join('\n'), /Unapproved source font entry/);
 });

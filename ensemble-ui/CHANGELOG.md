@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.0.117
+
+- EUI-12.09.01: retain optional proprietary Yekan Bakh in development source; exclude it from production compilation and distribution. Hubot Sans remains primary; applications may supply licensed Yekan Bakh independently. Preserve typography tokens, update font guards and fixture references, and require reviewed new visual/performance evidence. No production authorization.
+
+## 0.0.116
+
+### EUI-12.08 · Release candidate preparation
+
+- Add source-only candidate readiness inventory, locked registry origin and optional producer cache URL-key diagnostics, and explicit reference/browser prerequisites.
+- Validate full-scope reference contents and host compatibility before isolated installation. Preserve existing approval, checkpoint and production safeguards.
+- Retain public contracts, dependency resolutions and private distribution. Fresh full candidate, licensing, security and manual acceptance remain blocked or unverified.
+
 ## 0.0.115
 
 ### EUI-12.07 · Migration and integration guidance

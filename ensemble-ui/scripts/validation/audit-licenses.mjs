@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, lstatSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { hubotFile, hubotDigest, yekanFile, excludedDigest } from '../_shared/font-exclusion.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const assetPattern = /\.(?:svg|woff2?|ttf|otf|eot|ttc|png|jpe?g|gif|ico|webp|avif|bmp|tiff?|pdf|mp[34]|wav)$/i;
@@ -17,7 +18,10 @@ function walk(root, dir, issues) {
     const path = `${dir}/${entry.name}`;
     if (entry.isSymbolicLink()) issues.push(`Unreviewed symlink: ${path}`);
     else if (entry.isDirectory()) paths.push(...walk(root, path, issues));
-    else if (entry.isFile() && assetPattern.test(path)) paths.push(path);
+    else if (entry.isFile()) {
+      if (assetPattern.test(path)) paths.push(path);
+      else if (lstatSync(join(root,path)).size === 124644 && createHash('sha256').update(readFileSync(join(root,path))).digest('hex') === 'bdd4a5f0782eebc0d2362ba3b3bf9c1f752937b5705f11fd999a421a5080f102') issues.push(`Renamed excluded proprietary font: ${path}`);
+    }
   }
   return paths.sort();
 }
@@ -34,19 +38,25 @@ export function inspectLicenses(root = ROOT) {
   if (ledger.schema !== 1) issues.push('Unsupported asset ledger schema');
   const actual = [...walk(root, 'src', issues), ...walk(root, 'packages', issues)].sort();
   const actualSet = new Set(actual);
+  const expectedFont = `src/fonts/${hubotFile}`;
+  const devFont = `src/fonts/${yekanFile}`;
+  if (ledger.assets[expectedFont]?.group !== 'hubot-sans' || ledger.assets[expectedFont]?.sha256 !== hubotDigest || actual.filter(path => /\.(woff2?|ttf|otf|eot|ttc)$/i.test(path)).some(path => path !== expectedFont && path !== devFont) || !actualSet.has(expectedFont)) issues.push('Only reviewed Hubot and optional development Yekan source fonts are permitted');
+  const devRow = ledger.assets[devFont];
+  if (devRow?.group !== 'yekan-bakh' || devRow?.sha256 !== excludedDigest || devRow?.optional !== true || devRow?.distribution !== 'excluded') issues.push('Invalid optional proprietary development asset policy');
   for (const path of actual) {
     const row = ledger.assets[path];
     if (!row) { issues.push(`Uninventoried asset: ${path}`); continue; }
     if (!Object.hasOwn(ledger.groups, row.group)) issues.push(`Unknown asset group: ${path}`);
     verifyBytes(root, path, row.sha256, issues);
   }
-  for (const path of Object.keys(ledger.assets)) if (!actualSet.has(path)) issues.push(`Stale asset record: ${path}`);
+  for (const path of Object.keys(ledger.assets)) if (!actualSet.has(path) && path !== devFont) issues.push(`Stale asset record: ${path}`);
   for (const [kind, rows, required] of [['asset', ledger.groups, requiredGroups], ['review', ledger.releaseReviews, requiredReviews]]) {
     for (const id of required) if (!Object.hasOwn(rows, id)) issues.push(`Missing ${kind} group: ${id}`);
     for (const [id, row] of Object.entries(rows)) {
-      if (!['reviewed-license', 'blocked', 'approved'].includes(row.status) || typeof row.evidence !== 'string' || !row.evidence.trim()) issues.push(`Invalid ${kind} review: ${id}`);
+      if (!['reviewed-license', 'blocked', 'approved', ...(kind === 'asset' && id === 'yekan-bakh' ? ['excluded'] : [])].includes(row.status) || typeof row.evidence !== 'string' || !row.evidence.trim()) issues.push(`Invalid ${kind} review: ${id}`);
       // A license identification is not a signed release review.
-      if (row.status !== 'approved' && row.status !== 'reviewed-license') blockers.push({ id, reason: row.evidence });
+      if (row.status !== 'approved' && row.status !== 'reviewed-license' && row.status !== 'excluded') blockers.push({ id, reason: row.evidence });
+      if (id === 'yekan-bakh' && (row.status !== 'excluded' || Object.entries(ledger.assets).some(([path, asset]) => asset.group === id && path !== devFont))) issues.push('Proprietary font must be excluded, not approved for distribution');
       if (row.status === 'reviewed-license' && id !== 'hubot-sans') blockers.push({ id, reason: 'Explicit release review required' });
     }
   }
@@ -74,7 +84,7 @@ export function inspectPackedLicenses(root, packed) {
     if (!packed.has(path)) issues.push(`Missing packed notice: ${path}`);
     else verifyBytes(root, path, ledger.notices[path], issues);
   }
-  const fonts = new Map(Object.entries(ledger.assets).filter(([path]) => path.startsWith('src/fonts/')).map(([path, row]) => [path.replace('src/fonts/', 'dist/ensemble-ui/fonts/'), row.sha256]));
+  const fonts = new Map([[`dist/ensemble-ui/fonts/${hubotFile}`, hubotDigest]]);
   for (const [path, digest] of fonts) {
     if (!packed.has(path)) issues.push(`Missing packed font: ${path}`);
     else verifyBytes(root, path, digest, issues);

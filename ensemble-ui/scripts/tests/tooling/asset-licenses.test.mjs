@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,8 +8,9 @@ import { spawnSync } from 'node:child_process';
 import { inspectLicenses, inspectPackedLicenses, noticePaths } from '../../validation/audit-licenses.mjs';
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const ledgerPath = 'scripts/validation/asset-licenses.json';
-const font = 'src/fonts/YekanBakhNoEn-VF.woff2';
-const packedFont = 'dist/ensemble-ui/fonts/YekanBakhNoEn-VF.woff2';
+const font = 'src/fonts/HubotSans[slnt,wdth,wght].woff2';
+const devFont = 'src/fonts/YekanBakhNoEn-VF.woff2';
+const packedFont = 'dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2';
 const icon = 'packages/icons/outline/academic-cap.svg';
 function fixture(t, { packed = false, corruptFont = false } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'eui-licenses-'));
@@ -27,7 +28,7 @@ function fixture(t, { packed = false, corruptFont = false } = {}) {
   mkdirSync(fontsTarget, { recursive: true });
   cpSync(fontsSource, fontsTarget, {
     recursive: true,
-    filter: source => !corruptFont || source !== join(fontsSource, basename(font)),
+    filter: source => (!corruptFont || source !== join(fontsSource, basename(font))) && (!packed || source !== join(fontsSource, basename(devFont))),
   });
   if (corruptFont) writeFileSync(join(fontsTarget, basename(font)), 'changed', { flag: 'wx' });
   const edit = (path, fn) => { const file = join(dir,path); const value = JSON.parse(readFileSync(file,'utf8')); fn(value); writeFileSync(file,JSON.stringify(value)); };
@@ -38,10 +39,12 @@ test('all current library assets and notices are inventoried without claiming pe
   assert.deepEqual(report.issues, []);
   assert.equal(report.integrityPassed, true);
   assert.equal(report.releaseReady, false);
-  assert.equal(report.assetCount, 1290);
-  assert.deepEqual(Object.fromEntries(Object.entries(report.groups).map(([id,row])=>[id,row.count])), {'hubot-sans':1,'yekan-bakh':1,'heroicons-candidates':1228,'additional-icons':60});
+  const devCount = existsSync(join(root,devFont)) ? 1 : 0;
+  assert.equal(report.assetCount, 1289 + devCount);
+  assert.deepEqual(Object.fromEntries(Object.entries(report.groups).map(([id,row])=>[id,row.count])), {'hubot-sans':1,'yekan-bakh':devCount,'heroicons-candidates':1228,'additional-icons':60});
   assert.equal(report.groups['hubot-sans'].license, 'OFL-1.1');
-  assert.ok(report.blockers.some(row=>row.id==='yekan-bakh'));
+  assert.equal(report.groups['yekan-bakh'].status,'excluded');
+  assert.ok(!report.blockers.some(row=>row.id==='yekan-bakh'));
   assert.ok(report.blockers.some(row=>row.id==='bundled-dependencies'));
 });
 test('lockfile audit reports declared licenses and unknowns without inventing approvals', () => {
@@ -89,7 +92,7 @@ test('missing reviews and removed publication protections cannot silently pass',
 });
 test('packed notices and canonical font bytes are mandatory; other standalone assets are rejected', t => {
   const {dir}=fixture(t, { packed: true });
-  const packed=new Set([...noticePaths,packedFont,'dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2']);
+  const packed=new Set([...noticePaths,packedFont]);
   assert.deepEqual(inspectPackedLicenses(dir,packed),[]);
   packed.delete(noticePaths[1]); packed.add('dist/collection/fonts/YekanBakhNoEn-VF.woff2');
   const invalid=fixture(t, { packed: true, corruptFont: true });
@@ -105,4 +108,21 @@ test('audit exits successfully for intact private development inventory but rele
     assert.equal(result.status,args.length?1:0,result.stderr);
     const report=JSON.parse(result.stdout);assert.equal(report.integrityPassed,true);assert.equal(report.releaseReady,false);
   }
+});
+
+test('the excluded group cannot be approved or reintroduced as a reviewed asset',t=>{
+  const {dir,edit}=fixture(t);const path='src/fonts/YekanBakhNoEn-VF.woff2';
+  rmSync(join(dir,path),{force:true});
+  writeFileSync(join(dir,path),'fixture only');
+  edit(ledgerPath,l=>{l.groups['yekan-bakh'].status='approved';l.assets[path]={group:'yekan-bakh',sha256:'a'.repeat(64)};});
+  const r=inspectLicenses(dir);assert.equal(r.integrityPassed,false);assert.ok(r.issues.includes('Proprietary font must be excluded, not approved for distribution'));assert.ok(r.issues.includes('Invalid optional proprietary development asset policy'));
+});
+
+test('optional proprietary source may be absent but never becomes a packed font requirement',t=>{
+  const {dir}=fixture(t);rmSync(join(dir,devFont),{force:true});
+  assert.deepEqual(inspectLicenses(dir).issues,[]);
+  const packed=fixture(t,{packed:true});
+  assert.deepEqual(inspectPackedLicenses(packed.dir,new Set([...noticePaths,packedFont])),[]);
+  writeFileSync(join(dir,devFont),'wrong bytes');
+  assert.ok(inspectLicenses(dir).issues.includes(`Digest mismatch: ${devFont}`));
 });

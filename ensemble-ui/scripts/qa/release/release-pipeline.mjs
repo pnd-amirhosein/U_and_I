@@ -10,6 +10,7 @@ import {latestCheckpoint,workspaceFingerprint} from '../quality/quality-checkpoi
 import {originalFingerprint,copyWorkspace,externalDirectory} from './release-workspace.mjs';
 import {releaseEnvironment} from './release-environment.mjs';
 import {verifyTarball} from './release-artifact.mjs';
+import {inspectReferences} from './candidate-readiness.mjs';
 const root=fileURLToPath(new URL('../../../',import.meta.url)),repo=resolve(root,'..');
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const write=(p,v)=>writeFileSync(p,JSON.stringify(v,null,2)+'\n',{flag:'wx'});
@@ -45,9 +46,18 @@ function preflight(o,npm){
     const version=requireSuccess(run(npm,['--version'],root,env),'npm version').trim();
     const registry=requireSuccess(run(npm,['config','get','registry'],root,env),'Registry configuration').trim(),url=new URL(registry);assert.ok(url.protocol==='https:'&&!url.username&&!url.password&&!url.search&&!url.hash,'Expected HTTPS registry without credentials in URL');
     const cache=requireSuccess(run(npm,['config','get','cache'],root,env),'Cache configuration').trim();
-    for(const name of ['HubotSans[slnt,wdth,wght].woff2','YekanBakhNoEn-VF.woff2']){const b=readFileSync(join(root,'src','fonts',name));assert.ok(b.length>=48&&b.toString('ascii',0,4)==='wOF2',`Missing or invalid font ${name}`);}
-    if(o.scope==='full'){for(const p of [o.visualBaseline,o.performanceReference,o.manualReview])assert.ok(existsSync(p),`Missing reference ${p}`);releaseEnvironment('full',npm);}
-    return {node:process.version,npm:version,registryOrigin:url.origin,configurationSha256:digest(JSON.stringify([registry,cache])),cachePresent:existsSync(cache),online:o.online,cacheCompletenessVerified:false,localBuildToolsCheckScheduled:true,fullBrowserExecutablesChecked:o.scope==='full',browserLaunchVerified:false};
+    for(const name of ['HubotSans[slnt,wdth,wght].woff2']){const b=readFileSync(join(root,'src','fonts',name));assert.ok(b.length>=48&&b.toString('ascii',0,4)==='wOF2',`Missing or invalid font ${name}`);}
+    assert.ok(readdirSync(join(root,'src','fonts'),{withFileTypes:true}).every(e=>e.isFile()&&['HubotSans[slnt,wdth,wght].woff2','YekanBakhNoEn-VF.woff2'].includes(e.name)),'Unreviewed source font entry');
+    let references=null;
+    if(o.scope==='full'){
+        references=inspectReferences(o,pkg.version);
+        assert.equal(references.visual.status,'validated',`Visual reference: ${references.visual.reason??references.visual.status}`);
+        assert.equal(references.performance.status,'validated',`Performance reference: ${references.performance.reason??references.performance.status}`);
+        assert.equal(references.manual.passed,true,`Manual review: ${references.manual.reason??references.manual.status}`);
+        assert.deepEqual(references.issues,[],'Reference environment differs; retain prior approvals and review the actual environment');
+        releaseEnvironment('full',npm);
+    }
+    return {node:process.version,npm:version,registryOrigin:url.origin,configurationSha256:digest(JSON.stringify([registry,cache])),cachePresent:existsSync(cache),online:o.online,cacheCompletenessVerified:false,localBuildToolsCheckScheduled:true,fullBrowserExecutablesChecked:o.scope==='full',browserLaunchVerified:false,...(references?{references}: {})};
 }
 function nextAttempt(output){const dir=join(output,'runs');mkdirSync(dir,{recursive:true});assert.ok(!lstatSync(dir).isSymbolicLink(),'Invalid run directory');let i=1;while(existsSync(join(dir,String(i))))i++;const dest=join(dir,String(i));mkdirSync(dest);return dest;}
 function recordResult(attempt,name,result){for(const k of ['stdout','stderr'])writeFileSync(join(attempt,`${name}.${k}.log`),result[k]??'',{flag:'wx'});return {exitCode:result.status??null,signal:result.signal??null,error:result.error?.code??null};}

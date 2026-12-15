@@ -170,3 +170,7 @@ Run `npm run --silent audit:licenses` for the read-only asset and lockfile licen
 ### Phase 12 isolated release workflow
 
 Run `npm run release:pipeline -- plan` for read-only preflight and stage inventory. See `docs/RELEASE-PIPELINE.md` for opt-in isolated installation, checkpoint recovery and release boundaries. Ordinary builds are unchanged.
+
+### Candidate readiness
+
+`npm run --silent audit:candidate` inventories the current five-project source, rights/security review records and existing browser/reference prerequisites without building or installing. Optional `--cache-index` scans producer URL keys, not cache integrity/completeness. See `docs/RELEASE-CANDIDATE.md` for the reviewed full-run procedure.

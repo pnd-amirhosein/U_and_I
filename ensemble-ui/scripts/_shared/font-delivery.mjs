@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
+import { yekanFile } from './font-exclusion.mjs';
 
 // The collection remains on disk for compiler workflows. Only its duplicate
 // WOFF2 copies are excluded from npm publication, never the canonical assets.
@@ -9,7 +10,7 @@ export async function verifyFontDelivery(root, packed) {
   const canonical = 'dist/ensemble-ui/fonts';
   const collection = 'dist/collection/fonts';
   const fonts = (await readdir(source, { withFileTypes: true }))
-    .filter(entry => entry.isFile() && entry.name.endsWith('.woff2'));
+    .filter(entry => entry.isFile() && entry.name.endsWith('.woff2') && entry.name !== yekanFile);
   assert.ok(fonts.length, 'No source WOFF2 fonts found');
   const sourceNames = new Set(fonts.map(entry => entry.name));
   for (const { name } of fonts) {

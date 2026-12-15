@@ -46,6 +46,15 @@ export function declarationDigest(path,text) {
   const tokens=[];
   function leaves(node){
     if(ts.isJSDoc(node))return;
+    // Angular's declaration emitter can reorder a union of string literals
+    // (observed for EuiCheckbox across Windows and macOS). Only normalize
+    // these unions in the generated Angular barrel; retain spelling, count,
+    // all other type syntax and declaration ordering.
+    if(path==='dist-angular/index.d.ts'&&ts.isUnionTypeNode(node)&&node.types.every(t=>ts.isLiteralTypeNode(t)&&ts.isStringLiteral(t.literal))){
+      const members=node.types.map(t=>t.literal.getText(source)).sort();
+      for(const [i,member] of members.entries()){if(i)tokens.push('|');tokens.push(member);}
+      return;
+    }
     const children=node.getChildren(source);
     if(children.length)children.forEach(leaves);
     else if(node.getWidth(source)>0)tokens.push(node.getText(source));

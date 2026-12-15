@@ -90,7 +90,7 @@ test('review applies unchanged performance policy plus the complete Phase 9 expo
     const old=JSON.parse(readFileSync(resolve(root,'scripts/performance/baselines/local-v0.0.77-summary.json'),'utf8'));
     // Synthetic complete-shaped inventory using measured font and icon evidence;
     // this is a fixture, not a current release measurement.
-    const files=[...old.iconChunkEvidence.map(({groups,...file})=>({...file,kind:'javascript'})),...old.fontFiles];
+    const files=[...old.iconChunkEvidence.map(({groups,...file})=>({...file,kind:'javascript'})),...old.fontFiles.filter(f=>policy.fontPaths.includes(f.path))];
     const total={files:files.length,...Object.fromEntries(['raw','gzip','brotli'].map(k=>[k,files.reduce((n,f)=>n+f[k],0)]))};
     const r={...base(),files,total,iconChunkEvidence:old.iconChunkEvidence,icons:old.icons,exportVerification:{passed:true,targets:106},missingExports:[],npmPack:{fileCount:files.length,unpackedBytes:total.raw,tarballBytes:old.npmPack.tarballBytes}};
     assert.equal(inspectStage('performance',r,{...context,policy}).budgets.passed,true);

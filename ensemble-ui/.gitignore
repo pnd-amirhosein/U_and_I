@@ -34,3 +34,6 @@ dist-vue/
 dist-tokens/
 scripts/metadata/generated/
 *.tgz
+
+# Local vendor notice (maintainer may explicitly track it if permitted).
+/src/yekan-bakh.dev.css

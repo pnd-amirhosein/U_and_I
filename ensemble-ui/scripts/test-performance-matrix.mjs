@@ -2,12 +2,11 @@ import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import {platform,arch,release,cpus} from 'node:os';
-import {createHash} from 'node:crypto';
 import {inspectBrowserBuild} from './qa/browser-build.mjs';
 import {launchPlaywrightBrowser,launchMode,playwrightVersion} from './qa/browser-adapter.mjs';
 import {servePerformance} from './qa/performance-server.mjs';
 import {performanceCases,settings,limits,freezeBenchmarkDate} from './qa/performance-plan.mjs';
-import {inspectPerformanceRow,inspectPerformanceReport,comparePerformanceReports} from './qa/performance-report.mjs';
+import {inspectPerformanceRow,inspectPerformanceReport,comparePerformanceReports,performanceFixtureDigest} from './qa/performance-report.mjs';
 import {withDeadline} from './qa/deadline.mjs';
 import {verifyMetadata} from './metadata/verify.mjs';
 import {sourceComponents} from './metadata/audit.mjs';
@@ -16,9 +15,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const version=JSON.parse(readFileSync(join(root,'package.json'),'utf8')).version;
 const args=process.argv.slice(2);
 const jsonFile=p=>{const b=readFileSync(p);return JSON.parse((b[0]===255&&b[1]===254?b.toString('utf16le'):b.toString('utf8')).replace(/^\uFEFF/,''));};
-const hash=b=>createHash('sha256').update(b).digest('hex');
-const files=['scripts/test-performance-matrix.mjs','scripts/qa/performance-plan.mjs','scripts/qa/performance-report.mjs','scripts/qa/performance-server.mjs','scripts/performance/browser-fixture.mjs','scripts/performance/resource-fixture.mjs','scripts/performance/fixtures.mjs','scripts/performance/metrics.mjs','scripts/framework/native-fixture.mjs','scripts/qa/browser-adapter.mjs','scripts/qa/deadline.mjs'];
-const digest=()=>hash(JSON.stringify(files.map(p=>[p,hash(readFileSync(join(root,p)))])));
+const digest=()=>performanceFixtureDigest(root);
 const report={schema:1,sourceVersion:version,freshnessVerified:false,passed:false,method:'Chromium compiled workloads, cold first render and five warm samples after two warmups; six overlay lifetimes per mode, twenty recorded cycles and forced-GC snapshots every five cycles. Timing includes frame waits; isolate counters are coarse retention signals, not proof of leak freedom.',settings,limits,rows:[]};
 let browser,server;
 async function snapshot(cdp,cycle){await cdp.send('HeapProfiler.collectGarbage');const dom=await cdp.send('Memory.getDOMCounters'),heap=await cdp.send('Runtime.getHeapUsage');return {cycle,documents:dom.documents,nodes:dom.nodes,jsEventListeners:dom.jsEventListeners,usedHeapBytes:heap.usedSize};}
@@ -37,7 +34,7 @@ try{
       const page=await context.newPage();page.on('pageerror',e=>row.browserErrors.push(e.message));page.on('console',m=>{if(m.type()==='error')row.browserErrors.push(m.text());});page.on('response',r=>{if(r.status()>=400)row.browserErrors.push(`${r.status()} ${r.url()}`);});page.on('requestfailed',r=>row.browserErrors.push(`${r.url()}: ${r.failure()?.errorText}`));
       await page.addInitScript(freezeBenchmarkDate,settings.fixedTime);await page.goto(server.url,{waitUntil:'load',timeout:30000});
       const setup=await withDeadline(()=>page.evaluate(async({mode,tags})=>{const start=performance.now();const {registerNative}=await import('/scripts/framework/native-fixture.mjs');const registered=await registerNative(mode,tags,customElements,p=>import(p),window);return {registered,setupMs:performance.now()-start};},{mode:c.mode,tags}),c.id+' setup',60000);Object.assign(row,setup);
-      await withDeadline(()=>page.evaluate(async()=>{for(const [family,text] of [['Hubot Sans','Ensemble UI'],['Yekan Bakh','آزمایش']]){const fonts=await document.fonts.load(`400 14px "${family}"`,text);if(!fonts.length||fonts.some(f=>f.status!=='loaded'))throw Error(`Missing font ${family}`);}await document.fonts.ready;}),c.id+' fonts',20000);
+      await withDeadline(()=>page.evaluate(async()=>{for(const [family,text] of [['Hubot Sans','Ensemble UI']]){const fonts=await document.fonts.load(`400 14px "${family}"`,text);if(!fonts.length||fonts.some(f=>f.status!=='loaded'))throw Error(`Missing font ${family}`);}await document.fonts.ready;}),c.id+' fonts',20000);
       const clean=async()=>{const state=await page.evaluate(()=>({main:document.querySelector('main').childElementCount,portals:[...document.body.children].filter(e=>e.matches('.eui-dropdown-suggestions,.eui-autocomplete-suggestions,.eui-chips-suggestions,.eui-chips-selected-menu,.eui-datepicker-menu,.eui-color-picker-popup')).length}));if(state.main||state.portals)throw Error(`Connected fixture retained: ${JSON.stringify(state)}`);if(row.browserErrors.length)throw Error(row.browserErrors.join('\n'));};
       if(c.kind==='render'){
         await page.evaluate(async()=>{window.qaPerf=await import('/scripts/performance/browser-fixture.mjs');});

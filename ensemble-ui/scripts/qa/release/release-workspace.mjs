@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {copyFileSync,lstatSync,mkdirSync,readdirSync,realpathSync} from 'node:fs';
 import {join,relative,resolve,dirname,basename} from 'node:path';
 import {fingerprint,inside} from '../quality/quality-provenance.mjs';
+import {isLocalDevelopmentFontPath} from '../../_shared/font-exclusion.mjs';
 import {cleanOutputs} from '../quality/quality-plan.mjs';
 export const projects=['ensemble-ui','ensemble-angular','ensemble-angular-web','ensemble-react','ensemble-vue'];
 const slash=p=>p.replaceAll('\\','/');
@@ -13,6 +14,7 @@ export function sourcePaths(repo){
         if(s.isDirectory())for(const n of readdirSync(path).sort()){
             if(['node_modules','.git','.angular','.vite','.cache','.stencil','.idea','.vscode','coverage'].includes(n)||/^\.env(?:\.|$)/i.test(n))continue;
             const child=join(path,n),rel=slash(relative(repo,child));
+            if(isLocalDevelopmentFontPath(rel))continue;
             if(cleanOutputs.some(o=>rel===`ensemble-ui/${o}`)||rel==='ensemble-ui/src/components.d.ts')continue;
             walk(child);
         }else{assert.ok(s.isFile(),`Unsupported source entry: ${key}`);files.push(key);}

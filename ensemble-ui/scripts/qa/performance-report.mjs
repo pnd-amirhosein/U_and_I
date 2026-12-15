@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
 import {settings,limits,performanceCases} from './performance-plan.mjs';
 import {summarizeSamples} from '../performance/metrics.mjs';
 const hex=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
@@ -37,3 +40,7 @@ export function comparePerformanceReports(reference,current){
   }
   return {passed:regressions.length===0,sameArtifacts:reference.artifactDigest===current.artifactDigest,referenceVersion:reference.sourceVersion,currentVersion:current.sourceVersion,regressions,method:'Same environment and fixture digest; warm p95 may grow at most 50% plus 50 ms. No automatic baseline updates.'};
 }
+
+// Match the exact current fixture identity before an expensive full release.
+const files=['scripts/test-performance-matrix.mjs','scripts/qa/performance-plan.mjs','scripts/qa/performance-report.mjs','scripts/qa/performance-server.mjs','scripts/performance/browser-fixture.mjs','scripts/performance/resource-fixture.mjs','scripts/performance/fixtures.mjs','scripts/performance/metrics.mjs','scripts/framework/native-fixture.mjs','scripts/qa/browser-adapter.mjs','scripts/qa/deadline.mjs'];
+export function performanceFixtureDigest(root) {const hash=b=>createHash('sha256').update(b).digest('hex');return hash(JSON.stringify(files.map(p=>[p,hash(readFileSync(join(root,p)))])));}

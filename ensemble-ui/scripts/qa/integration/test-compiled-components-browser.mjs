@@ -31,8 +31,9 @@ try{
     try{
       if(!['GET','HEAD'].includes(req.method))return res.writeHead(405,headers).end();
       const requestedPath=decodeURIComponent(req.url.split('?')[0]);
-      const path=['/fonts/HubotSans[slnt,wdth,wght].woff2','/fonts/YekanBakhNoEn-VF.woff2'].includes(requestedPath)
+      const path=['/fonts/HubotSans[slnt,wdth,wght].woff2'].includes(requestedPath)
           ? '/dist/ensemble-ui'+requestedPath : requestedPath;
+      if (/\.(?:woff2?|ttf|otf|eot|ttc)$/i.test(path) && path !== '/dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2') return res.writeHead(404).end();
       if(path.includes('\\')||path.split('/').some(s=>s==='.'||s==='..'))return res.writeHead(404,headers).end();
       if(path==='/')return res.writeHead(200,{...headers,'Content-Type':'text/html; charset=utf-8'}).end(req.method==='HEAD'?undefined:'<!doctype html><html lang="en" dir="ltr" data-eui-scheme="light"><head><meta charset="utf-8"><link rel="icon" href="data:,"><link rel="stylesheet" href="/dist/ensemble-ui/ensemble-ui.css"></head><body><main style="display:block;width:960px;margin:20px"></main></body></html>');
       if(path==='/qa/recipes.mjs')return res.writeHead(200,{...headers,'Content-Type':mime['.mjs']}).end(req.method==='HEAD'?undefined:module);

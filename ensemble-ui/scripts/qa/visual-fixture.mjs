@@ -8,12 +8,13 @@ const visible=el=>!!el&&el.getBoundingClientRect().width>0&&el.getBoundingClient
 const until=(fn,label)=>waitForCondition(fn,label);
 const add=(p,tag,props={},text)=>{const el=document.createElement(tag);Object.assign(el,props);if(text!==undefined)el.textContent=text;p.append(el);return el;};
 export async function loadVisualFonts(){
-  for(const [family,text] of [['Hubot Sans','Ensemble'],['Yekan Bakh','آزمایش']]){
+  for(const [family,text] of [['Hubot Sans','Ensemble']]){
     const loaded=await document.fonts.load(`400 14px "${family}"`,text);
     assert(loaded.length>0&&loaded.every(face=>face.status==='loaded'),`Font not loaded: ${family}`);
   }
   await document.fonts.ready;
-  return ['Hubot Sans','Yekan Bakh'];
+  assert(![...document.fonts].some(face=>face.family.replace(/[\"']/g,'')==='Yekan Bakh'),'Unexpected bundled Yekan Bakh face');
+  return ['Hubot Sans'];
 }
 export async function mountVisual({mode,profile,scene},tags){
   document.documentElement.dir=profile.direction;document.documentElement.dataset.euiScheme=profile.scheme;

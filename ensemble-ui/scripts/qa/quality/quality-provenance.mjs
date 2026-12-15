@@ -3,6 +3,7 @@ import {lstatSync, readFileSync, readdirSync, realpathSync} from 'node:fs';
 import {join, relative, resolve, sep, isAbsolute} from 'node:path';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
+import {isLocalDevelopmentFontPath} from '../../_shared/font-exclusion.mjs';
 import {cleanOutputs} from './quality-plan.mjs';
 export const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const posix=p=>p.replaceAll('\\','/');
@@ -23,12 +24,12 @@ export function fingerprint(base,paths){
 // canonical inputs. Generated token/icon sources are hashed after assets stage.
 export function sourceFingerprint(root){
     const base=resolve(root,'..');const producer='ensemble-ui/';
-    const skip=p=>['ensemble-ui/packages/react','ensemble-ui/packages/vue','ensemble-ui/angular-build/src/generated','ensemble-ui/scripts/metadata/generated','ensemble-ui/src/components.d.ts'].some(x=>p===x||p.startsWith(x+'/'));
+    const skip=p=>isLocalDevelopmentFontPath(p)||['ensemble-ui/packages/react','ensemble-ui/packages/vue','ensemble-ui/angular-build/src/generated','ensemble-ui/scripts/metadata/generated','ensemble-ui/src/components.d.ts'].some(x=>p===x||p.startsWith(x+'/'));
     const paths=[];
     for(const dir of ['src','packages','angular-build','scripts','docs'])paths.push(...walk(base,join(root,dir),skip));
     for(const name of readdirSync(root).filter(n=>n==='.npmrc'||n==='package.json'||n==='package-lock.json'||n==='stencil.config.ts'||n.endsWith('tsconfig.json')))paths.push(producer+name);
     for(const app of ['ensemble-angular','ensemble-angular-web','ensemble-react','ensemble-vue']){
-        const dir=join(base,app);for(const n of readdirSync(dir).filter(n=>['src','public','package.json','package-lock.json','angular.json','index.html','react-contracts.html','vue-contracts.html','.npmrc'].includes(n)||/^(vite\.config|karma\.conf|tsconfig)/.test(n)))paths.push(...walk(base,join(dir,n),()=>false));
+        const dir=join(base,app);for(const n of readdirSync(dir).filter(n=>['src','public','package.json','package-lock.json','angular.json','index.html','react-contracts.html','vue-contracts.html','.npmrc'].includes(n)||/^(vite\.config|karma\.conf|tsconfig)/.test(n)))paths.push(...walk(base,join(dir,n),isLocalDevelopmentFontPath));
     }
     return fingerprint(base,paths);
 }

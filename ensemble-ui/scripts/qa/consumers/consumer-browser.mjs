@@ -18,7 +18,7 @@ export async function runConsumerBrowser({root,consumer,run,report}){
   for(const file of fixtureFiles)copyFileSync(join(root,'scripts/framework/consumer-browser',file),join(consumer,file));
   // Fonts referenced by runtime-injected CSS resolve relative to the document.
   mkdirSync(join(consumer,'public/fonts'),{recursive:true});
-  for(const font of ['HubotSans[slnt,wdth,wght].woff2','YekanBakhNoEn-VF.woff2'])copyFileSync(join(installed,'dist/ensemble-ui/fonts',font),join(consumer,'public/fonts',font));
+  for(const font of ['HubotSans[slnt,wdth,wght].woff2'])copyFileSync(join(installed,'dist/ensemble-ui/fonts',font),join(consumer,'public/fonts',font));
   const browserReport=report.browserMatrix={engine:'chromium',launchMode:launchMode('chromium'),playwrightVersion,rows:[]};
   for(const scene of consumerScenes){
     const html=scene.hydration?extractServerHtml(run(join(consumer,'server-render.mjs'),[scene.id],consumer,`SSR ${scene.id}`)):'';

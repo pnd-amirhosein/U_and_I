@@ -58,6 +58,25 @@ Day and Week Calendar views observe the first hour label and, in Day view, the m
 
 Each playground accepts a family stack (blank restores default family), size percentage (75–150), and weight offset (-200–200). Applying replaces only typography overrides, keeping colors, radii, scheme, and other tokens. Reset typography removes the 28 typography keys from the playground map; presets/brand generation still replace the entire map as before. Form fields are draft settings, not live computed-value inspectors; the applied override list is authoritative. All 28 typography names are available in the manual token editor, with an English and Persian preview. Changing typography does not change the document direction. Use `lang` and `dir` appropriately in application markup.
 
-## Font distribution and limitations
+## A note on RTL typography
 
-No font files, font-face declarations, URLs or font dependencies are changed in this release. Existing Hubot Sans and Yekan Bakh assets are not replaced. The Yekan Bakh stylesheet header identifies the font as proprietary and contains an unfilled license placeholder; confirm redistribution rights before public distribution or replace the asset with an appropriately licensed alternative. This task does not verify licenses or redistribute separate font files. Applications should manage custom font loading and check glyph coverage, actual weights and fallback behavior. Large fonts can still cause clipping in fixed-size controls (including Side Nav’s fixed hover width and initialization-time width measurements); comprehensive responsive/accessibility hardening remains later roadmap work.
+Ensemble UI includes Hubot Sans under the SIL Open Font License 1.1. Yekan Bakh is a commercial proprietary typeface distributed by Fontiran. Its font files and automatic loading rules are intentionally excluded from EUI production compilation and the npm package to respect distribution restrictions. Developers who wish to use it must obtain their own appropriate license from [Fontiran](https://www.fontiran.com) and supply the font through their own application. Your typography, your choice, your license.
+
+Hubot Sans remains the first family in the unchanged default `--font-all-fontFamily` stack. For characters it cannot render, the browser tries an application-provided Yekan Bakh face and then the available system fallback families. Hubot Sans does not supply Persian glyphs; actual Arabic-script appearance and coverage depend on the consumer's fonts and platform. EUI does not download Yekan Bakh or require it at build time. Set the appropriate `lang` and `dir` independently of the font choice.
+
+In the licensed application's global stylesheet (not inside EUI), register the font from an application-owned asset URL. This example matches the previously used NoEn variable font; use the descriptors supplied with your licensed version and add the vendor-required notice containing your own license code above the rule. Do not copy someone else's license code. Do not reuse the maintainer’s development license in consuming applications. Source hosting and contributor access must separately comply with the applicable font license.
+
+```css
+/* Insert your own vendor-required license notice here. */
+@font-face {
+  font-family: "Yekan Bakh";
+  src: url("./fonts/YekanBakhNoEn-VF.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 950;
+  font-stretch: 50% 150%;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+```
+
+No framework-specific EUI configuration is necessary. For other appropriately licensed typefaces, use the existing typography token or `createTypographyTheme`. Check mixed Persian/Latin text, line height, clipping, Calendar geometry and Side Nav sizing in your app. Font licensing and layout testing remain consumer responsibilities for app-supplied assets.

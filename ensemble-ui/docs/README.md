@@ -17,3 +17,5 @@ For asset provenance, third-party notices and the strict publication gate, see [
 - [Distribution and publication policy](DISTRIBUTION.md): repository-maintainer guidance, reviewed package composition and outstanding authorization.
 
 - [Public compatibility and versioning policy](COMPATIBILITY-POLICY.md): supported contracts, deprecation and reviewed baseline workflow.
+
+For candidate preparation, prerequisite inventory and exact-artifact acceptance boundaries, see [Release candidate readiness](RELEASE-CANDIDATE.md).

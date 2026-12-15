@@ -12,8 +12,9 @@ const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','
 const server=createServer(async(req,res)=>{
     try {
         const requestedPath=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
-      const path=['/fonts/HubotSans[slnt,wdth,wght].woff2','/fonts/YekanBakhNoEn-VF.woff2'].includes(requestedPath)
+      const path=['/fonts/HubotSans[slnt,wdth,wght].woff2'].includes(requestedPath)
           ? '/dist/ensemble-ui'+requestedPath : requestedPath;
+      if (/\.(?:woff2?|ttf|otf|eot|ttc)$/i.test(path) && path !== '/dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2') return res.writeHead(404).end();
         if(path==='/'){
             res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
             res.end('<!doctype html><html lang="en" dir="ltr" data-eui-scheme="light"><head><meta charset="utf-8"><link rel="icon" href="data:,"><link rel="stylesheet" href="/dist/ensemble-ui/ensemble-ui.css"></head><body><main></main></body></html>');return;

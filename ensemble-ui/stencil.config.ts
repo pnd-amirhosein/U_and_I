@@ -34,7 +34,7 @@ export const config: Config = {
   minifyJs: true,
   minifyCss: true,
   outputTargets: [
-    { type: 'dist', esmLoaderPath: '../loader', copy: [{ src: './fonts', dest: 'fonts' }] },
+    { type: 'dist', esmLoaderPath: '../loader', copy: [{ src: './fonts/HubotSans*.woff2', dest: 'fonts' }] },
     {
       type: 'dist-custom-elements',
       customElementsExportBehavior: 'single-export-module',

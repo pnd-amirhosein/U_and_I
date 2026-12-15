@@ -4,7 +4,7 @@
   "sections": {
     "declarations": {
       "dist-angular/forms/index.d.ts": "976916a6fa018fce4bde5924aba803f29fee5e7f8267117be46138bb0958ff48",
-      "dist-angular/index.d.ts": "64a7105b0f4f42326e05f1e095c9b5d80b39f764ef088d79d9a0cdf8bbee63ff",
+      "dist-angular/index.d.ts": "bc17971b1b4524c9701dfee33695e10e70f51e4e5f22cb5a383c4a1e44fa96b8",
       "dist-react/components.d.ts": "8744e302805bda26a650d752e4f91b024fdf8e07162af0643cddeacae7ba01bd",
       "dist-react/eui-auto-complete.d.ts": "4793a3e6e8f065e79b0bd98beb832ae59aca31dd15b896f7c4cecdab3ceec9b2",
       "dist-react/eui-badge.d.ts": "eb954dafe76fce7efc59dfd1660409fd55eb8f50e05b4f27b48a28a646cf36b0",

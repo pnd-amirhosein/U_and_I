@@ -4,6 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'nod
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { inspectFontBytes, inspectCompiledFonts, hubotFile } from '../../_shared/font-exclusion.mjs';
 import { normalizedPath, inspectPack, inspectBundleSignals, prepack, publishGuard } from '../../validation/audit-distribution.mjs';
 const root=fileURLToPath(new URL('../../../',import.meta.url));
 function fixture(t) {
@@ -31,3 +32,25 @@ test('bundle clues distinguish external specifiers, text markers and source maps
 test('actual producer preserves exports and blocks publication while tightening prepack',()=>{const pkg=JSON.parse(readFileSync(join(root,'package.json'),'utf8')),p=JSON.parse(readFileSync(join(root,'scripts/validation/distribution-policy.json'),'utf8'));assert.deepEqual(pkg.files,p.manifestFiles);assert.equal(pkg.private,true);assert.equal(pkg.scripts.prepack,prepack);assert.equal(pkg.scripts.prepublishOnly,publishGuard);assert.ok(pkg.files.includes('!dist/stencil.config.js'));assert.ok(pkg.files.includes('!dist-angular/README.md'));});
 
 test('packed Markdown links cannot point at repository-only files',t=>{const f=fixture(t),path='dist/guide.md';f.put(path,'[missing](../docs/internal.md)\n[external](https://example.invalid)\n[heading](#heading)');f.policy.files.push({path,count:1});const pack=f.pack([...f.paths,path]);assert.deepEqual(f.inspect(pack).issues,['Missing packed Markdown link: dist/guide.md -> ../docs/internal.md']);f.put(path,'[entry](esm/index.js)\nRepository-only `docs/internal.md`');assert.equal(f.inspect(f.pack([...f.paths,path])).passed,true);});
+
+
+test('font exclusion rejects renamed binaries and embedded data even under reviewed paths',t=>{
+  const f=fixture(t),path=f.paths[1];
+  for(const payload of [Buffer.concat([Buffer.from('wOF2'),Buffer.alloc(64)]),Buffer.from('const font="data:font/woff2;base64,AAAA";'),Buffer.from('const font="'+Buffer.concat([Buffer.from('wOF2'),Buffer.alloc(64)]).toString('base64')+'";'),Buffer.from('@font-face{font-family:"Yekan Bakh";src:url("private.woff2")}')]){
+    f.put(path,payload);assert.ok(f.inspect().issues.some(x=>/font/i.test(x)),payload.toString('utf8').slice(0,30));
+  }
+  assert.deepEqual(inspectFontBytes('docs/TYPOGRAPHY.md',Buffer.from('@font-face{font-family:"Yekan Bakh";src:url("YekanBakhNoEn-VF.woff2")}')),[]);
+  assert.deepEqual(inspectFontBytes('dist/esm/index.js',Buffer.from(`const stack='"Hubot Sans", "Yekan Bakh", sans-serif';`)),[]);
+});
+test('compiled output guard checks excluded files even if npm would omit them',t=>{
+  const f=fixture(t),path='dist/collection/fonts/YekanBakhNoEn-VF.woff2';f.put(path,'fixture');
+  assert.ok(inspectCompiledFonts(f.dir).some(x=>x.includes(path)));
+  assert.ok(inspectFontBytes(`dist/ensemble-ui/fonts/${hubotFile}`,Buffer.from('wrong')).some(x=>x.includes('bytes differ')));
+});
+test('actual typography ownership and default fallback stack remain explicit',()=>{
+  const css=readFileSync(join(root,'packages/core/theme/fonts.scss'),'utf8');
+  assert.equal((css.match(/@font-face/g)??[]).length,1);assert.match(css,/font-family:\s*"Hubot Sans"/);assert.doesNotMatch(css,/YekanBakhNoEn-VF\.woff2/);
+  assert.match(readFileSync(join(root,'packages/core/theme/tokens.scss'),'utf8'),/"Hubot Sans",\s*"Yekan Bakh"/);
+  assert.match(readFileSync(join(root,'stencil.config.ts'),'utf8'),/src: '\.\/fonts\/HubotSans\*\.woff2'/);
+  assert.deepEqual(inspectCompiledFonts(root),[]);
+});

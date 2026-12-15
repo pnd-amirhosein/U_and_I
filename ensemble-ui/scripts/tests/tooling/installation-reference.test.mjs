@@ -14,7 +14,7 @@ const changed=(value,fn)=>{const copy=structuredClone(value);fn(copy);return cop
 const has=(result,pattern)=>{assert.equal(result.passed,false);assert.ok(result.differences.some(d=>pattern.test(d)),JSON.stringify(result));};
 
 test('installation guide is deterministic and covers the real package contract',()=>{
-  const r=inspect();assert.equal(r.passed,true,JSON.stringify(r.differences));assert.equal(r.peerRanges,6);assert.equal(r.entries,15);assert.equal(r.migrationRows,16);assert.equal(r.links,21);
+  const r=inspect();assert.equal(r.passed,true,JSON.stringify(r.differences));assert.equal(r.peerRanges,6);assert.equal(r.entries,15);assert.equal(r.migrationRows,16);assert.equal(r.links,22);
   assert.equal(renderInstallationGuide(guide,renderInstallationTables(pkg,contract)),guide);
 });
 test('changed peer or Node range invalidates the generated compatibility table',()=>{

@@ -1,5 +1,7 @@
 # EUI-8.07 · CSS, fonts and assets (v0.0.77)
 
+> Historical measurement: 0.0.117 removes Yekan Bakh from the distributable EUI package. The current policy is one bundled Hubot Sans face; see [typography](TYPOGRAPHY.md) and [performance budgets](PERFORMANCE-BUDGETS.md). Do not restore the old two-font distribution.
+
 ## Decision and scope
 
 Start from approved v0.0.76 (v0.0.72 runtime). Do not reinstate the retired overlay patches. Keep all component code, CSS/Sass, design tokens, font bytes, Stencil output configuration, generated-file cleanup, public exports, dependencies and browser tests unchanged.

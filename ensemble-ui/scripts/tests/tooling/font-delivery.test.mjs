@@ -28,6 +28,8 @@ async function fixture(t) {
 test('npm pack excludes collection WOFF2 copies but preserves canonical assets and collection entry', async t => {
   const { root, write } = await fixture(t);
   await write('dist/collection/fonts/notice.txt', 'preserve non-font assets');
+  await write('dist/ensemble-ui/fonts/YekanBakhNoEn-VF.woff2', 'negative fixture only');
+  await write('dist/esm/yekan-extra.woff2', 'negative fixture only');
   await write('package.json', JSON.stringify({ name: 'eui-font-fixture', version: '1.0.0', files: pkg.files }));
   const npm = process.env.npm_execpath;
   assert.ok(npm, 'Run via npm run test:tooling');
@@ -37,6 +39,8 @@ test('npm pack excludes collection WOFF2 copies but preserves canonical assets a
   assert.ok(packed.has('dist/collection/index.js'));
   assert.ok(packed.has('dist/collection/fonts/notice.txt'));
   assert.ok(!packed.has(duplicate));
+  assert.ok(!packed.has('dist/ensemble-ui/fonts/YekanBakhNoEn-VF.woff2'));
+  assert.ok(!packed.has('dist/esm/yekan-extra.woff2'));
   assert.deepEqual(await verifyFontDelivery(root, packed), { canonicalCount: 1, duplicateCount: 1, duplicateBytes: 12 });
 });
 
@@ -71,4 +75,30 @@ test('font delivery accepts builds that no longer generate collection copies', a
   const { root, packed } = await fixture(t);
   await rm(join(root, 'dist/collection/fonts'), { recursive: true });
   assert.deepEqual(await verifyFontDelivery(root, packed), { canonicalCount: 1, duplicateCount: 0, duplicateBytes: 0 });
+});
+
+test('optional private source does not become a canonical delivery requirement',async t=>{
+  const {root,write,packed}=await fixture(t);
+  await write('src/fonts/YekanBakhNoEn-VF.woff2','local-only fixture');
+  assert.equal((await verifyFontDelivery(root,packed)).canonicalCount,1);
+  await write('dist/collection/fonts/YekanBakhNoEn-VF.woff2','local-only fixture');
+  await assert.rejects(verifyFontDelivery(root,packed),/Unrecognized collection font/);
+});
+
+test('private showcase preparation rejects missing or changed source and never writes producer output', async t => {
+  const {root,write}=await fixture(t);
+  const {prepareLocalFont}=await import('../../dev/prepare-local-font.mjs');
+  assert.throws(()=>prepareLocalFont(root));
+  await write('src/fonts/YekanBakhNoEn-VF.woff2','not the reviewed font');
+  await write('src/yekan-bakh.dev.css','/* This set of fonts are used in this project under the license: test-only */\n@font-face{src:url("./fonts/YekanBakhNoEn-VF.woff2")}');
+  assert.throws(()=>prepareLocalFont(root),/differs from the inventoried version/);
+});
+test('local showcase loader is explicitly loopback and query gated; no default private font request',()=>{
+  const repo=new URL('../../../../',import.meta.url);
+  for(const path of ['ensemble-angular/src/index.html','ensemble-angular-web/src/index.html','ensemble-react/index.html','ensemble-vue/index.html']){
+    const html=readFileSync(new URL(path,repo),'utf8');
+    assert.match(html,/\['localhost', '127\.0\.0\.1', '\[::1\]'\]\.includes\(location\.hostname\)/);
+    assert.match(html,/get\('euiDevFont'\) === '1'/);
+    assert.match(html,/link\.href = '\/eui-dev-fonts\/font\.css'/);
+  }
 });

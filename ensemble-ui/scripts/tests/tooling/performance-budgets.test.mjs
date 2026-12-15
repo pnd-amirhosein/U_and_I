@@ -9,7 +9,7 @@ const baseline=JSON.parse(readFileSync(new URL('../../performance/baselines/loca
 // Small coherent report based on measured chunk and font evidence, with a
 // synthetic package inventory. The full local report is verified separately.
 function fixture(){
-    const files=[...baseline.iconChunkEvidence.map(({groups,...f})=>({...f,kind:kindOf(f.path)})),...baseline.fontFiles];
+    const files=[...baseline.iconChunkEvidence.map(({groups,...f})=>({...f,kind:kindOf(f.path)})),...baseline.fontFiles.filter(f=>policy.fontPaths.includes(f.path))];
     const r={schema:1,sourceVersion:'0.0.79',files,iconChunkEvidence:structuredClone(baseline.iconChunkEvidence),icons:structuredClone(baseline.icons),exportVerification:{passed:true,targets:102},missingExports:[],npmPack:{tarballBytes:baseline.npmPack.tarballBytes}};
     return reconcile(r);
 }

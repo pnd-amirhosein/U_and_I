@@ -10,12 +10,11 @@ import {verifyMetadata} from './metadata/verify.mjs';
 import {visualCases,visualSettings,visualTolerance} from './qa/visual-plan.mjs';
 import {serveVisual} from './qa/visual-server.mjs';
 import {withDeadline} from './qa/deadline.mjs';
-import {parseVisualArgs,createEvidenceDirectory,approveVisual,readApprovedBaseline,readPng,inspectVisualManifest,inspectMetrics,sha256,screenshotName,writeVisualGallery} from './qa/visual-report.mjs';
+import {parseVisualArgs,createEvidenceDirectory,approveVisual,readApprovedBaseline,readPng,inspectVisualManifest,inspectMetrics,sha256,screenshotName,writeVisualGallery,visualFixtureDigest} from './qa/visual-report.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const pkg=JSON.parse(readFileSync(join(root,'package.json'),'utf8'));
 const report={schema:1,action:null,sourceVersion:pkg.version,freshnessVerified:false,passed:false,method:'Real full-viewport screenshots in a new browser context per case, fixed Date and fonts, geometry/state checks, two samples of each state, explicit approval and pixel comparison. Representative visual coverage only.',environment:null,artifactDigest:null,fixtureDigest:null,tolerance:visualTolerance,rows:[]};
-const fixturePaths=['scripts/test-visual-browser.mjs','scripts/qa/visual-fixture.mjs','scripts/qa/visual-plan.mjs','scripts/qa/visual-pixels.mjs','scripts/qa/visual-report.mjs','scripts/qa/visual-server.mjs','scripts/qa/browser-adapter.mjs','scripts/qa/deadline.mjs','scripts/framework/native-fixture.mjs'];
-const fixtureDigest=()=>sha256(JSON.stringify(fixturePaths.map(path=>[path,sha256(readFileSync(join(root,path)))])));
+const fixtureDigest=()=>visualFixtureDigest(root);
 let server,browser,output;
 async function snapshot(page,c,row,baseline,tags){
   const id=c.scene.id;
@@ -74,7 +73,7 @@ try{
     const tags=sourceComponents(root).map(t=>t.tag).sort();if(tags.length!==39||visualCases.some(c=>c.scene.tags.some(t=>!tags.includes(t))))throw Error('Visual plan differs from source inventory');
     const font=path=>sha256(readFileSync(join(root,'dist/ensemble-ui/fonts',path)));
     browser=await launchPlaywrightBrowser(args.engine);
-    report.environment={engine:args.engine,browser:browser.version(),launchMode:launchMode(args.engine),playwrightVersion,platform:{os:platform(),arch:arch(),release:release()},settings:visualSettings,fonts:{hubot:font('HubotSans[slnt,wdth,wght].woff2'),yekan:font('YekanBakhNoEn-VF.woff2')}};
+    report.environment={engine:args.engine,browser:browser.version(),launchMode:launchMode(args.engine),playwrightVersion,platform:{os:platform(),arch:arch(),release:release()},settings:visualSettings,fonts:{hubot:font('HubotSans[slnt,wdth,wght].woff2'),profile:'hubot-only'}};
     const baseline=args.baseline?{...readApprovedBaseline(args.baseline,{environment:report.environment,fixtureDigest:report.fixtureDigest}),dir:args.baseline}:null;
     if(baseline){report.baselineDigest=baseline.digest;report.baselineArtifactDigest=baseline.report.artifactDigest;report.baselineSourceVersion=baseline.report.sourceVersion;report.sameArtifacts=report.artifactDigest===report.baselineArtifactDigest;}
     output=createEvidenceDirectory(args.output,root,args.baseline);report.output=output;

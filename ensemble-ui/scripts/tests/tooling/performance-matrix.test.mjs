@@ -6,6 +6,7 @@ import {join} from 'node:path';
 import {createContext,runInContext} from 'node:vm';
 import {settings,limits,performanceCases,freezeBenchmarkDate} from '../../qa/performance-plan.mjs';
 import {inspectPerformanceRow,inspectPerformanceReport,comparePerformanceReports} from '../../qa/performance-report.mjs';
+import {inspectReferences} from '../../qa/release/candidate-readiness.mjs';
 import {servePerformance,performanceAssetPath} from '../../qa/performance-server.mjs';
 const sample=()=>({mountMs:100,updateMs:50,documentElements:200,fixtureElements:100});
 const snapshot=cycle=>({cycle,documents:1,nodes:100,jsEventListeners:20,usedHeapBytes:1024});
@@ -58,4 +59,13 @@ test('date-only benchmark setup leaves resource entries, monotonic timing and fr
   assert.equal(runInContext('performance.getEntriesByType("resource")',ctx),entries);
   assert.equal(runInContext('performance.now()',ctx),11);
   assert.equal(runInContext('performance.now()',ctx),12);
+});
+
+test('historical valid performance evidence cannot serve as current fixture evidence',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'eui-font-reference-'));
+  try {const path=join(dir,'historic.json'),historical=report(),bytes=JSON.stringify(historical);writeFileSync(path,bytes);
+    assert.equal(inspectPerformanceReport(historical).cases,28);
+    const r=inspectReferences({performanceReference:path},'0.0.117');
+    assert.equal(r.performance.status,'invalid');assert.match(r.performance.reason,/Performance fixture changed/);
+  } finally {rmSync(dir,{recursive:true,force:true,maxRetries:3,retryDelay:100});}
 });

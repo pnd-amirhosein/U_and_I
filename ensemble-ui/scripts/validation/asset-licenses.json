@@ -7,9 +7,9 @@
       "evidence": "Embedded license and copyright; upstream https://github.com/github/hubot-sans/blob/main/LICENSE; exact upstream binary revision not established."
     },
     "yekan-bakh": {
-      "status": "blocked",
+      "status": "excluded",
       "license": "LicenseRef-Proprietary",
-      "evidence": "Embedded Fontiran license requirement, version 3.100; stylesheet has empty project license field. Obtain explicit library redistribution grant or approve replacement."
+      "evidence": "Maintainer permits optional development source retention; distribution excluded. Source hosting and contributor rights remain subject to the vendor grant and source-and-demo-provenance review. No redistribution permission asserted."
     },
     "heroicons-candidates": {
       "status": "blocked",
@@ -23,13 +23,15 @@
     }
   },
   "assets": {
+    "src/fonts/YekanBakhNoEn-VF.woff2": {
+      "group": "yekan-bakh",
+      "sha256": "bdd4a5f0782eebc0d2362ba3b3bf9c1f752937b5705f11fd999a421a5080f102",
+      "optional": true,
+      "distribution": "excluded"
+    },
     "src/fonts/HubotSans[slnt,wdth,wght].woff2": {
       "group": "hubot-sans",
       "sha256": "6fde78d84ace752ab0b71969ac2ce66021934cf18c2d435b692ce23b5f726ed5"
-    },
-    "src/fonts/YekanBakhNoEn-VF.woff2": {
-      "group": "yekan-bakh",
-      "sha256": "bdd4a5f0782eebc0d2362ba3b3bf9c1f752937b5705f11fd999a421a5080f102"
     },
     "packages/icons/micro/academic-cap.svg": {
       "group": "heroicons-candidates",
@@ -5187,7 +5189,7 @@
   "notices": {
     "licenses/Heroicons-MIT.txt": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
     "licenses/Hubot-Sans-OFL-1.1.txt": "43d27cf5b0599307b38fc901215432276b0bd103ac6c05d79e9bb8b0989c586b",
-    "THIRD-PARTY-NOTICES.md": "7fbb54f1849fe5c0f97193de1901fdde113e3bbbe9c6e2fa772902db6b9b9561"
+    "THIRD-PARTY-NOTICES.md": "69ac3253e9a9e527f94d8f333adbe2ccf00c2c79280c228d97f8a8cf0abdaaf0"
   },
   "releaseReviews": {
     "bundled-dependencies": {

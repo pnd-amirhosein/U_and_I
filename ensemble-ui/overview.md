@@ -1,6 +1,6 @@
 # Repository structure
 
-Current layout: v0.0.115. In the source repository, see `scripts/README.md` and `docs/PRODUCTION-READINESS.md` for the maintained build workflow and release boundaries. The phase-specific notes below preserve historical architectural rationale; they are not current acceptance reports.
+Current layout: v0.0.116. In the source repository, see `scripts/README.md` and `docs/PRODUCTION-READINESS.md` for the maintained build workflow and release boundaries. The phase-specific notes below preserve historical architectural rationale; they are not current acceptance reports.
 
 ```text
 EUI/

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "packageName": "ensemble-ui",
-  "baseline": "Reviewed v0.0.111 archived pack inventory; excludes internal compiler config and APF README; no authorization",
+  "baseline": "Reviewed v0.0.111 archived pack inventory; excludes internal compiler config and APF README; no authorization; v0.0.117 excludes proprietary font",
   "manifestFiles": [
     "THIRD-PARTY-NOTICES.md",
     "licenses/Hubot-Sans-OFL-1.1.txt",
@@ -9,6 +9,8 @@
     "dist/",
     "!dist/stencil.config.js",
     "!dist/collection/fonts/*.woff2",
+    "!dist/**/Yekan*.woff2",
+    "!dist/**/yekan*.woff2",
     "loader/",
     "dist-angular/",
     "!dist-angular/README.md",
@@ -1369,10 +1371,6 @@
     },
     {
       "path": "dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2",
-      "count": 1
-    },
-    {
-      "path": "dist/ensemble-ui/fonts/YekanBakhNoEn-VF.woff2",
       "count": 1
     },
     {

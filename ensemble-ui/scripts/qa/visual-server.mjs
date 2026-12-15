@@ -3,10 +3,11 @@ import {readFile,realpath} from 'node:fs/promises';
 import {resolve,sep,extname} from 'node:path';
 const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.woff2':'font/woff2','.woff':'font/woff','.svg':'image/svg+xml'};
 const modules=new Set(['scripts/qa/visual-fixture.mjs','scripts/qa/visual-plan.mjs','scripts/qa/visual-pixels.mjs','scripts/qa/deadline.mjs','scripts/framework/native-fixture.mjs']);
-const fonts=new Set(['/fonts/HubotSans[slnt,wdth,wght].woff2','/fonts/YekanBakhNoEn-VF.woff2']);
+const fonts=new Set(['/fonts/HubotSans[slnt,wdth,wght].woff2']);
 export function visualAssetPath(path){
   if(path.includes('\\')||path.split('/').some(s=>s==='.'||s==='..'))return null;
   if(fonts.has(path))return 'dist/ensemble-ui'+path;
+  if (/\.(?:woff2?|ttf|otf|eot|ttc)$/i.test(path) && path !== '/dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2') return null;
   const file=path.slice(1);
   return modules.has(file)||(/^\/(?:dist|loader)\/[\w./\[\],-]+$/.test(path)&&mime[extname(path)])?file:null;
 }

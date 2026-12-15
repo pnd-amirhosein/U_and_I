@@ -21,6 +21,8 @@ The core scope uses the existing 18-stage quality plan plus one clean producer i
 
 ## Full candidate scope
 
+Use the [candidate readiness guide](RELEASE-CANDIDATE.md) before the full run. Full preflight now validates reference contents and the recorded host environment before installation; browser launch and fixture identity remain runtime checks.
+
 Set `EUI_BROWSER_EXECUTABLE` and `EUI_QA_PLAYWRIGHT_ROOT` as above, and provide approved visual, performance and version-specific manual accessibility references. Example (replace paths):
 
 ```powershell

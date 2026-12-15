@@ -8,10 +8,9 @@
     "brotli": 3500000
   },
   "minimumExports": 102,
-  "fontBytes": 320000,
+  "fontBytes": 200000,
   "fontPaths": [
-    "dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2",
-    "dist/ensemble-ui/fonts/YekanBakhNoEn-VF.woff2"
+    "dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2"
   ],
   "icons": {
     "minimumEntries": 1288,
@@ -19,6 +18,12 @@
     "essentialChunkRaw": 110000,
     "essentialChunkGzip": 24000,
     "deferredChunkRaw": 420000,
-    "outputPrefixes": ["dist/cjs/", "dist/esm/", "dist/components/", "dist/ensemble-ui/", "dist/packages/icons/generated/"]
+    "outputPrefixes": [
+      "dist/cjs/",
+      "dist/esm/",
+      "dist/components/",
+      "dist/ensemble-ui/",
+      "dist/packages/icons/generated/"
+    ]
   }
 }

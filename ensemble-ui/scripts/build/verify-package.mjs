@@ -1,4 +1,4 @@
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { relative } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -8,6 +8,7 @@ import { verifyPackageLayout } from '../_shared/package-layout.mjs';
 import { verifyMetadata } from '../metadata/verify.mjs';
 import { inspectContracts } from '../validation/audit-contracts.mjs';
 import { verifyFontDelivery } from '../_shared/font-delivery.mjs';
+import { inspectCompiledFonts, hubotFile } from '../_shared/font-exclusion.mjs';
 import { collectPackageFiles } from '../_shared/package-exports.mjs';
 import { inspectLicenses, inspectPackedLicenses } from '../validation/audit-licenses.mjs';
 import { dryRunPack, inspectPack } from '../validation/audit-distribution.mjs';
@@ -28,6 +29,7 @@ await runMain('Package verification', async () => {
   const files = await collectPackageFiles(ROOT, pkg);
   log.success(`${files.length} unique export targets exist.`);
   verifyPackageLayout(ROOT);
+  assert.deepEqual(inspectCompiledFonts(ROOT), [], 'Proprietary or unapproved font in compiled outputs');
 
   log.step('Checking actual package resolution');
   for (const entry of ['','/loader','/react','/react/forms','/angular','/angular/forms','/vue','/vue/forms','/styles.css','/metadata/manifest.json',
@@ -77,8 +79,7 @@ await runMain('Package verification', async () => {
     verifyPackageLayout(ROOT, packed);
     assert.deepEqual(inspectPackedLicenses(ROOT, packed), [], 'Packed asset/notice integrity failed');
     for (const file of [...files, ...themeFiles, 'dist-react/forms/shared/field.js', 'dist-react/forms/shared/field.d.ts', 'dist-vue/forms/shared/field.js', 'dist-vue/forms/shared/field.d.ts', 'docs/VUE-FORMS.md']) assert.ok(packed.has(file), `Missing from npm tarball: ${file}`);
-    const fonts = await readdir(new URL('../../src/fonts/', import.meta.url), { withFileTypes: true });
-    const fontFiles = fonts.filter(entry => entry.isFile()).map(entry => `dist/ensemble-ui/fonts/${entry.name}`);
+    const fontFiles = [`dist/ensemble-ui/fonts/${hubotFile}`];
     for (const file of ['package.json', 'LICENSE', 'readme.md', 'installation.md', 'overview.md', 'ANGULAR-APF.md', 'docs/ANGULAR-FORMS.md', 'docs/ACCESSIBLE-VISUAL-STATES.md', 'docs/ACCESSIBILITY-COMPATIBILITY.md', 'docs/SLOT-COMPOSITION-REFERENCE.md', 'docs/TOKEN-STYLE-REFERENCE.md', 'docs/FRAMEWORK-USAGE-REFERENCE.md', 'docs/INTERACTIVE-PLAYGROUND.md', ...fontFiles]) {
       assert.ok(packed.has(file), `Missing from npm tarball: ${file}`);
     }

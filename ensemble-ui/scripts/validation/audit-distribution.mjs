@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { inspectFontBytes } from '../_shared/font-exclusion.mjs';
 const ts = createRequire(import.meta.url)('typescript');
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const read = (dir, path) => JSON.parse(readFileSync(join(dir,path),'utf8'));
@@ -34,6 +35,7 @@ export function inspectPack(root, pack, policy = read(root,'scripts/validation/d
       if(isAbsolute(local)||local==='..'||local.startsWith('..'+sep)||!lstatSync(target).isFile()||lstatSync(target).isSymbolicLink()||local.split(sep).join('/')!==path) throw Error('not a regular in-package file');
       const bytes=readFileSync(target);
       if(bytes.length!==entry.size) issues.push(`Packed size differs from local file: ${path}`);
+      issues.push(...inspectFontBytes(path,bytes,{packed:true}));
       records.push({path,bytes:bytes.length,sha256:hash(bytes)});
     } catch(error) {issues.push(`Invalid packed file: ${path}: ${error.message}`);}
   }
