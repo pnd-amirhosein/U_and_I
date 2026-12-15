@@ -22,7 +22,8 @@ Use `npm run` commands as the stable interface. Entry points are grouped by resp
 | `qa/e2e/` | End-to-end runner, workflows and reports. |
 | `qa/accessibility/` | Accessibility runners, plans and reports. |
 | `qa/consumers/` | Packed consumer matrix and browser worker. |
-| `qa/quality/` | Quality gate and final compatibility reporting. |
+| `qa/quality/` | Quality gate, resumable checkpoints and final compatibility reporting. |
+| `qa/release/` | Isolated release orchestration, preflight and local tarball integrity. |
 | `tests/tooling/`, `tests/unit/` | The two explicitly registered Node test suites. |
 | `tests/helpers/` | Shared source-test fixtures. |
 | `_shared/` | Logging, process execution, packaging and hydration utilities. |
@@ -163,3 +164,9 @@ Run `npm run --silent audit:licenses` for the read-only asset and lockfile licen
 `npm run --silent audit:dependencies` reads all five project locks without network or install. `npm run --silent audit:security` explicitly contacts the approved configured npm registry and fails on findings or unavailable evidence; `npm run --silent verify:security` also requires all static reviews to be resolved. Both licensing and security gates protect npm publication; ordinary builds remain offline. See `docs/DEPENDENCY-SECURITY.md`. Keep reports external.
 
 - `npm run audit:distribution` inventories the actual offline dry-run package, fingerprints files and records bundle import/marker/source-map clues. `pack:check` enforces the reviewed path counts and package budgets; `prepack` runs the full build followed by that check.
+
+- `npm run audit:contracts` compares verified metadata, source API, peer ranges, token/icon names and reviewed packaged declarations against the v0.0.112 baseline. Normal package verification enforces the comparison; `-- --snapshot` prints a review candidate only. See `docs/COMPATIBILITY-POLICY.md`; no automatic baseline updates.
+
+### Phase 12 isolated release workflow
+
+Run `npm run release:pipeline -- plan` for read-only preflight and stage inventory. See `docs/RELEASE-PIPELINE.md` for opt-in isolated installation, checkpoint recovery and release boundaries. Ordinary builds are unchanged.

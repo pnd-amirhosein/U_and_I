@@ -94,9 +94,12 @@
     "scripts/tests/tooling/performance-matrix.test.mjs": "mixed-tooling",
     "scripts/tests/tooling/quality-gates.test.mjs": "mixed-tooling",
     "scripts/tests/tooling/compatibility-report.test.mjs": "mixed-tooling",
-    "scripts/tests/tooling/distribution.test.mjs": "mixed-tooling"
+    "scripts/tests/tooling/distribution.test.mjs": "mixed-tooling",
+    "scripts/tests/tooling/compatibility-policy.test.mjs": "mixed-tooling",
+    "scripts/tests/tooling/release-pipeline.test.mjs": "mixed-tooling"
   },
   "commands": {
+    "audit:contracts": {"layer": "static-audit", "prerequisite": "complete compiled declarations, current metadata and reviewed baseline", "scope": "Conservative public contract comparison; does not establish runtime compatibility or release authorization."},
     "audit:distribution": {"layer": "distribution", "prerequisite": "complete compiled output and local npm", "scope": "Reviewed pack inventory and lexical bundle clues; no freshness or redistribution certification."},
     "audit:dependencies": {"layer": "static-audit", "prerequisite": "five project manifests and lockfiles", "scope": "Read-only inventory and selected advisory matches; not exhaustive."},
     "audit:security": {"layer": "static-audit", "prerequisite": "approved online npm registry", "scope": "Read-only npm audit across five locked projects; unavailable or nonzero findings fail."},

@@ -13,3 +13,5 @@ For dependency inventories, advisory and lifecycle review, see [Dependency and s
 For asset provenance, third-party notices and the strict publication gate, see [Asset licensing](ASSET-LICENSING.md).
 
 - [Distribution and publication policy](DISTRIBUTION.md): repository-maintainer guidance, reviewed package composition and outstanding authorization.
+
+- [Public compatibility and versioning policy](COMPATIBILITY-POLICY.md): supported contracts, deprecation and reviewed baseline workflow.

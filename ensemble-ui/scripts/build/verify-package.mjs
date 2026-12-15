@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 
 import { verifyPackageLayout } from '../_shared/package-layout.mjs';
 import { verifyMetadata } from '../metadata/verify.mjs';
+import { inspectContracts } from '../validation/audit-contracts.mjs';
 import { verifyFontDelivery } from '../_shared/font-delivery.mjs';
 import { collectPackageFiles } from '../_shared/package-exports.mjs';
 import { inspectLicenses, inspectPackedLicenses } from '../validation/audit-licenses.mjs';
@@ -61,6 +62,10 @@ await runMain('Package verification', async () => {
   assert.ok(manifest && typeof manifest === 'object', 'Metadata manifest must be a JSON object');
   const metadata = verifyMetadata(ROOT, manifest);
   log.success(`${metadata.components} components and ${metadata.props} properties in the verified discovery manifest.`);
+
+  const contracts = inspectContracts(ROOT, { metadataVerified: true });
+  assert.deepEqual(contracts.issues, [], `Public contract review required: ${JSON.stringify(contracts.changes)}`);
+  log.success(`Public compatibility baseline ${contracts.baselineVersion} retained.`);
 
   if (process.argv.includes('--pack')) {
     log.step('Checking npm tarball contents (dry run; no lifecycle rebuild)');

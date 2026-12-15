@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { cpSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { inspectLicenses, inspectPackedLicenses, noticePaths } from '../../validation/audit-licenses.mjs';
@@ -11,13 +11,25 @@ const ledgerPath = 'scripts/validation/asset-licenses.json';
 const font = 'src/fonts/YekanBakhNoEn-VF.woff2';
 const packedFont = 'dist/ensemble-ui/fonts/YekanBakhNoEn-VF.woff2';
 const icon = 'packages/icons/outline/academic-cap.svg';
-function fixture(t) {
+function fixture(t, { packed = false, corruptFont = false } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'eui-licenses-'));
-  t.after(() => rmSync(dir, { recursive: true, force: true }));
-  for (const path of ['src/fonts', 'packages/icons', 'package.json', 'package-lock.json', ledgerPath, ...noticePaths]) {
+  t.after(() => rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
+  const paths = [ledgerPath, ...noticePaths];
+  if (!packed) paths.push('packages/icons', 'package.json', 'package-lock.json');
+  for (const path of paths) {
     mkdirSync(dirname(join(dir,path)), { recursive: true });
     cpSync(join(root,path), join(dir,path), { recursive: true });
   }
+  // Construct the negative fixture directly. Reopening a freshly copied valid
+  // font for mutation can fail on Windows (e.g. transient scanning/file locks).
+  const fontsSource = join(root, 'src/fonts');
+  const fontsTarget = join(dir, dirname(packed ? packedFont : font));
+  mkdirSync(fontsTarget, { recursive: true });
+  cpSync(fontsSource, fontsTarget, {
+    recursive: true,
+    filter: source => !corruptFont || source !== join(fontsSource, basename(font)),
+  });
+  if (corruptFont) writeFileSync(join(fontsTarget, basename(font)), 'changed', { flag: 'wx' });
   const edit = (path, fn) => { const file = join(dir,path); const value = JSON.parse(readFileSync(file,'utf8')); fn(value); writeFileSync(file,JSON.stringify(value)); };
   return { dir, edit };
 }
@@ -41,8 +53,7 @@ test('lockfile audit reports declared licenses and unknowns without inventing ap
   assert.ok(result.missing.every(row=>row.declaredLicense===null));
 });
 test('modified font bytes, added artwork and removed artwork fail inventory integrity', t => {
-  const {dir}=fixture(t);
-  writeFileSync(join(dir,font),'changed');
+  const {dir}=fixture(t, { corruptFont: true });
   writeFileSync(join(dir,'packages/icons/outline/unreviewed.svg'),'<svg/>');
   rmSync(join(dir,icon));
   const report=inspectLicenses(dir);
@@ -77,14 +88,12 @@ test('missing reviews and removed publication protections cannot silently pass',
   assert.ok(r.issues.includes('Private package protection must remain enabled during this mission'));
 });
 test('packed notices and canonical font bytes are mandatory; other standalone assets are rejected', t => {
-  const {dir}=fixture(t);
-  const folder=join(dir,'dist/ensemble-ui/fonts'); mkdirSync(folder,{recursive:true});
-  cpSync(join(dir,'src/fonts'),folder,{recursive:true});
+  const {dir}=fixture(t, { packed: true });
   const packed=new Set([...noticePaths,packedFont,'dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2']);
   assert.deepEqual(inspectPackedLicenses(dir,packed),[]);
   packed.delete(noticePaths[1]); packed.add('dist/collection/fonts/YekanBakhNoEn-VF.woff2');
-  writeFileSync(join(dir,packedFont),'modified');
-  const issues=inspectPackedLicenses(dir,packed);
+  const invalid=fixture(t, { packed: true, corruptFont: true });
+  const issues=inspectPackedLicenses(invalid.dir,packed);
   assert.ok(issues.includes(`Missing packed notice: ${noticePaths[1]}`));
   assert.ok(issues.includes(`Digest mismatch: ${packedFont}`));
   assert.ok(issues.includes('Unreviewed packed standalone asset: dist/collection/fonts/YekanBakhNoEn-VF.woff2'));

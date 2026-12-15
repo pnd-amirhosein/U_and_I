@@ -7,7 +7,7 @@ export function parseQualityArgs(args) {
     const seen=new Set();
     for(let i=0;i<args.length;i++){
         const a=args[i]; assert.ok(!seen.has(a),`Duplicate option: ${a}`);seen.add(a);
-        if(a==='--install'||a==='--online')o[a.slice(2)]=true;
+        if(['--install','--online','--checkpoint','--resume'].includes(a))o[a.slice(2)]=true;
         else if(a==='--scope'||a==='--output'||a==='--visual-baseline'||a==='--performance-reference'||a==='--manual-review'||a==='--review'){
             const v=args[++i];assert.ok(v&&!v.startsWith('--'),`Missing value: ${a}`);
             const key={'--scope':'scope','--output':'output','--visual-baseline':'visualBaseline','--performance-reference':'performanceReference','--manual-review':'manualReview','--review':'review'}[a];
@@ -15,6 +15,8 @@ export function parseQualityArgs(args) {
         }else throw Error(`Unknown quality option: ${a}`);
     }
     if(o.review){assert.equal(seen.size,1,'Review accepts only --review <evidence directory>');return o;}
+    assert.ok(!(o.checkpoint&&o.resume),'Choose checkpoint or resume, not both');
+    assert.ok(!(o.checkpoint||o.resume)||o.install,'Checkpointed quality requires a clean isolated installation');
     assert.ok(['core','full'].includes(o.scope),'Expected core or full scope');assert.ok(o.output,'Specify --output <new directory outside ensemble-ui>');
     for(const k of ['visualBaseline','performanceReference','manualReview'])assert.equal(!!o[k],o.scope==='full',`${k}: required only for full scope`);
     return o;

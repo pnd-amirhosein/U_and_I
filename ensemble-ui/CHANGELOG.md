@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.0.114
+
+### EUI-12.06 · Automated release pipeline
+
+- Add isolated, opt-in locked installation and resumable quality checkpoints, strict workspace/evidence revalidation, and local-only tarball verification. Keep ordinary builds unchanged.
+- Reconcile licensing, security, distribution and compatibility gates without automatic publishing or approval.
+- Retain v0.0.113 compiler-independent declaration fingerprints and Windows-friendly licensing test fixtures.
+
+## 0.0.113
+
+### EUI-12.05 · Semantic versioning and compatibility policy
+
+- Define the proposed stable public compatibility, deprecation and migration policy; preserve current APIs, peer ranges and metadata schema.
+- Compare verified metadata, source contracts, package exports, peer/engine ranges, tokens, icons and reviewed packaged declarations to the v0.0.112 baseline during package verification. All differences require deliberate review; snapshot output never rewrites the baseline.
+- Preserve private distribution, licensing/security blockers and final same-artifact acceptance.
+
 ## 0.0.112
 
 ### EUI-12.04 · Distribution and publishing strategy

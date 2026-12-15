@@ -75,7 +75,8 @@
     "docs/SLOT-COMPOSITION-REFERENCE.md",
     "docs/TOKEN-STYLE-REFERENCE.md",
     "docs/FRAMEWORK-USAGE-REFERENCE.md",
-    "docs/INTERACTIVE-PLAYGROUND.md"
+    "docs/INTERACTIVE-PLAYGROUND.md",
+    "docs/COMPATIBILITY-POLICY.md"
   ],
   "files": [
     {
@@ -2288,6 +2289,10 @@
     },
     {
       "path": "docs/COLOR-SCHEMES.md",
+      "count": 1
+    },
+    {
+      "path": "docs/COMPATIBILITY-POLICY.md",
       "count": 1
     },
     {
