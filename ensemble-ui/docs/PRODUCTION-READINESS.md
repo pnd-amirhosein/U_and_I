@@ -1,6 +1,6 @@
 # Production readiness and development
 
-Ensemble UI remains private. The 0.0.114 milestone continues Phase 12; it is not a release candidate or an authorization to distribute the package. This guide is the maintained development and release-boundary reference, not a historical test report. User-facing documentation and machine-readable references remain available for the future LAB project.
+Ensemble UI remains private. The 0.0.115 milestone continues Phase 12; it is not a release candidate or an authorization to distribute the package. This guide is the maintained development and release-boundary reference, not a historical test report. User-facing documentation and machine-readable references remain available for the future LAB project.
 
 ## Local development
 
@@ -27,7 +27,7 @@ A historical pass cannot certify a different compiled package. The following gat
 | Package contents and access | 12.04 | Reviewed path-count policy and package audit delivered. See [distribution policy](DISTRIBUTION.md); actual fresh package, complete bundled notices and registry/access authorization remain open. Keep `private: true`. |
 | Public API and version policy | 12.05 | Policy and conservative baseline gate delivered. See [compatibility policy](COMPATIBILITY-POLICY.md); review actual fresh declarations and keep behavioral acceptance open. Do not narrow existing ranges without review. |
 | Isolated release preflight and recoverable validation | 12.06 | Check actual environment and dependencies before destructive steps, preserve failed logs and verify evidence before resuming; avoid install/browser downloads on the working checkout. |
-| Consumer guidance | 12.07 | Reconcile setup, registration ownership, SSR boundaries, Forms, migrations and troubleshooting with verified consumer behavior. |
+| Consumer guidance | 12.07 | Current installation guide, controlled-form examples, migration and rollback checks delivered. Static source and declaration checks do not replace fresh packed-consumer execution. |
 | Clean installation and exact candidate compatibility | 12.08 | Run the full mandatory suite against one candidate with matching source/package fingerprints, both framework profiles and all browser gates. Preserve approved references and record optional manual accessibility gaps honestly. |
 | Final approval | 12.09–12.10 | Resolve blocking obligations, document known limits, explicitly authorize distribution and establish maintenance. |
 

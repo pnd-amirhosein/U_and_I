@@ -45,7 +45,8 @@
     "docs/API-MIGRATION-0.0.19.md",
     "docs/API-MIGRATION-0.0.20.md",
     "docs/FRAMEWORK-USAGE-REFERENCE.md",
-    "docs/PACKAGE-PORTABILITY.md"
+    "docs/PACKAGE-PORTABILITY.md",
+    "docs/COMPATIBILITY-POLICY.md"
   ],
   "migrations": [
     {

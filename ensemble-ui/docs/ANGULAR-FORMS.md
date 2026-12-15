@@ -1,5 +1,7 @@
 # Angular forms integration (EUI-6.08)
 
+The versioned material below records the original integration. Current consumer setup and migration checks are in [installation guidance](../installation.md). Phase 11 exercised raw and wrapper Angular Forms separately; final same-artifact acceptance remains open.
+
 Version: 0.0.55 (offline consumer synchronization hotfix; initial implementation 0.0.53). The Angular integration is a handwritten standalone ControlValueAccessor directive packaged in a separate, partially compiled APF entrypoint. Existing `ensemble-ui/angular` wrappers and Stencil source remain unchanged. Angular Forms is a peer of the optional forms entrypoint, not a dependency of core Web Components, React or Vue.
 
 ## Consumer setup

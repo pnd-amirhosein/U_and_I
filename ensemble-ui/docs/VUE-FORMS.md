@@ -1,5 +1,7 @@
 # Vue Forms integration (EUI-9.06, v0.0.85)
 
+The historical notes below describe their original releases. Phase 11 exercised VeeValidate and Vue hydration in representative profiles; the later fresh-client registration fix preserves native FormData. Final same-artifact acceptance remains open. See [current installation guidance](../installation.md) and [SSR boundaries](SSR-AND-HYDRATION.md).
+
 The generated Vue wrappers remain the presentation and native registration layer. They expose existing Stencil properties and DOM events. The inspected output calls `defineContainer` without model arguments; bare `v-model` / `modelValue` / `update:modelValue` on these wrappers is not established. Do not silently enable a different value contract on all wrappers. The opt-in composable provides a controlled binding instead, with no external Forms dependency.
 
 ```vue

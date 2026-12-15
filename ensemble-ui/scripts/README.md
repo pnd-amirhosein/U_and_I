@@ -149,7 +149,7 @@ Run `npm run --silent audit:metadata > metadata-audit-089.json` from `ensemble-u
 
 ### Installation reference
 
-`npm run generate:installation` regenerates the marked compatibility and migration tables in `installation.md` from package declarations and `metadata/installation.json`. Metadata audit/verification checks the tables, named source members, documented commands, entrypoints and guide links; pack verification also checks linked files in the actual npm inventory. This is static guidance parity, not a consumer install or runtime certificate.
+`npm run generate:installation` regenerates the marked compatibility and migration tables in `installation.md` from package declarations and `metadata/installation.json`. Metadata audit/verification checks the tables, named source members, documented commands, entrypoints and guide links; pack verification also checks linked files in the actual npm inventory. Consumer guidance tests additionally check marked setup examples against real package declaration exports, typecheck native and theme examples, and protect the controlled Forms and upgrade/rollback guidance. This is static guidance parity, not a consumer install or runtime certificate.
 
 ## Visual regression (EUI-11.05)
 

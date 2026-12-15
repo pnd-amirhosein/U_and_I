@@ -1,5 +1,7 @@
 # React wrappers and Forms (EUI-9.05)
 
+The historical notes below describe their original releases. Phase 11 subsequently exercised actual React Hook Form and React hydration in representative React 18/19 profiles. Final same-artifact acceptance after later changes remains open. See [current installation guidance](../installation.md) and [SSR boundaries](SSR-AND-HYDRATION.md).
+
 ## Installation and ownership
 
 Use the existing generated `ensemble-ui/react` wrappers and global `ensemble-ui/styles.css`. Do not also initialize the lazy loader for the same document. `ensemble-ui/react/forms` is an optional ESM entry, with React as a peer; it does not register components, import wrappers or add a form-library dependency. Handwritten sources are under `packages/framework-forms`, outside Stencil's deleted/regenerated wrapper directory. `build:react` compiles both targets.

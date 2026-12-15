@@ -6,6 +6,8 @@ Historical audits and Overdrive phase reports are in `archive/`, retained as ref
 
 When LAB is ready, migrate user-facing prose there, retain machine-readable metadata and essential repository/maintenance guides here, and review publication contents. Do not treat old reports as current compatibility evidence.
 
+For consumer onboarding and upgrade/rollback guidance, see [installation and migration](../installation.md). Use the generated metadata and existing framework examples as LAB reference material rather than duplicating contracts.
+
 For the current development workflow and release blockers, see [Production readiness](PRODUCTION-READINESS.md). Engineering reports remain external or archived; do not add them to the published package.
 
 For dependency inventories, advisory and lifecycle review, see [Dependency and security maintenance](DEPENDENCY-SECURITY.md).

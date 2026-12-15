@@ -96,7 +96,8 @@
     "scripts/tests/tooling/compatibility-report.test.mjs": "mixed-tooling",
     "scripts/tests/tooling/distribution.test.mjs": "mixed-tooling",
     "scripts/tests/tooling/compatibility-policy.test.mjs": "mixed-tooling",
-    "scripts/tests/tooling/release-pipeline.test.mjs": "mixed-tooling"
+    "scripts/tests/tooling/release-pipeline.test.mjs": "mixed-tooling",
+    "scripts/tests/tooling/consumer-guidance.test.mjs": "mixed-tooling"
   },
   "commands": {
     "audit:contracts": {"layer": "static-audit", "prerequisite": "complete compiled declarations, current metadata and reviewed baseline", "scope": "Conservative public contract comparison; does not establish runtime compatibility or release authorization."},

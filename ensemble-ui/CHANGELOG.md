@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.115
+
+### EUI-12.07 · Migration and integration guidance
+
+- Clarify local tarball installation, registration ownership, controlled Forms, SSR and hydration, theming, upgrade acceptance and rollback. Preserve historical evidence and distinguish representative profiles from final acceptance.
+- Add focused consumer-guide checks against real published declaration entries and native/theme TypeScript examples. Keep package contents, public APIs and dependency resolutions unchanged.
+- Retain release pipeline and both v0.0.113 hotfixes; fresh packed-consumer and release-candidate validation remain open.
+
 ## 0.0.114
 
 ### EUI-12.06 · Automated release pipeline
