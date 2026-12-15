@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.112
+
+### EUI-12.04 · Distribution and publishing strategy
+
+- Review the actual pack inventory, exclude compiled Stencil configuration and internal Angular build README, preserve all public exports and consumer guides.
+- Enforce reviewed pack paths/counts, local Markdown links, raw/compressed budgets and content hashes; run package verification after the prepack build.
+- Add offline distribution and bundle-signal audit. Registry/access, exact bundled notices and final candidate acceptance remain blocked; preserve private package and existing security/licensing guards.
+
 ## 0.0.111
 
 ### EUI-12.03 · Dependency and security audit

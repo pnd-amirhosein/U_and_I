@@ -11,3 +11,5 @@ For the current development workflow and release blockers, see [Production readi
 For dependency inventories, advisory and lifecycle review, see [Dependency and security maintenance](DEPENDENCY-SECURITY.md).
 
 For asset provenance, third-party notices and the strict publication gate, see [Asset licensing](ASSET-LICENSING.md).
+
+- [Distribution and publication policy](DISTRIBUTION.md): repository-maintainer guidance, reviewed package composition and outstanding authorization.

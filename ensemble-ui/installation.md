@@ -29,7 +29,7 @@ npm ci
 npm pack
 ```
 
-`npm pack` invokes `prepack`, which runs the full build including all wrapper outputs and verification. It produces `ensemble-ui-<version>.tgz`. In your existing application directory install the resulting file, replacing the path and VERSION with the actual filename:
+`npm pack` invokes `prepack`, which runs the full build including all wrapper outputs, then verifies the reviewed package inventory. It produces `ensemble-ui-<version>.tgz`. In your existing application directory install the resulting file, replacing the path and VERSION with the actual filename:
 
 ```sh
 npm install /path/to/ensemble-ui-VERSION.tgz

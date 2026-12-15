@@ -1,6 +1,6 @@
 # Repository structure
 
-Current layout: v0.0.109. See [tooling organization](scripts/README.md) and [production readiness](docs/PRODUCTION-READINESS.md) for the maintained build workflow and release boundaries. The phase-specific notes below preserve historical architectural rationale; they are not current acceptance reports.
+Current layout: v0.0.112. In the source repository, see `scripts/README.md` and `docs/PRODUCTION-READINESS.md` for the maintained build workflow and release boundaries. The phase-specific notes below preserve historical architectural rationale; they are not current acceptance reports.
 
 ```text
 EUI/
@@ -231,7 +231,7 @@ See [navigation hardening](docs/NAVIGATION-HARDENING.md). Tab and Stepper preser
 
 ### Calendar hardening (0.0.62)
 
-See [Calendar hardening](docs/CALENDAR-HARDENING.md). Gregorian civil dates, Persian holiday annotations, local day membership, bounded timed geometry and Datepicker accepted selection remain separate contracts. Invalid dates and stale navigation actions cannot poison valid state.
+See the source repository’s `docs/CALENDAR-HARDENING.md` for the historical engineering notes. Gregorian civil dates, Persian holiday annotations, local day membership, bounded timed geometry and Datepicker accepted selection remain separate contracts. Invalid dates and stale navigation actions cannot poison valid state.
 
 EUI-8.03: [Rendering and reactive updates](docs/RENDERING-PERFORMANCE.md). Bounded pure-helper caches and no-op reactive/DOM write avoidance; live consumer data and existing visual contracts are retained.
 

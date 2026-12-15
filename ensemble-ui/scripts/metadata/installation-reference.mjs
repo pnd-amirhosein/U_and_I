@@ -37,7 +37,7 @@ export function inspectInstallation(root,source,guide=read(root,'installation.md
   check(JSON.stringify(Object.keys(contract.peers).sort())===JSON.stringify(Object.keys(pkg.peerDependencies??{}).sort()),'Peer inventory differs');
   for(const name of Object.keys(contract.peers)) check(pkg.peerDependenciesMeta?.[name]?.optional===true,`Peer is not optional: ${name}`);
   check(pkg.private===true,'Private distribution policy changed; review installation guidance');
-  check(pkg.scripts?.prepack==='npm run build','Prepack build policy changed');
+  check(pkg.scripts?.prepack==='npm run build && npm run pack:check','Prepack build policy changed');
   try { check(renderInstallationGuide(guide,renderInstallationTables(pkg,contract))===guide,'Generated installation tables differ'); }
   catch(error) { differences.push(error.message); }
   const migrationKeys=new Set();

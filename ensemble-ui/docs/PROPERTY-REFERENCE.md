@@ -59,7 +59,7 @@ The authoritative shared definitions live in `packages/core/utils/helpers/types.
 | `FeedMode` | `timeLine`, `events`, `comment`, `career` (string enum members, case-sensitive) |
 | `Alert` | `{ message: string; type: 'danger' or 'success' }` |
 | `Validation` | Optional `required`, `minLength`, `maxLength`, `pattern: RegExp`, `custom: (value: string) => boolean or string` (synchronous) |
-| `CalendarEventType` | `startDate: Date`, `dueDate: Date`, `title: string`; local-day membership, see [calendar hardening](CALENDAR-HARDENING.md) |
+| `CalendarEventType` | `startDate: Date`, `dueDate: Date`, `title: string`; local-day membership: positive-duration events overlap the day interval; zero-duration events belong to their local day |
 | `BreadcrumbData` | `id: number`, `title: string`, optional `icon` and `action` callback |
 | `TabData` | Optional `title`, `icon`, `badgeCounter`; older `Title` and `Icon` remain compatible |
 | `TreeData` | `Title: string`, optional `id`, `Action` callback, recursive `Children`; IDs support expansion |

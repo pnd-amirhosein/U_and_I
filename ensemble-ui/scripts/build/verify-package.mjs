@@ -2,7 +2,6 @@ import { readFile, readdir } from 'node:fs/promises';
 import { relative } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 
 import { verifyPackageLayout } from '../_shared/package-layout.mjs';
@@ -10,6 +9,7 @@ import { verifyMetadata } from '../metadata/verify.mjs';
 import { verifyFontDelivery } from '../_shared/font-delivery.mjs';
 import { collectPackageFiles } from '../_shared/package-exports.mjs';
 import { inspectLicenses, inspectPackedLicenses } from '../validation/audit-licenses.mjs';
+import { dryRunPack, inspectPack } from '../validation/audit-distribution.mjs';
 import { log, runMain } from '../_shared/logger.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -64,12 +64,10 @@ await runMain('Package verification', async () => {
 
   if (process.argv.includes('--pack')) {
     log.step('Checking npm tarball contents (dry run; no lifecycle rebuild)');
-    const npm = process.env.npm_execpath;
-    assert.ok(npm, 'Run the pack check with npm run pack:check');
-    const output = execFileSync(process.execPath, [npm, 'pack', '--dry-run', '--ignore-scripts', '--json'], {
-      cwd: ROOT, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024
-    });
-    const [pack] = JSON.parse(output);
+    const pack = dryRunPack(ROOT);
+    const distribution = inspectPack(ROOT, pack);
+    assert.deepEqual(distribution.issues, [], 'Reviewed package inventory failed');
+    log.success(`Reviewed package content SHA-256: ${distribution.contentSha256}`);
     const packed = new Set(pack.files.map(file => file.path));
     verifyPackageLayout(ROOT, packed);
     assert.deepEqual(inspectPackedLicenses(ROOT, packed), [], 'Packed asset/notice integrity failed');

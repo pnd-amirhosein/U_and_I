@@ -161,3 +161,5 @@ Run `npm run --silent audit:licenses` for the read-only asset and lockfile licen
 ### Dependency and security checks
 
 `npm run --silent audit:dependencies` reads all five project locks without network or install. `npm run --silent audit:security` explicitly contacts the approved configured npm registry and fails on findings or unavailable evidence; `npm run --silent verify:security` also requires all static reviews to be resolved. Both licensing and security gates protect npm publication; ordinary builds remain offline. See `docs/DEPENDENCY-SECURITY.md`. Keep reports external.
+
+- `npm run audit:distribution` inventories the actual offline dry-run package, fingerprints files and records bundle import/marker/source-map clues. `pack:check` enforces the reviewed path counts and package budgets; `prepack` runs the full build followed by that check.

@@ -8,3 +8,5 @@ Ensemble UI's root MIT license covers its own code, not independently licensed t
 - Additional icons, framework marks, copied source and bundled dependency notices require provenance/rights review before release. No blanket MIT or trademark permission is asserted. Dependency license declarations are inventoried from the lockfile, not a substitute for complete notices for bundled code.
 
 Do not treat successful development builds, npm dry runs or these notices as release authorization.
+
+The distribution audit records import, marker and source-map clues from existing compiled outputs. Floating UI code indicators and Stencil runtime indicators require exact bundle-to-license reconciliation; external framework imports alone are not proof of bundling. Complete installed license texts and verified notices remain release obligations. This notice is not distribution authorization.

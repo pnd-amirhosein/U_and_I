@@ -93,9 +93,11 @@
     "scripts/tests/tooling/consumer-matrix.test.mjs": "mixed-tooling",
     "scripts/tests/tooling/performance-matrix.test.mjs": "mixed-tooling",
     "scripts/tests/tooling/quality-gates.test.mjs": "mixed-tooling",
-    "scripts/tests/tooling/compatibility-report.test.mjs": "mixed-tooling"
+    "scripts/tests/tooling/compatibility-report.test.mjs": "mixed-tooling",
+    "scripts/tests/tooling/distribution.test.mjs": "mixed-tooling"
   },
   "commands": {
+    "audit:distribution": {"layer": "distribution", "prerequisite": "complete compiled output and local npm", "scope": "Reviewed pack inventory and lexical bundle clues; no freshness or redistribution certification."},
     "audit:dependencies": {"layer": "static-audit", "prerequisite": "five project manifests and lockfiles", "scope": "Read-only inventory and selected advisory matches; not exhaustive."},
     "audit:security": {"layer": "static-audit", "prerequisite": "approved online npm registry", "scope": "Read-only npm audit across five locked projects; unavailable or nonzero findings fail."},
     "verify:security": {"layer": "static-audit", "prerequisite": "approved registry and resolved static findings", "scope": "Fail closed on incomplete online audit or unresolved static dependency reviews."},

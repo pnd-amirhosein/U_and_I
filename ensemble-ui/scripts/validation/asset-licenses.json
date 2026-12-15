@@ -5187,12 +5187,12 @@
   "notices": {
     "licenses/Heroicons-MIT.txt": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
     "licenses/Hubot-Sans-OFL-1.1.txt": "43d27cf5b0599307b38fc901215432276b0bd103ac6c05d79e9bb8b0989c586b",
-    "THIRD-PARTY-NOTICES.md": "6fbb5316a291e95350aadc0aed96dc8fda10eae5c65c477550f50f5b6b1dafa0"
+    "THIRD-PARTY-NOTICES.md": "7fbb54f1849fe5c0f97193de1901fdde113e3bbbe9c6e2fa772902db6b9b9561"
   },
   "releaseReviews": {
     "bundled-dependencies": {
       "status": "blocked",
-      "evidence": "Lockfile declarations are not a verified bundle inventory or complete license notices; inspect actual compiled code and installed license texts in 12.03/12.04."
+      "evidence": "12.04 archived pack audit records import, text-marker and source-map clues; exact fresh bundled code, installed license texts and complete notices remain unverified."
     },
     "source-and-demo-provenance": {
       "status": "blocked",

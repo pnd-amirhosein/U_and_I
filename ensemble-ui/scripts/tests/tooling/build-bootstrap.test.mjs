@@ -32,7 +32,7 @@ test('clean-source build generates core and all wrappers before reading compiled
     ]);
     const prepare = pkg.scripts['build:prepare'].split(' && ');
     assert.deepEqual(prepare.slice(0, 5), ['node scripts/build/check-build-inputs.mjs', 'npm run verify:tokens', 'npm run verify:css', 'npm run verify:accessibility', 'npm run clean']);
-    assert.equal(pkg.scripts.prepack, 'npm run build');
+    assert.equal(pkg.scripts.prepack, 'npm run build && npm run pack:check');
 });
 test('preflight recognizes local Windows and POSIX executables and does not require existing dist', t => {
     for (const platform of ['win32', 'linux']) {
