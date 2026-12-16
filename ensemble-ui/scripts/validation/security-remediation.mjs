@@ -61,6 +61,79 @@ export function proposedManifest(pkg,project,wave=1){
  }
  return result;
 }
+// A retained lock can anchor a mutually exact-peer framework cohort to its
+// previous version (npm 11 ERESOLVE on Angular 20.3.30 -> 20.3.34).
+// Forget only stale cohort roots and their nested subtrees in the disposable
+// seed. npm alone supplies replacement registry records; the original lock
+// remains the basis of direct-drift checks and the complete change report.
+export function refreshFrameworkSeed(lock,project,wave=1){
+ const seed=structuredClone(lock),removed=[];
+ if(wave!==2)return {seed,removed};
+ const pins=directTargets(project,wave),roots=new Set();
+ for(const [name,version] of Object.entries(pins)){
+  const path=`node_modules/${name}`,old=seed.packages[path];
+  if(name.startsWith('@angular/')&&old&&old.version!==version)roots.add(path);
+ }
+ // Vue's runtime/compiler packages move as a coordinated exact-version set.
+ // Do not touch independent @vue/devtools, language-core or tsconfig packages.
+ const vue=seed.packages['node_modules/vue'];
+ if(pins.vue&&vue&&vue.version!==pins.vue){
+  roots.add('node_modules/vue');
+  for(const name of ['compiler-core','compiler-dom','compiler-sfc','compiler-ssr','reactivity','runtime-core','runtime-dom','server-renderer','shared']){
+   const path=`node_modules/@vue/${name}`;
+   if(seed.packages[path]?.version===vue.version)roots.add(path);
+  }
+ }
+ for(const path of Object.keys(seed.packages).sort()){
+  if([...roots].some(root=>path===root||path.startsWith(`${root}/node_modules/`))){
+   removed.push({path,version:seed.packages[path].version??null});delete seed.packages[path];
+  }
+ }
+ return {seed,removed};
+}
+// Only evict stale occurrences covered by the existing major-scoped pins.
+// This includes nested copies; the original and the previous candidate remain
+// immutable. npm must recreate every needed package record from its registry.
+export function refreshScopedSeed(lock,project){
+ const seed=structuredClone(lock),removed=[],pins=waveTwoTargets[project].overrides;
+ const roots=Object.entries(seed.packages).filter(([path,row])=>{
+  if(!path.startsWith('node_modules/')||row.link)return false;
+  const pin=pins[`${row.name??nameOf(path)}@${row.version?.split('.')[0]}`];
+  return typeof pin==='string'&&row.version!==pin;
+ }).map(([path])=>path);
+ for(const path of Object.keys(seed.packages).sort())if(roots.some(root=>path===root||path.startsWith(`${root}/node_modules/`))){
+  removed.push({path,version:seed.packages[path].version??null});delete seed.packages[path];
+ }
+ return {seed,removed};
+}
+// Retry only a complete, fingerprint-matched wave-two resolution with stale
+// scoped pins. Recompute inventory and drift; the report is not authorization.
+export function retrySeed(root,previous,plan=makePlan(root,2)){
+ const dir=externalDirectory(root,previous,{existing:true});
+ const bytes=path=>{const file=join(dir,path);assert.ok(lstatSync(file).isFile()&&!lstatSync(file).isSymbolicLink()&&realpathSync(file)===file,`Invalid retry input: ${path}`);return readFileSync(file);};
+ const report=JSON.parse(bytes('security-resolution-report.json'));
+ assert.equal(report.wave,2,'Retry requires wave two');assert.deepEqual(report.sourceFingerprint,plan.sourceFingerprint,'Retry source fingerprint mismatch');
+ assert.ok(Array.isArray(report.stages)&&Array.isArray(report.onlineAudit)&&report.onlineAudit.length===projects.length,'Incomplete retry report');
+ assert.deepEqual(JSON.parse(bytes(policyPath)),read(root,policyPath),'Retry policy mismatch');
+ const inputs=new Map(),refreshes=new Map();
+ for(const project of projects){
+  assert.ok(report.stages.some(s=>s.project===project&&s.label==='resolve lockfile'&&s.exitCode===0&&!s.error),'Incomplete prior resolution: '+project);
+  const audit=report.onlineAudit.filter(a=>a.project===project);assert.equal(audit.length,1,'Missing or duplicate prior audit: '+project);
+  for(const [name,key] of [['package.json','manifestSha256'],['package-lock.json','lockSha256']]){
+   const path=`${project}/${name}`,data=bytes(path);assert.equal(digest(data),audit[0][key],`Retry fingerprint mismatch: ${path}`);inputs.set(path,data);
+  }
+  const pkg=JSON.parse(inputs.get(`${project}/package.json`)),lock=JSON.parse(inputs.get(`${project}/package-lock.json`));
+  assert.deepEqual(pkg,proposedManifest(read(root,`${project}/package.json`),project,2),'Retry manifest differs from plan: '+project);
+  assert.deepEqual(directDrift(read(root,`${project}/package-lock.json`),lock,pkg,project,2),[],'Unexpected retry direct drift: '+project);
+  refreshes.set(project,refreshScopedSeed(lock,project));
+ }
+ const inventory=inspectDependencies(dir),issues=targetIssues(inventory,2);
+ assert.ok(inventory.inventoryPassed&&!inventory.findings.some(f=>!['advisory','lifecycle-review'].includes(f.kind)),'Retry inventory invalid');
+ assert.ok(issues.length&&issues.every(i=>Object.entries(waveTwoTargets[i.project].overrides).some(([key,pin])=>key===`${i.name}@${i.expected.split('.')[0]}`&&pin===i.expected)&&Array.isArray(i.actual)&&i.actual.length&&i.actual.filter(a=>a.version!==i.expected).every(a=>refreshes.get(i.project).removed.some(r=>r.path===a.path&&r.version===a.version))),'Retry requires only stale scoped target issues');
+ const affected=projects.filter(p=>refreshes.get(p).removed.length);
+ assert.ok(affected.length,'No scoped records to refresh');
+ return {dir,inputs,refreshes,affected,previousFingerprint:fingerprint(dir,paths)};
+}
 export function resolutionArgs(npmCli){
  assert.ok(npmCli&&/[/\\]npm-cli\.js$/i.test(npmCli),'Run through npm run audit:remediation');
  return [npmCli,'install','--package-lock-only','--package-lock=true','--lockfile-version=3','--install-links=false','--audit=false','--fund=false','--strict-peer-deps','--force=false','--legacy-peer-deps=false','--include=dev','--include=optional','--include=peer',...registryFlags];
@@ -122,28 +195,45 @@ export function makePlan(root=ROOT,wave=1){
  assert.ok(inventory.inventoryPassed,'Source inventory invalid');
  return {schema:1,wave,sourceVersion:inventory.sourceVersion,sourceFingerprint:fingerprint(root,[...paths,policyPath]),registry,targets:waveTargets(wave),findings:inventory.findings,lifecycle:lifecycleEvidence(root,inventory),releaseReady:false,scope:'Proposed exact pins and scoped overrides; no package resolution, approval, install or release authorization until explicitly executed and reviewed.'};
 }
-export function resolveCandidate(root,output,{run=spawnSync,npmCli=process.env.npm_execpath,wave=1}={}){
+export function resolveCandidate(root,output,{run=spawnSync,npmCli=process.env.npm_execpath,wave=1,previous=null}={}){
  assert.ok([1,2].includes(wave),'Unknown remediation wave');
  const plan=makePlan(root,wave),args=resolutionArgs(npmCli),destination=externalDirectory(root,output),stages=[],changes=[],drift=[];
- mkdirSync(destination);const report={...plan,scope:'Isolated lockfile-only resolution, no lifecycle execution or installation. Review all manifest/lock changes and validate fresh installs separately.',stages,changes,directDrift:drift,resolutionPassed:false,onlineAuditPassed:false};
+ assert.ok(!previous||wave===2,'Retry requires wave two');
+ const retry=previous?retrySeed(root,previous,plan):null;
+ if(retry)assert.ok(!inside(retry.dir,destination)&&!inside(destination,retry.dir),'Retry output must be separate from previous candidate');
+ mkdirSync(destination);const report={...plan,scope:'Isolated lockfile-only resolution, no lifecycle execution or installation. Review all manifest/lock changes and validate fresh installs separately.',stages,changes,seedRefreshes:[],directDrift:drift,resolutionPassed:false,onlineAuditPassed:false};
+ if(retry)report.retry={previousFingerprint:retry.previousFingerprint,resolvedProjects:retry.affected,reusedProjects:projects.filter(p=>!retry.affected.includes(p))};
  function invoke(project,label,args){
   const r=run(process.execPath,args,{cwd:join(destination,project),encoding:'utf8',timeout:180000,maxBuffer:32*1024*1024,windowsHide:true,shell:false});
   stages.push({project,label,exitCode:r.status??null,error:r.error?.code??null,stdout:r.stdout??'',stderr:r.stderr??''});
   assert.ok(r.status===0&&!r.error&&!r.signal,`${project}: ${label} failed (${r.error?.code??r.signal??r.status})${!r.stdout&&!r.stderr?'; no npm output captured; inspect npm debug log':''}`);return r.stdout;
  }
  try{
-  for(const project of projects){mkdirSync(join(destination,project));write(destination,`${project}/package.json`,proposedManifest(read(root,`${project}/package.json`),project,wave));write(destination,`${project}/package-lock.json`,read(root,`${project}/package-lock.json`));}
+  for(const project of projects){mkdirSync(join(destination,project));if(retry){for(const name of ['package.json','package-lock.json'])writeFileSync(join(destination,project,name),retry.inputs.get(`${project}/${name}`));}else{write(destination,`${project}/package.json`,proposedManifest(read(root,`${project}/package.json`),project,wave));write(destination,`${project}/package-lock.json`,read(root,`${project}/package-lock.json`));}}
   mkdirSync(join(destination,dirname(policyPath)),{recursive:true});write(destination,policyPath,read(root,policyPath));
-  for(const spec of publishedTargets(wave)){
+  const retrySpecs=retry?new Set(retry.affected.flatMap(project=>{const lock=JSON.parse(retry.inputs.get(`${project}/package-lock.json`));return retry.refreshes.get(project).removed.flatMap(row=>{
+   const entry=lock.packages[row.path];
+   const name=entry.name??nameOf(row.path),pin=waveTwoTargets[project].overrides[`${name}@${row.version?.split('.')[0]}`];
+   return typeof pin==='string'?[`${name}@${pin}`]:[];
+  });})):null;
+  for(const spec of publishedTargets(wave).filter(spec=>!retrySpecs||retrySpecs.has(spec))){
    const i=spec.lastIndexOf('@'),name=spec.slice(0,i),version=spec.slice(i+1);
    const data=JSON.parse(invoke('ensemble-ui',`verify published target ${spec}`,[npmCli,'view',spec,'version','dist','--json',...registryFlags]));
    const tarball=`${registry}${name}/-/${name.split('/').at(-1)}-${version}.tgz`;
    validateIntegrityMetadata({version,resolved:tarball},data);
   }
   for(const project of projects){
-   const lockPath=`${project}/package-lock.json`,before=read(root,lockPath),working=read(destination,lockPath);
+   const lockPath=`${project}/package-lock.json`,before=read(root,lockPath);
+   if(retry&&!retry.affected.includes(project)){
+    const after=read(destination,lockPath),pkg=read(destination,`${project}/package.json`);
+    changes.push({project,rows:lockChanges(before,after)});drift.push(...directDrift(before,after,pkg,project,wave).map(row=>({project,...row})));
+    continue;
+   }
+   const {seed:working,removed}=retry?retry.refreshes.get(project):refreshFrameworkSeed(read(destination,lockPath),project,wave);
+   if(removed.length)report.seedRefreshes.push({project,removed});
    for(const finding of plan.findings.filter(f=>f.project===project&&f.kind==='missing-or-invalid-integrity')){
-    const row=working.packages[finding.path],name=row.name??nameOf(finding.path);
+    const row=working.packages[finding.path];if(!row)continue; // npm resolves an evicted record anew
+    const name=row.name??nameOf(finding.path);
     assert.ok(/^(@[a-z0-9._-]+\/)?[a-z0-9._-]+$/i.test(name)&&exact.test(row.version),'Invalid registry identity');
     row.integrity=validateIntegrityMetadata(row,JSON.parse(invoke(project,`registry metadata ${name}@${row.version}`,[npmCli,'view',`${name}@${row.version}`,'version','dist','--json',...registryFlags])));
    }
@@ -167,12 +257,12 @@ export function resolveCandidate(root,output,{run=spawnSync,npmCli=process.env.n
   report.onlineAuditPassed=online.inventoryPassed&&report.onlineAudit.every(p=>p.status==='clean');
   if(!online.inventoryPassed)report.resolutionPassed=false;
  }catch(error){report.error=error.message;}
- try{assert.deepEqual(fingerprint(root,[...paths,policyPath]),plan.sourceFingerprint,'Source inputs changed during resolution');}catch(error){report.resolutionPassed=false;report.onlineAuditPassed=false;report.error=error.message;}
+ try{assert.deepEqual(fingerprint(root,[...paths,policyPath]),plan.sourceFingerprint,'Source inputs changed during resolution');if(retry)assert.deepEqual(fingerprint(retry.dir,paths),retry.previousFingerprint,'Previous candidate changed during retry');}catch(error){report.resolutionPassed=false;report.onlineAuditPassed=false;report.error=error.message;}
  write(destination,'security-resolution-report.json',report);return {destination,resolutionPassed:report.resolutionPassed,onlineAuditPassed:report.onlineAuditPassed,error:report.error??null,releaseReady:false};
 }
 if(process.argv[1]&&realpathSync(process.argv[1])===realpathSync(fileURLToPath(import.meta.url))){
  try{
-  const args=process.argv.slice(2);assert.ok(!args.length||(args.length===1&&args[0]==='--wave2')||(args.length===2&&['--resolve','--resolve-wave2'].includes(args[0])),'Usage: npm run --silent audit:remediation [-- --wave2 | --resolve <new external directory> | --resolve-wave2 <new external directory>]' );
-  const wave=args[0]?.includes('wave2')?2:1;const report=args.length===2?resolveCandidate(ROOT,args[1],{wave}):makePlan(ROOT,wave);console.log(JSON.stringify(report,null,2));if(args.length===2&&(!report.resolutionPassed||!report.onlineAuditPassed))process.exitCode=1;
+  const args=process.argv.slice(2);assert.ok(!args.length||(args.length===1&&args[0]==='--wave2')||(args.length===2&&['--resolve','--resolve-wave2'].includes(args[0]))||(args.length===3&&args[0]==='--retry-wave2'),'Usage: npm run --silent audit:remediation [-- --wave2 | --resolve <new external directory> | --resolve-wave2 <new external directory> | --retry-wave2 <previous candidate> <new external directory>]' );
+  const wave=args[0]?.includes('wave2')?2:1;const report=args.length===3?resolveCandidate(ROOT,args[2],{wave,previous:args[1]}):args.length===2?resolveCandidate(ROOT,args[1],{wave}):makePlan(ROOT,wave);console.log(JSON.stringify(report,null,2));if(args.length>=2&&(!report.resolutionPassed||!report.onlineAuditPassed))process.exitCode=1;
  }catch(error){console.error(error.message);process.exitCode=1;}
 }

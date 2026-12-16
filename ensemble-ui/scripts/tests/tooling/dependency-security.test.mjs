@@ -2,10 +2,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync, realpathSync as realPath } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { digest } from '../../qa/quality/quality-provenance.mjs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inspectDependencies, parseAuditResult, auditCommand, projects, inspectViteRolldown } from '../../validation/audit-dependencies.mjs';
-import { proposedManifest, resolutionArgs, validateIntegrityMetadata, lockChanges, directDrift, makePlan, resolveCandidate, targetIssues, publishedTargets, waveTwoTargets } from '../../validation/security-remediation.mjs';
+import { proposedManifest, resolutionArgs, validateIntegrityMetadata, lockChanges, directDrift, makePlan, resolveCandidate, targetIssues, publishedTargets, waveTwoTargets, refreshFrameworkSeed, refreshScopedSeed, retrySeed } from '../../validation/security-remediation.mjs';
 const root=fileURLToPath(new URL('../../../../',import.meta.url));
 const policyPath='ensemble-ui/scripts/validation/dependency-policy.json';
 const manifest='ensemble-ui/package.json', lock='ensemble-ui/package-lock.json';
@@ -208,6 +209,10 @@ test('wave two collects all five audits even with deferred tar findings, never a
   if(args[1]==='audit'){audits++;return result();}
   assert.equal(args[1],'install');installs++;
   const file=join(opts.cwd,'package-lock.json'),l=read(file),p=read(join(opts.cwd,'package.json')),target=waveTwoTargets[project];
+  const old=read(join(dir,project,'package-lock.json')),refresh=refreshFrameworkSeed(old,project,2);
+  assert.deepEqual(l,refresh.seed);
+  // Synthetic replacements model npm recreating the evicted entries.
+  for(const {path} of refresh.removed)l.packages[path]=structuredClone(old.packages[path]);
   for(const [path,row] of Object.entries(l.packages)){
    const name=path.split('node_modules/').at(-1),major=row.version?.split('.')[0];
    const pin=target.overrides?.[`${name}@${major}`];if(pin)row.version=pin;
@@ -222,5 +227,76 @@ test('wave two collects all five audits even with deferred tar findings, never a
  const report=read(join(out,'security-resolution-report.json'));
  assert.ok(report.candidateFindings.some(f=>f.name==='tar'&&f.severity==='critical'));
  assert.equal(report.blockingFindings.length,0);assert.deepEqual(report.directDrift,[]);
+ assert.deepEqual(report.seedRefreshes.map(r=>r.project),['ensemble-ui','ensemble-angular','ensemble-angular-web','ensemble-vue']);
  assert.deepEqual(makePlan(dir,2).sourceFingerprint,before);
+ // Reproduce the successful npm resolution with two stale scoped occurrences.
+ // Only the two affected showcase locks should need a second npm resolution.
+ for(const project of projects.slice(1,3)){
+  const file=join(out,project,'package-lock.json'),l=read(file);
+  l.packages['node_modules/source-map-js'].version='1.2.1';
+  writeFileSync(file,JSON.stringify(l));
+  report.onlineAudit.find(a=>a.project===project).lockSha256=digest(readFileSync(file));
+ }
+ writeFileSync(join(out,'security-resolution-report.json'),JSON.stringify(report));
+ const prior=retrySeed(dir,out),next=join(parent,'retry');
+ assert.deepEqual(prior.affected,projects.slice(1,3));
+ const file=join(out,'ensemble-react/package-lock.json'),saved=readFileSync(file);
+ writeFileSync(file,Buffer.concat([saved,Buffer.from(' ')]));
+ assert.throws(()=>retrySeed(dir,out),/Retry fingerprint mismatch/);writeFileSync(file,saved);
+ const calls=[];
+ const retried=resolveCandidate(dir,next,{wave:2,previous:out,npmCli:'/local/npm-cli.js',run:(exe,args,opts)=>{
+  const project=opts.cwd.split(/[/\\]/).at(-1);calls.push([project,args[1],args[2]]);
+  assert.ok(args.includes('--ignore-scripts'));
+  if(args[1]==='view')return {status:0,stdout:JSON.stringify({version:'1.2.2',dist:{tarball:'https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.2.tgz',integrity:'sha512-'+'A'.repeat(86)+'=='}})};
+  if(args[1]==='audit')return result();
+  assert.equal(args[1],'install');assert.ok(projects.slice(1,3).includes(project));
+  const file=join(opts.cwd,'package-lock.json'),l=read(file);
+  assert.ok(!l.packages['node_modules/source-map-js']);
+  l.packages['node_modules/source-map-js']={...read(join(out,project,'package-lock.json')).packages['node_modules/source-map-js'],version:'1.2.2'};
+  writeFileSync(file,JSON.stringify(l));return {status:0,stdout:'synthetic only'};
+ }});
+ assert.equal(retried.resolutionPassed,true,retried.error);assert.equal(retried.releaseReady,false);
+ assert.deepEqual(calls.filter(c=>c[1]==='view').map(c=>c[2]),['source-map-js@1.2.2']);
+ assert.deepEqual(calls.filter(c=>c[1]==='install').map(c=>c[0]),projects.slice(1,3));
+ assert.deepEqual(calls.filter(c=>c[1]==='audit').map(c=>c[0]),projects);
+ for(const project of ['ensemble-ui','ensemble-react','ensemble-vue'])assert.deepEqual(readFileSync(join(next,project,'package-lock.json')),readFileSync(join(out,project,'package-lock.json')));
+ assert.deepEqual(retrySeed(dir,out).previousFingerprint,prior.previousFingerprint);
+ assert.deepEqual(makePlan(dir,2).sourceFingerprint,before);
+});
+
+
+test('framework refresh evicts only stale selected cohort roots and their nested records, never source or unrelated rows',()=>{
+ for(const project of projects){
+  const original=read(join(root,project,'package-lock.json')),snapshot=structuredClone(original);
+  const {seed,removed}=refreshFrameworkSeed(original,project,2);
+  assert.deepEqual(original,snapshot);assert.deepEqual(seed.packages[''],original.packages['']);
+  assert.deepEqual(refreshFrameworkSeed(original,project,1),{seed:original,removed:[]});
+  for(const [path,row] of Object.entries(original.packages)){
+   if(!removed.some(r=>r.path===path))assert.deepEqual(seed.packages[path],row);
+   else assert.ok(!Object.hasOwn(seed.packages,path));
+  }
+  if(project==='ensemble-react')assert.equal(removed.length,0);
+  if(project==='ensemble-vue'){
+   assert.ok(removed.some(r=>r.path==='node_modules/@vue/server-renderer'));
+   for(const name of ['devtools-api','devtools-kit','language-core','tsconfig'])assert.deepEqual(seed.packages[`node_modules/@vue/${name}`],original.packages[`node_modules/@vue/${name}`]);
+  }
+  if(project==='ensemble-ui'||project.startsWith('ensemble-angular')){
+   assert.ok(removed.some(r=>r.path==='node_modules/@angular/forms'));
+   assert.ok(removed.some(r=>r.path==='node_modules/@angular/core'));
+   assert.ok(removed.every(r=>r.path.startsWith('node_modules/@angular/')));
+  }
+ }
+ const original={packages:{'':{},'node_modules/@angular/core':{version:'20.3.30'},'node_modules/@angular/core/node_modules/helper':{version:'1.0.0'},'node_modules/@angular/core-extra':{version:'20.3.30'},'node_modules/@angular/common':{version:'20.3.34'},'node_modules/helper':{version:'2.0.0'}}};
+ const {seed,removed}=refreshFrameworkSeed(original,'ensemble-ui',2);
+ assert.deepEqual(removed.map(r=>r.path),['node_modules/@angular/core','node_modules/@angular/core/node_modules/helper']);
+ assert.equal(seed.packages['node_modules/@angular/common'].version,'20.3.34');assert.equal(seed.packages['node_modules/@angular/core-extra'].version,'20.3.30');assert.equal(seed.packages['node_modules/helper'].version,'2.0.0');
+});
+
+
+test('scoped retry refresh removes stale matching major records and nested subtrees only',()=>{
+ const original={packages:{'':{},'node_modules/immutable':{version:'5.1.4'},'node_modules/source-map-js':{version:'1.2.1'},'node_modules/micromatch/node_modules/picomatch':{version:'2.3.1'},'node_modules/micromatch/node_modules/picomatch/node_modules/child':{version:'1.0.0'},'node_modules/picomatch':{version:'4.0.7'},'node_modules/immutable-old':{version:'5.1.4'},'node_modules/sass/node_modules/immutable':{version:'4.3.7'},'node_modules/other':{version:'1.0.0'}}};
+ const snapshot=structuredClone(original),{seed,removed}=refreshScopedSeed(original,'ensemble-angular');
+ assert.deepEqual(original,snapshot);assert.deepEqual(removed.map(r=>r.path),['node_modules/immutable','node_modules/micromatch/node_modules/picomatch','node_modules/micromatch/node_modules/picomatch/node_modules/child','node_modules/source-map-js']);
+ assert.deepEqual(Object.keys(seed.packages),['','node_modules/picomatch','node_modules/immutable-old','node_modules/sass/node_modules/immutable','node_modules/other']);
+ assert.deepEqual(refreshScopedSeed(original,'ensemble-react'),{seed:original,removed:[]});
 });
