@@ -6,7 +6,7 @@ import { digest } from '../../qa/quality/quality-provenance.mjs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inspectDependencies, parseAuditResult, auditCommand, projects, inspectViteRolldown } from '../../validation/audit-dependencies.mjs';
-import { proposedManifest, resolutionArgs, validateIntegrityMetadata, lockChanges, directDrift, makePlan, resolveCandidate, targetIssues, publishedTargets, waveTwoTargets, refreshFrameworkSeed, refreshScopedSeed, retrySeed } from '../../validation/security-remediation.mjs';
+import { proposedManifest, resolutionArgs, validateIntegrityMetadata, lockChanges, directDrift, makePlan, resolveCandidate, targetIssues, publishedTargets, waveTwoTargets, refreshFrameworkSeed, refreshScopedSeed, retrySeed, waveThreeTargets, refreshThirdSeed } from '../../validation/security-remediation.mjs';
 const root=fileURLToPath(new URL('../../../../',import.meta.url));
 const policyPath='ensemble-ui/scripts/validation/dependency-policy.json';
 const manifest='ensemble-ui/package.json', lock='ensemble-ui/package-lock.json';
@@ -320,11 +320,82 @@ test('scoped retry refresh removes stale matching major records and nested subtr
 test('second-wave adopted locks preserve selected targets and linked producer headers',()=>{
  const inv=inspectDependencies(root),producer=read(join(root,manifest));
  assert.equal(inv.inventoryPassed,true);assert.deepEqual(targetIssues(inv,2),[]);
- assert.ok(inv.findings.every(f=>f.kind==='lifecycle-review'||f.kind==='advisory'&&f.name==='tar'));
+ assert.ok(inv.findings.every(f=>['lifecycle-review','advisory'].includes(f.kind)));assert.ok(inv.findings.some(f=>f.name==='tar'));assert.ok(!inv.findings.some(f=>f.name==='vite'||f.name==='cross-spawn'||f.name==='postcss'));
  assert.equal(inv.releaseReady,false);
  for(const project of projects.slice(1)){
   const linked=read(join(root,project,'package-lock.json')).packages['../ensemble-ui'];
   assert.equal(linked.version,producer.version);
   for(const field of ['dependencies','devDependencies','peerDependencies','peerDependenciesMeta','engines'])assert.deepEqual(linked[field],producer[field]);
  }
+});
+
+test('third wave changes only reviewed candidate fields and retains earlier pins and consumer contract',()=>{
+ for(const project of projects){
+  const pkg=read(join(root,project,'package.json')),next=proposedManifest(pkg,project,3);
+  for(const key of ['scripts','peerDependencies','peerDependenciesMeta','exports','files','private','engines'])assert.deepEqual(next[key],pkg[key]);
+  for(const [name,value] of Object.entries(pkg.overrides??{}))assert.deepEqual(next.overrides[name],value);
+  assert.ok(!Object.keys(next.overrides??{}).some(n=>/^(tar|glob|css-what|minimatch@10)(@|$)/.test(n)));
+  if(project==='ensemble-ui'){assert.equal(next.devDependencies.puppeteer,'26.2.0');assert.deepEqual(next.dependencies,pkg.dependencies);}
+  if(project==='ensemble-react')assert.equal(next.dependencies['react-router'],'7.18.5');
+  if(project==='ensemble-vue')assert.deepEqual(next,pkg);
+ }
+ const specs=publishedTargets(3);assert.ok(specs.includes('puppeteer@26.2.0'));assert.ok(specs.includes('semver@7.8.6'));assert.ok(specs.includes('tmp@0.2.7'));assert.ok(!specs.some(s=>s.startsWith('vite@')||s.startsWith('tar@')));
+ assert.equal(makePlan(root,3).wave,3);assert.equal(makePlan(root,3).releaseReady,false);
+ assert.ok(resolutionArgs('/local/npm-cli.js',3).includes('--engine-strict=true'));assert.ok(!resolutionArgs('/local/npm-cli.js',2).includes('--engine-strict=true'));
+});
+test('third-wave seed refresh evicts only reviewed stale roots and the browser cohort',()=>{
+ const original=read(join(root,'ensemble-ui','package-lock.json')),snapshot=structuredClone(original);
+ const {seed,removed}=refreshThirdSeed(original,'ensemble-ui');
+ assert.deepEqual(original,snapshot);assert.ok(removed.some(r=>r.path==='node_modules/puppeteer'));assert.ok(removed.some(r=>r.path==='node_modules/puppeteer-core'));assert.ok(removed.some(r=>r.path==='node_modules/@puppeteer/browsers'));
+ assert.ok(removed.some(r=>r.path==='node_modules/@babel/core/node_modules/semver'));
+ for(const name of ['@angular/core','@stencil/core','typescript','glob','minimatch','tslib'])assert.deepEqual(seed.packages[`node_modules/${name}`],original.packages[`node_modules/${name}`]);
+ const vue=read(join(root,'ensemble-vue','package-lock.json'));assert.deepEqual(refreshThirdSeed(vue,'ensemble-vue'),{seed:vue,removed:[]});
+});
+test('new policy catches both semver branches, remaining tar and tmp 0.2.6 without claiming clearance',t=>{
+ const {dir,edit}=fixture(t);edit('ensemble-angular/package-lock.json',l=>{l.packages['node_modules/tmp'].version='0.2.6';});
+ const inv=inspectDependencies(dir),semver=inv.findings.filter(f=>f.id==='GHSA-rfgr-cjwv-66j6');
+ assert.ok(semver.some(f=>f.version==='6.3.1'));assert.ok(semver.some(f=>f.version==='7.7.2'||f.version==='7.8.5'));
+ assert.ok(inv.findings.some(f=>f.id==='GHSA-7c78-jf6q-g5cm'));assert.ok(inv.findings.some(f=>f.name==='tar'));assert.equal(inv.releaseReady,false);
+});
+test('third-wave preflight fails closed before any resolution if a registry version is missing',t=>{
+ const {dir}=fixture(t),parent=mkdtempSync(join(tmpdir(),'eui-wave3-preflight-'));t.after(()=>rmSync(parent,{recursive:true,force:true}));
+ const before=makePlan(dir,3).sourceFingerprint,calls=[];
+ const out=join(parent,'candidate'),r=resolveCandidate(dir,out,{wave:3,npmCli:'/local/npm-cli.js',run:(exe,args)=>{calls.push(args[1]);return {status:1,stderr:'synthetic ETARGET',stdout:''};}});
+ assert.deepEqual(calls,['view']);assert.equal(r.resolutionPassed,false);assert.equal(r.onlineAuditPassed,false);assert.match(r.error,/verify published target/);assert.equal(r.releaseReady,false);
+ assert.deepEqual(makePlan(dir,3).sourceFingerprint,before);assert.equal(read(join(out,'security-resolution-report.json')).stages[0].stderr,'synthetic ETARGET');
+});
+// Simulate registry-generated rows, not a real install. Keep a second run with
+// a stale prior-wave target and a stale linked producer record to prove rejection.
+test('third-wave resolution preserves deferred major migrations and rejects prior-wave regressions and stale links',t=>{
+ const {dir}=fixture(t),parent=mkdtempSync(join(tmpdir(),'eui-wave3-'));t.after(()=>rmSync(parent,{recursive:true,force:true}));
+ const before=makePlan(dir,3).sourceFingerprint;
+ for(const breakCandidate of [false,true]){
+  const out=join(parent,breakCandidate?'bad':'good'),calls=[];
+  const r=resolveCandidate(dir,out,{wave:3,npmCli:'/local/npm-cli.js',run:(exe,args,opts)=>{
+   const project=opts.cwd.split(/[/\\]/).at(-1);calls.push([project,args[1]]);assert.ok(args.includes('--ignore-scripts'));
+   if(args[1]==='view'){const spec=args[2],i=spec.lastIndexOf('@'),name=spec.slice(0,i),version=spec.slice(i+1);return {status:0,stdout:JSON.stringify({version,dist:{tarball:`https://registry.npmjs.org/${name}/-/${name.split('/').at(-1)}-${version}.tgz`,integrity:'sha512-'+'A'.repeat(86)+'=='}})};}
+   if(args[1]==='audit')return result();
+   assert.equal(args[1],'install');assert.ok(args.includes('--engine-strict=true'));
+   const file=join(opts.cwd,'package-lock.json'),l=read(file),p=read(join(opts.cwd,'package.json')),target=waveThreeTargets[project],old=read(join(dir,project,'package-lock.json'));
+   assert.deepEqual(l,refreshThirdSeed(old,project).seed);
+   for(const {path} of refreshThirdSeed(old,project).removed)l.packages[path]=structuredClone(old.packages[path]);
+   for(const [path,row] of Object.entries(l.packages)){
+    const name=path.split('node_modules/').at(-1),major=row.version?.split('.')[0],pin=target.overrides?.[`${name}@${major}`];if(pin)row.version=pin;
+    if(path===`node_modules/${name}`){const direct=target.dependencies?.[name]??target.devDependencies?.[name];if(direct)row.version=direct;}
+    if(project==='ensemble-ui'&&['basic-ftp','extract-zip','zod'].includes(name)){delete l.packages[path];}
+   }
+   for(const field of ['dependencies','devDependencies'])l.packages[''][field]=p[field];
+   if(project!=='ensemble-ui'&&!(breakCandidate&&project==='ensemble-vue')){
+    const producer=read(join(out,'ensemble-ui/package.json'));for(const field of ['version','dependencies','devDependencies','peerDependencies','peerDependenciesMeta','engines'])l.packages['../ensemble-ui'][field]=producer[field];
+   }
+   if(breakCandidate&&project==='ensemble-angular')l.packages['node_modules/vite'].version='7.1.11';
+   writeFileSync(file,JSON.stringify(l));return {status:0,stdout:'synthetic only'};
+  }});
+  const evidence=read(join(out,'security-resolution-report.json'));
+  assert.equal(calls.filter(c=>c[1]==='install').length,5);assert.equal(calls.filter(c=>c[1]==='audit').length,5);assert.equal(r.releaseReady,false);
+  assert.ok(evidence.candidateFindings.some(f=>f.name==='tar'));assert.ok(evidence.candidateFindings.some(f=>f.name==='glob'));
+  if(!breakCandidate){assert.equal(r.resolutionPassed,true,JSON.stringify({error:r.error,targets:evidence.targetIssues,blocking:evidence.blockingFindings,link:evidence.linkedProducerIssues}));assert.deepEqual(evidence.targetIssues,[]);assert.deepEqual(evidence.linkedProducerIssues,[]);}
+  else{assert.equal(r.resolutionPassed,false);assert.ok(evidence.targetIssues.some(f=>f.name==='vite'));assert.ok(evidence.linkedProducerIssues.some(f=>f.project==='ensemble-vue'));}
+ }
+ assert.deepEqual(makePlan(dir,3).sourceFingerprint,before);
 });

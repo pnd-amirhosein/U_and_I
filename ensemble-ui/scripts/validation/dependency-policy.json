@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "reviewedDate": "2026-12-16",
-  "scope": "Selected reviewed advisory ranges only. Online registry audit and installed/bundled review remain mandatory. Lifecycle approvals must identify exact path, version, integrity and review evidence. Includes selected stable-version intervals from the v0.0.119 registry report; not all affected branches or advisories. Wave two adds selected stable intervals from EUI-120-security.json (2026-12-16); prerelease intervals are not modeled, registry audit remains mandatory.",
+  "scope": "Selected reviewed advisory ranges only. Online registry audit and installed/bundled review remain mandatory. Lifecycle approvals must identify exact path, version, integrity and review evidence. Includes selected stable-version intervals from the v0.0.119 registry report; not all affected branches or advisories. Wave two adds selected stable intervals from EUI-120-security.json (2026-12-16); prerelease intervals are not modeled, registry audit remains mandatory. Wave three adds stable advisory intervals from the reviewed v0.0.122 candidate and the reviewed semver/tmp follow-up ranges. Live audits remain mandatory.",
   "advisories": [
     {
       "id": "GHSA-7fh5-64p2-3v2j",
@@ -1241,6 +1241,681 @@
       "ranges": [
         {
           "maxExclusive": "3.5.42"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c475-qrg2-pj4r",
+      "name": "basic-ftp",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-c475-qrg2-pj4r",
+      "ranges": [
+        {
+          "maxExclusive": "6.2.1"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5pm8-86m8-9m6r",
+      "name": "basic-ftp",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-5pm8-86m8-9m6r",
+      "ranges": [
+        {
+          "maxExclusive": "6.2.4"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r4jh-29pc-gfqr",
+      "name": "basic-ftp",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-r4jh-29pc-gfqr",
+      "ranges": [
+        {
+          "maxExclusive": "6.2.3"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q2hr-2g5m-vwhr",
+      "name": "brace-expansion",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-q2hr-2g5m-vwhr",
+      "ranges": [
+        {
+          "maxExclusive": "1.1.21"
+        },
+        {
+          "min": "4.0.0",
+          "maxExclusive": "5.0.12"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qhr7-859c-m2p7",
+      "name": "brace-expansion",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-qhr7-859c-m2p7",
+      "ranges": [
+        {
+          "maxExclusive": "1.1.20"
+        },
+        {
+          "min": "4.0.0",
+          "maxExclusive": "5.0.11"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6j4f-fj2g-mc7p",
+      "name": "brace-expansion",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-6j4f-fj2g-mc7p",
+      "ranges": [
+        {
+          "maxExclusive": "1.1.19"
+        },
+        {
+          "min": "4.0.0",
+          "maxExclusive": "5.0.10"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4x64-245j-54h4",
+      "name": "css-what",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-4x64-245j-54h4",
+      "ranges": [
+        {
+          "min": "3.0.0",
+          "maxExclusive": "8.1.0"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-2xp8-p559-r942",
+      "name": "css-what",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-2xp8-p559-r942",
+      "ranges": [
+        {
+          "min": "2.0.0",
+          "maxExclusive": "8.1.0"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9j36-46c5-8qff",
+      "name": "css-what",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-9j36-46c5-8qff",
+      "ranges": [
+        {
+          "min": "3.0.0",
+          "maxExclusive": "8.1.0"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-jmr9-qjv8-65gv",
+      "name": "extract-zip",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-jmr9-qjv8-65gv",
+      "ranges": [
+        {
+          "maxExclusive": "2.0.2"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7pqw-9j4j-h8q3",
+      "name": "extract-zip",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-7pqw-9j4j-h8q3",
+      "ranges": [
+        {
+          "maxExclusive": "2.0.2"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "name": "glob",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+      "ranges": [
+        {
+          "maxExclusive": "14.0.6"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-j6r3-76f7-8jcv",
+      "name": "ip-address",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-j6r3-76f7-8jcv",
+      "ranges": [
+        {
+          "maxExclusive": "10.7.1"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-h3mg-xc3c-68pw",
+      "name": "ip-address",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-h3mg-xc3c-68pw",
+      "ranges": [
+        {
+          "maxExclusive": "10.7.1"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rxp7-6hxx-x8q5",
+      "name": "ip-address",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-rxp7-6hxx-x8q5",
+      "ranges": [
+        {
+          "maxExclusive": "10.7.4"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "name": "minimatch",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+      "ranges": [
+        {
+          "min": "7.0.0",
+          "maxExclusive": "11.0.1"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "name": "minimatch",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+      "ranges": [
+        {
+          "min": "7.4.0",
+          "maxExclusive": "11.0.8"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4p3w-j4w9-5jqw",
+      "name": "moment",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-4p3w-j4w9-5jqw",
+      "ranges": [
+        {
+          "min": "2.29.2",
+          "maxExclusive": "2.31.0"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rj75-hqrm-r3gf",
+      "name": "postcss-selector-parser",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-rj75-hqrm-r3gf",
+      "ranges": [
+        {
+          "min": "7.0.0",
+          "maxExclusive": "7.1.6"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "name": "semver",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+      "ranges": [
+        {
+          "min": "7.0.0",
+          "maxExclusive": "7.8.6"
+        },
+        {
+          "min": "6.0.0",
+          "maxExclusive": "6.3.2"
+        },
+        {
+          "maxExclusive": "5.7.3"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mrhx-c7xc-m3w5",
+      "name": "zod",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5",
+      "ranges": [
+        {
+          "maxExclusive": "4.6.6"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7h2j-956f-4vf2",
+      "name": "@isaacs/brace-expansion",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-7h2j-956f-4vf2",
+      "ranges": [
+        {
+          "maxExclusive": "5.0.1"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-w5vr-8v7q-w6rv",
+      "name": "baseline-browser-mapping",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-w5vr-8v7q-w6rv",
+      "ranges": [
+        {
+          "min": "2.0.0",
+          "maxExclusive": "2.11.0"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-v422-hmwv-36x6",
+      "name": "body-parser",
+      "severity": "low",
+      "url": "https://github.com/advisories/GHSA-v422-hmwv-36x6",
+      "ranges": [
+        {
+          "maxExclusive": "1.20.6"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-27r3-jxmh-p828",
+      "name": "body-parser",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-27r3-jxmh-p828",
+      "ranges": [
+        {
+          "maxExclusive": "1.20.9"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-f886-m6hf-6m8v",
+      "name": "brace-expansion",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-f886-m6hf-6m8v",
+      "ranges": [
+        {
+          "maxExclusive": "1.1.13"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3jxr-9vmj-r5cp",
+      "name": "brace-expansion",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-3jxr-9vmj-r5cp",
+      "ranges": [
+        {
+          "maxExclusive": "1.1.16"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mh99-v99m-4gvg",
+      "name": "brace-expansion",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-mh99-v99m-4gvg",
+      "ranges": [
+        {
+          "maxExclusive": "1.1.17"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rgw5-rvv9-x895",
+      "name": "brace-expansion",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-rgw5-rvv9-x895",
+      "ranges": [
+        {
+          "maxExclusive": "1.1.18"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c83g-rgw3-j3cx",
+      "name": "browserslist",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-c83g-rgw3-j3cx",
+      "ranges": [
+        {
+          "maxExclusive": "4.28.7"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-73wf-gq98-2v4g",
+      "name": "browserslist",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-73wf-gq98-2v4g",
+      "ranges": [
+        {
+          "maxExclusive": "4.28.7"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r4q5-vmmm-2653",
+      "name": "follow-redirects",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-r4q5-vmmm-2653",
+      "ranges": [
+        {
+          "maxExclusive": "1.15.12"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qxr8-q827-836c",
+      "name": "glob",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-qxr8-q827-836c",
+      "ranges": [
+        {
+          "min": "13.0.5",
+          "maxExclusive": "14.0.6"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3ppc-4f35-3m26",
+      "name": "minimatch",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-3ppc-4f35-3m26",
+      "ranges": [
+        {
+          "maxExclusive": "3.1.3"
+        },
+        {
+          "min": "10.0.0",
+          "maxExclusive": "10.2.1"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7r86-cg39-jmmj",
+      "name": "minimatch",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-7r86-cg39-jmmj",
+      "ranges": [
+        {
+          "maxExclusive": "3.1.3"
+        },
+        {
+          "min": "10.0.0",
+          "maxExclusive": "10.2.3"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-23c5-xmqv-rm74",
+      "name": "minimatch",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-23c5-xmqv-rm74",
+      "ranges": [
+        {
+          "maxExclusive": "3.1.4"
+        },
+        {
+          "min": "10.0.0",
+          "maxExclusive": "10.2.3"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-w7fw-mjwx-w883",
+      "name": "qs",
+      "severity": "low",
+      "url": "https://github.com/advisories/GHSA-w7fw-mjwx-w883",
+      "ranges": [
+        {
+          "min": "6.7.0",
+          "maxExclusive": "6.14.2"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6rw7-vpxm-498p",
+      "name": "qs",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-6rw7-vpxm-498p",
+      "ranges": [
+        {
+          "maxExclusive": "6.14.1"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q8mj-m7cp-5q26",
+      "name": "qs",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-q8mj-m7cp-5q26",
+      "ranges": [
+        {
+          "min": "6.11.1",
+          "maxExclusive": "6.15.2"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4mjr-xmp4-gh2g",
+      "name": "qs",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-4mjr-xmp4-gh2g",
+      "ranges": [
+        {
+          "min": "2.2.5",
+          "maxExclusive": "6.16.0"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6pq8-jhm2-2vcw",
+      "name": "qs",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-6pq8-jhm2-2vcw",
+      "ranges": [
+        {
+          "min": "6.7.0",
+          "maxExclusive": "6.16.1"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-25mm-r35j-6hgm",
+      "name": "tar",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-25mm-r35j-6hgm",
+      "ranges": [
+        {
+          "min": "7.5.22",
+          "maxExclusive": "8.0.0"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-jmj2-9c5q-vw73",
+      "name": "tar",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-jmj2-9c5q-vw73",
+      "ranges": [
+        {
+          "min": "7.5.5",
+          "maxExclusive": "8.0.0"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6wwr-g865-f46r",
+      "name": "tar",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-6wwr-g865-f46r",
+      "ranges": [
+        {
+          "min": "7.5.22",
+          "maxExclusive": "8.0.0"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4pf9-5fpx-xmr6",
+      "name": "tar",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-4pf9-5fpx-xmr6",
+      "ranges": [
+        {
+          "min": "7.5.5",
+          "maxExclusive": "8.0.0"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3wwj-8j6r-q339",
+      "name": "tar",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-3wwj-8j6r-q339",
+      "ranges": [
+        {
+          "min": "7.5.5",
+          "maxExclusive": "8.0.0"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-98v3-7xjr-fg83",
+      "name": "tar",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-98v3-7xjr-fg83",
+      "ranges": [
+        {
+          "min": "7.5.22",
+          "maxExclusive": "8.0.0"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-72fp-85cc-g945",
+      "name": "tar",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-72fp-85cc-g945",
+      "ranges": [
+        {
+          "min": "7.5.22",
+          "maxExclusive": "8.0.0"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-ph9p-34f9-6g65",
+      "name": "tmp",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-ph9p-34f9-6g65",
+      "ranges": [
+        {
+          "maxExclusive": "0.2.6"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-2rq8-3rm6-2w8f",
+      "name": "react-router",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-2rq8-3rm6-2w8f",
+      "ranges": [
+        {
+          "min": "7.0.0",
+          "maxExclusive": "7.18.5"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qhgm-jj2j-75wj",
+      "name": "react-router",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-qhgm-jj2j-75wj",
+      "ranges": [
+        {
+          "min": "7.0.0",
+          "maxExclusive": "7.18.5"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mjj8-rxh9-q8f5",
+      "name": "react-router",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-mjj8-rxh9-q8f5",
+      "ranges": [
+        {
+          "min": "7.11.0",
+          "maxExclusive": "7.18.4"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7m2v-44vx-v55w",
+      "name": "react-router",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-7m2v-44vx-v55w",
+      "ranges": [
+        {
+          "min": "6.4.0",
+          "maxExclusive": "7.18.3"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-x8j4-g9rr-8j87",
+      "name": "react-router",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-x8j4-g9rr-8j87",
+      "ranges": [
+        {
+          "min": "6.0.0",
+          "maxExclusive": "7.18.3"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-8wpx-2pj4-ggvx",
+      "name": "react-router",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-8wpx-2pj4-ggvx",
+      "ranges": [
+        {
+          "min": "7.12.0",
+          "maxExclusive": "7.18.3"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7c78-jf6q-g5cm",
+      "name": "tmp",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-7c78-jf6q-g5cm",
+      "ranges": [
+        {
+          "min": "0.2.6",
+          "maxExclusive": "0.2.7"
         }
       ]
     }

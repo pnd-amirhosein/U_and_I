@@ -34,7 +34,7 @@ await runMain(label, async () => {
     // when it is available; otherwise Karma resolves its normal Chrome path.
     try {
       const {default: puppeteer} = await import('puppeteer');
-      const executable = puppeteer.executablePath();
+      const executable = await puppeteer.executablePath();
       if (existsSync(executable)) env.CHROME_BIN = executable;
     } catch { /* system Chrome or explicitly configured CHROME_BIN */ }
   }

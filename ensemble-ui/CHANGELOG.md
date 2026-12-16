@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.123
+
+- EUI-12.09.03C: stage third-wave security targets, including a proposed Puppeteer major migration, React Router patch and scoped compatible dependency updates. Expand the offline policy from the actual second-wave audit, preserve previous target gates and refresh stale candidate entries before npm resolution. No dependency adoption or release clearance yet.
+
 ## 0.0.122
 
 - EUI-12.09.03C: adopt the reviewed second-wave registry lockfiles, including coordinated Angular and Vue patches and corrected scoped overrides. Preserve existing API contracts, private distribution and strict release gates. Remaining tar advisories, other online findings, lifecycle review and fresh installation/build validation remain open.
