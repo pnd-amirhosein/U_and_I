@@ -175,8 +175,12 @@ test('wave two preserves public producer dependencies and all existing overrides
  assert.ok(publishedTargets(2).includes('cross-spawn@7.1.1'));assert.ok(!publishedTargets(2).some(p=>p.startsWith('cross-spawn@7@')));
  assert.equal(makePlan(root,2).wave,2);assert.equal(makePlan(root,2).releaseReady,false);
 });
-test('wave two detects unresolved scoped transitive pins and missing aligned direct versions',()=>{
- const inventory=inspectDependencies(root);const issues=targetIssues(inventory,2);
+test('wave two detects unresolved scoped transitive pins and missing aligned direct versions',t=>{
+ const {dir,edit}=fixture(t);
+ edit(lock,l=>{l.packages['node_modules/cross-spawn'].version='7.0.6';});
+ edit('ensemble-angular/package-lock.json',l=>{l.packages['node_modules/@angular/core'].version='20.3.7';});
+ edit('ensemble-vue/package-lock.json',l=>{l.packages['node_modules/vue'].version='3.5.41';});
+ const inventory=inspectDependencies(dir);const issues=targetIssues(inventory,2);
  assert.ok(issues.some(i=>i.project==='ensemble-ui'&&i.name==='cross-spawn'));
  assert.ok(issues.some(i=>i.project==='ensemble-angular'&&i.name==='@angular/core'));
  const row=inventory.projects.find(p=>p.project==='ensemble-vue');
@@ -190,13 +194,20 @@ test('wave two does not accept a missing target or unrelated direct drift',()=>{
  const drift=directDrift(before,after,proposedManifest(p,'ensemble-angular',2),'ensemble-angular',2);
  assert.ok(drift.some(d=>d.name==='typescript'));assert.ok(!drift.some(d=>d.name==='@angular/core'));
 });
-test('wave two retains tar 8 migration blockers and flags the new source-map-js and Vue advisory ranges',()=>{
- const inv=inspectDependencies(root);assert.equal(inv.releaseReady,false);
+test('wave two retains tar 8 migration blockers and flags the new source-map-js and Vue advisory ranges',t=>{
+ const {dir,edit}=fixture(t);
+ edit(lock,l=>{l.packages['node_modules/@angular/common'].version='20.3.30';l.packages['node_modules/source-map-js'].version='1.2.1';});
+ edit('ensemble-vue/package-lock.json',l=>{l.packages['node_modules/vue'].version='3.5.41';l.packages['node_modules/@vue/server-renderer'].version='3.5.41';});
+ const inv=inspectDependencies(dir);assert.equal(inv.releaseReady,false);
  for(const id of ['GHSA-7c32-79xj-j3jp','GHSA-68fv-2mgg-jv7q','GHSA-g2v6-rqmx-r4w6','GHSA-jfgx-762w-99vr'])assert.ok(inv.findings.some(f=>f.id===id),id);
 });
 
 test('wave two collects all five audits even with deferred tar findings, never authorizes release',t=>{
- const {dir}=fixture(t),parent=mkdtempSync(join(tmpdir(),'eui-wave2-'));t.after(()=>rmSync(parent,{recursive:true,force:true}));
+ const {dir,edit}=fixture(t),parent=mkdtempSync(join(tmpdir(),'eui-wave2-'));t.after(()=>rmSync(parent,{recursive:true,force:true}));
+ // Synthetic stale cohort and tar inputs keep the regression meaningful after adoption.
+ for(const project of projects.slice(0,3))edit(`${project}/package-lock.json`,l=>{l.packages['node_modules/@angular/core'].version='20.3.30';});
+ edit('ensemble-vue/package-lock.json',l=>{l.packages['node_modules/vue'].version='3.5.41';l.packages['node_modules/@vue/server-renderer'].version='3.5.41';});
+ edit('ensemble-angular/package-lock.json',l=>{l.packages['node_modules/tar'].version='6.2.1';});
  const out=join(parent,'candidate'),before=makePlan(dir,2).sourceFingerprint;
  let audits=0,installs=0;
  const r=resolveCandidate(dir,out,{wave:2,npmCli:'/local/npm-cli.js',run:(exe,args,opts)=>{
@@ -267,7 +278,10 @@ test('wave two collects all five audits even with deferred tar findings, never a
 
 test('framework refresh evicts only stale selected cohort roots and their nested records, never source or unrelated rows',()=>{
  for(const project of projects){
-  const original=read(join(root,project,'package-lock.json')),snapshot=structuredClone(original);
+  const original=read(join(root,project,'package-lock.json'));
+  if(project==='ensemble-ui'||project.startsWith('ensemble-angular'))for(const name of ['core','forms'])original.packages[`node_modules/@angular/${name}`].version='20.3.30';
+  if(project==='ensemble-vue')for(const name of ['vue','@vue/server-renderer'])original.packages[`node_modules/${name}`].version='3.5.41';
+  const snapshot=structuredClone(original);
   const {seed,removed}=refreshFrameworkSeed(original,project,2);
   assert.deepEqual(original,snapshot);assert.deepEqual(seed.packages[''],original.packages['']);
   assert.deepEqual(refreshFrameworkSeed(original,project,1),{seed:original,removed:[]});
@@ -299,4 +313,18 @@ test('scoped retry refresh removes stale matching major records and nested subtr
  assert.deepEqual(original,snapshot);assert.deepEqual(removed.map(r=>r.path),['node_modules/immutable','node_modules/micromatch/node_modules/picomatch','node_modules/micromatch/node_modules/picomatch/node_modules/child','node_modules/source-map-js']);
  assert.deepEqual(Object.keys(seed.packages),['','node_modules/picomatch','node_modules/immutable-old','node_modules/sass/node_modules/immutable','node_modules/other']);
  assert.deepEqual(refreshScopedSeed(original,'ensemble-react'),{seed:original,removed:[]});
+});
+
+// The adopted source passes every selected wave-two target without treating
+// the remaining security findings as approved.
+test('second-wave adopted locks preserve selected targets and linked producer headers',()=>{
+ const inv=inspectDependencies(root),producer=read(join(root,manifest));
+ assert.equal(inv.inventoryPassed,true);assert.deepEqual(targetIssues(inv,2),[]);
+ assert.ok(inv.findings.every(f=>f.kind==='lifecycle-review'||f.kind==='advisory'&&f.name==='tar'));
+ assert.equal(inv.releaseReady,false);
+ for(const project of projects.slice(1)){
+  const linked=read(join(root,project,'package-lock.json')).packages['../ensemble-ui'];
+  assert.equal(linked.version,producer.version);
+  for(const field of ['dependencies','devDependencies','peerDependencies','peerDependenciesMeta','engines'])assert.deepEqual(linked[field],producer[field]);
+ }
 });

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.122
+
+- EUI-12.09.03C: adopt the reviewed second-wave registry lockfiles, including coordinated Angular and Vue patches and corrected scoped overrides. Preserve existing API contracts, private distribution and strict release gates. Remaining tar advisories, other online findings, lifecycle review and fresh installation/build validation remain open.
+
 ## 0.0.121
 
 - EUI-12.09.03C: add isolated second-wave resolution for coordinated Angular patch updates, Vue SSR alignment and selected version-scoped transitive fixes. Expand selected stable advisory intervals using the 2026-12-16 five-project audit. Preserve all first-wave resolutions, never force a tar major upgrade, and keep unresolved findings, lifecycle reviews and release authorization blocked.
