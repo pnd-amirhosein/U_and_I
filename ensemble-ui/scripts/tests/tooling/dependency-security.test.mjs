@@ -360,9 +360,20 @@ test('new policy catches both semver branches, remaining tar and tmp 0.2.6 witho
 test('third-wave preflight fails closed before any resolution if a registry version is missing',t=>{
  const {dir}=fixture(t),parent=mkdtempSync(join(tmpdir(),'eui-wave3-preflight-'));t.after(()=>rmSync(parent,{recursive:true,force:true}));
  const before=makePlan(dir,3).sourceFingerprint,calls=[];
- const out=join(parent,'candidate'),r=resolveCandidate(dir,out,{wave:3,npmCli:'/local/npm-cli.js',run:(exe,args)=>{calls.push(args[1]);return {status:1,stderr:'synthetic ETARGET',stdout:''};}});
- assert.deepEqual(calls,['view']);assert.equal(r.resolutionPassed,false);assert.equal(r.onlineAuditPassed,false);assert.match(r.error,/verify published target/);assert.equal(r.releaseReady,false);
- assert.deepEqual(makePlan(dir,3).sourceFingerprint,before);assert.equal(read(join(out,'security-resolution-report.json')).stages[0].stderr,'synthetic ETARGET');
+ const specs=publishedTargets(3),missing=['follow-redirects@1.16.3','zod@4.6.7'];
+ assert.ok(missing.every(spec=>specs.includes(spec)));assert.ok(!specs.includes('follow-redirects@1.15.12'));
+ const out=join(parent,'candidate'),r=resolveCandidate(dir,out,{wave:3,npmCli:'/local/npm-cli.js',run:(exe,args)=>{
+  assert.equal(args[1],'view');const spec=args[2];calls.push(spec);
+  if(spec===missing[0])return {status:1,stderr:'synthetic ETARGET',stdout:''};
+  const i=spec.lastIndexOf('@'),name=spec.slice(0,i),version=spec.slice(i+1);
+  return {status:0,stdout:JSON.stringify({version,dist:{tarball:`https://registry.npmjs.org/${name}/-/${name.split('/').at(-1)}-${version}.tgz`,integrity:spec===missing[1]?'invalid':'sha512-'+'A'.repeat(86)+'=='}})};
+ }});
+ assert.deepEqual(calls,specs);assert.equal(r.resolutionPassed,false);assert.equal(r.onlineAuditPassed,false);assert.match(r.error,/Registry preflight failed/);assert.equal(r.releaseReady,false);
+ assert.deepEqual(makePlan(dir,3).sourceFingerprint,before);
+ const report=read(join(out,'security-resolution-report.json'));
+ assert.deepEqual(report.registryPreflight.failed.map(f=>f.spec),missing);assert.deepEqual(report.registryPreflight.passed,specs.filter(spec=>!missing.includes(spec)));
+ assert.equal(report.stages.find(s=>s.label.includes(missing[0])).stderr,'synthetic ETARGET');assert.deepEqual(report.seedRefreshes,[]);assert.deepEqual(report.changes,[]);
+ for(const project of projects)assert.deepEqual(read(join(out,project,'package-lock.json')),read(join(dir,project,'package-lock.json')));
 });
 // Simulate registry-generated rows, not a real install. Keep a second run with
 // a stale prior-wave target and a stale linked producer record to prove rejection.
@@ -398,4 +409,13 @@ test('third-wave resolution preserves deferred major migrations and rejects prio
   else{assert.equal(r.resolutionPassed,false);assert.ok(evidence.targetIssues.some(f=>f.name==='vite'));assert.ok(evidence.linkedProducerIssues.some(f=>f.project==='ensemble-vue'));}
  }
  assert.deepEqual(makePlan(dir,3).sourceFingerprint,before);
+});
+
+
+test('follow-redirects corrected advisory boundaries reject vulnerable 1.16 releases',t=>{
+ const {dir,edit}=fixture(t),ids=['GHSA-r4q5-vmmm-2653','GHSA-q3jh-wrc6-jgq8','GHSA-8r9p-f939-6h3c','GHSA-mrwp-f3q8-3g9p'];
+ for(const [version,expected] of [['1.15.11',[ids[0]]],['1.15.12',[ids[0]]],['1.16.0',ids.slice(1)],['1.16.1',[ids[3]]],['1.16.2',[]],['1.16.3',[]]]){
+  edit('ensemble-angular/package-lock.json',l=>{l.packages['node_modules/follow-redirects'].version=version;});
+  const found=inspectDependencies(dir).findings.filter(f=>f.project==='ensemble-angular'&&ids.includes(f.id)).map(f=>f.id).sort();assert.deepEqual(found,[...expected].sort(),version);
+ }
 });

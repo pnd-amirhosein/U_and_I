@@ -48,7 +48,7 @@ const directFields=['dependencies','devDependencies'];
 // explicit dev-tool migration, not a consumer dependency change.
 const semverPins={'semver@6':'6.3.2','semver@7':'7.8.6'};
 const bracePins={'brace-expansion@1':'1.1.21','brace-expansion@5':'5.1.4'};
-const angularThird={...semverPins,'brace-expansion@1':'1.1.21','@isaacs/brace-expansion@5':'5.0.1','baseline-browser-mapping@2':'2.11.44','body-parser@1':'1.20.9','browserslist@4':'4.28.9','follow-redirects@1':'1.15.12','qs@6':'6.17.2','tmp@0':'0.2.7','minimatch@3':'3.1.5'};
+const angularThird={...semverPins,'brace-expansion@1':'1.1.21','@isaacs/brace-expansion@5':'5.0.1','baseline-browser-mapping@2':'2.11.44','body-parser@1':'1.20.9','browserslist@4':'4.28.9','follow-redirects@1':'1.16.3','qs@6':'6.17.2','tmp@0':'0.2.7','minimatch@3':'3.1.5'};
 export const waveThreeTargets={
  'ensemble-ui':{devDependencies:{puppeteer:'26.2.0'},overrides:{...semverPins,...bracePins,'ip-address@10':'10.7.7','moment@2':'2.31.0','postcss-selector-parser@7':'7.1.6','zod@4':'4.6.7'}},
  'ensemble-angular':{overrides:angularThird},
@@ -255,12 +255,23 @@ export function resolveCandidate(root,output,{run=spawnSync,npmCli=process.env.n
    const name=entry.name??nameOf(row.path),pin=waveTwoTargets[project].overrides[`${name}@${row.version?.split('.')[0]}`];
    return typeof pin==='string'?[`${name}@${pin}`]:[];
   });})):null;
-  for(const spec of publishedTargets(wave).filter(spec=>!retrySpecs||retrySpecs.has(spec))){
-   const i=spec.lastIndexOf('@'),name=spec.slice(0,i),version=spec.slice(i+1);
-   const data=JSON.parse(invoke('ensemble-ui',`verify published target ${spec}`,[npmCli,'view',spec,'version','dist','--json',...registryFlags]));
-   const tarball=`${registry}${name}/-/${name.split('/').at(-1)}-${version}.tgz`;
-   validateIntegrityMetadata({version,resolved:tarball},data);
+  const specs=publishedTargets(wave).filter(spec=>!retrySpecs||retrySpecs.has(spec));
+  // Wave three collects every target result before touching any lock seed.
+  // An unavailable or malformed registry response is never a successful check.
+  if(wave===3)report.registryPreflight={targets:specs,passed:[],failed:[]};
+  for(const spec of specs){
+   try{
+    const i=spec.lastIndexOf('@'),name=spec.slice(0,i),version=spec.slice(i+1);
+    const data=JSON.parse(invoke('ensemble-ui',`verify published target ${spec}`,[npmCli,'view',spec,'version','dist','--json',...registryFlags]));
+    const tarball=`${registry}${name}/-/${name.split('/').at(-1)}-${version}.tgz`;
+    validateIntegrityMetadata({version,resolved:tarball},data);
+    if(wave===3)report.registryPreflight.passed.push(spec);
+   }catch(error){
+    if(wave!==3)throw error;
+    report.registryPreflight.failed.push({spec,error:error.message});
+   }
   }
+  if(wave===3&&report.registryPreflight.failed.length)throw Error(`Registry preflight failed: ${report.registryPreflight.failed.map(f=>f.spec).join(', ')}; inspect registryPreflight and stages`);
   for(const project of projects){
    const lockPath=`${project}/package-lock.json`,before=read(root,lockPath);
    if(retry&&!retry.affected.includes(project)){

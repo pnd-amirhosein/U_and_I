@@ -1620,7 +1620,43 @@
       "url": "https://github.com/advisories/GHSA-r4q5-vmmm-2653",
       "ranges": [
         {
-          "maxExclusive": "1.15.12"
+          "maxExclusive": "1.16.0"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q3jh-wrc6-jgq8",
+      "name": "follow-redirects",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-q3jh-wrc6-jgq8",
+      "ranges": [
+        {
+          "min": "1.16.0",
+          "maxExclusive": "1.16.1"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-8r9p-f939-6h3c",
+      "name": "follow-redirects",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-8r9p-f939-6h3c",
+      "ranges": [
+        {
+          "min": "1.16.0",
+          "maxExclusive": "1.16.1"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mrwp-f3q8-3g9p",
+      "name": "follow-redirects",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-mrwp-f3q8-3g9p",
+      "ranges": [
+        {
+          "min": "1.16.0",
+          "maxExclusive": "1.16.2"
         }
       ]
     },
