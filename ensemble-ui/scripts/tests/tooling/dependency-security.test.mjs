@@ -6,7 +6,7 @@ import { digest } from '../../qa/quality/quality-provenance.mjs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inspectDependencies, parseAuditResult, auditCommand, projects, inspectViteRolldown } from '../../validation/audit-dependencies.mjs';
-import { proposedManifest, resolutionArgs, validateIntegrityMetadata, lockChanges, directDrift, makePlan, resolveCandidate, targetIssues, publishedTargets, waveTwoTargets, refreshFrameworkSeed, refreshScopedSeed, retrySeed, waveThreeTargets, refreshThirdSeed } from '../../validation/security-remediation.mjs';
+import { proposedManifest, resolutionArgs, validateIntegrityMetadata, lockChanges, directDrift, makePlan, resolveCandidate, targetIssues, publishedTargets, waveTwoTargets, refreshFrameworkSeed, refreshScopedSeed, retrySeed, waveThreeTargets, refreshThirdSeed, linkedProducerIssues } from '../../validation/security-remediation.mjs';
 const root=fileURLToPath(new URL('../../../../',import.meta.url));
 const policyPath='ensemble-ui/scripts/validation/dependency-policy.json';
 const manifest='ensemble-ui/package.json', lock='ensemble-ui/package-lock.json';
@@ -344,7 +344,11 @@ test('third wave changes only reviewed candidate fields and retains earlier pins
  assert.ok(resolutionArgs('/local/npm-cli.js',3).includes('--engine-strict=true'));assert.ok(!resolutionArgs('/local/npm-cli.js',2).includes('--engine-strict=true'));
 });
 test('third-wave seed refresh evicts only reviewed stale roots and the browser cohort',()=>{
- const original=read(join(root,'ensemble-ui','package-lock.json')),snapshot=structuredClone(original);
+ const original=read(join(root,'ensemble-ui','package-lock.json'));
+ // Explicit stale versions, independent of the adopted live lock.
+ original.packages['node_modules/puppeteer'].version='24.43.1';
+ original.packages['node_modules/@babel/core/node_modules/semver'].version='6.3.1';
+ const snapshot=structuredClone(original);
  const {seed,removed}=refreshThirdSeed(original,'ensemble-ui');
  assert.deepEqual(original,snapshot);assert.ok(removed.some(r=>r.path==='node_modules/puppeteer'));assert.ok(removed.some(r=>r.path==='node_modules/puppeteer-core'));assert.ok(removed.some(r=>r.path==='node_modules/@puppeteer/browsers'));
  assert.ok(removed.some(r=>r.path==='node_modules/@babel/core/node_modules/semver'));
@@ -352,7 +356,7 @@ test('third-wave seed refresh evicts only reviewed stale roots and the browser c
  const vue=read(join(root,'ensemble-vue','package-lock.json'));assert.deepEqual(refreshThirdSeed(vue,'ensemble-vue'),{seed:vue,removed:[]});
 });
 test('new policy catches both semver branches, remaining tar and tmp 0.2.6 without claiming clearance',t=>{
- const {dir,edit}=fixture(t);edit('ensemble-angular/package-lock.json',l=>{l.packages['node_modules/tmp'].version='0.2.6';});
+ const {dir,edit}=fixture(t);edit(lock,l=>{l.packages['node_modules/@babel/core/node_modules/semver'].version='6.3.1';l.packages['node_modules/semver'].version='7.8.5';});edit('ensemble-angular/package-lock.json',l=>{l.packages['node_modules/tmp'].version='0.2.6';});
  const inv=inspectDependencies(dir),semver=inv.findings.filter(f=>f.id==='GHSA-rfgr-cjwv-66j6');
  assert.ok(semver.some(f=>f.version==='6.3.1'));assert.ok(semver.some(f=>f.version==='7.7.2'||f.version==='7.8.5'));
  assert.ok(inv.findings.some(f=>f.id==='GHSA-7c78-jf6q-g5cm'));assert.ok(inv.findings.some(f=>f.name==='tar'));assert.equal(inv.releaseReady,false);
@@ -400,6 +404,7 @@ test('third-wave resolution preserves deferred major migrations and rejects prio
     const producer=read(join(out,'ensemble-ui/package.json'));for(const field of ['version','dependencies','devDependencies','peerDependencies','peerDependenciesMeta','engines'])l.packages['../ensemble-ui'][field]=producer[field];
    }
    if(breakCandidate&&project==='ensemble-angular')l.packages['node_modules/vite'].version='7.1.11';
+   if(breakCandidate&&project==='ensemble-vue')l.packages['../ensemble-ui'].devDependencies.puppeteer='24.43.1';
    writeFileSync(file,JSON.stringify(l));return {status:0,stdout:'synthetic only'};
   }});
   const evidence=read(join(out,'security-resolution-report.json'));
@@ -418,4 +423,13 @@ test('follow-redirects corrected advisory boundaries reject vulnerable 1.16 rele
   edit('ensemble-angular/package-lock.json',l=>{l.packages['node_modules/follow-redirects'].version=version;});
   const found=inspectDependencies(dir).findings.filter(f=>f.project==='ensemble-angular'&&ids.includes(f.id)).map(f=>f.id).sort();assert.deepEqual(found,[...expected].sort(),version);
  }
+});
+
+
+test('third-wave adopted checkpoint retains all selected targets and linked producer metadata',()=>{
+ const inventory=inspectDependencies(root);
+ assert.equal(inventory.inventoryPassed,true);assert.deepEqual(targetIssues(inventory,3),[]);assert.deepEqual(linkedProducerIssues(root),[]);
+ assert.ok(inventory.findings.some(f=>f.name==='tar'));assert.ok(inventory.findings.some(f=>f.name==='glob'));
+ assert.ok(!inventory.findings.some(f=>f.kind==='advisory'&&['basic-ftp','extract-zip','react-router','semver','moment'].includes(f.name)));
+ assert.equal(inventory.releaseReady,false);
 });
