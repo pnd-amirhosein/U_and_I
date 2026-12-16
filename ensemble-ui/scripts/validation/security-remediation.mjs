@@ -24,18 +24,39 @@ export const targets={
  'ensemble-react':{devDependencies:{vite:'8.2.6'},overrides:{vite:{rolldown:'1.2.18'}}},
  'ensemble-vue':{devDependencies:{vite:'8.2.6'},overrides:{vite:{rolldown:'1.2.18'}}}
 };
+// Wave two: coordinated same-major framework updates and version-scoped
+// transitive pins. Do not force tar 8 into older stream-based consumers.
+const angularVersion='20.3.34', cliVersion='20.3.43';
+const angularNames=['common','compiler','core','forms','platform-browser'];
+const angularFields=names=>Object.fromEntries(names.map(name=>[`@angular/${name}`,angularVersion]));
+const shared={'cross-spawn@7':'7.1.1','source-map-js@1':'1.2.2','ws@8':'8.23.0','fast-uri@3':'3.1.9'};
+const angularOverrides={...shared,'piscina@5':'5.3.2','proxy-addr@2':'2.0.8','rollup@4':'4.63.1','picomatch@2':'2.3.2','picomatch@4':'4.0.7','engine.io@6':'6.6.13','socket.io-parser@4':'4.2.7','immutable@5':'5.1.9','lodash@4':'4.18.1','flatted@3':'3.4.2','path-to-regexp@8':'8.4.0'};
+const angularTarget=project=>({dependencies:angularFields([...angularNames,'router']),devDependencies:{...angularFields(['compiler-cli']),'@angular/build':cliVersion,'@angular/cli':cliVersion},overrides:{...targets[project].overrides,...angularOverrides}});
+export const waveTwoTargets={
+ 'ensemble-ui':{devDependencies:angularFields([...angularNames,'compiler-cli']),overrides:{...targets['ensemble-ui'].overrides,...shared}},
+ 'ensemble-angular':angularTarget('ensemble-angular'),
+ 'ensemble-angular-web':angularTarget('ensemble-angular-web'),
+ 'ensemble-react':{...targets['ensemble-react'],overrides:{...targets['ensemble-react'].overrides,'cross-spawn@7':'7.1.1'}},
+ 'ensemble-vue':{...targets['ensemble-vue'],dependencies:{vue:'3.5.42'},overrides:{...targets['ensemble-vue'].overrides,'source-map-js@1':'1.2.2'}}
+};
+// Exact pins are minimum fixes for the reviewed snapshot, not latest-version claims.
+// Scoped overrides may affect a newly introduced occurrence; verify after resolution.
+const selectorName=key=>key.replace(/@\d+$/,'');
+const directFields=['dependencies','devDependencies'];
+const waveTargets=wave=>wave===2?waveTwoTargets:targets;
+function directTargets(project,wave){return Object.assign({},...directFields.map(field=>waveTargets(wave)[project][field]??{}));}
 // Check exact published targets before spending time resolving any lockfile.
-export function publishedTargets(){
+export function publishedTargets(wave=1){
  const pins=new Set();
- function collect(fields){for(const [name,value] of Object.entries(fields??{})){if(typeof value==='string'){assert.ok(exact.test(value),'Non-exact remediation target');pins.add(`${name}@${value}`);}else collect(value);}}
- for(const target of Object.values(targets)){collect(target.devDependencies);collect(target.overrides);}
+ function collect(fields){for(const [name,value] of Object.entries(fields??{})){if(typeof value==='string'){assert.ok(exact.test(value),'Non-exact remediation target');pins.add(`${selectorName(name)}@${value}`);}else collect(value);}}
+ for(const target of Object.values(waveTargets(wave))){for(const field of directFields)collect(target[field]);collect(target.overrides);}
  return [...pins].sort();
 }
-export function proposedManifest(pkg,project){
- const result=structuredClone(pkg),target=targets[project];assert.ok(target,'Unknown project');
- for(const field of ['overrides','devDependencies'])for(const [name,value] of Object.entries(target[field]??{})){
+export function proposedManifest(pkg,project,wave=1){
+ const result=structuredClone(pkg),target=waveTargets(wave)[project];assert.ok(target,'Unknown project');
+ for(const field of ['overrides',...directFields])for(const [name,value] of Object.entries(target[field]??{})){
   if(field==='overrides'&&Object.hasOwn(result[field]??{},name))assert.deepEqual(result[field][name],value,`Existing override needs manual review: ${project}/${name}`);
-  if(field==='devDependencies')assert.ok(Object.hasOwn(result[field]??{},name),`Expected direct dependency: ${name}`);
+  if(directFields.includes(field))assert.ok(Object.hasOwn(result[field]??{},name),`Expected direct dependency: ${name}`);
   (result[field]??={})[name]=value;
  }
  return result;
@@ -53,20 +74,33 @@ export function lockChanges(before,after){
  const paths=[...new Set([...Object.keys(before.packages),...Object.keys(after.packages)])].sort();
  return paths.filter(path=>JSON.stringify(before.packages[path])!==JSON.stringify(after.packages[path])).map(path=>({path,before:before.packages[path]??null,after:after.packages[path]??null}));
 }
-export function directDrift(before,after,pkg,project){
+export function directDrift(before,after,pkg,project,wave=1){
  const names=new Set(['dependencies','devDependencies','optionalDependencies','peerDependencies'].flatMap(field=>Object.keys(pkg[field]??{})));
- return [...names].filter(name=>name!=='ensemble-ui'&&!Object.hasOwn(targets[project].devDependencies??{},name)).flatMap(name=>{
+ return [...names].filter(name=>name!=='ensemble-ui'&&!Object.hasOwn(directTargets(project,wave),name)).flatMap(name=>{
   const path=`node_modules/${name}`,a=before.packages[path],b=after.packages[path];
   return a?.version===b?.version&&a?.resolved===b?.resolved&&(!a?.integrity||a.integrity===b?.integrity)?[]:[{name,before:a?.version??null,after:b?.version??null}];
  });
 }
-export function targetIssues(candidate) {
+export function targetIssues(candidate,wave=1) {
  const issues=[];
  for(const row of candidate.projects){
   const expected=row.project==='ensemble-ui'?{postcss:'8.5.26'}:row.project.startsWith('ensemble-angular')?{vite:'7.3.8',postcss:'8.5.26'}:{vite:'8.2.6',rolldown:'1.2.18'};
   for(const [name,version] of Object.entries(expected)){
    const rows=row.entries.filter(e=>e.name===name);
    if(!rows.length||rows.some(e=>e.version!==version))issues.push({project:row.project,name,expected:version,actual:rows.map(e=>({path:e.path,version:e.version}))});
+  }
+  if(wave===2){
+   for(const [name,version] of Object.entries(directTargets(row.project,wave))){
+    const direct=row.entries.find(e=>e.path===`node_modules/${name}`);
+    if(direct?.version!==version)issues.push({project:row.project,name,expected:version,actual:direct?.version??null});
+   }
+   for(const [key,version] of Object.entries(waveTwoTargets[row.project].overrides)){
+    const match=/^(.*)@(\d+)$/.exec(key);if(!match)continue;
+    const [,name,major]=match;
+    const rows=row.entries.filter(e=>e.name===name&&e.version?.split('.')[0]===major);
+    // Parent upgrades may remove a package entirely. Removed occurrences are fine.
+    if(rows.some(e=>e.version!==version))issues.push({project:row.project,name,expected:version,actual:rows.map(e=>({path:e.path,version:e.version}))});
+   }
   }
  }return issues;
 }
@@ -83,13 +117,14 @@ export function lifecycleEvidence(root,inventory){
   return result;
  }));
 }
-export function makePlan(root=ROOT){
+export function makePlan(root=ROOT,wave=1){
  const inventory=inspectDependencies(root);
  assert.ok(inventory.inventoryPassed,'Source inventory invalid');
- return {schema:1,sourceVersion:inventory.sourceVersion,sourceFingerprint:fingerprint(root,[...paths,policyPath]),registry,targets,findings:inventory.findings,lifecycle:lifecycleEvidence(root,inventory),releaseReady:false,scope:'Proposed exact pins and scoped overrides; no package resolution, approval, install or release authorization until explicitly executed and reviewed.'};
+ return {schema:1,wave,sourceVersion:inventory.sourceVersion,sourceFingerprint:fingerprint(root,[...paths,policyPath]),registry,targets:waveTargets(wave),findings:inventory.findings,lifecycle:lifecycleEvidence(root,inventory),releaseReady:false,scope:'Proposed exact pins and scoped overrides; no package resolution, approval, install or release authorization until explicitly executed and reviewed.'};
 }
-export function resolveCandidate(root,output,{run=spawnSync,npmCli=process.env.npm_execpath}={}){
- const plan=makePlan(root),args=resolutionArgs(npmCli),destination=externalDirectory(root,output),stages=[],changes=[],drift=[];
+export function resolveCandidate(root,output,{run=spawnSync,npmCli=process.env.npm_execpath,wave=1}={}){
+ assert.ok([1,2].includes(wave),'Unknown remediation wave');
+ const plan=makePlan(root,wave),args=resolutionArgs(npmCli),destination=externalDirectory(root,output),stages=[],changes=[],drift=[];
  mkdirSync(destination);const report={...plan,scope:'Isolated lockfile-only resolution, no lifecycle execution or installation. Review all manifest/lock changes and validate fresh installs separately.',stages,changes,directDrift:drift,resolutionPassed:false,onlineAuditPassed:false};
  function invoke(project,label,args){
   const r=run(process.execPath,args,{cwd:join(destination,project),encoding:'utf8',timeout:180000,maxBuffer:32*1024*1024,windowsHide:true,shell:false});
@@ -97,9 +132,9 @@ export function resolveCandidate(root,output,{run=spawnSync,npmCli=process.env.n
   assert.ok(r.status===0&&!r.error&&!r.signal,`${project}: ${label} failed (${r.error?.code??r.signal??r.status})${!r.stdout&&!r.stderr?'; no npm output captured; inspect npm debug log':''}`);return r.stdout;
  }
  try{
-  for(const project of projects){mkdirSync(join(destination,project));write(destination,`${project}/package.json`,proposedManifest(read(root,`${project}/package.json`),project));write(destination,`${project}/package-lock.json`,read(root,`${project}/package-lock.json`));}
+  for(const project of projects){mkdirSync(join(destination,project));write(destination,`${project}/package.json`,proposedManifest(read(root,`${project}/package.json`),project,wave));write(destination,`${project}/package-lock.json`,read(root,`${project}/package-lock.json`));}
   mkdirSync(join(destination,dirname(policyPath)),{recursive:true});write(destination,policyPath,read(root,policyPath));
-  for(const spec of publishedTargets()){
+  for(const spec of publishedTargets(wave)){
    const i=spec.lastIndexOf('@'),name=spec.slice(0,i),version=spec.slice(i+1);
    const data=JSON.parse(invoke('ensemble-ui',`verify published target ${spec}`,[npmCli,'view',spec,'version','dist','--json',...registryFlags]));
    const tarball=`${registry}${name}/-/${name.split('/').at(-1)}-${version}.tgz`;
@@ -115,14 +150,18 @@ export function resolveCandidate(root,output,{run=spawnSync,npmCli=process.env.n
    write(destination,lockPath,working);
    invoke(project,'resolve lockfile',args);
    const after=read(destination,lockPath),pkg=read(destination,`${project}/package.json`);
-   assert.deepEqual(pkg,proposedManifest(read(root,`${project}/package.json`),project),'Unexpected manifest mutation');
-   changes.push({project,rows:lockChanges(before,after)});drift.push(...directDrift(before,after,pkg,project).map(row=>({project,...row})));
+   assert.deepEqual(pkg,proposedManifest(read(root,`${project}/package.json`),project,wave),'Unexpected manifest mutation');
+   changes.push({project,rows:lockChanges(before,after)});drift.push(...directDrift(before,after,pkg,project,wave).map(row=>({project,...row})));
    assert.ok(!lstatSync(join(destination,project,'node_modules'),{throwIfNoEntry:false}),'Unexpected installation directory');
   }
-  const candidate=inspectDependencies(destination);report.candidateFindings=candidate.findings;report.inventoryPassed=candidate.inventoryPassed;report.targetIssues=targetIssues(candidate);
-  const blocking=candidate.findings.filter(f=>f.kind!=='lifecycle-review');
-  assert.ok(candidate.inventoryPassed&&!blocking.length&&!drift.length&&!report.targetIssues.length,'Candidate requires further remediation or direct-dependency review');
-  report.resolutionPassed=true;
+  const candidate=inspectDependencies(destination);report.candidateFindings=candidate.findings;report.inventoryPassed=candidate.inventoryPassed;report.targetIssues=targetIssues(candidate,wave);
+  // Partial remediation is explicitly scoped: preserve all findings, but allow
+  // unrelated advisories (notably tar) to survive in a review-only candidate.
+  const selected=new Set([...Object.values(waveTwoTargets).flatMap(t=>Object.keys(t.overrides).map(selectorName)),...Object.keys(angularFields([...angularNames,'router','compiler-cli'])),'vue','@vue/server-renderer']);
+  const blocking=candidate.findings.filter(f=>f.kind!=='lifecycle-review'&&(wave===1||f.kind!=='advisory'||selected.has(f.name)));
+  report.blockingFindings=blocking;
+  report.resolutionPassed=candidate.inventoryPassed&&!blocking.length&&!drift.length&&!report.targetIssues.length;
+  if(!report.resolutionPassed){report.error='Candidate requires further remediation or direct-dependency review';if(wave===1)throw Error(report.error);}
   const online=inspectDependencies(destination,{online:true,npmCli,offline:false,run:(exe,args,opts)=>run(exe,[...args,...registryFlags],opts)});
   report.onlineAudit=online.projects.map(p=>({project:p.project,manifestSha256:p.manifestSha256,lockSha256:p.lockSha256,issues:p.issues,...p.onlineAudit}));
   report.onlineAuditPassed=online.inventoryPassed&&report.onlineAudit.every(p=>p.status==='clean');
@@ -133,7 +172,7 @@ export function resolveCandidate(root,output,{run=spawnSync,npmCli=process.env.n
 }
 if(process.argv[1]&&realpathSync(process.argv[1])===realpathSync(fileURLToPath(import.meta.url))){
  try{
-  const args=process.argv.slice(2);assert.ok(!args.length||(args.length===2&&args[0]==='--resolve'),'Usage: npm run --silent audit:remediation [-- --resolve <new external directory>]');
-  const report=args.length?resolveCandidate(ROOT,args[1]):makePlan();console.log(JSON.stringify(report,null,2));if(args.length&&(!report.resolutionPassed||!report.onlineAuditPassed))process.exitCode=1;
+  const args=process.argv.slice(2);assert.ok(!args.length||(args.length===1&&args[0]==='--wave2')||(args.length===2&&['--resolve','--resolve-wave2'].includes(args[0])),'Usage: npm run --silent audit:remediation [-- --wave2 | --resolve <new external directory> | --resolve-wave2 <new external directory>]' );
+  const wave=args[0]?.includes('wave2')?2:1;const report=args.length===2?resolveCandidate(ROOT,args[1],{wave}):makePlan(ROOT,wave);console.log(JSON.stringify(report,null,2));if(args.length===2&&(!report.resolutionPassed||!report.onlineAuditPassed))process.exitCode=1;
  }catch(error){console.error(error.message);process.exitCode=1;}
 }

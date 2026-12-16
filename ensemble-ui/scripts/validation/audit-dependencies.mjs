@@ -87,7 +87,7 @@ export function parseAuditResult(result) {
 }
 export function auditCommand(npmCli) {
   if(!npmCli || !/[/\\]npm-cli\.js$/i.test(npmCli)) throw Error('Run online audit through npm run, using the npm CLI');
-  return [npmCli,'audit','--json','--package-lock-only','--ignore-scripts','--include=dev','--include=optional','--include=peer','--audit-level=low','--offline=false','--prefer-offline=false','--prefer-online=true','--fetch-retries=0','--fetch-timeout=15000'];
+  return [npmCli,'audit','--json','--package-lock-only','--ignore-scripts','--include=dev','--include=optional','--include=peer','--audit-level=low','--offline=false','--prefer-offline=false','--prefer-online=true','--fetch-retries=0','--fetch-timeout=30000','--loglevel=notice'];
 }
 export function inspectDependencies(root=ROOT,{online=false,run=spawnSync,npmCli=process.env.npm_execpath,offline=/^(true|1)$/i.test(process.env.npm_config_offline??process.env.NPM_CONFIG_OFFLINE??'')}={}) {
   const policy=JSON.parse(readFileSync(join(root,'ensemble-ui/scripts/validation/dependency-policy.json'),'utf8'));
@@ -96,7 +96,7 @@ export function inspectDependencies(root=ROOT,{online=false,run=spawnSync,npmCli
   for(const row of inventory) {
     row.onlineAudit={status:'not-run'};
     if(online) {
-      try { if(offline) throw Error('Offline npm configuration cannot provide live audit evidence'); row.onlineAudit=parseAuditResult(run(process.execPath,auditCommand(npmCli),{cwd:join(root,row.project),encoding:'utf8',timeout:45000,maxBuffer:32*1024*1024,windowsHide:true,shell:false})); }
+      try { if(offline) throw Error('Offline npm configuration cannot provide live audit evidence'); row.onlineAudit=parseAuditResult(run(process.execPath,auditCommand(npmCli),{cwd:join(root,row.project),encoding:'utf8',timeout:120000,maxBuffer:32*1024*1024,windowsHide:true,shell:false})); }
       catch(error) { row.onlineAudit={status:'unavailable',reason:error.message}; }
       const after=inspectProject(root,row.project,policy);
       if(after.manifestSha256!==row.manifestSha256 || after.lockSha256!==row.lockSha256) row.issues.push('Inputs changed during audit');

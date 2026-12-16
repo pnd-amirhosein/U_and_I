@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.121
+
+- EUI-12.09.03C: add isolated second-wave resolution for coordinated Angular patch updates, Vue SSR alignment and selected version-scoped transitive fixes. Expand selected stable advisory intervals using the 2026-12-16 five-project audit. Preserve all first-wave resolutions, never force a tar major upgrade, and keep unresolved findings, lifecycle reviews and release authorization blocked.
+
+## 0.0.120
+
+- EUI-12.09.03B: adopt reviewed first-wave registry resolutions into the private development baseline, preserve native binding consistency and restore the three missing integrity strings. Track selected newly reported critical/high advisory ranges and allow a bounded longer online audit. Remaining vulnerabilities, lifecycle reviews, fresh installs and builds are release blockers.
+
 ## 0.0.119
 
 - EUI-12.09.03: prepare isolated, registry-backed lockfile resolution for selected PostCSS and Vite advisories, including Rolldown native binding review; capture lifecycle script evidence and full dependency diffs. No dependency resolution accepted yet; registry access and maintainer validation required.
