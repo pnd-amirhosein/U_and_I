@@ -1,6 +1,6 @@
 {
   "name": "ensemble-ui",
-  "version": "0.0.118",
+  "version": "0.0.119",
   "description": "Framework-independent Ensemble UI component library built with Stencil.",
   "types": "dist/types/index.d.ts",
   "main": "dist/cjs/ensemble-ui.cjs.js",
@@ -246,6 +246,7 @@
     "test:browser:performance": "node scripts/test-performance-matrix.mjs",
     "test:qa:quality": "node scripts/qa/quality/test-quality.mjs",
     "test:qa:compatibility": "node scripts/qa/quality/test-compatibility.mjs",
+    "audit:remediation": "node scripts/validation/security-remediation.mjs",
     "audit:dependencies": "node scripts/validation/audit-dependencies.mjs",
     "audit:security": "node scripts/validation/audit-dependencies.mjs --online",
     "verify:security": "node scripts/validation/audit-dependencies.mjs --release",

@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -17,6 +17,33 @@ function compare(a,b) { for(let i=0;i<3;i++) if(a[i]!==b[i]) return Math.sign(a[
 function matches(version, range) {
   const parts=versionParts(version); if(!parts) return false;
   return (!range.min || compare(parts,versionParts(range.min))>=0) && (!range.maxExclusive || compare(parts,versionParts(range.maxExclusive))<0);
+}
+// The upstream Vite 8 patch relies on Rolldown's native binary fix. Do not
+// treat a patched Vite version alone as evidence of a patched dependency tree.
+function lockedChild(packages, parent, name) {
+  for(let base=parent;;){
+    const key=(base?base+'/':'')+'node_modules/'+name;
+    if(packages[key])return {path:key,row:packages[key]};
+    if(!base) return null;
+    const i=base.lastIndexOf('/node_modules/');base=i<0?'':base.slice(0,i);
+  }
+}
+export function inspectViteRolldown(packages) {
+  const findings=[];
+  for(const [path,row] of Object.entries(packages)) {
+    if(!path.startsWith('node_modules/')||nameOf(path)!=='vite')continue;
+    const v=versionParts(row.version);if(!v||v[0]!==8)continue;
+    const min=v[1]===2&&v[2]>=5||v[1]===3&&v[2]>=7?'1.2.18':v[1]===1&&v[2]>=7?'1.1.7':null;
+    if(!min)continue;
+    const child=lockedChild(packages,path,'rolldown'),cv=versionParts(child?.row.version);
+    if(!cv||compare(cv,versionParts(min))<0) {findings.push({kind:'vite-rolldown-review',path,version:row.version,minimum:min,actual:child?.row.version??null});continue;}
+    const bindings=Object.entries(child.row.optionalDependencies??{}).filter(([name])=>name.startsWith('@rolldown/binding-'));
+    if(!bindings.length)findings.push({kind:'vite-rolldown-binding-review',path:child.path,expected:child.row.version,reason:'Missing native binding inventory'});
+    for(const [name,version] of bindings) {
+      const binding=lockedChild(packages,child.path,name);
+      if(!binding||binding.row.version!==child.row.version||version!==child.row.version)findings.push({kind:'vite-rolldown-binding-review',path:binding?.path??child.path,name,version:binding?.row.version??null,expected:child.row.version});
+    }
+  }return findings;
 }
 export function inspectProject(root, project, policy) {
   const dir=join(root,project), manifestBytes=readFileSync(join(dir,'package.json')), lockBytes=readFileSync(join(dir,'package-lock.json'));
@@ -42,6 +69,7 @@ export function inspectProject(root, project, policy) {
     for(const advisory of policy.advisories) if(advisory.name===name && advisory.ranges.some(range=>matches(entry.version,range))) findings.push({kind:'advisory',path,name,version:entry.version,id:advisory.id,severity:advisory.severity,url:advisory.url,devOnly:entry.devOnly});
     if(policy.advisories.some(a=>a.name===name) && !versionParts(entry.version)) findings.push({kind:'advisory-version-review',path,version:entry.version});
   }
+  findings.push(...inspectViteRolldown(lock.packages??{}));
   const direct=fields.slice(0,4).flatMap(field=>Object.entries(pkg[field]??{}).map(([name,requested])=>({field,name,requested,locked:lock.packages?.[`node_modules/${name}`]?.version??null,local:lock.packages?.[`node_modules/${name}`]?.link===true,optionalPeer:field==='peerDependencies' && pkg.peerDependenciesMeta?.[name]?.optional===true})));
   const lifecycle=entries.filter(row=>row.installScript).map(({path,name,version,integrity,devOnly})=>({path,name,version,integrity,devOnly}));
   const approved=policy.lifecycleApprovals?.[project]??[];
@@ -77,7 +105,7 @@ export function inspectDependencies(root=ROOT,{online=false,run=spawnSync,npmCli
   const inventoryPassed=inventory.every(r=>!r.issues.length), findings=inventory.flatMap(r=>r.findings.map(f=>({project:r.project,...f})));
   return {schema:1,sourceVersion:inventory[0].version,checkedAt:new Date().toISOString(),scope:'Five source lockfiles; selected public advisory matches, not an exhaustive offline vulnerability scan. Non-dev lock flags do not prove bundled-code reachability. Online npm audit is registry-dependent; no installed-code, signature or license certification.',inventoryPassed,releaseReady:inventoryPassed&&!findings.length&&inventory.every(r=>r.onlineAudit.status==='clean'),onlineRequested:online,findings,projects:inventory};
 }
-if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
+if(process.argv[1] && realpathSync(resolve(process.argv[1]))===realpathSync(fileURLToPath(import.meta.url))) {
   try {
     const args=process.argv.slice(2);
     if(args.length>1 || (args.length&&!['--online','--release'].includes(args[0]))) throw Error('Usage: audit-dependencies.mjs [--online|--release]');

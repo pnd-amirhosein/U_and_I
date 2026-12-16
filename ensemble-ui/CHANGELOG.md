@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.119
+
+- EUI-12.09.03: prepare isolated, registry-backed lockfile resolution for selected PostCSS and Vite advisories, including Rolldown native binding review; capture lifecycle script evidence and full dependency diffs. No dependency resolution accepted yet; registry access and maintainer validation required.
+
+- Security resolver hotfix: target published Vite 8.2.6 and Rolldown 1.2.18, preflight exact registry metadata, and override inherited silent npm logging. Existing source lockfiles and release gates are unchanged.
+
 ## 0.0.118
 
 - EUI-12.09.02: collect read-only per-icon upstream comparison evidence, installed dependency license candidates, producer and showcase provenance inventories, and packed bundle clues. Require explicit human review metadata for approved rights records. Keep all four unresolved reviews blocked, preserve MIT and third-party terms pending owner/legal review, and retain private publication and proprietary-font exclusion.

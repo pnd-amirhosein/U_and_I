@@ -1,10 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync, realpathSync as realPath } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { inspectDependencies, parseAuditResult, auditCommand, projects } from '../../validation/audit-dependencies.mjs';
+import { inspectDependencies, parseAuditResult, auditCommand, projects, inspectViteRolldown } from '../../validation/audit-dependencies.mjs';
+import { proposedManifest, resolutionArgs, validateIntegrityMetadata, lockChanges, directDrift, makePlan, resolveCandidate, targetIssues, publishedTargets } from '../../validation/security-remediation.mjs';
 const root=fileURLToPath(new URL('../../../../',import.meta.url));
 const policyPath='ensemble-ui/scripts/validation/dependency-policy.json';
 const manifest='ensemble-ui/package.json', lock='ensemble-ui/package-lock.json';
@@ -24,12 +25,17 @@ test('five source inventories preserve direct, dev, optional peer, link and life
   for(const p of r.projects){assert.equal(p.counts.lockEntries,Object.keys(read(join(root,p.project,'package-lock.json')).packages).length-1);assert.equal(p.counts.registryEntries,p.counts.devOnly+p.counts.nonDev);assert.equal(p.onlineAudit.status,'not-run');assert.match(p.lockSha256,/^[a-f0-9]{64}$/);}
   assert.ok(r.projects[0].direct.some(d=>d.name==='vue'&&d.optionalPeer));assert.ok(r.projects[0].lifecycle.some(d=>d.name==='puppeteer'));
 });
-test('selected public advisories identify the nested PostCSS and all four Vite locks',()=>{
-  const r=inspectDependencies(root);assert.ok(r.findings.some(f=>f.id==='GHSA-7fh5-64p2-3v2j'&&f.path==='node_modules/@stencil/postcss/node_modules/postcss'));
+test('selected public advisories identify the nested PostCSS and all four Vite locks',t=>{
+  const {dir,edit}=fixture(t);
+  edit(lock,l=>{l.packages['node_modules/@stencil/postcss/node_modules/postcss']={...l.packages['node_modules/postcss'],version:'8.3.11'};});
+  for(const p of projects.slice(1))edit(`${p}/package-lock.json`,l=>{l.packages['node_modules/vite'].version=p.startsWith('ensemble-angular')?'7.1.11':'8.2.1';});
+  const r=inspectDependencies(dir);assert.ok(r.findings.some(f=>f.id==='GHSA-7fh5-64p2-3v2j'&&f.path==='node_modules/@stencil/postcss/node_modules/postcss'));
   assert.deepEqual(r.findings.filter(f=>f.id==='GHSA-p4f5-76q4-ffq7').map(f=>f.project),projects.slice(1));
 });
-test('actual producer missing SRI and unreviewed install scripts remain visible',()=>{
-  const r=inspectDependencies(root);assert.equal(r.findings.filter(f=>f.kind==='missing-or-invalid-integrity').length,3);assert.equal(r.findings.filter(f=>f.kind==='lifecycle-review').length,17);
+test('missing SRI and unreviewed install scripts remain visible',t=>{
+  const {dir,edit}=fixture(t);edit(lock,l=>{delete l.packages['node_modules/tslib'].integrity;l.packages['node_modules/tslib'].hasInstallScript=true;});
+  const r=inspectDependencies(dir);assert.ok(r.findings.some(f=>f.kind==='missing-or-invalid-integrity'&&f.path==='node_modules/tslib'));assert.ok(r.findings.some(f=>f.kind==='lifecycle-review'&&f.path==='node_modules/tslib'));
+  for(const p of r.projects)assert.equal(p.findings.filter(f=>f.kind==='lifecycle-review').length,p.lifecycle.length);
 });
 test('removed obsolete Angular wrapper references and explicit loopback defaults are preserved',()=>{
   const r=inspectDependencies(root);assert.ok(!r.findings.some(f=>f.kind==='manifest-drift'||f.kind==='local-reference-review'));
@@ -61,4 +67,67 @@ test('online evidence is collected separately for every lock and cannot override
 });
 test('changed inputs during an online audit invalidate the report',t=>{
   const {dir,edit}=fixture(t);let first=true;const r=inspectDependencies(dir,{...online,run:()=>{if(first){first=false;edit(lock,l=>l.testChanged=true);}return result();}});assert.equal(r.inventoryPassed,false);assert.ok(r.projects[0].issues.includes('Inputs changed during audit'));
+});
+
+
+test('remediation targets preserve producer APIs and existing unrelated manifest fields',()=>{
+ for(const project of projects){const pkg=read(join(root,project,'package.json')),next=proposedManifest(pkg,project);assert.deepEqual(next.dependencies,pkg.dependencies);assert.deepEqual(next.scripts,pkg.scripts);assert.deepEqual(next.peerDependencies,pkg.peerDependencies);assert.equal(next.private,pkg.private);}
+ assert.throws(()=>proposedManifest({overrides:{vite:'0.0.0'}},'ensemble-angular'),/manual review/);
+});
+test('resolution only uses registry-backed lockfile-only npm with lifecycle and forced resolution disabled',()=>{
+ const args=resolutionArgs('/local/npm-cli.js');for(const flag of ['--package-lock-only','--ignore-scripts','--strict-peer-deps','--force=false','--legacy-peer-deps=false','--registry=https://registry.npmjs.org/','--replace-registry-host=never','--loglevel=notice'])assert.ok(args.includes(flag));assert.throws(()=>resolutionArgs('npm'));
+});
+test('registry integrity repair requires exact version, tarball identity and SHA-512',()=>{
+ const row={version:'20.3.30',resolved:'https://registry.npmjs.org/@angular/common/-/common-20.3.30.tgz'},hash='sha512-'+ 'A'.repeat(86)+'==',meta={version:row.version,dist:{tarball:row.resolved,integrity:hash}};
+ assert.equal(validateIntegrityMetadata(row,meta),hash);assert.throws(()=>validateIntegrityMetadata(row,{...meta,version:'20.3.31'}));assert.throws(()=>validateIntegrityMetadata(row,{...meta,dist:{...meta.dist,tarball:'https://example.invalid/x'}}));assert.throws(()=>validateIntegrityMetadata(row,{...meta,dist:{...meta.dist,integrity:'invalid'}}));
+});
+test('patched Vite 8 requires the corresponding Rolldown and native binding versions',()=>{
+ const rows={'node_modules/vite':{version:'8.2.6'},'node_modules/rolldown':{version:'1.2.18',optionalDependencies:{'@rolldown/binding-darwin-arm64':'1.2.18'}},'node_modules/@rolldown/binding-darwin-arm64':{version:'1.2.18'}};
+ assert.deepEqual(inspectViteRolldown(rows),[]);rows['node_modules/rolldown'].version='1.2.17';assert.equal(inspectViteRolldown(rows)[0].kind,'vite-rolldown-review');rows['node_modules/rolldown'].version='1.2.18';rows['node_modules/@rolldown/binding-darwin-arm64'].version='1.2.17';assert.equal(inspectViteRolldown(rows)[0].kind,'vite-rolldown-binding-review');delete rows['node_modules/@rolldown/binding-darwin-arm64'];assert.equal(inspectViteRolldown(rows)[0].kind,'vite-rolldown-binding-review');
+});
+test('lock diff records additions, deletions and edits and direct drift rejects unrelated package upgrades',()=>{
+ const before={packages:{'node_modules/foo':{version:'1.0.0'},'node_modules/old':{version:'1.0.0'}}},after={packages:{'node_modules/foo':{version:'2.0.0'},'node_modules/new':{version:'1.0.0'}}};
+ assert.equal(lockChanges(before,after).length,3);assert.deepEqual(directDrift(before,after,{dependencies:{foo:'^1.0.0'}},'ensemble-ui'),[{name:'foo',before:'1.0.0',after:'2.0.0'}]);
+});
+test('remediation plan records unresolved findings and installed lifecycle evidence without approval or source mutation',()=>{
+ const r=makePlan(root);assert.equal(r.releaseReady,false);assert.equal(r.lifecycle.length,inspectDependencies(root).projects.reduce((n,p)=>n+p.lifecycle.length,0));assert.equal(r.sourceFingerprint.files,11);assert.deepEqual(makePlan(root).sourceFingerprint,r.sourceFingerprint);
+});
+test('failed online resolution leaves original source unchanged and writes failed external report',t=>{
+ const {dir}=fixture(t),parent=mkdtempSync(join(tmpdir(),'eui-remediation-output-'));t.after(()=>rmSync(parent,{recursive:true,force:true}));const out=join(parent,'candidate'),before=makePlan(dir).sourceFingerprint;
+ let calls=0;const r=resolveCandidate(dir,out,{npmCli:'/local/npm-cli.js',run:(exe,args,opts)=>{calls++;assert.ok(opts.cwd.startsWith(realPath(parent)));assert.equal(opts.shell,false);assert.ok(args.includes('--ignore-scripts'));return {status:1,stdout:'',stderr:'registry unavailable'};}});
+ assert.equal(calls,1);assert.equal(r.resolutionPassed,false);assert.equal(read(join(out,'security-resolution-report.json')).resolutionPassed,false);assert.deepEqual(makePlan(dir).sourceFingerprint,before);assert.throws(()=>resolveCandidate(dir,join(dir,'inside'),{npmCli:'/local/npm-cli.js'}));assert.throws(()=>resolveCandidate(dir,out,{npmCli:'/local/npm-cli.js'}));
+});
+test('target check rejects unchanged vulnerable or missing resolutions even when no registry advisory is supplied',()=>{
+ const r={projects:[{project:'ensemble-react',entries:[{name:'vite',version:'8.2.0',path:'node_modules/vite'}]}]};assert.equal(targetIssues(r).length,2);r.projects[0].entries[0].version='8.2.6';r.projects[0].entries.push({name:'rolldown',version:'1.2.18',path:'node_modules/rolldown'});assert.deepEqual(targetIssues(r),[]);
+});
+
+test('isolated resolver accepts synthetic target locks only after all five independent audits and keeps source bytes intact',t=>{
+ const {dir}=fixture(t),parent=mkdtempSync(join(tmpdir(),'eui-remediation-success-'));t.after(()=>rmSync(parent,{recursive:true,force:true}));const out=join(parent,'candidate'),before=makePlan(dir).sourceFingerprint;
+ let audits=0,installs=0,queries=0;const r=resolveCandidate(dir,out,{npmCli:'/local/npm-cli.js',run:(exe,args,opts)=>{
+  const project=opts.cwd.split(/[/\\]/).at(-1);assert.ok(args.includes('--ignore-scripts'));
+  if(args[1]==='view'){
+   queries++;const spec=args[2],i=spec.lastIndexOf('@'),name=spec.slice(0,i),version=spec.slice(i+1);const row=read(join(dir,project,'package-lock.json')).packages[`node_modules/${name}`];const tarball=publishedTargets().includes(spec)?`https://registry.npmjs.org/${name}/-/${name.split('/').at(-1)}-${version}.tgz`:row.resolved;assert.ok(args.includes('--loglevel=notice'));return {status:0,stdout:JSON.stringify({version,dist:{tarball,integrity:'sha512-'+'A'.repeat(86)+'=='}})};
+  }
+  if(args[1]==='audit'){audits++;return result();}
+  assert.equal(args[1],'install');installs++;const file=join(opts.cwd,'package-lock.json'),l=read(file),p=read(join(opts.cwd,'package.json'));
+  // Synthetic rows only: exercise orchestration, not npm's resolution algorithm.
+  for(const [path,row] of Object.entries(l.packages)){
+   const name=path.split('node_modules/').at(-1);
+   if(name==='postcss'&&(project==='ensemble-ui'||project.startsWith('ensemble-angular')))row.version='8.5.26';
+   if(name==='vite')row.version=project.startsWith('ensemble-angular')?'7.3.8':'8.2.6';
+   if(name==='rolldown'){row.version='1.2.18';for(const n of Object.keys(row.optionalDependencies??{}))if(n.startsWith('@rolldown/binding-'))row.optionalDependencies[n]='1.2.18';}
+   if(name.startsWith('@rolldown/binding-'))row.version='1.2.18';
+  }
+  l.packages[''].devDependencies=p.devDependencies;writeFileSync(file,JSON.stringify(l));return {status:0,stdout:'synthetic fixture only'};
+ }});
+ assert.equal(r.resolutionPassed,true,r.error);assert.equal(r.onlineAuditPassed,true);assert.equal(r.releaseReady,false);assert.equal(installs,5);assert.equal(audits,5);assert.equal(queries,publishedTargets().length+makePlan(dir).findings.filter(f=>f.kind==='missing-or-invalid-integrity').length);const report=read(join(out,'security-resolution-report.json'));assert.ok(report.candidateFindings.every(f=>f.kind==='lifecycle-review'));assert.deepEqual(report.directDrift,[]);assert.deepEqual(makePlan(dir).sourceFingerprint,before);
+});
+
+test('published remediation pins are checked before any lockfile resolution and wrong registry metadata fails closed',t=>{
+ const {dir}=fixture(t),parent=mkdtempSync(join(tmpdir(),'eui-target-preflight-'));t.after(()=>rmSync(parent,{recursive:true,force:true}));
+ assert.deepEqual(publishedTargets(),['postcss@8.5.26','rolldown@1.2.18','vite@7.3.8','vite@8.2.6']);
+ for(const project of ['ensemble-react','ensemble-vue']){const p=proposedManifest(read(join(dir,project,'package.json')),project);assert.equal(p.devDependencies.vite,'8.2.6');assert.equal(p.overrides.vite.rolldown,'1.2.18');}
+ let calls=0;const out=join(parent,'candidate'),before=makePlan(dir).sourceFingerprint;
+ const r=resolveCandidate(dir,out,{npmCli:'/local/npm-cli.js',run:(exe,args)=>{calls++;assert.equal(args[1],'view');assert.ok(args.includes('--loglevel=notice'));return {status:0,stdout:JSON.stringify({version:'0.0.0',dist:{}})};}});
+ assert.equal(calls,1);assert.equal(r.resolutionPassed,false);assert.match(r.error,/Registry version mismatch/);assert.deepEqual(makePlan(dir).sourceFingerprint,before);
 });
