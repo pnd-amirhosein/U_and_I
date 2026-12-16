@@ -1,6 +1,6 @@
 {
   "name": "ensemble-ui",
-  "version": "0.0.124",
+  "version": "0.0.125",
   "description": "Framework-independent Ensemble UI component library built with Stencil.",
   "types": "dist/types/index.d.ts",
   "main": "dist/cjs/ensemble-ui.cjs.js",

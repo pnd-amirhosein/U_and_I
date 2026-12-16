@@ -56,7 +56,39 @@ export const waveThreeTargets={
  'ensemble-react':{dependencies:{'react-router':'7.18.5'},overrides:{...semverPins,'brace-expansion@5':'5.1.4','zod@4':'4.6.7'}},
  'ensemble-vue':{}
 };
-const waveTargets=wave=>wave===3?waveThreeTargets:wave===2?waveTwoTargets:targets;
+// Review-only major migrations. Never upgrade callback-based glob 7 or
+// pacote's tar 7 dependency by a blanket override. Node-gyp 13.2 supports tar 8.
+// Both source and destination majors are pinned so an existing replacement
+// cannot silently drift on a subsequent candidate resolution.
+const modernMatch={'minimatch@10':'11.0.13','minimatch@11':'11.0.13'};
+const modernCss={'css-what@7':'8.1.0','css-what@8':'8.1.0'};
+const modernAngular={...modernMatch,...modernCss,'glob@13':'15.0.3','glob@15':'15.0.3','node-gyp@12':'13.2.0','node-gyp@13':'13.2.0','tar@8':'8.1.9'};
+export const waveFourTargets={
+ 'ensemble-ui':{overrides:{...modernMatch,...modernCss}},
+ 'ensemble-angular':{overrides:modernAngular},
+ 'ensemble-angular-web':{overrides:modernAngular},
+ 'ensemble-react':{overrides:modernMatch},
+ 'ensemble-vue':{}
+};
+const waveTargets=wave=>wave===4?waveFourTargets:wave===3?waveThreeTargets:wave===2?waveTwoTargets:targets;
+// In wave four the only intentionally deferred advisory groups are the
+// original legacy glob 7 and tar 7 paths. This is not a release exception.
+export function deferredMajorFinding(f){return f.kind==='advisory'&&((f.name==='glob'&&f.version?.startsWith('7.'))||(f.name==='tar'&&f.version?.startsWith('7.')));}
+// Confirm the actual resolved dependency edge, not just the presence of a
+// tar 8 record elsewhere in the lock. A missing edge is a blocking issue.
+export function majorMigrationIssues(root){
+ const issues=[];
+ for(const project of projects.filter(p=>p.startsWith('ensemble-angular'))){
+  const packages=read(root,`${project}/package-lock.json`).packages;
+  for(const [path,row] of Object.entries(packages)){
+   if(!path.startsWith('node_modules/')||nameOf(path)!=='node-gyp')continue;
+   let parent=path,child=null;
+   for(;;){const key=(parent?parent+'/':'')+'node_modules/tar';if(packages[key]){child=packages[key];break;}if(!parent)break;const i=parent.lastIndexOf('/node_modules/');parent=i<0?'':parent.slice(0,i);}
+   if(row.version!=='13.2.0'||!row.dependencies?.tar||child?.version!=='8.1.9')issues.push({project,path,version:row.version,expected:'node-gyp 13.2.0 with tar 8.1.9',actualTar:child?.version??null});
+  }
+ }
+ return issues;
+}
 function directTargets(project,wave){return Object.assign({},...directFields.map(field=>waveTargets(wave)[project][field]??{}));}
 // Check exact published targets before spending time resolving any lockfile.
 export function publishedTargets(wave=1){
@@ -160,7 +192,7 @@ export function retrySeed(root,previous,plan=makePlan(root,2)){
 }
 export function resolutionArgs(npmCli,wave=1){
  assert.ok(npmCli&&/[/\\]npm-cli\.js$/i.test(npmCli),'Run through npm run audit:remediation');
- return [npmCli,'install','--package-lock-only','--package-lock=true','--lockfile-version=3','--install-links=false','--audit=false','--fund=false','--strict-peer-deps','--force=false','--legacy-peer-deps=false','--include=dev','--include=optional','--include=peer',...(wave===3?['--engine-strict=true']:[]),...registryFlags];
+ return [npmCli,'install','--package-lock-only','--package-lock=true','--lockfile-version=3','--install-links=false','--audit=false','--fund=false','--strict-peer-deps','--force=false','--legacy-peer-deps=false','--include=dev','--include=optional','--include=peer',...(wave>=3?['--engine-strict=true']:[]),...registryFlags];
 }
 export function validateIntegrityMetadata(row,data){
  assert.ok(exact.test(row.version)&&data?.version===row.version,'Registry version mismatch');
@@ -187,17 +219,21 @@ export function targetIssues(candidate,wave=1) {
    if(!rows.length||rows.some(e=>e.version!==version))issues.push({project:row.project,name,expected:version,actual:rows.map(e=>({path:e.path,version:e.version}))});
   }
   if(wave>=2){
-   for(const [name,version] of Object.entries({...directTargets(row.project,2),...directTargets(row.project,wave)})){
+   for(const [name,version] of Object.entries({...directTargets(row.project,2),...(wave>=3?directTargets(row.project,3):{}),...directTargets(row.project,wave)})){
     const direct=row.entries.find(e=>e.path===`node_modules/${name}`);
     if(direct?.version!==version)issues.push({project:row.project,name,expected:version,actual:direct?.version??null});
    }
-   for(const [key,version] of Object.entries({...waveTwoTargets[row.project].overrides,...waveTargets(wave)[row.project].overrides})){
+   for(const [key,version] of Object.entries({...waveTwoTargets[row.project].overrides,...(wave>=3?waveThreeTargets[row.project].overrides:{}),...waveTargets(wave)[row.project].overrides})){
     const match=/^(.*)@(\d+)$/.exec(key);if(!match)continue;
     const [,name,major]=match;
     const rows=row.entries.filter(e=>e.name===name&&e.version?.split('.')[0]===major);
     // Parent upgrades may remove a package entirely. Removed occurrences are fine.
     if(rows.some(e=>e.version!==version))issues.push({project:row.project,name,expected:version,actual:rows.map(e=>({path:e.path,version:e.version}))});
    }
+  }
+  if(wave===4){
+   const allowed={minimatch:['3.1.5','11.0.13'],glob:['7.2.3','15.0.3'],'css-what':['8.1.0'],'node-gyp':['13.2.0'],tar:['7.5.24','8.1.9']};
+   for(const e of row.entries)if(allowed[e.name]&&!allowed[e.name].includes(e.version))issues.push({project:row.project,name:e.name,expected:allowed[e.name],actual:[{path:e.path,version:e.version}]});
   }
  }return issues;
 }
@@ -235,7 +271,7 @@ export function makePlan(root=ROOT,wave=1){
  return {schema:1,wave,sourceVersion:inventory.sourceVersion,sourceFingerprint:fingerprint(root,[...paths,policyPath]),registry,targets:waveTargets(wave),findings:inventory.findings,lifecycle:lifecycleEvidence(root,inventory),releaseReady:false,scope:'Proposed exact pins and scoped overrides; no package resolution, approval, install or release authorization until explicitly executed and reviewed.'};
 }
 export function resolveCandidate(root,output,{run=spawnSync,npmCli=process.env.npm_execpath,wave=1,previous=null}={}){
- assert.ok([1,2,3].includes(wave),'Unknown remediation wave');
+ assert.ok([1,2,3,4].includes(wave),'Unknown remediation wave');
  const plan=makePlan(root,wave),args=resolutionArgs(npmCli,wave),destination=externalDirectory(root,output),stages=[],changes=[],drift=[];
  assert.ok(!previous||wave===2,'Retry requires wave two');
  const retry=previous?retrySeed(root,previous,plan):null;
@@ -255,23 +291,24 @@ export function resolveCandidate(root,output,{run=spawnSync,npmCli=process.env.n
    const name=entry.name??nameOf(row.path),pin=waveTwoTargets[project].overrides[`${name}@${row.version?.split('.')[0]}`];
    return typeof pin==='string'?[`${name}@${pin}`]:[];
   });})):null;
-  const specs=publishedTargets(wave).filter(spec=>!retrySpecs||retrySpecs.has(spec));
+  const specs=publishedTargets(wave).filter(spec=>!retrySpecs||retrySpecs.has(spec)),registryMetadata=new Map();
   // Wave three collects every target result before touching any lock seed.
   // An unavailable or malformed registry response is never a successful check.
-  if(wave===3)report.registryPreflight={targets:specs,passed:[],failed:[]};
+  if(wave>=3)report.registryPreflight={targets:specs,passed:[],failed:[]};
   for(const spec of specs){
    try{
     const i=spec.lastIndexOf('@'),name=spec.slice(0,i),version=spec.slice(i+1);
     const data=JSON.parse(invoke('ensemble-ui',`verify published target ${spec}`,[npmCli,'view',spec,'version','dist','--json',...registryFlags]));
     const tarball=`${registry}${name}/-/${name.split('/').at(-1)}-${version}.tgz`;
     validateIntegrityMetadata({version,resolved:tarball},data);
-    if(wave===3)report.registryPreflight.passed.push(spec);
+    registryMetadata.set(spec,{integrity:data.dist.integrity,resolved:tarball});
+    if(wave>=3)report.registryPreflight.passed.push(spec);
    }catch(error){
-    if(wave!==3)throw error;
+    if(wave<3)throw error;
     report.registryPreflight.failed.push({spec,error:error.message});
    }
   }
-  if(wave===3&&report.registryPreflight.failed.length)throw Error(`Registry preflight failed: ${report.registryPreflight.failed.map(f=>f.spec).join(', ')}; inspect registryPreflight and stages`);
+  if(wave>=3&&report.registryPreflight.failed.length)throw Error(`Registry preflight failed: ${report.registryPreflight.failed.map(f=>f.spec).join(', ')}; inspect registryPreflight and stages`);
   for(const project of projects){
    const lockPath=`${project}/package-lock.json`,before=read(root,lockPath);
    if(retry&&!retry.affected.includes(project)){
@@ -279,7 +316,13 @@ export function resolveCandidate(root,output,{run=spawnSync,npmCli=process.env.n
     changes.push({project,rows:lockChanges(before,after)});drift.push(...directDrift(before,after,pkg,project,wave).map(row=>({project,...row})));
     continue;
    }
-   const {seed:working,removed}=retry?retry.refreshes.get(project):wave===3?refreshThirdSeed(read(destination,lockPath),project):refreshFrameworkSeed(read(destination,lockPath),project,wave);
+   if(wave===4&&project==='ensemble-vue'){
+    // No target or producer manifest change during resolution. Preserve Vue's
+    // exact source bytes, then still include it in the five-project audit.
+    for(const name of ['package.json','package-lock.json'])writeFileSync(join(destination,project,name),readFileSync(join(root,project,name)));
+    changes.push({project,rows:[]});report.reusedProjects=[project];continue;
+   }
+   const {seed:working,removed}=retry?retry.refreshes.get(project):wave===4?refreshScopedSeed(read(destination,lockPath),project,4):wave===3?refreshThirdSeed(read(destination,lockPath),project):refreshFrameworkSeed(read(destination,lockPath),project,wave);
    if(removed.length)report.seedRefreshes.push({project,removed});
    for(const finding of plan.findings.filter(f=>f.project===project&&f.kind==='missing-or-invalid-integrity')){
     const row=working.packages[finding.path];if(!row)continue; // npm resolves an evicted record anew
@@ -295,15 +338,19 @@ export function resolveCandidate(root,output,{run=spawnSync,npmCli=process.env.n
    assert.ok(!lstatSync(join(destination,project,'node_modules'),{throwIfNoEntry:false}),'Unexpected installation directory');
   }
   const candidate=inspectDependencies(destination);report.candidateFindings=candidate.findings;report.inventoryPassed=candidate.inventoryPassed;report.targetIssues=targetIssues(candidate,wave);
-  if(wave===3)report.linkedProducerIssues=linkedProducerIssues(destination);
+  if(wave>=3)report.linkedProducerIssues=linkedProducerIssues(destination);
+  if(wave===4){report.majorMigrationIssues=majorMigrationIssues(destination);report.compatibilityValidationRequired=true;report.deferredFindings=candidate.findings.filter(deferredMajorFinding);
+   report.targetMetadataIssues=candidate.projects.flatMap(p=>p.entries.flatMap(e=>{const m=registryMetadata.get(`${e.name}@${e.version}`);return m&&(e.integrity!==m.integrity||e.resolved!==m.resolved)?[{project:p.project,path:e.path,name:e.name,version:e.version,reason:"Registry metadata mismatch"}]:[];}));
+   const oldDeferred=plan.findings.filter(deferredMajorFinding);
+   report.deferredIncreases=report.deferredFindings.filter(f=>!oldDeferred.some(o=>o.project===f.project&&o.path===f.path&&o.id===f.id&&o.version===f.version));}
   // Partial remediation is explicitly scoped: preserve all findings, but allow
   // unrelated advisories (notably tar) to survive in a review-only candidate.
   const selected=new Set([...Object.values(waveTwoTargets).flatMap(t=>Object.keys(t.overrides).map(selectorName)),...Object.keys(angularFields([...angularNames,'router','compiler-cli'])),'vue','@vue/server-renderer']);
   const thirdSelected=new Set([...Object.values(waveThreeTargets).flatMap(t=>Object.keys(t.overrides??{}).map(selectorName)), 'react-router','basic-ftp','extract-zip']);
   // minimatch 10 cannot be made safe by the 3.x pin; keep that separate major migration visible.
-  const blocking=candidate.findings.filter(f=>f.kind!=='lifecycle-review'&&(wave===1||f.kind!=='advisory'||selected.has(f.name)||(wave===3&&thirdSelected.has(f.name)&&!(f.name==='minimatch'&&!f.version.startsWith('3.')))));
+  const blocking=candidate.findings.filter(f=>f.kind!=='lifecycle-review'&&(wave===4?!deferredMajorFinding(f):wave===1||f.kind!=='advisory'||selected.has(f.name)||(wave===3&&thirdSelected.has(f.name)&&!(f.name==='minimatch'&&!f.version.startsWith('3.')))));
   report.blockingFindings=blocking;
-  report.resolutionPassed=candidate.inventoryPassed&&!blocking.length&&!drift.length&&!report.targetIssues.length&&!(report.linkedProducerIssues?.length);
+  report.resolutionPassed=candidate.inventoryPassed&&!blocking.length&&!drift.length&&!report.targetIssues.length&&!(report.linkedProducerIssues?.length)&&!(report.majorMigrationIssues?.length)&&!(report.targetMetadataIssues?.length)&&!(report.deferredIncreases?.length);
   if(!report.resolutionPassed){report.error='Candidate requires further remediation or direct-dependency review';if(wave===1)throw Error(report.error);}
   const online=inspectDependencies(destination,{online:true,npmCli,offline:false,run:(exe,args,opts)=>run(exe,[...args,...registryFlags],opts)});
   report.onlineAudit=online.projects.map(p=>({project:p.project,manifestSha256:p.manifestSha256,lockSha256:p.lockSha256,issues:p.issues,...p.onlineAudit}));
@@ -315,7 +362,7 @@ export function resolveCandidate(root,output,{run=spawnSync,npmCli=process.env.n
 }
 if(process.argv[1]&&realpathSync(process.argv[1])===realpathSync(fileURLToPath(import.meta.url))){
  try{
-  const args=process.argv.slice(2);assert.ok(!args.length||(args.length===1&&['--wave2','--wave3'].includes(args[0]))||(args.length===2&&['--resolve','--resolve-wave2','--resolve-wave3'].includes(args[0]))||(args.length===3&&args[0]==='--retry-wave2'),'Usage: npm run --silent audit:remediation [-- --wave2 | --wave3 | --resolve <new external directory> | --resolve-wave2 <new external directory> | --resolve-wave3 <new external directory> | --retry-wave2 <previous candidate> <new external directory>]' );
-  const wave=args[0]?.includes('wave3')?3:args[0]?.includes('wave2')?2:1;const report=args.length===3?resolveCandidate(ROOT,args[2],{wave,previous:args[1]}):args.length===2?resolveCandidate(ROOT,args[1],{wave}):makePlan(ROOT,wave);console.log(JSON.stringify(report,null,2));if(args.length>=2&&(!report.resolutionPassed||!report.onlineAuditPassed))process.exitCode=1;
+  const args=process.argv.slice(2);assert.ok(!args.length||(args.length===1&&['--wave2','--wave3','--wave4'].includes(args[0]))||(args.length===2&&['--resolve','--resolve-wave2','--resolve-wave3','--resolve-wave4'].includes(args[0]))||(args.length===3&&args[0]==='--retry-wave2'),'Usage: npm run --silent audit:remediation [-- --wave2 | --wave3 | --wave4 | --resolve <new external directory> | --resolve-wave2 <new external directory> | --resolve-wave3 <new external directory> | --resolve-wave4 <new external directory> | --retry-wave2 <previous candidate> <new external directory>]' );
+  const wave=args[0]?.includes('wave4')?4:args[0]?.includes('wave3')?3:args[0]?.includes('wave2')?2:1;const report=args.length===3?resolveCandidate(ROOT,args[2],{wave,previous:args[1]}):args.length===2?resolveCandidate(ROOT,args[1],{wave}):makePlan(ROOT,wave);console.log(JSON.stringify(report,null,2));if(args.length>=2&&(!report.resolutionPassed||!report.onlineAuditPassed))process.exitCode=1;
  }catch(error){console.error(error.message);process.exitCode=1;}
 }

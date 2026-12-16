@@ -6,7 +6,7 @@ import { digest } from '../../qa/quality/quality-provenance.mjs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inspectDependencies, parseAuditResult, auditCommand, projects, inspectViteRolldown } from '../../validation/audit-dependencies.mjs';
-import { proposedManifest, resolutionArgs, validateIntegrityMetadata, lockChanges, directDrift, makePlan, resolveCandidate, targetIssues, publishedTargets, waveTwoTargets, refreshFrameworkSeed, refreshScopedSeed, retrySeed, waveThreeTargets, refreshThirdSeed, linkedProducerIssues } from '../../validation/security-remediation.mjs';
+import { proposedManifest, resolutionArgs, validateIntegrityMetadata, lockChanges, directDrift, makePlan, resolveCandidate, targetIssues, publishedTargets, waveTwoTargets, refreshFrameworkSeed, refreshScopedSeed, retrySeed, waveThreeTargets, refreshThirdSeed, linkedProducerIssues, waveFourTargets, majorMigrationIssues, deferredMajorFinding } from '../../validation/security-remediation.mjs';
 const root=fileURLToPath(new URL('../../../../',import.meta.url));
 const policyPath='ensemble-ui/scripts/validation/dependency-policy.json';
 const manifest='ensemble-ui/package.json', lock='ensemble-ui/package-lock.json';
@@ -432,4 +432,62 @@ test('third-wave adopted checkpoint retains all selected targets and linked prod
  assert.ok(inventory.findings.some(f=>f.name==='tar'));assert.ok(inventory.findings.some(f=>f.name==='glob'));
  assert.ok(!inventory.findings.some(f=>f.kind==='advisory'&&['basic-ftp','extract-zip','react-router','semver','moment'].includes(f.name)));
  assert.equal(inventory.releaseReady,false);
+});
+
+
+test('fourth wave is a review-only major trial without legacy glob or tar overrides',()=>{
+ assert.deepEqual(publishedTargets(4),['css-what@8.1.0','glob@15.0.3','minimatch@11.0.13','node-gyp@13.2.0','tar@8.1.9']);
+ for(const project of projects){
+  const pkg=read(join(root,project,'package.json')),next=proposedManifest(pkg,project,4);
+  for(const field of ['dependencies','devDependencies','peerDependencies','engines','scripts','files','exports','private'])assert.deepEqual(next[field],pkg[field]);
+  for(const [key,val] of Object.entries(pkg.overrides??{}))assert.deepEqual(next.overrides[key],val);
+  assert.ok(!Object.keys(next.overrides??{}).some(k=>['glob','glob@7','tar','tar@7','minimatch'].includes(k)));
+ }
+ assert.equal(makePlan(root,4).releaseReady,false);assert.ok(resolutionArgs('/local/npm-cli.js',4).includes('--engine-strict=true'));
+ assert.deepEqual(waveFourTargets['ensemble-vue'],{});
+});
+test('major refresh leaves legacy records intact and preserves all earlier gates',()=>{
+ const original=read(join(root,'ensemble-angular/package-lock.json')),snapshot=structuredClone(original);
+ const {seed,removed}=refreshScopedSeed(original,'ensemble-angular',4);
+ assert.deepEqual(original,snapshot);assert.ok(removed.some(r=>r.path==='node_modules/ignore-walk/node_modules/minimatch'));assert.ok(removed.some(r=>r.path==='node_modules/node-gyp'));assert.ok(removed.some(r=>r.path==='node_modules/css-what'));
+ for(const name of ['glob','tar','minimatch','@angular/core','vite','postcss'])assert.deepEqual(seed.packages[`node_modules/${name}`],original.packages[`node_modules/${name}`]);
+ const inv=inspectDependencies(root);assert.deepEqual(targetIssues(inv,3),[]);assert.ok(targetIssues(inv,4).some(f=>f.name==='minimatch'));
+ const broken=structuredClone(inv);broken.projects[0].entries.find(e=>e.name==='puppeteer').version='24.43.1';assert.ok(targetIssues(broken,4).some(f=>f.name==='puppeteer'));
+});
+test('node-gyp needs its own resolved tar 8 edge, not an unrelated tar record',t=>{
+ const {dir,edit}=fixture(t);assert.equal(majorMigrationIssues(dir).length,2);
+ for(const project of projects.filter(p=>p.startsWith('ensemble-angular'))){edit(`${project}/package-lock.json`,l=>{
+  const row=l.packages['node_modules/node-gyp'];row.version='13.2.0';row.dependencies.tar='^8.0.2';l.packages['node_modules/other/node_modules/tar']={version:'8.1.9'};
+ });}
+ assert.equal(majorMigrationIssues(dir).length,2);
+ for(const project of projects.filter(p=>p.startsWith('ensemble-angular')))edit(`${project}/package-lock.json`,l=>{l.packages['node_modules/node-gyp/node_modules/tar']={version:'8.1.9'};});
+ assert.deepEqual(majorMigrationIssues(dir),[]);
+ assert.ok(deferredMajorFinding({kind:'advisory',name:'tar',version:'7.5.24'}));assert.ok(!deferredMajorFinding({kind:'advisory',name:'tar',version:'8.0.0'}));assert.ok(!deferredMajorFinding({kind:'missing-or-invalid-integrity',name:'glob',version:'7.2.3'}));
+});
+test('fourth wave retains earlier targets, verifies registry metadata, reuses Vue and reports legacy blockers',t=>{
+ const {dir}=fixture(t),parent=mkdtempSync(join(tmpdir(),'eui-wave4-'));t.after(()=>rmSync(parent,{recursive:true,force:true}));
+ const before=makePlan(dir,4).sourceFingerprint, sri='sha512-'+ 'A'.repeat(86)+'==';
+ const meta=(name,version)=>({version,resolved:`https://registry.npmjs.org/${name}/-/${name.split('/').at(-1)}-${version}.tgz`,integrity:sri});
+ for(const invalid of [false,true]){
+  const out=join(realPath(parent),invalid?'bad':'good'),calls=[];
+  const r=resolveCandidate(dir,out,{wave:4,npmCli:'/local/npm-cli.js',run:(_exe,args,opts)=>{
+   calls.push(args[1]);
+   if(args[1]==='view'){const spec=args[2],i=spec.lastIndexOf('@'),m=meta(spec.slice(0,i),spec.slice(i+1));return {status:0,stdout:JSON.stringify({version:m.version,dist:{tarball:m.resolved,integrity:m.integrity}})};}
+   if(args[1]==='audit')return result();
+   // Synthetic resolver: use original records and replace just migrated versions.
+   const project=opts.cwd.split(/[/\\]/).at(-1),file=join(opts.cwd,'package-lock.json'),l=read(join(dir,project,'package-lock.json')),pins=waveFourTargets[project].overrides;
+   for(const [path,row] of Object.entries(l.packages)){
+    const name=path.split('node_modules/').at(-1),pin=pins[`${name}@${row.version?.split('.')[0]}`];if(pin)Object.assign(row,meta(name,pin));
+    if(name==='node-gyp'){row.dependencies.tar='^8.0.2';l.packages[`${path}/node_modules/tar`]={...l.packages['node_modules/tar'],...meta('tar','8.1.9')};}
+   }
+   if(invalid&&project==='ensemble-ui')l.packages['node_modules/css-what'].integrity='sha512-'+ 'B'.repeat(86)+'==';
+   writeFileSync(file,JSON.stringify(l));return {status:0,stdout:'synthetic only'};
+  }});
+  const evidence=read(join(out,'security-resolution-report.json'));
+  assert.equal(calls.filter(c=>c==='view').length,5);assert.equal(calls.filter(c=>c==='install').length,4);assert.equal(calls.filter(c=>c==='audit').length,5);
+  assert.equal(r.resolutionPassed,!invalid,JSON.stringify({error:r.error,targets:evidence.targetIssues,blocking:evidence.blockingFindings,edges:evidence.majorMigrationIssues,metadata:evidence.targetMetadataIssues,deferred:evidence.deferredIncreases}));assert.equal(r.releaseReady,false);assert.equal(evidence.compatibilityValidationRequired,true);
+  assert.deepEqual(evidence.reusedProjects,['ensemble-vue']);assert.equal(evidence.deferredFindings.length,47);assert.equal(evidence.targetMetadataIssues.length,invalid?1:0);
+  assert.equal(digest(readFileSync(join(out,'ensemble-vue/package-lock.json'))),digest(readFileSync(join(dir,'ensemble-vue/package-lock.json'))));
+ }
+ assert.deepEqual(makePlan(dir,4).sourceFingerprint,before);
 });

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.125
+
+- EUI-12.09.03C: stage isolated fourth-wave major migration candidates; retain legacy glob 7 and pacote tar 7 blockers and require real compatibility checks before adoption. Keep all adopted registry records and release gates unchanged.
+
 ## 0.0.124
 
 - EUI-12.09.03C: adopt the verified third-wave registry lockfiles, including Puppeteer 26, React Router and compatible scoped dependency updates. Preserve earlier target and release gates; remaining tar, glob, minimatch and css-what major migrations, lifecycle evidence and fresh builds remain open.
