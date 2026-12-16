@@ -2,6 +2,8 @@
 
 ## 0.0.125
 
+- Add isolated fourth-wave candidate verification and script-disabled locked installation evidence; retain major API validation and legacy blockers.
+
 - EUI-12.09.03C: stage isolated fourth-wave major migration candidates; retain legacy glob 7 and pacote tar 7 blockers and require real compatibility checks before adoption. Keep all adopted registry records and release gates unchanged.
 
 ## 0.0.124

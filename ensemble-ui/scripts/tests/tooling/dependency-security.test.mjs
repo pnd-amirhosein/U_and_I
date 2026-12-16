@@ -1,12 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync, realpathSync as realPath } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync, symlinkSync, realpathSync as realPath } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { digest } from '../../qa/quality/quality-provenance.mjs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inspectDependencies, parseAuditResult, auditCommand, projects, inspectViteRolldown } from '../../validation/audit-dependencies.mjs';
 import { proposedManifest, resolutionArgs, validateIntegrityMetadata, lockChanges, directDrift, makePlan, resolveCandidate, targetIssues, publishedTargets, waveTwoTargets, refreshFrameworkSeed, refreshScopedSeed, retrySeed, waveThreeTargets, refreshThirdSeed, linkedProducerIssues, waveFourTargets, majorMigrationIssues, deferredMajorFinding } from '../../validation/security-remediation.mjs';
+import {reviewTrial,prepareTrial,trialInstallArgs} from '../../validation/security-trial.mjs';
 const root=fileURLToPath(new URL('../../../../',import.meta.url));
 const policyPath='ensemble-ui/scripts/validation/dependency-policy.json';
 const manifest='ensemble-ui/package.json', lock='ensemble-ui/package-lock.json';
@@ -488,6 +489,30 @@ test('fourth wave retains earlier targets, verifies registry metadata, reuses Vu
   assert.equal(r.resolutionPassed,!invalid,JSON.stringify({error:r.error,targets:evidence.targetIssues,blocking:evidence.blockingFindings,edges:evidence.majorMigrationIssues,metadata:evidence.targetMetadataIssues,deferred:evidence.deferredIncreases}));assert.equal(r.releaseReady,false);assert.equal(evidence.compatibilityValidationRequired,true);
   assert.deepEqual(evidence.reusedProjects,['ensemble-vue']);assert.equal(evidence.deferredFindings.length,47);assert.equal(evidence.targetMetadataIssues.length,invalid?1:0);
   assert.equal(digest(readFileSync(join(out,'ensemble-vue/package-lock.json'))),digest(readFileSync(join(dir,'ensemble-vue/package-lock.json'))));
+  if(invalid)assert.throws(()=>reviewTrial(dir,out));
+  else{
+   const review=reviewTrial(dir,out);assert.equal(review.compatibilityValidationRequired,true);assert.equal(review.releaseReady,false);assert.equal(review.deferredFindings.length,47);
+   // Exercise a directory alias even on platforms whose tmpdir is already canonical.
+   const physicalParent=join(realPath(parent),'trial-parent'),alias=join(parent,'trial-alias');
+   mkdirSync(physicalParent);symlinkSync(physicalParent,alias,'junction');
+   const trial=join(alias,'trial'),canonicalTrial=join(physicalParent,'trial');let calls=0;
+   const installed=prepareTrial(dir,out,trial,{install:true,npmCli:'/local/npm-cli.js',run:(_exe,args,opts)=>{
+    calls++;assert.equal(args[1],'ci');assert.ok(args.includes('--ignore-scripts'));assert.ok(args.includes('--offline=true'));assert.equal(opts.cwd,join(canonicalTrial,'workspace',projects[calls-1]));assert.equal(opts.shell,false);
+    // Synthetic install only; the manifest is read, never executed.
+    if(calls===1){const p=join(opts.cwd,'node_modules','puppeteer');mkdirSync(p,{recursive:true});writeFileSync(join(p,'package.json'),JSON.stringify({version:'26.2.0',scripts:{postinstall:'node install.mjs'}}));writeFileSync(join(p,'install.mjs'),'throw Error("must not run")');}
+    return {status:0,stdout:'synthetic only'};
+   }});
+   assert.equal(installed.installPassed,true,installed.error??'Trial installation failed');assert.equal(installed.destination,canonicalTrial);assert.equal(calls,5);assert.equal(installed.compatibilityPassed,false);assert.equal(installed.lifecycleApproved,false);assert.equal(installed.releaseReady,false);
+   const evidence=read(join(trial,'security-trial-report.json'));assert.ok(evidence.lifecycle.some(x=>x.name==='puppeteer'&&x.files?.some(f=>f.path==='install.mjs'&&f.text.includes('must not run'))));
+   assert.throws(()=>prepareTrial(dir,out,out));
+   const file=join(out,'ensemble-vue/package-lock.json');writeFileSync(file,readFileSync(file,'utf8')+' ');assert.throws(()=>reviewTrial(dir,out));
+  }
  }
  assert.deepEqual(makePlan(dir,4).sourceFingerprint,before);
+});
+
+
+test('trial install is offline by default, cache-first online by explicit opt-in, and never enables scripts',()=>{
+ for(const online of [false,true]){const args=trialInstallArgs('/local/npm-cli.js',online);for(const flag of ['--ignore-scripts','--install-links=false','--strict-peer-deps','--engine-strict=true','--legacy-peer-deps=false','--force=false','--prefer-offline=true',`--offline=${!online}`])assert.ok(args.includes(flag));assert.equal(args[1],'ci');assert.ok(!args.includes('install'));}
+ assert.throws(()=>trialInstallArgs('npm'));
 });
