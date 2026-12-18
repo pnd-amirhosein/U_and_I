@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { EuiButton, EuiStepper } from 'ensemble-ui/vue'
+import { EuiButton, EuiStepper } from '@ilecy/ensemble-ui/vue'
 
 const steps = [
   'Select flight',

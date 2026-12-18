@@ -134,7 +134,7 @@ Local browser verification: 16 before/after configurations (light/dark × LTR/RT
 
 ## Runtime application (v0.0.30)
 
-Use the independent `ensemble-ui/theme` controller to apply and restore component hooks at runtime. Existing direct CSS usage and fallback precedence remain valid. See [RUNTIME-THEMES.md](RUNTIME-THEMES.md).
+Use the independent `@ilecy/ensemble-ui/theme` controller to apply and restore component hooks at runtime. Existing direct CSS usage and fallback precedence remain valid. See [RUNTIME-THEMES.md](RUNTIME-THEMES.md).
 
 ## Expanded adoption (EUI-5.05)
 

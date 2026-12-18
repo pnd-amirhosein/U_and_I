@@ -1,6 +1,8 @@
 # Production readiness and development
 
-Ensemble UI remains private. The 0.0.117 milestone separates proprietary typography before final candidate generation; no fresh full candidate has been accepted, and no distribution is authorized. This guide is the maintained development and release-boundary reference, not a historical test report. User-facing documentation and machine-readable references remain available for the future LAB project.
+> Ensemble UI 1.0.0 has been published as `@ilecy/ensemble-ui`. The development guidance below remains applicable. The original Phase 12 readiness checklist is historical. Future releases use the normal producer npm lifecycle, with the retained quality and distribution checks.
+
+The 1.0.0 producer package has been accepted and published. The original development milestones below are retained for engineering context and the future LAB project.
 
 ## Local development
 

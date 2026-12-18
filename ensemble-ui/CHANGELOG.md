@@ -1,6 +1,14 @@
 # Changelog
 
-## 0.0.126
+## 1.0.0
+
+- First public release of `@ilecy/ensemble-ui`, an ILECY product. Unified native, Angular, React and Vue package. Restored 139 Heroicons variants to verified upstream v2.2.0, retained reviewed paint adaptations and non-brand artwork, and held seven brand names (28 SVGs). Restored controlled input and textarea reset behavior, adopted the approved scoped contract and framework peer ranges, and reconciled the ordinary npm publication workflow.
+
+## 0.0.128
+
+- Public-release preparation: remove unused Jest development dependency group; retain strict publication safeguards; hold seven unverified brand icon names (28 SVGs); add verified notice texts. Fresh builds and production acceptance remain pending.
+
+## 0.0.127
 
 - EUI-12.09.03D: adopt reviewed fourth-wave registry records, remove unused Angular-only services from React and Vue, and guard the Vue diagnostic exposed method. Advance only producer/local link version headers. Keep legacy glob/tar findings, lifecycle and rights reviews, and intermittent Angular Forms reset open; fresh locked installations and release acceptance remain pending.
 

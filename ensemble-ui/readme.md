@@ -40,23 +40,23 @@ See [installation.md](installation.md) for installation, compatibility, migratio
 
 | Entry | Purpose |
 | --- | --- |
-| `ensemble-ui` | Browser auto-registration entry (ESM and CommonJS) and core types |
-| `ensemble-ui/loader` | Explicit `defineCustomElements` registration |
-| `ensemble-ui/components/eui-button.js` | Individual custom element and registration function |
-| `ensemble-ui/components/eui-button` | Extensionless alias for the same custom element |
-| `ensemble-ui/components` | Core component types only |
-| `ensemble-ui/styles.css` | Global styling, tokens and font references |
-| `ensemble-ui/angular` | Precompiled Angular standalone wrappers |
-| `ensemble-ui/react` | React wrappers |
-| `ensemble-ui/vue` | Vue wrappers |
-| `ensemble-ui/angular/forms`, `ensemble-ui/react/forms`, `ensemble-ui/vue/forms` | Optional framework Forms adapters |
-| `ensemble-ui/theme` | Independent runtime theme API |
-| `ensemble-ui/metadata` | Metadata types only |
-| `ensemble-ui/metadata/manifest.json` | Generated JSON manifest |
+| `@ilecy/ensemble-ui` | Browser auto-registration entry (ESM and CommonJS) and core types |
+| `@ilecy/ensemble-ui/loader` | Explicit `defineCustomElements` registration |
+| `@ilecy/ensemble-ui/components/eui-button.js` | Individual custom element and registration function |
+| `@ilecy/ensemble-ui/components/eui-button` | Extensionless alias for the same custom element |
+| `@ilecy/ensemble-ui/components` | Core component types only |
+| `@ilecy/ensemble-ui/styles.css` | Global styling, tokens and font references |
+| `@ilecy/ensemble-ui/angular` | Precompiled Angular standalone wrappers |
+| `@ilecy/ensemble-ui/react` | React wrappers |
+| `@ilecy/ensemble-ui/vue` | Vue wrappers |
+| `@ilecy/ensemble-ui/angular/forms`, `@ilecy/ensemble-ui/react/forms`, `@ilecy/ensemble-ui/vue/forms` | Optional framework Forms adapters |
+| `@ilecy/ensemble-ui/theme` | Independent runtime theme API |
+| `@ilecy/ensemble-ui/metadata` | Metadata types only |
+| `@ilecy/ensemble-ui/metadata/manifest.json` | Generated JSON manifest |
 
 Read the [metadata consumer contract](docs/METADATA-CONSUMER.md) for the versioned type catalog, structured example recipes and editor hints.
 
-`ensemble-ui/dist/components` and its per-component paths remain compatible with generated React wrappers. Framework wrappers use ESM; CommonJS support is limited to the core and loader entry points. The adapters depend on their Stencil runtime packages, and their upstream dependencies may install React/Vue even for a consumer using only the core.
+`@ilecy/ensemble-ui/dist/components` and its per-component paths remain compatible with generated React wrappers. Framework wrappers use ESM; CommonJS support is limited to the core and loader entry points. The adapters depend on their Stencil runtime packages, and their upstream dependencies may install React/Vue even for a consumer using only the core.
 
 ## Source layout
 
@@ -72,10 +72,12 @@ Use `parseStyleString(this.styleValue)` from `packages/core/utils/helpers/parseS
 
 Use `isEventInside(event, host, overlay)` from `packages/core/utils/helpers/events.ts` during event dispatch to test whether an interaction belongs to a component or its detached overlays. Pass only elements owned by that component; optional overlay references are safe. Do not replace `event.currentTarget` with `event.target` when acting on the element that owns a listener. Existing public event names and payloads remain unchanged.
 
-Monochrome icons follow inherited CSS `color` (or `--icon-color`), and filled icon shapes inherit the SVG fill so existing SVG-level overrides still work. Outline strokes and explicitly filled outline details use `currentColor`; colored Angular, Figma, JavaScript, React, TypeScript and Vue logos keep their original paint. The internal icon paint helper processes trusted bundled SVG strings only.
+Monochrome icons follow inherited CSS `color` (or `--icon-color`), and filled icon shapes inherit the SVG fill so existing SVG-level overrides still work. Outline strokes and explicitly filled outline details use `currentColor`; the paint helper preserves literal multicolor artwork; the seven held brand names are excluded from 1.0.0. The internal icon paint helper processes trusted bundled SVG strings only.
 
 ## Releases
 
 See `CHANGELOG.md` in the source repository for versioned changes.
 
-The package stays private while under development. Current version 0.0.117 separates proprietary typography before preparing a private release candidate; it is not an accepted candidate or a production release. The source repository’s `docs/COMPATIBILITY-MATRIX.md` describes the evidence requirements; full same-artifact acceptance after the final Vue Forms correction is still outstanding. Local tarballs can be produced with `npm pack` (which runs a full build and package check). `npm run pack:check` checks the existing output without producing a tarball. `npm run audit:distribution` records reviewed pack composition and bundle provenance clues; the repository distribution policy is in `docs/DISTRIBUTION.md`. Keep the package version and lockfile synchronized; follow the [public compatibility policy](docs/COMPATIBILITY-POLICY.md) and record breaking public API changes. The [third-party notices](THIRD-PARTY-NOTICES.md) do not grant redistribution rights. `npm run audit:licenses` verifies the source inventory; `npm run verify:licenses` currently blocks release. The source repository’s `docs/DEPENDENCY-SECURITY.md` documents `npm run audit:dependencies`, the explicit network audit and the strict security gate. Before public distribution, verify font and other asset redistribution rights, complete cross-framework installation tests and explicitly approve removal of `private: true`. Do not publish the internal Angular build project separately.
+Ensemble UI is an ILECY product, published as `@ilecy/ensemble-ui` on npm. Install with `npm install @ilecy/ensemble-ui` and follow [Installation and migration](installation.md) for your framework.
+
+Maintainers work in the source repository. Use `npm ci --ignore-scripts` in a fresh checkout, use `npm version patch --no-git-tag-version` (or the appropriate minor/major version) from the `ensemble-ui` directory, then run `npm publish`. The version hook updates the showcase link headers, and the build refreshes the generated metadata guide. The publication hooks verify licensing and producer security, rebuild the unified package and check its contents. `npm pack` builds a local tarball. Showcase security findings remain visible in the workspace audit and are tracked separately. Keep [third-party notices](THIRD-PARTY-NOTICES.md) and the [compatibility policy](docs/COMPATIBILITY-POLICY.md) current. The internal Angular build project is never published separately.

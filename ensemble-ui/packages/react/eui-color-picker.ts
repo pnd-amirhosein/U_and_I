@@ -11,9 +11,9 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 
-import { type EuiColorPickerCustomEvent } from "ensemble-ui";
-import type { Components } from "ensemble-ui/dist/components";
-import { EuiColorPicker as EuiColorPickerElement, defineCustomElement as defineEuiColorPicker } from "ensemble-ui/dist/components/eui-color-picker.js";
+import { type EuiColorPickerCustomEvent } from "@ilecy/ensemble-ui";
+import type { Components } from "@ilecy/ensemble-ui/dist/components";
+import { EuiColorPicker as EuiColorPickerElement, defineCustomElement as defineEuiColorPicker } from "@ilecy/ensemble-ui/dist/components/eui-color-picker.js";
 
 export type EuiColorPickerEvents = {
     onChanged: EventName<EuiColorPickerCustomEvent<string>>,

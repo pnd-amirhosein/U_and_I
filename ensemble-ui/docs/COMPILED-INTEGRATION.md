@@ -6,7 +6,7 @@ The maintainer accepted the consolidated v0.0.99 recovery and requested Phase 11
 
 ## Compiled fixture architecture
 
-Run `npm run --silent test:browser:compiled > compiled-components-100.json` in `ensemble-ui` after a full fresh build. The new runner uses the existing Puppeteer dependency, local loopback HTTP server, allowlisted browser build assets and checked-in fixtures. It generates the browser recipe module using the already reviewed recipe factory infrastructure (no playground UI or user-supplied code). It loads the actual Stencil loader in one fresh browser page and all generated individual entrypoints in another. No Stencil mocks are used by this diagnostic. The expected inventory is independently derived from source and catalog, not from whatever the browser happens to register. All 30 primary recipes and nine directly mounted supporting Calendar fixtures have a concrete rendered selector; no tag may be silently omitted. Real Dates, arrays, and callback properties are constructed for each independent mount. Card artwork uses the local fixture asset. Checkbox is inspected in open shadow DOM; other tags use rendered light DOM.
+Run `npm run --silent test:browser:compiled > compiled-components-100.json` in `@ilecy/ensemble-ui` after a full fresh build. The new runner uses the existing Puppeteer dependency, local loopback HTTP server, allowlisted browser build assets and checked-in fixtures. It generates the browser recipe module using the already reviewed recipe factory infrastructure (no playground UI or user-supplied code). It loads the actual Stencil loader in one fresh browser page and all generated individual entrypoints in another. No Stencil mocks are used by this diagnostic. The expected inventory is independently derived from source and catalog, not from whatever the browser happens to register. All 30 primary recipes and nine directly mounted supporting Calendar fixtures have a concrete rendered selector; no tag may be silently omitted. Real Dates, arrays, and callback properties are constructed for each independent mount. Card artwork uses the local fixture asset. Checkbox is inspected in open shadow DOM; other tags use rendered light DOM.
 
 For each registration in each mode:
 
@@ -54,7 +54,7 @@ Each mode records per-tag evidence and stage-specific errors. Independent rows c
 
 The corrected cumulative v0.0.100 ZIP supersedes the initial v0.0.100 ZIP and includes the complete v0.0.99 recovery set as well as this mission's changed files. Back up local edits and overlay at the EUI root. Execute `node verify-eui-100-release.mjs` there before building. The verifier checks exact release-file bytes and version consistency, not runtime freshness. Do not mix earlier partial hotfix ZIPs into the release. The corrective Git patch is specifically relative to the initial complete v0.0.100 delivery. Use the corrected cumulative ZIP rather than stacking hotfixes.
 
-From `ensemble-ui` on the complete developer install:
+From `@ilecy/ensemble-ui` on the complete developer install:
 
 ```sh
 npm pkg get version

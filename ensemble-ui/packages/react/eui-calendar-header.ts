@@ -11,9 +11,9 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 
-import { type CalendarViewEnum, type EuiCalendarHeaderCustomEvent } from "ensemble-ui";
-import type { Components } from "ensemble-ui/dist/components";
-import { EuiCalendarHeader as EuiCalendarHeaderElement, defineCustomElement as defineEuiCalendarHeader } from "ensemble-ui/dist/components/eui-calendar-header.js";
+import { type CalendarViewEnum, type EuiCalendarHeaderCustomEvent } from "@ilecy/ensemble-ui";
+import type { Components } from "@ilecy/ensemble-ui/dist/components";
+import { EuiCalendarHeader as EuiCalendarHeaderElement, defineCustomElement as defineEuiCalendarHeader } from "@ilecy/ensemble-ui/dist/components/eui-calendar-header.js";
 
 export type EuiCalendarHeaderEvents = {
     onDateChange: EventName<EuiCalendarHeaderCustomEvent<Date>>,

@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
-import { EuiTextarea } from "ensemble-ui/angular";
+import { EuiTextarea } from "@ilecy/ensemble-ui/angular";
 
 @Component({
   selector: 'app-root',

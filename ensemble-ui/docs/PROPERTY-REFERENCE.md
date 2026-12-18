@@ -5,8 +5,8 @@ All 336 public properties on 39 registrations have descriptive source JSDoc. The
 ## Reading the metadata
 
 ```ts
-import manifest from 'ensemble-ui/metadata/manifest.json';
-import type { ManifestProp } from 'ensemble-ui/metadata';
+import manifest from '@ilecy/ensemble-ui/metadata/manifest.json';
+import type { ManifestProp } from '@ilecy/ensemble-ui/metadata';
 
 const size = manifest.components['eui-button'].props.find(p => p.name === 'size');
 ```

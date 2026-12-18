@@ -4,21 +4,21 @@ Ensemble UI is one Stencil library with native Web Components and generated Angu
 
 ## 1. Prerequisites and distribution
 
-The package is private during Overdrive. Do not assume a public registry release exists. The following are declared ranges, not a certification of every version combination. All listed framework peers are optional at the package level; the selected integration still needs its own framework runtime.
+Ensemble UI is published under the ILECY npm organization. Install the unified package in your application with `npm install @ilecy/ensemble-ui`. Choose the integration below. The following are declared ranges, not a certification of every version combination. All listed framework peers are optional at the package level; the selected integration still needs its own framework runtime.
 
 <!-- eui:compatibility:start -->
 | Requirement | Declared package range | Consumer notes |
 | --- | --- | --- |
 | Node.js | `^20.19.0 \|\| ^22.12.0 \|\| >=24.0.0` | Use a version also supported by your application toolchain. |
-| `@angular/core` | `^20.0.0` | Angular wrappers; align the Angular application packages. |
-| `@angular/forms` | `^20.0.0` | Only needed for the Angular Forms integration. |
+| `@angular/core` | `^20.3.34` | Angular wrappers; align the Angular application packages. |
+| `@angular/forms` | `^20.3.34` | Only needed for the Angular Forms integration. |
 | `react` | `^18 \|\| ^19` | React wrappers and optional Forms hook. |
 | `react-dom` | `^18 \|\| ^19` | React rendering; align with React. |
 | `rxjs` | `^7.8.0` | Angular integration; share the application peer instance. |
-| `vue` | `^3.4.38` | Vue wrappers and optional Forms composable. |
+| `vue` | `^3.5.42` | Vue wrappers and optional Forms composable. |
 <!-- eui:compatibility:end -->
 
-The repository consumer applications use Angular 20, React 19 and Vue 3.5. Historical Phase 11 packed-consumer evidence covers two representative profiles, including React 18.3.1 and Vue 3.4.38. The final Vue client-mount correction and later packaging changes still require fresh same-package acceptance. Declared ranges are not a guarantee of every version combination. The package also depends on the Stencil adapter runtimes; optional framework peers do not guarantee that unused framework packages will never be installed transitively.
+The repository consumer applications use Angular 20, React 19 and Vue 3.5. Historical Phase 11 packed-consumer evidence covers two representative profiles, including React 18.3.1 and Vue 3.4.38. The 1.0.0 scoped candidate passed the framework matrix and received maintainer acceptance. The current matrix includes Vue 3.5.42. Declared ranges are not a guarantee of every version combination. The package also depends on the Stencil adapter runtimes; optional framework peers do not guarantee that unused framework packages will never be installed transitively.
 
 ### Build and install a local tarball
 
@@ -28,15 +28,15 @@ For an existing, working library checkout, keep its installed dependencies. From
 npm pack
 ```
 
-Only for a deliberately provisioned new or disposable checkout, install the locked dependencies first with `npm ci` using an approved registry/cache. This replaces `node_modules` and can fail with missing offline tarballs. Do not run it in a working checkout just to upgrade EUI. The source repository’s `docs/RELEASE-PIPELINE.md` describes isolated installation and recovery. No public or internal registry distribution has been authorized.
+Only for a deliberately provisioned new or disposable checkout, install the locked dependencies first with `npm ci --ignore-scripts` using an approved registry/cache. This replaces `node_modules` and can fail with missing offline tarballs. Do not run it in a working checkout just to upgrade EUI. The source repository’s `docs/RELEASE-PIPELINE.md` describes isolated installation and recovery. Public npm consumers can install the published package directly.
 
-`npm pack` invokes `prepack`, which runs the full build including all wrapper outputs, then verifies the reviewed package inventory. It produces `ensemble-ui-<version>.tgz`. In your existing application directory install the resulting file, replacing the path and VERSION with the actual filename:
+`npm pack` invokes `prepack`, which runs the full build including all wrapper outputs, then verifies the reviewed package inventory. It produces `ilecy-ensemble-ui-<version>.tgz`. In your existing application directory install the resulting file, replacing the path and VERSION with the actual filename:
 
 ```sh
-npm install /path/to/ensemble-ui-VERSION.tgz
+npm install /path/to/ilecy-ensemble-ui-VERSION.tgz
 ```
 
-Use a quoted path if it contains spaces. For example, in PowerShell use `npm install "C:\EUI-builds\ensemble-ui-VERSION.tgz"` with the actual authorized artifact path. Run this in the consumer, not the producer. This can resolve or download dependencies; use an approved registry/cache and inspect the resulting lockfile. Run `npm ls ensemble-ui` to confirm the installed version and review its peer dependency diagnostics. Repeat installation with the new tarball when upgrading; commit the consumer lockfile after acceptance. Do not install the internal Angular build project or copy generated files into your application.
+Use a quoted path if it contains spaces. For example, in PowerShell use `npm install "C:\EUI-builds\ilecy-ensemble-ui-VERSION.tgz"` with the actual authorized artifact path. Run this in the consumer, not the producer. This can resolve or download dependencies; use an approved registry/cache and inspect the resulting lockfile. Run `npm ls @ilecy/ensemble-ui` to confirm the installed version and review its peer dependency diagnostics. Repeat installation with the new tarball when upgrading; commit the consumer lockfile after acceptance. Do not install the internal Angular build project or copy generated files into your application.
 
 For maintainers working with the repository showcases, install dependencies in the library and relevant sibling app first. Run `npm run build` in the library, then `npm run pack:check`. Refresh the existing local file dependency when its dependency declarations change. Angular wrappers use a package snapshot (`npm run sync:angular`); React and Vue have `npm run sync:react` and `npm run sync:vue`. The native Angular app uses the loader. The documented `dev:angular`, `dev:angular:web`, `dev:react` and `dev:vue` npm scripts orchestrate these repository workflows; they are not required for external consumers. See [Angular APF](ANGULAR-APF.md) and [package portability](docs/PACKAGE-PORTABILITY.md).
 
@@ -45,8 +45,8 @@ For maintainers working with the repository showcases, install dependencies in t
 Use the lazy loader for general registration:
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined('eui-button');
@@ -59,24 +59,24 @@ await customElements.whenDefined('eui-button');
 Or, for selective registration, use the individual custom element entry instead:
 
 ```ts
-import { defineCustomElement } from 'ensemble-ui/components/eui-button.js';
-import 'ensemble-ui/styles.css';
+import { defineCustomElement } from '@ilecy/ensemble-ui/components/eui-button.js';
+import '@ilecy/ensemble-ui/styles.css';
 
 defineCustomElement();
 await customElements.whenDefined('eui-button');
 ```
 
-`ensemble-ui/components/eui-button` is the extensionless alias. Individual imports allow the bundler to include selected components and their dependencies; actual tree shaking depends on the consumer bundler and import graph. The root `ensemble-ui` entry auto-registers in browsers; choose it, the lazy loader, or individual registration as the native owner. Do not combine any of those with generated wrapper registration for the same tags. An Angular application using raw tags and one using generated wrappers are separate setup choices, not two mandatory initialization steps. `ensemble-ui/components` is types-only; it is not a runtime barrel.
+`@ilecy/ensemble-ui/components/eui-button` is the extensionless alias. Individual imports allow the bundler to include selected components and their dependencies; actual tree shaking depends on the consumer bundler and import graph. The root `@ilecy/ensemble-ui` entry auto-registers in browsers; choose it, the lazy loader, or individual registration as the native owner. Do not combine any of those with generated wrapper registration for the same tags. An Angular application using raw tags and one using generated wrappers are separate setup choices, not two mandatory initialization steps. `@ilecy/ensemble-ui/components` is types-only; it is not a runtime barrel.
 
 Assign arrays, objects, Dates and callbacks as JavaScript properties, before inserting a newly created element where initialization matters. A native attribute is not a JSON deserializer. Wait for rendering before calling public DOM methods; `whenDefined()` only guarantees registration, and `componentOnReady()` is specific to the lazy build. See [native contracts](docs/NATIVE-INTEGRATION.md) and [native forms](docs/NATIVE-FORMS.md).
 
 ## 3. Angular
 
-Use the precompiled standalone wrappers. In your Angular application, add `ensemble-ui/styles.css` to the build target's global `styles` array in `angular.json` (alongside your own global stylesheet). Apply the same styles to any test target that renders components.
+Use the precompiled standalone wrappers. In your Angular application, add `@ilecy/ensemble-ui/styles.css` to the build target's global `styles` array in `angular.json` (alongside your own global stylesheet). Apply the same styles to any test target that renders components.
 
 ```json
 {
-  "styles": ["node_modules/ensemble-ui/dist/ensemble-ui/ensemble-ui.css", "src/styles.css"]
+  "styles": ["node_modules/@ilecy/ensemble-ui/dist/ensemble-ui/ensemble-ui.css", "src/styles.css"]
 }
 ```
 
@@ -84,7 +84,7 @@ This explicit installed-file path is an alternative for Angular builders that ex
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiButton } from 'ensemble-ui/angular';
+import { EuiButton } from '@ilecy/ensemble-ui/angular';
 
 @Component({
   standalone: true,
@@ -96,14 +96,14 @@ export class ExampleComponent {}
 
 Generated wrappers register their own native elements; no loader or `CUSTOM_ELEMENTS_SCHEMA` is necessary for the imported wrapper. For a raw Web Component application instead, register using the native loader before bootstrap and add `CUSTOM_ELEMENTS_SCHEMA` to the relevant standalone component or NgModule. Keep these strategies separate. Use property binding for booleans and complex values, not strings such as `disabled="true"` on typed wrappers.
 
-Optional forms: import `EuiValueAccessor` from `ensemble-ui/angular/forms`, the corresponding Angular Forms module and the needed wrappers. Let the form own value and disabled state. See [Angular wrappers](docs/ANGULAR-WRAPPERS.md), [APF packaging](ANGULAR-APF.md) and [Angular Forms](docs/ANGULAR-FORMS.md).
+Optional forms: import `EuiValueAccessor` from `@ilecy/ensemble-ui/angular/forms`, the corresponding Angular Forms module and the needed wrappers. Let the form own value and disabled state. See [Angular wrappers](docs/ANGULAR-WRAPPERS.md), [APF packaging](ANGULAR-APF.md) and [Angular Forms](docs/ANGULAR-FORMS.md).
 
 <!-- eui:consumer-example:angular-form -->
 ```ts
 import { Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { EuiInput } from 'ensemble-ui/angular';
-import { EuiValueAccessor } from 'ensemble-ui/angular/forms';
+import { EuiInput } from '@ilecy/ensemble-ui/angular';
+import { EuiValueAccessor } from '@ilecy/ensemble-ui/angular/forms';
 
 @Component({
   standalone: true,
@@ -121,21 +121,21 @@ Use `name.disable()` / `name.enable()` rather than binding competing disabled st
 ## 4. React
 
 ```tsx
-import { EuiButton } from 'ensemble-ui/react';
-import 'ensemble-ui/styles.css';
+import { EuiButton } from '@ilecy/ensemble-ui/react';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   return <EuiButton>Save</EuiButton>;
 }
 ```
 
-Do not initialize the loader alongside generated wrappers. Use `onValueChange` for the canonical value event on direct wrapper bindings and read `event.detail`. Optional `useEuiField` from `ensemble-ui/react/forms` binds controlled fields; do not overwrite its owned props or add a competing listener. See [React Forms](docs/REACT-FORMS.md).
+Do not initialize the loader alongside generated wrappers. Use `onValueChange` for the canonical value event on direct wrapper bindings and read `event.detail`. Optional `useEuiField` from `@ilecy/ensemble-ui/react/forms` binds controlled fields; do not overwrite its owned props or add a competing listener. See [React Forms](docs/REACT-FORMS.md).
 
 <!-- eui:consumer-example:react-form -->
 ```tsx
 import { useState } from 'react';
-import { EuiInput } from 'ensemble-ui/react';
-import { useEuiField } from 'ensemble-ui/react/forms';
+import { EuiInput } from '@ilecy/ensemble-ui/react';
+import { useEuiField } from '@ilecy/ensemble-ui/react/forms';
 
 export function ProfileField() {
   const [name, setName] = useState('');
@@ -153,8 +153,8 @@ Reset the application model (or the application's form-library model), not just 
 
 ```vue
 <script setup lang="ts">
-import { EuiButton } from 'ensemble-ui/vue';
-import 'ensemble-ui/styles.css';
+import { EuiButton } from '@ilecy/ensemble-ui/vue';
+import '@ilecy/ensemble-ui/styles.css';
 </script>
 
 <template>
@@ -162,14 +162,14 @@ import 'ensemble-ui/styles.css';
 </template>
 ```
 
-Do not initialize the loader alongside generated wrappers. Use `@valueChange` in an SFC for direct bindings and read its detail. Optional `useEuiField` from `ensemble-ui/vue/forms` uses explicit `v-bind` and a template ref. Bare `v-model` on the generated wrappers is not established. See [Vue Forms](docs/VUE-FORMS.md).
+Do not initialize the loader alongside generated wrappers. Use `@valueChange` in an SFC for direct bindings and read its detail. Optional `useEuiField` from `@ilecy/ensemble-ui/vue/forms` uses explicit `v-bind` and a template ref. Bare `v-model` on the generated wrappers is not established. See [Vue Forms](docs/VUE-FORMS.md).
 
 <!-- eui:consumer-example:vue-form -->
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import { EuiInput } from 'ensemble-ui/vue';
-import { useEuiField } from 'ensemble-ui/vue/forms';
+import { EuiInput } from '@ilecy/ensemble-ui/vue';
+import { useEuiField } from '@ilecy/ensemble-ui/vue/forms';
 
 const name = ref('');
 const field = useEuiField('eui-input', () => ({
@@ -189,7 +189,7 @@ The getter keeps the model reactive. Expose computed `fieldProps` as a top-level
 
 ## 6. Shared styling, metadata and SSR
 
-Include the global stylesheet once. Hubot Sans is the only bundled font; Yekan Bakh is optional and must be independently licensed and supplied by the consuming application. See [typography](docs/TYPOGRAPHY.md) for the application-side stylesheet and fallback behavior. Preserve the packaged font asset paths through the bundler; do not copy only the CSS into an unrelated directory. Use the public `ensemble-ui/theme` runtime for scoped overrides and color schemes, as described in [runtime themes](docs/RUNTIME-THEMES.md), [color schemes](docs/COLOR-SCHEMES.md) and [custom branding](docs/CUSTOM-BRANDING.md). `ensemble-ui/metadata` provides types only; `ensemble-ui/metadata/manifest.json` provides machine-readable metadata. It describes the API, not a browser registration module or a finished interactive documentation application. Use the JSON handling supported by your toolchain.
+Include the global stylesheet once. Hubot Sans is the only bundled font; Yekan Bakh is optional and must be independently licensed and supplied by the consuming application. See [typography](docs/TYPOGRAPHY.md) for the application-side stylesheet and fallback behavior. Preserve the packaged font asset paths through the bundler; do not copy only the CSS into an unrelated directory. Use the public `@ilecy/ensemble-ui/theme` runtime for scoped overrides and color schemes, as described in [runtime themes](docs/RUNTIME-THEMES.md), [color schemes](docs/COLOR-SCHEMES.md) and [custom branding](docs/CUSTOM-BRANDING.md). `@ilecy/ensemble-ui/metadata` provides types only; `@ilecy/ensemble-ui/metadata/manifest.json` provides machine-readable metadata. It describes the API, not a browser registration module or a finished interactive documentation application. Use the JSON handling supported by your toolchain.
 
 The root and loader have ESM/CommonJS entrypoints; wrapper and Forms runtime entries are ESM. Prefer the public exports over internal dist paths. The old dist component paths remain for compatibility, not new consumer guidance.
 
@@ -201,7 +201,7 @@ After native registration in the browser, initialize ownership before insertion.
 
 <!-- eui:consumer-example:native-field -->
 ```ts
-import type { Components } from 'ensemble-ui/components';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 const input = document.createElement('eui-input');
 const initial: Pick<Components.EuiInput, 'value' | 'valueMode'> = {
@@ -217,7 +217,7 @@ Use native form submission for browser serialization, or application-owned state
 
 <!-- eui:consumer-example:theme -->
 ```ts
-import { createThemeController } from 'ensemble-ui/theme';
+import { createThemeController } from '@ilecy/ensemble-ui/theme';
 
 export function installTheme(target: HTMLElement) {
   const theme = createThemeController(target);
@@ -270,7 +270,7 @@ Further migration details: [property names](docs/API-MIGRATION-0.0.18.md), [even
 ### Upgrade acceptance and rollback
 
 1. Record the previous installed EUI version and framework versions; retain the exact previous artifact and lockfile. Compare declared peer ranges with your application. Do not use forced peer resolution to silence mismatches.
-2. Install the new authorized tarball into the consumer, inspect lockfile changes and check `npm ls ensemble-ui`. Compile with your normal application toolchain; a successful install does not establish successful compilation.
+2. Install the new authorized tarball into the consumer, inspect lockfile changes and check `npm ls @ilecy/ensemble-ui`. Compile with your normal application toolchain; a successful install does not establish successful compilation.
 3. Exercise at least one real component interaction, a controlled field edit and reset, native submission where relevant, styling/font loading, and unmount/remount. For SSR apps check a fresh client mount and the actual hydration path independently. Record the package identity and actual environment with results.
 4. If acceptance fails, preserve diagnostics. Restore the previous consumer manifest and lockfile and reinstall from the previous artifact/cache in an isolated or otherwise deliberately provisioned workspace. A lockfile rollback alone does not roll back installed files. Do not change the producer's reviewed baselines or rebuild unrelated projects to silence a consumer failure.
 

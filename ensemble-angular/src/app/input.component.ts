@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { EuiInput } from "ensemble-ui/angular";
+import { EuiInput } from "@ilecy/ensemble-ui/angular";
 
 
 @Component({

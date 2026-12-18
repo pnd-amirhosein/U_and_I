@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { EuiCalendar } from 'ensemble-ui/vue'
-import type { Components } from 'ensemble-ui/components';
+import { EuiCalendar } from '@ilecy/ensemble-ui/vue'
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 const calendarViewMode = "month" as Components.EuiCalendar["calendarViewMode"];
 

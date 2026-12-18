@@ -1,6 +1,8 @@
 # Dependency and security maintenance
 
-Ensemble UI is private. A development build is not security acceptance. The producer and four showcase applications have independent npm lockfiles; audit each rather than treating the producer's tree as the whole repository.
+> The 1.0.0 publisher policy applies to the npm producer. The full workspace audit still reports every showcase finding. `verify:security` requires a clean live producer audit and no unreviewed producer findings, with exact reviewed disabled-lifecycle identities recorded in the source policy. This is a producer lockfile check; it does not certify fresh consumer resolutions.
+
+A development build is not security acceptance. The producer and four showcase applications have independent npm lockfiles; audit each rather than treating the producer's tree as the whole repository.
 
 ## Read-only inventory and advisory checks
 
@@ -19,7 +21,7 @@ npm run --silent audit:security
 npm run --silent verify:security
 ```
 
-The first collects npm audit v2 JSON for all five lockfiles, including development, optional and peer dependencies. It fails on any nonzero findings, unavailable, malformed or inconsistent results. The second additionally blocks unresolved static findings. Online commands reject an explicitly offline npm environment and request online rather than cached advisory results. Both use the configured npm registry and send dependency information to that registry; only run them when this disclosure and the registry are approved. Neither runs `npm install`, `npm audit fix`, lifecycle scripts or a browser download. npm may write its ordinary cache/log files. A successful online audit only covers advisories known to the configured registry at execution time. Retain the JSON outside the repository with its timestamp and input digests. Do not use an old report for a changed lockfile or as proof of a fresh install. `prepublishOnly` requires both license and security gates; `private: true` remains mandatory. Neither gate grants publication authorization.
+The first collects npm audit v2 JSON for all five lockfiles, including development, optional and peer dependencies. It fails on any nonzero findings, unavailable, malformed or inconsistent results. The second evaluates the producer-specific release gate; changes to reviewed lifecycle identities are flagged and block the producer. Online commands reject an explicitly offline npm environment and request online rather than cached advisory results. Both use the configured npm registry and send dependency information to that registry; only run them when this disclosure and the registry are approved. Neither runs `npm install`, `npm audit fix`, lifecycle scripts or a browser download. npm may write its ordinary cache/log files. A successful online audit only covers advisories known to the configured registry at execution time. Retain the JSON outside the repository with its timestamp and input digests. Do not use an old report for a changed lockfile or as proof of a fresh install. `prepublishOnly` requires both license and security gates; `private: true` remains mandatory. Neither gate grants publication authorization.
 
 ## Original findings (before first-wave remediation)
 

@@ -1,6 +1,6 @@
 # EUI quality pipeline (11.09)
 
-Run from `ensemble-ui` in a complete checkout with the four sibling showcase source trees. Never run two builds or two quality runs against the same checkout simultaneously. Keep evidence outside the repository. New evidence directories must not exist; reports and approved baselines are never overwritten. The parent directory must exist. Stop running development watchers before the clean build.
+Run from `@ilecy/ensemble-ui` in a complete checkout with the four sibling showcase source trees. Never run two builds or two quality runs against the same checkout simultaneously. Keep evidence outside the repository. New evidence directories must not exist; reports and approved baselines are never overwritten. The parent directory must exist. Stop running development watchers before the clean build.
 
 ## Core scope (18 stages)
 

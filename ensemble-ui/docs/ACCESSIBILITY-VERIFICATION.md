@@ -24,7 +24,7 @@ The runner checks the existing styled-host build guard, metadata consistency, so
 
 ## Maintainer validation
 
-1. Back up local changes and preserve the approved 0.0.103 visual baseline and reports. Overlay cumulative ZIP at root, then `node verify-eui-104-release.mjs` before building. From `ensemble-ui`, run `npm run typecheck`, `npm run build`, then `npm run --silent verify:browser-build > browser-build-104.json`. Check exit codes immediately and stop if nonzero. Do not rebuild between the subsequent browser diagnostics.
+1. Back up local changes and preserve the approved 0.0.103 visual baseline and reports. Overlay cumulative ZIP at root, then `node verify-eui-104-release.mjs` before building. From `@ilecy/ensemble-ui`, run `npm run typecheck`, `npm run build`, then `npm run --silent verify:browser-build > browser-build-104.json`. Check exit codes immediately and stop if nonzero. Do not rebuild between the subsequent browser diagnostics.
 2. `npm run --silent audit:qa > qa-audit-104.json`, then `npm run --silent test:qa:node > qa-node-104.json` (270 tooling + 597 unit = 867, zero skips/failures).
 3. Reuse the existing isolated Playwright paths in PowerShell:
    ```powershell

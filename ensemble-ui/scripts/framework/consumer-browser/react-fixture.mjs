@@ -1,7 +1,7 @@
 import React from 'react';
 import {useForm,useController} from 'react-hook-form';
-import {EuiInput} from 'ensemble-ui/react';
-import {useEuiField} from 'ensemble-ui/react/forms';
+import {EuiInput} from '@ilecy/ensemble-ui/react';
+import {useEuiField} from '@ilecy/ensemble-ui/react/forms';
 const h=React.createElement;
 export function Profile({value='server-seed',api}){
   const {control,setValue,reset}=useForm({defaultValues:{name:value}});

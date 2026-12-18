@@ -8,11 +8,11 @@ The approved v0.0.81 user-supplied Chrome 157 report passed both native registra
 
 The standalone Angular generator imports each component's `defineCustomElement` from its published individual module and passes it to `ProxyCmp`. In the archived generator helper, `ProxyCmp` invokes this registration function, defines property accessors that forward to the host inside `NgZone.runOutsideAngular`, and defines method proxies with the host as receiver. The native custom-element definition also registers nested dependencies. These are source observations, not proof of fresh compiled Angular behavior.
 
-Previously both Angular showcases also initialized `ensemble-ui/loader`. The wrapper showcase now uses only the generated standalone imports in its application configuration. The separate `ensemble-angular-web` showcase retains its lazy-loader setup unchanged. All observed EUI tag references in the wrapper showcase have corresponding imported wrapper names; no new blanket custom-element schema is added. A wrapper-only consumer should import its required standalone components and global stylesheet:
+Previously both Angular showcases also initialized `@ilecy/ensemble-ui/loader`. The wrapper showcase now uses only the generated standalone imports in its application configuration. The separate `ensemble-angular-web` showcase retains its lazy-loader setup unchanged. All observed EUI tag references in the wrapper showcase have corresponding imported wrapper names; no new blanket custom-element schema is added. A wrapper-only consumer should import its required standalone components and global stylesheet:
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiButton, EuiInput } from 'ensemble-ui/angular';
+import { EuiButton, EuiInput } from '@ilecy/ensemble-ui/angular';
 
 @Component({
   standalone: true,
@@ -27,11 +27,11 @@ export class Example {
 }
 ```
 
-Configure `ensemble-ui/styles.css` as a global consumer style (the existing showcase uses the equivalent compiled file). No lazy-loader initializer is needed in this wrapper-only application. Mixed registration is not certified; custom-element constructors cannot be replaced within an existing registry. Use a fresh browser document when switching strategies. This changes showcase configuration, not the public package registration contract.
+Configure `@ilecy/ensemble-ui/styles.css` as a global consumer style (the existing showcase uses the equivalent compiled file). No lazy-loader initializer is needed in this wrapper-only application. Mixed registration is not certified; custom-element constructors cannot be replaced within an existing registry. Use a fresh browser document when switching strategies. This changes showcase configuration, not the public package registration contract.
 
 ## Generated registration check
 
-`audit:frameworks` now includes `angularRegistration`, checking the actual named import behind each `ProxyCmp` registration function. The expected imported name is `defineCustomElement`, from `ensemble-ui/components/<tag>.js`. Wrong module paths, wrong exported names, absent aliases and type-only imports are reported. The archived 39 wrappers pass this specific binding check; they still have the previously documented stale native-form property declarations. Existing wrapper and declaration comparisons remain unchanged.
+`audit:frameworks` now includes `angularRegistration`, checking the actual named import behind each `ProxyCmp` registration function. The expected imported name is `defineCustomElement`, from `@ilecy/ensemble-ui/components/<tag>.js`. Wrong module paths, wrong exported names, absent aliases and type-only imports are reported. The archived 39 wrappers pass this specific binding check; they still have the previously documented stale native-form property declarations. Existing wrapper and declaration comparisons remain unchanged.
 
 The archived generator also declares Angular `EventEmitter` outputs. Its constructor does not visibly forward every DOM event into those emitters. Template event bindings can receive native DOM events independently of emitter subscriptions. We do not add another event bridge speculatively: that could duplicate template delivery. Direct subscriptions to wrapper emitter fields and automatic/zoneless change detection remain separate, unverified contracts. Use the documented template bindings and existing Forms adapter pending actual consumer evidence. No claim is made that every output emitter is functional independently of template bindings.
 
@@ -51,7 +51,7 @@ For this release, prefer the complete build and `pack:check`; do not rerun `buil
 
 ## Compiled Angular consumer test
 
-The new `npm run test:angular:wrappers` command is independent of mandatory library tests. From `ensemble-ui`, after installing the existing dependencies of both projects:
+The new `npm run test:angular:wrappers` command is independent of mandatory library tests. From `@ilecy/ensemble-ui`, after installing the existing dependencies of both projects:
 
 ```powershell
 npm run build

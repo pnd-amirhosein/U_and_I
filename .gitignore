@@ -4,3 +4,5 @@ ensemble-icons/node_modules/
 node_modules/
 .vscode
 */.angular/
+.DS_Store
+*.tgz

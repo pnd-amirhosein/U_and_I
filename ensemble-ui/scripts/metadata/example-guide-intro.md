@@ -8,12 +8,12 @@ One authored example recipe per primary component, rendered into four framework-
 
 | Consumer | Registration | Styles |
 | --- | --- | --- |
-| Native | `defineCustomElements(window)` from `ensemble-ui/loader` (or individual component modules) | `import 'ensemble-ui/styles.css'` in the bundler entry |
-| React | Named wrappers from `ensemble-ui/react` | Global CSS import |
-| Angular | Named standalone wrappers from `ensemble-ui/angular`, in the component `imports` array | Add `ensemble-ui/styles.css` to global consumer styles |
-| Vue | Named wrappers from `ensemble-ui/vue` in a `<script setup lang="ts">` block | Global CSS import |
+| Native | `defineCustomElements(window)` from `@ilecy/ensemble-ui/loader` (or individual component modules) | `import '@ilecy/ensemble-ui/styles.css'` in the bundler entry |
+| React | Named wrappers from `@ilecy/ensemble-ui/react` | Global CSS import |
+| Angular | Named standalone wrappers from `@ilecy/ensemble-ui/angular`, in the component `imports` array | Add `@ilecy/ensemble-ui/styles.css` to global consumer styles |
+| Vue | Named wrappers from `@ilecy/ensemble-ui/vue` in a `<script setup lang="ts">` block | Global CSS import |
 
-Use a single registration strategy per document. Do not initialize the lazy loader alongside generated wrappers. Native examples are TypeScript modules for a browser entry after `document.body` exists. Install EUI and the matching framework peers first. The `ensemble-ui/components` subpath is type-only; import `Components` using `import type`. In the calendar example, the runtime string is an existing enum member; the type assertion avoids a nonexistent runtime enum import from the types-only entry. The card example expects a local image at `/images/card.jpg` (replace with your own). React snippets are components to mount in your app, Angular snippets are standalone components to import or bootstrap, and Vue snippets are standalone SFCs.
+Use a single registration strategy per document. Do not initialize the lazy loader alongside generated wrappers. Native examples are TypeScript modules for a browser entry after `document.body` exists. Install EUI and the matching framework peers first. The `@ilecy/ensemble-ui/components` subpath is type-only; import `Components` using `import type`. In the calendar example, the runtime string is an existing enum member; the type assertion avoids a nonexistent runtime enum import from the types-only entry. The card example expects a local image at `/images/card.jpg` (replace with your own). React snippets are components to mount in your app, Angular snippets are standalone components to import or bootstrap, and Vue snippets are standalone SFCs.
 
 ## Value ownership and event payloads
 
@@ -52,8 +52,8 @@ Native FormData is serialized form data, not the domain model for complex select
 
 ```tsx
 import { useState } from 'react';
-import { EuiInput } from 'ensemble-ui/react';
-import { useEuiField } from 'ensemble-ui/react/forms';
+import { EuiInput } from '@ilecy/ensemble-ui/react';
+import { useEuiField } from '@ilecy/ensemble-ui/react/forms';
 
 export function Profile() {
   const [name, setName] = useState('');
@@ -77,8 +77,8 @@ export function Profile() {
 ```ts
 import { Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { EuiInput } from 'ensemble-ui/angular';
-import { EuiValueAccessor } from 'ensemble-ui/angular/forms';
+import { EuiInput } from '@ilecy/ensemble-ui/angular';
+import { EuiValueAccessor } from '@ilecy/ensemble-ui/angular/forms';
 
 @Component({
   standalone: true,
@@ -98,8 +98,8 @@ export class Profile {
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import { EuiInput } from 'ensemble-ui/vue';
-import { useEuiField } from 'ensemble-ui/vue/forms';
+import { EuiInput } from '@ilecy/ensemble-ui/vue';
+import { useEuiField } from '@ilecy/ensemble-ui/vue/forms';
 const name = ref('');
 const touched = ref(false);
 const field = useEuiField('eui-input', () => ({
@@ -134,7 +134,7 @@ Scope a CSS hook to a host or application section, with the global EUI styleshee
 }
 ```
 
-Use the documented `ensemble-ui/theme` runtime controller for managed token overrides and disposal. See `TOKEN-STYLE-REFERENCE.md` for dark/light fallback relationships, scope, typography and RTL. Do not treat component-private measurement variables as customization hooks.
+Use the documented `@ilecy/ensemble-ui/theme` runtime controller for managed token overrides and disposal. See `TOKEN-STYLE-REFERENCE.md` for dark/light fallback relationships, scope, typography and RTL. Do not treat component-private measurement variables as customization hooks.
 
 ## Example verification
 

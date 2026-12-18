@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiDropdown } from 'ensemble-ui/vue'
+import { EuiDropdown } from '@ilecy/ensemble-ui/vue'
 import { fakeProduct } from './fakeData.const'
 
 const data = fakeProduct.products

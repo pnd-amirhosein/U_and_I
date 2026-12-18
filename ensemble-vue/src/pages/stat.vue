@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiStat } from 'ensemble-ui/vue'
+import { EuiStat } from '@ilecy/ensemble-ui/vue'
 
 const value = {
   'Amir H. Mardani': 'FSD',

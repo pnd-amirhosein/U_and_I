@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "packageName": "ensemble-ui",
+  "packageName": "@ilecy/ensemble-ui",
   "baseline": "Reviewed v0.0.111 archived pack inventory; excludes internal compiler config and APF README; no authorization; v0.0.117 excludes proprietary font",
   "manifestFiles": [
     "THIRD-PARTY-NOTICES.md",

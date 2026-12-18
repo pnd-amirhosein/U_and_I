@@ -1,4 +1,4 @@
-import { EuiBadge, EuiIcon } from 'ensemble-ui/react'
+import { EuiBadge, EuiIcon } from '@ilecy/ensemble-ui/react'
 
 export default function BadgePage() {
   return (

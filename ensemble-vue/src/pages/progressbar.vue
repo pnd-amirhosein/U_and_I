@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiProgressbar } from 'ensemble-ui/vue';
+import { EuiProgressbar } from '@ilecy/ensemble-ui/vue';
 
 </script>
 

@@ -1,5 +1,5 @@
 // Loaded from the unrelated npm-installed consumer; no source aliases.
-import 'ensemble-ui/styles.css';
+import '@ilecy/ensemble-ui/styles.css';
 const scene=document.body.dataset.scene;
 const root=document.querySelector('#app');
 const original=root.querySelector('eui-input');
@@ -24,10 +24,10 @@ if(scene==='react-rhf-hydration'){
   await import('@angular/compiler');
   const ng=await import('@angular/core');const {bootstrapApplication}=await import('@angular/platform-browser');
   const {FormControl,ReactiveFormsModule}=await import('@angular/forms');
-  const {EuiValueAccessor}=await import('ensemble-ui/angular/forms');
+  const {EuiValueAccessor}=await import('@ilecy/ensemble-ui/angular/forms');
   const imports=[ReactiveFormsModule,EuiValueAccessor];
-  if(scene==='angular-wrapper')imports.push((await import('ensemble-ui/angular')).EuiInput);
-  else await (await import('ensemble-ui/components/eui-input.js')).defineCustomElement();
+  if(scene==='angular-wrapper')imports.push((await import('@ilecy/ensemble-ui/angular')).EuiInput);
+  else await (await import('@ilecy/ensemble-ui/components/eui-input.js')).defineCustomElement();
   class Profile{control=new FormControl('server-seed',{nonNullable:true});}
   ng.Component({selector:'qa-profile',standalone:true,imports,schemas:scene==='angular-raw'?[ng.CUSTOM_ELEMENTS_SCHEMA]:[],template:'<form><eui-input name="name" [formControl]="control"></eui-input><button id="outside" type="button">Outside</button></form>'})(Profile);
   root.innerHTML='<qa-profile></qa-profile>';

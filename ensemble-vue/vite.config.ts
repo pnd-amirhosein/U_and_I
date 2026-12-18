@@ -28,11 +28,11 @@ export default defineConfig({
   resolve: {
     alias: [
       {
-        find: /^ensemble-ui\/vue$/,
+        find: /^@ilecy\/ensemble-ui\/vue$/,
         replacement: localEuiVueEntry,
       },
       {
-        find: /^ensemble-ui\/components\/(.*)$/,
+        find: /^@ilecy\/ensemble-ui\/components\/(.*)$/,
         replacement: `${localEuiComponents}$1`,
       },
     ],

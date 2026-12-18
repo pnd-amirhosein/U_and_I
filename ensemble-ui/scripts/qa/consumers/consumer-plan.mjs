@@ -5,7 +5,7 @@ const angular=peerNames.filter(n=>n.startsWith('@angular/'));
 export function consumerDependencies(lock,profile){
   if(!profileIds.includes(profile))throw Error('Unknown consumer profile');
   const deps=Object.fromEntries(peerNames.map(name=>[name,lock.packages?.[`node_modules/${name}`]?.version]));
-  if(profile==='compatibility')Object.assign(deps,Object.fromEntries(angular.map(n=>[n,'20.0.0'])),{react:'18.3.1','react-dom':'18.3.1',vue:'3.4.38','@types/react':'18.3.12','@types/react-dom':'18.3.1'});
+  if(profile==='compatibility')Object.assign(deps,Object.fromEntries(angular.map(n=>[n,'20.3.34'])),{react:'18.3.1','react-dom':'18.3.1',vue:'3.5.42','@types/react':'18.3.12','@types/react-dom':'18.3.1'});
   Object.assign(deps,{'react-hook-form':'7.54.2','vee-validate':'4.14.7','vue-router':'4.5.1',vite:'8.2.0',typescript:lock.packages?.['node_modules/typescript']?.version});
   if(profile==='compatibility')deps['@stencil/vue-output-target']=lock.packages?.['node_modules/@stencil/vue-output-target']?.version;
   for(const [name,version] of Object.entries(deps))if(!/^\d+\.\d+\.\d+$/.test(version??''))throw Error(`Missing exact dependency: ${name}`);

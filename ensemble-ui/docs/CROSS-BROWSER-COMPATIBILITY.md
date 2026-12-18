@@ -26,7 +26,7 @@ All original property/method/slot/event/mount/cleanup and Side Nav style evidenc
 
 ## Windows acceptance procedure
 
-Apply cumulative source overlay at repository root; back up local changes. Run `node verify-eui-102-release.mjs` before any build. Stop development servers and do not edit sources or generated files between engine runs. From `ensemble-ui`:
+Apply cumulative source overlay at repository root; back up local changes. Run `node verify-eui-102-release.mjs` before any build. Stop development servers and do not edit sources or generated files between engine runs. From `@ilecy/ensemble-ui`:
 
 ```powershell
 npm run typecheck

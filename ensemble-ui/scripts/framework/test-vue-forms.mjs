@@ -10,7 +10,7 @@ let server, browser, page;
 try {
     const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
     await collectPackageFiles(root, pkg);
-    const installed = join(app, 'node_modules', 'ensemble-ui');
+    const installed = join(app, 'node_modules', '@ilecy/ensemble-ui');
     if (!existsSync(installed) || realpathSync(installed) !== realpathSync(root)) throw new Error('Vue showcase is not linked to the current library. Run npm run sync:vue after the complete build.');
     const require = createRequire(join(app, 'package.json'));
     const { createServer } = await import(pathToFileURL(require.resolve('vite')).href);

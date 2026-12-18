@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiTree } from 'ensemble-ui/vue'
+import { EuiTree } from '@ilecy/ensemble-ui/vue'
 
 interface TreeData {
   id?: string

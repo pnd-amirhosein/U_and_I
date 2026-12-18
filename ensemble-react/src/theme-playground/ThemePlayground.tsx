@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { EuiButton, EuiProgressbar } from 'ensemble-ui/react'
+import { EuiButton, EuiProgressbar } from '@ilecy/ensemble-ui/react'
 import {
   createThemePlayground, defaultToken, initialState, overrideValue,
   schemeOptions, themePresets, tokenHint, tokenOptions, readBrandForm, readTypographyForm,

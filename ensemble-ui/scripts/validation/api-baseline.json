@@ -674,7 +674,7 @@
     "types.ts:ValueMode": "export type ValueMode = 'controlled' | 'uncontrolled';"
   },
   "entryFields": {
-    "name": "ensemble-ui",
+    "name": "@ilecy/ensemble-ui",
     "types": "dist/types/index.d.ts",
     "main": "dist/cjs/ensemble-ui.cjs.js",
     "module": "dist/ensemble-ui/ensemble-ui.esm.js",

@@ -1,12 +1,12 @@
 # Angular integration: precompiled APF subpath
 
-`ensemble-ui/angular` is built before the npm package is published. Consumers do not generate or compile EUI wrapper source in their application.
+`@ilecy/ensemble-ui/angular` is built before the npm package is published. Consumers do not generate or compile EUI wrapper source in their application.
 
 ## Maintainer build flow
 
 1. Stencil builds the Web Components and writes the generated Angular standalone wrappers to `angular-build/src/generated/`.
 2. `ng-packagr` compiles those generated wrappers in partial compilation mode and emits Angular Package Format artifacts to `dist-angular/`.
-3. The root `ensemble-ui` package exports `./angular` from that precompiled output.
+3. The root `@ilecy/ensemble-ui` package exports `./angular` from that precompiled output.
 4. Only `dist-angular/` is included in the published package. `angular-build/` is build-only source and is never shipped.
 
 The root build command performs the complete pipeline:
@@ -31,7 +31,7 @@ Then import standalone wrappers from the precompiled Angular subpath:
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiButton } from 'ensemble-ui/angular';
+import { EuiButton } from '@ilecy/ensemble-ui/angular';
 
 @Component({
   standalone: true,
@@ -52,7 +52,7 @@ No generated directives/components are written into the consumer project, and th
 
 ## Optional Angular Forms entrypoint (v0.0.53)
 
-`ensemble-ui/angular/forms` is an independent secondary APF entrypoint for `EuiValueAccessor` and `euiCheckboxRequired`. Import it only in Angular applications using FormsModule or ReactiveFormsModule. The primary `ensemble-ui/angular` entrypoint does not import Angular Forms. The APF build produces the forms declarations and FESM alongside the wrapper outputs; verification checks both. See [Angular forms](docs/ANGULAR-FORMS.md) for value contracts and the showcase.
+`@ilecy/ensemble-ui/angular/forms` is an independent secondary APF entrypoint for `EuiValueAccessor` and `euiCheckboxRequired`. Import it only in Angular applications using FormsModule or ReactiveFormsModule. The primary `@ilecy/ensemble-ui/angular` entrypoint does not import Angular Forms. The APF build produces the forms declarations and FESM alongside the wrapper outputs; verification checks both. See [Angular forms](docs/ANGULAR-FORMS.md) for value contracts and the showcase.
 
 ### Local wrapper showcase (v0.0.55)
 

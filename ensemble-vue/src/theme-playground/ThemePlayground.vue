@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue'
-import { EuiButton, EuiProgressbar } from 'ensemble-ui/vue'
+import { EuiButton, EuiProgressbar } from '@ilecy/ensemble-ui/vue'
 import {
   createThemePlayground, defaultToken, initialState, overrideValue,
   schemeOptions, themePresets, tokenHint, tokenOptions, readBrandForm, readTypographyForm,

@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { EuiSlider } from "ensemble-ui/angular";
+import { EuiSlider } from "@ilecy/ensemble-ui/angular";
 
 @Component({
   selector: 'app-root',

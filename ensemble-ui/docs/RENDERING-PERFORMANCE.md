@@ -21,7 +21,7 @@ The user supplied fresh-build-labelled Windows reports (artifact freshness is no
 
 ## Reproducible helper measurement
 
-Run from `ensemble-ui`:
+Run from `@ilecy/ensemble-ui`:
 
 ```sh
 npm run --silent benchmark:rendering -- --runs 20 --warmups 5 --label "v0.0.70 current source" > performance-rendering-070.json

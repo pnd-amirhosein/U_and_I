@@ -25,10 +25,10 @@ The default primary hover is intentionally secondary green (`--color-secondary-3
 
 ## Runtime integration
 
-Import `ensemble-ui/styles.css` and register components as usual. The independent `ensemble-ui/theme` entry can be imported without DOM globals; create the controller on a mounted target. One controller per target. Apply a complete owned map, rather than calling apply repeatedly for individual additions. Use CSS strings with appropriate units; validation does not certify CSS grammar or accessibility.
+Import `@ilecy/ensemble-ui/styles.css` and register components as usual. The independent `@ilecy/ensemble-ui/theme` entry can be imported without DOM globals; create the controller on a mounted target. One controller per target. Apply a complete owned map, rather than calling apply repeatedly for individual additions. Use CSS strings with appropriate units; validation does not certify CSS grammar or accessibility.
 
 ```ts
-import { createThemeController, createBrandTheme, createTypographyTheme } from 'ensemble-ui/theme';
+import { createThemeController, createBrandTheme, createTypographyTheme } from '@ilecy/ensemble-ui/theme';
 
 const theme = createThemeController(document.documentElement);
 theme.apply({
@@ -55,7 +55,7 @@ Use props for supported behavior and variants, slots for content, documented cus
 
 ## Machine-readable reference
 
-Read `ensemble-ui/metadata/manifest.json` using your build tool's JSON support. The existing schema-1 `components[tag].tokens` remains unchanged: each literal token name and its known light fallback expression, when defined. Nested fallback references are listed individually. The optional new `tokenCatalog` maps a custom-property name to `ManifestTokenDefinition`, a discriminated union defined by `layer`. A primitive has `value`; a semantic role has `lightPrimitive` and `darkPrimitive`; a component hook has those two primitive endpoints plus its immediate `fallback` and `ownerDirectory`; external hooks have no invented default. Descriptions are derived from canonical role names, not separate hand-maintained assertions about every selector/state.
+Read `@ilecy/ensemble-ui/metadata/manifest.json` using your build tool's JSON support. The existing schema-1 `components[tag].tokens` remains unchanged: each literal token name and its known light fallback expression, when defined. Nested fallback references are listed individually. The optional new `tokenCatalog` maps a custom-property name to `ManifestTokenDefinition`, a discriminated union defined by `layer`. A primitive has `value`; a semantic role has `lightPrimitive` and `darkPrimitive`; a component hook has those two primitive endpoints plus its immediate `fallback` and `ownerDirectory`; external hooks have no invented default. Descriptions are derived from canonical role names, not separate hand-maintained assertions about every selector/state.
 
 `components[tag].styleContract` records associated literal stylesheet paths and references outside the 263 generated definitions. `unregistered` classifies each as `external` (supported external), `local` (declaration found in associated source), or `unknown` (unclassified reference). `allOccurrencesHaveFallback` means every literal `var()` occurrence in that component has a fallback, not that the cascade will always resolve the variable. The four local Side Nav references are retained with false fallback flags. Unknown unregistered references fail verification; local declarations are not advertised as public APIs. The scanner follows the existing shared popup/text-control mixins, not arbitrary Sass evaluation or transitive child component styling. Catalog endpoints are registry defaults, not computed styles.
 

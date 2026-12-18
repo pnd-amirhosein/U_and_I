@@ -1,4 +1,4 @@
-import { EuiDatepicker } from 'ensemble-ui/react'
+import { EuiDatepicker } from '@ilecy/ensemble-ui/react'
 
 export default function DatepickerPage() {
   const date = new Date()

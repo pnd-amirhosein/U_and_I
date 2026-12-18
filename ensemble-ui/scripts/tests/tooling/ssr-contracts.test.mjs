@@ -22,13 +22,13 @@ test('native server probes resolve public entries in both module modes and call 
     const module = { setNonce() {}, defineCustomElements(...args) { assert.deepEqual(args, []); calls.push('define'); } };
     const options = { ...env, load: async id => { calls.push('import ' + id); return module; }, require: id => { calls.push('require ' + id); return module; } };
     for (const name of ['root-import', 'root-require', 'loader-import', 'loader-require']) await runServerCase(name, options);
-    assert.deepEqual(calls, ['import ensemble-ui', 'require ensemble-ui', 'import ensemble-ui/loader', 'define', 'require ensemble-ui/loader', 'define']);
+    assert.deepEqual(calls, ['import @ilecy/ensemble-ui', 'require @ilecy/ensemble-ui', 'import @ilecy/ensemble-ui/loader', 'define', 'require @ilecy/ensemble-ui/loader', 'define']);
 });
 test('individual server registration is checked twice per component and rejects missing exports and global mutation', async () => {
     const calls = [];
     const load = async id => ({ defineCustomElement() { calls.push(id); } });
     assert.deepEqual(await runServerCase('individual-components', { ...env, load }), { components: 2, registrationCalls: 4 });
-    assert.deepEqual(calls, ['ensemble-ui/components/eui-input.js','ensemble-ui/components/eui-input.js','ensemble-ui/components/eui-checkbox.js','ensemble-ui/components/eui-checkbox.js']);
+    assert.deepEqual(calls, ['@ilecy/ensemble-ui/components/eui-input.js','@ilecy/ensemble-ui/components/eui-input.js','@ilecy/ensemble-ui/components/eui-checkbox.js','@ilecy/ensemble-ui/components/eui-checkbox.js']);
     await assert.rejects(runServerCase('individual-components', { ...env, load: async () => ({}) }), /eui-input: Missing callable export/);
     const global = {};
     await assert.rejects(runServerCase('individual-components', { ...env, global, load: async () => ({ defineCustomElement() { global.document = {}; } }) }), /Unexpected browser global: document/);
@@ -38,7 +38,7 @@ test('Angular probe explicitly preloads compiler before APF entry and checks rea
     const calls = [];
     const load = async id => { calls.push(id); return { EuiInput() {}, EuiButton() {}, EuiValueAccessor() {} }; };
     for (const name of ['angular-import', 'angular-forms-import']) assert.deepEqual(await runServerCase(name, { ...env, load }), { compilerPreloaded: true });
-    assert.deepEqual(calls, ['@angular/compiler', 'ensemble-ui/angular', '@angular/compiler', 'ensemble-ui/angular/forms']);
+    assert.deepEqual(calls, ['@angular/compiler', '@ilecy/ensemble-ui/angular', '@angular/compiler', '@ilecy/ensemble-ui/angular/forms']);
     await assert.rejects(runServerCase('angular-import', { ...env, load: async () => ({}) }), /Missing callable export: EuiInput/);
 });
 test('server markup validation requires both hosts and projected text, records omitted primitive values without promising hydration', () => {

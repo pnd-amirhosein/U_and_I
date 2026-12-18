@@ -11,8 +11,8 @@ import type { StencilReactComponent } from '@stencil/react-output-target/runtime
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 
-import type { Components } from "ensemble-ui/dist/components";
-import { EuiDialogue as EuiDialogueElement, defineCustomElement as defineEuiDialogue } from "ensemble-ui/dist/components/eui-dialogue.js";
+import type { Components } from "@ilecy/ensemble-ui/dist/components";
+import { EuiDialogue as EuiDialogueElement, defineCustomElement as defineEuiDialogue } from "@ilecy/ensemble-ui/dist/components/eui-dialogue.js";
 
 export type EuiDialogueEvents = NonNullable<unknown>;
 

@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { EuiProgressbar } from "ensemble-ui/angular";
+import { EuiProgressbar } from "@ilecy/ensemble-ui/angular";
 
 @Component({
   selector: 'app-root',

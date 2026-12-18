@@ -11,9 +11,9 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 
-import { type EuiToggleCustomEvent } from "ensemble-ui";
-import type { Components } from "ensemble-ui/dist/components";
-import { EuiToggle as EuiToggleElement, defineCustomElement as defineEuiToggle } from "ensemble-ui/dist/components/eui-toggle.js";
+import { type EuiToggleCustomEvent } from "@ilecy/ensemble-ui";
+import type { Components } from "@ilecy/ensemble-ui/dist/components";
+import { EuiToggle as EuiToggleElement, defineCustomElement as defineEuiToggle } from "@ilecy/ensemble-ui/dist/components/eui-toggle.js";
 
 export type EuiToggleEvents = {
     onValueChanged: EventName<EuiToggleCustomEvent<number>>,

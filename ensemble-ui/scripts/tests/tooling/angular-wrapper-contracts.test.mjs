@@ -47,14 +47,14 @@ test('invalid targets and missing exports remain visible in stage diagnostics',a
 });
 const wrapper=(statement,alias='defineInput')=>`${statement}\n@ProxyCmp({defineCustomElementFn:${alias},inputs:['value']}) @Component({selector:'eui-input',inputs:['value']}) export class EuiInput {}`;
 test('Angular registration audit resolves the actual aliased native import',()=>{
-  assert.deepEqual(inspectAngularRegistrationBindings(wrapper("import {defineCustomElement as defineInput} from 'ensemble-ui/components/eui-input.js';")),{count:1,issues:[]});
+  assert.deepEqual(inspectAngularRegistrationBindings(wrapper("import {defineCustomElement as defineInput} from '@ilecy/ensemble-ui/components/eui-input.js';")),{count:1,issues:[]});
 });
 test('Angular registration audit rejects wrong component path, wrong export, type-only and missing binding',()=>{
   for(const source of [
-    wrapper("import {defineCustomElement as defineInput} from 'ensemble-ui/components/eui-button.js';"),
-    wrapper("import {other as defineInput} from 'ensemble-ui/components/eui-input.js';"),
-    wrapper("import type {defineCustomElement as defineInput} from 'ensemble-ui/components/eui-input.js';"),
-    wrapper("import {type defineCustomElement as defineInput} from 'ensemble-ui/components/eui-input.js';"),
+    wrapper("import {defineCustomElement as defineInput} from '@ilecy/ensemble-ui/components/eui-button.js';"),
+    wrapper("import {other as defineInput} from '@ilecy/ensemble-ui/components/eui-input.js';"),
+    wrapper("import type {defineCustomElement as defineInput} from '@ilecy/ensemble-ui/components/eui-input.js';"),
+    wrapper("import {type defineCustomElement as defineInput} from '@ilecy/ensemble-ui/components/eui-input.js';"),
     wrapper('', 'notImported'),
   ]) assert.equal(inspectAngularRegistrationBindings(source).issues.length,1);
 });

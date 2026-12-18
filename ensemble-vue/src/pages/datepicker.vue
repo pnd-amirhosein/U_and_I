@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiDatepicker } from 'ensemble-ui/vue';
+import { EuiDatepicker } from '@ilecy/ensemble-ui/vue';
 
 const date = new Date()
 

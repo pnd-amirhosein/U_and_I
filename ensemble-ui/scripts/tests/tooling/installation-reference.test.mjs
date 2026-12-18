@@ -40,8 +40,8 @@ test('unknown or missing npm commands are flagged',()=>{
   has(inspect(guide.replaceAll('npm run sync:vue','sync:vue')), /Missing documented command/);
 });
 test('invalid package paths and wildcard component aliases are flagged',()=>{
-  has(inspect(guide+'\n`ensemble-ui/not-real`'), /Unknown package entry/);
-  has(inspect(guide+'\n`ensemble-ui/components/eui-fiction.js`'), /Unknown package entry/);
+  has(inspect(guide+'\n`@ilecy/ensemble-ui/not-real`'), /Unknown package entry/);
+  has(inspect(guide+'\n`@ilecy/ensemble-ui/components/eui-fiction.js`'), /Unknown package entry/);
   has(inspect(guide,changed(pkg,p=>delete p.exports['./angular/forms'])), /Unknown package entry/);
 });
 test('broken, unshipped and missing reference links are flagged',()=>{
@@ -50,7 +50,7 @@ test('broken, unshipped and missing reference links are flagged',()=>{
   has(inspect(guide.replaceAll('(docs/SSR-AND-HYDRATION.md)','(docs/NATIVE-INTEGRATION.md)')), /Missing guide reference/);
 });
 test('distribution and prepack policy changes require a guide review',()=>{
-  has(inspect(guide,changed(pkg,p=>p.private=false)), /Private distribution policy/);
+  has(inspect(guide,changed(pkg,p=>{delete p.publishConfig;})), /Invalid producer publication identity/);
   has(inspect(guide,changed(pkg,p=>p.scripts.prepack='npm run build:core')), /Prepack build policy/);
 });
 test('native installation snippets typecheck against the existing published declarations',()=>{
@@ -58,7 +58,7 @@ test('native installation snippets typecheck against the existing published decl
   const snippets=[...guide.matchAll(/```ts\n([\s\S]*?)\n```/g)].map(m=>m[1]).filter(s=>s.includes('defineCustomElement'));
   assert.equal(snippets.length,2);
   const files=new Map(snippets.map((s,i)=>[join(root,`__install_check__/${i}.ts`).replaceAll('\\','/'),s]));
-  const options={strict:true,noEmit:true,skipLibCheck:true,target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext,moduleResolution:ts.ModuleResolutionKind.Bundler,types:[],baseUrl:root,paths:{'ensemble-ui/loader':['loader/index.d.ts'],'ensemble-ui/components/eui-button.js':['dist/components/eui-button.d.ts']}};
+  const options={strict:true,noEmit:true,skipLibCheck:true,target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext,moduleResolution:ts.ModuleResolutionKind.Bundler,types:[],baseUrl:root,paths:{'@ilecy/ensemble-ui/loader':['loader/index.d.ts'],'@ilecy/ensemble-ui/components/eui-button.js':['dist/components/eui-button.d.ts']}};
   const host=ts.createCompilerHost(options), readFile=host.readFile, fileExists=host.fileExists;
   host.readFile=f=>files.get(f.replaceAll('\\','/'))??readFile(f);host.fileExists=f=>files.has(f.replaceAll('\\','/'))||fileExists(f);
   const diagnostics=ts.getPreEmitDiagnostics(ts.createProgram([...files.keys()],options,host));

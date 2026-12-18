@@ -1,5 +1,5 @@
-import { EuiFeed } from 'ensemble-ui/react'
-import type { Components } from 'ensemble-ui/components';
+import { EuiFeed } from '@ilecy/ensemble-ui/react'
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 type CareerData = {
   Title: string

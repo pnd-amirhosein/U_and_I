@@ -5,12 +5,12 @@ The original Phase 9 consumer diagnostics remain required and unchanged in scope
 ## Version profiles
 
 - `locked`: exact direct Angular, React, React DOM, Vue, RxJS and React types versions from the producer lockfile.
-- `compatibility`: Angular core/common/compiler/forms/platform-browser 20.0.0, React/React DOM 18.3.1, React types 18.3.12 and React DOM types 18.3.1, Vue 3.4.38, locked RxJS.
+- `compatibility`: Angular core/common/compiler/forms/platform-browser 20.3.34, React/React DOM 18.3.1, React types 18.3.12 and React DOM types 18.3.1, Vue 3.5.42, locked RxJS.
 - Both: React Hook Form 7.54.2, VeeValidate 4.14.7, Vue Router 4.5.1, Vite 8.2.0 and producer-locked TypeScript. These are deliberately selected direct versions, not a claim that every semver combination is supported. React 18.3.1 is an alternate supported version, not the 18.0.0 minimum. Transitive dependencies are resolved by npm, with installed dependency tree and lock digest recorded. No dependency changes in the library or showcases.
 
 ## Run
 
-From a freshly built `ensemble-ui`, with the existing pinned Playwright 1.58.2 environment variables set:
+From a freshly built `@ilecy/ensemble-ui`, with the existing pinned Playwright 1.58.2 environment variables set:
 
 ```powershell
 npm run --silent test:framework:matrix -- --profile=locked > framework-105-locked.json

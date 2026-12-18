@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { EuiButton } from 'ensemble-ui/vue'
+import { EuiButton } from '@ilecy/ensemble-ui/vue'
 
 import { docs } from './docs'
 import ThemePlayground from './theme-playground/ThemePlayground.vue'

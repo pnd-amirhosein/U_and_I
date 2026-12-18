@@ -13,7 +13,7 @@
     "dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2"
   ],
   "icons": {
-    "minimumEntries": 1288,
+    "minimumEntries": 1260,
     "eagerSourceRaw": 64000,
     "essentialChunkRaw": 110000,
     "essentialChunkGzip": 24000,

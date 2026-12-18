@@ -11,9 +11,9 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 
-import { type EuiWeekViewCustomEvent } from "ensemble-ui";
-import type { Components } from "ensemble-ui/dist/components";
-import { EuiWeekView as EuiWeekViewElement, defineCustomElement as defineEuiWeekView } from "ensemble-ui/dist/components/eui-week-view.js";
+import { type EuiWeekViewCustomEvent } from "@ilecy/ensemble-ui";
+import type { Components } from "@ilecy/ensemble-ui/dist/components";
+import { EuiWeekView as EuiWeekViewElement, defineCustomElement as defineEuiWeekView } from "@ilecy/ensemble-ui/dist/components/eui-week-view.js";
 
 export type EuiWeekViewEvents = { onDayClick: EventName<EuiWeekViewCustomEvent<Date>> };
 

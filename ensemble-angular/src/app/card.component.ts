@@ -1,6 +1,6 @@
 import { Component } from "@angular/core";
 import { fakeProduct } from "./fakeData.const";
-import { EuiCard } from "ensemble-ui/angular";
+import { EuiCard } from "@ilecy/ensemble-ui/angular";
 
 @Component({
   selector: 'app-root',

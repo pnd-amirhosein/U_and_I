@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { EuiColorPicker } from "ensemble-ui/angular";
+import { EuiColorPicker } from "@ilecy/ensemble-ui/angular";
 
 @Component({
     selector: 'app-root',

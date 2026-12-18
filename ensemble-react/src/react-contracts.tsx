@@ -2,10 +2,10 @@
 import { StrictMode, useLayoutEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
-import { EuiInput, EuiTextarea, EuiDropdown, EuiAutoComplete, EuiChips, EuiDatepicker, EuiCheckbox, EuiRadioGroup, EuiRadio, EuiSlider, EuiToggle, EuiColorPicker, EuiButton } from 'ensemble-ui/react';
-import { useEuiField } from 'ensemble-ui/react/forms';
-import type { EuiFieldTag, EuiFieldValues } from 'ensemble-ui/react/forms';
-import 'ensemble-ui/styles.css';
+import { EuiInput, EuiTextarea, EuiDropdown, EuiAutoComplete, EuiChips, EuiDatepicker, EuiCheckbox, EuiRadioGroup, EuiRadio, EuiSlider, EuiToggle, EuiColorPicker, EuiButton } from '@ilecy/ensemble-ui/react';
+import { useEuiField } from '@ilecy/ensemble-ui/react/forms';
+import type { EuiFieldTag, EuiFieldValues } from '@ilecy/ensemble-ui/react/forms';
+import '@ilecy/ensemble-ui/styles.css';
 
 const countries = [{ name: 'Germany', code: 'DE' }, { name: 'France', code: 'FR' }];
 const tags = ['one', 'two'];

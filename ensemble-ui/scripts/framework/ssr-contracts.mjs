@@ -30,10 +30,10 @@ export async function runServerCase(name, { load, require, tags, global = global
     assertNoDom(global);
     let evidence = {};
     switch (name) {
-        case 'root-import': exported(await load('ensemble-ui'), 'setNonce'); break;
-        case 'root-require': exported(require('ensemble-ui'), 'setNonce'); break;
+        case 'root-import': exported(await load('@ilecy/ensemble-ui'), 'setNonce'); break;
+        case 'root-require': exported(require('@ilecy/ensemble-ui'), 'setNonce'); break;
         case 'loader-import': case 'loader-require': {
-            const module = name === 'loader-import' ? await load('ensemble-ui/loader') : require('ensemble-ui/loader');
+            const module = name === 'loader-import' ? await load('@ilecy/ensemble-ui/loader') : require('@ilecy/ensemble-ui/loader');
             // No browser registry or fake window supplied; server call must be harmless.
             await exported(module, 'defineCustomElements')();
             break;
@@ -42,7 +42,7 @@ export async function runServerCase(name, { load, require, tags, global = global
             assert.ok(tags.length && new Set(tags).size === tags.length && tags.every(tag => /^eui-[a-z0-9-]+$/.test(tag)), 'Invalid component inventory');
             for (const tag of tags) {
                 try {
-                    const module = await load(`ensemble-ui/components/${tag}.js`);
+                    const module = await load(`@ilecy/ensemble-ui/components/${tag}.js`);
                     await exported(module, 'defineCustomElement')();
                     await exported(module, 'defineCustomElement')();
                     assertNoDom(global);
@@ -52,7 +52,7 @@ export async function runServerCase(name, { load, require, tags, global = global
             break;
         }
         case 'theme': {
-            const theme = await load('ensemble-ui/theme');
+            const theme = await load('@ilecy/ensemble-ui/theme');
             const palette = exported(theme, 'createBrandTheme')({ primary: '#123456' });
             assert.equal(palette['--color-primary-300'], '#123456');
             exported(theme, 'createTypographyTheme');
@@ -64,30 +64,30 @@ export async function runServerCase(name, { load, require, tags, global = global
             // Node process the installed compiler supplies JIT declaration support.
             // This is an import probe, NOT Angular platform-server or hydration.
             await load('@angular/compiler');
-            const module = await load(name === 'angular-import' ? 'ensemble-ui/angular' : 'ensemble-ui/angular/forms');
+            const module = await load(name === 'angular-import' ? '@ilecy/ensemble-ui/angular' : '@ilecy/ensemble-ui/angular/forms');
             exported(module, name === 'angular-import' ? 'EuiInput' : 'EuiValueAccessor');
             if (name === 'angular-import') exported(module, 'EuiButton');
             evidence = { compilerPreloaded: true };
             break;
         }
         case 'react-import': {
-            const module = await load('ensemble-ui/react');
+            const module = await load('@ilecy/ensemble-ui/react');
             // ForwardRef components may be objects rather than callable functions.
             assert.ok(module.EuiInput && module.EuiButton, 'Missing React wrapper exports');
-            exported(await load('ensemble-ui/react/forms'), 'useEuiField');
+            exported(await load('@ilecy/ensemble-ui/react/forms'), 'useEuiField');
             break;
         }
         case 'vue-import': {
-            const module = await load('ensemble-ui/vue');
+            const module = await load('@ilecy/ensemble-ui/vue');
             assert.ok(module.EuiInput && module.EuiButton, 'Missing Vue wrapper exports');
-            exported(await load('ensemble-ui/vue/forms'), 'useEuiField');
+            exported(await load('@ilecy/ensemble-ui/vue/forms'), 'useEuiField');
             break;
         }
         case 'react-server-render': {
             const React = (await load('react')).default;
             const { renderToString } = await load('react-dom/server');
-            const { EuiInput, EuiButton } = await load('ensemble-ui/react');
-            const { useEuiField } = await load('ensemble-ui/react/forms');
+            const { EuiInput, EuiButton } = await load('@ilecy/ensemble-ui/react');
+            const { useEuiField } = await load('@ilecy/ensemble-ui/react/forms');
             const unexpected = () => { throw new Error('Server render invoked a field callback'); };
             function Profile({ value }) {
                 const field = useEuiField('eui-input', { value, onChange: unexpected, onTouched: unexpected });
@@ -100,8 +100,8 @@ export async function runServerCase(name, { load, require, tags, global = global
         case 'vue-server-render': {
             const { createSSRApp, h } = await load('vue');
             const { renderToString } = await load('vue/server-renderer');
-            const { EuiInput, EuiButton } = await load('ensemble-ui/vue');
-            const { useEuiField } = await load('ensemble-ui/vue/forms');
+            const { EuiInput, EuiButton } = await load('@ilecy/ensemble-ui/vue');
+            const { useEuiField } = await load('@ilecy/ensemble-ui/vue/forms');
             const unexpected = () => { throw new Error('Server render invoked a field callback'); };
             const render = async value => checkServerMarkup(await renderToString(createSSRApp({
                 setup() {

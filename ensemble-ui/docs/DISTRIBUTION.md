@@ -1,6 +1,8 @@
 # Distribution and publication policy
 
-The producer is `ensemble-ui`; all Native, Angular, React and Vue entrypoints are delivered by this one package. The Angular APF build is internal, and showcase applications and future LAB are not producer packages. The current unscoped package name is retained for compatibility. No registry, scope, access level, tag, or public distribution has been authorized. Keep `private: true` and do not add `publishConfig` until a reviewed distribution decision changes this policy. npm restricted access requires a scoped name; changing the package name would also change consumer imports and must be planned separately. See [npm package manifest](https://docs.npmjs.com/files/package.json/) and [npm publish](https://docs.npmjs.com/cli/publish/).
+> Ensemble UI is now published as `@ilecy/ensemble-ui` with public registry access. The earlier private distribution review below is historical. The normal `npm publish` lifecycle retains the license/security guards, full build and reviewed pack inventory.
+
+The producer is `@ilecy/ensemble-ui`. All native, Angular, React and Vue entrypoints are delivered by this one package. The Angular APF build is internal, and showcase applications and future LAB are separate. The public package uses `private: false` and `publishConfig` with the npm registry and public access.
 
 ## Composition and local validation
 
@@ -15,4 +17,4 @@ The audit records literal import/export/require specifiers (self imports separat
 
 ## Release decision
 
-The current distribution route is local development only. Later choose either authorized internal distribution (potentially a scoped/private registry) or public npm distribution after name ownership, access, licensing and security evidence are reviewed. Record the intended registry, package name, access and dist-tag; verify consumer installation of the exact approved tarball. Never run `npm publish` merely to test package construction. The existing strict license and security gates, final same-artifact compatibility, clean install, and explicit maintainer approval remain required. No publishing token or registry configuration is committed. A lifecycle check is defense in depth, not a substitute for access controls or authorization.
+The distribution route is public npm for the unified producer package. Keep internal and showcase distribution decisions separate. Record the intended registry, package name, access and dist-tag; verify consumer installation of the exact approved tarball. Never run `npm publish` merely to test package construction. The existing strict license and security gates, final same-artifact compatibility, clean install, and explicit maintainer approval remain required. No publishing token or registry configuration is committed. A lifecycle check is defense in depth, not a substitute for access controls or authorization.

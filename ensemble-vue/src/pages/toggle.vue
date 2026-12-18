@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiToggle } from 'ensemble-ui/vue';
+import { EuiToggle } from '@ilecy/ensemble-ui/vue';
 
 const data = [
   { text: 'All', icon: 'archive-box-arrow-down' },

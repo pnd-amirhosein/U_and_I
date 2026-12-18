@@ -14,7 +14,7 @@ export function extractServerHtml(output){
   assert.equal(typeof html,'string');assert.match(html,/<eui-input(?:\s|>)/);assert.match(html,/Outside/);return html;
 }
 export async function runConsumerBrowser({root,consumer,run,report}){
-  const installed=join(consumer,'node_modules/ensemble-ui');
+  const installed=join(consumer,'node_modules/@ilecy/ensemble-ui');
   for(const file of fixtureFiles)copyFileSync(join(root,'scripts/framework/consumer-browser',file),join(consumer,file));
   // Fonts referenced by runtime-injected CSS resolve relative to the document.
   mkdirSync(join(consumer,'public/fonts'),{recursive:true});

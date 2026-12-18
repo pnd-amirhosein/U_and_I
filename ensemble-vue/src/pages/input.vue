@@ -1,8 +1,8 @@
 <script setup lang="ts">
 
 import { ref } from 'vue';
-import { useEuiField } from 'ensemble-ui/vue/forms';
-import { EuiInput } from 'ensemble-ui/vue';
+import { useEuiField } from '@ilecy/ensemble-ui/vue/forms';
+import { EuiInput } from '@ilecy/ensemble-ui/vue';
 
 const successValidation = {
   custom: (value: string): boolean | string => value.trim().length > 0 || 'Enter a value.'

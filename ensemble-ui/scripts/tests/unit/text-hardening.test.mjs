@@ -26,6 +26,38 @@ for (const [tag, className] of [['input', 'EUIInput'], ['textarea', 'EUITextarea
         return { c, native, changes, validated, clears, props, start, edit, finish, nextEdit, external };
     }
 
+    test(`${tag}: render reconciliation restores a stale controlled native value silently`, () => {
+        const f = fixture({ controlled: true, value: 'initial' });
+        f.native.value = 'draft';
+        f.native.defaultValue = 'initial';
+        f.c.syncNativeForm();
+        assert.equal(f.native.value, 'initial');
+        assert.equal(f.native.defaultValue, 'initial');
+        assert.deepEqual(f.changes, []);
+        assert.deepEqual(f.clears, []);
+        assert.deepEqual(f.validated, ['initial']);
+
+        f.start(); f.edit('composing', true);
+        f.c.syncNativeForm();
+        assert.equal(f.native.value, 'composing');
+        assert.deepEqual(f.changes, []);
+
+        const editor = fixture({ editor: true });
+        editor.native.value = 'native draft';
+        editor.c.syncNativeForm();
+        assert.equal(editor.native.value, 'native draft');
+
+        if (tag === 'input') {
+            const number = fixture({ controlled: true, value: '12' });
+            number.c.type = 'number';
+            number.native.validity.badInput = true;
+            number.edit('');
+            number.c.syncNativeForm();
+            assert.equal(number.native.value, '');
+            assert.deepEqual(number.changes, []);
+        }
+    });
+
     test(`${tag}: IME drafts are not canonical edits or validation requests; final composition commits once`, async () => {
         const f = fixture();
         f.start(); f.edit('س', true); f.edit('سل', true);

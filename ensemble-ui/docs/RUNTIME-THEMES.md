@@ -1,11 +1,11 @@
 # Runtime theme switching (EUI-4.05, v0.0.30)
 
-EUI now provides an independent, native-ESM `ensemble-ui/theme` entry point for reversible CSS token overrides. It does not register elements, load CSS, access the DOM at import time, or alter the existing `createTheme()` internal merge helper. Import the library's existing stylesheet and register components as usual. The controller is framework-independent and uses the existing primitive, semantic and component hooks; no default token value or stylesheet changes are required.
+EUI now provides an independent, native-ESM `@ilecy/ensemble-ui/theme` entry point for reversible CSS token overrides. It does not register elements, load CSS, access the DOM at import time, or alter the existing `createTheme()` internal merge helper. Import the library's existing stylesheet and register components as usual. The controller is framework-independent and uses the existing primitive, semantic and component hooks; no default token value or stylesheet changes are required.
 
 ## Global and scoped themes
 
 ```ts
-import { createThemeController, type ThemeOverrides } from 'ensemble-ui/theme';
+import { createThemeController, type ThemeOverrides } from '@ilecy/ensemble-ui/theme';
 
 const ocean = {
     '--eui-action-primary': '#0066FF',

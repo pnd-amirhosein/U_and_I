@@ -178,7 +178,7 @@ test('wave two preserves public producer dependencies and all existing overrides
 });
 test('wave two detects unresolved scoped transitive pins and missing aligned direct versions',t=>{
  const {dir,edit}=fixture(t);
- edit(lock,l=>{l.packages['node_modules/cross-spawn'].version='7.0.6';});
+ edit(lock,l=>{l.packages['node_modules/cross-spawn']={...read(join(dir,'ensemble-angular/package-lock.json')).packages['node_modules/cross-spawn'],version:'7.0.6'};});
  edit('ensemble-angular/package-lock.json',l=>{l.packages['node_modules/@angular/core'].version='20.3.7';});
  edit('ensemble-vue/package-lock.json',l=>{l.packages['node_modules/vue'].version='3.5.41';});
  const inventory=inspectDependencies(dir);const issues=targetIssues(inventory,2);
@@ -493,11 +493,11 @@ test('fourth wave retains earlier targets, verifies registry metadata, reuses Vu
   const evidence=read(join(out,'security-resolution-report.json'));
   assert.equal(calls.filter(c=>c==='view').length,5);assert.equal(calls.filter(c=>c==='install').length,4);assert.equal(calls.filter(c=>c==='audit').length,5);
   assert.equal(r.resolutionPassed,!invalid,JSON.stringify({error:r.error,targets:evidence.targetIssues,blocking:evidence.blockingFindings,edges:evidence.majorMigrationIssues,metadata:evidence.targetMetadataIssues,deferred:evidence.deferredIncreases}));assert.equal(r.releaseReady,false);assert.equal(evidence.compatibilityValidationRequired,true);
-  assert.deepEqual(evidence.reusedProjects,['ensemble-vue']);assert.equal(evidence.deferredFindings.length,47);assert.equal(evidence.targetMetadataIssues.length,invalid?1:0);
+  assert.deepEqual(evidence.reusedProjects,['ensemble-vue']);assert.equal(evidence.deferredFindings.length,46);assert.equal(evidence.targetMetadataIssues.length,invalid?1:0);
   assert.equal(digest(readFileSync(join(out,'ensemble-vue/package-lock.json'))),digest(readFileSync(join(dir,'ensemble-vue/package-lock.json'))));
   if(invalid)assert.throws(()=>reviewTrial(dir,out));
   else{
-   const review=reviewTrial(dir,out);assert.equal(review.compatibilityValidationRequired,true);assert.equal(review.releaseReady,false);assert.equal(review.deferredFindings.length,47);
+   const review=reviewTrial(dir,out);assert.equal(review.compatibilityValidationRequired,true);assert.equal(review.releaseReady,false);assert.equal(review.deferredFindings.length,46);
    // Exercise a directory alias even on platforms whose tmpdir is already canonical.
    const physicalParent=join(realPath(parent),'trial-parent'),alias=join(parent,'trial-alias');
    mkdirSync(physicalParent);symlinkSync(physicalParent,alias,'junction');
@@ -533,4 +533,16 @@ test('fourth-wave adopted checkpoint retains reviewed scoped targets, producer l
   const pkg=read(join(root,project,'package.json'));
   for(const key of ['glob','glob@7','tar','tar@7','minimatch'])assert.ok(!Object.hasOwn(pkg.overrides??{},key));
  }
+});
+
+test('producer publication keeps showcase findings visible and blocks new producer lifecycle identities',t=>{
+ const {dir,edit}=fixture(t);
+ const r=inspectDependencies(dir,{...online,run:(exe,args,opts)=>opts.cwd.endsWith('ensemble-angular')?result({...emptyCounts,total:1,high:1},{tar:{severity:'high',nodes:['node_modules/tar'],via:['advisory']}},1):result()});
+ assert.equal(r.producerReleaseReady,true);
+ assert.equal(r.releaseReady,false);
+ assert.equal(r.projects.find(p=>p.project==='ensemble-angular').onlineAudit.status,'findings');
+ edit(lock,l=>{l.packages['node_modules/tslib'].hasInstallScript=true;});
+ const changed=inspectDependencies(dir,{...online,run:()=>result()});
+ assert.equal(changed.producerReleaseReady,false);
+ assert.ok(changed.producerBlockers.some(f=>f.kind==='lifecycle-review'&&f.path==='node_modules/tslib'));
 });

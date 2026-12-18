@@ -12,7 +12,7 @@ async function fixture(t) {
   const root = await mkdtemp(join(tmpdir(), 'eui-angular-peers-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const app = join(root, 'app');
-  const installed = join(app, 'node_modules', 'ensemble-ui');
+  const installed = join(app, 'node_modules', '@ilecy/ensemble-ui');
   async function write(file, value) {
     await mkdir(dirname(file), { recursive: true });
     await writeFile(file, value);
@@ -23,7 +23,7 @@ async function fixture(t) {
     await write(join(directory, 'index.js'), 'module.exports = {};');
   }
   await write(join(app, 'package.json'), '{"name":"fixture-app"}');
-  await write(join(installed, 'package.json'), JSON.stringify({ name: 'ensemble-ui', version, exports: {
+  await write(join(installed, 'package.json'), JSON.stringify({ name: '@ilecy/ensemble-ui', version, exports: {
     './angular': { import: './dist-angular/angular.mjs' },
     './angular/forms': { import: './dist-angular/forms.mjs' },
   }}));

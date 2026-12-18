@@ -1,4 +1,4 @@
-import { EuiProgressbar } from 'ensemble-ui/react'
+import { EuiProgressbar } from '@ilecy/ensemble-ui/react'
 
 export default function ProgressbarPage() {
   return (

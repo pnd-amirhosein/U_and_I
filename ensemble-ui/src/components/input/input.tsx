@@ -130,7 +130,13 @@ export class EUIInput {
 
   private syncNativeForm() {
     this.syncNativeValidity();
-    if (this.inputEl && !this.composition.drafting && !this.numberDraft) this.inputEl.defaultValue = this.controlled || this.hostEl.getAttribute('data-eui-form-editor') === 'true' ? toText(this.value) : this.formInitial;
+    if (this.inputEl && !this.composition.drafting && !this.numberDraft) {
+      const accepted = toText(this.value);
+      // A render can coalesce a draft write and a parent reset into the same
+      // virtual value. Reconcile the live editor, not just its default value.
+      if (this.controlled && this.inputEl.value !== accepted) this.inputEl.value = accepted;
+      this.inputEl.defaultValue = this.controlled || this.hostEl.getAttribute('data-eui-form-editor') === 'true' ? accepted : this.formInitial;
+    }
     this.nativeReset.sync(this.inputEl, () => {
       this.composition.cancel();
       this.discardNumberDraft();

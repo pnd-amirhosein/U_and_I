@@ -42,16 +42,16 @@ test('core format finalization retains legacy loader bytes and CJS file, explici
 });
 test('rewrites only known generated self imports, including import types; preserves comments and client directive',t=>{
     const f=fixture(t);f.core();const path=f.put('dist-react/input.js','');
-    const text=`'use client';\n// ensemble-ui/components/eui-input.js\nimport { value } from 'ensemble-ui/dist/components/eui-input.js';\nconst literal = 'ensemble-ui/dist/components/eui-input.js';`;
-    assert.equal(normalizeModuleText(f.root,path,text,{wrapper:true}),text.replace("from 'ensemble-ui/dist/components/eui-input.js'",'from "../dist/components/eui-input.js"'));
-    const dts=f.put('dist-react/input.d.ts','');assert.equal(normalizeModuleText(f.root,dts,'export type Value = import("ensemble-ui").Components;',{wrapper:true}),'export type Value = import("../dist/types/index.js").Components;');
-    assert.throws(()=>normalizeModuleText(f.root,path,'import "ensemble-ui/not-public";',{wrapper:true}),/Unsupported generated self import/);
-    assert.throws(()=>normalizeModuleText(f.root,path,'import "ensemble-ui/components/eui-missing.js";',{wrapper:true}),/Missing generated module target/);
+    const text=`'use client';\n// @ilecy/ensemble-ui/components/eui-input.js\nimport { value } from '@ilecy/ensemble-ui/dist/components/eui-input.js';\nconst literal = '@ilecy/ensemble-ui/dist/components/eui-input.js';`;
+    assert.equal(normalizeModuleText(f.root,path,text,{wrapper:true}),text.replace("from '@ilecy/ensemble-ui/dist/components/eui-input.js'",'from "../dist/components/eui-input.js"'));
+    const dts=f.put('dist-react/input.d.ts','');assert.equal(normalizeModuleText(f.root,dts,'export type Value = import("@ilecy/ensemble-ui").Components;',{wrapper:true}),'export type Value = import("../dist/types/index.js").Components;');
+    assert.throws(()=>normalizeModuleText(f.root,path,'import "@ilecy/ensemble-ui/not-public";',{wrapper:true}),/Unsupported generated self import/);
+    assert.throws(()=>normalizeModuleText(f.root,path,'import "@ilecy/ensemble-ui/components/eui-missing.js";',{wrapper:true}),/Missing generated module target/);
 });
 test('wrapper finalization resolves actual relative modules in a DOM-free Node process',t=>{
     const f=fixture(t);f.core();finalizeCore(f.root);
     for(const framework of ['react','vue']) {
-        f.put(`dist-${framework}/components.js`,'export {value} from "ensemble-ui/components/eui-input.js";');f.put(`dist-${framework}/components.d.ts`,'export type {Components} from "ensemble-ui/components";');
+        f.put(`dist-${framework}/components.js`,'export {value} from "@ilecy/ensemble-ui/components/eui-input.js";');f.put(`dist-${framework}/components.d.ts`,'export type {Components} from "@ilecy/ensemble-ui/components";');
         assert.equal(finalizeWrapper(f.root,framework).normalized,2);assert.equal(finalizeWrapper(f.root,framework).normalized,0);
         const result=spawnSync(process.execPath,['--input-type=module','-e',`import {value} from './dist-${framework}/components.js'; if(value!==42)process.exitCode=2;`],{cwd:f.root,encoding:'utf8'});
         assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,'');
@@ -59,10 +59,10 @@ test('wrapper finalization resolves actual relative modules in a DOM-free Node p
 });
 test('private APF scope reproduces package self-resolution failure; finalization repairs it without changing bundle',t=>{
     const f=fixture(t);f.core();finalizeCore(f.root);f.apf();
-    f.put('package.json',JSON.stringify({name:'ensemble-ui',exports:{'./components/*':'./dist/components/*','./angular':'./dist-angular/fesm2022/angular.mjs'}}));
-    const bundle='export { value } from "ensemble-ui/components/eui-input.js";';f.put('dist-angular/fesm2022/angular.mjs',bundle);f.put('dist-angular/package.json',JSON.stringify({name:'@ensemble-ui/angular-build',exports:{'.':'./fesm2022/angular.mjs'}}));
+    f.put('package.json',JSON.stringify({name:'@ilecy/ensemble-ui',exports:{'./components/*':'./dist/components/*','./angular':'./dist-angular/fesm2022/angular.mjs'}}));
+    const bundle='export { value } from "@ilecy/ensemble-ui/components/eui-input.js";';f.put('dist-angular/fesm2022/angular.mjs',bundle);f.put('dist-angular/package.json',JSON.stringify({name:'@ensemble-ui/angular-build',exports:{'.':'./fesm2022/angular.mjs'}}));
     f.put('dist-angular/forms/package.json','{"module":"../fesm2022/angular-forms.mjs"}');
-    const run=()=>spawnSync(process.execPath,['--input-type=module','-e','import {value} from "ensemble-ui/angular"; if(value!==42)process.exitCode=2;'],{cwd:f.root,encoding:'utf8'});
+    const run=()=>spawnSync(process.execPath,['--input-type=module','-e','import {value} from "@ilecy/ensemble-ui/angular"; if(value!==42)process.exitCode=2;'],{cwd:f.root,encoding:'utf8'});
     assert.match(run().stderr,/ERR_MODULE_NOT_FOUND/);assert.deepEqual(finalizeAngular(f.root),{removedManifests:2});assert.equal(f.get('dist-angular/fesm2022/angular.mjs'),bundle);const result=run();assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,'');
     assert.deepEqual(finalizeAngular(f.root),{removedManifests:0});
 });

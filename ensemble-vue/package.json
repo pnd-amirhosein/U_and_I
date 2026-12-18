@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "ensemble-ui": "file:../ensemble-ui",
+    "@ilecy/ensemble-ui": "file:../ensemble-ui",
     "vue": "3.5.42",
     "vue-router": "^5.2.0"
   },

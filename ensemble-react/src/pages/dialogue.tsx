@@ -1,4 +1,4 @@
-import { EuiButton, EuiDialogue } from 'ensemble-ui/react'
+import { EuiButton, EuiDialogue } from '@ilecy/ensemble-ui/react'
 
 export default function DialoguePage() {
   return (

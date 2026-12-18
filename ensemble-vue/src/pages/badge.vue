@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiBadge } from 'ensemble-ui/vue';
+import { EuiBadge } from '@ilecy/ensemble-ui/vue';
 
 const colors = [
   'primary',

@@ -1,4 +1,4 @@
-import { EuiEmptyState } from 'ensemble-ui/react'
+import { EuiEmptyState } from '@ilecy/ensemble-ui/react'
 
 export default function EmptyStatePage() {
   const test = () => {

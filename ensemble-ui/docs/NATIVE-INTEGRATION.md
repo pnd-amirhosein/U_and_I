@@ -13,8 +13,8 @@ The report also lists eight missing export conditions (six distinct files): Angu
 Use one registration strategy per document. For native lazy loading:
 
 ```js
-import { defineCustomElements } from 'ensemble-ui/loader';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import '@ilecy/ensemble-ui/styles.css';
 await defineCustomElements(window);
 await customElements.whenDefined('eui-input');
 ```
@@ -22,13 +22,13 @@ await customElements.whenDefined('eui-input');
 For individually registered custom elements (a bundler may handle the CSS import):
 
 ```js
-import { defineCustomElement } from 'ensemble-ui/components/eui-input.js';
-import 'ensemble-ui/styles.css';
+import { defineCustomElement } from '@ilecy/ensemble-ui/components/eui-input.js';
+import '@ilecy/ensemble-ui/styles.css';
 defineCustomElement();
 await customElements.whenDefined('eui-input');
 ```
 
-The package provides per-component entrypoints, including the extensionless alias. `ensemble-ui/components` is a types-only export, not a registration module. Generated wrappers use individual registration functions; do not assume mixing the loader and generated wrapper registration in one document is equivalent. That is a separate Angular integration investigation. Lazy elements expose `componentOnReady()`; individual elements need not. Wait for actual rendered controls when DOM access is necessary. A defined custom element is not necessarily rendered, and a hydrated marker alone is not proof of successful rendering.
+The package provides per-component entrypoints, including the extensionless alias. `@ilecy/ensemble-ui/components` is a types-only export, not a registration module. Generated wrappers use individual registration functions; do not assume mixing the loader and generated wrapper registration in one document is equivalent. That is a separate Angular integration investigation. Lazy elements expose `componentOnReady()`; individual elements need not. Wait for actual rendered controls when DOM access is necessary. A defined custom element is not necessarily rendered, and a hydrated marker alone is not proof of successful rendering.
 
 ## Properties, events, methods and native forms
 

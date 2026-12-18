@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiBreadcrumb } from 'ensemble-ui/vue'
+import { EuiBreadcrumb } from '@ilecy/ensemble-ui/vue'
 
 type BreadcrumbData = {
   id: number

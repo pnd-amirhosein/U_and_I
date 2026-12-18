@@ -9,7 +9,7 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 const angularPeers = ['@angular/core', '@angular/common', '@angular/forms', '@angular/platform-browser', 'rxjs'];
 
 export function verifyAngularConsumer(appRoot, expectedVersion) {
-  const installed = resolve(appRoot, 'node_modules', 'ensemble-ui');
+  const installed = resolve(appRoot, 'node_modules', '@ilecy/ensemble-ui');
   if (!existsSync(join(installed, 'package.json'))) {
     throw new Error('Ensemble UI is missing from the Angular showcase. Run npm run sync:angular after building EUI.');
   }
@@ -49,7 +49,7 @@ export function listAngularSnapshotFiles(uiRoot, expectedVersion, npmPath = proc
     cwd: uiRoot, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024,
   });
   const packs = JSON.parse(output);
-  if (packs.length !== 1 || packs[0].name !== 'ensemble-ui' || packs[0].version !== expectedVersion) {
+  if (packs.length !== 1 || packs[0].name !== '@ilecy/ensemble-ui' || packs[0].version !== expectedVersion) {
     throw new Error('Unexpected package in npm pack file inventory.');
   }
   return packs[0].files.map(file => file.path);
@@ -65,7 +65,7 @@ function within(root, target) {
 // This compares published bytes, not dependency installations or build freshness.
 export function verifyAngularSnapshotContents(uiRoot, appRoot, files) {
   const sourceRoot = realpathSync(uiRoot);
-  const installed = resolve(appRoot, 'node_modules', 'ensemble-ui');
+  const installed = resolve(appRoot, 'node_modules', '@ilecy/ensemble-ui');
   if (!existsSync(installed) || lstatSync(installed).isSymbolicLink()) {
     throw new Error('Angular snapshot is absent or linked. Run npm run sync:angular.');
   }
@@ -107,10 +107,10 @@ async function pathEntry(path) {
 // with their original installed package, with no npm install/registry access.
 export async function syncAngularSnapshot(uiRoot, appRoot, expectedVersion, files) {
   const modules = resolve(appRoot, 'node_modules');
-  const installed = join(modules, 'ensemble-ui');
+  const installed = join(modules, '@ilecy/ensemble-ui');
   if (!existsSync(modules)) throw new Error('Run npm install inside ensemble-angular before synchronizing.');
   const pkg = JSON.parse(readFileSync(join(uiRoot, 'package.json'), 'utf8'));
-  if (pkg.name !== 'ensemble-ui' || pkg.version !== expectedVersion || !files.includes('package.json')) {
+  if (pkg.name !== '@ilecy/ensemble-ui' || pkg.version !== expectedVersion || !files.includes('package.json')) {
     throw new Error('Invalid Ensemble UI snapshot inventory.');
   }
   const consumerRequire = createRequire(join(appRoot, 'package.json'));
@@ -166,6 +166,7 @@ export async function syncAngularSnapshot(uiRoot, appRoot, expectedVersion, file
       await rename(installed, backup);
       backedUp = true;
     }
+    await mkdir(dirname(installed), { recursive: true });
     await rename(staged, installed);
     activated = true;
     const peers = verifyAngularConsumer(appRoot, expectedVersion);

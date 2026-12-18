@@ -1,8 +1,8 @@
 import { Component, ViewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { EuiAutoComplete, EuiButton, EuiDatepicker, EuiDropdown, EuiIcon, EuiInput, EuiTab } from 'ensemble-ui/angular';
-import { EuiButton as NativeButton } from 'ensemble-ui/components/eui-button.js';
-import { EuiInput as NativeInput } from 'ensemble-ui/components/eui-input.js';
+import { EuiAutoComplete, EuiButton, EuiDatepicker, EuiDropdown, EuiIcon, EuiInput, EuiTab } from '@ilecy/ensemble-ui/angular';
+import { EuiButton as NativeButton } from '@ilecy/ensemble-ui/components/eui-button.js';
+import { EuiInput as NativeInput } from '@ilecy/ensemble-ui/components/eui-input.js';
 
 type Country = { code: string; name: string };
 

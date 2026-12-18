@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiTextarea } from 'ensemble-ui/vue'
+import { EuiTextarea } from '@ilecy/ensemble-ui/vue'
 
 const test = () => {
   console.log(872368723);

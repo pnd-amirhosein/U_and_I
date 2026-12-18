@@ -1,4 +1,4 @@
-import { EuiTextarea } from 'ensemble-ui/react'
+import { EuiTextarea } from '@ilecy/ensemble-ui/react'
 
 export default function TextareaPage() {
   return (

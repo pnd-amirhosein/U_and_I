@@ -1,4 +1,4 @@
-import { EuiStat } from 'ensemble-ui/react'
+import { EuiStat } from '@ilecy/ensemble-ui/react'
 
 export default function StatPage() {
   const value = {

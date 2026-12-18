@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiSideNav } from 'ensemble-ui/vue';
+import { EuiSideNav } from '@ilecy/ensemble-ui/vue';
 
 </script>
 

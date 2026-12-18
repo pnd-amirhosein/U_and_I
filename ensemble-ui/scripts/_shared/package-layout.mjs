@@ -92,12 +92,12 @@ export function normalizeModuleText(root, file, text, { wrapper = false, declara
         if (!node || !ts.isStringLiteralLike(node)) return;
         const id = node.text;
         let next = id;
-        if (wrapper && (id === 'ensemble-ui' || id.startsWith('ensemble-ui/'))) {
+        if (wrapper && (id === '@ilecy/ensemble-ui' || id.startsWith('@ilecy/ensemble-ui/'))) {
             let target;
-            if (declaration && id === 'ensemble-ui') target = 'dist/types/index.js';
-            else if (declaration && ['ensemble-ui/components','ensemble-ui/dist/components'].includes(id)) target = 'dist/types/components.js';
+            if (declaration && id === '@ilecy/ensemble-ui') target = 'dist/types/index.js';
+            else if (declaration && ['@ilecy/ensemble-ui/components','@ilecy/ensemble-ui/dist/components'].includes(id)) target = 'dist/types/components.js';
             else {
-                const match = /^ensemble-ui\/(?:dist\/)?components\/(eui-[a-z0-9-]+|index)(?:\.js)?$/.exec(id);
+                const match = /^@ilecy\/ensemble-ui\/(?:dist\/)?components\/(eui-[a-z0-9-]+|index)(?:\.js)?$/.exec(id);
                 assert(match, `Unsupported generated self import: ${file} -> ${id}`);
                 target = `dist/components/${match[1]}.js`;
             }

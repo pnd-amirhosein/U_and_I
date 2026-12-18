@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewEncapsulation } from '@angular/core';
-import { EuiButton, EuiProgressbar } from 'ensemble-ui/angular';
+import { EuiButton, EuiProgressbar } from '@ilecy/ensemble-ui/angular';
 import {
   createThemePlayground, defaultToken, initialState, overrideValue,
   schemeOptions, themePresets, tokenHint, tokenOptions, readBrandForm, readTypographyForm,

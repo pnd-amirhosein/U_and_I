@@ -1,3 +1,4 @@
+import { validPublicationIdentity } from '../_shared/publication-policy.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, lstatSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -77,9 +78,12 @@ export function inspectLicenses(root = ROOT) {
     else verifyBytes(root, path, ledger.notices[path], issues);
   }
   if (pkg.scripts.prepublishOnly !== 'npm run verify:licenses && npm run verify:security') issues.push('Missing publish lifecycle license guard');
-  if (pkg.private !== true) issues.push('Private package protection must remain enabled during this mission');
+  if (!validPublicationIdentity(pkg)) issues.push('Invalid producer publication identity');
   if (lock.lockfileVersion !== 3 || lock.version !== pkg.version || lock.packages?.['']?.version !== pkg.version) issues.push('Lockfile format or producer version mismatch');
   const dependencies = Object.entries(lock.packages ?? {}).filter(([path]) => path).map(([path, row]) => ({ path, version: row.version ?? null, declaredLicense: row.license ?? null, devOnly: row.dev === true, optional: row.optional === true }));
+  const runtimeInventory = Object.fromEntries(Object.entries(lock.packages ?? {}).filter(([path,row]) => path && !row.dev));
+  const runtimeDigest = createHash('sha256').update(JSON.stringify(runtimeInventory)).digest('hex');
+  if (ledger.reviewedRuntimeDigest !== runtimeDigest) blockers.push({id:'runtime-dependency-review',reason:'Runtime lock inventory changed; reconcile third-party notices before publishing.'});
   const licenseCounts = {};
   for (const row of dependencies) { const key = row.declaredLicense ?? 'NOASSERTION'; licenseCounts[key] = (licenseCounts[key] ?? 0) + 1; }
   const groups = Object.fromEntries(Object.entries(ledger.groups).map(([id, row]) => [id, { ...row, count: actual.filter(path => ledger.assets[path]?.group === id).length }]));

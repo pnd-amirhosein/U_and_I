@@ -3,6 +3,7 @@ import {
   lstatSync,
   readFileSync,
   rmSync,
+  mkdirSync,
   symlinkSync
 } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -14,7 +15,7 @@ const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const UI_ROOT = resolve(SCRIPT_DIR, '../..');
 const VUE_ROOT = resolve(UI_ROOT, '..', 'ensemble-vue');
 const VUE_NODE_MODULES = join(VUE_ROOT, 'node_modules');
-const INSTALLED_UI = join(VUE_NODE_MODULES, 'ensemble-ui');
+const INSTALLED_UI = join(VUE_NODE_MODULES, '@ilecy/ensemble-ui');
 const VUE_ENTRY = join(UI_ROOT, 'dist-vue', 'components.js');
 const VUE_FORMS_ENTRY = join(UI_ROOT, 'dist-vue', 'forms', 'vue', 'index.js');
 
@@ -33,6 +34,7 @@ function assertEnvironment() {
 }
 
 function createLiveLink() {
+  mkdirSync(dirname(INSTALLED_UI), { recursive: true });
   rmSync(INSTALLED_UI, { recursive: true, force: true });
   symlinkSync(
     UI_ROOT,
@@ -52,7 +54,7 @@ function verifyLink() {
 
   const vueExport = pkg.exports?.['./vue']?.import;
   if (vueExport !== './dist-vue/components.js') {
-    throw new Error(`Unexpected ensemble-ui/vue export: ${String(vueExport)}`);
+    throw new Error(`Unexpected @ilecy/ensemble-ui/vue export: ${String(vueExport)}`);
   }
 
   if (pkg.exports?.['./vue/forms']?.import !== './dist-vue/forms/vue/index.js' ||

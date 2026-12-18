@@ -50,7 +50,7 @@ The original inventory/measurements above are the pre-hotfix implementation base
 
 ## Local acceptance
 
-From `ensemble-ui` in the complete repository with all existing development dependencies installed:
+From `@ilecy/ensemble-ui` in the complete repository with all existing development dependencies installed:
 
 ```sh
 npm pkg get version

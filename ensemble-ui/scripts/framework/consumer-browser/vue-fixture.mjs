@@ -1,7 +1,7 @@
 import {h,ref} from 'vue';
 import {useForm,useField} from 'vee-validate';
-import {EuiInput} from 'ensemble-ui/vue';
-import {useEuiField} from 'ensemble-ui/vue/forms';
+import {EuiInput} from '@ilecy/ensemble-ui/vue';
+import {useEuiField} from '@ilecy/ensemble-ui/vue/forms';
 export function profile(value='server-seed',api){
   return {setup(){
     const {resetForm}=useForm({initialValues:{name:value}});

@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
 
-import { defineCustomElements } from 'ensemble-ui/loader';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
 import { provideHttpClient } from '@angular/common/http';
 
 export function initializeStencil(): () => Promise<void> {

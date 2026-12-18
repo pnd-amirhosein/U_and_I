@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiCheckbox } from 'ensemble-ui/vue';
+import { EuiCheckbox } from '@ilecy/ensemble-ui/vue';
 import { ref } from 'vue'
 
 const vals = ref([

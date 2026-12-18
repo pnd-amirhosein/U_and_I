@@ -12,7 +12,7 @@ export async function runBrowserContracts() {
     await ready('eui-button');
     const tags=[...$('component').options].map(o=>o.value);
     assert(tags.length===30,'30 primary components');
-    for(const tag of tags){const el=await choose(tag);assert(el.localName===tag&&el.classList.contains('hydrated'),`Hydrated ${tag}`);assert($('properties').querySelector('[data-prop]'),`Controls ${tag}`);for(const f of ['native','react','angular','vue']){change($('framework'),f);assert($('source').textContent.includes(f==='native'?'document.createElement':f==='react'?'ensemble-ui/react':f==='angular'?'ensemble-ui/angular':'ensemble-ui/vue'),`${tag} ${f} source`);}}
+    for(const tag of tags){const el=await choose(tag);assert(el.localName===tag&&el.classList.contains('hydrated'),`Hydrated ${tag}`);assert($('properties').querySelector('[data-prop]'),`Controls ${tag}`);for(const f of ['native','react','angular','vue']){change($('framework'),f);assert($('source').textContent.includes(f==='native'?'document.createElement':f==='react'?'@ilecy/ensemble-ui/react':f==='angular'?'@ilecy/ensemble-ui/angular':'@ilecy/ensemble-ui/vue'),`${tag} ${f} source`);}}
     checks.push('30 hydrated primary previews and 120 generated source selections');
     let el=await choose('eui-button');change(field('variant'),'danger');await ready('eui-button');el=$('preview').firstElementChild;assert(el.variant==='danger','Button variant applied');
     change($('slot-0'),'Launch');await ready('eui-button');el=$('preview').firstElementChild;assert(el.textContent.includes('Launch'),'Slot text applied');

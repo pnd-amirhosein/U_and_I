@@ -1,3 +1,4 @@
+import { validPublicationIdentity } from '../_shared/publication-policy.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, posix } from 'node:path';
 
@@ -36,7 +37,7 @@ export function inspectInstallation(root,source,guide=read(root,'installation.md
   check(contract.schema===1,'Unsupported installation contract schema');
   check(JSON.stringify(Object.keys(contract.peers).sort())===JSON.stringify(Object.keys(pkg.peerDependencies??{}).sort()),'Peer inventory differs');
   for(const name of Object.keys(contract.peers)) check(pkg.peerDependenciesMeta?.[name]?.optional===true,`Peer is not optional: ${name}`);
-  check(pkg.private===true,'Private distribution policy changed; review installation guidance');
+  check(validPublicationIdentity(pkg),'Invalid producer publication identity; review installation guidance');
   check(pkg.scripts?.prepack==='npm run build && npm run pack:check','Prepack build policy changed');
   try { check(renderInstallationGuide(guide,renderInstallationTables(pkg,contract))===guide,'Generated installation tables differ'); }
   catch(error) { differences.push(error.message); }
@@ -57,9 +58,9 @@ export function inspectInstallation(root,source,guide=read(root,'installation.md
   for(const command of contract.commands) check(commands.includes(command),`Missing documented command: ${command}`);
   // Package subpaths are intentionally finite here: validate explicit exports and
   // the two canonical individual aliases, rather than treating a wildcard as proof.
-  const entries=[...new Set([...guide.matchAll(/(?:`|['"])(ensemble-ui(?:\/[\w./-]+)?)(?=`|['"])/g)].map(m=>m[1]))].sort();
+  const entries=[...new Set([...guide.matchAll(/(?:`|['"])(@ilecy\/ensemble-ui(?:\/[\w./-]+)?)(?=`|['"])/g)].map(m=>m[1]))].sort();
   for(const entry of entries) {
-    const key=entry==='ensemble-ui'?'.':'.'+entry.slice('ensemble-ui'.length);
+    const key=entry==='@ilecy/ensemble-ui'?'.':'.'+entry.slice('@ilecy/ensemble-ui'.length);
     const component=/^\.\/components\/(eui-[\w-]+)(\.js)?$/.exec(key);
     check(Object.hasOwn(pkg.exports??{},key)||(component&&components.has(component[1])&&Object.hasOwn(pkg.exports??{},component[2]?'./components/*.js':'./components/*')),`Unknown package entry: ${entry}`);
   }

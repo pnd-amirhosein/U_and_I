@@ -20,7 +20,7 @@ await runMain(label, async () => {
   if (!angular || angular.count !== report.core.components || angular.issues.length || !report.angularRegistration || report.angularRegistration.issues.length) {
     throw new Error('Generated Angular wrapper contract or registration import mismatch. Review npm run audit:frameworks.');
   }
-  const installed = join(app, 'node_modules', 'ensemble-ui');
+  const installed = join(app, 'node_modules', '@ilecy/ensemble-ui');
   const peers = verifyAngularConsumer(app, pkg.version);
   await collectPackageFiles(installed, JSON.parse(readFileSync(join(installed, 'package.json'), 'utf8')));
   const files = listAngularSnapshotFiles(root, pkg.version);

@@ -3,6 +3,7 @@ import {
   lstatSync,
   readFileSync,
   rmSync,
+  mkdirSync,
   symlinkSync
 } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -14,7 +15,7 @@ const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const UI_ROOT = resolve(SCRIPT_DIR, '../..');
 const REACT_ROOT = resolve(UI_ROOT, '..', 'ensemble-react');
 const REACT_NODE_MODULES = join(REACT_ROOT, 'node_modules');
-const INSTALLED_UI = join(REACT_NODE_MODULES, 'ensemble-ui');
+const INSTALLED_UI = join(REACT_NODE_MODULES, '@ilecy/ensemble-ui');
 const REACT_ENTRY = join(UI_ROOT, 'dist-react', 'components.js');
 const REACT_FORMS_ENTRY = join(UI_ROOT, 'dist-react', 'forms', 'react', 'index.js');
 
@@ -33,6 +34,7 @@ function assertEnvironment() {
 }
 
 function createLiveLink() {
+  mkdirSync(dirname(INSTALLED_UI), { recursive: true });
   rmSync(INSTALLED_UI, { recursive: true, force: true });
   symlinkSync(
     UI_ROOT,
@@ -52,7 +54,7 @@ function verifyLink() {
 
   const reactExport = pkg.exports?.['./react']?.import;
   if (reactExport !== './dist-react/components.js') {
-    throw new Error(`Unexpected ensemble-ui/react export: ${String(reactExport)}`);
+    throw new Error(`Unexpected @ilecy/ensemble-ui/react export: ${String(reactExport)}`);
   }
 
   if (pkg.exports?.['./react/forms']?.import !== './dist-react/forms/react/index.js' ||

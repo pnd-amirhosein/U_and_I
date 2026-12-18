@@ -1,8 +1,8 @@
-import { type Components, type CalendarEventType, type CheckboxValue, type EuiInputCustomEvent } from 'ensemble-ui';
-import { EuiInput, defineCustomElement } from 'ensemble-ui/components/eui-input.js';
-import { defineCustomElement as defineButton } from 'ensemble-ui/dist/components/eui-button';
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type { JSX } from 'ensemble-ui/components';
+import { type Components, type CalendarEventType, type CheckboxValue, type EuiInputCustomEvent } from '@ilecy/ensemble-ui';
+import { EuiInput, defineCustomElement } from '@ilecy/ensemble-ui/components/eui-input.js';
+import { defineCustomElement as defineButton } from '@ilecy/ensemble-ui/dist/components/eui-button';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type { JSX } from '@ilecy/ensemble-ui/components';
 declare const field: Components.EuiInput;
 field.value = 'hello';
 const input = new EuiInput(); input.value = 'test';
@@ -18,7 +18,7 @@ const wrong: CheckboxValue = true;
 void wrong;
 
 // Metadata is a type-only entry; consumers may feature-detect the additive data.
-import type { EnsembleUIManifest, ManifestTypeDescriptor, ManifestInteractiveReference } from 'ensemble-ui/metadata';
+import type { EnsembleUIManifest, ManifestTypeDescriptor, ManifestInteractiveReference } from '@ilecy/ensemble-ui/metadata';
 declare const manifest: EnsembleUIManifest;
 const property = manifest.components['eui-button']?.props.find(p => p.name === 'size');
 const descriptor: ManifestTypeDescriptor | undefined = property?.documentation?.declaredType

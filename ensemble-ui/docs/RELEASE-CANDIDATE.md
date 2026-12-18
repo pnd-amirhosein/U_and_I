@@ -4,7 +4,7 @@ Version 0.0.117 is a private typography-independence source milestone, **not an 
 
 ## 1. Inventory before an expensive run
 
-From `ensemble-ui`:
+From `@ilecy/ensemble-ui`:
 
 ```powershell
 npm run --silent audit:candidate -- --cache-index --performance-reference .\performance-browser-106.json

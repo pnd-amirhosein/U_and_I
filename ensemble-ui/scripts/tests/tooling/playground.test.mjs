@@ -82,7 +82,7 @@ test('native snippets with all editable properties remain semantically typed',()
     }
     files.set(normalize(join(root,`__playground_check__/${tag}.ts`)),renderRecipe(r,'native'));
   }
-  const options={strict:true,noEmit:true,skipLibCheck:true,target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext,moduleResolution:ts.ModuleResolutionKind.Bundler,baseUrl:root,paths:{'ensemble-ui/components':['dist/types/components.d.ts'],'ensemble-ui/loader':['loader/index.d.ts']},types:[]};
+  const options={strict:true,noEmit:true,skipLibCheck:true,target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext,moduleResolution:ts.ModuleResolutionKind.Bundler,baseUrl:root,paths:{'@ilecy/ensemble-ui/components':['dist/types/components.d.ts'],'@ilecy/ensemble-ui/loader':['loader/index.d.ts']},types:[]};
   const host=ts.createCompilerHost(options),read=host.readFile,exists=host.fileExists;
   host.readFile=f=>files.get(normalize(f))??read(f);host.fileExists=f=>files.has(normalize(f))||exists(f);
   const diagnostics=ts.getPreEmitDiagnostics(ts.createProgram([...files.keys()],options,host));

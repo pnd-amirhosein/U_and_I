@@ -14,7 +14,7 @@ const expected = Object.values(manifest.components).filter(c=>c.discovery?.role=
 if (!expected || files.size!==expected) throw Error(`Missing native examples: ${files.size}/${expected}`);
 const options={strict:true,noEmit:true,skipLibCheck:true,target:ts.ScriptTarget.ES2022,
   module:ts.ModuleKind.ESNext,moduleResolution:ts.ModuleResolutionKind.Bundler,baseUrl:root,
-  paths:{'ensemble-ui/components':['dist/types/components.d.ts'],'ensemble-ui/loader':['loader/index.d.ts']},types:[]};
+  paths:{'@ilecy/ensemble-ui/components':['dist/types/components.d.ts'],'@ilecy/ensemble-ui/loader':['loader/index.d.ts']},types:[]};
 const host=ts.createCompilerHost(options);
 const read=host.readFile,exists=host.fileExists;
 host.readFile=f=>files.get(normalize(f))??read(f);

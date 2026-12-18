@@ -33,11 +33,19 @@ test('preserves explicitly filled outline details and custom black spinner paths
     assert.match(spinner, /<rect[^>]*fill="white"/);
 });
 
-test('keeps every intentionally colored brand asset byte-for-byte unchanged', () => {
+test('held brand assets stay absent and original brand paint is preserved for synthetic fixtures', () => {
+    const held = [...brands, 'github'];
+    const synthetic = '<svg fill="none"><path fill="black" stroke="#111827" d="M0 0h1v1z"/><path fill="#123456" mask="url(#mask)" d="M1 1h2v2z"/></svg>';
     for (const type of types) {
+        const directory = new URL(`../../../packages/icons/${type}/`, import.meta.url);
+        const names = new Set(readdirSync(directory));
+        for (const name of held) {
+            assert.ok(!names.has(`${name}.svg`), `Held icon must not ship: ${type}/${name}`);
+        }
+        // Only names actually exempted by the runtime paint policy are tested
+        // here. GitHub is held but is not an explicit paint exemption.
         for (const name of brands) {
-            const original = asset(type, name);
-            assert.equal(inheritIconPaint(original, name, type), original);
+            assert.equal(inheritIconPaint(synthetic, name, type), synthetic);
         }
     }
 });

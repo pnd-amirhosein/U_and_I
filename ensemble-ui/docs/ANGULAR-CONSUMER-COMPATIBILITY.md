@@ -4,7 +4,7 @@
 
 The user confirmed the corrected v0.0.82 Angular wrapper test passed all three cases after synchronization and explicit root detachment. Earlier output showed all five shared peers resolving, actual Angular/Karma compilation, and two of three wrapper cases passing before the fixture teardown correction. The approved fix is included in this release's baseline (no core cleanup change). The v0.0.81 native browser report separately passed both registration modes, all 39 registrations and all five representative contract groups per mode. Neither report certifies every Angular version, an independent npm installation, or SSR.
 
-The library already has a separate APF `ensemble-ui/angular/forms` entrypoint and an eleven-control `EuiValueAccessor`. The implementation is retained. The source tests verify normalization, controlled ownership, canonical event filtering, blur and portal focus ownership, disabled state, and disposal. Before this mission, the real Forms browser spec covered only Input and Checkbox directly. The new matrix uses the actual `FormsComponent` showcase to extend that coverage without duplicating production adapters or weakening strict templates.
+The library already has a separate APF `@ilecy/ensemble-ui/angular/forms` entrypoint and an eleven-control `EuiValueAccessor`. The implementation is retained. The source tests verify normalization, controlled ownership, canonical event filtering, blur and portal focus ownership, disabled state, and disposal. Before this mission, the real Forms browser spec covered only Input and Checkbox directly. The new matrix uses the actual `FormsComponent` showcase to extend that coverage without duplicating production adapters or weakening strict templates.
 
 ## Consumer preflight
 
@@ -34,7 +34,7 @@ Tests inspect real rendered controls, object identity, shallow array and Date co
 
 ## Local acceptance
 
-From `ensemble-ui` after applying the patch:
+From `@ilecy/ensemble-ui` after applying the patch:
 
 ```powershell
 npm run typecheck

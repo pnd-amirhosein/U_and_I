@@ -4,14 +4,14 @@ The historical notes below describe their original releases. Phase 11 subsequent
 
 ## Installation and ownership
 
-Use the existing generated `ensemble-ui/react` wrappers and global `ensemble-ui/styles.css`. Do not also initialize the lazy loader for the same document. `ensemble-ui/react/forms` is an optional ESM entry, with React as a peer; it does not register components, import wrappers or add a form-library dependency. Handwritten sources are under `packages/framework-forms`, outside Stencil's deleted/regenerated wrapper directory. `build:react` compiles both targets.
+Use the existing generated `@ilecy/ensemble-ui/react` wrappers and global `@ilecy/ensemble-ui/styles.css`. Do not also initialize the lazy loader for the same document. `@ilecy/ensemble-ui/react/forms` is an optional ESM entry, with React as a peer; it does not register components, import wrappers or add a form-library dependency. Handwritten sources are under `packages/framework-forms`, outside Stencil's deleted/regenerated wrapper directory. `build:react` compiles both targets.
 
 ## Controlled hook
 
 ```tsx
 import { useState } from 'react';
-import { EuiInput } from 'ensemble-ui/react';
-import { useEuiField } from 'ensemble-ui/react/forms';
+import { EuiInput } from '@ilecy/ensemble-ui/react';
+import { useEuiField } from '@ilecy/ensemble-ui/react/forms';
 
 function Profile() {
   const [name, setName] = useState('');
@@ -58,7 +58,7 @@ Direct `value` / `onValueChange` binding remains supported; no generated wrapper
 
 ## Verification
 
-After `npm run build`, `npm run pack:check`, and `npm run sync:react` from the library, run `npm run test:react:forms`. The explicit sync command invokes the existing live-link utility and replaces the local ensemble-react/node_modules/ensemble-ui path with a link to the current source. It does not install dependencies. The diagnostic requires the consumer dependencies already installed. It opens a separate Vite diagnostic page using the existing React dedupe config, actual compiled wrapper entry and new Forms entry. No production showcase entry is replaced. It checks eleven values, representative real Input/Dropdown interactions, slots, object/callback forwarding, native serialization, focus, synthetic canonical event requests, disabled/reset and StrictMode teardown. Synthetic events test only the adapter boundary, not every native control interaction. A local `npm run build` in ensemble-react additionally typechecks the fixture and builds the normal showcase.
+After `npm run build`, `npm run pack:check`, and `npm run sync:react` from the library, run `npm run test:react:forms`. The explicit sync command invokes the existing live-link utility and replaces the local ensemble-react/node_modules/@ilecy/ensemble-ui path with a link to the current source. It does not install dependencies. The diagnostic requires the consumer dependencies already installed. It opens a separate Vite diagnostic page using the existing React dedupe config, actual compiled wrapper entry and new Forms entry. No production showcase entry is replaced. It checks eleven values, representative real Input/Dropdown interactions, slots, object/callback forwarding, native serialization, focus, synthetic canonical event requests, disabled/reset and StrictMode teardown. Synthetic events test only the adapter boundary, not every native control interaction. A local `npm run build` in ensemble-react additionally typechecks the fixture and builds the normal showcase.
 
 Source tests exercise typed domain guards, focus boundaries, event ownership and listener disposal. These are not real React lifecycle tests. Fresh Stencil compilation, actual React 18/19 consumer execution, independently packed installation, SSR and third-party form-library compatibility require local validation. The locked showcase is React 19; peer range remains 18/19. No core, generated wrapper, style or dependency changes. Phase 8 size budgets are unchanged; new exports add two unique targets (expected 104 in a complete build). Review the new package report at Phase 9 closure.
 

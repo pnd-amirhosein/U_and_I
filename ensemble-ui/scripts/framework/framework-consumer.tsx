@@ -1,9 +1,9 @@
-import { EuiInput as AngularInput } from 'ensemble-ui/angular';
-import { EuiValueAccessor } from 'ensemble-ui/angular/forms';
-import { EuiInput, EuiDatepicker } from 'ensemble-ui/react';
-import { useEuiField as useReactField } from 'ensemble-ui/react/forms';
-import { EuiInput as VueInput } from 'ensemble-ui/vue';
-import { useEuiField as useVueField } from 'ensemble-ui/vue/forms';
+import { EuiInput as AngularInput } from '@ilecy/ensemble-ui/angular';
+import { EuiValueAccessor } from '@ilecy/ensemble-ui/angular/forms';
+import { EuiInput, EuiDatepicker } from '@ilecy/ensemble-ui/react';
+import { useEuiField as useReactField } from '@ilecy/ensemble-ui/react/forms';
+import { EuiInput as VueInput } from '@ilecy/ensemble-ui/vue';
+import { useEuiField as useVueField } from '@ilecy/ensemble-ui/vue/forms';
 import { h } from 'vue';
 declare const angular: AngularInput;
 angular.value = 'model';

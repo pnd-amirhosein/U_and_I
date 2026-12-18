@@ -1,5 +1,5 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import { EuiSlider } from 'ensemble-ui/angular';
+import { EuiSlider } from '@ilecy/ensemble-ui/angular';
 
 @Component({
     selector: 'app-font',

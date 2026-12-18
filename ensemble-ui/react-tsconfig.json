@@ -18,13 +18,13 @@
 
     "baseUrl": ".",
     "paths": {
-      "ensemble-ui": [
+      "@ilecy/ensemble-ui": [
         "./dist/types/index.d.ts"
       ],
-      "ensemble-ui/dist/components": [
+      "@ilecy/ensemble-ui/dist/components": [
         "./dist/types/components.d.ts"
       ],
-      "ensemble-ui/dist/components/*": [
+      "@ilecy/ensemble-ui/dist/components/*": [
         "./dist/components/*"
       ]
     }

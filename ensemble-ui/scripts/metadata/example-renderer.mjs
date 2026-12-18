@@ -7,12 +7,12 @@ function nodesOf(node) { return [node,...(node.children??[]).flatMap(nodesOf)]; 
 export function renderRecipe(recipe,framework) {
   const {node,event}=recipe, nodes=nodesOf(node), tags=[...new Set(nodes.filter(n=>isEui(n.tag)).map(n=>n.tag))];
   const names=tags.map(wrapper), controlled=event&&event.action!=='log';
-  const typeImport="import type { Components } from 'ensemble-ui/components';";
-  const cssImport="import 'ensemble-ui/styles.css';";
+  const typeImport="import type { Components } from '@ilecy/ensemble-ui/components';";
+  const cssImport="import '@ilecy/ensemble-ui/styles.css';";
   const exprNeedsTypes=nodes.some(n=>Object.values(n.props??{}).some(v=>v.includes('Components.')));
   const typeOf=(n,p)=>`Components.${wrapper(n.tag)}[${quote(p)}]`;
   if(framework==='native') {
-    const lines=["import { defineCustomElements } from 'ensemble-ui/loader';",typeImport,cssImport,'','await defineCustomElements(window);',...tags.map(t=>`await customElements.whenDefined(${quote(t)});`),''];
+    const lines=["import { defineCustomElements } from '@ilecy/ensemble-ui/loader';",typeImport,cssImport,'','await defineCustomElements(window);',...tags.map(t=>`await customElements.whenDefined(${quote(t)});`),''];
     nodes.forEach((n,i)=>{
       const v=i===0?'element':`child${i}`;
       lines.push(`const ${v} = document.createElement(${quote(n.tag)});`);
@@ -25,7 +25,7 @@ export function renderRecipe(recipe,framework) {
     if(event) lines.push(`element.addEventListener(${quote(event.name)}, ${event.action==='close'?'()':'event'} => ${event.action==='accept'?`{ element.${event.prop} = event.detail; }`:event.action==='close'?`{ element.${event.prop} = false; }`:`console.log(${event.name==='click'?'event':'event.detail'})`});`);
     lines.push('document.body.append(element);');
     // Referencing Components is only needed for enum-typed expressions; an empty type import loads global element declarations otherwise.
-    if(!exprNeedsTypes) lines[1]="import type {} from 'ensemble-ui/components';";
+    if(!exprNeedsTypes) lines[1]="import type {} from '@ilecy/ensemble-ui/components';";
     return lines.join('\n');
   }
   const fields=[];
@@ -58,7 +58,7 @@ export function renderRecipe(recipe,framework) {
     const value=event.action==='close'?'false':`(event as CustomEvent<${target.type}>).detail`;
     return mode==='react'?`set${cap(variable)}(${value});`:mode==='angular'?`this.${variable} = ${value};`:`${variable}.value = ${value};`;
   };
-  const imports=`import { ${names.join(', ')} } from 'ensemble-ui/${framework}';`;
+  const imports=`import { ${names.join(', ')} } from '@ilecy/ensemble-ui/${framework}';`;
   if(framework==='react') {
     const lines=[...(controlled?["import { useState } from 'react';"]:[]),imports,...(fields.length?[typeImport]:[]),cssImport,'','export function Example() {'];
     for(const f of fields) lines.push(f.mutable?`  const [${f.variable}, set${cap(f.variable)}] = useState<${f.type}>(${f.value});`:`  const ${f.variable}: ${f.type} = ${f.value};`);

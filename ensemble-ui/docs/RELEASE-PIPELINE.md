@@ -4,7 +4,7 @@ The producer remains private. This repository-only guide describes the opt-in v0
 
 ## Read-only plan
 
-From `ensemble-ui`, run `npm run release:pipeline -- plan`. It checks Node and npm, registry configuration, cache presence, source assets and the source inventory, and prints the ordered quality plan. It does not install, build, download, or make a network request. Cache presence is not cache completeness. Full plan additionally requires the three existing references, an explicit `EUI_BROWSER_EXECUTABLE` and isolated `EUI_QA_PLAYWRIGHT_ROOT` with Playwright 1.58.2 and all three existing browser executables. Executable presence is not a successful browser launch.
+From `@ilecy/ensemble-ui`, run `npm run release:pipeline -- plan`. It checks Node and npm, registry configuration, cache presence, source assets and the source inventory, and prints the ordered quality plan. It does not install, build, download, or make a network request. Cache presence is not cache completeness. Full plan additionally requires the three existing references, an explicit `EUI_BROWSER_EXECUTABLE` and isolated `EUI_QA_PLAYWRIGHT_ROOT` with Playwright 1.58.2 and all three existing browser executables. Executable presence is not a successful browser launch.
 
 ## Start a core run (explicit opt-in)
 

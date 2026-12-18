@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { EuiInput, EuiButton } from 'ensemble-ui/react'
-import { useEuiField } from 'ensemble-ui/react/forms'
+import { EuiInput, EuiButton } from '@ilecy/ensemble-ui/react'
+import { useEuiField } from '@ilecy/ensemble-ui/react/forms'
 
 const successValidation = {
   custom: (value: string): boolean | string => value.trim().length > 0 || 'Enter a value.'

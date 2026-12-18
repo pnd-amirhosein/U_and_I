@@ -1,3 +1,4 @@
+import { validPublicationIdentity } from '../_shared/publication-policy.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, realpathSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -56,7 +57,7 @@ export function inspectProject(root, project, policy) {
     if(!row || typeof row!=='object') {issues.push(`Invalid entry: ${path}`);continue;}
     if(row.link===true || !path.startsWith('node_modules/')) {
       localEntries.push({path,target:row.resolved??null,link:row.link===true,version:row.version??null});
-      if(path!=='../ensemble-ui' && !(path==='node_modules/ensemble-ui' && row.link===true && row.resolved==='../ensemble-ui')) findings.push({kind:'local-reference-review',path,target:row.resolved??null});
+      if(path!=='../ensemble-ui' && !(path==='node_modules/@ilecy/ensemble-ui' && row.link===true && row.resolved==='../ensemble-ui')) findings.push({kind:'local-reference-review',path,target:row.resolved??null});
       continue;
     }
     const name=row.name??nameOf(path), entry={path,name,version:row.version??null,resolved:row.resolved??null,integrity:row.integrity??null,devOnly:row.dev===true,optional:row.optional===true,peer:row.peer===true,installScript:row.hasInstallScript===true,license:row.license??null};
@@ -74,7 +75,7 @@ export function inspectProject(root, project, policy) {
   const lifecycle=entries.filter(row=>row.installScript).map(({path,name,version,integrity,devOnly})=>({path,name,version,integrity,devOnly}));
   const approved=policy.lifecycleApprovals?.[project]??[];
   for(const row of lifecycle) if(!approved.some(a=>a.path===row.path && a.version===row.version && a.integrity===row.integrity && typeof a.evidence==='string' && a.evidence.trim())) findings.push({kind:'lifecycle-review',path:row.path,version:row.version});
-  if(project==='ensemble-ui' && (pkg.private!==true || pkg.scripts?.prepublishOnly!=='npm run verify:licenses && npm run verify:security')) issues.push('Private package or publication guards missing');
+  if(project==='ensemble-ui' && (!validPublicationIdentity(pkg) || pkg.scripts?.prepublishOnly!=='npm run verify:licenses && npm run verify:security')) issues.push('Private package or publication guards missing');
   return {project,manifestSha256:hash(manifestBytes),lockSha256:hash(lockBytes),version:pkg.version,issues,findings,direct,localEntries,lifecycle,entries,counts:{lockEntries:entries.length+localEntries.length,registryEntries:entries.length,devOnly:entries.filter(e=>e.devOnly).length,nonDev:entries.filter(e=>!e.devOnly).length,localEntries:localEntries.length,installScripts:lifecycle.length}};
 }
 export function parseAuditResult(result) {
@@ -103,7 +104,14 @@ export function inspectDependencies(root=ROOT,{online=false,run=spawnSync,npmCli
     }
   }
   const inventoryPassed=inventory.every(r=>!r.issues.length), findings=inventory.flatMap(r=>r.findings.map(f=>({project:r.project,...f})));
-  return {schema:1,sourceVersion:inventory[0].version,checkedAt:new Date().toISOString(),scope:'Five source lockfiles; selected public advisory matches, not an exhaustive offline vulnerability scan. Non-dev lock flags do not prove bundled-code reachability. Online npm audit is registry-dependent; no installed-code, signature or license certification.',inventoryPassed,releaseReady:inventoryPassed&&!findings.length&&inventory.every(r=>r.onlineAudit.status==='clean'),onlineRequested:online,findings,projects:inventory};
+  const producer = inventory[0];
+  const reviewed = policy.producerRelease?.reviewedWithoutExecution ?? [];
+  const allowed = f => f.kind === 'lifecycle-review' && producer.lifecycle.some(row =>
+    row.path === f.path && reviewed.some(r => r.path === row.path && r.version === row.version && r.integrity === row.integrity));
+  const producerBlockers = producer.findings.filter(f => !allowed(f));
+  const producerReleaseReady = Boolean(policy.producerRelease) && producer.issues.length === 0 &&
+    producerBlockers.length === 0 && producer.onlineAudit.status === 'clean';
+  return {schema:1,producerReleaseReady,producerBlockers,sourceVersion:inventory[0].version,checkedAt:new Date().toISOString(),scope:'Five source lockfiles; selected public advisory matches, not an exhaustive offline vulnerability scan. Non-dev lock flags do not prove bundled-code reachability. Online npm audit is registry-dependent; no installed-code, signature or license certification.',inventoryPassed,releaseReady:inventoryPassed&&!findings.length&&inventory.every(r=>r.onlineAudit.status==='clean'),onlineRequested:online,findings,projects:inventory};
 }
 if(process.argv[1] && realpathSync(resolve(process.argv[1]))===realpathSync(fileURLToPath(import.meta.url))) {
   try {
@@ -111,6 +119,6 @@ if(process.argv[1] && realpathSync(resolve(process.argv[1]))===realpathSync(file
     if(args.length>1 || (args.length&&!['--online','--release'].includes(args[0]))) throw Error('Usage: audit-dependencies.mjs [--online|--release]');
     const report=inspectDependencies(ROOT,{online:args.length>0});
     console.log(JSON.stringify(report,null,2));
-    if(!report.inventoryPassed || (args[0]==='--online' && report.projects.some(r=>r.onlineAudit.status!=='clean')) || (args[0]==='--release' && !report.releaseReady)) process.exitCode=1;
+    if(!report.inventoryPassed || (args[0]==='--online' && report.projects.some(r=>r.onlineAudit.status!=='clean')) || (args[0]==='--release' && !report.producerReleaseReady)) process.exitCode=1;
   } catch(error) { console.error(error.message);process.exitCode=1; }
 }

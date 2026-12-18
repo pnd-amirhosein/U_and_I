@@ -1,4 +1,4 @@
-import { EuiColorPicker } from 'ensemble-ui/react'
+import { EuiColorPicker } from '@ilecy/ensemble-ui/react'
 
 export default function ColorPickerPage() {
   return (

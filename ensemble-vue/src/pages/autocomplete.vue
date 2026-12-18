@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiAutoComplete } from 'ensemble-ui/vue'
+import { EuiAutoComplete } from '@ilecy/ensemble-ui/vue'
 
 type Product = {
   id: number

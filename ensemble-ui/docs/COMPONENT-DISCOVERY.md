@@ -4,7 +4,7 @@ EUI 0.0.90 (Overdrive EUI-10.02) expands the existing metadata manifest to all 3
 
 ## Consumer access
 
-Continue using `ensemble-ui/metadata/manifest.json` and the type-only entry `ensemble-ui/metadata`. The manifest still has `schemaVersion: 1` and a `components` object keyed by tag. Every existing `sourceFile`, `props`, and `tokens` field retains its existing meaning. New generated entries carry a `discovery` object:
+Continue using `@ilecy/ensemble-ui/metadata/manifest.json` and the type-only entry `@ilecy/ensemble-ui/metadata`. The manifest still has `schemaVersion: 1` and a `components` object keyed by tag. Every existing `sourceFile`, `props`, and `tokens` field retains its existing meaning. New generated entries carry a `discovery` object:
 
 ```json
 {
@@ -21,8 +21,8 @@ The `ComponentDiscovery` and `ComponentCategory` types describe these fields. `M
 For example, in a TypeScript bundler with JSON imports enabled:
 
 ```ts
-import manifest from 'ensemble-ui/metadata/manifest.json';
-import type { EnsembleUIManifest } from 'ensemble-ui/metadata';
+import manifest from '@ilecy/ensemble-ui/metadata/manifest.json';
+import type { EnsembleUIManifest } from '@ilecy/ensemble-ui/metadata';
 
 // JSON imports may infer string fields more broadly than the published types.
 // This example assumes the generated EUI manifest, not arbitrary external JSON.
@@ -56,7 +56,7 @@ All 30 primary entries have existing showcase occurrences. The nine supporting e
 
 The previous glob `src/components/*/*.tsx` omitted nine nested Calendar registrations and 64 properties. The generator now recursively traverses real directories and processes TSX files, including deeper directories, without following symlinks. Non-component helpers are ignored, and duplicate tags, nonliteral tags and parse errors fail extraction. The existing prop normalization and declared stylesheet/token extraction remain unchanged. The authored registry is `scripts/metadata/catalog.json`; add entries when registrations change. Catalog entries require nonblank titles/descriptions, a known category and role, unique lowercase keywords and valid supporting parent links. Extra or missing tags fail generation.
 
-Run from `ensemble-ui`:
+Run from `@ilecy/ensemble-ui`:
 
 ```sh
 npm run metadata

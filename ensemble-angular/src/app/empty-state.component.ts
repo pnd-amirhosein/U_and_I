@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { EuiEmptyState } from "ensemble-ui/angular";
+import { EuiEmptyState } from "@ilecy/ensemble-ui/angular";
 
 @Component({
     selector: 'app-root',

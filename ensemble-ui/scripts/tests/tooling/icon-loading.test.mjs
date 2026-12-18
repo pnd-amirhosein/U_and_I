@@ -32,7 +32,7 @@ function iconFixture(lookupIcon) {
   }); const c=new EUIIcon();c.hostEl={attributes:[],getAttribute:()=>null};return c;
 }
 
-test('all 1288 SVGs are serialized exactly once and the synchronous legacy aggregate preserves every key and value',()=>{
+test('all 1260 SVGs are serialized exactly once and the synchronous legacy aggregate preserves every key and value',()=>{
   const actual={...essential};
   for(const type of types) {
     const icons=registries[type].icons;
@@ -40,7 +40,7 @@ test('all 1288 SVGs are serialized exactly once and the synchronous legacy aggre
     for(const [key,value] of Object.entries(icons)){assert.ok(!Object.hasOwn(actual,key));actual[key]=value;}
   }
   const expected={};for(const type of types)for(const file of readdirSync(join(root,'packages/icons',type)).filter(x=>x.endsWith('.svg')).sort())expected[`${type}/${file.slice(0,-4)}`]=readFileSync(join(root,'packages/icons',type,file),'utf8').replace(/\r?\n|\r/g,'');
-  assert.equal(Object.keys(actual).length,1288);assert.deepEqual(actual,expected);
+  assert.equal(Object.keys(actual).length,1260);assert.deepEqual(actual,expected);
   const legacy=src('packages/icons/index.ts',id=>id.endsWith('/essential')?{essentialIcons:essential}:registries[id.split('/').at(-1)]).icons;
   assert.deepEqual(legacy,expected);assert.deepEqual(Object.keys(legacy),Object.keys(expected));
 });
@@ -83,6 +83,6 @@ test('load failure shows the existing missing fallback and a later valid change 
 
 import { iconInventory, iconChunkGroups } from '../../performance/inventory.mjs';
 test('performance inventory counts split registry entries and detects independent compiled markers',()=>{
-  const report=iconInventory(root);assert.equal(report.registryEntries,1288);assert.equal(report.modules.find(x=>x.name==='essential').entries,76);assert.equal(report.eagerSource.raw<report.registry.raw/10,true);
+  const report=iconInventory(root);assert.equal(report.registryEntries,1260);assert.equal(report.modules.find(x=>x.name==='essential').entries,76);assert.equal(report.eagerSource.raw<report.registry.raw/10,true);
   assert.deepEqual(iconChunkGroups('"micro/academic-cap" "micro/archive-box"'),['micro']);assert.deepEqual(iconChunkGroups('"mini/third-spinner" "micro/check-circle"'),['essential']);assert.deepEqual(iconChunkGroups('micro/academic-cap'),[]);
 });

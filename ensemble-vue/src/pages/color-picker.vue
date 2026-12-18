@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiColorPicker } from 'ensemble-ui/vue';
+import { EuiColorPicker } from '@ilecy/ensemble-ui/vue';
 
 </script>
 

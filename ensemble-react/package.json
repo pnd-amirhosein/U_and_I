@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "ensemble-ui": "file:../ensemble-ui",
+    "@ilecy/ensemble-ui": "file:../ensemble-ui",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router": "7.18.5"

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { EuiSlider } from 'ensemble-ui/react'
+import { EuiSlider } from '@ilecy/ensemble-ui/react'
 
 export default function FontPage() {
   const [stretch, setStretch] = useState(75)

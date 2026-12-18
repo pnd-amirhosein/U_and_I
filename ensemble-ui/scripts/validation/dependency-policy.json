@@ -2012,5 +2012,35 @@
       ]
     }
   ],
-  "lifecycleApprovals": {}
+  "lifecycleApprovals": {},
+  "producerRelease": {
+    "scope": "Maintainer-approved npm producer only, 2026-12-18. Dependency lifecycle execution is not approved; use npm ci --ignore-scripts for clean checkout. Full workspace findings remain reported.",
+    "reviewedWithoutExecution": [
+      {
+        "path": "node_modules/@parcel/watcher",
+        "version": "2.6.0",
+        "integrity": "sha512-7FNeNl8NCE7aINx7WXiKQrPYZWC/hvrTsmk6zmxbI7LTXE7hVek/n8AfVgpe2y82zl3w0HvCHN0bVKMBoJcC0w=="
+      },
+      {
+        "path": "node_modules/esbuild",
+        "version": "0.25.12",
+        "integrity": "sha512-bbPBYYrtZbkt6Os6FiTLCTFxvq4tt3JKall1vRwshA3fdVztsLAatFaZobhkBC8/BrPetoa0oksYoKXoG4ryJg=="
+      },
+      {
+        "path": "node_modules/fsevents",
+        "version": "2.3.3",
+        "integrity": "sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw=="
+      },
+      {
+        "path": "node_modules/puppeteer",
+        "version": "26.2.0",
+        "integrity": "sha512-s5cAuGAVdCHwvEEnBnK4mlqLB+PJ1YJrNbjZt9Krq9fQTF8/jYy4VPpOH/pCxjm8OFnl3zcLQxwF/SmeoGEHjw=="
+      },
+      {
+        "path": "node_modules/tsx/node_modules/esbuild",
+        "version": "0.28.2",
+        "integrity": "sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA=="
+      }
+    ]
+  }
 }

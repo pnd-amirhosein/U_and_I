@@ -1,4 +1,4 @@
-import { EuiDropdown } from 'ensemble-ui/react'
+import { EuiDropdown } from '@ilecy/ensemble-ui/react'
 import { fakeProduct } from './fakeData.const'
 
 export default function DropdownPage() {

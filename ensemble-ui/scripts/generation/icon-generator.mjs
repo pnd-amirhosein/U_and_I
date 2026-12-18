@@ -46,7 +46,7 @@ await runMain('Icon generation', async () => {
   await writeFile(path.join(generated, 'manifest.ts'), header + manifestSource);
   // Retain the synchronous aggregate for direct internal source consumers, but
   // never import it from component runtime code. No new public package export.
-  const aggregate = `${header}import { essentialIcons } from './generated/essential';\n${TYPES.map(type => `import { icons as ${type} } from '../generated/${type}';`).join('\n')}\n\nexport const icons: Record<string,string> = Object.fromEntries(\n  Object.entries({ ...essentialIcons, ${TYPES.map(type => `...${type}`).join(', ')} }).sort(([a],[b]) => a + '.svg' < b + '.svg' ? -1 : a + '.svg' > b + '.svg' ? 1 : 0),\n);\n`;
+  const aggregate = `${header}import { essentialIcons } from './generated/essential';\n${TYPES.map(type => `import { icons as ${type} } from './generated/${type}';`).join('\n')}\n\nexport const icons: Record<string,string> = Object.fromEntries(\n  Object.entries({ ...essentialIcons, ${TYPES.map(type => `...${type}`).join(', ')} }).sort(([a],[b]) => a + '.svg' < b + '.svg' ? -1 : a + '.svg' > b + '.svg' ? 1 : 0),\n);\n`;
   await writeFile(path.join(ICONS_DIR, 'index.ts'), aggregate);
   log.done(`Generated ${count} icons: ${essentials.length} essential, ${count-essentials.length} deferred across ${TYPES.length} type modules.`);
 });

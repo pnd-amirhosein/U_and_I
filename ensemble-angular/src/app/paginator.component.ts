@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { EuiPaginator } from "ensemble-ui/angular";
+import { EuiPaginator } from "@ilecy/ensemble-ui/angular";
 
 @Component({
   selector: 'app-root',

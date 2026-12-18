@@ -1,9 +1,9 @@
 # Custom branding (EUI-4.07, v0.0.33)
 
-The existing `ensemble-ui/theme` entry now exports a pure `createBrandTheme(options: BrandOptions): ThemeOverrides` helper and `getColorContrast(foreground, background): number`. Neither needs the DOM. Existing default palette values and all 199 token names are unchanged.
+The existing `@ilecy/ensemble-ui/theme` entry now exports a pure `createBrandTheme(options: BrandOptions): ThemeOverrides` helper and `getColorContrast(foreground, background): number`. Neither needs the DOM. Existing default palette values and all 199 token names are unchanged.
 
 ```ts
-import { createBrandTheme, createThemeController, getColorContrast } from 'ensemble-ui/theme';
+import { createBrandTheme, createThemeController, getColorContrast } from '@ilecy/ensemble-ui/theme';
 
 const brand = createBrandTheme({ primary: '#6750A4', secondary: '#0D9488' });
 const theme = createThemeController(document.documentElement);

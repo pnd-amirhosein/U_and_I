@@ -7,9 +7,9 @@ The generated Vue wrappers remain the presentation and native registration layer
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import { EuiInput } from 'ensemble-ui/vue';
-import { useEuiField } from 'ensemble-ui/vue/forms';
-import 'ensemble-ui/styles.css';
+import { EuiInput } from '@ilecy/ensemble-ui/vue';
+import { useEuiField } from '@ilecy/ensemble-ui/vue/forms';
+import '@ilecy/ensemble-ui/styles.css';
 
 const name = ref('');
 const touched = ref(false);
@@ -36,6 +36,6 @@ Eleven domain values match the React integration: Input/Textarea string, Dropdow
 
 `build:vue` compiles the handwritten entry outside `packages/vue` into `dist-vue/forms` and verifies the four output files. `pack:check` checks the entry and shared helper publication; expected unique export targets increase by two (104 to 106 if the previous baseline is complete). Existing performance budgets are unchanged. Generated-output cleanup preserves the handwritten source. Vue showcase Vite keeps filesystem restrictions active, allowing only the existing workspace and linked font directory. No dependency or core runtime changes.
 
-From `ensemble-ui`, run `npm run build`, `npm run pack:check`, `npm run sync:vue`, then `npm run test:vue:forms`. The last command requires the actual installed Vue showcase, current linked library and Puppeteer; it serves an isolated diagnostic page and exits nonzero on assertions or browser errors. It covers rendered controls including shadow roots, slots, object/callback/Date props, native FormData, actual Input and Dropdown interactions, canonical requests across eleven domains, reset, disabled and unmount cleanup. It is not part of customer setup. The normal showcase build remains `npm run build` in `ensemble-vue`. Run the retained React diagnostic as a regression check if it was not run after the v0.0.84 hotfix.
+From `@ilecy/ensemble-ui`, run `npm run build`, `npm run pack:check`, `npm run sync:vue`, then `npm run test:vue:forms`. The last command requires the actual installed Vue showcase, current linked library and Puppeteer; it serves an isolated diagnostic page and exits nonzero on assertions or browser errors. It covers rendered controls including shadow roots, slots, object/callback/Date props, native FormData, actual Input and Dropdown interactions, canonical requests across eleven domains, reset, disabled and unmount cleanup. It is not part of customer setup. The normal showcase build remains `npm run build` in `ensemble-vue`. Run the retained React diagnostic as a regression check if it was not run after the v0.0.84 hotfix.
 
 Source tests use stubbed Vue lifecycle APIs and the existing shared boundary tests. They are not actual Vue template or compiled browser evidence. Fresh compilation, real Vue browser behavior, older peer versions, SSR, independent tarball consumers and third-party forms-library compatibility require separate validation. The new fixture uses explicit bindings rather than changing the generated `v-model` contract.

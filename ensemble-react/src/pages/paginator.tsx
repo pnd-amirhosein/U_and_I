@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { EuiPaginator } from 'ensemble-ui/react'
+import { EuiPaginator } from '@ilecy/ensemble-ui/react'
 
 export default function PaginatorPage() {
   const [currentPage, setCurrentPage] = useState(5)

@@ -11,8 +11,8 @@ import type { StencilReactComponent } from '@stencil/react-output-target/runtime
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 
-import type { Components } from "ensemble-ui/dist/components";
-import { EuiIcon as EuiIconElement, defineCustomElement as defineEuiIcon } from "ensemble-ui/dist/components/eui-icon.js";
+import type { Components } from "@ilecy/ensemble-ui/dist/components";
+import { EuiIcon as EuiIconElement, defineCustomElement as defineEuiIcon } from "@ilecy/ensemble-ui/dist/components/eui-icon.js";
 
 export type EuiIconEvents = NonNullable<unknown>;
 

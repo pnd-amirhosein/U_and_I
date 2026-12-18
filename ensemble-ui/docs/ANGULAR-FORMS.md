@@ -2,17 +2,17 @@
 
 The versioned material below records the original integration. Current consumer setup and migration checks are in [installation guidance](../installation.md). Phase 11 exercised raw and wrapper Angular Forms separately; final same-artifact acceptance remains open.
 
-Version: 0.0.55 (offline consumer synchronization hotfix; initial implementation 0.0.53). The Angular integration is a handwritten standalone ControlValueAccessor directive packaged in a separate, partially compiled APF entrypoint. Existing `ensemble-ui/angular` wrappers and Stencil source remain unchanged. Angular Forms is a peer of the optional forms entrypoint, not a dependency of core Web Components, React or Vue.
+Version: 0.0.55 (offline consumer synchronization hotfix; initial implementation 0.0.53). The Angular integration is a handwritten standalone ControlValueAccessor directive packaged in a separate, partially compiled APF entrypoint. Existing `@ilecy/ensemble-ui/angular` wrappers and Stencil source remain unchanged. Angular Forms is a peer of the optional forms entrypoint, not a dependency of core Web Components, React or Vue.
 
 ## Consumer setup
 
-Angular applications using Forms already need `@angular/forms` aligned with their installed `@angular/core`, `@angular/common` and `@angular/platform-browser`. Import `EuiValueAccessor` from `ensemble-ui/angular/forms` and the desired wrappers from `ensemble-ui/angular`. For native Web Components, register the Stencil custom elements before Angular bootstraps and use the Angular custom-element schema as appropriate. Do not mix multiple custom value accessors on the same host. The forms directive is only matched on supported tags using `formControl`, `formControlName` or `ngModel`.
+Angular applications using Forms already need `@angular/forms` aligned with their installed `@angular/core`, `@angular/common` and `@angular/platform-browser`. Import `EuiValueAccessor` from `@ilecy/ensemble-ui/angular/forms` and the desired wrappers from `@ilecy/ensemble-ui/angular`. For native Web Components, register the Stencil custom elements before Angular bootstraps and use the Angular custom-element schema as appropriate. Do not mix multiple custom value accessors on the same host. The forms directive is only matched on supported tags using `formControl`, `formControlName` or `ngModel`.
 
 ```ts
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { EuiInput, EuiDropdown, EuiCheckbox } from 'ensemble-ui/angular';
-import { EuiValueAccessor, euiCheckboxRequired } from 'ensemble-ui/angular/forms';
+import { EuiInput, EuiDropdown, EuiCheckbox } from '@ilecy/ensemble-ui/angular';
+import { EuiValueAccessor, euiCheckboxRequired } from '@ilecy/ensemble-ui/angular/forms';
 
 @Component({
   standalone: true,
@@ -77,4 +77,4 @@ Use `[required]="true"` on generated wrappers with boolean inputs; the accessor'
 
 The showcase's `file:../ensemble-ui` dependency can be installed as a symlink/junction to the source repository. This exposes the library's Angular development dependencies to the application, potentially duplicating runtime injection tokens as well as type declarations. `npm run dev:angular` builds, obtains the published file inventory using `npm pack --dry-run --offline --ignore-scripts --json`, copies those files into a regular local package directory, and reuses individually installed library runtime dependencies through directory symlinks/junctions. Angular and RxJS must resolve from the consumer, not the library. It verifies both APF entrypoints, rolls back the previous installation if activation or verification fails, clears the Angular cache, and starts the demo. This workflow does not invoke `npm install` or contact the registry during synchronization, and does not modify the consumer manifest or lockfile. Both projects must already have their dependencies installed. This is a local development snapshot, not an npm-managed installation or a substitute for testing the published tarball.
 
-For manual builds/tests, first run `npm run build` and `npm run sync:angular` in `ensemble-ui`, then start/build/test in `ensemble-angular`. A subsequent normal `npm install` or `npm ci` in the showcase can restore the source link; run synchronization again before testing. Do not copy the library's `node_modules`, disable strict templates or suppress type errors. If the peer check fails, align the Angular packages in the consumer and repeat synchronization.
+For manual builds/tests, first run `npm run build` and `npm run sync:angular` in `@ilecy/ensemble-ui`, then start/build/test in `ensemble-angular`. A subsequent normal `npm install` or `npm ci` in the showcase can restore the source link; run synchronization again before testing. Do not copy the library's `node_modules`, disable strict templates or suppress type errors. If the peer check fails, align the Angular packages in the consumer and repeat synchronization.

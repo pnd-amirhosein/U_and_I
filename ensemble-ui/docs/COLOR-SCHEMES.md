@@ -1,11 +1,11 @@
 # Color schemes (EUI-4.06, v0.0.31)
 
-EUI supports document-wide light, dark and system appearance through the existing independent `ensemble-ui/theme` entry point. Color-scheme selection is independent of the primitive, semantic and component override maps introduced earlier in Phase 4. No default palette, registry entry, component prop, event or method has changed.
+EUI supports document-wide light, dark and system appearance through the existing independent `@ilecy/ensemble-ui/theme` entry point. Color-scheme selection is independent of the primitive, semantic and component override maps introduced earlier in Phase 4. No default palette, registry entry, component prop, event or method has changed.
 
 ## Usage
 
 ```ts
-import { createThemeController, type ThemeScheme } from 'ensemble-ui/theme';
+import { createThemeController, type ThemeScheme } from '@ilecy/ensemble-ui/theme';
 
 const theme = createThemeController(document.documentElement);
 const mode: ThemeScheme = 'dark';

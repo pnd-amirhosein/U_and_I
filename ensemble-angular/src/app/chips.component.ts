@@ -2,7 +2,7 @@ import { Component } from "@angular/core";
 import { FakeDataService } from "./fake.api.service";
 import { map } from "rxjs";
 import { fakeProduct } from "./fakeData.const";
-import { EuiChips } from "ensemble-ui/angular";
+import { EuiChips } from "@ilecy/ensemble-ui/angular";
 
 @Component({
   selector: 'app-root',

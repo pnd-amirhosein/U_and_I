@@ -30,10 +30,10 @@ function syntax(id,{lang,code}){
   return file;
 }
 function euiImports(file){
-  return file.statements.filter(ts.isImportDeclaration).filter(n=>n.moduleSpecifier.text==='ensemble-ui'||n.moduleSpecifier.text.startsWith('ensemble-ui/'));
+  return file.statements.filter(ts.isImportDeclaration).filter(n=>n.moduleSpecifier.text==='@ilecy/ensemble-ui'||n.moduleSpecifier.text.startsWith('@ilecy/ensemble-ui/'));
 }
 function declarationTarget(entry){
-  const key=entry==='ensemble-ui'?'.':'.'+entry.slice('ensemble-ui'.length);
+  const key=entry==='@ilecy/ensemble-ui'?'.':'.'+entry.slice('@ilecy/ensemble-ui'.length);
   const target=pkg.exports[key]?.types;
   assert.ok(target,`No public declaration export: ${entry}`);
   return normalize(join(root,target));
@@ -74,7 +74,7 @@ function checkNative(id,code=snippets.get(id).code){
 }
 function wrapperOnly(id,framework){
   const entries=euiImports(parsed.get(id)).map(n=>n.moduleSpecifier.text);
-  assert.deepEqual(entries,[`ensemble-ui/${framework}`,`ensemble-ui/${framework}/forms`]);
+  assert.deepEqual(entries,[`@ilecy/ensemble-ui/${framework}`,`@ilecy/ensemble-ui/${framework}/forms`]);
 }
 
 test('current consumer guide has five complete, uniquely marked parseable setup examples',()=>{
@@ -87,8 +87,8 @@ test('every example imports real named exports from the public packaged declarat
   assert.equal(paths.length,8);
 });
 test('example import verification rejects unknown exports and type-only runtime imports',()=>{
-  assert.throws(()=>checkImports(syntax('bad',{lang:'ts',code:"import { NotARealExport } from 'ensemble-ui/angular';"})),/Unknown public export/);
-  assert.throws(()=>checkImports(syntax('bad',{lang:'ts',code:"import { ThemeOverrides } from 'ensemble-ui/theme';"})),/Not a runtime export/);
+  assert.throws(()=>checkImports(syntax('bad',{lang:'ts',code:"import { NotARealExport } from '@ilecy/ensemble-ui/angular';"})),/Unknown public export/);
+  assert.throws(()=>checkImports(syntax('bad',{lang:'ts',code:"import { ThemeOverrides } from '@ilecy/ensemble-ui/theme';"})),/Not a runtime export/);
 });
 test('native controlled field example typechecks against the actual public Components and event declarations',()=>{
   assert.deepEqual(checkNative('native-field'),[]);
@@ -129,22 +129,27 @@ test('Vue Forms example uses a reactive getter, top-level computed binding and o
 test('historical framework profiles are distinguished from declared peers and final acceptance',()=>{
   const lock=JSON.parse(read('package-lock.json'));
   const alternate=consumerDependencies(lock,'compatibility');
-  assert.ok(guide.includes(`React ${alternate.react}`)&&guide.includes(`Vue ${alternate.vue}`));
-  assert.match(guide,/still require fresh same-package acceptance/);
+  // Historical Phase 11 evidence is not the current compatibility profile.
+  assert.ok(guide.includes("React 18.3.1")&&guide.includes("Vue 3.4.38"));
+  const matrixGuide=read("docs/FRAMEWORK-CONSUMER-MATRIX.md");
+  assert.equal(alternate.react,"18.3.1");
+  assert.equal(alternate.vue,"3.5.42");
+  assert.ok(matrixGuide.includes(`React/React DOM ${alternate.react}`)&&matrixGuide.includes(`Vue ${alternate.vue}`));
+  assert.match(guide,/1.0.0 scoped candidate passed the framework matrix/);
   assert.match(guide,/Angular hydration/);
   assert.match(guide,/Vue registers before fresh client-side host creation but defers during hydration/);
 });
 test('upgrade runbook preserves previous artifact and lockfile, validates installed identity and avoids forced resolution',()=>{
   assert.match(guide,/previously authorized artifact, manifest and lockfile together/);
-  assert.match(guide,/npm ls ensemble-ui/);
+  assert.match(guide,/npm ls @ilecy\/ensemble-ui/);
   assert.match(guide,/Do not use forced peer resolution/);
   assert.match(guide,/A lockfile rollback alone does not roll back installed files/);
   assert.match(guide,/Do not change the producer's reviewed baselines/);
 });
 test('local tarball guidance keeps working dependencies and publication safeguards intact',()=>{
-  assert.equal(pkg.private,true);
+  assert.equal(pkg.private,false);
   assert.equal(pkg.scripts.prepublishOnly,'npm run verify:licenses && npm run verify:security');
   assert.match(guide,/Do not run it in a working checkout just to upgrade EUI/);
   assert.match(guide,/Offline install reports ENOTCACHED/);
-  assert.match(guide,/No public or internal registry distribution has been authorized/);
+  assert.match(guide,/npm install @ilecy\/ensemble-ui/);
 });

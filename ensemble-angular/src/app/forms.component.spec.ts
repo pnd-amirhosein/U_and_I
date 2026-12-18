@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { EuiCheckbox, EuiInput } from 'ensemble-ui/angular';
-import { EuiValueAccessor } from 'ensemble-ui/angular/forms';
+import { EuiCheckbox, EuiInput } from '@ilecy/ensemble-ui/angular';
+import { EuiValueAccessor } from '@ilecy/ensemble-ui/angular/forms';
 
 @Component({
   standalone: true,

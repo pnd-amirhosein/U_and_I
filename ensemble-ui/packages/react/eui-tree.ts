@@ -11,8 +11,8 @@ import type { StencilReactComponent } from '@stencil/react-output-target/runtime
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 
-import type { Components } from "ensemble-ui/dist/components";
-import { EuiTree as EuiTreeElement, defineCustomElement as defineEuiTree } from "ensemble-ui/dist/components/eui-tree.js";
+import type { Components } from "@ilecy/ensemble-ui/dist/components";
+import { EuiTree as EuiTreeElement, defineCustomElement as defineEuiTree } from "@ilecy/ensemble-ui/dist/components/eui-tree.js";
 
 export type EuiTreeEvents = NonNullable<unknown>;
 

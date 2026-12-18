@@ -1,10 +1,10 @@
 <script setup lang="ts">
 // Isolated browser diagnostic; not imported by the production showcase.
 import { ref, shallowRef, nextTick } from 'vue';
-import { EuiInput, EuiTextarea, EuiDropdown, EuiAutoComplete, EuiChips, EuiDatepicker, EuiCheckbox, EuiRadioGroup, EuiRadio, EuiSlider, EuiToggle, EuiColorPicker, EuiButton } from 'ensemble-ui/vue';
-import { useEuiField } from 'ensemble-ui/vue/forms';
-import type { EuiFieldTag, EuiFieldValues } from 'ensemble-ui/vue/forms';
-import 'ensemble-ui/styles.css';
+import { EuiInput, EuiTextarea, EuiDropdown, EuiAutoComplete, EuiChips, EuiDatepicker, EuiCheckbox, EuiRadioGroup, EuiRadio, EuiSlider, EuiToggle, EuiColorPicker, EuiButton } from '@ilecy/ensemble-ui/vue';
+import { useEuiField } from '@ilecy/ensemble-ui/vue/forms';
+import type { EuiFieldTag, EuiFieldValues } from '@ilecy/ensemble-ui/vue/forms';
+import '@ilecy/ensemble-ui/styles.css';
 
 const countries = [{ name: 'Germany', code: 'DE' }, { name: 'France', code: 'FR' }];
 const tags = ['one', 'two'];

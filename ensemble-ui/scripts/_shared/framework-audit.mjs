@@ -90,7 +90,7 @@ export function inspectAngularRegistrationBindings(text) {
   const wrappers = inspectAngular(text);
   const issues = [];
   for (const [tag, wrapper] of Object.entries(wrappers)) {
-    const expected = { imported: 'defineCustomElement', path: `ensemble-ui/components/${tag}.js` };
+    const expected = { imported: 'defineCustomElement', path: `@ilecy/ensemble-ui/components/${tag}.js` };
     const actual = imports.get(wrapper.registration) ?? null;
     if (actual?.imported !== expected.imported || actual?.path !== expected.path) issues.push({ tag, registration: wrapper.registration, expected, actual });
   }
@@ -167,9 +167,9 @@ export async function auditFrameworks(root) {
     const imports=new Set();let sourceFiles=0;
     if(existsSync(src))for(const file of readdirSync(src,{recursive:true}).filter(f=>/\.(?:tsx?|vue|html|css|scss)$/.test(f))) {
       sourceFiles++;
-      for(const match of readFileSync(join(src,file),'utf8').matchAll(/['"](ensemble-ui(?:\/[\w./-]+)?)['"]/g))imports.add(match[1]);
+      for(const match of readFileSync(join(src,file),'utf8').matchAll(/['"](@ilecy\/ensemble-ui(?:\/[\w./-]+)?)['"]/g))imports.add(match[1]);
     }
-    consumers[name]={available:true,sourceFiles,declaredDependencies:cp.dependencies??{},locked:existsSync(lockPath)?locked(readJson(lockPath),runtimeNames):null,packageReferences:sorted(imports),installedPackage:existsSync(join(dir,'node_modules/ensemble-ui/package.json')),buildCommand:cp.scripts?.build??null};
+    consumers[name]={available:true,sourceFiles,declaredDependencies:cp.dependencies??{},locked:existsSync(lockPath)?locked(readJson(lockPath),runtimeNames):null,packageReferences:sorted(imports),installedPackage:existsSync(join(dir,'node_modules/@ilecy/ensemble-ui/package.json')),buildCommand:cp.scripts?.build??null};
   }
   const forms=read('angular-build/forms/src/value-bridge.ts');
   const formTags=sorted([...forms.match(/export const formTags = \[([\s\S]*?)\] as const;/)?.[1]?.matchAll(/'(eui-[\w-]+)'/g)??[]].map(m=>m[1]));

@@ -205,7 +205,7 @@ export function lockChanges(before,after){
 }
 export function directDrift(before,after,pkg,project,wave=1){
  const names=new Set(['dependencies','devDependencies','optionalDependencies','peerDependencies'].flatMap(field=>Object.keys(pkg[field]??{})));
- return [...names].filter(name=>name!=='ensemble-ui'&&!Object.hasOwn(directTargets(project,wave),name)).flatMap(name=>{
+ return [...names].filter(name=>name!=='@ilecy/ensemble-ui'&&!Object.hasOwn(directTargets(project,wave),name)).flatMap(name=>{
   const path=`node_modules/${name}`,a=before.packages[path],b=after.packages[path];
   return a?.version===b?.version&&a?.resolved===b?.resolved&&(!a?.integrity||a.integrity===b?.integrity)?[]:[{name,before:a?.version??null,after:b?.version??null}];
  });

@@ -8,12 +8,12 @@ One authored example recipe per primary component, rendered into four framework-
 
 | Consumer | Registration | Styles |
 | --- | --- | --- |
-| Native | `defineCustomElements(window)` from `ensemble-ui/loader` (or individual component modules) | `import 'ensemble-ui/styles.css'` in the bundler entry |
-| React | Named wrappers from `ensemble-ui/react` | Global CSS import |
-| Angular | Named standalone wrappers from `ensemble-ui/angular`, in the component `imports` array | Add `ensemble-ui/styles.css` to global consumer styles |
-| Vue | Named wrappers from `ensemble-ui/vue` in a `<script setup lang="ts">` block | Global CSS import |
+| Native | `defineCustomElements(window)` from `@ilecy/ensemble-ui/loader` (or individual component modules) | `import '@ilecy/ensemble-ui/styles.css'` in the bundler entry |
+| React | Named wrappers from `@ilecy/ensemble-ui/react` | Global CSS import |
+| Angular | Named standalone wrappers from `@ilecy/ensemble-ui/angular`, in the component `imports` array | Add `@ilecy/ensemble-ui/styles.css` to global consumer styles |
+| Vue | Named wrappers from `@ilecy/ensemble-ui/vue` in a `<script setup lang="ts">` block | Global CSS import |
 
-Use a single registration strategy per document. Do not initialize the lazy loader alongside generated wrappers. Native examples are TypeScript modules for a browser entry after `document.body` exists. Install EUI and the matching framework peers first. The `ensemble-ui/components` subpath is type-only; import `Components` using `import type`. In the calendar example, the runtime string is an existing enum member; the type assertion avoids a nonexistent runtime enum import from the types-only entry. The card example expects a local image at `/images/card.jpg` (replace with your own). React snippets are components to mount in your app, Angular snippets are standalone components to import or bootstrap, and Vue snippets are standalone SFCs.
+Use a single registration strategy per document. Do not initialize the lazy loader alongside generated wrappers. Native examples are TypeScript modules for a browser entry after `document.body` exists. Install EUI and the matching framework peers first. The `@ilecy/ensemble-ui/components` subpath is type-only; import `Components` using `import type`. In the calendar example, the runtime string is an existing enum member; the type assertion avoids a nonexistent runtime enum import from the types-only entry. The card example expects a local image at `/images/card.jpg` (replace with your own). React snippets are components to mount in your app, Angular snippets are standalone components to import or bootstrap, and Vue snippets are standalone SFCs.
 
 ## Value ownership and event payloads
 
@@ -52,8 +52,8 @@ Native FormData is serialized form data, not the domain model for complex select
 
 ```tsx
 import { useState } from 'react';
-import { EuiInput } from 'ensemble-ui/react';
-import { useEuiField } from 'ensemble-ui/react/forms';
+import { EuiInput } from '@ilecy/ensemble-ui/react';
+import { useEuiField } from '@ilecy/ensemble-ui/react/forms';
 
 export function Profile() {
   const [name, setName] = useState('');
@@ -77,8 +77,8 @@ export function Profile() {
 ```ts
 import { Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { EuiInput } from 'ensemble-ui/angular';
-import { EuiValueAccessor } from 'ensemble-ui/angular/forms';
+import { EuiInput } from '@ilecy/ensemble-ui/angular';
+import { EuiValueAccessor } from '@ilecy/ensemble-ui/angular/forms';
 
 @Component({
   standalone: true,
@@ -98,8 +98,8 @@ export class Profile {
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import { EuiInput } from 'ensemble-ui/vue';
-import { useEuiField } from 'ensemble-ui/vue/forms';
+import { EuiInput } from '@ilecy/ensemble-ui/vue';
+import { useEuiField } from '@ilecy/ensemble-ui/vue/forms';
 const name = ref('');
 const touched = ref(false);
 const field = useEuiField('eui-input', () => ({
@@ -134,7 +134,7 @@ Scope a CSS hook to a host or application section, with the global EUI styleshee
 }
 ```
 
-Use the documented `ensemble-ui/theme` runtime controller for managed token overrides and disposal. See `TOKEN-STYLE-REFERENCE.md` for dark/light fallback relationships, scope, typography and RTL. Do not treat component-private measurement variables as customization hooks.
+Use the documented `@ilecy/ensemble-ui/theme` runtime controller for managed token overrides and disposal. See `TOKEN-STYLE-REFERENCE.md` for dark/light fallback relationships, scope, typography and RTL. Do not treat component-private measurement variables as customization hooks.
 
 ## Example verification
 
@@ -149,9 +149,9 @@ Search and select. The callback returns suggestions; the accepted selection is n
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-auto-complete");
@@ -168,9 +168,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiAutoComplete } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiAutoComplete } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const placeholder: Components.EuiAutoComplete["placeholder"] = "Search cities";
@@ -194,8 +194,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiAutoComplete } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiAutoComplete } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -224,9 +224,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiAutoComplete } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiAutoComplete } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const placeholder: Components.EuiAutoComplete["placeholder"] = "Search cities";
 const displayField: Components.EuiAutoComplete["displayField"] = "name";
@@ -253,9 +253,9 @@ Status badge. Choose a matching presentation for the slotted text.
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-badge");
@@ -270,9 +270,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiBadge } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiBadge } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const type: Components.EuiBadge["type"] = "text";
@@ -287,8 +287,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiBadge } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiBadge } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -308,9 +308,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiBadge } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiBadge } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const type: Components.EuiBadge["type"] = "text";
 const color: Components.EuiBadge["color"] = "success";
@@ -328,9 +328,9 @@ Navigate a hierarchy. Each item has a numeric id and title; the itemClick detail
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-breadcrumb");
@@ -344,9 +344,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiBreadcrumb } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiBreadcrumb } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const data: Components.EuiBreadcrumb["data"] = [{ id: 1, title: "Home" }, { id: 2, title: "Projects" }];
@@ -361,8 +361,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiBreadcrumb } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiBreadcrumb } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -382,9 +382,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiBreadcrumb } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiBreadcrumb } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const data: Components.EuiBreadcrumb["data"] = [{ id: 1, title: "Home" }, { id: 2, title: "Projects" }];
 function handleEvent(event: Event) { console.log((event as CustomEvent<unknown>).detail); }
@@ -402,9 +402,9 @@ Primary action. Use the native click event; keep interactive elements outside th
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-button");
@@ -422,9 +422,9 @@ document.body.append(element);
 
 ```tsx
 import type { MouseEvent } from 'react';
-import { EuiButton } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiButton } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const variant: Components.EuiButton["variant"] = "primary";
@@ -441,8 +441,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiButton } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiButton } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -469,9 +469,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiButton } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiButton } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const variant: Components.EuiButton["variant"] = "primary";
 const size: Components.EuiButton["size"] = "md";
@@ -491,9 +491,9 @@ Show a scheduled event. Use actual Date objects for the local calendar dates, no
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-calendar");
@@ -508,9 +508,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiCalendar } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiCalendar } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const selectedDate: Components.EuiCalendar["selectedDate"] = new Date(2026, 11, 8);
@@ -530,8 +530,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiCalendar } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiCalendar } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -556,9 +556,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiCalendar } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiCalendar } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const selectedDate: Components.EuiCalendar["selectedDate"] = new Date(2026, 11, 8);
 const calendarEvents: Components.EuiCalendar["calendarEvents"] = [{ startDate: new Date(2026, 11, 8, 10), dueDate: new Date(2026, 11, 8, 11), title: "Planning" }];
@@ -581,9 +581,9 @@ Compose a card. Supply an application-owned image and a .content wrapper for the
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-card");
@@ -603,9 +603,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiCard } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiCard } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const img: Components.EuiCard["img"] = "/images/card.jpg";
@@ -624,8 +624,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiCard } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiCard } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -649,9 +649,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiCard } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiCard } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const img: Components.EuiCard["img"] = "/images/card.jpg";
 const mode: Components.EuiCard["mode"] = "classic";
@@ -673,9 +673,9 @@ Uncontrolled consent. Checkbox values are string states; limiting states to fals
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-checkbox");
@@ -692,9 +692,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiCheckbox } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiCheckbox } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const defaultValue: Components.EuiCheckbox["defaultValue"] = "false";
@@ -716,8 +716,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiCheckbox } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiCheckbox } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -744,9 +744,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiCheckbox } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiCheckbox } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const defaultValue: Components.EuiCheckbox["defaultValue"] = "false";
 const states: Components.EuiCheckbox["states"] = ["false", "true"];
@@ -771,9 +771,9 @@ Select multiple options. Pass arrays as properties and listen to valueChange for
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-chips");
@@ -790,9 +790,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiChips } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiChips } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const data: Components.EuiChips["data"] = [{ name: "Design" }, { name: "Engineering" }];
@@ -816,8 +816,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiChips } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiChips } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -846,9 +846,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiChips } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiChips } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const data: Components.EuiChips["data"] = [{ name: "Design" }, { name: "Engineering" }];
 const displayField: Components.EuiChips["displayField"] = "name";
@@ -875,9 +875,9 @@ Pick a color. The initial hex is uncontrolled; only confirmed values are emitted
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-color-picker");
@@ -892,9 +892,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiColorPicker } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiColorPicker } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const defaultValue: Components.EuiColorPicker["defaultValue"] = "#6750A4";
@@ -910,8 +910,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiColorPicker } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiColorPicker } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -936,9 +936,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiColorPicker } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiColorPicker } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const defaultValue: Components.EuiColorPicker["defaultValue"] = "#6750A4";
 const nativeAttrs: Components.EuiColorPicker["nativeAttrs"] = { "aria-label": "Accent color" };
@@ -957,9 +957,9 @@ Choose a local date. Use defaultSelection for uncontrolled Date selection, not t
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-datepicker");
@@ -974,9 +974,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiDatepicker } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiDatepicker } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const defaultSelection: Components.EuiDatepicker["defaultSelection"] = new Date(2026, 11, 8);
@@ -996,8 +996,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiDatepicker } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiDatepicker } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -1022,9 +1022,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiDatepicker } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiDatepicker } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const defaultSelection: Components.EuiDatepicker["defaultSelection"] = new Date(2026, 11, 8);
 const nativeAttrs: Components.EuiDatepicker["nativeAttrs"] = { "aria-label": "Start date" };
@@ -1047,9 +1047,9 @@ Compose an inline message. Dialogue is an inline panel; the application owns foo
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-dialogue");
@@ -1070,9 +1070,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiDialogue } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiDialogue } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const headerMessage: Components.EuiDialogue["headerMessage"] = "Project saved";
@@ -1090,8 +1090,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiDialogue } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiDialogue } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -1114,9 +1114,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiDialogue } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiDialogue } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const headerMessage: Components.EuiDialogue["headerMessage"] = "Project saved";
 const variant: Components.EuiDialogue["variant"] = "success";
@@ -1137,9 +1137,9 @@ Choose an object. Use defaultSelection for uncontrolled ownership and displayFie
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-dropdown");
@@ -1156,9 +1156,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiDropdown } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiDropdown } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const data: Components.EuiDropdown["data"] = [{ code: "DE", name: "Germany" }, { code: "FR", name: "France" }];
@@ -1182,8 +1182,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiDropdown } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiDropdown } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -1212,9 +1212,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiDropdown } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiDropdown } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const data: Components.EuiDropdown["data"] = [{ code: "DE", name: "Germany" }, { code: "FR", name: "France" }];
 const displayField: Components.EuiDropdown["displayField"] = "name";
@@ -1241,9 +1241,9 @@ Handle an empty list. The component renders the action button from primaryAction
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-empty-state");
@@ -1259,9 +1259,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiEmptyState } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiEmptyState } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const icon: Components.EuiEmptyState["icon"] = "inbox";
@@ -1277,8 +1277,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiEmptyState } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiEmptyState } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -1299,9 +1299,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiEmptyState } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiEmptyState } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const icon: Components.EuiEmptyState["icon"] = "inbox";
 const primaryAction: Components.EuiEmptyState["primaryAction"] = "Create project";
@@ -1320,9 +1320,9 @@ Display activity. Feed records currently use capitalized Title and lowercase des
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-feed");
@@ -1335,9 +1335,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiFeed } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiFeed } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const data: Components.EuiFeed["data"] = [{ Title: "Build completed", description: "CI pipeline", icon: "check" }];
@@ -1351,8 +1351,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiFeed } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiFeed } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -1371,9 +1371,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiFeed } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiFeed } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const data: Components.EuiFeed["data"] = [{ Title: "Build completed", description: "CI pipeline", icon: "check" }];
 </script>
@@ -1390,9 +1390,9 @@ Display an icon. Decorative icon; place it beside visible text in the applicatio
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-icon");
@@ -1407,9 +1407,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiIcon } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiIcon } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const name: Components.EuiIcon["name"] = "check";
@@ -1424,8 +1424,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiIcon } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiIcon } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -1445,9 +1445,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiIcon } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiIcon } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const name: Components.EuiIcon["name"] = "check";
 const type: Components.EuiIcon["type"] = "outline";
@@ -1465,9 +1465,9 @@ Controlled text field. The owner accepts valueChange.detail; a programmatic writ
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-input");
@@ -1485,9 +1485,9 @@ document.body.append(element);
 
 ```tsx
 import { useState } from 'react';
-import { EuiInput } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiInput } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const valueMode: Components.EuiInput["valueMode"] = "controlled";
@@ -1511,8 +1511,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiInput } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiInput } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -1542,9 +1542,9 @@ export class ExampleComponent {
 ```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import { EuiInput } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiInput } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const valueMode: Components.EuiInput["valueMode"] = "controlled";
 const value = shallowRef<Components.EuiInput["value"]>("");
@@ -1571,9 +1571,9 @@ Display a bounded metric. Knob is display-only, with an explicit range and perce
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-knob");
@@ -1590,9 +1590,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiKnob } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiKnob } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const value: Components.EuiKnob["value"] = 75;
@@ -1610,8 +1610,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiKnob } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiKnob } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -1640,9 +1640,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiKnob } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiKnob } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const value: Components.EuiKnob["value"] = 75;
 const min: Components.EuiKnob["min"] = 0;
@@ -1663,9 +1663,9 @@ Select a page. Page numbers are one-based; defaultValue seeds uncontrolled owner
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-paginator");
@@ -1682,9 +1682,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiPaginator } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiPaginator } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const totalPages: Components.EuiPaginator["totalPages"] = 12;
@@ -1708,8 +1708,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiPaginator } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiPaginator } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -1738,9 +1738,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiPaginator } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiPaginator } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const totalPages: Components.EuiPaginator["totalPages"] = 12;
 const defaultValue: Components.EuiPaginator["defaultValue"] = 1;
@@ -1767,9 +1767,9 @@ Display progress. Progressbar uses a ratio between 0 and 1, not a percent intege
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-progressbar");
@@ -1783,9 +1783,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiProgressbar } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiProgressbar } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const value: Components.EuiProgressbar["value"] = 0.65;
@@ -1800,8 +1800,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiProgressbar } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiProgressbar } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -1821,9 +1821,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiProgressbar } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiProgressbar } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const value: Components.EuiProgressbar["value"] = 0.65;
 const nativeAttrs: Components.EuiProgressbar["nativeAttrs"] = { "aria-label": "Upload progress" };
@@ -1841,9 +1841,9 @@ Standalone radio. Use Radio Group for managed mutually exclusive choices. This s
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-radio");
@@ -1859,9 +1859,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiRadio } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiRadio } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const value: Components.EuiRadio["value"] = "email";
@@ -1877,8 +1877,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiRadio } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiRadio } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -1899,9 +1899,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiRadio } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiRadio } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const value: Components.EuiRadio["value"] = "email";
 const nativeAttrs: Components.EuiRadio["nativeAttrs"] = { name: "notification" };
@@ -1920,9 +1920,9 @@ Select a grouped option. Use direct radio children with distinct values; the gro
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-radio-group");
@@ -1946,9 +1946,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiRadioGroup, EuiRadio } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiRadioGroup, EuiRadio } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const defaultValue: Components.EuiRadioGroup["defaultValue"] = "email";
@@ -1975,8 +1975,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiRadioGroup, EuiRadio } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiRadioGroup, EuiRadio } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -2008,9 +2008,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiRadioGroup, EuiRadio } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiRadioGroup, EuiRadio } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const defaultValue: Components.EuiRadioGroup["defaultValue"] = "email";
 const valueMode: Components.EuiRadioGroup["valueMode"] = "uncontrolled";
@@ -2040,9 +2040,9 @@ Compose navigation. Use direct slot wrappers and the documented .item and .text 
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-side-nav");
@@ -2070,9 +2070,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiSideNav, EuiIcon } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiSideNav, EuiIcon } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const size: Components.EuiSideNav["size"] = "full";
@@ -2094,8 +2094,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiSideNav, EuiIcon } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiSideNav, EuiIcon } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -2122,9 +2122,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiSideNav, EuiIcon } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiSideNav, EuiIcon } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const size: Components.EuiSideNav["size"] = "full";
 const name3: Components.EuiIcon["name"] = "home";
@@ -2149,9 +2149,9 @@ Set a normalized ratio. Slider uses a value between 0 and 1; defaultValue initia
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-slider");
@@ -2167,9 +2167,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiSlider } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiSlider } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const defaultValue: Components.EuiSlider["defaultValue"] = 0.4;
@@ -2191,8 +2191,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiSlider } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiSlider } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -2219,9 +2219,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiSlider } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiSlider } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const defaultValue: Components.EuiSlider["defaultValue"] = 0.4;
 const valueMode: Components.EuiSlider["valueMode"] = "uncontrolled";
@@ -2246,9 +2246,9 @@ Dismiss a notification. Visibility belongs to the application. A dismissing requ
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-snackbar");
@@ -2268,9 +2268,9 @@ document.body.append(element);
 
 ```tsx
 import { useState } from 'react';
-import { EuiSnackbar } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiSnackbar } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const [open, setOpen] = useState<Components.EuiSnackbar["open"]>(true);
@@ -2298,8 +2298,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiSnackbar } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiSnackbar } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -2333,9 +2333,9 @@ export class ExampleComponent {
 ```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import { EuiSnackbar } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiSnackbar } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const open = shallowRef<Components.EuiSnackbar["open"]>(true);
 const dismiss: Components.EuiSnackbar["dismiss"] = true;
@@ -2366,9 +2366,9 @@ Display named statistics. Object keys are the visible labels.
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-stat");
@@ -2381,9 +2381,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiStat } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiStat } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const data: Components.EuiStat["data"] = { Projects: "12", Completed: "8" };
@@ -2397,8 +2397,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiStat } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiStat } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -2417,9 +2417,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiStat } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiStat } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const data: Components.EuiStat["data"] = { Projects: "12", Completed: "8" };
 </script>
@@ -2436,9 +2436,9 @@ Choose a workflow step. The selected step is a zero-based index; the consumer ow
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-stepper");
@@ -2455,9 +2455,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiStepper } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiStepper } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const steps: Components.EuiStepper["steps"] = ["Details", "Review", "Finish"];
@@ -2481,8 +2481,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiStepper } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiStepper } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -2511,9 +2511,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiStepper } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiStepper } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const steps: Components.EuiStepper["steps"] = ["Details", "Review", "Finish"];
 const defaultValue: Components.EuiStepper["defaultValue"] = 0;
@@ -2540,9 +2540,9 @@ Select a tab. Use canonical lowercase title and icon fields. The application own
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-tab");
@@ -2559,9 +2559,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiTab } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiTab } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const data: Components.EuiTab["data"] = [{ title: "Overview" }, { title: "Activity" }];
@@ -2585,8 +2585,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiTab } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiTab } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -2615,9 +2615,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiTab } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiTab } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const data: Components.EuiTab["data"] = [{ title: "Overview" }, { title: "Activity" }];
 const defaultValue: Components.EuiTab["defaultValue"] = 0;
@@ -2644,9 +2644,9 @@ Enter multiline text. Use defaultValue for uncontrolled initial text, and native
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-textarea");
@@ -2663,9 +2663,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiTextarea } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiTextarea } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const defaultValue: Components.EuiTextarea["defaultValue"] = "";
@@ -2689,8 +2689,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiTextarea } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiTextarea } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -2719,9 +2719,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiTextarea } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiTextarea } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const defaultValue: Components.EuiTextarea["defaultValue"] = "";
 const valueMode: Components.EuiTextarea["valueMode"] = "uncontrolled";
@@ -2748,9 +2748,9 @@ Choose a filter. Toggle accepts a zero-based index; pass the option records via 
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-toggle");
@@ -2767,9 +2767,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiToggle } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiToggle } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const data: Components.EuiToggle["data"] = [{ text: "All" }, { text: "Unread" }];
@@ -2793,8 +2793,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiToggle } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiToggle } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -2823,9 +2823,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiToggle } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiToggle } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const data: Components.EuiToggle["data"] = [{ text: "All" }, { text: "Unread" }];
 const defaultValue: Components.EuiToggle["defaultValue"] = 0;
@@ -2852,9 +2852,9 @@ Display a nested hierarchy. Tree currently uses capitalized Title, Children and 
 #### Native Web Components (TypeScript)
 
 ```ts
-import { defineCustomElements } from 'ensemble-ui/loader';
-import type {} from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { defineCustomElements } from '@ilecy/ensemble-ui/loader';
+import type {} from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 await defineCustomElements(window);
 await customElements.whenDefined("eui-tree");
@@ -2869,9 +2869,9 @@ document.body.append(element);
 #### React (TSX)
 
 ```tsx
-import { EuiTree } from 'ensemble-ui/react';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiTree } from '@ilecy/ensemble-ui/react';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 export function Example() {
   const data: Components.EuiTree["data"] = [{ id: "projects", Title: "Projects", Children: [{ id: "current", Title: "Current", Action: () => console.log("Current") }] }];
@@ -2887,8 +2887,8 @@ export function Example() {
 
 ```ts
 import { Component } from '@angular/core';
-import { EuiTree } from 'ensemble-ui/angular';
-import type { Components } from 'ensemble-ui/components';
+import { EuiTree } from '@ilecy/ensemble-ui/angular';
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   standalone: true,
@@ -2909,9 +2909,9 @@ export class ExampleComponent {
 
 ```vue
 <script setup lang="ts">
-import { EuiTree } from 'ensemble-ui/vue';
-import type { Components } from 'ensemble-ui/components';
-import 'ensemble-ui/styles.css';
+import { EuiTree } from '@ilecy/ensemble-ui/vue';
+import type { Components } from '@ilecy/ensemble-ui/components';
+import '@ilecy/ensemble-ui/styles.css';
 
 const data: Components.EuiTree["data"] = [{ id: "projects", Title: "Projects", Children: [{ id: "current", Title: "Current", Action: () => console.log("Current") }] }];
 const collapse: Components.EuiTree["collapse"] = true;

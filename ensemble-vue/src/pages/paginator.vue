@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiPaginator } from 'ensemble-ui/vue';
+import { EuiPaginator } from '@ilecy/ensemble-ui/vue';
 import { ref } from 'vue'
 
 const currentPage = ref(5)

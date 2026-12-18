@@ -100,7 +100,7 @@ See [component token conventions](docs/COMPONENT-TOKENS.md). The source registry
 
 ### Runtime theme switching (v0.0.30)
 
-See [runtime theme contracts](docs/RUNTIME-THEMES.md). Import `createThemeController` and `ThemeOverrides` from `ensemble-ui/theme` after rebuilding. Apply whole token override maps to the document root or a mounted subtree; reset/dispose restores owned inline styles. The shared positioning adapter mirrors registered token inheritance differences before first measurement and refreshes on runtime changes. Call `refresh()` after manual scoped CSS changes while overlays are open. Explicit light/dark/system selection is available from v0.0.31.
+See [runtime theme contracts](docs/RUNTIME-THEMES.md). Import `createThemeController` and `ThemeOverrides` from `@ilecy/ensemble-ui/theme` after rebuilding. Apply whole token override maps to the document root or a mounted subtree; reset/dispose restores owned inline styles. The shared positioning adapter mirrors registered token inheritance differences before first measurement and refreshes on runtime changes. Call `refresh()` after manual scoped CSS changes while overlays are open. Explicit light/dark/system selection is available from v0.0.31.
 
 ### Light, dark and system themes (v0.0.31)
 
@@ -114,7 +114,7 @@ See [custom branding](docs/CUSTOM-BRANDING.md). Compose a pure `createBrandTheme
 
 ### Typography (v0.0.34)
 
-Typography configuration is available through `createTypographyTheme()` from `ensemble-ui/theme`. It composes with brand maps and individual overrides, uses generated defaults, and does not change root rem units. See `docs/TYPOGRAPHY.md` for scoped font inheritance, Calendar geometry and font licensing considerations.
+Typography configuration is available through `createTypographyTheme()` from `@ilecy/ensemble-ui/theme`. It composes with brand maps and individual overrides, uses generated defaults, and does not change root rem units. See `docs/TYPOGRAPHY.md` for scoped font inheritance, Calendar geometry and font licensing considerations.
 
 ### Token generation and validation (v0.0.35)
 
@@ -195,7 +195,7 @@ See [native form contracts](docs/NATIVE-FORMS.md). Nine compound controls use fo
 
 ## Angular forms integration (EUI-6.08)
 
-See [Angular forms](docs/ANGULAR-FORMS.md). The optional `ensemble-ui/angular/forms` secondary APF entrypoint exports `EuiValueAccessor` and `euiCheckboxRequired`. The standalone directive supports Reactive Forms and template-driven Forms for eleven canonical value-bearing components. It preserves domain values, accepts pending view changes before Angular callbacks, and treats linked detached editors as part of the focus boundary. Native form semantics remain independent; existing core and primary Angular wrapper exports are unchanged.
+See [Angular forms](docs/ANGULAR-FORMS.md). The optional `@ilecy/ensemble-ui/angular/forms` secondary APF entrypoint exports `EuiValueAccessor` and `euiCheckboxRequired`. The standalone directive supports Reactive Forms and template-driven Forms for eleven canonical value-bearing components. It preserves domain values, accepts pending view changes before Angular callbacks, and treats linked detached editors as part of the focus boundary. Native form semantics remain independent; existing core and primary Angular wrapper exports are unchanged.
 
 ### Angular wrapper showcase consumer isolation (v0.0.55)
 

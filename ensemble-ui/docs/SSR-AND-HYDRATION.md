@@ -36,7 +36,7 @@ For native markup served by a server, render ordinary EUI tags with supported pr
 
 ```ts
 if (typeof window !== 'undefined') {
-    const { defineCustomElements } = await import('ensemble-ui/loader');
+    const { defineCustomElements } = await import('@ilecy/ensemble-ui/loader');
     await defineCustomElements(window);
     await customElements.whenDefined('eui-input');
 }

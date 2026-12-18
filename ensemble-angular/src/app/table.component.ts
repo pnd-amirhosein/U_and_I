@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { EuiBadge } from "ensemble-ui/angular";
+import { EuiBadge } from "@ilecy/ensemble-ui/angular";
 
 @Component({
   selector: 'app-root',

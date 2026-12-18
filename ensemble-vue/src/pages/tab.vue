@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiTab } from 'ensemble-ui/vue'
+import { EuiTab } from '@ilecy/ensemble-ui/vue'
 
 interface TabData {
   Title: string

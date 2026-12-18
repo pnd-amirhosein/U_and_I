@@ -1,8 +1,10 @@
 # Asset licensing and third-party notices
 
+> The maintainer approved the 1.0.0 producer package. The approved asset inventory, notice digests and recorded approval scope remain in the source ledger. The original development review below is historical. Yekan and the seven held brand names remain excluded from published assets.
+
 ## Development versus redistribution
 
-EUI is private and its own MIT license is not a license for third-party assets. `npm run audit:licenses` checks the reviewed inventory and reports outstanding rights; `npm run verify:licenses` is the strict release gate and currently exits nonzero. `npm run build` and `npm run pack:check` check asset/notice integrity but do not grant permission to distribute. `prepublishOnly` invokes the strict gate. Keep `private: true` until final authorization. Do not send tarballs containing restricted assets to third parties. These safeguards are not DRM and cannot prevent a deliberately bypassed npm lifecycle or manual file sharing.
+EUI is published under MIT, with separate third-party licenses and notices. `npm run audit:licenses` checks the source inventory and recorded review scope. `npm run verify:licenses` is the release gate and rejects unresolved rights or changed runtime dependency inventory. Build and pack checks preserve asset and notice integrity. The original development review table below is historical.
 
 ## Asset ownership and open decisions
 

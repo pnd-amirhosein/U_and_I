@@ -89,7 +89,7 @@ Counts are syntactic inventory only; native semantics, shared helper indirection
 
 ## Release acceptance commands
 
-Inside `ensemble-ui` with the normal development dependencies installed:
+Inside `@ilecy/ensemble-ui` with the normal development dependencies installed:
 
 ```sh
 npm pkg get version

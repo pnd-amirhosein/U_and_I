@@ -12,14 +12,34 @@
       "evidence": "Maintainer permits optional development source retention; distribution excluded. Source hosting and contributor rights remain subject to the vendor grant and source-and-demo-provenance review. No redistribution permission asserted."
     },
     "heroicons-candidates": {
-      "status": "blocked",
+      "status": "approved",
       "license": "MIT (upstream; local derivation unverified)",
-      "evidence": "Official Heroicons v2.2.0 tree and upstream MIT terms identified; exact local derivation and modified artwork remain unverified. Run audit:provenance with a separately verified upstream tree."
+      "evidence": "Official v2.2.0 source identity recorded; 139 structural differences restored; 163 previously verified literal-paint adaptations retained.  Exact candidate package inventory and Heroicons attribution reviewed; 1065 exact upstream matches and 163 retained paint adaptations. Maintainer approved the 1.0.0 scoped npm producer package on 2026-12-18.",
+      "approval": {
+        "reviewer": "EUI maintainer (recorded chat approval)",
+        "reviewedOn": "2026-12-18",
+        "scope": "Public npm producer package only; excludes held brand marks, Yekan font, and showcase distribution. Approval of reviewed assets and notices only.",
+        "evidenceRefs": [
+          "@ilecy/ensemble-ui@1.0.0 approved public tarball SHA-256 b387430add7546fe2fe0952d3146c5370eafc2270c3b6383dd0d37baac3d57be",
+          "THIRD-PARTY-NOTICES.md",
+          "Maintainer release review approval, 2026-12-18"
+        ]
+      }
     },
     "additional-icons": {
-      "status": "blocked",
+      "status": "approved",
       "license": "NOASSERTION",
-      "evidence": "60 files across 15 names and four variants; seven brand/framework names and eight nonstandard artwork names. Confirm artwork origin and applicable license/mark permissions for each."
+      "evidence": "Maintainer confirmed ownership of additional artwork and requested holding brand marks without documented permission. Seven names (28 SVGs) excluded from this candidate. Remaining 32 SVGs across eight non-brand names are covered by the ownership attestation;  Exact candidate inventory reviewed; no held brands present as standalone packaged SVG assets. Existing ownership attestation retained. Maintainer approved the 1.0.0 scoped npm producer package on 2026-12-18.",
+      "approval": {
+        "reviewer": "EUI maintainer (recorded chat approval)",
+        "reviewedOn": "2026-12-18",
+        "scope": "Public npm producer package only; excludes held brand marks, Yekan font, and showcase distribution. Approval of reviewed assets and notices only.",
+        "evidenceRefs": [
+          "@ilecy/ensemble-ui@1.0.0 approved public tarball SHA-256 b387430add7546fe2fe0952d3146c5370eafc2270c3b6383dd0d37baac3d57be",
+          "THIRD-PARTY-NOTICES.md",
+          "Maintainer release review approval, 2026-12-18"
+        ]
+      }
     }
   },
   "assets": {
@@ -44,10 +64,6 @@
     "packages/icons/micro/adjustments-vertical.svg": {
       "group": "heroicons-candidates",
       "sha256": "1ee8b407686d8cb7a286d6182f79b73aa20701095d48b48f5b563f68d194a0ca"
-    },
-    "packages/icons/micro/angular.svg": {
-      "group": "additional-icons",
-      "sha256": "5407e6e462136a1c33941b762e9643b69540412d374070ee6600cbb87933d649"
     },
     "packages/icons/micro/archive-box-arrow-down.svg": {
       "group": "heroicons-candidates",
@@ -135,7 +151,7 @@
     },
     "packages/icons/micro/arrow-path.svg": {
       "group": "heroicons-candidates",
-      "sha256": "5cb4f3a4e80aaa296b67f57d5eb15f585e64b7c073d65a3b59b86e983352f1aa"
+      "sha256": "ea23fa4ba2a7b88b6e6b7a2d1063e2e8b8d415adae2bb65cdf51f2e1f8edc28d"
     },
     "packages/icons/micro/arrow-right-circle.svg": {
       "group": "heroicons-candidates",
@@ -331,7 +347,7 @@
     },
     "packages/icons/micro/bell-alert.svg": {
       "group": "heroicons-candidates",
-      "sha256": "541d552f15eac072b5609da553f06a9e64f8029f01e4311830725b324b0ed4e8"
+      "sha256": "8a59a8fcb366fa562001a0e74d48b6f42f9ada966342eba547b071df890ce4ff"
     },
     "packages/icons/micro/bell-slash.svg": {
       "group": "heroicons-candidates",
@@ -355,7 +371,7 @@
     },
     "packages/icons/micro/bolt.svg": {
       "group": "heroicons-candidates",
-      "sha256": "ead88a4369d29431a69538eba76bc2ee5e1587aafbe6f5ed8d513986eac431b5"
+      "sha256": "e1f1645832fabbf171b116f2960b4a9522110947dcf5bcdec40507a46c97fda9"
     },
     "packages/icons/micro/book-open.svg": {
       "group": "heroicons-candidates",
@@ -551,11 +567,11 @@
     },
     "packages/icons/micro/code-bracket.svg": {
       "group": "heroicons-candidates",
-      "sha256": "5a64e0e7b19e70c4f48bd6e425bbad7af42f9bc8ace6d8a7fc4d2c5dfb37b6f4"
+      "sha256": "6a3bea33e662d071abbd899d7452dc7ab384c683c9dce1c1a3b7b63db7330e33"
     },
     "packages/icons/micro/cog-6-tooth.svg": {
       "group": "heroicons-candidates",
-      "sha256": "954ce65f4058482d033c554380fcf742c932002af1e4ba83a56d7e4e92d114fa"
+      "sha256": "0b2c3c29f86596732e5c5bec3392aae092fff3492822c3c614f7d305428a140a"
     },
     "packages/icons/micro/cog-8-tooth.svg": {
       "group": "heroicons-candidates",
@@ -563,7 +579,7 @@
     },
     "packages/icons/micro/cog.svg": {
       "group": "heroicons-candidates",
-      "sha256": "d7f7f0ed986115aa28c96a03e9e5d361f8997c1fb0cf3609b60eee105352e5d3"
+      "sha256": "e0b7e64e5ee3f9cc47157f7c4d3f35a94c25faa06e33d4bd0044fa97cc9fd8e1"
     },
     "packages/icons/micro/command-line.svg": {
       "group": "heroicons-candidates",
@@ -619,7 +635,7 @@
     },
     "packages/icons/micro/cursor-arrow-ripple.svg": {
       "group": "heroicons-candidates",
-      "sha256": "cb2c77058bfc0f4b99056096b10ad3c88ad512060726ccc61228d4de52a390eb"
+      "sha256": "0e8422f9e5cea4684540d9963b436c75de9350d1120bf5a84f9e605d66fdf504"
     },
     "packages/icons/micro/cursor.svg": {
       "group": "additional-icons",
@@ -699,7 +715,7 @@
     },
     "packages/icons/micro/exclamation-triangle.svg": {
       "group": "heroicons-candidates",
-      "sha256": "9b37d3ad3717119a6d21359f526929396bf6c4d8ee0940cee5942d59ba57cf2b"
+      "sha256": "34f6abc52212288d57c8a7602197bb9d9428719b17d8e2d1612c523af459d449"
     },
     "packages/icons/micro/eye-dropper.svg": {
       "group": "heroicons-candidates",
@@ -721,21 +737,17 @@
       "group": "heroicons-candidates",
       "sha256": "87c2e8035db96658be91bee9bac7c91ef3a50b3f11020f167d58349c8dbdeee8"
     },
-    "packages/icons/micro/figma.svg": {
-      "group": "additional-icons",
-      "sha256": "9a27aecd2d8c7750fbaedd4b7d22ce3ca79b99e5a475c222a92e52718f3064b4"
-    },
     "packages/icons/micro/film.svg": {
       "group": "heroicons-candidates",
       "sha256": "8e292db2e5b8963df901c3b4d7cd266496d1c695878d8acd038ac60e3d97ef5a"
     },
     "packages/icons/micro/finger-print.svg": {
       "group": "heroicons-candidates",
-      "sha256": "e1af716e46b0608220891eb894e7bda08772ecf8021e4512b403bc74a10952ac"
+      "sha256": "bad4b6f7e74c12a96ffe33a480876d5c0b1210d966817071ac36127cdf98714d"
     },
     "packages/icons/micro/fire.svg": {
       "group": "heroicons-candidates",
-      "sha256": "d150c678a36a37f5eb38510708b370f700e61a5632e23bb67f402ea0bfa82fc9"
+      "sha256": "8addaf743013a3042c1c8ea44c06dc547893b704526e5c772fb423150dff4e96"
     },
     "packages/icons/micro/flag.svg": {
       "group": "heroicons-candidates",
@@ -781,13 +793,9 @@
       "group": "heroicons-candidates",
       "sha256": "3166f4a1a96aae0de23c6d19c298b81eca0286d541807701ca7b4de34ae59434"
     },
-    "packages/icons/micro/github.svg": {
-      "group": "additional-icons",
-      "sha256": "bde395a7663d534732ae21c674959906dc1e5a2e27bcd58092669baa04f72a59"
-    },
     "packages/icons/micro/globe-alt.svg": {
       "group": "heroicons-candidates",
-      "sha256": "4b84f6c0939e9d304354f75260f2461d8001a6764caa9e12c19b6d154ff65802"
+      "sha256": "e558f55527ff7bc92de110c90738410de32cc4acd224982be7af92210570e73b"
     },
     "packages/icons/micro/globe-americas.svg": {
       "group": "heroicons-candidates",
@@ -827,11 +835,11 @@
     },
     "packages/icons/micro/hashtag.svg": {
       "group": "heroicons-candidates",
-      "sha256": "8950c6b2ba783b693f03e12c2a7c7a84c4e82dd757da2304c274a2c8598b0150"
+      "sha256": "4a48874e6ca8595da26d505c83436f331bf4d44b443c19494d9bc625ef661e30"
     },
     "packages/icons/micro/heart.svg": {
       "group": "heroicons-candidates",
-      "sha256": "d51cea74f55608f9e779c18c8d9f6e0b7ec4f1a08e216c094ca2d8168f20c1f0"
+      "sha256": "6e49d8f488665cc3f80661acbc786f3ef4c81414342bbd3eb76bdd03cebfc500"
     },
     "packages/icons/micro/home-modern.svg": {
       "group": "heroicons-candidates",
@@ -865,10 +873,6 @@
       "group": "heroicons-candidates",
       "sha256": "cb02f7b6a44ed61843d96dbf02fbbe2b031c18325984ebe5fc81aac1a59ea040"
     },
-    "packages/icons/micro/javascript.svg": {
-      "group": "additional-icons",
-      "sha256": "1bfa1ec4d05bc4ad3c89b4129b8f667a8c6be53effc5edc370d03aa4a79969d8"
-    },
     "packages/icons/micro/key.svg": {
       "group": "heroicons-candidates",
       "sha256": "152c5d4ca2a2c0311af637cf558d7f713eedfa8728c17e0538c12f9d15d8ceef"
@@ -891,7 +895,7 @@
     },
     "packages/icons/micro/link.svg": {
       "group": "heroicons-candidates",
-      "sha256": "ec88b88798e2079e785f2649c1f03bb31b71afad58fba9e0c323128f46cbf883"
+      "sha256": "dafd2bf1109368e380ee596c96be64e1a7bc25a89b4e6a7f749b8a563bf8096f"
     },
     "packages/icons/micro/list-bullet.svg": {
       "group": "heroicons-candidates",
@@ -999,7 +1003,7 @@
     },
     "packages/icons/micro/percent-badge.svg": {
       "group": "heroicons-candidates",
-      "sha256": "f153d2b176fc17085bc33d03435a4287b07d8fe58c1f58f0521b3729795a2305"
+      "sha256": "a760a9e8f37490433d602c0f005031b4ceb35a51845a1c50bbc6908a8756fdbc"
     },
     "packages/icons/micro/phone-arrow-down-left.svg": {
       "group": "heroicons-candidates",
@@ -1015,7 +1019,7 @@
     },
     "packages/icons/micro/phone.svg": {
       "group": "heroicons-candidates",
-      "sha256": "176a70f661e2a1b3cb4bfa172b1fedb1c49065ec5b7250def3548cce2ec98fea"
+      "sha256": "d72fbe72ccdd22a380415a1b2358f1a82610d9e8fdb22853159e8d7d7d37a372"
     },
     "packages/icons/micro/photo.svg": {
       "group": "heroicons-candidates",
@@ -1027,11 +1031,11 @@
     },
     "packages/icons/micro/play-pause.svg": {
       "group": "heroicons-candidates",
-      "sha256": "0c7a4677c6b0c55b16966b62342f52551b723b04ae92ffeaecadce53374013b7"
+      "sha256": "cd5b4bbf93b62c3bc625f7f6074b58c8fb94ba1be085a82cac2c21a8e59fa691"
     },
     "packages/icons/micro/play.svg": {
       "group": "heroicons-candidates",
-      "sha256": "d10f8be2da5b7a732d2a2ae30683c7e89c014f373f3e41d2358840686e0f8752"
+      "sha256": "c0c5e621010d4c7214c065b5cbfbf5e92c584a3cdb3fb8e864cd7eaf24aec906"
     },
     "packages/icons/micro/plus-circle.svg": {
       "group": "heroicons-candidates",
@@ -1077,10 +1081,6 @@
       "group": "heroicons-candidates",
       "sha256": "5d2961167164619ae98f94cf8ecea9092ebbe47df1d78b6d24289255348ac3fd"
     },
-    "packages/icons/micro/react.svg": {
-      "group": "additional-icons",
-      "sha256": "6b534dedfb633433e976b8b986c6917db78e61903e2c138ca7110aab51e9b9ea"
-    },
     "packages/icons/micro/receipt-percent.svg": {
       "group": "heroicons-candidates",
       "sha256": "08fe12c28c97daa9ede101a09fed3270d24bc8e107ad08f3e1d0d4b5cca72573"
@@ -1111,7 +1111,7 @@
     },
     "packages/icons/micro/scissors.svg": {
       "group": "heroicons-candidates",
-      "sha256": "1b6a12f1a116c0911bef08f260b025b7bafed5c9924a7bb9b69706ea33872e77"
+      "sha256": "d79c4d3c3e4083536e8029ff32c537907b7733ceb715e65cb9d5240b5f418b8e"
     },
     "packages/icons/micro/server-stack.svg": {
       "group": "heroicons-candidates",
@@ -1139,7 +1139,7 @@
     },
     "packages/icons/micro/shopping-cart.svg": {
       "group": "heroicons-candidates",
-      "sha256": "d90e0b06711f55efb36433e7b5b19b9b88e087518a39ed60669f0bd821822f1b"
+      "sha256": "1bea52e660794173f2183b858143c91d6a246b0e78abb0547d6c0f831ec8e67f"
     },
     "packages/icons/micro/signal-slash.svg": {
       "group": "heroicons-candidates",
@@ -1151,7 +1151,7 @@
     },
     "packages/icons/micro/slash.svg": {
       "group": "heroicons-candidates",
-      "sha256": "9e874e8a361c1d3f4d3fbcb424a8fbfbc931d38efda424baae1291278d4412bd"
+      "sha256": "6da752b29a8fbb522689fdf5498e9acc91da6065e87660d8ea34d2a79436acd9"
     },
     "packages/icons/micro/sparkles.svg": {
       "group": "heroicons-candidates",
@@ -1237,10 +1237,6 @@
       "group": "heroicons-candidates",
       "sha256": "32cfef6c7aa2ecd24e9ca99ac22f50bebcd5717bfd3090b78ef631b52a7a7c39"
     },
-    "packages/icons/micro/typescript.svg": {
-      "group": "additional-icons",
-      "sha256": "74a881f6fb720a3ff37128c1d329843ded66ac2a8654c5a5e2d2a9fa095a26ca"
-    },
     "packages/icons/micro/underline.svg": {
       "group": "heroicons-candidates",
       "sha256": "93930d78db7a98d2edcb7f21344a6273aaf486b122c8e08a0a8278032e82e77c"
@@ -1289,10 +1285,6 @@
       "group": "heroicons-candidates",
       "sha256": "4ffd457300a9d0ce8f9f334a9d94cbf591ce1038e53b19f15eb95dfead4ea6cd"
     },
-    "packages/icons/micro/vue.svg": {
-      "group": "additional-icons",
-      "sha256": "6c4f6ea34cba94bd4a0522662f9cff2939b4806c383f28dd1d5cf295223890ec"
-    },
     "packages/icons/micro/wallet.svg": {
       "group": "heroicons-candidates",
       "sha256": "ab955d8f9e88109001e44270fcb47aa9417844d74d80f09d7e6dd62eea494579"
@@ -1323,7 +1315,7 @@
     },
     "packages/icons/mini/academic-cap.svg": {
       "group": "heroicons-candidates",
-      "sha256": "1db73155643d77ae43e23c7c225eb31854e0bcbba469c6261f99fa6a88a56c88"
+      "sha256": "a2d61ed0e63311faef901796d5fae6bb81cbac05279335c070ae9c64c9295bc2"
     },
     "packages/icons/mini/adjustments-horizontal.svg": {
       "group": "heroicons-candidates",
@@ -1332,10 +1324,6 @@
     "packages/icons/mini/adjustments-vertical.svg": {
       "group": "heroicons-candidates",
       "sha256": "65d7c092e55e816e1f81b763432b064ba8ffce3cb4f0dfafe56f4522dadc2a24"
-    },
-    "packages/icons/mini/angular.svg": {
-      "group": "additional-icons",
-      "sha256": "129d5434c753a14563bb1bd5576507950da026b03647872de4e12763c1ac6f87"
     },
     "packages/icons/mini/archive-box-arrow-down.svg": {
       "group": "heroicons-candidates",
@@ -1383,7 +1371,7 @@
     },
     "packages/icons/mini/arrow-left-circle.svg": {
       "group": "heroicons-candidates",
-      "sha256": "da957bbc81d976446b550277bd990acdd8a4a1e8b20598cbb1a7a9cd5667e560"
+      "sha256": "6346719312120586fb88c166f19dacf69dbc4876fd37ba109d45512c5f62c77c"
     },
     "packages/icons/mini/arrow-left-end-on-rectangle.svg": {
       "group": "heroicons-candidates",
@@ -1423,7 +1411,7 @@
     },
     "packages/icons/mini/arrow-path.svg": {
       "group": "heroicons-candidates",
-      "sha256": "de1b8b5cdfbfe424c920b4b6cd2ea835cab245c121f9e95c66a03697b7a401f1"
+      "sha256": "987c49bfed0afb05c3bc2aee92bdc2e3190e23c8348fc082c6a429bf5803064f"
     },
     "packages/icons/mini/arrow-right-circle.svg": {
       "group": "heroicons-candidates",
@@ -1563,11 +1551,11 @@
     },
     "packages/icons/mini/backward.svg": {
       "group": "heroicons-candidates",
-      "sha256": "68da2730ab5bab0e72d6a872d33a08395cc24e6b67f5492e1794f14397564764"
+      "sha256": "426995f8ce696e2392bdde22d72597fb0a8b9543824f19b0b329f1122324e557"
     },
     "packages/icons/mini/banknotes.svg": {
       "group": "heroicons-candidates",
-      "sha256": "2c3f28bae1605e9777a0e5fecad733df1e0c4b19459490c83a021f36a149e00b"
+      "sha256": "dba3551719ffacc85fa6bc5100f744e5df2b9c6741823298483445ff2635da2b"
     },
     "packages/icons/mini/bars-2.svg": {
       "group": "heroicons-candidates",
@@ -1615,7 +1603,7 @@
     },
     "packages/icons/mini/beaker.svg": {
       "group": "heroicons-candidates",
-      "sha256": "8afae6b7292888167e0fb711f969c40e5613fd45b136e40b994984cdac624083"
+      "sha256": "f9f36e7dbffc4e64d68cf0262f731e297bb15610de8eda4b17873571c8c3c315"
     },
     "packages/icons/mini/bell-alert.svg": {
       "group": "heroicons-candidates",
@@ -1687,7 +1675,7 @@
     },
     "packages/icons/mini/cake.svg": {
       "group": "heroicons-candidates",
-      "sha256": "63a6a15f2eb59bd402770eba36de517c9b39846b4b17145a4a8df69efe29b9e3"
+      "sha256": "e748088a8fd3279e0dc396f2df8f886113348e33826b67148d2a31864d406041"
     },
     "packages/icons/mini/calculator.svg": {
       "group": "heroicons-candidates",
@@ -1799,7 +1787,7 @@
     },
     "packages/icons/mini/circle-stack.svg": {
       "group": "heroicons-candidates",
-      "sha256": "f469bd9af60f64ca6f5ee48713fad644d1dd8e7e2ae2231f911e985c017d1575"
+      "sha256": "a117be90e586e560451d29b482c30285217d44da110fba225b016160641a5d99"
     },
     "packages/icons/mini/clipboard-document-check.svg": {
       "group": "heroicons-candidates",
@@ -1819,7 +1807,7 @@
     },
     "packages/icons/mini/clock.svg": {
       "group": "heroicons-candidates",
-      "sha256": "f0ff647ec622a9f746a053f1b95ddef251a9acce399e9c7944669633eb247638"
+      "sha256": "1f5c436c00f5f3759adc872f0290a92e2c933d4616e25bbdfd33b8d63599b3a4"
     },
     "packages/icons/mini/cloud-arrow-down.svg": {
       "group": "heroicons-candidates",
@@ -1827,7 +1815,7 @@
     },
     "packages/icons/mini/cloud-arrow-up.svg": {
       "group": "heroicons-candidates",
-      "sha256": "0589da8ae35d5dcd93a0ef4dd18a941a909c62c0d11f570887203072a0668404"
+      "sha256": "ffdcee0c79483a7c6388d07d33c2138ff64b6a908d64d8581d1910a87d58174c"
     },
     "packages/icons/mini/cloud.svg": {
       "group": "heroicons-candidates",
@@ -1839,11 +1827,11 @@
     },
     "packages/icons/mini/code-bracket.svg": {
       "group": "heroicons-candidates",
-      "sha256": "0a7952df6df9a094413626f2272d45c6ddb47169963fc5ce23005d36991aea67"
+      "sha256": "a4e237c1b5a71303f2bcb7dfdc00f5f85901fe0e426aac25aa2cbf1429e48834"
     },
     "packages/icons/mini/cog-6-tooth.svg": {
       "group": "heroicons-candidates",
-      "sha256": "ec7cab695a056288d897f26662870cd40d41c6cb796c7fd4f173dca06b792fd1"
+      "sha256": "000763eed94ea233aebabf115f51e08ca019186598d9916a6755d1d9f7908d13"
     },
     "packages/icons/mini/cog-8-tooth.svg": {
       "group": "heroicons-candidates",
@@ -1907,7 +1895,7 @@
     },
     "packages/icons/mini/cursor-arrow-ripple.svg": {
       "group": "heroicons-candidates",
-      "sha256": "0280d4a92fc19ee37ca3df580e05daf776637454c7b1228f6b18f77711570a39"
+      "sha256": "821feeba3f499e824c0dbdaa4d58faa285834828671e6dc33d233208713ca8de"
     },
     "packages/icons/mini/cursor.svg": {
       "group": "additional-icons",
@@ -2009,17 +1997,13 @@
       "group": "heroicons-candidates",
       "sha256": "1fde199a3835ee7554d70256abd97906153f9225f8807864b26a734134e4bd60"
     },
-    "packages/icons/mini/figma.svg": {
-      "group": "additional-icons",
-      "sha256": "5fd205046994ca6aca0de78426e36a5f9ef7ba75465f314b31117134c5f0a7e7"
-    },
     "packages/icons/mini/film.svg": {
       "group": "heroicons-candidates",
       "sha256": "785c13879878e7fddd3df5907ea08608519d835f985f12eec314acf7285ebbb7"
     },
     "packages/icons/mini/finger-print.svg": {
       "group": "heroicons-candidates",
-      "sha256": "c28ff817706f05db1be2deabdb02e3ac47465869092da214b42dd30553f75df1"
+      "sha256": "359a77b26800e2eb2d9adb8f1082643721d07a61c1c1436b73dd36a5c1e32309"
     },
     "packages/icons/mini/fire.svg": {
       "group": "heroicons-candidates",
@@ -2043,7 +2027,7 @@
     },
     "packages/icons/mini/folder-plus.svg": {
       "group": "heroicons-candidates",
-      "sha256": "6f86dd2312f6452498491c92cbb2d0868b74f16e6e468f116ce13d1cfba0b04c"
+      "sha256": "bb1ef289d0dce37442bc1084d71736f51e5fdbff0eb4669f3eaf6b0d61785d29"
     },
     "packages/icons/mini/folder.svg": {
       "group": "heroicons-candidates",
@@ -2051,7 +2035,7 @@
     },
     "packages/icons/mini/forward.svg": {
       "group": "heroicons-candidates",
-      "sha256": "2e0716202f6258f92fede0cc99eae497086c856cfa806198d1b2f874018277f2"
+      "sha256": "4d726877f53a84620d4c67ee9f007759c311af38d3f86b7abe5e86fb6ce16d5d"
     },
     "packages/icons/mini/funnel.svg": {
       "group": "heroicons-candidates",
@@ -2063,15 +2047,11 @@
     },
     "packages/icons/mini/gift-top.svg": {
       "group": "heroicons-candidates",
-      "sha256": "ab82a0f4c7bd598354c6ad7d4056aa3572808739f34ee3331b76d2226817a668"
+      "sha256": "c6ba503974f37fd48ad5aa501a8beb17a2df31784970507f6be8e78b567e9532"
     },
     "packages/icons/mini/gift.svg": {
       "group": "heroicons-candidates",
       "sha256": "2515f68a5154523aa7b94109e7197d2852c1d0caaefbd70b39457c965a87b501"
-    },
-    "packages/icons/mini/github.svg": {
-      "group": "additional-icons",
-      "sha256": "17e2368c98386dba478ffbd63ee5ae7d764d634d551af7fdeed12bb5a0d5adfc"
     },
     "packages/icons/mini/globe-alt.svg": {
       "group": "heroicons-candidates",
@@ -2153,10 +2133,6 @@
       "group": "heroicons-candidates",
       "sha256": "e3afaafba4ae4a8fa9a1f464a08d8a99a00e4ad6e3732852fa0fcb4e581791f9"
     },
-    "packages/icons/mini/javascript.svg": {
-      "group": "additional-icons",
-      "sha256": "dd4b9762c9327550d0cabf51d7b1ee4db7dee510c554304aa3030761938f8025"
-    },
     "packages/icons/mini/key.svg": {
       "group": "heroicons-candidates",
       "sha256": "ea9e51d0b845bb701dfcabe73832687e4f3e589839bd984562f4078b9f3e0886"
@@ -2219,7 +2195,7 @@
     },
     "packages/icons/mini/megaphone.svg": {
       "group": "heroicons-candidates",
-      "sha256": "20043bf2110e35d7cefbaddbbab26e64b0fbc64d3e107c19796718031376578a"
+      "sha256": "5791c9c64afd3b9e3a5ce77dcaf40258e2d47b912ab3c52f5fa3bc50c380ca06"
     },
     "packages/icons/mini/merge.svg": {
       "group": "additional-icons",
@@ -2299,7 +2275,7 @@
     },
     "packages/icons/mini/phone-x-mark.svg": {
       "group": "heroicons-candidates",
-      "sha256": "14faa29efeb7ebb8869198a2286de22c070caae6a9d1fc33357a8e5ac690ea98"
+      "sha256": "3f20fcbe2cb2213ab2f20c830a7382fc275e69ee3d8313c37db203e95507a23a"
     },
     "packages/icons/mini/phone.svg": {
       "group": "heroicons-candidates",
@@ -2319,7 +2295,7 @@
     },
     "packages/icons/mini/play.svg": {
       "group": "heroicons-candidates",
-      "sha256": "c962ab27b1fe1abbb055931fb7937e0567a3ed2f0cf590db51d62d9d660788a6"
+      "sha256": "ac20567c0ce039589784d73a6b2ad1f305e95c93403799744c39283711f5e989"
     },
     "packages/icons/mini/plus-circle.svg": {
       "group": "heroicons-candidates",
@@ -2335,7 +2311,7 @@
     },
     "packages/icons/mini/presentation-chart-bar.svg": {
       "group": "heroicons-candidates",
-      "sha256": "8e4b0728a35acd3d789b068e46ff57ff589a7b023138ee1c624be2090955d272"
+      "sha256": "68b835a143b3926095aabff1f80ae42f9cf24ececa64b3eb89e59ea18f1f9e58"
     },
     "packages/icons/mini/presentation-chart-line.svg": {
       "group": "heroicons-candidates",
@@ -2351,7 +2327,7 @@
     },
     "packages/icons/mini/qr-code.svg": {
       "group": "heroicons-candidates",
-      "sha256": "91bb03da97d2ea99e88c4e9b0b3456c056306886cce44e2ed5bad41b2b5a555c"
+      "sha256": "fd354cf1eb36f5d5725f56ca7e952f0dc987d6c98a7f0e1ce753a96fbda291a5"
     },
     "packages/icons/mini/question-mark-circle.svg": {
       "group": "heroicons-candidates",
@@ -2364,10 +2340,6 @@
     "packages/icons/mini/radio.svg": {
       "group": "heroicons-candidates",
       "sha256": "f3e81f69a54ffea9bed773c68cfb70d45cf9410ab766d3624b1c6876655df2c8"
-    },
-    "packages/icons/mini/react.svg": {
-      "group": "additional-icons",
-      "sha256": "681a5abef0e207ed8ddb7238706526e13b0f76ddbaef2bc890bad925dc84f492"
     },
     "packages/icons/mini/receipt-percent.svg": {
       "group": "heroicons-candidates",
@@ -2419,7 +2391,7 @@
     },
     "packages/icons/mini/shield-exclamation.svg": {
       "group": "heroicons-candidates",
-      "sha256": "d786c6ea295801df93869c9e854d8add1f4037102ded47cfab48ec7fa902efcc"
+      "sha256": "ac07432ea3aac884c9293ee0bf88defb6c4bb58a2616d543f87b6d7725d39f18"
     },
     "packages/icons/mini/shopping-bag.svg": {
       "group": "heroicons-candidates",
@@ -2439,7 +2411,7 @@
     },
     "packages/icons/mini/slash.svg": {
       "group": "heroicons-candidates",
-      "sha256": "72007aa379015e11ce485028d10cf601bf33a723392eca6dbd6fc47f21398238"
+      "sha256": "dab10f19d990f01601c7f985a9f6ecf5fd7c04f64a733125fabd1ecfeeb05b60"
     },
     "packages/icons/mini/sparkles.svg": {
       "group": "heroicons-candidates",
@@ -2525,17 +2497,13 @@
       "group": "heroicons-candidates",
       "sha256": "2c3fcb49dd67978b28d635ebe35a9e74cca39a3a9b9d067f87b79f37408cf05c"
     },
-    "packages/icons/mini/typescript.svg": {
-      "group": "additional-icons",
-      "sha256": "990a17f812d31f47dea91c0ac7b73ba6f349e6445c0ba909b69d7cdc6ea1321d"
-    },
     "packages/icons/mini/underline.svg": {
       "group": "heroicons-candidates",
       "sha256": "9104ca62be79943dcbe9aad5b97ff5d04fde51f54ab212d8826035c49e449bd4"
     },
     "packages/icons/mini/user-circle.svg": {
       "group": "heroicons-candidates",
-      "sha256": "401fc96d9fbb4a62244240819c5ecb38eca6293c1439f4ce8eeba30ec2ee4f53"
+      "sha256": "6648f88521c4ce9f60d6d3665d8f3d6f796fe481d69b0f7ed616c240b9045a61"
     },
     "packages/icons/mini/user-group.svg": {
       "group": "heroicons-candidates",
@@ -2559,7 +2527,7 @@
     },
     "packages/icons/mini/variable.svg": {
       "group": "heroicons-candidates",
-      "sha256": "9aa930d8ed3f1c5ff1159f9a6977df7041d262d84efdc4a65c9578a14ffbfab3"
+      "sha256": "c52d9bfdf335ae455c7b070343e64ccc13c536497660c24bb28e1e8273272645"
     },
     "packages/icons/mini/video-camera-slash.svg": {
       "group": "heroicons-candidates",
@@ -2576,10 +2544,6 @@
     "packages/icons/mini/viewfinder-circle.svg": {
       "group": "heroicons-candidates",
       "sha256": "1fcef1ead0f2692b8353165ba9de2ecd58e2bf4a1e588f862f7a35c534b63895"
-    },
-    "packages/icons/mini/vue.svg": {
-      "group": "additional-icons",
-      "sha256": "c3724af2faa20f4cb5fff9e6f5a4119f5349f7a631c7c455b081949f7d241a6e"
     },
     "packages/icons/mini/wallet.svg": {
       "group": "heroicons-candidates",
@@ -2620,10 +2584,6 @@
     "packages/icons/outline/adjustments-vertical.svg": {
       "group": "heroicons-candidates",
       "sha256": "1576c0df6352be460e476c8eca6f414ed01992fa2a37d4c15a6f0b6eb4ff64c5"
-    },
-    "packages/icons/outline/angular.svg": {
-      "group": "additional-icons",
-      "sha256": "2f2ae0ee0799e31f1d583cb078dc2c0b2996e3dbbe62c4d63f66b476308b6a9d"
     },
     "packages/icons/outline/archive-box-arrow-down.svg": {
       "group": "heroicons-candidates",
@@ -2751,7 +2711,7 @@
     },
     "packages/icons/outline/arrow-turn-down-right.svg": {
       "group": "heroicons-candidates",
-      "sha256": "3b849e7ccc4f78624ce1c0306a574e9c32b0e8a4f2ad74111ac746854925ba42"
+      "sha256": "c6ad688079d92330d6615c9960d25fb83a442868ed235819db47de08d7bd06a0"
     },
     "packages/icons/outline/arrow-turn-left-down.svg": {
       "group": "heroicons-candidates",
@@ -2759,7 +2719,7 @@
     },
     "packages/icons/outline/arrow-turn-left-up.svg": {
       "group": "heroicons-candidates",
-      "sha256": "8fa65c7794c12e49c3aef07daa6723efb10661374a73ef61dc313a21b88f58dd"
+      "sha256": "4e3fdd1865aa498d351c642815d8e7b0398c04786c8e3e67ac1cd00dce3d6b8a"
     },
     "packages/icons/outline/arrow-turn-right-down.svg": {
       "group": "heroicons-candidates",
@@ -2767,15 +2727,15 @@
     },
     "packages/icons/outline/arrow-turn-right-up.svg": {
       "group": "heroicons-candidates",
-      "sha256": "0d0332a263571a23317e59d78985b0888534590a89f45dd6f1359cb472f8e2f5"
+      "sha256": "90884d853efc1aa7fa56c5c503c0a503ad9420913681f113a161236422256f1f"
     },
     "packages/icons/outline/arrow-turn-up-left.svg": {
       "group": "heroicons-candidates",
-      "sha256": "700fd3f26d86db6f8be904fa48d5848778ef1976599f6e4f29e31a54562dbe5b"
+      "sha256": "898c712b21fb97bf3d8fb68c8856c4008a153b368aedca2a2b4d11726dba3edd"
     },
     "packages/icons/outline/arrow-turn-up-right.svg": {
       "group": "heroicons-candidates",
-      "sha256": "707d8e6e3c5e5850ae8c96261a3310d623c711baf27b2fb06f774b105ff8975a"
+      "sha256": "545aac4f2f682da897cba4a811b867f579fffaf23625b3e7eb08c3d51654b0ed"
     },
     "packages/icons/outline/arrow-up-circle.svg": {
       "group": "heroicons-candidates",
@@ -2791,7 +2751,7 @@
     },
     "packages/icons/outline/arrow-up-on-square-stack.svg": {
       "group": "heroicons-candidates",
-      "sha256": "6d5941366386bfb716470ae5edb5952a9cb75609263bf339c20b6a9a800c4e29"
+      "sha256": "225223e4addb8e7d44a0742184579ed49cfa9d25393361e8ab9192787c8b08ac"
     },
     "packages/icons/outline/arrow-up-on-square.svg": {
       "group": "heroicons-candidates",
@@ -2847,11 +2807,11 @@
     },
     "packages/icons/outline/backspace.svg": {
       "group": "heroicons-candidates",
-      "sha256": "9fbc0ccbc1273191d766d14934bce37da6411491fafc68d1e3132bd3bdbf82d5"
+      "sha256": "96184deec0415bc8a7443e3eee1dd7ca24866b0b04697db88c59ccd016fd3be7"
     },
     "packages/icons/outline/backward.svg": {
       "group": "heroicons-candidates",
-      "sha256": "c6bbd45336389a7c726fb173cab0b36103d0272b55ba23f16be423f321bf05af"
+      "sha256": "49e662b2c890c3ba77127a5473a16479eb44bc28dee320ad1ba1c74697ee312e"
     },
     "packages/icons/outline/banknotes.svg": {
       "group": "heroicons-candidates",
@@ -2903,11 +2863,11 @@
     },
     "packages/icons/outline/beaker.svg": {
       "group": "heroicons-candidates",
-      "sha256": "015bce012d6a97504f303388557ff7c5ebdc2dec020d8ab2dcb4e9380127abdc"
+      "sha256": "a2e7b48841f895e15fdb54d479a7d950ded2bb590ffaca6aa4eada635e684aab"
     },
     "packages/icons/outline/bell-alert.svg": {
       "group": "heroicons-candidates",
-      "sha256": "c56d63866c43ea2fd875c5104dafc1cd5940317c91d4a75e5710a7f8509956b8"
+      "sha256": "acda0900d3dd2b83448db90f596b5f3c68b133406f93fe5cae0d2facd8f1fc90"
     },
     "packages/icons/outline/bell-slash.svg": {
       "group": "heroicons-candidates",
@@ -2923,7 +2883,7 @@
     },
     "packages/icons/outline/bold.svg": {
       "group": "heroicons-candidates",
-      "sha256": "bfb7efddd81284fb306da37977d6e31f7f208db9d77c655eed67057a15084a21"
+      "sha256": "d084e3402e770a7d24eadd0cc66553cd8b76c01a14c1f2f3972e478e4c3fde3a"
     },
     "packages/icons/outline/bolt-slash.svg": {
       "group": "heroicons-candidates",
@@ -2975,7 +2935,7 @@
     },
     "packages/icons/outline/cake.svg": {
       "group": "heroicons-candidates",
-      "sha256": "4c15f002a84a6137f7f047017a83fd8d5a9ee932e7f0c1d1cfb31eeda157aa9b"
+      "sha256": "2b149f6423d8b129495167b0219a65ee10206db42f87475a259b05dec3e78928"
     },
     "packages/icons/outline/calculator.svg": {
       "group": "heroicons-candidates",
@@ -2983,7 +2943,7 @@
     },
     "packages/icons/outline/calendar-date-range.svg": {
       "group": "heroicons-candidates",
-      "sha256": "db9c49909b08736f815506b44e9165d4845bc8460f93f7f3ab25970d61b5d3ce"
+      "sha256": "0e31577c964948c988f2d93c3f0c3442d29c4f487e437949580e7628b97773af"
     },
     "packages/icons/outline/calendar-days.svg": {
       "group": "heroicons-candidates",
@@ -3103,7 +3063,7 @@
     },
     "packages/icons/outline/clipboard.svg": {
       "group": "heroicons-candidates",
-      "sha256": "b11d46cdfc455fdb05e5a7f11aaa2fa3f52f1d260332449a0f989ed7a68be33f"
+      "sha256": "6ddfa522171bd61358b83db4b8e5f240deb0ae2907b5565e0a0f7560a3df2f66"
     },
     "packages/icons/outline/clock.svg": {
       "group": "heroicons-candidates",
@@ -3131,15 +3091,15 @@
     },
     "packages/icons/outline/cog-6-tooth.svg": {
       "group": "heroicons-candidates",
-      "sha256": "6ba05c81ce6b2175b931372d02c0f82d0cb10ead4816b9eeb261e435f35e637f"
+      "sha256": "ca6fcf63ddfb7a70937417b87973c863ec1e8d28f82d9b8a49ef7a673cbe4c71"
     },
     "packages/icons/outline/cog-8-tooth.svg": {
       "group": "heroicons-candidates",
-      "sha256": "1e642cbbb9358617cdde8f2216505612ebef0e2bec6a267ec2a15f3e68a3bf21"
+      "sha256": "75d14f9ca1939d163ab245d4493aaf2941fa3914eb9598773d91d6d2ef25b451"
     },
     "packages/icons/outline/cog.svg": {
       "group": "heroicons-candidates",
-      "sha256": "47a3c2ee7d7adc3241b862b499b7ee8dee55d576557ebfd928d6652e1c3d6f7d"
+      "sha256": "f5766f274a39b6dcc77e5b643129718ad7768bd5a495094cfa925bde294e47d3"
     },
     "packages/icons/outline/command-line.svg": {
       "group": "heroicons-candidates",
@@ -3283,11 +3243,11 @@
     },
     "packages/icons/outline/eye-slash.svg": {
       "group": "heroicons-candidates",
-      "sha256": "415ca3c95d20ba7d984a319e3ba7540a7ea495cba9852b55d33ea9921e3be1d6"
+      "sha256": "fa6b6dbcc210e3f188f76940aa74fd502a2797ea723afb606020e3c3620c7689"
     },
     "packages/icons/outline/eye.svg": {
       "group": "heroicons-candidates",
-      "sha256": "d77156bf13c47cef49d34b5d65c9e247037dca5b845c1eeafd66354095283740"
+      "sha256": "62d449421d93ea13a4e087e4e7a182a91eb2213f82ebf9737f8caa0b9f889907"
     },
     "packages/icons/outline/face-frown.svg": {
       "group": "heroicons-candidates",
@@ -3296,10 +3256,6 @@
     "packages/icons/outline/face-smile.svg": {
       "group": "heroicons-candidates",
       "sha256": "6f92c9230c6f9d21cecedde4d78551e13f08a7183ecba7d31062e69468c9e694"
-    },
-    "packages/icons/outline/figma.svg": {
-      "group": "additional-icons",
-      "sha256": "220d1645a0f6023ac98e51094297efdeee0fbf0c99d56c96fbf2066fa66a4c46"
     },
     "packages/icons/outline/film.svg": {
       "group": "heroicons-candidates",
@@ -3327,7 +3283,7 @@
     },
     "packages/icons/outline/folder-open.svg": {
       "group": "heroicons-candidates",
-      "sha256": "717073bf211464e90ec03244d1a14e3ad6d0883c6d360df1865ae01094e02c03"
+      "sha256": "99dded36c154fb3188a7ebdede16e8611f9bce08de8394a41d451cebb011b22e"
     },
     "packages/icons/outline/folder-plus.svg": {
       "group": "heroicons-candidates",
@@ -3339,7 +3295,7 @@
     },
     "packages/icons/outline/forward.svg": {
       "group": "heroicons-candidates",
-      "sha256": "86fb26c3f62b205807585d8d19b0327cb3989e4fa8b2d736e6199f150019cb56"
+      "sha256": "4e202bcc96a617da5697e73e5648fc276ba694a1126362bef467deddbfad000a"
     },
     "packages/icons/outline/funnel.svg": {
       "group": "heroicons-candidates",
@@ -3356,10 +3312,6 @@
     "packages/icons/outline/gift.svg": {
       "group": "heroicons-candidates",
       "sha256": "0737b800fd505293cf93eb339fc1e1e1449957d41f618586a4c5188048c653ae"
-    },
-    "packages/icons/outline/github.svg": {
-      "group": "additional-icons",
-      "sha256": "7e32e8cacdb00df81dc4199156c582ebff7614dad1875a18234c050adb71601b"
     },
     "packages/icons/outline/globe-alt.svg": {
       "group": "heroicons-candidates",
@@ -3379,23 +3331,23 @@
     },
     "packages/icons/outline/h1.svg": {
       "group": "heroicons-candidates",
-      "sha256": "291cb2951a592faff1d4fa41505033988b46c84aaf727c5ed0b58dfe2b371458"
+      "sha256": "a88c8d6f8e5667d61a8a543a6c3484c60ba5c7ee67cedc39197138032c74b441"
     },
     "packages/icons/outline/h2.svg": {
       "group": "heroicons-candidates",
-      "sha256": "2635043c920e23798660d844f6234e20bf535c4c890f92e53501014814cf709a"
+      "sha256": "989485a8115f28cd3543a1f2066a737f0ed624324f02419eb60f7ec36214bac6"
     },
     "packages/icons/outline/h3.svg": {
       "group": "heroicons-candidates",
-      "sha256": "37ba880427d7365bf72a08cbacb464811ef6f482fb9ba2dde62e290af2404fd1"
+      "sha256": "005883f5789c98f22bfb9dc6d528c7bb590cfa13e065be53a4c866fcbb9a9ea9"
     },
     "packages/icons/outline/hand-raised.svg": {
       "group": "heroicons-candidates",
-      "sha256": "895b189a10b565f7ebd7e0a314103dca406c6b5f97d159c54907c877ca2efa00"
+      "sha256": "a89e5fb7df62f20aaa9fc8e809d5de40f90480afc717395d9e1b044f7e3afd20"
     },
     "packages/icons/outline/hand-thumb-down.svg": {
       "group": "heroicons-candidates",
-      "sha256": "12353575f14db5b8bec4d122932c7411f607447e8ecf4682be913e897ad57225"
+      "sha256": "7bd713a43b385607784ef6227b9b91611e5a1103a5c4fbc499550600adb0f6a2"
     },
     "packages/icons/outline/hand-thumb-up.svg": {
       "group": "heroicons-candidates",
@@ -3415,7 +3367,7 @@
     },
     "packages/icons/outline/home.svg": {
       "group": "heroicons-candidates",
-      "sha256": "3f69f52248c97fd211cc1b72018c7e14370054896a897bd8dcb5dbcc760c845f"
+      "sha256": "c8040387736a4b2f00242f31612b722444fce439882ea2775bb93894bedb817f"
     },
     "packages/icons/outline/identification.svg": {
       "group": "heroicons-candidates",
@@ -3439,11 +3391,7 @@
     },
     "packages/icons/outline/italic.svg": {
       "group": "heroicons-candidates",
-      "sha256": "d302e4351ec8eea77a4452e1e7cfeca81038fe029587b695b821774c4a613ee1"
-    },
-    "packages/icons/outline/javascript.svg": {
-      "group": "additional-icons",
-      "sha256": "70fd80f235c6e0d1b8796a6e8ff1215cd6ee483a9b901018bf7160721d85d88d"
+      "sha256": "e6d0ff2112dd9dd63f0ff6f007a821321bc7715cf0b73e99f02785d29ebcb545"
     },
     "packages/icons/outline/key.svg": {
       "group": "heroicons-candidates",
@@ -3459,11 +3407,11 @@
     },
     "packages/icons/outline/light-bulb.svg": {
       "group": "heroicons-candidates",
-      "sha256": "30348c35db76b7a56c78a58ca556c291adf5db3c3e7529e094f2b6ba722d9f12"
+      "sha256": "9b1c1a92f73cacc056e5353aa222b3100d12daf3df9cd9ace74f60b70b2357f3"
     },
     "packages/icons/outline/link-slash.svg": {
       "group": "heroicons-candidates",
-      "sha256": "56ea4d6f78e77bf5921b2983c36ffc23d09f77e5dc88ca0f4682bb5d022c3883"
+      "sha256": "da191cb05d0617551865de75e598b4b8b6b4c4a25025d2d0b4f7b990caacb568"
     },
     "packages/icons/outline/link.svg": {
       "group": "heroicons-candidates",
@@ -3515,7 +3463,7 @@
     },
     "packages/icons/outline/microphone.svg": {
       "group": "heroicons-candidates",
-      "sha256": "819924d5f94b2a344da0469d78d3c50ed2583030a31ac84e2bd2586db4b9ed88"
+      "sha256": "83e28934434468fd6184557f5fcd3e0ad9dd6200c55c0bafba6f1c8e1496407d"
     },
     "packages/icons/outline/minus-circle.svg": {
       "group": "heroicons-candidates",
@@ -3543,7 +3491,7 @@
     },
     "packages/icons/outline/numbered-list.svg": {
       "group": "heroicons-candidates",
-      "sha256": "bc0f12e57c511b3f2be9a931e44677b98a5effde8bf206216fad00dec3538055"
+      "sha256": "8acf4e2d531d3da9627d14edf6a68a4278ece15cded411e8c704ac8b643c0d6b"
     },
     "packages/icons/outline/paint-brush.svg": {
       "group": "heroicons-candidates",
@@ -3575,7 +3523,7 @@
     },
     "packages/icons/outline/percent-badge.svg": {
       "group": "heroicons-candidates",
-      "sha256": "c5aeb1b990d70321baba938ed573def80095499613df02e8add103db2226f4b8"
+      "sha256": "7eb3f209583c4210659130dbf3d218ba955cbfa3831afb76d2ae40b8b50228b9"
     },
     "packages/icons/outline/phone-arrow-down-left.svg": {
       "group": "heroicons-candidates",
@@ -3607,7 +3555,7 @@
     },
     "packages/icons/outline/play.svg": {
       "group": "heroicons-candidates",
-      "sha256": "4a52e88ea0b1f028bbc66f93e166d266761be41e9dc3d1b4c123bec2f1d770d9"
+      "sha256": "ef7aa96ae2ab149c641dcf13e63780ed38bbb43896c1a2961c4d5edc9f94d4f0"
     },
     "packages/icons/outline/plus-circle.svg": {
       "group": "heroicons-candidates",
@@ -3635,7 +3583,7 @@
     },
     "packages/icons/outline/puzzle-piece.svg": {
       "group": "heroicons-candidates",
-      "sha256": "b1c07841d8d9203356ad0698b0776090526089974e49b6fc8f4d61680a798637"
+      "sha256": "411dd3b284329b0d27dac0942c089982fa8b42e87441f97a136672d11bd4cd7c"
     },
     "packages/icons/outline/qr-code.svg": {
       "group": "heroicons-candidates",
@@ -3652,10 +3600,6 @@
     "packages/icons/outline/radio.svg": {
       "group": "heroicons-candidates",
       "sha256": "26480b351d15668d55955e22cb64563d3e19b7996778afa97d1848d699085005"
-    },
-    "packages/icons/outline/react.svg": {
-      "group": "additional-icons",
-      "sha256": "18808c77c7183c879737f9a7d46ff7164c2ffb0c798aa2a770ee95f3dfdf29de"
     },
     "packages/icons/outline/receipt-percent.svg": {
       "group": "heroicons-candidates",
@@ -3687,7 +3631,7 @@
     },
     "packages/icons/outline/scissors.svg": {
       "group": "heroicons-candidates",
-      "sha256": "394c028a66f3ce5729dd5b32330fae096190a3508d4e175d2f9b16049490f494"
+      "sha256": "a8b431a4de7b6e9d6b215373f1864742361b7de7e73e0eaf18cf8538eb5b3dd6"
     },
     "packages/icons/outline/server-stack.svg": {
       "group": "heroicons-candidates",
@@ -3707,7 +3651,7 @@
     },
     "packages/icons/outline/shield-exclamation.svg": {
       "group": "heroicons-candidates",
-      "sha256": "082f42362b2b1b8274ff59727cdf1dde642d62e671f213a187550c5653e179fc"
+      "sha256": "326f615d27a4c8a7af7eaa64092d2e9ac9c405b39be1536fd86d34e874618c7d"
     },
     "packages/icons/outline/shopping-bag.svg": {
       "group": "heroicons-candidates",
@@ -3735,11 +3679,11 @@
     },
     "packages/icons/outline/speaker-wave.svg": {
       "group": "heroicons-candidates",
-      "sha256": "3e0920e5633cfd81c6bf3bcb7f6cc29615a0e76eaebf5702c1e97ff2d80c9903"
+      "sha256": "5bd215270dfe3fa554a159960cb73a3852f6158454af6c3eee07adcddcd874dd"
     },
     "packages/icons/outline/speaker-x-mark.svg": {
       "group": "heroicons-candidates",
-      "sha256": "d434468150398e3083b76ba5e455e8e498aa32eeeafdbef204f1aaa256257975"
+      "sha256": "1e1ca0c2f6040f157054e7554f5dcb92cb20027c26f9827d590432479bfcd7fc"
     },
     "packages/icons/outline/square-2-stack-outline.svg": {
       "group": "additional-icons",
@@ -3813,13 +3757,9 @@
       "group": "heroicons-candidates",
       "sha256": "6ce88aa633c659d8b184b938474ecf80988e30bb2a5a0f3b321956e8d3a1ffdf"
     },
-    "packages/icons/outline/typescript.svg": {
-      "group": "additional-icons",
-      "sha256": "997e5a9c5da2e4ab093af1960dd5dc51e465063626d58aacbb00740546cffd6b"
-    },
     "packages/icons/outline/underline.svg": {
       "group": "heroicons-candidates",
-      "sha256": "15210b2d14b7edc98a9a1d964035376d8d44841ff241c40ae17b0e59d94771ee"
+      "sha256": "78c3d74ba0a9e4a65c51fddd512b1f3c7ebf4b495b7e2359e9d4075c119aac0c"
     },
     "packages/icons/outline/user-circle.svg": {
       "group": "heroicons-candidates",
@@ -3839,7 +3779,7 @@
     },
     "packages/icons/outline/user.svg": {
       "group": "heroicons-candidates",
-      "sha256": "bf0ab57a38a012d122582647e115c160d702832df2834b8e039d53f2be863f71"
+      "sha256": "b38cdf85f74146ef0b72fd68faa82a277baaf65d13ffb1e63e308a328b6312c9"
     },
     "packages/icons/outline/users.svg": {
       "group": "heroicons-candidates",
@@ -3864,10 +3804,6 @@
     "packages/icons/outline/viewfinder-circle.svg": {
       "group": "heroicons-candidates",
       "sha256": "63ff14a27ed406efe3bd40347a958858eb3b770f87b3d643f4af805dfd0f8bc2"
-    },
-    "packages/icons/outline/vue.svg": {
-      "group": "additional-icons",
-      "sha256": "3ecd5d1fd530c5615f96a88b9b67f8b968ebd01f91274d093859f36c81ba5e3c"
     },
     "packages/icons/outline/wallet.svg": {
       "group": "heroicons-candidates",
@@ -3908,10 +3844,6 @@
     "packages/icons/solid/adjustments-vertical.svg": {
       "group": "heroicons-candidates",
       "sha256": "eec29bfe2b7c98eb071881fbba6f8b156ce3654fc7a01aacbb2f9ac0e925f919"
-    },
-    "packages/icons/solid/angular.svg": {
-      "group": "additional-icons",
-      "sha256": "454179ad9cd0f5fddc5275e50819c5a1113db5c938209a8c372538490e1e7cdf"
     },
     "packages/icons/solid/archive-box-arrow-down.svg": {
       "group": "heroicons-candidates",
@@ -4035,35 +3967,35 @@
     },
     "packages/icons/solid/arrow-turn-down-left.svg": {
       "group": "heroicons-candidates",
-      "sha256": "e71aaa439c06ffae9477db9ac0899cd8fabb4617bdd597bf01b0535ad918c52b"
+      "sha256": "9ad1f816a6799477ead7d9de60af4c66f94760694a669fd1e725f16f2658956e"
     },
     "packages/icons/solid/arrow-turn-down-right.svg": {
       "group": "heroicons-candidates",
-      "sha256": "8fd7122dd86fed192fae741713a2ddc3fc00da8476c586dc7c85c430c4b22fef"
+      "sha256": "8ec9a810e6d4c38ed5c705abd64ff4eb97ce3ec0ab19db8ccff30dd2fef02c3e"
     },
     "packages/icons/solid/arrow-turn-left-down.svg": {
       "group": "heroicons-candidates",
-      "sha256": "f48913b527a92faf54493e6b2f65fd3ecb5e53c85c17d19d2ddab5b28c3fc1df"
+      "sha256": "a386a74153ecd3d2719bc34984d79f0cf0c8561a0b28659ce064100bbda7cd8f"
     },
     "packages/icons/solid/arrow-turn-left-up.svg": {
       "group": "heroicons-candidates",
-      "sha256": "fc34a9c58e2a85564821fcd7997a27dee21ec5708b816ec2a4657ba4b83f7211"
+      "sha256": "a0e7cdc41dda8e0021d8817275b8ce845b3c834400cec2b6b89a5a8244b7c903"
     },
     "packages/icons/solid/arrow-turn-right-down.svg": {
       "group": "heroicons-candidates",
-      "sha256": "cd6297689bb847cc5330aff4e11a45bfb10999fd47d477ffd95849e3233da07d"
+      "sha256": "d3f207f3081f0ea2b1302d5d6fa5d959af21583ea42fc1bc4af24b7e39e2b148"
     },
     "packages/icons/solid/arrow-turn-right-up.svg": {
       "group": "heroicons-candidates",
-      "sha256": "48cdfe7ee215f371a1bb10013f76685d93176a37072672ab10b82af1a6805728"
+      "sha256": "b25b8c5741619594c0bf13906f6a7349ef993f66e42ab1246272cdd9791aa32c"
     },
     "packages/icons/solid/arrow-turn-up-left.svg": {
       "group": "heroicons-candidates",
-      "sha256": "bca016f99f94c1adc05ca8d18295ee9e59c69db7e89d0505a52c66c58415824b"
+      "sha256": "c75f03b90f88c82a033304d34f52ec332a6136ed8cbceeb316fc4b0bab779d5f"
     },
     "packages/icons/solid/arrow-turn-up-right.svg": {
       "group": "heroicons-candidates",
-      "sha256": "56ee637ff50447b0c40e64313993c9580831d675e8e5896b5b93755bb8f33b66"
+      "sha256": "769d05ad2a99fe37d3b819bdde7bf38ec82be40f9e59b9ff25510914ef44fe6b"
     },
     "packages/icons/solid/arrow-up-circle.svg": {
       "group": "heroicons-candidates",
@@ -4079,7 +4011,7 @@
     },
     "packages/icons/solid/arrow-up-on-square-stack.svg": {
       "group": "heroicons-candidates",
-      "sha256": "df65d4f9139e27518f40a666c07607e0fcd4a006417103271b3aa0d17d0a60e9"
+      "sha256": "5504b53b930efeb63d280e3e6a27279a3f5cb8d6227ea84e7b90e7ac4fa24dd1"
     },
     "packages/icons/solid/arrow-up-on-square.svg": {
       "group": "heroicons-candidates",
@@ -4139,7 +4071,7 @@
     },
     "packages/icons/solid/backward.svg": {
       "group": "heroicons-candidates",
-      "sha256": "90fceea65d2f3aea8a257e890ce18b95c4cca1df2ecb47b0f0e2d0a61a084bd6"
+      "sha256": "18928e040f18a163bd42b7e469f669059a0c786cc61cbc85e879658e491aa2ce"
     },
     "packages/icons/solid/banknotes.svg": {
       "group": "heroicons-candidates",
@@ -4191,11 +4123,11 @@
     },
     "packages/icons/solid/beaker.svg": {
       "group": "heroicons-candidates",
-      "sha256": "c4e9a523488266adfdbd5eb8e7fe638992cb7171cbd5293c818fcb10810f0335"
+      "sha256": "a818d73011d51d0096475e59826b9be58525aee14ad4de764af5840038ad4cac"
     },
     "packages/icons/solid/bell-alert.svg": {
       "group": "heroicons-candidates",
-      "sha256": "bd9581c7fdd43a8bda42bd37339c78d40c4866aef90c2ad29d75a96e9b2c7d27"
+      "sha256": "45abf29b6f05b9ed66866837180f732c91350269c516c2e16256eae1fdd1d7e0"
     },
     "packages/icons/solid/bell-slash.svg": {
       "group": "heroicons-candidates",
@@ -4211,7 +4143,7 @@
     },
     "packages/icons/solid/bold.svg": {
       "group": "heroicons-candidates",
-      "sha256": "5adc8cecb19075c9173262d44a568c4054342f43b8c62afde78d3df7730966af"
+      "sha256": "14f965b635b156e191d3aa6468f2d7fc9d506b3dcfe51b50cd925fc2618001af"
     },
     "packages/icons/solid/bolt-slash.svg": {
       "group": "heroicons-candidates",
@@ -4219,7 +4151,7 @@
     },
     "packages/icons/solid/bolt.svg": {
       "group": "heroicons-candidates",
-      "sha256": "346145940f6a75b833a21881d6834846075e96c61986bcdb6072cf59fd6d3dce"
+      "sha256": "57f1ed778dde7c10b7ac74d99884ea1cf6437696adef4292fbf678f5817e29e7"
     },
     "packages/icons/solid/book-open.svg": {
       "group": "heroicons-candidates",
@@ -4263,7 +4195,7 @@
     },
     "packages/icons/solid/cake.svg": {
       "group": "heroicons-candidates",
-      "sha256": "458b862efdb45beabf15deee3bb2828060aaa51ab1ddc6f30c54315ebd41c3f5"
+      "sha256": "c6867649eae158f892c913fd47aafddd5b2e9becd81b588d6b63e4d3f14e15c3"
     },
     "packages/icons/solid/calculator.svg": {
       "group": "heroicons-candidates",
@@ -4271,7 +4203,7 @@
     },
     "packages/icons/solid/calendar-date-range.svg": {
       "group": "heroicons-candidates",
-      "sha256": "07c356bcb55819069feed6c84842e161c9690d62b435eca1028aa3cffd108cd9"
+      "sha256": "db483738616d3b9cb6ae687a1e85ffe5ccebca967039377aec39a6eea6f613f1"
     },
     "packages/icons/solid/calendar-days.svg": {
       "group": "heroicons-candidates",
@@ -4415,11 +4347,11 @@
     },
     "packages/icons/solid/code-bracket.svg": {
       "group": "heroicons-candidates",
-      "sha256": "025cb976d875f1514b4b4b5f1b27ca696e53c63f91d87bc4d0916f7e6e73ce04"
+      "sha256": "8d653ab41093a2e35d8152a0ce0b1e05a4e5737c82951b8432638233acb30cc8"
     },
     "packages/icons/solid/cog-6-tooth.svg": {
       "group": "heroicons-candidates",
-      "sha256": "ed6d6f15f252e05c157bca38b4d3daec3eac49e1c6e01006241ed09996f24fc8"
+      "sha256": "cd405e057019bd2f5bc74bc5be723b49b049d87e7ee77b52af924b063da8bbea"
     },
     "packages/icons/solid/cog-8-tooth.svg": {
       "group": "heroicons-candidates",
@@ -4427,7 +4359,7 @@
     },
     "packages/icons/solid/cog.svg": {
       "group": "heroicons-candidates",
-      "sha256": "53a1fbc95fda90585ef0529e67526a471b77989cec922755377f55e31d0ce178"
+      "sha256": "0d644d17a8da8b05fc200e51b2027e70e3d98709e0481e2e32b80033793b6aa3"
     },
     "packages/icons/solid/command-line.svg": {
       "group": "heroicons-candidates",
@@ -4563,7 +4495,7 @@
     },
     "packages/icons/solid/exclamation-triangle.svg": {
       "group": "heroicons-candidates",
-      "sha256": "460ac3ff814a351def6a86dcfad73f81d860ae90bd9cf27ea7c6b78da945692d"
+      "sha256": "c7acf2f95bca9377a9c84cff51c5c3f67fafd1697b8355dfe2f4c3acb7deadc8"
     },
     "packages/icons/solid/eye-dropper.svg": {
       "group": "heroicons-candidates",
@@ -4585,17 +4517,13 @@
       "group": "heroicons-candidates",
       "sha256": "5bddbfae2f4ab547c2e171df7410cdb19d4478fe6687119302b032c5ff8f9a74"
     },
-    "packages/icons/solid/figma.svg": {
-      "group": "additional-icons",
-      "sha256": "7fd0e87ab2c8de20e19dfea420a083079261d4cd2eece2c4830bfed54f11c5ef"
-    },
     "packages/icons/solid/film.svg": {
       "group": "heroicons-candidates",
       "sha256": "996a3872bea908583c305dfdd5ab9106a8c6f11c5264b1f80ab7d81cd5968fdc"
     },
     "packages/icons/solid/finger-print.svg": {
       "group": "heroicons-candidates",
-      "sha256": "5e919e703e7abb9b138a4d7f25f3f50ea0ca8884966910d541d38be6dfbdf0c7"
+      "sha256": "995e4feab4c89bd1d6e058ac810f0412dec3c4afb111d948cbea13fe8e89926b"
     },
     "packages/icons/solid/fire.svg": {
       "group": "heroicons-candidates",
@@ -4635,7 +4563,7 @@
     },
     "packages/icons/solid/gif.svg": {
       "group": "heroicons-candidates",
-      "sha256": "e57d588b46f55fe9b8eab29b92e988eeddda380bcc493bb92dce178fdefe0a91"
+      "sha256": "cf54a730c8f302fc8f815f83c37404ba21a7beff4099bbe673432acb02ea07e1"
     },
     "packages/icons/solid/gift-top.svg": {
       "group": "heroicons-candidates",
@@ -4645,13 +4573,9 @@
       "group": "heroicons-candidates",
       "sha256": "9c63b671819d68ad83c7385cef9639eee81fa4f6d98b380a52654dc901e2367d"
     },
-    "packages/icons/solid/github.svg": {
-      "group": "additional-icons",
-      "sha256": "7e32e8cacdb00df81dc4199156c582ebff7614dad1875a18234c050adb71601b"
-    },
     "packages/icons/solid/globe-alt.svg": {
       "group": "heroicons-candidates",
-      "sha256": "1ca7ea2f1f80bf0651af1928689bb79cae1c1652d1955df10f18e37dd10ebea3"
+      "sha256": "aa87b0808117fc2a860c8f95c2c693a9b8a41e58522d914962e6eb42174dfab5"
     },
     "packages/icons/solid/globe-americas.svg": {
       "group": "heroicons-candidates",
@@ -4659,7 +4583,7 @@
     },
     "packages/icons/solid/globe-asia-australia.svg": {
       "group": "heroicons-candidates",
-      "sha256": "0d9ee433fbe59120b28acb777e4f1c74dfe70098128a7ad9f0c5b9d9d289c40e"
+      "sha256": "7467a62c6e690ca103424b2847547d1bf3acc0c0473c45b3428ac3d1a9f77bbe"
     },
     "packages/icons/solid/globe-europe-africa.svg": {
       "group": "heroicons-candidates",
@@ -4667,19 +4591,19 @@
     },
     "packages/icons/solid/h1.svg": {
       "group": "heroicons-candidates",
-      "sha256": "145c03c9e78cb5ace85bf56e49035dded98a42090d01f451248fec49a5254d47"
+      "sha256": "5dd9c584434a9ff191ca96bcf38bc800b87db12ab9d04595092ac901131e7a87"
     },
     "packages/icons/solid/h2.svg": {
       "group": "heroicons-candidates",
-      "sha256": "9b3f663ae40a46902926d401b6808ed1fb65c2201e8d9afebc16a214247b2754"
+      "sha256": "41706f4d0afb02a8407586196a131b59bdd848e27e87b7f065bb03600c99b6ff"
     },
     "packages/icons/solid/h3.svg": {
       "group": "heroicons-candidates",
-      "sha256": "6945919fe934bf4ab4c315c5f6c4a154058ba7939ea54412c551801d89c1acc1"
+      "sha256": "dc0b9fba64f36271110630c51466da13addfd12acf321671c13e13d7ee9e5fdb"
     },
     "packages/icons/solid/hand-raised.svg": {
       "group": "heroicons-candidates",
-      "sha256": "1f73f038ac8ff34d467ed7993f154ebad01c6107c56648ef92658eb941ac3f90"
+      "sha256": "5a4689343430d19c751affc4c1caa04032258ded43c227a5a98435b82485a1e2"
     },
     "packages/icons/solid/hand-thumb-down.svg": {
       "group": "heroicons-candidates",
@@ -4691,7 +4615,7 @@
     },
     "packages/icons/solid/hashtag.svg": {
       "group": "heroicons-candidates",
-      "sha256": "4d1d3da4056b718847baa8616d14f67fc73c1b389a36070ed90728abcd9a21fa"
+      "sha256": "008b42f9e07e6543cb73c820219cda8f15cb8ce5463b70a38416745442eba390"
     },
     "packages/icons/solid/heart.svg": {
       "group": "heroicons-candidates",
@@ -4699,11 +4623,11 @@
     },
     "packages/icons/solid/home-modern.svg": {
       "group": "heroicons-candidates",
-      "sha256": "33dd7cd973f8b8eaf2727e1355416e7203beaf5ab04f05ef67cacc16c6c468b2"
+      "sha256": "d0384d752c0580d375fe74789efea6a5e43e4b5a1d6cf3d8edf8a4dc9577f6ef"
     },
     "packages/icons/solid/home.svg": {
       "group": "heroicons-candidates",
-      "sha256": "668ef392a7ddccac02cb96f390b5378120cdaa70aaaae1267154cd37091dbe6c"
+      "sha256": "9d0a7b53e35751cdcc51e6120c39d8ec406d159fe4353c1d6dd836285aec3179"
     },
     "packages/icons/solid/identification.svg": {
       "group": "heroicons-candidates",
@@ -4727,11 +4651,7 @@
     },
     "packages/icons/solid/italic.svg": {
       "group": "heroicons-candidates",
-      "sha256": "c9e94179a489fc1aa60532b721cfe1ecaca289524191569512777e36b5877b8f"
-    },
-    "packages/icons/solid/javascript.svg": {
-      "group": "additional-icons",
-      "sha256": "d0667e497a816a35fdf14809e893008b92bc436e9aed6cbc7bfa5d2503dca408"
+      "sha256": "7e1609d7c459e374ca379163939b957f3f71c3873a11d7be2126b30fc8fbeee3"
     },
     "packages/icons/solid/key.svg": {
       "group": "heroicons-candidates",
@@ -4739,7 +4659,7 @@
     },
     "packages/icons/solid/language.svg": {
       "group": "heroicons-candidates",
-      "sha256": "278b4a486f81fa8872f9387dd90aeb1b23a0edcd031b52b2d94cf28925ac49d0"
+      "sha256": "5f061a314fbde66b536ff7640d09ee61986c00b4c9b3da306833d9d2c5a9f5b9"
     },
     "packages/icons/solid/lifebuoy.svg": {
       "group": "heroicons-candidates",
@@ -4747,11 +4667,11 @@
     },
     "packages/icons/solid/light-bulb.svg": {
       "group": "heroicons-candidates",
-      "sha256": "a38a50ce4b2e0bf4a99d35cd3335cac654ca7fc8f443f502a61d34e08b28766d"
+      "sha256": "f19f646399235317ddcdbf3d9fd9578bdbe74bf26a23d9b50b9b13d2c9896ffb"
     },
     "packages/icons/solid/link-slash.svg": {
       "group": "heroicons-candidates",
-      "sha256": "c40feb6515c8e049b31441496cbf3be94e4134008467a75d2669b00ec5bfb426"
+      "sha256": "632a4176409902aa300b90530a69bc7fcb79b883e3e9c8c779d5b5871a73fb99"
     },
     "packages/icons/solid/link.svg": {
       "group": "heroicons-candidates",
@@ -4795,7 +4715,7 @@
     },
     "packages/icons/solid/megaphone.svg": {
       "group": "heroicons-candidates",
-      "sha256": "4330d704ce2e0855d71e8cf4326ff4eda006b4cacbb3a26d8e0f3fe666f17662"
+      "sha256": "cca46f2fcfda0db34e6cb73bf2ecd0b8a0fc9a44eea07a381f692f23873d3710"
     },
     "packages/icons/solid/merge.svg": {
       "group": "additional-icons",
@@ -4803,7 +4723,7 @@
     },
     "packages/icons/solid/microphone.svg": {
       "group": "heroicons-candidates",
-      "sha256": "9a187e7991366474de7377f832ce734d09e3fbd65642a794c3e31b44e55f6b49"
+      "sha256": "ac0bf27e7fd79570c5bdd88f3c6d419ad26bdcd7bfccc821f7b930b66cd67013"
     },
     "packages/icons/solid/minus-circle.svg": {
       "group": "heroicons-candidates",
@@ -4831,7 +4751,7 @@
     },
     "packages/icons/solid/numbered-list.svg": {
       "group": "heroicons-candidates",
-      "sha256": "bc73a4b852a0049097a1f34d1cf129b1734626cdba24d98ff23d043e8096ce34"
+      "sha256": "781d5ed6772e0a17c7a682cf2cc65c2403b88362aa2a0f030b43b8c16e0d6997"
     },
     "packages/icons/solid/paint-brush.svg": {
       "group": "heroicons-candidates",
@@ -4863,7 +4783,7 @@
     },
     "packages/icons/solid/percent-badge.svg": {
       "group": "heroicons-candidates",
-      "sha256": "fd7141185d5492ec0e59750c0178a9ac83259681a5b8a75a53014c8e6223508b"
+      "sha256": "25fe76c6235afc0dbdd84876b4525f65edb42e66c155cf43222c949a43abcdd7"
     },
     "packages/icons/solid/phone-arrow-down-left.svg": {
       "group": "heroicons-candidates",
@@ -4887,7 +4807,7 @@
     },
     "packages/icons/solid/play-circle.svg": {
       "group": "heroicons-candidates",
-      "sha256": "45b55c8c71c65323a458fb66abb7affd02a3ac17317650d99c1d1ef57387720e"
+      "sha256": "ca32ce05a9d6d47d5e85c702037279ecef98a525a6f17e0cfa76a2e63e798f4e"
     },
     "packages/icons/solid/play-pause.svg": {
       "group": "heroicons-candidates",
@@ -4895,7 +4815,7 @@
     },
     "packages/icons/solid/play.svg": {
       "group": "heroicons-candidates",
-      "sha256": "a091c66a2f24940dfd32e364805a8c09770cfb68d200849baa5bb2d6d5d7be31"
+      "sha256": "6fa913de23f0fa385bac3d584762aa325fcdddeab2cde79aff24fa26d823e1e7"
     },
     "packages/icons/solid/plus-circle.svg": {
       "group": "heroicons-candidates",
@@ -4923,7 +4843,7 @@
     },
     "packages/icons/solid/puzzle-piece.svg": {
       "group": "heroicons-candidates",
-      "sha256": "0905772067af57525b20009126d48722b4da1e9d79a9bf561caa88b4a6b56d71"
+      "sha256": "57177b9ae53f4337294023907cb1d08a5454e2cd65d4dbff2b03057e14a8b941"
     },
     "packages/icons/solid/qr-code.svg": {
       "group": "heroicons-candidates",
@@ -4940,10 +4860,6 @@
     "packages/icons/solid/radio.svg": {
       "group": "heroicons-candidates",
       "sha256": "d59f6b27402d0874fd3af6413c18d80481d8516fd99fe418f91e66ec092467eb"
-    },
-    "packages/icons/solid/react.svg": {
-      "group": "additional-icons",
-      "sha256": "18808c77c7183c879737f9a7d46ff7164c2ffb0c798aa2a770ee95f3dfdf29de"
     },
     "packages/icons/solid/receipt-percent.svg": {
       "group": "heroicons-candidates",
@@ -4975,7 +4891,7 @@
     },
     "packages/icons/solid/scissors.svg": {
       "group": "heroicons-candidates",
-      "sha256": "87063bb9101880930bc2e36b7e9fb61766510bc1112a9b352d2a8ef4d3ec4c14"
+      "sha256": "a6eabb14fbcc3232cbb9f5eeb28b9b154d9cc2ba38ace479ee22be03be160f17"
     },
     "packages/icons/solid/server-stack.svg": {
       "group": "heroicons-candidates",
@@ -4995,7 +4911,7 @@
     },
     "packages/icons/solid/shield-exclamation.svg": {
       "group": "heroicons-candidates",
-      "sha256": "9b2a8a2837d0fa9894339d26aa335548f19075909dc13522f975d636bf920163"
+      "sha256": "53adc227fc2fb4a98ce6a810a3b42644b870542bfc915377b61c34db7422be99"
     },
     "packages/icons/solid/shopping-bag.svg": {
       "group": "heroicons-candidates",
@@ -5015,7 +4931,7 @@
     },
     "packages/icons/solid/slash.svg": {
       "group": "heroicons-candidates",
-      "sha256": "147b2ab3e1c3749ac81f2362d5f2cf0e327a51a3b9209f232c7fb52ee6742b1b"
+      "sha256": "16ce947ad08fd8eb25b70b4149d737eddbc7a8a26fd3733edb4836f0007ef8ea"
     },
     "packages/icons/solid/sparkles.svg": {
       "group": "heroicons-candidates",
@@ -5023,11 +4939,11 @@
     },
     "packages/icons/solid/speaker-wave.svg": {
       "group": "heroicons-candidates",
-      "sha256": "eec2026f15cf366c0c825aa8433f104697f21d2a948401024eb58d0f159d3b69"
+      "sha256": "23767b73e106d6b4c21ebecc4965405f6c9984cc703d832b1d31e00f668cd662"
     },
     "packages/icons/solid/speaker-x-mark.svg": {
       "group": "heroicons-candidates",
-      "sha256": "de411bb3e54cc7c7329626903a8dd2a53188d8ad919fd650290c1c2979fddc07"
+      "sha256": "3f4b2a9336aaa535f5d55dd4a08c97ce604d5b748f4d6963dd5c6681d7cdb9bc"
     },
     "packages/icons/solid/square-2-stack-outline.svg": {
       "group": "additional-icons",
@@ -5101,13 +5017,9 @@
       "group": "heroicons-candidates",
       "sha256": "69fbf70dd05c6ba69697264634b21b33f3493396d83c9fbab234f628c608cffc"
     },
-    "packages/icons/solid/typescript.svg": {
-      "group": "additional-icons",
-      "sha256": "92701b1f652c3d6e6ea5fdf15d796573feba21cb3937045304e0522e182d2b73"
-    },
     "packages/icons/solid/underline.svg": {
       "group": "heroicons-candidates",
-      "sha256": "576c3ffee94f4bf709c4da42ecc0e9d1af397b0ff21923aa1edc6b52b9b9d9c4"
+      "sha256": "043fa66738477eac0e6f3cb33a49622e6488d01a5c8c66e277e10e5dc4ef5fc4"
     },
     "packages/icons/solid/user-circle.svg": {
       "group": "heroicons-candidates",
@@ -5127,15 +5039,15 @@
     },
     "packages/icons/solid/user.svg": {
       "group": "heroicons-candidates",
-      "sha256": "4c25d3756121c98711cc8fe759b57c67256cc1058a05fcd69672c9c29ca83027"
+      "sha256": "b471816f32c09b53255976b49e7cbf0f3045463a05fabeb96b1a3cbafdd47b42"
     },
     "packages/icons/solid/users.svg": {
       "group": "heroicons-candidates",
-      "sha256": "a8f55a60a0fd2e140c005aab7294dd481597bfaae2164743d27ccfd25db827f5"
+      "sha256": "6e7f967f5be5794b19b57b1fe1ff84e20319e4dd551319711fa302bfa8d89ec4"
     },
     "packages/icons/solid/variable.svg": {
       "group": "heroicons-candidates",
-      "sha256": "f7e4ec6e3d5adb03f8d5463c506d4734f3ce34093ecf35bf7065518f1fbae808"
+      "sha256": "211be6b7b57d3061e09765954fb828a84ede06af5eee151c0ad05dbb89909de8"
     },
     "packages/icons/solid/video-camera-slash.svg": {
       "group": "heroicons-candidates",
@@ -5152,10 +5064,6 @@
     "packages/icons/solid/viewfinder-circle.svg": {
       "group": "heroicons-candidates",
       "sha256": "e27d2be25a11327ba441588095b0496f7d5a3c2aa6883e516b17bd3de7aefa63"
-    },
-    "packages/icons/solid/vue.svg": {
-      "group": "additional-icons",
-      "sha256": "3ecd5d1fd530c5615f96a88b9b67f8b968ebd01f91274d093859f36c81ba5e3c"
     },
     "packages/icons/solid/wallet.svg": {
       "group": "heroicons-candidates",
@@ -5189,17 +5097,38 @@
   "notices": {
     "licenses/Heroicons-MIT.txt": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
     "licenses/Hubot-Sans-OFL-1.1.txt": "43d27cf5b0599307b38fc901215432276b0bd103ac6c05d79e9bb8b0989c586b",
-    "THIRD-PARTY-NOTICES.md": "69ac3253e9a9e527f94d8f333adbe2ccf00c2c79280c228d97f8a8cf0abdaaf0"
+    "THIRD-PARTY-NOTICES.md": "19ae29befaeabb28a213adf708b0f93906134fa54c5284f79f9c7272420c07cf"
   },
   "releaseReviews": {
     "bundled-dependencies": {
-      "status": "blocked",
-      "evidence": "Read-only audit:provenance collects exact installed versions, candidate notice file hashes and pack bundle clues. Full fresh bundle-to-license reconciliation and complete notices remain unverified."
+      "status": "approved",
+      "evidence": "Ten exact installed dependency license texts, including generated Angular output-target 1.4.1 helper attribution, retained in THIRD-PARTY-NOTICES.md. Package inventory and notice-only trial reconciled; external dependency boundaries reviewed, not a complete transitive SBOM. Maintainer approved the 1.0.0 scoped npm producer package on 2026-12-18.",
+      "approval": {
+        "reviewer": "EUI maintainer (recorded chat approval)",
+        "reviewedOn": "2026-12-18",
+        "scope": "Public npm producer package only; excludes held brand marks, Yekan font, and showcase distribution. Approval of reviewed assets and notices only.",
+        "evidenceRefs": [
+          "@ilecy/ensemble-ui@1.0.0 approved public tarball SHA-256 b387430add7546fe2fe0952d3146c5370eafc2270c3b6383dd0d37baac3d57be",
+          "THIRD-PARTY-NOTICES.md",
+          "Maintainer release review approval, 2026-12-18"
+        ]
+      }
     },
     "source-and-demo-provenance": {
-      "status": "blocked",
-      "evidence": "Read-only producer and four showcase source/asset inventory available; source authorship, copied/demo material permissions, contribution terms and development font hosting rights remain unverified."
+      "status": "approved",
+      "evidence": "Maintainer confirmed EUI own code and demos are owned or cleared for MIT redistribution, excluding separately licensed third-party assets and Yekan font. Public source/artifact scope and remaining third-party notice reconciliation pending; no Yekan distribution. Producer-only distribution scope; exact packed inventory reviewed, no standalone Yekan font. This does not approve full source repository redistribution or showcase deployment. Maintainer approved the 1.0.0 scoped npm producer package on 2026-12-18.",
+      "approval": {
+        "reviewer": "EUI maintainer (recorded chat approval)",
+        "reviewedOn": "2026-12-18",
+        "scope": "Public npm producer package only; excludes held brand marks, Yekan font, and showcase distribution. Approval of reviewed assets and notices only.",
+        "evidenceRefs": [
+          "@ilecy/ensemble-ui@1.0.0 approved public tarball SHA-256 b387430add7546fe2fe0952d3146c5370eafc2270c3b6383dd0d37baac3d57be",
+          "THIRD-PARTY-NOTICES.md",
+          "Maintainer release review approval, 2026-12-18"
+        ]
+      }
     }
   },
-  "hashPolicy": "SHA-256; SVG and notice text normalize CRLF to LF, binary assets use raw bytes."
+  "hashPolicy": "SHA-256; SVG and notice text normalize CRLF to LF, binary assets use raw bytes.",
+  "reviewedRuntimeDigest": "c32b181a8d6950fff739296a3140c45548622539a1a40b0c1f9fc77e90afe2e0"
 }

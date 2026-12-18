@@ -1,5 +1,5 @@
-import { EuiCalendar } from 'ensemble-ui/react'
-import type { Components } from 'ensemble-ui/components';
+import { EuiCalendar } from '@ilecy/ensemble-ui/react'
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 type CalEvent = {
   startDate: Date

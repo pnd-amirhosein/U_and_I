@@ -3,7 +3,7 @@ import { Component, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { FakeDataService } from './fake.api.service';
-import { EuiButton } from 'ensemble-ui/angular';
+import { EuiButton } from '@ilecy/ensemble-ui/angular';
 
 import { ThemePlaygroundComponent } from './theme-playground/theme-playground.component';
 

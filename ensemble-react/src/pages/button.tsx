@@ -1,4 +1,4 @@
-import { EuiButton } from 'ensemble-ui/react'
+import { EuiButton } from '@ilecy/ensemble-ui/react'
 
 export default function ButtonPage() {
   return (

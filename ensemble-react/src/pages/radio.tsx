@@ -1,4 +1,4 @@
-import { EuiRadio, EuiRadioGroup } from 'ensemble-ui/react'
+import { EuiRadio, EuiRadioGroup } from '@ilecy/ensemble-ui/react'
 
 export default function RadioPage() {
   return (

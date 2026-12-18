@@ -1,3 +1,4 @@
+import { validPublicationIdentity } from '../../_shared/publication-policy.mjs';
 // Orchestrates the existing quality runner; never publishes or rewrites baselines.
 import assert from 'node:assert/strict';
 import {existsSync,lstatSync,mkdirSync,readFileSync,realpathSync,readdirSync,writeFileSync,unlinkSync,openSync,closeSync,rmSync} from 'node:fs';
@@ -42,7 +43,7 @@ function qualityOptions(o,output,resume){return ['--scope',o.scope,'--install',.
 function preflight(o,npm){
     const env=normalizedEnv(o,'');const pkg=read(join(root,'package.json'));const [major,minor]=process.versions.node.split('.').map(Number);
     assert.ok((major===20&&minor>=19)||(major===22&&minor>=12)||major>=24,`Unsupported Node ${process.version} for ${pkg.engines.node}`);
-    assert.equal(pkg.private,true,'Release pipeline only supports private local development');
+    assert.ok(validPublicationIdentity(pkg),'Invalid producer publication identity');
     const version=requireSuccess(run(npm,['--version'],root,env),'npm version').trim();
     const registry=requireSuccess(run(npm,['config','get','registry'],root,env),'Registry configuration').trim(),url=new URL(registry);assert.ok(url.protocol==='https:'&&!url.username&&!url.password&&!url.search&&!url.hash,'Expected HTTPS registry without credentials in URL');
     const cache=requireSuccess(run(npm,['config','get','cache'],root,env),'Cache configuration').trim();
@@ -112,7 +113,7 @@ async function main(){
         const decision=gateDecision(o.scope,o.online,quality,licenses.data,security.data,distribution.data,contracts.data,compatibility);Object.assign(report,decision,{qualityStages:quality.stages.length,packageDigest:packed.digest,licensingBlockers:licenses.data.blockers.length,securityFindings:security.data.findings.length});
         assert.deepEqual(last.workspace,workspaceFingerprint(workspace),'Workspace changed during final audits');assert.deepEqual(originalFingerprint(repo),source,'Original source changed during release');
         if(decision.localArtifactAllowed){
-            const dest=join(attempt,'artifact');mkdirSync(dest);const r=run(npm,['pack','--offline','--ignore-scripts','--json','--pack-destination',dest],producer,env);recordResult(attempt,'npm-pack',r);const rows=JSON.parse(requireSuccess(r,'Local pack'));assert.equal(rows.length,1);const row=rows[0];assert.equal(row.name,'ensemble-ui');assert.equal(row.version,report.sourceVersion);assert.equal(basename(row.filename),row.filename);const path=join(dest,row.filename);assert.ok(lstatSync(path).isFile());const bytes=readFileSync(path);const actual=verifyTarball(bytes,packed);assert.equal(actual.bytes,row.size);assertFingerprint(packed,packFingerprint(producer,npm),'Pack inputs');report.artifact={path,...actual,localOnly:true};
+            const dest=join(attempt,'artifact');mkdirSync(dest);const r=run(npm,['pack','--offline','--ignore-scripts','--json','--pack-destination',dest],producer,env);recordResult(attempt,'npm-pack',r);const rows=JSON.parse(requireSuccess(r,'Local pack'));assert.equal(rows.length,1);const row=rows[0];assert.equal(row.name,'@ilecy/ensemble-ui');assert.equal(row.version,report.sourceVersion);assert.equal(basename(row.filename),row.filename);const path=join(dest,row.filename);assert.ok(lstatSync(path).isFile());const bytes=readFileSync(path);const actual=verifyTarball(bytes,packed);assert.equal(actual.bytes,row.size);assertFingerprint(packed,packFingerprint(producer,npm),'Pack inputs');report.artifact={path,...actual,localOnly:true};
         }
         report.passed=o.scope==='core'||decision.blockers.length===1;report.method='Local unsigned engineering evidence; no publication permission or production certification';
         if(!report.passed)process.exitCode=1;

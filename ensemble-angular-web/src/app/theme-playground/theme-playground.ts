@@ -1,4 +1,4 @@
-import { createTypographyTheme, type TypographyOptions, createBrandTheme, getColorContrast, createThemeController, type BrandOptions, type ThemeOverrides, type ThemeTokenName, type ThemeScheme } from 'ensemble-ui/theme';
+import { createTypographyTheme, type TypographyOptions, createBrandTheme, getColorContrast, createThemeController, type BrandOptions, type ThemeOverrides, type ThemeTokenName, type ThemeScheme } from '@ilecy/ensemble-ui/theme';
 
 export const schemeOptions = [
   { value: 'light', label: 'Light' },

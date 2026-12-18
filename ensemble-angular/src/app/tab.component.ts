@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { EuiTab } from "ensemble-ui/angular";
+import { EuiTab } from "@ilecy/ensemble-ui/angular";
 
 @Component({
     selector: 'app-root',

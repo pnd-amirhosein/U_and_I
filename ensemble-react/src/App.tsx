@@ -5,7 +5,7 @@ import {
   useNavigate,
 } from 'react-router'
 
-import { EuiButton } from 'ensemble-ui/react'
+import { EuiButton } from '@ilecy/ensemble-ui/react'
 
 import { docs } from './docs'
 

@@ -1,6 +1,6 @@
 import { Component } from "@angular/core";
-import { EuiFeed } from "ensemble-ui/angular";
-import type { Components } from 'ensemble-ui/components';
+import { EuiFeed } from "@ilecy/ensemble-ui/angular";
+import type { Components } from '@ilecy/ensemble-ui/components';
 
 @Component({
   selector: 'app-root',

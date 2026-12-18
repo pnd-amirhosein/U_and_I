@@ -50,9 +50,9 @@ try {
         const version = lock.packages?.[`node_modules/${name}`]?.version;
         assert.ok(version,`Missing locked consumer dependency: ${name}`); return [name,version];
     }));
-    writeFileSync(join(consumer,'package.json'),JSON.stringify({name:'eui-packed-consumer',private:true,type:'module',dependencies:{...dependencies,'ensemble-ui':`file:../${pack.filename}`}},null,2));
+    writeFileSync(join(consumer,'package.json'),JSON.stringify({name:'eui-packed-consumer',private:true,type:'module',dependencies:{...dependencies,'@ilecy/ensemble-ui':`file:../${pack.filename}`}},null,2));
     run(npm,['install','--loglevel=error',...(offline?['--offline']:[]),'--ignore-scripts','--no-audit','--no-fund',...(profile?['--package-lock','--strict-peer-deps','--legacy-peer-deps=false','--force=false']:['--no-package-lock'])],consumer,'npm install');
-    const installed = join(consumer,'node_modules','ensemble-ui');
+    const installed = join(consumer,'node_modules', '@ilecy/ensemble-ui');
     assert.ok(!lstatSync(installed).isSymbolicLink(),'Tarball installation must not be a link');
     assert.notEqual(realpathSync(installed),realpathSync(root));
     assert.equal(JSON.parse(readFileSync(join(installed,'package.json'),'utf8')).version,pkg.version);
@@ -72,7 +72,7 @@ try {
     // Read through the public package export from the independent consumer,
     // without importing a framework, Stencil runtime, or repository scripts.
     const metadataRequire=createRequire(join(consumer,'package.json'));
-    const manifest=metadataRequire('ensemble-ui/metadata/manifest.json');
+    const manifest=metadataRequire('@ilecy/ensemble-ui/metadata/manifest.json');
     assert.equal(manifest.schemaVersion,1);
     assert.equal(manifest.packageVersion,pkg.version);
     const registrations=Object.keys(manifest.components);

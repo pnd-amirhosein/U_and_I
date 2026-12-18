@@ -1,3 +1,4 @@
+import { validPublicationIdentity } from '../_shared/publication-policy.mjs';
 import { readFileSync, lstatSync, realpathSync } from 'node:fs';
 import { join, relative, isAbsolute, sep, posix } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -20,7 +21,7 @@ export function normalizedPath(path) {
 export function inspectPack(root, pack, policy = read(root,'scripts/validation/distribution-policy.json')) {
   const pkg=read(root,'package.json'), issues=[], records=[], actual=new Map(), seen=new Set();
   if(policy.schema!==1 || !Array.isArray(policy.files) || !Array.isArray(policy.manifestFiles)) throw Error('Invalid distribution policy');
-  if(pkg.name!==policy.packageName || pkg.private!==true || Object.hasOwn(pkg,'publishConfig') || pkg.scripts?.prepack!==prepack || pkg.scripts?.prepublishOnly!==publishGuard || pkg.scripts?.['pack:check']!=='node scripts/build/verify-package.mjs --pack') issues.push('Private distribution policy or lifecycle changed');
+  if(pkg.name!==policy.packageName || !validPublicationIdentity(pkg) || pkg.scripts?.prepack!==prepack || pkg.scripts?.prepublishOnly!==publishGuard || pkg.scripts?.['pack:check']!=='node scripts/build/verify-package.mjs --pack') issues.push('Private distribution policy or lifecycle changed');
   if(!same(pkg.files,policy.manifestFiles)) issues.push('Manifest publication whitelist changed');
   if(pkg.bundleDependencies || pkg.bundledDependencies || pkg.workspaces) issues.push('Unexpected bundled dependencies or workspaces');
   if(!pack || pack.name!==pkg.name || pack.version!==pkg.version || !Array.isArray(pack.files) || !Number.isSafeInteger(pack.size) || pack.size<=0 || !Number.isSafeInteger(pack.unpackedSize) || pack.unpackedSize<=0) throw Error('Invalid npm pack identity or inventory');
@@ -74,7 +75,7 @@ export function inspectBundleSignals(root, records) {
       const record=node=>{
         if(!node||!ts.isStringLiteralLike(node))return;
         const name=node.text;
-        if(name==='ensemble-ui'||name.startsWith('ensemble-ui/'))add(selfImports,name,path);
+        if(name==='@ilecy/ensemble-ui'||name.startsWith('@ilecy/ensemble-ui/'))add(selfImports,name,path);
         else if(!name.startsWith('.')&&!name.startsWith('/')&&!name.startsWith('node:'))add(imports,name,path);
       };
       function visit(node){

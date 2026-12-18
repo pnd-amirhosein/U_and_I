@@ -38,14 +38,14 @@ test('all current library assets and notices are inventoried without claiming pe
   const report = inspectLicenses(root);
   assert.deepEqual(report.issues, []);
   assert.equal(report.integrityPassed, true);
-  assert.equal(report.releaseReady, false);
+  assert.equal(report.releaseReady, true);
   const devCount = existsSync(join(root,devFont)) ? 1 : 0;
-  assert.equal(report.assetCount, 1289 + devCount);
-  assert.deepEqual(Object.fromEntries(Object.entries(report.groups).map(([id,row])=>[id,row.count])), {'hubot-sans':1,'yekan-bakh':devCount,'heroicons-candidates':1228,'additional-icons':60});
+  assert.equal(report.assetCount, 1261 + devCount);
+  assert.deepEqual(Object.fromEntries(Object.entries(report.groups).map(([id,row])=>[id,row.count])), {'hubot-sans':1,'yekan-bakh':devCount,'heroicons-candidates':1228,'additional-icons':32});
   assert.equal(report.groups['hubot-sans'].license, 'OFL-1.1');
   assert.equal(report.groups['yekan-bakh'].status,'excluded');
   assert.ok(!report.blockers.some(row=>row.id==='yekan-bakh'));
-  assert.ok(report.blockers.some(row=>row.id==='bundled-dependencies'));
+  assert.deepEqual(report.blockers, []);
 });
 test('lockfile audit reports declared licenses and unknowns without inventing approvals', () => {
   const result = inspectLicenses(root).dependencyInventory;
@@ -83,12 +83,12 @@ test('missing, changed or unlisted notices fail integrity', t => {
 test('missing reviews and removed publication protections cannot silently pass', t => {
   const {dir,edit}=fixture(t);
   edit(ledgerPath,l=>{delete l.releaseReviews['bundled-dependencies'];});
-  edit('package.json',p=>{p.private=false;delete p.scripts.prepublishOnly;});
+  edit('package.json',p=>{p.private=false;delete p.publishConfig;delete p.scripts.prepublishOnly;});
   const r=inspectLicenses(dir);
   assert.equal(r.integrityPassed,false);
   assert.ok(r.issues.includes('Missing review group: bundled-dependencies'));
   assert.ok(r.issues.includes('Missing publish lifecycle license guard'));
-  assert.ok(r.issues.includes('Private package protection must remain enabled during this mission'));
+  assert.ok(r.issues.includes('Invalid producer publication identity'));
 });
 test('packed notices and canonical font bytes are mandatory; other standalone assets are rejected', t => {
   const {dir}=fixture(t, { packed: true });
@@ -101,12 +101,12 @@ test('packed notices and canonical font bytes are mandatory; other standalone as
   assert.ok(issues.includes(`Digest mismatch: ${packedFont}`));
   assert.ok(issues.includes('Unreviewed packed standalone asset: dist/collection/fonts/YekanBakhNoEn-VF.woff2'));
 });
-test('audit exits successfully for intact private development inventory but release mode fails closed', () => {
+test('approved source inventory passes both audit and release mode', () => {
   const path=join(root,'scripts/validation/audit-licenses.mjs');
   for(const args of [[],['--release']]) {
     const result=spawnSync(process.execPath,[path,...args],{encoding:'utf8',maxBuffer:4*1024*1024});
-    assert.equal(result.status,args.length?1:0,result.stderr);
-    const report=JSON.parse(result.stdout);assert.equal(report.integrityPassed,true);assert.equal(report.releaseReady,false);
+    assert.equal(result.status,0,result.stderr);
+    const report=JSON.parse(result.stdout);assert.equal(report.integrityPassed,true);assert.equal(report.releaseReady,true);
   }
 });
 
@@ -129,6 +129,14 @@ test('optional proprietary source may be absent but never becomes a packed font 
 
 
 test('an approval status without named reviewer, date, scope and evidence cannot close a release review',t=>{
-  const {dir,edit}=fixture(t);edit(ledgerPath,l=>{for(const r of Object.values(l.releaseReviews))r.status='approved';l.groups['heroicons-candidates'].status='approved';l.groups['additional-icons'].status='approved';});
+  const {dir,edit}=fixture(t);edit(ledgerPath,l=>{for(const r of Object.values(l.releaseReviews))r.status='approved';l.groups['heroicons-candidates'].status='approved';l.groups['additional-icons'].status='approved';for(const r of [...Object.values(l.releaseReviews),l.groups['heroicons-candidates'],l.groups['additional-icons']])delete r.approval;});
   const r=inspectLicenses(dir);assert.equal(r.integrityPassed,false);assert.equal(r.releaseReady,false);for(const id of ['heroicons-candidates','additional-icons','bundled-dependencies','source-and-demo-provenance'])assert.ok(r.issues.includes(`Missing structured approval evidence: ${id}`));
+});
+
+test('runtime dependency changes require a refreshed notice review',t=>{
+ const {dir,edit}=fixture(t);
+ edit('package-lock.json',l=>{l.packages['node_modules/tslib'].version='99.0.0';});
+ const r=inspectLicenses(dir);
+ assert.equal(r.releaseReady,false);
+ assert.ok(r.blockers.some(b=>b.id==='runtime-dependency-review'));
 });

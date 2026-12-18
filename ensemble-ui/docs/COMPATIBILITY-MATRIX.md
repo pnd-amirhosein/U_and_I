@@ -24,7 +24,7 @@ Declared package peer ranges are reported separately from the actually installed
 
 See [Quality gates](QUALITY-GATES.md) for all prerequisites and recovery instructions. Use an authorized clean checkout or backup, approved registry, unchanged approved baselines and the previously working Playwright/Chrome installation. Stop dev watchers. `--install` replaces node_modules in the producer and three showcases. Do not delete the browser installations or reset the npm cache. If clean installation is not feasible, omit `--install`; the report can validate the full behavioral scope, but strict closure remains pending. Do not disable TLS, override peers or silently replace baselines.
 
-From `ensemble-ui` in PowerShell:
+From `@ilecy/ensemble-ui` in PowerShell:
 
 ```powershell
 $qaTools = Join-Path $env:TEMP 'eui-qa-playwright-1.58.2'

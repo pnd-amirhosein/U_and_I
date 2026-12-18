@@ -4,8 +4,8 @@ import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import {
   EuiAutoComplete, EuiCheckbox, EuiChips, EuiColorPicker, EuiDatepicker, EuiDropdown,
   EuiInput, EuiRadio, EuiRadioGroup, EuiSlider, EuiTextarea, EuiToggle,
-} from 'ensemble-ui/angular';
-import { EuiValueAccessor, euiCheckboxRequired } from 'ensemble-ui/angular/forms';
+} from '@ilecy/ensemble-ui/angular';
+import { EuiValueAccessor, euiCheckboxRequired } from '@ilecy/ensemble-ui/angular/forms';
 
 type Country = { code: string; name: string };
 

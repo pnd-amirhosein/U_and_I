@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import { EuiButton } from 'ensemble-ui/vue'
+import { EuiButton } from '@ilecy/ensemble-ui/vue'
 
 type ButtonSize = 'sm' | 'md' | 'lg'
 type ButtonVariant = 'primary' | 'success' | 'info' | 'warning' | 'danger' | 'neutral'

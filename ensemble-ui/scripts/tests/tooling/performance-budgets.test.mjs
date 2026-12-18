@@ -42,7 +42,7 @@ test('canonical fonts are required, duplicates and over-budget bytes fail',()=>{
     r.files=r.files.filter(f=>f!==font);reconcile(r);failed(r,'published font paths');
 });
 test('monolithic icon chunks, missing output families and missing source icons fail',()=>{
-    const r=fixture();r.icons.architecture='monolithic';r.icons.svgCount=1287;r.icons.registryEntries=100;r.icons.eagerSource.raw=64001;
+    const r=fixture();r.icons.architecture='monolithic';r.icons.svgCount=policy.icons.minimumEntries-1;r.icons.registryEntries=100;r.icons.eagerSource.raw=64001;
     const chunk=r.iconChunkEvidence.find(c=>c.path.startsWith('dist/esm/')&&c.groups[0]==='essential');chunk.groups.push('micro');
     r.iconChunkEvidence=r.iconChunkEvidence.filter(c=>!(c.path.startsWith('dist/cjs/')&&c.groups[0]==='solid'));
     for(const name of ['split icon architecture','icon count','registry completeness','eager icon source','separated icon groups','dist/cjs/ solid chunk','dist/esm/ micro chunk'])failed(r,name);

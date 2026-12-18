@@ -11,8 +11,8 @@ import type { StencilReactComponent } from '@stencil/react-output-target/runtime
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 
-import type { Components } from "ensemble-ui/dist/components";
-import { EuiCalendar as EuiCalendarElement, defineCustomElement as defineEuiCalendar } from "ensemble-ui/dist/components/eui-calendar.js";
+import type { Components } from "@ilecy/ensemble-ui/dist/components";
+import { EuiCalendar as EuiCalendarElement, defineCustomElement as defineEuiCalendar } from "@ilecy/ensemble-ui/dist/components/eui-calendar.js";
 
 export type EuiCalendarEvents = NonNullable<unknown>;
 

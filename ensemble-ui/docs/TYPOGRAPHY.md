@@ -5,7 +5,7 @@ The original 25 typography primitives are unchanged. EUI-5.05 adds three Button 
 ## Runtime configuration
 
 ```ts
-import { createThemeController, createBrandTheme, createTypographyTheme } from 'ensemble-ui/theme';
+import { createThemeController, createBrandTheme, createTypographyTheme } from '@ilecy/ensemble-ui/theme';
 
 const theme = createThemeController(document.documentElement);
 theme.apply({

@@ -68,7 +68,7 @@ Three size-only primitives preserve the existing explicit size variant defaults,
 ## Usage
 
 ```ts
-import { createThemeController, createTypographyTheme } from 'ensemble-ui/theme';
+import { createThemeController, createTypographyTheme } from '@ilecy/ensemble-ui/theme';
 const theme = createThemeController(document.documentElement);
 theme.apply({
     ...createTypographyTheme({ scale: 1.25 }),
