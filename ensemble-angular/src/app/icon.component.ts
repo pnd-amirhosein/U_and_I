@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { EuiIcon } from "ensemble-ui/angular";
+import { EuiIcon } from "@ilecy/ensemble-ui/angular";
 
 
 @Component({
@@ -2209,6 +2209,13 @@ import { EuiIcon } from "ensemble-ui/angular";
 <eui-icon name="x-mark" type="outline"/>
 <eui-icon name="x-mark" type="mini"/>
 <eui-icon name="x-mark" type="micro"/>
+</span>
+<span class="icon-row flex">
+<p class="icon-name">cursor</p>
+<eui-icon name="cursor" type="solid"/>
+<eui-icon name="cursor" type="outline"/>
+<eui-icon name="cursor" type="mini"/>
+<eui-icon name="cursor" type="micro"/>
 </span>
 
 

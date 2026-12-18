@@ -1,7 +1,7 @@
 import { createApp } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 
-import 'ensemble-ui/styles.css';
+import '@ilecy/ensemble-ui/styles.css';
 import './style.css'
 import './pages/page.css'
 import App from './App.vue'

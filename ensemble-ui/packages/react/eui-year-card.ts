@@ -11,9 +11,9 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 
-import { type EuiYearCardCustomEvent } from "ensemble-ui";
-import type { Components } from "ensemble-ui/dist/components";
-import { EuiYearCard as EuiYearCardElement, defineCustomElement as defineEuiYearCard } from "ensemble-ui/dist/components/eui-year-card.js";
+import { type EuiYearCardCustomEvent } from "@ilecy/ensemble-ui";
+import type { Components } from "@ilecy/ensemble-ui/dist/components";
+import { EuiYearCard as EuiYearCardElement, defineCustomElement as defineEuiYearCard } from "@ilecy/ensemble-ui/dist/components/eui-year-card.js";
 
 export type EuiYearCardEvents = { onMonthClick: EventName<EuiYearCardCustomEvent<Date>> };
 

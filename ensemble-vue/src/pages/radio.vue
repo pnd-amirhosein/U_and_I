@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiRadio, EuiRadioGroup } from 'ensemble-ui/vue';
+import { EuiRadio, EuiRadioGroup } from '@ilecy/ensemble-ui/vue';
 
 </script>
 

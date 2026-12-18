@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { EuiToggle } from "ensemble-ui/angular";
+import { EuiToggle } from "@ilecy/ensemble-ui/angular";
 
 @Component({
     selector: 'app-root',

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiDropdown } from 'ensemble-ui/vue'
+import { EuiDropdown } from '@ilecy/ensemble-ui/vue'
 import { fakeProduct } from './fakeData.const'
 
 const data = fakeProduct.products
@@ -58,6 +58,21 @@ const onProductSelected = (event: CustomEvent) => {
 
       <EuiDropdown
         :data="data"
+        displayField="title"
+        defaultValue="Red Nail Polish"
+        @itemSelected="onProductSelected"
+        styleValue="width: 25vw;"
+        placeholder="Search products..."
+      />
+    </span>
+   
+   
+    <span class="flex">
+      <h4 class="title">Compact - Default value</h4>
+
+      <EuiDropdown
+        :data="data"
+        compact
         displayField="title"
         defaultValue="Red Nail Polish"
         @itemSelected="onProductSelected"

@@ -1,6 +1,11 @@
-import { Component, Prop, h, Host, Element, State } from '@stencil/core';
+import { accessibilityLabel, withoutId } from 'packages/core/utils/helpers/accessibility';
+import type { ComponentSize } from 'packages/core/utils/helpers/types';
+import { Component, Prop, h, Host, Element } from '@stencil/core';
+import { clampNumber } from 'packages/core/utils/helpers/values';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
+/** Displays determinate progress using a horizontal indicator. */
 @Component({
     tag: 'eui-progressbar',
     styleUrl: "./progress-bar.scss",
@@ -9,42 +14,39 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 export class EUIProgressbar {
     @Element() hostEl!: HTMLElement;
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
-    @Prop() size: "sm" | "md" | "lg" = "md";
+    /** Visual size on the shared sm, md and lg scale. */
+    @Prop() size: ComponentSize = "md";
+    /** Determinate progress ratio from 0 to 1, not a percentage from 0 to 100. */
     @Prop() value: number = 0;
 
-    @State() value_state: number = 0
-
     render() {
-        if (0 > this.value || this.value > 1) throw "Value must be between 0 and 1!"
-        else this.value_state = this.value;
+        // One finite percentage owns both the visual fill and accessible value.
+        const percent = Number((clampNumber(this.value, 0, 1) * 100).toPrecision(15));
+        const size = this.size === 'sm' || this.size === 'lg' ? this.size : 'md';
 
-        const attrs = Array.from(this.hostEl.attributes)
-            .filter(attr => ![
-                'class',
-                'styleValue',
-                'nativeAttrs',
-                'size',
-                'value'
-            ].includes(attr.name))
-            .reduce((acc, attr) => {
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['size', 'value']);
 
-                acc[attr.name] = attr.value;
-                return acc;
-            }, {} as Record<string, string>);
-
+        const merged = { ...attrs, ...this.nativeAttrs };
+        const semantic = Object.fromEntries(Object.entries(merged).filter(([key]) => key.startsWith('aria-')));
+        const visual = Object.fromEntries(Object.entries(withoutId(merged)).filter(([key]) => !key.startsWith('aria-') && key !== 'role' && key !== 'tabindex'));
+        if (typeof this.nativeAttrs?.id === 'string' && this.nativeAttrs.id !== this.hostEl.id) visual.id = this.nativeAttrs.id;
         return (
-            <Host>
+            <Host {...semantic} role="progressbar"
+                aria-label={semantic['aria-label'] ?? (semantic['aria-labelledby'] ? undefined : accessibilityLabel(this.hostEl, 'progress'))}
+                aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
                 <div
-                    style={this.styleValue ? parseStyleString(this.styleValue) : undefined}
-                    {...attrs} {...this.nativeAttrs}
+                    style={parseStyleString(this.styleValue)}
+                    {...visual}
                     class={{
                         prg: true,
-                        [`prg--${this.size}`]: true,
+                        [`prg--${size}`]: true,
                         'prg--bar': true
                     }}>
-                    <div class="prg--value" style={{ "width": this.value_state * 100 + "%" }}></div>
+                    <div class="prg--value" style={{ "width": percent + "%" }}></div>
                 </div>
             </Host>
         );

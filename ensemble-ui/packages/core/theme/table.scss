@@ -1,9 +1,11 @@
+@use "./color-scheme" as scheme;
+
 .eui--table {
     border: 1px solid var(--color-neutral-200);
     border-radius: var(--radius-lg);
     border-spacing: 0;
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.dark {
         border: 1px solid var(--color-neutral-500);
     }
 
@@ -16,7 +18,7 @@
         &:hover {
             background-color: var(--color-neutral-100);
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.dark {
                 background-color: var(--color-neutral-700);
             }
         }
@@ -29,12 +31,12 @@
             content: '';
             position: absolute;
             bottom: 0px;
-            right: -1px;
+            inset-inline-end: -1px;
             height: 1px;
             width: calc(100% + 2px);
             background: var(--color-neutral-200);
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.dark {
                 background: var(--color-neutral-500);
             }
         }
@@ -50,12 +52,12 @@
                 content: '';
                 position: absolute;
                 bottom: 0px;
-                right: -1px;
+                inset-inline-end: -1px;
                 height: 1px;
                 width: calc(100% + 2px);
                 background: var(--color-neutral-200);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     background: var(--color-neutral-500);
                 }
             }
@@ -72,12 +74,12 @@
                 content: '';
                 position: absolute;
                 bottom: 0px;
-                right: -1px;
+                inset-inline-end: -1px;
                 height: 1px;
                 width: calc(100% + 2px);
                 background: var(--color-neutral-200);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     background: var(--color-neutral-500);
                 }
             }
@@ -93,12 +95,12 @@
                     content: '';
                     position: absolute;
                     bottom: -1px;
-                    right: 0px;
+                    inset-inline-end: 0px;
                     width: 1px;
                     height: calc(100% + 2px);
                     background: var(--color-neutral-200);
 
-                    @media (prefers-color-scheme: dark) {
+                    @include scheme.dark {
                         background: var(--color-neutral-500);
                     }
                 }
@@ -114,12 +116,12 @@
                 content: '';
                 position: absolute;
                 bottom: 0px;
-                right: -1px;
+                inset-inline-end: -1px;
                 height: 1px;
                 width: calc(100% + 2px);
                 background: var(--color-neutral-100);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     background: var(--color-neutral-500);
                 }
             }
@@ -128,7 +130,7 @@
         tbody tr:nth-child(even) {
             background-color: var(--color-neutral-100);
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.dark {
                 background-color: var(--color-neutral-700);
             }
         }

@@ -11,13 +11,14 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 
-import { type EuiTextareaCustomEvent } from "ensemble-ui";
-import type { Components } from "ensemble-ui/dist/components";
-import { EuiTextarea as EuiTextareaElement, defineCustomElement as defineEuiTextarea } from "ensemble-ui/dist/components/eui-textarea.js";
+import { type EuiTextareaCustomEvent } from "@ilecy/ensemble-ui";
+import type { Components } from "@ilecy/ensemble-ui/dist/components";
+import { EuiTextarea as EuiTextareaElement, defineCustomElement as defineEuiTextarea } from "@ilecy/ensemble-ui/dist/components/eui-textarea.js";
 
 export type EuiTextareaEvents = {
     onClear: EventName<EuiTextareaCustomEvent<any>>,
     onChange: EventName<EuiTextareaCustomEvent<any>>,
+    onValueChange: EventName<EuiTextareaCustomEvent<string>>,
     onKeyUp: EventName<EuiTextareaCustomEvent<any>>,
     onKeyDown: EventName<EuiTextareaCustomEvent<any>>,
     onKeyPress: EventName<EuiTextareaCustomEvent<any>>
@@ -31,6 +32,7 @@ export const EuiTextarea: StencilReactComponent<EuiTextareaElement, EuiTextareaE
     events: {
         onClear: 'clear',
         onChange: 'change',
+        onValueChange: 'valueChange',
         onKeyUp: 'keyUp',
         onKeyDown: 'keyDown',
         onKeyPress: 'keyPress'

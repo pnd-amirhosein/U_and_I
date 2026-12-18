@@ -1,19 +1,50 @@
-import { EuiInput } from 'ensemble-ui/react'
+import { useState } from 'react'
+import { EuiInput, EuiButton } from '@ilecy/ensemble-ui/react'
+import { useEuiField } from '@ilecy/ensemble-ui/react/forms'
+
+const successValidation = {
+  custom: (value: string): boolean | string => value.trim().length > 0 || 'Enter a value.'
+}
 
 export default function InputPage() {
-  const sell = '1'
-
-  const checkMate = (value: unknown): boolean => {
-    return !value
-  }
+  const [name, setName] = useState('')
+  const [touched, setTouched] = useState(false)
+  const nameField = useEuiField('eui-input', {
+    value: name,
+    onChange: setName,
+    onTouched: () => setTouched(true),
+  })
 
   return (
     <div className="doc">
 
       <span className="flex">
+        <h4 className="title">Controlled React Forms field</h4>
+        <EuiInput
+          {...nameField.fieldProps}
+          styleValue="width:25vw;"
+          nativeAttrs={{ placeholder: 'Enter a name', 'aria-label': 'Name' }}
+        />
+        <span>Accepted value: {name || '(empty)'} · {touched ? 'Touched' : 'Untouched'}</span>
+        <EuiButton onClick={() => void nameField.focus()}>Focus</EuiButton>
+        <EuiButton onClick={() => { setName(''); setTouched(false) }}>Reset</EuiButton>
+      </span>
+
+      <span className="flex">
         <h4 className="title">Simple Input</h4>
 
         <EuiInput
+          styleValue="width:25vw;"
+          nativeAttrs={{ "placeHolder": "simple input" }}
+        />
+      </span>
+
+
+      <span className="flex">
+        <h4 className="title">Compact Input</h4>
+
+        <EuiInput
+          compact
           styleValue="width:25vw;"
           nativeAttrs={{ "placeHolder": "simple input" }}
         />
@@ -59,9 +90,8 @@ export default function InputPage() {
         <EuiInput
           styleValue="width:25vw;"
           type="text"
-          validation={{
-            custom: checkMate(sell),
-          }}
+          value="Ready"
+          validation={successValidation}
           alert={{
             message: 'There is a success!',
             type: 'success',

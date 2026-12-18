@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.76",
+  "runtimeSourceSHA256": {
+    "packages/core/utils/helpers/overlayPosition.ts": "f860cc3d44e971068a5bbe8adb22960a343b1d25f5e083f4720aa4df107a7b82",
+    "packages/core/utils/helpers/lifecycle.ts": "c936cab989fb15bab7a278617a2ab73c9761ae92da9a3de85427eec598b1d65b"
+  },
+  "method": "Actual source positioner and CleanupScope, mocked observer, geometry and style assignment proxy. Initial positioning counted separately. Microtask checkpoints are not browser frames. No real Floating UI, theme mirroring, DOM layout or latency measurements.",
+  "results": [
+    {
+      "name": "single-notification",
+      "notifications": 1,
+      "batch": 1,
+      "changing": false,
+      "initial": {
+        "measurements": 1,
+        "widthReads": 1,
+        "styleAssignments": 7,
+        "observerDisposals": 0
+      },
+      "operations": {
+        "measurements": 1,
+        "widthReads": 1,
+        "styleAssignments": 4,
+        "observerDisposals": 0
+      },
+      "finalGeometry": {
+        "position": "absolute",
+        "zIndex": "9999",
+        "visibility": "visible",
+        "width": "120px",
+        "left": "10px",
+        "top": "20px"
+      },
+      "observerDisposals": 1,
+      "staleCallbackAfterClose": "ignored"
+    },
+    {
+      "name": "stable-burst",
+      "notifications": 1000,
+      "batch": 1000,
+      "changing": false,
+      "initial": {
+        "measurements": 1,
+        "widthReads": 1,
+        "styleAssignments": 7,
+        "observerDisposals": 0
+      },
+      "operations": {
+        "measurements": 1000,
+        "widthReads": 1000,
+        "styleAssignments": 1003,
+        "observerDisposals": 0
+      },
+      "finalGeometry": {
+        "position": "absolute",
+        "zIndex": "9999",
+        "visibility": "visible",
+        "width": "120px",
+        "left": "10px",
+        "top": "20px"
+      },
+      "observerDisposals": 1,
+      "staleCallbackAfterClose": "ignored"
+    },
+    {
+      "name": "changing-batches",
+      "notifications": 1000,
+      "batch": 10,
+      "changing": true,
+      "initial": {
+        "measurements": 1,
+        "widthReads": 1,
+        "styleAssignments": 7,
+        "observerDisposals": 0
+      },
+      "operations": {
+        "measurements": 1000,
+        "widthReads": 1000,
+        "styleAssignments": 1300,
+        "observerDisposals": 0
+      },
+      "finalGeometry": {
+        "position": "absolute",
+        "zIndex": "9999",
+        "visibility": "visible",
+        "width": "1120px",
+        "left": "1010px",
+        "top": "20px"
+      },
+      "observerDisposals": 1,
+      "staleCallbackAfterClose": "ignored"
+    },
+    {
+      "name": "stable-separate-checkpoints",
+      "notifications": 1000,
+      "batch": 1,
+      "changing": false,
+      "initial": {
+        "measurements": 1,
+        "widthReads": 1,
+        "styleAssignments": 7,
+        "observerDisposals": 0
+      },
+      "operations": {
+        "measurements": 1000,
+        "widthReads": 1000,
+        "styleAssignments": 4000,
+        "observerDisposals": 0
+      },
+      "finalGeometry": {
+        "position": "absolute",
+        "zIndex": "9999",
+        "visibility": "visible",
+        "width": "120px",
+        "left": "10px",
+        "top": "20px"
+      },
+      "observerDisposals": 1,
+      "staleCallbackAfterClose": "ignored"
+    }
+  ]
+}

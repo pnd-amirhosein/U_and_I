@@ -1,75 +1,64 @@
-# React + TypeScript + Vite
+# Ensemble React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React playground demonstrating EUI through its generated React wrapper components and React-specific value and event patterns.
 
-Currently, two official plugins are available:
+Part of [Ensemble UI](https://github.com/Ensemble-UI), a product developed by ILECY.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Looking to use EUI in your own application?** Visit the [Ensemble-ui core repository](https://github.com/Ensemble-UI/Ensemble-ui) for installation, the full component API and examples. Install the unified library from [npm](https://www.npmjs.com/package/@ilecy/ensemble-ui), not this playground.
 
-## React Compiler
+## Explore the playground
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Select a component from **Explore components** on the home page.
+- Try its variants, inputs, selections, controls and interaction examples.
+- Use the theme playground on the home page to explore available color schemes and customization.
+- Return to the home page to switch between examples.
 
-## Expanding the ESLint configuration
+**Stack:** React 19, TypeScript, Vite, React Router.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Run locally
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+This playground is a local debugger for the EUI source. It requires the core repository through its existing `file:../ensemble-ui` dependency; it does not install EUI from npm. No other playground checkout is needed.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Clone the core and this playground as lowercase sibling directories, then install their locked dependencies:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/Ensemble-UI/Ensemble-ui.git ensemble-ui
+git clone https://github.com/Ensemble-UI/Ensemble-react.git ensemble-react
+(cd ensemble-ui && npm ci --ignore-scripts)
+(cd ensemble-react && npm ci --ignore-scripts)
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+If you already have a compatible local checkout, reuse it.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+From its `ensemble-ui/` directory, run:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run dev:react
 ```
+
+Open the URL printed by the server (usually [http://localhost:5173](http://localhost:5173)). Stop the server with Ctrl+C. Keep the development server on localhost.
+
+The producer command builds core and React output, refreshes the local package link and clears Vite caches. Import wrappers from `@ilecy/ensemble-ui/react`; use typed wrapper events and the optional forms hook where appropriate.
+
+Once the local library and relevant adapter are built and synchronized, the following commands can also be run from `ensemble-react/`:
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the local playground. |
+| `npm run build` | Compile the playground for production output. |
+| `npm run preview` | Preview the production build locally. |
+| `npm run lint` | Run the React app’s ESLint checks. |
+
+## Where to look
+
+- `src/pages/` — component demo implementations.
+- `src/App.tsx` — application entry or navigation configuration.
+- `src/react-contracts.tsx` — integration setup or representative framework contracts.
+
+This repository contains showcase code, not the core component implementation. Report core behavior or public API issues in [Ensemble-ui](https://github.com/Ensemble-UI/Ensemble-ui); report showcase-specific problems here. Include the versions and a reproducible example.
+
+## License and attribution
+
+The EUI library used by this playground is distributed under MIT; see the [core repository's license and third-party notices](https://github.com/Ensemble-UI/Ensemble-ui). The playground's own code and assets are governed by its applicable license and third-party notices; the library license does not automatically cover all showcase assets.
+
+**Ensemble UI — an ILECY product.**

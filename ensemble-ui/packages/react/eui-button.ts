@@ -11,8 +11,8 @@ import type { StencilReactComponent } from '@stencil/react-output-target/runtime
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 
-import type { Components } from "ensemble-ui/dist/components";
-import { EuiButton as EuiButtonElement, defineCustomElement as defineEuiButton } from "ensemble-ui/dist/components/eui-button.js";
+import type { Components } from "@ilecy/ensemble-ui/dist/components";
+import { EuiButton as EuiButtonElement, defineCustomElement as defineEuiButton } from "@ilecy/ensemble-ui/dist/components/eui-button.js";
 
 export type EuiButtonEvents = NonNullable<unknown>;
 

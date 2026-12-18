@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiEmptyState } from 'ensemble-ui/vue';
+import { EuiEmptyState } from '@ilecy/ensemble-ui/vue';
 
 
 const test = () => {

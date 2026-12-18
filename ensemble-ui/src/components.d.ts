@@ -5,671 +5,1818 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { Alert, BreadcrumbData, CalendarEventType, FeedData, HolidayEventType, TabData, TreeData, Validation } from "../packages/core/utils/helpers/types";
+import { Alert, BreadcrumbData, CalendarEventType, CheckboxValue, ComponentSize, FeedData, HolidayEventType, Orientation, TabData, TreeData, Validation, ValidationDisplay, ValidationResult, ValueMode } from "../packages/core/utils/helpers/types";
 import { CalendarViewEnum, FeedMode } from "../packages/core/utils/helpers/enums";
 import { ToggleItem } from "./components/toggle/toggle";
-export { Alert, BreadcrumbData, CalendarEventType, FeedData, HolidayEventType, TabData, TreeData, Validation } from "../packages/core/utils/helpers/types";
+export { Alert, BreadcrumbData, CalendarEventType, CheckboxValue, ComponentSize, FeedData, HolidayEventType, Orientation, TabData, TreeData, Validation, ValidationDisplay, ValidationResult, ValueMode } from "../packages/core/utils/helpers/types";
 export { CalendarViewEnum, FeedMode } from "../packages/core/utils/helpers/enums";
 export { ToggleItem } from "./components/toggle/toggle";
 export namespace Components {
+    /**
+     * Suggests matching items as the user types, with application-provided asynchronous suggestions.
+     */
     interface EuiAutoComplete {
+        /**
+          * Request an empty selection and cancel outstanding suggestion work.
+         */
+        "clearValue": () => Promise<void>;
+        /**
+          * Close suggestions and invalidate any pending fetch.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Initial uncontrolled selection.
+         */
+        "defaultValue"?: unknown;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Property path used to derive the display label from an item object.
+         */
         "displayField"?: string;
+        /**
+          * Asynchronous callback receiving the typed query and returning matching items; obsolete responses are ignored.
+         */
         "fetchSuggestions"?: (query: string) => Promise<any[]>;
+        /**
+          * ID of the associated native form, allowing association outside the form element.
+         */
+        "form"?: string;
+        /**
+          * Pending work; does not lock editable text/search controls.
+          * @default false
+         */
+        "loading": boolean;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Fetch suggestions for the current query unless already open or fetching.
+         */
+        "open": () => Promise<void>;
+        /**
+          * Hint displayed when the text editor is empty; not a replacement for an accessible label.
           * @default ''
          */
         "placeholder": string;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Enables the component’s native required-value constraint; the accepted domain value determines validity.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Focus the internal text control when enabled.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
+        /**
+          * Selected item; null clears. Set as a DOM property.
+         */
+        "value"?: unknown;
     }
+    /**
+     * Displays compact status, text, count or icon indicators.
+     */
     interface EuiBadge {
         /**
+          * Badge color and border treatment.
           * @default 'primary'
          */
         "color": 'primary' | 'success' | 'warning' | 'danger' | 'outline' | 'outline-filled' | 'pending';
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Badge content presentation: blank, icon, number, text-icon or text.
           * @default 'blank'
          */
         "type": 'blank' | 'icon' | 'number' | 'text-icon' | 'text';
     }
+    /**
+     * Displays a path of navigation items and reports item selection.
+     */
     interface EuiBreadcrumb {
         /**
+          * Ordered breadcrumb entries with id, title and optional icon/action.
           * @default undefined
          */
         "data"?: BreadcrumbData[];
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
+    /**
+     * Triggers actions through a styled button with size, mode, variant, disabled and loading options.
+     */
     interface EuiButton {
         /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Pending action; blocks repeat activation.
+          * @default false
+         */
+        "loading": boolean;
+        /**
+          * Button surface treatment: normal, outline or text-button.
           * @default "normal"
          */
         "mode": "normal" | "outline" | "text-button";
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Visual size on the shared sm, md and lg scale.
           * @default "md"
          */
-        "size": "sm" | "md" | "lg";
+        "size": ComponentSize;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Semantic button color treatment.
           * @default 'primary'
          */
         "variant": 'primary' | 'danger' | 'success' | 'warning' | 'neutral' | 'info';
     }
+    /**
+     * Displays calendar dates and events across its supported calendar views.
+     */
     interface EuiCalendar {
         /**
+          * Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days.
           * @default []
          */
         "calendarEvents": CalendarEventType[];
         /**
+          * Calendar view granularity: year, month, week or day.
           * @default CalendarViewEnum.year
          */
         "calendarViewMode": CalendarViewEnum;
         /**
+          * Holiday dataset selection: none, international, persian or both.
           * @default "none"
          */
         "holidayEventType": HolidayEventType;
         /**
+          * Enables calendar navigation or selection interactions for this component.
           * @default true
          */
         "interactive": boolean;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Calendar navigation and selection context, initialized to the current date.
           * @default new Date()
          */
         "selectedDate": Date;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
+    /**
+     * Displays calendar header controls for navigating dates and changing the view.
+     */
     interface EuiCalendarHeader {
         /**
+          * Calendar view granularity: year, month, week or day.
           * @default CalendarViewEnum.year
          */
         "calendarViewMode": CalendarViewEnum;
         /**
+          * Enables calendar navigation or selection interactions for this component.
           * @default true
          */
         "interactive": boolean;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Date displayed in the header and used for navigation context.
+         */
         "selectedDate"?: Date;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
+    /**
+     * Provides date navigation controls for the selected calendar view.
+     */
     interface EuiCalendarNavigator {
         /**
+          * Calendar view granularity: year, month, week or day.
           * @default CalendarViewEnum.year
          */
         "calendarViewMode": CalendarViewEnum;
         /**
+          * Enables calendar navigation or selection interactions for this component.
           * @default true
          */
         "interactive": boolean;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Date used as the navigation starting point.
           * @default new Date()
          */
         "selectedDate": Date;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
+    /**
+     * Groups content in a card with optional image and layout variations.
+     */
     interface EuiCard {
         /**
+          * Image source used by the card layout.
           * @default ""
          */
         "img": string;
         /**
+          * Card presentation: classic, belt, lollipop, gem or flag.
           * @default 'classic'
          */
         "mode": "classic" | "belt" | "lollipop" | "gem" | "flag";
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Horizontal or vertical layout axis.
           * @default "vertical"
          */
-        "orientation": "horizontal" | "vertical";
+        "orientation": Orientation;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
+    /**
+     * Cycles through configurable checkbox states for selection and form input.
+     */
     interface EuiCheckbox {
         /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: CheckboxValue;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * ID of the associated native form, allowing association outside the form element.
+         */
+        "form"?: string;
+        /**
+          * Filled or outlined checkbox appearance.
           * @default "fill"
          */
         "mode": "fill" | "outline";
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Requires the accepted checkbox state to be the string true for native form validity.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Visual size on the shared sm, md and lg scale.
           * @default "md"
          */
-        "size": "sm" | "md" | "lg";
+        "size": ComponentSize;
         /**
+          * Ordered cycle of supported checkbox states; invalid or duplicate entries are normalized.
           * @default ['null', 'false', 'partial', 'true']
          */
-        "states": Array<'null' | 'false' | 'partial' | 'true'>;
+        "states": Array<CheckboxValue>;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Accepted checkbox state, one of the strings null, false, partial or true; not a JavaScript boolean or null.
           * @default 'null'
          */
-        "value": 'null' | 'false' | 'partial' | 'true';
+        "value": CheckboxValue;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
+    /**
+     * Edits a collection of selected items with optional suggestions.
+     */
     interface EuiChips {
         /**
+          * Request an empty selection array, not merely an empty search query.
+         */
+        "clearValue": () => Promise<void>;
+        /**
+          * Close both owned popups without changing the selection.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Available options used to populate and filter the suggestion menu.
           * @default []
          */
         "data": any[];
+        /**
+          * Initial selected items in uncontrolled mode; subsequent changes are not a reset.
+         */
+        "defaultValue"?: unknown[];
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Property path used to derive the display label from an item object.
+         */
         "displayField"?: string;
+        /**
+          * ID of the associated native form, allowing association outside the form element.
+         */
+        "form"?: string;
+        /**
+          * Pending work; does not lock editable text/search controls.
+          * @default false
+         */
+        "loading": boolean;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Open the suggestions list (not the selected-items counter menu).
+         */
+        "open": () => Promise<void>;
+        /**
+          * Hint displayed when the text editor is empty; not a replacement for an accessible label.
           * @default ''
          */
         "placeholder": string;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Enables the component’s native required-value constraint; the accepted domain value determines validity.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Focus the search input when enabled.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Current suggestion collection, managed and replaced by the component while interacting.
           * @default []
          */
         "suggestions": any[];
+        /**
+          * Accepted selected-item array. Providing it at initialization selects controlled ownership; use a replacement array for updates.
+         */
+        "value"?: unknown[];
     }
+    /**
+     * Selects a color through a configurable picker interface.
+     */
     interface EuiColorPicker {
         /**
+          * Close the editor and discard its unconfirmed draft.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Initial confirmed hex color in uncontrolled mode; invalid values leave the existing color unchanged.
+         */
+        "defaultValue"?: string;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * ID of the associated native form, allowing association outside the form element.
+         */
+        "form"?: string;
+        /**
+          * Picker presentation: compact, standard or full.
           * @default "compact"
          */
         "mode": "compact" | "standard" | "full";
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Open the editor using the last confirmed color.
+         */
+        "open": () => Promise<void>;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Enables the component’s native required-value constraint; the accepted domain value determines validity.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
+        /**
+          * Accepted confirmed hex color. Valid three- or six-digit hex is normalized to uppercase six-digit form; a defined initial value enables controlled ownership.
+         */
+        "value"?: string;
     }
+    /**
+     * Selects a date through an editor and calendar popup.
+     */
     interface EuiDatepicker {
         /**
+          * Request an empty selection and close the popup.
+         */
+        "clearValue": () => Promise<void>;
+        /**
+          * Close the popup and dispose its resources, even when locked.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Legacy navigation and selection date; updates apply when managed selection is not enabled.
           * @default new Date()
          */
         "date": Date;
         /**
+          * Initial selected Date or null in uncontrolled managed selection mode.
+         */
+        "defaultSelection"?: Date | null;
+        /**
+          * Legacy string property retained for compatibility; it does not initialize a managed Date selection. Use defaultSelection.
           * @default ''
          */
         "defaultValue": string;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Legacy display-field property retained for compatibility; managed date labels are derived from Dates.
+         */
         "displayField"?: string;
+        /**
+          * ID of the associated native form, allowing association outside the form element.
+         */
+        "form"?: string;
+        /**
+          * Pending work; does not lock the control.
+          * @default false
+         */
+        "loading": boolean;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Hides the editor’s clear action without changing its accepted value.
           * @default false
          */
         "noClearButton": boolean;
         /**
+          * Open the popup if available; repeated calls leave an open popup unchanged.
+         */
+        "open": () => Promise<void>;
+        /**
+          * Hint displayed when the text editor is empty; not a replacement for an accessible label.
           * @default ''
          */
         "placeholder": string;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Enables the component’s native required-value constraint; the accepted domain value determines validity.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Focus the internal text control when enabled.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Legacy mutable suggestions collection; cleared by Datepicker interactions rather than used as the calendar’s option source.
           * @default []
          */
         "suggestions": any[];
+        /**
+          * Accepted selected Date or null. A defined initial value enables controlled ownership; invalid dates are treated as empty.
+         */
+        "value"?: Date | null;
     }
+    /**
+     * Displays a calendar day and its time-based event layout.
+     */
     interface EuiDayView {
         /**
+          * Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days.
           * @default []
          */
         "calendarEvents": CalendarEventType[];
+        /**
+          * Zero-based day-of-month fallback used when selectedDate is not valid.
+         */
         "day": number;
         /**
+          * Holiday dataset selection: none, international, persian or both.
           * @default "none"
          */
         "holidayEventType": HolidayEventType;
         /**
+          * Enables calendar navigation or selection interactions for this component.
           * @default true
          */
         "interactive": boolean;
+        /**
+          * Zero-based Gregorian month index (January is 0).
+         */
         "month": number;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Date used to render the day timeline; invalid or absent dates fall back to the date parts.
+         */
         "selectedDate": Date;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
+        /**
+          * Week context supplied by the Calendar; day rendering uses selectedDate or the year/month/day fallback.
+         */
         "week": number;
+        /**
+          * Gregorian calendar year used to construct the displayed dates.
+         */
         "year": number;
     }
+    /**
+     * Displays a set of years for decade-level calendar selection.
+     */
     interface EuiDecadeCard {
         /**
+          * Holiday dataset selection: none, international, persian or both.
           * @default "none"
          */
         "holidayEventType": HolidayEventType;
         /**
+          * Enables calendar navigation or selection interactions for this component.
           * @default true
          */
         "interactive": boolean;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Date used to derive the current decade and selected year.
+         */
         "selectedDate"?: Date;
         /**
+          * Displays the card’s heading when true.
           * @default true
          */
         "showHeader": boolean;
+        /**
+          * Optional first year of the displayed decade; otherwise derived from the current date.
+         */
         "startingYear"?: number;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
+    /**
+     * Presents a message with body and footer content in a dialogue.
+     */
     interface EuiDialogue {
         /**
+          * Text displayed in the dialogue heading.
           * @default "MESSAGE!"
          */
         "headerMessage": string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Semantic color treatment for the dialogue.
           * @default 'primary'
          */
         "variant": 'primary' | 'danger' | 'success' | 'warning' | 'info';
     }
+    /**
+     * Selects an item from a supplied collection using an editor and popup list.
+     */
     interface EuiDropdown {
         /**
+          * Request an empty selection and close the popup.
+         */
+        "clearValue": () => Promise<void>;
+        /**
+          * Close the popup and dispose its resources, even when locked.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Uses the compact visual layout.
+          * @default false
+         */
+        "compact"?: boolean;
+        /**
+          * Collection of selectable items used for filtering and selection.
           * @default []
          */
         "data": any[];
         /**
+          * Initial uncontrolled selection.
+         */
+        "defaultSelection"?: unknown;
+        /**
+          * Legacy initial or updated display text, ignored in managed selection mode; use defaultSelection for an initial domain item.
           * @default ''
          */
         "defaultValue": string;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Property path used to derive the display label from an item object.
+         */
         "displayField"?: string;
+        /**
+          * ID of the associated native form, allowing association outside the form element.
+         */
+        "form"?: string;
+        /**
+          * Pending work; does not lock editable text/search controls.
+          * @default false
+         */
+        "loading": boolean;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Hides the editor’s clear action without changing its accepted value.
           * @default false
          */
         "noClearButton": boolean;
         /**
+          * Open the popup if available; repeated calls leave an open popup unchanged.
+         */
+        "open": () => Promise<void>;
+        /**
+          * Hint displayed when the text editor is empty; not a replacement for an accessible label.
           * @default ''
          */
         "placeholder": string;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Enables the component’s native required-value constraint; the accepted domain value determines validity.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Focus the internal text control when enabled.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Current filtered suggestion collection, maintained by the component during interaction.
           * @default []
          */
         "suggestions": any[];
+        /**
+          * Selected item; null clears. Set as a DOM property.
+         */
+        "value"?: unknown;
     }
+    /**
+     * Presents an empty-content message with optional icon and action buttons.
+     */
     interface EuiEmptyState {
+        /**
+          * Name of the icon displayed above the empty-state content.
+         */
         "icon"?: string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Label of the optional primary action.
+         */
         "primaryAction"?: string;
+        /**
+          * Label of the optional secondary action.
+         */
         "secondaryAction"?: string;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
+    /**
+     * Displays supplied feed entries using the selected feed presentation mode.
+     */
     interface EuiFeed {
         /**
+          * Feed entries with Title, description and optional icon, avatar, dates and career information.
           * @default [{ Title: "placeholder", description: "A placeholder description for" }]
          */
         "data": FeedData[];
         /**
+          * Feed presentation: timeLine, events, comment or career.
           * @default FeedMode.timeLine
          */
         "mode": FeedMode;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
+    /**
+     * Displays an icon by name and artwork variant from the EUI icon registry.
+     */
     interface EuiIcon {
         /**
+          * Name of the artwork in the EUI icon registry.
           * @default ''
          */
         "name": string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Icon artwork variant: solid, outline, mini or micro.
           * @default 'micro'
          */
         "type": 'solid' | 'outline' | 'mini' | 'micro';
     }
+    /**
+     * Edits a single-line input value with validation and interaction-state options.
+     */
     interface EuiInput {
         /**
+          * Fallback validation feedback configuration with a message and danger or success type.
           * @default { message: "There's an error!", type: "danger" }
          */
         "alert": Alert;
+        /**
+          * Request an empty text value, respecting interaction locks and ownership.
+         */
+        "clearValue": () => Promise<void>;
+        /**
+          * Uses the compact visual layout.
+          * @default false
+         */
+        "compact"?: boolean;
+        /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: string;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Optional error text override, including an intentional empty string.
+         */
+        "errorMessage"?: string;
+        /**
+          * External invalid state; false never overrides a failed local rule.
+          * @default false
+         */
+        "invalid": boolean;
+        /**
+          * Pending work; does not lock editable text/search controls.
+          * @default false
+         */
+        "loading": boolean;
+        /**
+          * Upper numeric bound used by number-mode step actions.
+         */
         "max"?: number;
+        /**
+          * Lower numeric bound used by number-mode step actions.
+         */
         "min"?: number;
         /**
+          * Input surface treatment: normal, outline or text-input.
           * @default 'normal'
          */
         "mode": 'normal' | 'outline' | 'text-input';
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Hides the editor’s clear action without changing its accepted value.
           * @default false
          */
         "noClearButton": boolean;
         /**
+          * Hint displayed when the text editor is empty; not a replacement for an accessible label.
           * @default ''
          */
         "placeholder": string;
         /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Focus the native text control when enabled. Readonly controls may be focused.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Allows the clear action for nonempty editable content unless noClearButton suppresses it.
           * @default true
          */
         "showClear"?: boolean;
         /**
+          * Numeric increment used by number-mode step actions.
           * @default 1
          */
         "step": number;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Native input type; number and password also enable component-specific controls.
           * @default 'text'
          */
         "type": HTMLInputElement['type'];
+        /**
+          * Evaluate the accepted value and reveal feedback without emitting a blur or value event.
+         */
+        "validate": () => Promise<ValidationResult>;
+        /**
+          * Synchronous text validation rules, including required, length, pattern and custom callback checks.
+         */
         "validation"?: Validation;
+        /**
+          * Show local feedback immediately or after the first enabled blur.
+          * @default 'immediate'
+         */
+        "validationDisplay": ValidationDisplay;
         /**
           * External value prop (mutable so it can be updated from parent)
           * @default ''
          */
         "value": string;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
+    /**
+     * Displays a numeric value within a circular range indicator.
+     */
     interface EuiKnob {
         /**
+          * Displays the numeric indicator with a percent presentation.
           * @default false
          */
         "isPercent": boolean;
         /**
+          * Upper bound of the displayed numeric range.
           * @default 100
          */
         "max": number;
         /**
+          * Lower bound of the displayed numeric range.
           * @default 0
          */
         "min": number;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Numeric value displayed within the min/max range; this is a display-only indicator.
           * @default 75
          */
         "value": number;
     }
+    /**
+     * Displays a compact month grid for date selection.
+     */
     interface EuiMonthCard {
         /**
+          * Holiday dataset selection: none, international, persian or both.
           * @default "none"
          */
         "holidayEventType": HolidayEventType;
         /**
+          * Enables calendar navigation or selection interactions for this component.
           * @default true
          */
         "interactive": boolean;
+        /**
+          * Zero-based Gregorian month index (January is 0).
+         */
         "month": number;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Initial selected day, or externally owned highlight when selectionControlled is true.
+         */
         "selectedDate"?: Date;
         /**
+          * When true, the parent owns the selected day (undefined means empty).
+          * @default false
+         */
+        "selectionControlled": boolean;
+        /**
+          * Displays the card’s heading when true.
           * @default true
          */
         "showHeader": boolean;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
+        /**
+          * Gregorian calendar year used to construct the displayed dates.
+         */
         "year": number;
     }
+    /**
+     * Displays a month grid with calendar event membership.
+     */
     interface EuiMonthView {
         /**
+          * Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days.
           * @default []
          */
         "calendarEvents": CalendarEventType[];
         /**
+          * Holiday dataset selection: none, international, persian or both.
           * @default "none"
          */
         "holidayEventType": HolidayEventType;
         /**
+          * Enables calendar navigation or selection interactions for this component.
           * @default true
          */
         "interactive": boolean;
+        /**
+          * Zero-based Gregorian month index (January is 0).
+         */
         "month": number;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Date used as the current selection or navigation context for this calendar component.
+         */
         "selectedDate"?: Date;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
+        /**
+          * Gregorian calendar year used to construct the displayed dates.
+         */
         "year": number;
     }
+    /**
+     * Provides page selection controls for a collection split into pages.
+     */
     interface EuiPaginator {
         /**
+          * Legacy initial one-based page number; defaultValue takes precedence in uncontrolled mode.
+          * @deprecated Use value for the current page.
           * @default 1
          */
         "defaultCurrentPage": number;
         /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: number;
+        /**
+          * Prevents user activation and value changes; external property writes remain available.
           * @default false
          */
         "disabled": boolean;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Total page count; normalized to an integer of at least one.
           * @default 1
          */
         "totalPages": number;
+        /**
+          * One-based current page. Uses legacy mutable behavior in v0.0.18.
+         */
+        "value"?: number;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
+    /**
+     * Displays determinate progress using a horizontal indicator.
+     */
     interface EuiProgressbar {
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Visual size on the shared sm, md and lg scale.
           * @default "md"
          */
-        "size": "sm" | "md" | "lg";
+        "size": ComponentSize;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Determinate progress ratio from 0 to 1, not a percentage from 0 to 100.
           * @default 0
          */
         "value": number;
     }
+    /**
+     * Displays a selectable radio option, commonly composed inside Radio Group.
+     */
     interface EuiRadio {
         /**
+          * Whether this radio option is selected.
           * @default false
          */
         "checked": boolean;
         /**
+          * Prevents user activation and value changes; external property writes remain available.
           * @default false
          */
         "disabled": boolean;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
+        /**
+          * String domain value identifying the radio option.
+         */
         "value": string;
     }
+    /**
+     * Coordinates selection among radio options and exposes the selected form value.
+     */
     interface EuiRadioGroup {
         /**
+          * Legacy layout axis; orientation takes precedence when supplied.
+          * @deprecated Use orientation.
           * @default "horizontal"
          */
-        "alignment": "horizontal" | "vertical";
+        "alignment": Orientation;
+        /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: string | null;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * ID of the associated native form, allowing association outside the form element.
+         */
+        "form"?: string;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Axis of the radio group; overrides alignment when supplied.
+         */
+        "orientation"?: Orientation;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Enables the component’s native required-value constraint; the accepted domain value determines validity.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Legacy selected radio value; the canonical value takes precedence when defined.
+          * @deprecated Use value.
+         */
         "selected"?: string;
         /**
+          * Uses the stacked visual treatment instead of separate radio items.
           * @default false
          */
         "stacked": boolean;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
+        /**
+          * Selected radio value; null means no selection. Uses legacy mutable behavior in v0.0.18.
+         */
+        "value"?: string | null;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
+    /**
+     * Organizes navigation content into top, middle and bottom regions.
+     */
     interface EuiSideNav {
         /**
+          * Left-to-right or right-to-left navigation direction.
           * @default "ltr"
          */
         "direction": "rtl" | "ltr";
         /**
+          * Start alignment or the default middle layout for navigation regions.
           * @default "middle"
          */
         "mode": "middle" | "start";
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Full-height navigation or compact floating navigation layout.
           * @default "full"
          */
         "size": "full" | "compact";
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
+    /**
+     * Edits a numeric ratio through a slider track and thumb.
+     */
     interface EuiSlider {
+        /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: number;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * ID of the associated native form, allowing association outside the form element.
+         */
+        "form"?: string;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Enables the component’s native required-value constraint; the accepted domain value determines validity.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Visual size on the shared sm, md and lg scale.
           * @default "md"
          */
-        "size": "sm" | "md" | "lg";
+        "size": ComponentSize;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Accepted numeric ratio from 0 to 1; explicit controlled valueMode makes user changes requests.
           * @default 0
          */
         "value": number;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
+    /**
+     * Displays a notification with configurable visibility, duration and dismissal.
+     */
     interface EuiSnackbar {
         /**
+          * Automatic dismissal delay in milliseconds; nonpositive or nonfinite values disable the timer.
           * @default 1000
          */
         "awakeTime": number;
         /**
+          * Shows the manual dismissal action when true.
           * @default false
          */
         "dismiss": boolean;
+        /**
+          * Optional notification heading.
+         */
         "header"?: string;
+        /**
+          * Optional icon name overriding the notification’s variant artwork.
+         */
         "icon"?: string;
         /**
+          * Notification message text.
           * @default 'Placeholder for message'
          */
         "message": string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Application-owned visibility flag; dismissal requests do not assign this property.
           * @default false
          */
         "open": boolean;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Semantic notification color and default icon treatment.
           * @default 'info'
          */
         "variant": 'danger' | 'success' | 'warning' | 'neutral' | 'info';
     }
+    /**
+     * Presents supplied statistical data in a compact layout.
+     */
     interface EuiStat {
+        /**
+          * Record of named statistics; keys supply labels and values supply displayed content.
+         */
         "data": any;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Horizontal or vertical layout axis.
           * @default "horizontal"
          */
-        "orientation"?: "vertical" | "horizontal";
+        "orientation"?: Orientation;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
+    /**
+     * Displays and selects steps in an ordered workflow.
+     */
     interface EuiStepper {
         /**
+          * Legacy zero-based step index; the canonical value takes precedence when supplied.
+          * @deprecated Use value for the zero-based current step.
           * @default 0
          */
         "currentStep": number;
+        /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: number;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Horizontal or vertical layout axis.
           * @default "horizontal"
          */
-        "orientation": "vertical" | "horizontal";
+        "orientation": Orientation;
         /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Ordered step labels; the step count can represent the completed state.
           * @default []
          */
         "steps": string[];
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
+        /**
+          * Zero-based current step; steps.length represents completion.
+         */
+        "value"?: number;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
+    /**
+     * Displays tab choices and reports the selected tab.
+     */
     interface EuiTab {
         /**
+          * Collapses the titles of unselected tabs.
           * @default false
          */
         "collapse": boolean;
         /**
+          * Tab descriptors with title, optional icon and badgeCounter; legacy Title and Icon names are also accepted.
           * @default []
          */
         "data": TabData[];
         /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: number;
+        /**
+          * Prevents user activation and value changes; external property writes remain available.
           * @default false
          */
         "disabled": boolean;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Legacy zero-based tab index; the canonical value takes precedence when supplied.
+          * @deprecated Use value for the selected tab index.
           * @default 0
          */
         "selectedTab": number;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
+        /**
+          * Zero-based selected tab index. Uses legacy mutable behavior in v0.0.18.
+         */
+        "value"?: number;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
+    /**
+     * Edits multiline text with validation and interaction-state options.
+     */
     interface EuiTextarea {
         /**
+          * Fallback validation feedback configuration with a message and danger or success type.
           * @default { message: "There's an error!", type: "danger" }
          */
         "alert": Alert;
+        /**
+          * Request an empty text value, respecting interaction locks and ownership.
+         */
+        "clearValue": () => Promise<void>;
+        /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: string;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Optional error text override, including an intentional empty string.
+         */
+        "errorMessage"?: string;
+        /**
+          * External invalid state; false never overrides a failed local rule.
+          * @default false
+         */
+        "invalid": boolean;
+        /**
+          * Pending work; does not lock editable text/search controls.
+          * @default false
+         */
+        "loading": boolean;
+        /**
+          * Upper numeric bound used by number-mode step actions.
+         */
         "max"?: number;
+        /**
+          * Lower numeric bound used by number-mode step actions.
+         */
         "min"?: number;
         /**
+          * Textarea surface treatment: normal, outline or text-textarea.
           * @default 'normal'
          */
         "mode": 'normal' | 'outline' | 'text-textarea';
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Hides the editor’s clear action without changing its accepted value.
           * @default false
          */
         "noClearButton": boolean;
         /**
+          * Hint displayed when the text editor is empty; not a replacement for an accessible label.
           * @default ''
          */
         "placeholder": string;
         /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Focus the native text control when enabled. Readonly controls may be focused.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Allows the clear action for nonempty editable content unless noClearButton suppresses it.
           * @default true
          */
         "showClear"?: boolean;
         /**
+          * Numeric increment used by number-mode step actions.
           * @default 1
          */
         "step": number;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Editor mode; number and password enable component-specific controls while the editor remains a textarea.
           * @default 'text'
          */
         "type": HTMLTextAreaElement['type'];
+        /**
+          * Evaluate the accepted value and reveal feedback without emitting a blur or value event.
+         */
+        "validate": () => Promise<ValidationResult>;
+        /**
+          * Synchronous text validation rules, including required, length, pattern and custom callback checks.
+         */
         "validation"?: Validation;
+        /**
+          * Show local feedback immediately or after the first enabled blur.
+          * @default 'immediate'
+         */
+        "validationDisplay": ValidationDisplay;
         /**
           * External value prop (mutable so it can be updated from parent)
           * @default ''
          */
         "value": string;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
+    /**
+     * Selects an option from a supplied set using its index value.
+     */
     interface EuiToggle {
         /**
+          * Ordered toggle options with text and optional icon and disabled flag.
           * @default []
          */
         "data": ToggleItem[];
         /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: number;
+        /**
+          * Prevents user activation and value changes; external property writes remain available.
           * @default false
          */
         "disabled": boolean;
+        /**
+          * ID of the associated native form, allowing association outside the form element.
+         */
+        "form"?: string;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Enables the component’s native required-value constraint; the accepted domain value determines validity.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Accepted zero-based index into the supplied options; explicit controlled valueMode makes changes requests.
           * @default 0
          */
         "value": number;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
+    /**
+     * Displays hierarchical data with expandable and collapsible branches.
+     */
     interface EuiTree {
         /**
+          * Enables expandable/collapsible branches; expandable nodes use their id.
           * @default false
          */
         "collapse": boolean;
         /**
+          * Hierarchical tree nodes with Title, optional id, Action callback and Children.
           * @default []
          */
         "data": TreeData[];
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
+    /**
+     * Displays calendar days and time-based events for a week.
+     */
     interface EuiWeekView {
         /**
+          * Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days.
           * @default []
          */
         "calendarEvents": CalendarEventType[];
         /**
+          * Holiday dataset selection: none, international, persian or both.
           * @default "none"
          */
         "holidayEventType": HolidayEventType;
         /**
+          * Enables calendar navigation or selection interactions for this component.
           * @default true
          */
         "interactive": boolean;
+        /**
+          * Zero-based Gregorian month index (January is 0).
+         */
         "month": number;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Date used as the current selection or navigation context for this calendar component.
+         */
         "selectedDate"?: Date;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
+        /**
+          * Zero-based week index within the displayed month grid.
+         */
         "week": number;
+        /**
+          * Gregorian calendar year used to construct the displayed dates.
+         */
         "year": number;
     }
+    /**
+     * Displays a year using calendar month grids.
+     */
     interface EuiYear {
         /**
+          * Holiday dataset selection: none, international, persian or both.
           * @default "none"
          */
         "holidayEventType": HolidayEventType;
+        /**
+          * Enables calendar navigation or selection interactions for this component.
+          * @default true
+         */
+        "interactive": boolean;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Gregorian year supplied as a number or numeric string.
           * @default 2000
          */
         "year": number | string;
     }
+    /**
+     * Displays month choices for a year-level calendar selection.
+     */
     interface EuiYearCard {
         /**
+          * Holiday dataset selection: none, international, persian or both.
           * @default "none"
          */
         "holidayEventType": HolidayEventType;
         /**
+          * Enables calendar navigation or selection interactions for this component.
           * @default true
          */
         "interactive": boolean;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Date used to derive the displayed year and current month.
+         */
         "selectedDate"?: Date;
         /**
+          * Displays the card’s heading when true.
           * @default true
          */
         "showHeader": boolean;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
 }
@@ -780,7 +1927,11 @@ export interface EuiYearCardCustomEvent<T> extends CustomEvent<T> {
 declare global {
     interface HTMLEuiAutoCompleteElementEventMap {
         "itemSelected": any;
+        "valueChange": unknown;
     }
+    /**
+     * Suggests matching items as the user types, with application-provided asynchronous suggestions.
+     */
     interface HTMLEuiAutoCompleteElement extends Components.EuiAutoComplete, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiAutoCompleteElementEventMap>(type: K, listener: (this: HTMLEuiAutoCompleteElement, ev: EuiAutoCompleteCustomEvent<HTMLEuiAutoCompleteElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -795,6 +1946,9 @@ declare global {
         prototype: HTMLEuiAutoCompleteElement;
         new (): HTMLEuiAutoCompleteElement;
     };
+    /**
+     * Displays compact status, text, count or icon indicators.
+     */
     interface HTMLEuiBadgeElement extends Components.EuiBadge, HTMLStencilElement {
     }
     var HTMLEuiBadgeElement: {
@@ -804,6 +1958,9 @@ declare global {
     interface HTMLEuiBreadcrumbElementEventMap {
         "itemClick": BreadcrumbData;
     }
+    /**
+     * Displays a path of navigation items and reports item selection.
+     */
     interface HTMLEuiBreadcrumbElement extends Components.EuiBreadcrumb, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiBreadcrumbElementEventMap>(type: K, listener: (this: HTMLEuiBreadcrumbElement, ev: EuiBreadcrumbCustomEvent<HTMLEuiBreadcrumbElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -818,12 +1975,18 @@ declare global {
         prototype: HTMLEuiBreadcrumbElement;
         new (): HTMLEuiBreadcrumbElement;
     };
+    /**
+     * Triggers actions through a styled button with size, mode, variant, disabled and loading options.
+     */
     interface HTMLEuiButtonElement extends Components.EuiButton, HTMLStencilElement {
     }
     var HTMLEuiButtonElement: {
         prototype: HTMLEuiButtonElement;
         new (): HTMLEuiButtonElement;
     };
+    /**
+     * Displays calendar dates and events across its supported calendar views.
+     */
     interface HTMLEuiCalendarElement extends Components.EuiCalendar, HTMLStencilElement {
     }
     var HTMLEuiCalendarElement: {
@@ -834,6 +1997,9 @@ declare global {
         "dateChange": Date;
         "viewChange": CalendarViewEnum;
     }
+    /**
+     * Displays calendar header controls for navigating dates and changing the view.
+     */
     interface HTMLEuiCalendarHeaderElement extends Components.EuiCalendarHeader, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiCalendarHeaderElementEventMap>(type: K, listener: (this: HTMLEuiCalendarHeaderElement, ev: EuiCalendarHeaderCustomEvent<HTMLEuiCalendarHeaderElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -851,6 +2017,9 @@ declare global {
     interface HTMLEuiCalendarNavigatorElementEventMap {
         "dateChange": Date;
     }
+    /**
+     * Provides date navigation controls for the selected calendar view.
+     */
     interface HTMLEuiCalendarNavigatorElement extends Components.EuiCalendarNavigator, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiCalendarNavigatorElementEventMap>(type: K, listener: (this: HTMLEuiCalendarNavigatorElement, ev: EuiCalendarNavigatorCustomEvent<HTMLEuiCalendarNavigatorElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -865,6 +2034,9 @@ declare global {
         prototype: HTMLEuiCalendarNavigatorElement;
         new (): HTMLEuiCalendarNavigatorElement;
     };
+    /**
+     * Groups content in a card with optional image and layout variations.
+     */
     interface HTMLEuiCardElement extends Components.EuiCard, HTMLStencilElement {
     }
     var HTMLEuiCardElement: {
@@ -874,6 +2046,9 @@ declare global {
     interface HTMLEuiCheckboxElementEventMap {
         "valueChange": 'null' | 'false' | 'partial' | 'true';
     }
+    /**
+     * Cycles through configurable checkbox states for selection and form input.
+     */
     interface HTMLEuiCheckboxElement extends Components.EuiCheckbox, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiCheckboxElementEventMap>(type: K, listener: (this: HTMLEuiCheckboxElement, ev: EuiCheckboxCustomEvent<HTMLEuiCheckboxElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -890,7 +2065,11 @@ declare global {
     };
     interface HTMLEuiChipsElementEventMap {
         "itemSelected": any;
+        "valueChange": unknown[];
     }
+    /**
+     * Edits a collection of selected items with optional suggestions.
+     */
     interface HTMLEuiChipsElement extends Components.EuiChips, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiChipsElementEventMap>(type: K, listener: (this: HTMLEuiChipsElement, ev: EuiChipsCustomEvent<HTMLEuiChipsElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -907,7 +2086,11 @@ declare global {
     };
     interface HTMLEuiColorPickerElementEventMap {
         "changed": string;
+        "valueChange": string;
     }
+    /**
+     * Selects a color through a configurable picker interface.
+     */
     interface HTMLEuiColorPickerElement extends Components.EuiColorPicker, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiColorPickerElementEventMap>(type: K, listener: (this: HTMLEuiColorPickerElement, ev: EuiColorPickerCustomEvent<HTMLEuiColorPickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -924,7 +2107,11 @@ declare global {
     };
     interface HTMLEuiDatepickerElementEventMap {
         "dateChanged": Date;
+        "valueChange": Date | null;
     }
+    /**
+     * Selects a date through an editor and calendar popup.
+     */
     interface HTMLEuiDatepickerElement extends Components.EuiDatepicker, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiDatepickerElementEventMap>(type: K, listener: (this: HTMLEuiDatepickerElement, ev: EuiDatepickerCustomEvent<HTMLEuiDatepickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -942,6 +2129,9 @@ declare global {
     interface HTMLEuiDayViewElementEventMap {
         "dayClick": Date;
     }
+    /**
+     * Displays a calendar day and its time-based event layout.
+     */
     interface HTMLEuiDayViewElement extends Components.EuiDayView, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiDayViewElementEventMap>(type: K, listener: (this: HTMLEuiDayViewElement, ev: EuiDayViewCustomEvent<HTMLEuiDayViewElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -959,6 +2149,9 @@ declare global {
     interface HTMLEuiDecadeCardElementEventMap {
         "yearClick": Date;
     }
+    /**
+     * Displays a set of years for decade-level calendar selection.
+     */
     interface HTMLEuiDecadeCardElement extends Components.EuiDecadeCard, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiDecadeCardElementEventMap>(type: K, listener: (this: HTMLEuiDecadeCardElement, ev: EuiDecadeCardCustomEvent<HTMLEuiDecadeCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -973,6 +2166,9 @@ declare global {
         prototype: HTMLEuiDecadeCardElement;
         new (): HTMLEuiDecadeCardElement;
     };
+    /**
+     * Presents a message with body and footer content in a dialogue.
+     */
     interface HTMLEuiDialogueElement extends Components.EuiDialogue, HTMLStencilElement {
     }
     var HTMLEuiDialogueElement: {
@@ -981,7 +2177,11 @@ declare global {
     };
     interface HTMLEuiDropdownElementEventMap {
         "itemSelected": any;
+        "valueChange": unknown;
     }
+    /**
+     * Selects an item from a supplied collection using an editor and popup list.
+     */
     interface HTMLEuiDropdownElement extends Components.EuiDropdown, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiDropdownElementEventMap>(type: K, listener: (this: HTMLEuiDropdownElement, ev: EuiDropdownCustomEvent<HTMLEuiDropdownElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1000,6 +2200,9 @@ declare global {
         "primaryClick": any;
         "secondaryClick": any;
     }
+    /**
+     * Presents an empty-content message with optional icon and action buttons.
+     */
     interface HTMLEuiEmptyStateElement extends Components.EuiEmptyState, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiEmptyStateElementEventMap>(type: K, listener: (this: HTMLEuiEmptyStateElement, ev: EuiEmptyStateCustomEvent<HTMLEuiEmptyStateElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1014,12 +2217,18 @@ declare global {
         prototype: HTMLEuiEmptyStateElement;
         new (): HTMLEuiEmptyStateElement;
     };
+    /**
+     * Displays supplied feed entries using the selected feed presentation mode.
+     */
     interface HTMLEuiFeedElement extends Components.EuiFeed, HTMLStencilElement {
     }
     var HTMLEuiFeedElement: {
         prototype: HTMLEuiFeedElement;
         new (): HTMLEuiFeedElement;
     };
+    /**
+     * Displays an icon by name and artwork variant from the EUI icon registry.
+     */
     interface HTMLEuiIconElement extends Components.EuiIcon, HTMLStencilElement {
     }
     var HTMLEuiIconElement: {
@@ -1029,10 +2238,14 @@ declare global {
     interface HTMLEuiInputElementEventMap {
         "clear": any;
         "change": any;
+        "valueChange": string;
         "keyUp": any;
         "keyDown": any;
         "keyPress": any;
     }
+    /**
+     * Edits a single-line input value with validation and interaction-state options.
+     */
     interface HTMLEuiInputElement extends Components.EuiInput, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiInputElementEventMap>(type: K, listener: (this: HTMLEuiInputElement, ev: EuiInputCustomEvent<HTMLEuiInputElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1047,6 +2260,9 @@ declare global {
         prototype: HTMLEuiInputElement;
         new (): HTMLEuiInputElement;
     };
+    /**
+     * Displays a numeric value within a circular range indicator.
+     */
     interface HTMLEuiKnobElement extends Components.EuiKnob, HTMLStencilElement {
     }
     var HTMLEuiKnobElement: {
@@ -1056,6 +2272,9 @@ declare global {
     interface HTMLEuiMonthCardElementEventMap {
         "dayClick": Date;
     }
+    /**
+     * Displays a compact month grid for date selection.
+     */
     interface HTMLEuiMonthCardElement extends Components.EuiMonthCard, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiMonthCardElementEventMap>(type: K, listener: (this: HTMLEuiMonthCardElement, ev: EuiMonthCardCustomEvent<HTMLEuiMonthCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1073,6 +2292,9 @@ declare global {
     interface HTMLEuiMonthViewElementEventMap {
         "dayClick": Date;
     }
+    /**
+     * Displays a month grid with calendar event membership.
+     */
     interface HTMLEuiMonthViewElement extends Components.EuiMonthView, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiMonthViewElementEventMap>(type: K, listener: (this: HTMLEuiMonthViewElement, ev: EuiMonthViewCustomEvent<HTMLEuiMonthViewElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1089,7 +2311,11 @@ declare global {
     };
     interface HTMLEuiPaginatorElementEventMap {
         "currentPage": any;
+        "valueChange": number;
     }
+    /**
+     * Provides page selection controls for a collection split into pages.
+     */
     interface HTMLEuiPaginatorElement extends Components.EuiPaginator, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiPaginatorElementEventMap>(type: K, listener: (this: HTMLEuiPaginatorElement, ev: EuiPaginatorCustomEvent<HTMLEuiPaginatorElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1104,6 +2330,9 @@ declare global {
         prototype: HTMLEuiPaginatorElement;
         new (): HTMLEuiPaginatorElement;
     };
+    /**
+     * Displays determinate progress using a horizontal indicator.
+     */
     interface HTMLEuiProgressbarElement extends Components.EuiProgressbar, HTMLStencilElement {
     }
     var HTMLEuiProgressbarElement: {
@@ -1113,6 +2342,9 @@ declare global {
     interface HTMLEuiRadioElementEventMap {
         "selected": string;
     }
+    /**
+     * Displays a selectable radio option, commonly composed inside Radio Group.
+     */
     interface HTMLEuiRadioElement extends Components.EuiRadio, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiRadioElementEventMap>(type: K, listener: (this: HTMLEuiRadioElement, ev: EuiRadioCustomEvent<HTMLEuiRadioElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1129,7 +2361,11 @@ declare global {
     };
     interface HTMLEuiRadioGroupElementEventMap {
         "changed": string;
+        "valueChange": string | null;
     }
+    /**
+     * Coordinates selection among radio options and exposes the selected form value.
+     */
     interface HTMLEuiRadioGroupElement extends Components.EuiRadioGroup, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiRadioGroupElementEventMap>(type: K, listener: (this: HTMLEuiRadioGroupElement, ev: EuiRadioGroupCustomEvent<HTMLEuiRadioGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1144,6 +2380,9 @@ declare global {
         prototype: HTMLEuiRadioGroupElement;
         new (): HTMLEuiRadioGroupElement;
     };
+    /**
+     * Organizes navigation content into top, middle and bottom regions.
+     */
     interface HTMLEuiSideNavElement extends Components.EuiSideNav, HTMLStencilElement {
     }
     var HTMLEuiSideNavElement: {
@@ -1152,7 +2391,11 @@ declare global {
     };
     interface HTMLEuiSliderElementEventMap {
         "change": number;
+        "valueChange": number;
     }
+    /**
+     * Edits a numeric ratio through a slider track and thumb.
+     */
     interface HTMLEuiSliderElement extends Components.EuiSlider, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiSliderElementEventMap>(type: K, listener: (this: HTMLEuiSliderElement, ev: EuiSliderCustomEvent<HTMLEuiSliderElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1170,6 +2413,9 @@ declare global {
     interface HTMLEuiSnackbarElementEventMap {
         "dismissing": void;
     }
+    /**
+     * Displays a notification with configurable visibility, duration and dismissal.
+     */
     interface HTMLEuiSnackbarElement extends Components.EuiSnackbar, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiSnackbarElementEventMap>(type: K, listener: (this: HTMLEuiSnackbarElement, ev: EuiSnackbarCustomEvent<HTMLEuiSnackbarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1184,6 +2430,9 @@ declare global {
         prototype: HTMLEuiSnackbarElement;
         new (): HTMLEuiSnackbarElement;
     };
+    /**
+     * Presents supplied statistical data in a compact layout.
+     */
     interface HTMLEuiStatElement extends Components.EuiStat, HTMLStencilElement {
     }
     var HTMLEuiStatElement: {
@@ -1192,7 +2441,11 @@ declare global {
     };
     interface HTMLEuiStepperElementEventMap {
         "stepSelect": number;
+        "valueChange": number;
     }
+    /**
+     * Displays and selects steps in an ordered workflow.
+     */
     interface HTMLEuiStepperElement extends Components.EuiStepper, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiStepperElementEventMap>(type: K, listener: (this: HTMLEuiStepperElement, ev: EuiStepperCustomEvent<HTMLEuiStepperElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1209,7 +2462,11 @@ declare global {
     };
     interface HTMLEuiTabElementEventMap {
         "itemSelected": any;
+        "valueChange": number;
     }
+    /**
+     * Displays tab choices and reports the selected tab.
+     */
     interface HTMLEuiTabElement extends Components.EuiTab, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiTabElementEventMap>(type: K, listener: (this: HTMLEuiTabElement, ev: EuiTabCustomEvent<HTMLEuiTabElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1227,10 +2484,14 @@ declare global {
     interface HTMLEuiTextareaElementEventMap {
         "clear": any;
         "change": any;
+        "valueChange": string;
         "keyUp": any;
         "keyDown": any;
         "keyPress": any;
     }
+    /**
+     * Edits multiline text with validation and interaction-state options.
+     */
     interface HTMLEuiTextareaElement extends Components.EuiTextarea, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiTextareaElementEventMap>(type: K, listener: (this: HTMLEuiTextareaElement, ev: EuiTextareaCustomEvent<HTMLEuiTextareaElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1247,7 +2508,11 @@ declare global {
     };
     interface HTMLEuiToggleElementEventMap {
         "valueChanged": number;
+        "valueChange": number;
     }
+    /**
+     * Selects an option from a supplied set using its index value.
+     */
     interface HTMLEuiToggleElement extends Components.EuiToggle, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiToggleElementEventMap>(type: K, listener: (this: HTMLEuiToggleElement, ev: EuiToggleCustomEvent<HTMLEuiToggleElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1262,6 +2527,9 @@ declare global {
         prototype: HTMLEuiToggleElement;
         new (): HTMLEuiToggleElement;
     };
+    /**
+     * Displays hierarchical data with expandable and collapsible branches.
+     */
     interface HTMLEuiTreeElement extends Components.EuiTree, HTMLStencilElement {
     }
     var HTMLEuiTreeElement: {
@@ -1271,6 +2539,9 @@ declare global {
     interface HTMLEuiWeekViewElementEventMap {
         "dayClick": Date;
     }
+    /**
+     * Displays calendar days and time-based events for a week.
+     */
     interface HTMLEuiWeekViewElement extends Components.EuiWeekView, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiWeekViewElementEventMap>(type: K, listener: (this: HTMLEuiWeekViewElement, ev: EuiWeekViewCustomEvent<HTMLEuiWeekViewElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1285,6 +2556,9 @@ declare global {
         prototype: HTMLEuiWeekViewElement;
         new (): HTMLEuiWeekViewElement;
     };
+    /**
+     * Displays a year using calendar month grids.
+     */
     interface HTMLEuiYearElement extends Components.EuiYear, HTMLStencilElement {
     }
     var HTMLEuiYearElement: {
@@ -1294,6 +2568,9 @@ declare global {
     interface HTMLEuiYearCardElementEventMap {
         "monthClick": Date;
     }
+    /**
+     * Displays month choices for a year-level calendar selection.
+     */
     interface HTMLEuiYearCardElement extends Components.EuiYearCard, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEuiYearCardElementEventMap>(type: K, listener: (this: HTMLEuiYearCardElement, ev: EuiYearCardCustomEvent<HTMLEuiYearCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1353,707 +2630,1924 @@ declare global {
 declare namespace LocalJSX {
     type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K]?: never };
 
+    /**
+     * Suggests matching items as the user types, with application-provided asynchronous suggestions.
+     */
     interface EuiAutoComplete {
+        /**
+          * Initial uncontrolled selection.
+         */
+        "defaultValue"?: unknown;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Property path used to derive the display label from an item object.
+         */
         "displayField"?: string;
+        /**
+          * Asynchronous callback receiving the typed query and returning matching items; obsolete responses are ignored.
+         */
         "fetchSuggestions"?: (query: string) => Promise<any[]>;
+        /**
+          * ID of the associated native form, allowing association outside the form element.
+         */
+        "form"?: string;
+        /**
+          * Pending work; does not lock editable text/search controls.
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Legacy selection notification carrying the selected item; emitted before valueChange on selection. Prefer valueChange for model synchronization.
+         */
         "onItemSelected"?: (event: EuiAutoCompleteCustomEvent<any>) => void;
         /**
+          * Canonical selection notification carrying the proposed selected item or null on clear, when the domain value differs; query text is not the selection. Controlled ownership makes this a request rather than an automatic model write.
+         */
+        "onValueChange"?: (event: EuiAutoCompleteCustomEvent<unknown>) => void;
+        /**
+          * Hint displayed when the text editor is empty; not a replacement for an accessible label.
           * @default ''
          */
         "placeholder"?: string;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Enables the component’s native required-value constraint; the accepted domain value determines validity.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
+        /**
+          * Selected item; null clears. Set as a DOM property.
+         */
+        "value"?: unknown;
     }
+    /**
+     * Displays compact status, text, count or icon indicators.
+     */
     interface EuiBadge {
         /**
+          * Badge color and border treatment.
           * @default 'primary'
          */
         "color"?: 'primary' | 'success' | 'warning' | 'danger' | 'outline' | 'outline-filled' | 'pending';
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Badge content presentation: blank, icon, number, text-icon or text.
           * @default 'blank'
          */
         "type"?: 'blank' | 'icon' | 'number' | 'text-icon' | 'text';
     }
+    /**
+     * Displays a path of navigation items and reports item selection.
+     */
     interface EuiBreadcrumb {
         /**
+          * Ordered breadcrumb entries with id, title and optional icon/action.
           * @default undefined
          */
         "data"?: BreadcrumbData[];
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Activated breadcrumb record, emitted after its optional action callback returns.
+         */
         "onItemClick"?: (event: EuiBreadcrumbCustomEvent<BreadcrumbData>) => void;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
+    /**
+     * Triggers actions through a styled button with size, mode, variant, disabled and loading options.
+     */
     interface EuiButton {
         /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Pending action; blocks repeat activation.
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * Button surface treatment: normal, outline or text-button.
           * @default "normal"
          */
         "mode"?: "normal" | "outline" | "text-button";
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Visual size on the shared sm, md and lg scale.
           * @default "md"
          */
-        "size"?: "sm" | "md" | "lg";
+        "size"?: ComponentSize;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Semantic button color treatment.
           * @default 'primary'
          */
         "variant"?: 'primary' | 'danger' | 'success' | 'warning' | 'neutral' | 'info';
     }
+    /**
+     * Displays calendar dates and events across its supported calendar views.
+     */
     interface EuiCalendar {
         /**
+          * Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days.
           * @default []
          */
         "calendarEvents"?: CalendarEventType[];
         /**
+          * Calendar view granularity: year, month, week or day.
           * @default CalendarViewEnum.year
          */
         "calendarViewMode"?: CalendarViewEnum;
         /**
+          * Holiday dataset selection: none, international, persian or both.
           * @default "none"
          */
         "holidayEventType"?: HolidayEventType;
         /**
+          * Enables calendar navigation or selection interactions for this component.
           * @default true
          */
         "interactive"?: boolean;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Calendar navigation and selection context, initialized to the current date.
           * @default new Date()
          */
         "selectedDate"?: Date;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
+    /**
+     * Displays calendar header controls for navigating dates and changing the view.
+     */
     interface EuiCalendarHeader {
         /**
+          * Calendar view granularity: year, month, week or day.
           * @default CalendarViewEnum.year
          */
         "calendarViewMode"?: CalendarViewEnum;
         /**
+          * Enables calendar navigation or selection interactions for this component.
           * @default true
          */
         "interactive"?: boolean;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Supporting calendar header notification carrying a copy of the validated navigation date when interactive.
+         */
         "onDateChange"?: (event: EuiCalendarHeaderCustomEvent<Date>) => void;
+        /**
+          * Supporting calendar header notification carrying the selected valid CalendarViewEnum when interactive.
+         */
         "onViewChange"?: (event: EuiCalendarHeaderCustomEvent<CalendarViewEnum>) => void;
+        /**
+          * Date displayed in the header and used for navigation context.
+         */
         "selectedDate"?: Date;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
+    /**
+     * Provides date navigation controls for the selected calendar view.
+     */
     interface EuiCalendarNavigator {
         /**
+          * Calendar view granularity: year, month, week or day.
           * @default CalendarViewEnum.year
          */
         "calendarViewMode"?: CalendarViewEnum;
         /**
+          * Enables calendar navigation or selection interactions for this component.
           * @default true
          */
         "interactive"?: boolean;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Supporting calendar navigator notification carrying a copy of the valid next navigation date when interactive.
+         */
         "onDateChange"?: (event: EuiCalendarNavigatorCustomEvent<Date>) => void;
         /**
+          * Date used as the navigation starting point.
           * @default new Date()
          */
         "selectedDate"?: Date;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
+    /**
+     * Groups content in a card with optional image and layout variations.
+     */
     interface EuiCard {
         /**
+          * Image source used by the card layout.
           * @default ""
          */
         "img"?: string;
         /**
+          * Card presentation: classic, belt, lollipop, gem or flag.
           * @default 'classic'
          */
         "mode"?: "classic" | "belt" | "lollipop" | "gem" | "flag";
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Horizontal or vertical layout axis.
           * @default "vertical"
          */
-        "orientation"?: "horizontal" | "vertical";
+        "orientation"?: Orientation;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
+    /**
+     * Cycles through configurable checkbox states for selection and form input.
+     */
     interface EuiCheckbox {
         /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: CheckboxValue;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * ID of the associated native form, allowing association outside the form element.
+         */
+        "form"?: string;
+        /**
+          * Filled or outlined checkbox appearance.
           * @default "fill"
          */
         "mode"?: "fill" | "outline";
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Canonical state-cycle notification carrying one of the four string states, not a boolean or null. Emitted on a permitted cycle before the separate native-style change event; in controlled mode it is a request.
+         */
         "onValueChange"?: (event: EuiCheckboxCustomEvent<'null' | 'false' | 'partial' | 'true'>) => void;
         /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Requires the accepted checkbox state to be the string true for native form validity.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Visual size on the shared sm, md and lg scale.
           * @default "md"
          */
-        "size"?: "sm" | "md" | "lg";
+        "size"?: ComponentSize;
         /**
+          * Ordered cycle of supported checkbox states; invalid or duplicate entries are normalized.
           * @default ['null', 'false', 'partial', 'true']
          */
-        "states"?: Array<'null' | 'false' | 'partial' | 'true'>;
+        "states"?: Array<CheckboxValue>;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Accepted checkbox state, one of the strings null, false, partial or true; not a JavaScript boolean or null.
           * @default 'null'
          */
-        "value"?: 'null' | 'false' | 'partial' | 'true';
+        "value"?: CheckboxValue;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
+    /**
+     * Edits a collection of selected items with optional suggestions.
+     */
     interface EuiChips {
         /**
+          * Available options used to populate and filter the suggestion menu.
           * @default []
          */
         "data"?: any[];
+        /**
+          * Initial selected items in uncontrolled mode; subsequent changes are not a reset.
+         */
+        "defaultValue"?: unknown[];
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Property path used to derive the display label from an item object.
+         */
         "displayField"?: string;
+        /**
+          * ID of the associated native form, allowing association outside the form element.
+         */
+        "form"?: string;
+        /**
+          * Pending work; does not lock editable text/search controls.
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Legacy declaration retained for compatibility; the current Chips implementation does not emit it. Subscribe to valueChange for selection changes.
+         */
         "onItemSelected"?: (event: EuiChipsCustomEvent<any>) => void;
         /**
+          * Canonical notification carrying a replacement array of selected items on toggle, effective removal or clear; not the search query. Controlled ownership makes this a request rather than an automatic model write.
+         */
+        "onValueChange"?: (event: EuiChipsCustomEvent<unknown[]>) => void;
+        /**
+          * Hint displayed when the text editor is empty; not a replacement for an accessible label.
           * @default ''
          */
         "placeholder"?: string;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Enables the component’s native required-value constraint; the accepted domain value determines validity.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Current suggestion collection, managed and replaced by the component while interacting.
           * @default []
          */
         "suggestions"?: any[];
+        /**
+          * Accepted selected-item array. Providing it at initialization selects controlled ownership; use a replacement array for updates.
+         */
+        "value"?: unknown[];
     }
+    /**
+     * Selects a color through a configurable picker interface.
+     */
     interface EuiColorPicker {
         /**
+          * Initial confirmed hex color in uncontrolled mode; invalid values leave the existing color unchanged.
+         */
+        "defaultValue"?: string;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * ID of the associated native form, allowing association outside the form element.
+         */
+        "form"?: string;
+        /**
+          * Picker presentation: compact, standard or full.
           * @default "compact"
          */
         "mode"?: "compact" | "standard" | "full";
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Legacy confirmation notification carrying the confirmed hex string, even when unchanged; precedes valueChange when the color differs.
+         */
         "onChanged"?: (event: EuiColorPickerCustomEvent<string>) => void;
+        /**
+          * Canonical notification carrying a proposed valid confirmed hex string when it differs; not emitted for editor drafts or cancellation. Controlled ownership makes this a request rather than an automatic model write.
+         */
+        "onValueChange"?: (event: EuiColorPickerCustomEvent<string>) => void;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Enables the component’s native required-value constraint; the accepted domain value determines validity.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
+        /**
+          * Accepted confirmed hex color. Valid three- or six-digit hex is normalized to uppercase six-digit form; a defined initial value enables controlled ownership.
+         */
+        "value"?: string;
     }
+    /**
+     * Selects a date through an editor and calendar popup.
+     */
     interface EuiDatepicker {
         /**
+          * Legacy navigation and selection date; updates apply when managed selection is not enabled.
           * @default new Date()
          */
         "date"?: Date;
         /**
+          * Initial selected Date or null in uncontrolled managed selection mode.
+         */
+        "defaultSelection"?: Date | null;
+        /**
+          * Legacy string property retained for compatibility; it does not initialize a managed Date selection. Use defaultSelection.
           * @default ''
          */
         "defaultValue"?: string;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Legacy display-field property retained for compatibility; managed date labels are derived from Dates.
+         */
         "displayField"?: string;
+        /**
+          * ID of the associated native form, allowing association outside the form element.
+         */
+        "form"?: string;
+        /**
+          * Pending work; does not lock the control.
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Hides the editor’s clear action without changing its accepted value.
           * @default false
          */
         "noClearButton"?: boolean;
+        /**
+          * Legacy selection notification carrying a Date copy; emitted on date selection before any valueChange. Clearing uses valueChange instead.
+         */
         "onDateChanged"?: (event: EuiDatepickerCustomEvent<Date>) => void;
         /**
+          * Canonical notification carrying a proposed Date or null on clear when the accepted selection differs. Controlled ownership makes this a request rather than an automatic model write.
+         */
+        "onValueChange"?: (event: EuiDatepickerCustomEvent<Date | null>) => void;
+        /**
+          * Hint displayed when the text editor is empty; not a replacement for an accessible label.
           * @default ''
          */
         "placeholder"?: string;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Enables the component’s native required-value constraint; the accepted domain value determines validity.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Legacy mutable suggestions collection; cleared by Datepicker interactions rather than used as the calendar’s option source.
           * @default []
          */
         "suggestions"?: any[];
+        /**
+          * Accepted selected Date or null. A defined initial value enables controlled ownership; invalid dates are treated as empty.
+         */
+        "value"?: Date | null;
     }
+    /**
+     * Displays a calendar day and its time-based event layout.
+     */
     interface EuiDayView {
         /**
+          * Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days.
           * @default []
          */
         "calendarEvents"?: CalendarEventType[];
+        /**
+          * Zero-based day-of-month fallback used when selectedDate is not valid.
+         */
         "day": number;
         /**
+          * Holiday dataset selection: none, international, persian or both.
           * @default "none"
          */
         "holidayEventType"?: HolidayEventType;
         /**
+          * Enables calendar navigation or selection interactions for this component.
           * @default true
          */
         "interactive"?: boolean;
+        /**
+          * Zero-based Gregorian month index (January is 0).
+         */
         "month": number;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Supporting calendar day activation carrying a Date copy from permitted day or event-area interaction.
+         */
         "onDayClick"?: (event: EuiDayViewCustomEvent<Date>) => void;
+        /**
+          * Date used to render the day timeline; invalid or absent dates fall back to the date parts.
+         */
         "selectedDate": Date;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
+        /**
+          * Week context supplied by the Calendar; day rendering uses selectedDate or the year/month/day fallback.
+         */
         "week": number;
+        /**
+          * Gregorian calendar year used to construct the displayed dates.
+         */
         "year": number;
     }
+    /**
+     * Displays a set of years for decade-level calendar selection.
+     */
     interface EuiDecadeCard {
         /**
+          * Holiday dataset selection: none, international, persian or both.
           * @default "none"
          */
         "holidayEventType"?: HolidayEventType;
         /**
+          * Enables calendar navigation or selection interactions for this component.
           * @default true
          */
         "interactive"?: boolean;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Supporting decade card notification carrying a copy of the selected valid year date when interactive.
+         */
         "onYearClick"?: (event: EuiDecadeCardCustomEvent<Date>) => void;
+        /**
+          * Date used to derive the current decade and selected year.
+         */
         "selectedDate"?: Date;
         /**
+          * Displays the card’s heading when true.
           * @default true
          */
         "showHeader"?: boolean;
+        /**
+          * Optional first year of the displayed decade; otherwise derived from the current date.
+         */
         "startingYear"?: number;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
+    /**
+     * Presents a message with body and footer content in a dialogue.
+     */
     interface EuiDialogue {
         /**
+          * Text displayed in the dialogue heading.
           * @default "MESSAGE!"
          */
         "headerMessage"?: string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Semantic color treatment for the dialogue.
           * @default 'primary'
          */
         "variant"?: 'primary' | 'danger' | 'success' | 'warning' | 'info';
     }
+    /**
+     * Selects an item from a supplied collection using an editor and popup list.
+     */
     interface EuiDropdown {
         /**
+          * Uses the compact visual layout.
+          * @default false
+         */
+        "compact"?: boolean;
+        /**
+          * Collection of selectable items used for filtering and selection.
           * @default []
          */
         "data"?: any[];
         /**
+          * Initial uncontrolled selection.
+         */
+        "defaultSelection"?: unknown;
+        /**
+          * Legacy initial or updated display text, ignored in managed selection mode; use defaultSelection for an initial domain item.
           * @default ''
          */
         "defaultValue"?: string;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Property path used to derive the display label from an item object.
+         */
         "displayField"?: string;
+        /**
+          * ID of the associated native form, allowing association outside the form element.
+         */
+        "form"?: string;
+        /**
+          * Pending work; does not lock editable text/search controls.
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Hides the editor’s clear action without changing its accepted value.
           * @default false
          */
         "noClearButton"?: boolean;
+        /**
+          * Legacy selection notification carrying the selected item; emitted before valueChange on selection. Prefer valueChange for model synchronization.
+         */
         "onItemSelected"?: (event: EuiDropdownCustomEvent<any>) => void;
         /**
+          * Canonical selection notification carrying the proposed selected item or null on clear, when the domain value differs. Controlled ownership makes this a request rather than an automatic model write.
+         */
+        "onValueChange"?: (event: EuiDropdownCustomEvent<unknown>) => void;
+        /**
+          * Hint displayed when the text editor is empty; not a replacement for an accessible label.
           * @default ''
          */
         "placeholder"?: string;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Enables the component’s native required-value constraint; the accepted domain value determines validity.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Current filtered suggestion collection, maintained by the component during interaction.
           * @default []
          */
         "suggestions"?: any[];
+        /**
+          * Selected item; null clears. Set as a DOM property.
+         */
+        "value"?: unknown;
     }
+    /**
+     * Presents an empty-content message with optional icon and action buttons.
+     */
     interface EuiEmptyState {
+        /**
+          * Name of the icon displayed above the empty-state content.
+         */
         "icon"?: string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Primary action activation while the displayed action is still current; emitted without a detail argument.
+         */
         "onPrimaryClick"?: (event: EuiEmptyStateCustomEvent<any>) => void;
+        /**
+          * Secondary action activation while the displayed action is still current; emitted without a detail argument.
+         */
         "onSecondaryClick"?: (event: EuiEmptyStateCustomEvent<any>) => void;
+        /**
+          * Label of the optional primary action.
+         */
         "primaryAction"?: string;
+        /**
+          * Label of the optional secondary action.
+         */
         "secondaryAction"?: string;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
+    /**
+     * Displays supplied feed entries using the selected feed presentation mode.
+     */
     interface EuiFeed {
         /**
+          * Feed entries with Title, description and optional icon, avatar, dates and career information.
           * @default [{ Title: "placeholder", description: "A placeholder description for" }]
          */
         "data"?: FeedData[];
         /**
+          * Feed presentation: timeLine, events, comment or career.
           * @default FeedMode.timeLine
          */
         "mode"?: FeedMode;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
+    /**
+     * Displays an icon by name and artwork variant from the EUI icon registry.
+     */
     interface EuiIcon {
         /**
+          * Name of the artwork in the EUI icon registry.
           * @default ''
          */
         "name"?: string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Icon artwork variant: solid, outline, mini or micro.
           * @default 'micro'
          */
         "type"?: 'solid' | 'outline' | 'mini' | 'micro';
     }
+    /**
+     * Edits a single-line input value with validation and interaction-state options.
+     */
     interface EuiInput {
         /**
+          * Fallback validation feedback configuration with a message and danger or success type.
           * @default { message: "There's an error!", type: "danger" }
          */
         "alert"?: Alert;
+        /**
+          * Uses the compact visual layout.
+          * @default false
+         */
+        "compact"?: boolean;
+        /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: string;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Optional error text override, including an intentional empty string.
+         */
+        "errorMessage"?: string;
+        /**
+          * External invalid state; false never overrides a failed local rule.
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
+          * Pending work; does not lock editable text/search controls.
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * Upper numeric bound used by number-mode step actions.
+         */
         "max"?: number;
+        /**
+          * Lower numeric bound used by number-mode step actions.
+         */
         "min"?: number;
         /**
+          * Input surface treatment: normal, outline or text-input.
           * @default 'normal'
          */
         "mode"?: 'normal' | 'outline' | 'text-input';
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Hides the editor’s clear action without changing its accepted value.
           * @default false
          */
         "noClearButton"?: boolean;
+        /**
+          * Legacy mixed-payload notification: native change Event or { value: string } for numeric step actions. Use valueChange for model synchronization.
+         */
         "onChange"?: (event: EuiInputCustomEvent<any>) => void;
+        /**
+          * Legacy clear-action notification with null detail; precedes valueChange if the accepted text differs from empty.
+         */
         "onClear"?: (event: EuiInputCustomEvent<any>) => void;
+        /**
+          * Forwarded native keydown KeyboardEvent in detail; not a value-change notification.
+         */
         "onKeyDown"?: (event: EuiInputCustomEvent<any>) => void;
+        /**
+          * Forwarded native keypress KeyboardEvent in detail; browser-dependent legacy keyboard event.
+         */
         "onKeyPress"?: (event: EuiInputCustomEvent<any>) => void;
+        /**
+          * Forwarded native keyup KeyboardEvent in detail; not a value-change notification.
+         */
         "onKeyUp"?: (event: EuiInputCustomEvent<any>) => void;
         /**
+          * Canonical text notification carrying the proposed string (including numeric text); emitted on committed edits, clear or step when the value differs. IME drafts are not committed. Controlled ownership makes this a request rather than an automatic model write.
+         */
+        "onValueChange"?: (event: EuiInputCustomEvent<string>) => void;
+        /**
+          * Hint displayed when the text editor is empty; not a replacement for an accessible label.
           * @default ''
          */
         "placeholder"?: string;
         /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Allows the clear action for nonempty editable content unless noClearButton suppresses it.
           * @default true
          */
         "showClear"?: boolean;
         /**
+          * Numeric increment used by number-mode step actions.
           * @default 1
          */
         "step"?: number;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Native input type; number and password also enable component-specific controls.
           * @default 'text'
          */
         "type"?: HTMLInputElement['type'];
+        /**
+          * Synchronous text validation rules, including required, length, pattern and custom callback checks.
+         */
         "validation"?: Validation;
+        /**
+          * Show local feedback immediately or after the first enabled blur.
+          * @default 'immediate'
+         */
+        "validationDisplay"?: ValidationDisplay;
         /**
           * External value prop (mutable so it can be updated from parent)
           * @default ''
          */
         "value"?: string;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
+    /**
+     * Displays a numeric value within a circular range indicator.
+     */
     interface EuiKnob {
         /**
+          * Displays the numeric indicator with a percent presentation.
           * @default false
          */
         "isPercent"?: boolean;
         /**
+          * Upper bound of the displayed numeric range.
           * @default 100
          */
         "max"?: number;
         /**
+          * Lower bound of the displayed numeric range.
           * @default 0
          */
         "min"?: number;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Numeric value displayed within the min/max range; this is a display-only indicator.
           * @default 75
          */
         "value"?: number;
     }
+    /**
+     * Displays a compact month grid for date selection.
+     */
     interface EuiMonthCard {
         /**
+          * Holiday dataset selection: none, international, persian or both.
           * @default "none"
          */
         "holidayEventType"?: HolidayEventType;
         /**
+          * Enables calendar navigation or selection interactions for this component.
           * @default true
          */
         "interactive"?: boolean;
+        /**
+          * Zero-based Gregorian month index (January is 0).
+         */
         "month": number;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Supporting month card notification carrying a copy of the selected valid day when interactive.
+         */
         "onDayClick"?: (event: EuiMonthCardCustomEvent<Date>) => void;
+        /**
+          * Initial selected day, or externally owned highlight when selectionControlled is true.
+         */
         "selectedDate"?: Date;
         /**
+          * When true, the parent owns the selected day (undefined means empty).
+          * @default false
+         */
+        "selectionControlled"?: boolean;
+        /**
+          * Displays the card’s heading when true.
           * @default true
          */
         "showHeader"?: boolean;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
+        /**
+          * Gregorian calendar year used to construct the displayed dates.
+         */
         "year": number;
     }
+    /**
+     * Displays a month grid with calendar event membership.
+     */
     interface EuiMonthView {
         /**
+          * Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days.
           * @default []
          */
         "calendarEvents"?: CalendarEventType[];
         /**
+          * Holiday dataset selection: none, international, persian or both.
           * @default "none"
          */
         "holidayEventType"?: HolidayEventType;
         /**
+          * Enables calendar navigation or selection interactions for this component.
           * @default true
          */
         "interactive"?: boolean;
+        /**
+          * Zero-based Gregorian month index (January is 0).
+         */
         "month": number;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Supporting calendar month cell activation carrying the corresponding local Date on permitted pointer or keyboard activation.
+         */
         "onDayClick"?: (event: EuiMonthViewCustomEvent<Date>) => void;
+        /**
+          * Date used as the current selection or navigation context for this calendar component.
+         */
         "selectedDate"?: Date;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
+        /**
+          * Gregorian calendar year used to construct the displayed dates.
+         */
         "year": number;
     }
+    /**
+     * Provides page selection controls for a collection split into pages.
+     */
     interface EuiPaginator {
         /**
+          * Legacy initial one-based page number; defaultValue takes precedence in uncontrolled mode.
+          * @deprecated Use value for the current page.
           * @default 1
          */
         "defaultCurrentPage"?: number;
         /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: number;
+        /**
+          * Prevents user activation and value changes; external property writes remain available.
           * @default false
          */
         "disabled"?: boolean;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Legacy valid page activation, carrying a one-based page number even if already selected; precedes valueChange when the page differs.
+         */
         "onCurrentPage"?: (event: EuiPaginatorCustomEvent<any>) => void;
+        /**
+          * Canonical notification carrying the proposed valid one-based page number when it differs. Controlled ownership makes this a request rather than an automatic model write.
+         */
+        "onValueChange"?: (event: EuiPaginatorCustomEvent<number>) => void;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Total page count; normalized to an integer of at least one.
           * @default 1
          */
         "totalPages"?: number;
+        /**
+          * One-based current page. Uses legacy mutable behavior in v0.0.18.
+         */
+        "value"?: number;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
+    /**
+     * Displays determinate progress using a horizontal indicator.
+     */
     interface EuiProgressbar {
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Visual size on the shared sm, md and lg scale.
           * @default "md"
          */
-        "size"?: "sm" | "md" | "lg";
+        "size"?: ComponentSize;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Determinate progress ratio from 0 to 1, not a percentage from 0 to 100.
           * @default 0
          */
         "value"?: number;
     }
+    /**
+     * Displays a selectable radio option, commonly composed inside Radio Group.
+     */
     interface EuiRadio {
         /**
+          * Whether this radio option is selected.
           * @default false
          */
         "checked"?: boolean;
         /**
+          * Prevents user activation and value changes; external property writes remain available.
           * @default false
          */
         "disabled"?: boolean;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Native radio change notification carrying this radio value when interaction is permitted; use the group valueChange for group selection.
+         */
         "onSelected"?: (event: EuiRadioCustomEvent<string>) => void;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
+        /**
+          * String domain value identifying the radio option.
+         */
         "value": string;
     }
+    /**
+     * Coordinates selection among radio options and exposes the selected form value.
+     */
     interface EuiRadioGroup {
         /**
+          * Legacy layout axis; orientation takes precedence when supplied.
+          * @deprecated Use orientation.
           * @default "horizontal"
          */
-        "alignment"?: "horizontal" | "vertical";
+        "alignment"?: Orientation;
+        /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: string | null;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * ID of the associated native form, allowing association outside the form element.
+         */
+        "form"?: string;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Legacy accepted radio activation carrying the string value; precedes valueChange when the selection differs.
+         */
         "onChanged"?: (event: EuiRadioGroupCustomEvent<string>) => void;
+        /**
+          * Canonical notification carrying the proposed selected radio value when it differs; the declared domain also permits null. Controlled ownership makes this a request rather than an automatic model write.
+         */
+        "onValueChange"?: (event: EuiRadioGroupCustomEvent<string | null>) => void;
+        /**
+          * Axis of the radio group; overrides alignment when supplied.
+         */
+        "orientation"?: Orientation;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Enables the component’s native required-value constraint; the accepted domain value determines validity.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Legacy selected radio value; the canonical value takes precedence when defined.
+          * @deprecated Use value.
+         */
         "selected"?: string;
         /**
+          * Uses the stacked visual treatment instead of separate radio items.
           * @default false
          */
         "stacked"?: boolean;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
+        /**
+          * Selected radio value; null means no selection. Uses legacy mutable behavior in v0.0.18.
+         */
+        "value"?: string | null;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
+    /**
+     * Organizes navigation content into top, middle and bottom regions.
+     */
     interface EuiSideNav {
         /**
+          * Left-to-right or right-to-left navigation direction.
           * @default "ltr"
          */
         "direction"?: "rtl" | "ltr";
         /**
+          * Start alignment or the default middle layout for navigation regions.
           * @default "middle"
          */
         "mode"?: "middle" | "start";
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Full-height navigation or compact floating navigation layout.
           * @default "full"
          */
         "size"?: "full" | "compact";
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
+    /**
+     * Edits a numeric ratio through a slider track and thumb.
+     */
     interface EuiSlider {
+        /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: number;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * ID of the associated native form, allowing association outside the form element.
+         */
+        "form"?: string;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Legacy numeric ratio notification rounded to two decimal places on a permitted value request; precedes valueChange when the rounded ratio differs.
+         */
         "onChange"?: (event: EuiSliderCustomEvent<number>) => void;
         /**
+          * Canonical notification carrying the proposed ratio rounded to two decimal places when it differs from the accepted rounded value. Controlled ownership makes this a request rather than an automatic model write.
+         */
+        "onValueChange"?: (event: EuiSliderCustomEvent<number>) => void;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Enables the component’s native required-value constraint; the accepted domain value determines validity.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Visual size on the shared sm, md and lg scale.
           * @default "md"
          */
-        "size"?: "sm" | "md" | "lg";
+        "size"?: ComponentSize;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Accepted numeric ratio from 0 to 1; explicit controlled valueMode makes user changes requests.
           * @default 0
          */
         "value"?: number;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
+    /**
+     * Displays a notification with configurable visibility, duration and dismissal.
+     */
     interface EuiSnackbar {
         /**
+          * Automatic dismissal delay in milliseconds; nonpositive or nonfinite values disable the timer.
           * @default 1000
          */
         "awakeTime"?: number;
         /**
+          * Shows the manual dismissal action when true.
           * @default false
          */
         "dismiss"?: boolean;
+        /**
+          * Optional notification heading.
+         */
         "header"?: string;
+        /**
+          * Optional icon name overriding the notification’s variant artwork.
+         */
         "icon"?: string;
         /**
+          * Notification message text.
           * @default 'Placeholder for message'
          */
         "message"?: string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Dismissal request from the close action or elapsed timer, emitted without a detail argument at most once per open cycle; the consumer owns open.
+         */
         "onDismissing"?: (event: EuiSnackbarCustomEvent<void>) => void;
         /**
+          * Application-owned visibility flag; dismissal requests do not assign this property.
           * @default false
          */
         "open"?: boolean;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Semantic notification color and default icon treatment.
           * @default 'info'
          */
         "variant"?: 'danger' | 'success' | 'warning' | 'neutral' | 'info';
     }
+    /**
+     * Presents supplied statistical data in a compact layout.
+     */
     interface EuiStat {
+        /**
+          * Record of named statistics; keys supply labels and values supply displayed content.
+         */
         "data"?: any;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Horizontal or vertical layout axis.
           * @default "horizontal"
          */
-        "orientation"?: "vertical" | "horizontal";
+        "orientation"?: Orientation;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
+    /**
+     * Displays and selects steps in an ordered workflow.
+     */
     interface EuiStepper {
         /**
+          * Legacy zero-based step index; the canonical value takes precedence when supplied.
+          * @deprecated Use value for the zero-based current step.
           * @default 0
          */
         "currentStep"?: number;
+        /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: number;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Legacy valid step activation carrying a zero-based index; precedes valueChange when the selected index differs.
+         */
         "onStepSelect"?: (event: EuiStepperCustomEvent<number>) => void;
         /**
+          * Canonical notification carrying the proposed zero-based step index when it differs. Controlled ownership makes this a request rather than an automatic model write.
+         */
+        "onValueChange"?: (event: EuiStepperCustomEvent<number>) => void;
+        /**
+          * Horizontal or vertical layout axis.
           * @default "horizontal"
          */
-        "orientation"?: "vertical" | "horizontal";
+        "orientation"?: Orientation;
         /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Ordered step labels; the step count can represent the completed state.
           * @default []
          */
         "steps"?: string[];
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
+        /**
+          * Zero-based current step; steps.length represents completion.
+         */
+        "value"?: number;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
+    /**
+     * Displays tab choices and reports the selected tab.
+     */
     interface EuiTab {
         /**
+          * Collapses the titles of unselected tabs.
           * @default false
          */
         "collapse"?: boolean;
         /**
+          * Tab descriptors with title, optional icon and badgeCounter; legacy Title and Icon names are also accepted.
           * @default []
          */
         "data"?: TabData[];
         /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: number;
+        /**
+          * Prevents user activation and value changes; external property writes remain available.
           * @default false
          */
         "disabled"?: boolean;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Legacy tab activation carrying a zero-based index; precedes valueChange when the selected index differs.
+         */
         "onItemSelected"?: (event: EuiTabCustomEvent<any>) => void;
         /**
+          * Canonical notification carrying the proposed zero-based tab index when it differs. Controlled ownership makes this a request rather than an automatic model write.
+         */
+        "onValueChange"?: (event: EuiTabCustomEvent<number>) => void;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Legacy zero-based tab index; the canonical value takes precedence when supplied.
+          * @deprecated Use value for the selected tab index.
           * @default 0
          */
         "selectedTab"?: number;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
+        /**
+          * Zero-based selected tab index. Uses legacy mutable behavior in v0.0.18.
+         */
+        "value"?: number;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
+    /**
+     * Edits multiline text with validation and interaction-state options.
+     */
     interface EuiTextarea {
         /**
+          * Fallback validation feedback configuration with a message and danger or success type.
           * @default { message: "There's an error!", type: "danger" }
          */
         "alert"?: Alert;
+        /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: string;
+        /**
+          * Prevent user interaction.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Optional error text override, including an intentional empty string.
+         */
+        "errorMessage"?: string;
+        /**
+          * External invalid state; false never overrides a failed local rule.
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
+          * Pending work; does not lock editable text/search controls.
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * Upper numeric bound used by number-mode step actions.
+         */
         "max"?: number;
+        /**
+          * Lower numeric bound used by number-mode step actions.
+         */
         "min"?: number;
         /**
+          * Textarea surface treatment: normal, outline or text-textarea.
           * @default 'normal'
          */
         "mode"?: 'normal' | 'outline' | 'text-textarea';
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
         /**
+          * Hides the editor’s clear action without changing its accepted value.
           * @default false
          */
         "noClearButton"?: boolean;
+        /**
+          * Legacy mixed-payload notification: native change Event or { value: string } for numeric step actions. Use valueChange for model synchronization.
+         */
         "onChange"?: (event: EuiTextareaCustomEvent<any>) => void;
+        /**
+          * Legacy clear-action notification with null detail; precedes valueChange if the accepted text differs from empty.
+         */
         "onClear"?: (event: EuiTextareaCustomEvent<any>) => void;
+        /**
+          * Forwarded native keydown KeyboardEvent in detail; not a value-change notification.
+         */
         "onKeyDown"?: (event: EuiTextareaCustomEvent<any>) => void;
+        /**
+          * Forwarded native keypress KeyboardEvent in detail; browser-dependent legacy keyboard event.
+         */
         "onKeyPress"?: (event: EuiTextareaCustomEvent<any>) => void;
+        /**
+          * Forwarded native keyup KeyboardEvent in detail; not a value-change notification.
+         */
         "onKeyUp"?: (event: EuiTextareaCustomEvent<any>) => void;
         /**
+          * Canonical text notification carrying the proposed string; emitted on committed edits, clear or step when the value differs. IME drafts are not committed. Controlled ownership makes this a request rather than an automatic model write.
+         */
+        "onValueChange"?: (event: EuiTextareaCustomEvent<string>) => void;
+        /**
+          * Hint displayed when the text editor is empty; not a replacement for an accessible label.
           * @default ''
          */
         "placeholder"?: string;
         /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Allows the clear action for nonempty editable content unless noClearButton suppresses it.
           * @default true
          */
         "showClear"?: boolean;
         /**
+          * Numeric increment used by number-mode step actions.
           * @default 1
          */
         "step"?: number;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Editor mode; number and password enable component-specific controls while the editor remains a textarea.
           * @default 'text'
          */
         "type"?: HTMLTextAreaElement['type'];
+        /**
+          * Synchronous text validation rules, including required, length, pattern and custom callback checks.
+         */
         "validation"?: Validation;
+        /**
+          * Show local feedback immediately or after the first enabled blur.
+          * @default 'immediate'
+         */
+        "validationDisplay"?: ValidationDisplay;
         /**
           * External value prop (mutable so it can be updated from parent)
           * @default ''
          */
         "value"?: string;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
+    /**
+     * Selects an option from a supplied set using its index value.
+     */
     interface EuiToggle {
         /**
+          * Ordered toggle options with text and optional icon and disabled flag.
           * @default []
          */
         "data"?: ToggleItem[];
         /**
+          * Initial value for self-managed controls.
+         */
+        "defaultValue"?: number;
+        /**
+          * Prevents user activation and value changes; external property writes remain available.
           * @default false
          */
         "disabled"?: boolean;
+        /**
+          * ID of the associated native form, allowing association outside the form element.
+         */
+        "form"?: string;
+        /**
+          * Native form ownership; the editor itself never submits a query.
+         */
+        "name"?: string;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Canonical notification carrying the proposed zero-based enabled item index when it differs. Controlled ownership makes this a request rather than an automatic model write.
+         */
+        "onValueChange"?: (event: EuiToggleCustomEvent<number>) => void;
+        /**
+          * Legacy enabled item activation carrying a zero-based index; precedes valueChange when the selected index differs.
+         */
         "onValueChanged"?: (event: EuiToggleCustomEvent<number>) => void;
+        /**
+          * Allow reading without user modification.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Enables the component’s native required-value constraint; the accepted domain value determines validity.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Accepted zero-based index into the supplied options; explicit controlled valueMode makes changes requests.
           * @default 0
          */
         "value"?: number;
+        /**
+          * Explicit value ownership; fixed at initialization.
+         */
+        "valueMode"?: ValueMode;
     }
+    /**
+     * Displays hierarchical data with expandable and collapsible branches.
+     */
     interface EuiTree {
         /**
+          * Enables expandable/collapsible branches; expandable nodes use their id.
           * @default false
          */
         "collapse"?: boolean;
         /**
+          * Hierarchical tree nodes with Title, optional id, Action callback and Children.
           * @default []
          */
         "data"?: TreeData[];
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
+    /**
+     * Displays calendar days and time-based events for a week.
+     */
     interface EuiWeekView {
         /**
+          * Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days.
           * @default []
          */
         "calendarEvents"?: CalendarEventType[];
         /**
+          * Holiday dataset selection: none, international, persian or both.
           * @default "none"
          */
         "holidayEventType"?: HolidayEventType;
         /**
+          * Enables calendar navigation or selection interactions for this component.
           * @default true
          */
         "interactive"?: boolean;
+        /**
+          * Zero-based Gregorian month index (January is 0).
+         */
         "month": number;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Supporting calendar week cell activation carrying the corresponding local Date on permitted pointer or keyboard activation.
+         */
         "onDayClick"?: (event: EuiWeekViewCustomEvent<Date>) => void;
+        /**
+          * Date used as the current selection or navigation context for this calendar component.
+         */
         "selectedDate"?: Date;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
+        /**
+          * Zero-based week index within the displayed month grid.
+         */
         "week": number;
+        /**
+          * Gregorian calendar year used to construct the displayed dates.
+         */
         "year": number;
     }
+    /**
+     * Displays a year using calendar month grids.
+     */
     interface EuiYear {
         /**
+          * Holiday dataset selection: none, international, persian or both.
           * @default "none"
          */
         "holidayEventType"?: HolidayEventType;
+        /**
+          * Enables calendar navigation or selection interactions for this component.
+          * @default true
+         */
+        "interactive"?: boolean;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
         /**
+          * Gregorian year supplied as a number or numeric string.
           * @default 2000
          */
         "year"?: number | string;
     }
+    /**
+     * Displays month choices for a year-level calendar selection.
+     */
     interface EuiYearCard {
         /**
+          * Holiday dataset selection: none, international, persian or both.
           * @default "none"
          */
         "holidayEventType"?: HolidayEventType;
         /**
+          * Enables calendar navigation or selection interactions for this component.
           * @default true
          */
         "interactive"?: boolean;
+        /**
+          * Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence.
+         */
         "nativeAttrs"?: Record<string, any>;
+        /**
+          * Supporting year card notification carrying a copy of the selected valid month date when interactive.
+         */
         "onMonthClick"?: (event: EuiYearCardCustomEvent<Date>) => void;
+        /**
+          * Date used to derive the displayed year and current month.
+         */
         "selectedDate"?: Date;
         /**
+          * Displays the card’s heading when true.
           * @default true
          */
         "showHeader"?: boolean;
+        /**
+          * Inline CSS declaration string applied to the component’s rendered element.
+         */
         "styleValue"?: string;
     }
 
     interface EuiAutoCompleteAttributes {
+        "name": string;
+        "form": string;
+        "required": boolean;
         "placeholder": string;
         "displayField": string;
         "styleValue": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "loading": boolean;
     }
     interface EuiBadgeAttributes {
         "styleValue": string;
@@ -2065,7 +4559,9 @@ declare namespace LocalJSX {
     }
     interface EuiButtonAttributes {
         "styleValue": string;
-        "size": "sm" | "md" | "lg";
+        "disabled": boolean;
+        "loading": boolean;
+        "size": ComponentSize;
         "variant": 'primary' | 'danger' | 'success' | 'warning' | 'neutral' | 'info';
         "mode": "normal" | "outline" | "text-button";
     }
@@ -2088,26 +4584,52 @@ declare namespace LocalJSX {
     interface EuiCardAttributes {
         "styleValue": string;
         "img": string;
-        "orientation": "horizontal" | "vertical";
+        "orientation": Orientation;
         "mode": "classic" | "belt" | "lollipop" | "gem" | "flag";
     }
     interface EuiCheckboxAttributes {
+        "name": string;
+        "form": string;
+        "required": boolean;
         "styleValue": string;
-        "value": 'null' | 'false' | 'partial' | 'true';
-        "size": "sm" | "md" | "lg";
+        "disabled": boolean;
+        "readonly": boolean;
+        "value": CheckboxValue;
+        "valueMode": ValueMode;
+        "defaultValue": CheckboxValue;
+        "size": ComponentSize;
         "mode": "fill" | "outline";
     }
     interface EuiChipsAttributes {
+        "name": string;
+        "form": string;
+        "required": boolean;
         "styleValue": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "loading": boolean;
         "displayField": string;
         "placeholder": string;
     }
     interface EuiColorPickerAttributes {
+        "name": string;
+        "form": string;
+        "required": boolean;
         "styleValue": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "value": string;
+        "defaultValue": string;
         "mode": "compact" | "standard" | "full";
     }
     interface EuiDatepickerAttributes {
+        "name": string;
+        "form": string;
+        "required": boolean;
         "styleValue": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "loading": boolean;
         "displayField": string;
         "placeholder": string;
         "defaultValue": string;
@@ -2135,11 +4657,18 @@ declare namespace LocalJSX {
         "headerMessage": string;
     }
     interface EuiDropdownAttributes {
+        "name": string;
+        "form": string;
+        "required": boolean;
         "styleValue": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "loading": boolean;
         "displayField": string;
         "placeholder": string;
         "defaultValue": string;
         "noClearButton": boolean;
+        "compact": boolean;
     }
     interface EuiEmptyStateAttributes {
         "styleValue": string;
@@ -2158,14 +4687,23 @@ declare namespace LocalJSX {
     }
     interface EuiInputAttributes {
         "value": string;
+        "valueMode": ValueMode;
+        "defaultValue": string;
+        "invalid": boolean;
+        "errorMessage": string;
+        "validationDisplay": ValidationDisplay;
         "mode": 'normal' | 'outline' | 'text-input';
         "type": HTMLInputElement['type'];
         "placeholder": string;
         "step": number;
         "min": number;
         "max": number;
+        "compact": boolean;
         "showClear": boolean;
         "styleValue": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "loading": boolean;
         "noClearButton": boolean;
     }
     interface EuiKnobAttributes {
@@ -2179,6 +4717,7 @@ declare namespace LocalJSX {
         "styleValue": string;
         "year": number;
         "month": number;
+        "selectionControlled": boolean;
         "interactive": boolean;
         "holidayEventType": HolidayEventType;
         "showHeader": boolean;
@@ -2192,26 +4731,40 @@ declare namespace LocalJSX {
     }
     interface EuiPaginatorAttributes {
         "styleValue": string;
+        "readonly": boolean;
         "defaultCurrentPage": number;
+        "value": number;
+        "valueMode": ValueMode;
+        "defaultValue": number;
         "totalPages": number;
         "disabled": boolean;
     }
     interface EuiProgressbarAttributes {
         "styleValue": string;
-        "size": "sm" | "md" | "lg";
+        "size": ComponentSize;
         "value": number;
     }
     interface EuiRadioAttributes {
         "styleValue": string;
+        "readonly": boolean;
         "value": string;
         "checked": boolean;
         "disabled": boolean;
     }
     interface EuiRadioGroupAttributes {
+        "name": string;
+        "form": string;
+        "required": boolean;
         "styleValue": string;
-        "alignment": "horizontal" | "vertical";
+        "disabled": boolean;
+        "readonly": boolean;
+        "alignment": Orientation;
+        "orientation": Orientation;
         "stacked": boolean;
         "selected": string;
+        "value": string | null;
+        "valueMode": ValueMode;
+        "defaultValue": string | null;
     }
     interface EuiSideNavAttributes {
         "styleValue": string;
@@ -2220,9 +4773,16 @@ declare namespace LocalJSX {
         "direction": "rtl" | "ltr";
     }
     interface EuiSliderAttributes {
+        "name": string;
+        "form": string;
+        "required": boolean;
         "styleValue": string;
-        "size": "sm" | "md" | "lg";
+        "disabled": boolean;
+        "readonly": boolean;
+        "size": ComponentSize;
         "value": number;
+        "valueMode": ValueMode;
+        "defaultValue": number;
     }
     interface EuiSnackbarAttributes {
         "styleValue": string;
@@ -2237,21 +4797,35 @@ declare namespace LocalJSX {
     interface EuiStatAttributes {
         "styleValue": string;
         "data": string;
-        "orientation": "vertical" | "horizontal";
+        "orientation": Orientation;
     }
     interface EuiStepperAttributes {
         "styleValue": string;
-        "orientation": "vertical" | "horizontal";
+        "disabled": boolean;
+        "readonly": boolean;
+        "orientation": Orientation;
         "currentStep": number;
+        "value": number;
+        "valueMode": ValueMode;
+        "defaultValue": number;
     }
     interface EuiTabAttributes {
         "styleValue": string;
+        "readonly": boolean;
         "disabled": boolean;
         "collapse": boolean;
         "selectedTab": number;
+        "value": number;
+        "valueMode": ValueMode;
+        "defaultValue": number;
     }
     interface EuiTextareaAttributes {
         "value": string;
+        "valueMode": ValueMode;
+        "defaultValue": string;
+        "invalid": boolean;
+        "errorMessage": string;
+        "validationDisplay": ValidationDisplay;
         "mode": 'normal' | 'outline' | 'text-textarea';
         "type": HTMLTextAreaElement['type'];
         "placeholder": string;
@@ -2260,11 +4834,20 @@ declare namespace LocalJSX {
         "max": number;
         "showClear": boolean;
         "styleValue": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "loading": boolean;
         "noClearButton": boolean;
     }
     interface EuiToggleAttributes {
+        "name": string;
+        "form": string;
+        "required": boolean;
         "styleValue": string;
+        "readonly": boolean;
         "value": number;
+        "valueMode": ValueMode;
+        "defaultValue": number;
         "disabled": boolean;
     }
     interface EuiTreeAttributes {
@@ -2281,6 +4864,7 @@ declare namespace LocalJSX {
     }
     interface EuiYearAttributes {
         "styleValue": string;
+        "interactive": boolean;
         "year": string;
         "holidayEventType": HolidayEventType;
     }
@@ -2337,44 +4921,161 @@ export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
+            /**
+             * Suggests matching items as the user types, with application-provided asynchronous suggestions.
+             */
             "eui-auto-complete": LocalJSX.IntrinsicElements["eui-auto-complete"] & JSXBase.HTMLAttributes<HTMLEuiAutoCompleteElement>;
+            /**
+             * Displays compact status, text, count or icon indicators.
+             */
             "eui-badge": LocalJSX.IntrinsicElements["eui-badge"] & JSXBase.HTMLAttributes<HTMLEuiBadgeElement>;
+            /**
+             * Displays a path of navigation items and reports item selection.
+             */
             "eui-breadcrumb": LocalJSX.IntrinsicElements["eui-breadcrumb"] & JSXBase.HTMLAttributes<HTMLEuiBreadcrumbElement>;
+            /**
+             * Triggers actions through a styled button with size, mode, variant, disabled and loading options.
+             */
             "eui-button": LocalJSX.IntrinsicElements["eui-button"] & JSXBase.HTMLAttributes<HTMLEuiButtonElement>;
+            /**
+             * Displays calendar dates and events across its supported calendar views.
+             */
             "eui-calendar": LocalJSX.IntrinsicElements["eui-calendar"] & JSXBase.HTMLAttributes<HTMLEuiCalendarElement>;
+            /**
+             * Displays calendar header controls for navigating dates and changing the view.
+             */
             "eui-calendar-header": LocalJSX.IntrinsicElements["eui-calendar-header"] & JSXBase.HTMLAttributes<HTMLEuiCalendarHeaderElement>;
+            /**
+             * Provides date navigation controls for the selected calendar view.
+             */
             "eui-calendar-navigator": LocalJSX.IntrinsicElements["eui-calendar-navigator"] & JSXBase.HTMLAttributes<HTMLEuiCalendarNavigatorElement>;
+            /**
+             * Groups content in a card with optional image and layout variations.
+             */
             "eui-card": LocalJSX.IntrinsicElements["eui-card"] & JSXBase.HTMLAttributes<HTMLEuiCardElement>;
+            /**
+             * Cycles through configurable checkbox states for selection and form input.
+             */
             "eui-checkbox": LocalJSX.IntrinsicElements["eui-checkbox"] & JSXBase.HTMLAttributes<HTMLEuiCheckboxElement>;
+            /**
+             * Edits a collection of selected items with optional suggestions.
+             */
             "eui-chips": LocalJSX.IntrinsicElements["eui-chips"] & JSXBase.HTMLAttributes<HTMLEuiChipsElement>;
+            /**
+             * Selects a color through a configurable picker interface.
+             */
             "eui-color-picker": LocalJSX.IntrinsicElements["eui-color-picker"] & JSXBase.HTMLAttributes<HTMLEuiColorPickerElement>;
+            /**
+             * Selects a date through an editor and calendar popup.
+             */
             "eui-datepicker": LocalJSX.IntrinsicElements["eui-datepicker"] & JSXBase.HTMLAttributes<HTMLEuiDatepickerElement>;
+            /**
+             * Displays a calendar day and its time-based event layout.
+             */
             "eui-day-view": LocalJSX.IntrinsicElements["eui-day-view"] & JSXBase.HTMLAttributes<HTMLEuiDayViewElement>;
+            /**
+             * Displays a set of years for decade-level calendar selection.
+             */
             "eui-decade-card": LocalJSX.IntrinsicElements["eui-decade-card"] & JSXBase.HTMLAttributes<HTMLEuiDecadeCardElement>;
+            /**
+             * Presents a message with body and footer content in a dialogue.
+             */
             "eui-dialogue": LocalJSX.IntrinsicElements["eui-dialogue"] & JSXBase.HTMLAttributes<HTMLEuiDialogueElement>;
+            /**
+             * Selects an item from a supplied collection using an editor and popup list.
+             */
             "eui-dropdown": LocalJSX.IntrinsicElements["eui-dropdown"] & JSXBase.HTMLAttributes<HTMLEuiDropdownElement>;
+            /**
+             * Presents an empty-content message with optional icon and action buttons.
+             */
             "eui-empty-state": LocalJSX.IntrinsicElements["eui-empty-state"] & JSXBase.HTMLAttributes<HTMLEuiEmptyStateElement>;
+            /**
+             * Displays supplied feed entries using the selected feed presentation mode.
+             */
             "eui-feed": LocalJSX.IntrinsicElements["eui-feed"] & JSXBase.HTMLAttributes<HTMLEuiFeedElement>;
+            /**
+             * Displays an icon by name and artwork variant from the EUI icon registry.
+             */
             "eui-icon": LocalJSX.IntrinsicElements["eui-icon"] & JSXBase.HTMLAttributes<HTMLEuiIconElement>;
+            /**
+             * Edits a single-line input value with validation and interaction-state options.
+             */
             "eui-input": LocalJSX.IntrinsicElements["eui-input"] & JSXBase.HTMLAttributes<HTMLEuiInputElement>;
+            /**
+             * Displays a numeric value within a circular range indicator.
+             */
             "eui-knob": LocalJSX.IntrinsicElements["eui-knob"] & JSXBase.HTMLAttributes<HTMLEuiKnobElement>;
+            /**
+             * Displays a compact month grid for date selection.
+             */
             "eui-month-card": LocalJSX.IntrinsicElements["eui-month-card"] & JSXBase.HTMLAttributes<HTMLEuiMonthCardElement>;
+            /**
+             * Displays a month grid with calendar event membership.
+             */
             "eui-month-view": LocalJSX.IntrinsicElements["eui-month-view"] & JSXBase.HTMLAttributes<HTMLEuiMonthViewElement>;
+            /**
+             * Provides page selection controls for a collection split into pages.
+             */
             "eui-paginator": LocalJSX.IntrinsicElements["eui-paginator"] & JSXBase.HTMLAttributes<HTMLEuiPaginatorElement>;
+            /**
+             * Displays determinate progress using a horizontal indicator.
+             */
             "eui-progressbar": LocalJSX.IntrinsicElements["eui-progressbar"] & JSXBase.HTMLAttributes<HTMLEuiProgressbarElement>;
+            /**
+             * Displays a selectable radio option, commonly composed inside Radio Group.
+             */
             "eui-radio": LocalJSX.IntrinsicElements["eui-radio"] & JSXBase.HTMLAttributes<HTMLEuiRadioElement>;
+            /**
+             * Coordinates selection among radio options and exposes the selected form value.
+             */
             "eui-radio-group": LocalJSX.IntrinsicElements["eui-radio-group"] & JSXBase.HTMLAttributes<HTMLEuiRadioGroupElement>;
+            /**
+             * Organizes navigation content into top, middle and bottom regions.
+             */
             "eui-side-nav": LocalJSX.IntrinsicElements["eui-side-nav"] & JSXBase.HTMLAttributes<HTMLEuiSideNavElement>;
+            /**
+             * Edits a numeric ratio through a slider track and thumb.
+             */
             "eui-slider": LocalJSX.IntrinsicElements["eui-slider"] & JSXBase.HTMLAttributes<HTMLEuiSliderElement>;
+            /**
+             * Displays a notification with configurable visibility, duration and dismissal.
+             */
             "eui-snackbar": LocalJSX.IntrinsicElements["eui-snackbar"] & JSXBase.HTMLAttributes<HTMLEuiSnackbarElement>;
+            /**
+             * Presents supplied statistical data in a compact layout.
+             */
             "eui-stat": LocalJSX.IntrinsicElements["eui-stat"] & JSXBase.HTMLAttributes<HTMLEuiStatElement>;
+            /**
+             * Displays and selects steps in an ordered workflow.
+             */
             "eui-stepper": LocalJSX.IntrinsicElements["eui-stepper"] & JSXBase.HTMLAttributes<HTMLEuiStepperElement>;
+            /**
+             * Displays tab choices and reports the selected tab.
+             */
             "eui-tab": LocalJSX.IntrinsicElements["eui-tab"] & JSXBase.HTMLAttributes<HTMLEuiTabElement>;
+            /**
+             * Edits multiline text with validation and interaction-state options.
+             */
             "eui-textarea": LocalJSX.IntrinsicElements["eui-textarea"] & JSXBase.HTMLAttributes<HTMLEuiTextareaElement>;
+            /**
+             * Selects an option from a supplied set using its index value.
+             */
             "eui-toggle": LocalJSX.IntrinsicElements["eui-toggle"] & JSXBase.HTMLAttributes<HTMLEuiToggleElement>;
+            /**
+             * Displays hierarchical data with expandable and collapsible branches.
+             */
             "eui-tree": LocalJSX.IntrinsicElements["eui-tree"] & JSXBase.HTMLAttributes<HTMLEuiTreeElement>;
+            /**
+             * Displays calendar days and time-based events for a week.
+             */
             "eui-week-view": LocalJSX.IntrinsicElements["eui-week-view"] & JSXBase.HTMLAttributes<HTMLEuiWeekViewElement>;
+            /**
+             * Displays a year using calendar month grids.
+             */
             "eui-year": LocalJSX.IntrinsicElements["eui-year"] & JSXBase.HTMLAttributes<HTMLEuiYearElement>;
+            /**
+             * Displays month choices for a year-level calendar selection.
+             */
             "eui-year-card": LocalJSX.IntrinsicElements["eui-year-card"] & JSXBase.HTMLAttributes<HTMLEuiYearCardElement>;
         }
     }

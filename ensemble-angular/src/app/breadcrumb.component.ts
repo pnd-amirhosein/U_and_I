@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { EuiBreadcrumb } from "ensemble-ui/angular";
+import { EuiBreadcrumb } from "@ilecy/ensemble-ui/angular";
 
 @Component({
     selector: 'app-root',

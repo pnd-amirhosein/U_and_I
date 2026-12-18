@@ -11,9 +11,9 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 
-import { type EuiEmptyStateCustomEvent } from "ensemble-ui";
-import type { Components } from "ensemble-ui/dist/components";
-import { EuiEmptyState as EuiEmptyStateElement, defineCustomElement as defineEuiEmptyState } from "ensemble-ui/dist/components/eui-empty-state.js";
+import { type EuiEmptyStateCustomEvent } from "@ilecy/ensemble-ui";
+import type { Components } from "@ilecy/ensemble-ui/dist/components";
+import { EuiEmptyState as EuiEmptyStateElement, defineCustomElement as defineEuiEmptyState } from "@ilecy/ensemble-ui/dist/components/eui-empty-state.js";
 
 export type EuiEmptyStateEvents = {
     onPrimaryClick: EventName<EuiEmptyStateCustomEvent<any>>,

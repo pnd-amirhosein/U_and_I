@@ -1,7 +1,29 @@
+import type { IconStyleEnum } from './enums';
+
+/** String variants accepted by the icon registry. */
+export type IconType = `${IconStyleEnum}`;
+
+/** Shared physical size scale for components that support sm/md/lg. */
+export type ComponentSize = 'sm' | 'md' | 'lg';
+
+/** Axis of a component's layout. */
+export type Orientation = 'horizontal' | 'vertical';
+
+/** Four-state checkbox value; 'null' is a string, not JavaScript null. */
+export type CheckboxValue = 'null' | 'false' | 'partial' | 'true';
+
 export type Alert = {
     message: string,
     type: "danger" | "success"
 }
+
+/** Result of evaluating synchronous text validation rules. */
+export type ValidationResult =
+    | { valid: true }
+    | { valid: false; message?: string };
+
+/** When local validation feedback becomes visible. */
+export type ValidationDisplay = 'immediate' | 'blur';
 
 export type Validation = {
     required?: boolean;
@@ -58,7 +80,11 @@ export interface CareerData {
 }
 
 export interface TabData {
-    Title: string,
+    title?: string,
+    icon?: string,
+    /** @deprecated Use title. */
+    Title?: string,
+    /** @deprecated Use icon. */
     Icon?: string,
     badgeCounter?: string
 }
@@ -76,3 +102,5 @@ export interface BreadcrumbData {
     title: string;
     action?: () => void;
 }
+/** Explicit value ownership for existing mutable controls. */
+export type ValueMode = 'controlled' | 'uncontrolled';

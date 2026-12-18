@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Explicit local licensed showcase assets; do not deploy.
+/public/eui-dev-fonts/
+
+# Local-only proprietary font
+/public/eui-dev-fonts/

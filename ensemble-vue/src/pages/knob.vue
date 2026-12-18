@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiButton, EuiKnob } from 'ensemble-ui/vue'
+import { EuiButton, EuiKnob } from '@ilecy/ensemble-ui/vue'
 import { ref } from 'vue'
 
 const counter = ref(0)

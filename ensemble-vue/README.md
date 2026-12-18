@@ -1,5 +1,63 @@
-# Vue 3 + TypeScript + Vite
+# Ensemble Vue
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Vue playground demonstrating EUI through its generated Vue wrapper components, template bindings and events.
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+Part of [Ensemble UI](https://github.com/Ensemble-UI), a product developed by ILECY.
+
+**Looking to use EUI in your own application?** Visit the [Ensemble-ui core repository](https://github.com/Ensemble-UI/Ensemble-ui) for installation, the full component API and examples. Install the unified library from [npm](https://www.npmjs.com/package/@ilecy/ensemble-ui), not this playground.
+
+## Explore the playground
+
+- Select a component from **Explore components** on the home page.
+- Try its variants, inputs, selections, controls and interaction examples.
+- Use the theme playground on the home page to explore available color schemes and customization.
+- Return to the home page to switch between examples.
+
+**Stack:** Vue 3.5, TypeScript, Vite, Vue Router.
+
+## Run locally
+
+This playground is a local debugger for the EUI source. It requires the core repository through its existing `file:../ensemble-ui` dependency; it does not install EUI from npm. No other playground checkout is needed.
+
+Clone the core and this playground as lowercase sibling directories, then install their locked dependencies:
+
+```bash
+git clone https://github.com/Ensemble-UI/Ensemble-ui.git ensemble-ui
+git clone https://github.com/Ensemble-UI/Ensemble-vue.git ensemble-vue
+(cd ensemble-ui && npm ci --ignore-scripts)
+(cd ensemble-vue && npm ci --ignore-scripts)
+```
+
+If you already have a compatible local checkout, reuse it.
+
+From its `ensemble-ui/` directory, run:
+
+```bash
+npm run dev:vue
+```
+
+Open the URL printed by the server (usually [http://localhost:5173](http://localhost:5173)). Stop the server with Ctrl+C. Keep the development server on localhost.
+
+The producer command builds core and Vue output, refreshes the local package link and clears Vite caches. Import wrappers from `@ilecy/ensemble-ui/vue`; use documented property/event bindings instead of assuming bare v-model is supported for every wrapper.
+
+Once the local library and relevant adapter are built and synchronized, the following commands can also be run from `ensemble-vue/`:
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the local playground. |
+| `npm run build` | Compile the playground for production output. |
+| `npm run preview` | Preview the production build locally. |
+
+## Where to look
+
+- `src/pages/` — component demo implementations.
+- `src/main.ts` — application entry or navigation configuration.
+- `src/vue-contracts.vue` — integration setup or representative framework contracts.
+
+This repository contains showcase code, not the core component implementation. Report core behavior or public API issues in [Ensemble-ui](https://github.com/Ensemble-UI/Ensemble-ui); report showcase-specific problems here. Include the versions and a reproducible example.
+
+## License and attribution
+
+The EUI library used by this playground is distributed under MIT; see the [core repository's license and third-party notices](https://github.com/Ensemble-UI/Ensemble-ui). The playground's own code and assets are governed by its applicable license and third-party notices; the library license does not automatically cover all showcase assets.
+
+**Ensemble UI — an ILECY product.**

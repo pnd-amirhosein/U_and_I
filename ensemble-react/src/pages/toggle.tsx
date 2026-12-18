@@ -1,4 +1,4 @@
-import { EuiToggle } from 'ensemble-ui/react'
+import { EuiToggle } from '@ilecy/ensemble-ui/react'
 
 export default function TogglePage() {
   const data = [

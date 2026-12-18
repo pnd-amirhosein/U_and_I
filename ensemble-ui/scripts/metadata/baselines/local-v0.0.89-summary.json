@@ -1,0 +1,125 @@
+{
+  "sourceVersion": "0.0.89",
+  "freshnessVerified": false,
+  "method": "Read-only source AST and literal showcase occurrence inventory; existing generated artifacts only. Not a template compiler, type checker, runtime or documentation quality certification.",
+  "source": {
+    "components": 39,
+    "documentedComponents": 0,
+    "slots": 14,
+    "customEvents": 3,
+    "members": {
+      "Prop": {
+        "total": 336,
+        "documented": 79,
+        "withoutTypeAnnotation": 0,
+        "withoutInitializer": 169
+      },
+      "Event": {
+        "total": 49,
+        "documented": 13
+      },
+      "Method": {
+        "total": 24,
+        "documented": 24
+      }
+    }
+  },
+  "generator": {
+    "pattern": "src/components/*/*.tsx",
+    "included": [
+      "eui-auto-complete",
+      "eui-badge",
+      "eui-breadcrumb",
+      "eui-button",
+      "eui-calendar",
+      "eui-card",
+      "eui-checkbox",
+      "eui-chips",
+      "eui-color-picker",
+      "eui-datepicker",
+      "eui-dialogue",
+      "eui-dropdown",
+      "eui-empty-state",
+      "eui-feed",
+      "eui-icon",
+      "eui-input",
+      "eui-knob",
+      "eui-paginator",
+      "eui-progressbar",
+      "eui-radio",
+      "eui-radio-group",
+      "eui-side-nav",
+      "eui-slider",
+      "eui-snackbar",
+      "eui-stat",
+      "eui-stepper",
+      "eui-tab",
+      "eui-textarea",
+      "eui-toggle",
+      "eui-tree"
+    ],
+    "omitted": [
+      "eui-calendar-header",
+      "eui-calendar-navigator",
+      "eui-day-view",
+      "eui-decade-card",
+      "eui-month-card",
+      "eui-month-view",
+      "eui-week-view",
+      "eui-year",
+      "eui-year-card"
+    ]
+  },
+  "artifacts": {
+    "manifest": {
+      "count": 30,
+      "missing": [
+        "eui-calendar-header",
+        "eui-calendar-navigator",
+        "eui-day-view",
+        "eui-decade-card",
+        "eui-month-card",
+        "eui-month-view",
+        "eui-week-view",
+        "eui-year",
+        "eui-year-card"
+      ],
+      "extra": [],
+      "memberNameDifferences": 0,
+      "defaultExpressionDifferences": 0,
+      "optionalDifferences": 0
+    },
+    "stencil": {
+      "count": 39,
+      "missing": [],
+      "extra": [],
+      "memberNameDifferences": 0
+    }
+  },
+  "showcases": [
+    {
+      "name": "ensemble-angular-web",
+      "covered": 30,
+      "routesWithoutNavigation": [],
+      "navigationWithoutRoutes": []
+    },
+    {
+      "name": "ensemble-angular",
+      "covered": 30,
+      "routesWithoutNavigation": [],
+      "navigationWithoutRoutes": []
+    },
+    {
+      "name": "ensemble-react",
+      "covered": 30,
+      "routesWithoutNavigation": [],
+      "navigationWithoutRoutes": []
+    },
+    {
+      "name": "ensemble-vue",
+      "covered": 30,
+      "routesWithoutNavigation": [],
+      "navigationWithoutRoutes": []
+    }
+  ]
+}

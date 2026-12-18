@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiSlider } from 'ensemble-ui/vue'
+import { EuiSlider } from '@ilecy/ensemble-ui/vue'
 import { ref } from 'vue'
 
 const stretch = ref(75)

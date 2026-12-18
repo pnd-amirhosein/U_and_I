@@ -1,4 +1,4 @@
-import { EuiChips } from 'ensemble-ui/react'
+import { EuiChips } from '@ilecy/ensemble-ui/react'
 import { fakeProduct } from './fakeData.const'
 
 export default function ChipsPage() {

@@ -1,32 +1,27 @@
-:host {
+@use "../../../packages/core/theme/color-scheme" as scheme;
+@use "../../../packages/core/theme/text-control" as textControl;
 
-    .input,
-    .icon-bar {
-        display: block;
-        background-color: inherit;
-        color: inherit;
-    }
+:where(eui-input) {
+    min-width: 0;
+    max-width: 100%;
 }
 
-.input-wrapper {
+:where(eui-input) > .input-wrapper {
     position: relative;
 
     .input {
         position: relative;
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        justify-content: center;
+        justify-content: flex-start;
         gap: var(--space-sm);
-        border: 1px solid var(--color-neutral-500);
-        border-radius: var(--radius-lg);
+        border: 1px solid var(--eui-input-border, var(--eui-border, var(--color-neutral-200)));
+        border-radius: var(--eui-input-radius, var(--radius-lg));
         background-color: var(--color-neutral-50);
         background-color: inherit;
-        color: var(--color-neutral-800);
+        color: var(--eui-input-text, var(--eui-text-secondary, var(--color-neutral-800)));
         transition: all 0.2s ease;
-
-        $icon-min-width: var(--space-5xl);
-        $icon-padding: var(--space-lg);
-        $input-right-padding: calc(#{$icon-min-width} + (2 * #{$icon-padding}) + 2px);
 
         input {
             font-size: var(--font-form-fontSize);
@@ -34,14 +29,17 @@
             font-family: inherit;
             background-color: transparent;
             padding: var(--space-xl) var(--space-2xl);
-            // padding-right: $input-right-padding;
             border: none;
             color: inherit;
             width: 100%;
+            min-width: 0;
+            max-width: 100%;
+            flex: 1 1 4ch;
+            box-sizing: border-box;
 
             &:focus-visible {
                 outline: none !important;
-                caret-color: var(--color-primary-300);
+                caret-color: var(--eui-focus-border, var(--color-primary-300));
             }
 
             /* Hide default number arrows */
@@ -56,39 +54,42 @@
             }
         }
 
-        &:has(input:focus-visible) {
-            border-color: var(--color-primary-300);
-        }
-
         &.danger {
-            border-color: var(--color-danger-300);
+            border-color: var(--eui-input-invalid-color, var(--eui-field-invalid, var(--color-danger-400)));
+            @include scheme.dark { border-color: var(--eui-input-invalid-color, var(--eui-field-invalid, var(--color-danger-200))); }
         }
 
         &.success {
-            border-color: var(--color-success-300);
+            border-color: var(--eui-input-valid-color, var(--eui-field-valid, var(--color-success-400)));
+            @include scheme.dark { border-color: var(--eui-input-valid-color, var(--eui-field-valid, var(--color-success-200))); }
         }
 
         .icon-bar {
-            position: absolute;
-            top: 2px;
-            right: 2px;
-            height: calc(100% - 4px);
+            // Reserve actual action space instead of covering the native field.
             display: flex;
+            flex-wrap: wrap;
+            flex: 0 1 auto;
+            min-width: 0;
+            max-width: 100%;
+            box-sizing: border-box;
             align-items: center;
             background-color: inherit;
             color: inherit;
-            padding-right: var(--space-lg);
+            padding-inline-end: var(--space-lg);
             background-color: inherit;
 
+            &:not(:has(> *)) {
+                display: none;
+            }
+
             eui-icon {
-                border-radius: var(--radius-md);
-                cursor: pointer;
-                padding: var(--space-lg);
-                box-sizing: border-box;
-                height: 100%;
+                @include textControl.icon-action;
+                flex: 0 0 auto;
+                width: calc(var(--font-form-fontSize) + var(--space-xl) * 2 - 4px);
+                height: calc(var(--font-form-fontSize) + var(--space-xl) * 2 - 4px);
 
                 &:hover {
-                    color: var(--color-neutral-800);
+                    color: var(--eui-input-text, var(--eui-text-secondary, var(--color-neutral-800)));
                 }
             }
 
@@ -100,11 +101,11 @@
             }
 
             .number-controls {
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
+                @include textControl.number-controls;
 
                 eui-icon {
+                    width: var(--space-3xl);
+                    height: calc(var(--space-3xl) / 2);
                     padding: unset;
                 }
             }
@@ -112,22 +113,18 @@
     }
 
     .alert {
-        position: absolute;
-        top: calc(100% + var(--space-sm));
-        left: var(--space-sm);
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-md);
-        font-size: var(--font-caption-fontSize);
-        font-weight: var(--font-caption-fontWeight);
-        font-family: inherit;
+        @include textControl.alert;
+        max-width: calc(100% - var(--space-sm) * 2);
+        overflow-wrap: anywhere;
 
         &.danger {
-            color: var(--color-danger-300);
+            color: var(--eui-input-invalid-color, var(--eui-field-invalid, var(--color-danger-400)));
+            @include scheme.dark { color: var(--eui-input-invalid-color, var(--eui-field-invalid, var(--color-danger-200))); }
         }
 
         &.success {
-            color: var(--color-success-300);
+            color: var(--eui-input-valid-color, var(--eui-field-valid, var(--color-success-400)));
+            @include scheme.dark { color: var(--eui-input-valid-color, var(--eui-field-valid, var(--color-success-200))); }
         }
 
         .alert-text {
@@ -140,10 +137,11 @@
         }
     }
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.dark {
         .input {
-            background-color: var(--color-neutral-900);
-            color: var(--color-neutral-100);
+            border-color: var(--eui-input-border, var(--eui-border, var(--color-neutral-500)));
+            background-color: var(--eui-surface, var(--color-neutral-900));
+            color: var(--eui-input-text, var(--eui-text-secondary, var(--color-neutral-100)));
 
             .icon-bar {
                 background-color: inherit;
@@ -153,10 +151,78 @@
                     color: var(--color-neutral-300);
 
                     &:hover {
-                        color: var(--color-neutral-100);
+                        color: var(--eui-input-text, var(--eui-text-secondary, var(--color-neutral-100)));
                     }
                 }
             }
         }
     }
+
+    &.compact {
+        input {
+            padding: var(--space-md) var(--space-lg);
+            font-size: var(--font-caption-fontSize);
+            font-weight: var(--font-caption-fontWeight);
+        }
+
+        .input .icon-bar eui-icon {
+            width: var(--space-3xl);
+            height: var(--space-3xl);
+            padding: var(--space-sm);
+        }
+
+        .input .icon-bar .number-controls eui-icon {
+            height: calc(var(--space-3xl) / 2);
+            padding: unset;
+        }
+
+        // The clear action must not inherit the full-size icon-bar padding.
+        // One role class is enough to beat the base icon rule without its full ancestry.
+        // Keep its artwork and clickable area independent of the input height.
+        .input :where(.icon-bar) > eui-icon.clear-button {
+            flex: 0 0 auto;
+            width: var(--space-3xl);
+            height: var(--space-3xl);
+            padding: var(--space-xs);
+        }
+    }
+}
+
+:where(eui-input) > .input-wrapper[data-eui-disabled="true"] { opacity: .6; cursor: not-allowed; }
+:where(eui-input) > .input-wrapper[data-eui-disabled="true"] input { cursor: not-allowed; }
+:where(eui-input) > .input-wrapper .input .icon-bar > eui-icon.eui-text-loading {
+    flex: 0 0 auto;
+    width: var(--space-3xl);
+    height: var(--space-3xl);
+    padding: var(--space-xs);
+    cursor: default;
+    animation: eui-input-spin 1s linear infinite;
+}
+@keyframes eui-input-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+    :where(eui-input) > .input-wrapper .input .icon-bar > eui-icon.eui-text-loading { animation: none; }
+}
+
+:where(eui-input) > .input-wrapper .icon-bar eui-icon[role="button"]:focus-visible {
+    outline: none;
+    background-color: var(--eui-popup-hover-background, var(--color-secondary-300));
+    color: var(--eui-popup-hover-text, var(--color-neutral-800));
+    border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(eui-input) > .input-wrapper .input { transition: none; }
+}
+:where(eui-input) > .input-wrapper .input:focus-within {
+    border-color: var(--eui-input-focus-border, var(--eui-focus-border, var(--color-primary-300)));
+}
+:where(eui-input) > .input-wrapper .input.danger:focus-within { border-style: dashed; }
+@media (forced-colors: active) {
+    :where(eui-input) > .input-wrapper .input:focus-within { border-color: Highlight; }
+}
+
+:where(eui-input) > .input-wrapper:not(:has(.alert.danger)) .input.danger { border-style: dashed; }
+
+@media (forced-colors: active) {
+    :where(eui-input) > .input-wrapper .icon-bar eui-icon[role="button"]:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
 }

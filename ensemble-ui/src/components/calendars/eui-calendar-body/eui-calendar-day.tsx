@@ -1,14 +1,18 @@
-import { Component, EventEmitter, Prop, h, Event, Element, State } from '@stencil/core';
-import { formatHour12 } from 'packages/core/utils/helpers/date/calendar.utils';
+import { navigationAction, navigationDate } from 'packages/core/utils/helpers/navigationAccessibility';
+import { CleanupScope } from 'packages/core/utils/helpers/lifecycle';
+import { observeCalendarGeometry } from 'packages/core/utils/helpers/date/calendarGeometry';
+import { Component, EventEmitter, Prop, h, Event, Element, State, Watch } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
+import { formatHour12, civilDate, validDate } from 'packages/core/utils/helpers/date/calendar.utils';
 import { mergeEventsIntoPacks } from 'packages/core/utils/helpers/date/mergeEvents';
-import { getEventsOfTheDay } from 'packages/core/utils/helpers/date/eventsOfTheDay';
+import { eventGeometryForDay, getEventsOfTheDay } from 'packages/core/utils/helpers/date/eventsOfTheDay';
 import { HolidayService } from 'packages/core/utils/helpers/date/holiday.service';
 import { CalendarEventType, Holiday, HolidayEventType } from 'packages/core/utils/helpers/types';
 import { dayTimeHours } from 'packages/core/utils/helpers/date/holiday.data';
-import { EuiMonthCardCustomEvent } from 'src/components';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
 
+/** Displays a calendar day and its time-based event layout. */
 @Component({
     tag: 'eui-day-view',
     shadow: false,
@@ -17,85 +21,109 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 export class EUIDayView {
     @Element() hostEl!: HTMLElement;
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Gregorian calendar year used to construct the displayed dates. */
     @Prop() year!: number;
+    /** Zero-based Gregorian month index (January is 0). */
     @Prop() month!: number; // 0-based
+    /** Week context supplied by the Calendar; day rendering uses selectedDate or the year/month/day fallback. */
     @Prop() week!: number; // 0-based
+    /** Zero-based day-of-month fallback used when selectedDate is not valid. */
     @Prop() day!: number; // 0-based
+    /** Date used to render the day timeline; invalid or absent dates fall back to the date parts. */
     @Prop({ attribute: "selectedDate" }) selectedDate!: Date;
+    /** Enables calendar navigation or selection interactions for this component. */
     @Prop() interactive: boolean = true;
+    /** Holiday dataset selection: none, international, persian or both. */
     @Prop({ attribute: "holidayEventType" }) holidayEventType: HolidayEventType = "none";
+    /** Calendar event records with startDate, dueDate and title, used to display events on intersecting local calendar days. */
     @Prop({ attribute: "calendarEvents" }) calendarEvents: CalendarEventType[] = [];
 
+    /** Supporting calendar day activation carrying a Date copy from permitted day or event-area interaction. */
     @Event() dayClick?: EventEmitter<Date>;
 
     @State() pxPerHour: number = 0;
     @State() pxPerMinute: number = 0;
 
     @State() currentDay: number = 0;
+    @State() cardDate?: Date;
+
+    private geometryScope = new CleanupScope();
+    private geometryLoaded = false;
 
     componentDidLoad() {
-        const day = this.hostEl.querySelector(".day-time");
-        this.pxPerHour = +(getComputedStyle(day!).height.replace("px", ""))
-        this.pxPerMinute = this.pxPerHour / (60);
+        this.geometryLoaded = true;
+        this.observeGeometry();
+    }
 
+    connectedCallback() {
+        if (this.geometryLoaded) this.observeGeometry();
+    }
 
+    disconnectedCallback() { this.geometryScope.clear(); }
 
-        const card = this.hostEl.querySelector(".month-card-container");
-
-        if (card) {
-            const height = card.getBoundingClientRect().height;
-
-            const grid = this.hostEl.querySelector(".days-grid") as HTMLElement;
-
-            if (grid) {
-                grid.style.height = `${height}px`;
-                grid.style.overflowY = "auto";
+    private observeGeometry() {
+        observeCalendarGeometry(this.hostEl, this.geometryScope, (hour, cardHeight) => {
+            if (this.pxPerHour !== hour) {
+                this.pxPerHour = hour;
+                this.pxPerMinute = hour / 60;
             }
-        }
+            const grid = this.hostEl.querySelector<HTMLElement>('.days-grid');
+            if (grid && cardHeight !== undefined && grid.style.height !== `${cardHeight}px`) {
+                grid.style.height = `${cardHeight}px`;
+                grid.style.overflowY = 'auto';
+            }
+        });
     }
 
     componentWillLoad() {
-        this.currentDay = this.day;
+        this.syncDay();
     }
 
-    changeDay = (e: EuiMonthCardCustomEvent<Date>) => {
-        const newValue = e.detail.getDate() - 1;
-        this.currentDay = newValue;
+    @Watch('day')
+    @Watch('month')
+    @Watch('year')
+    @Watch('selectedDate')
+    protected syncDay() {
+        this.currentDay = this.day;
+        this.cardDate = validDate(this.selectedDate);
+    }
+
+    changeDay = (e: CustomEvent<Date>) => {
+        e.stopPropagation?.();
+        const date = validDate(e.detail);
+        if (!this.interactive || !date) return;
+        this.cardDate = date;
+        this.dayClick?.emit(new Date(this.cardDate));
     }
 
     render() {
-        const attrs = Array.from(this.hostEl.attributes)
-            .filter(attr => ![
-                'class',
-                'styleValue',
-                'nativeAttrs',
-                'year',
-                'month',
-                'week',
-                'day',
-                'selectedDate',
-                'interactive',
-                'holidayEventType',
-                'calendarEvents',
-                'dayClick'
-            ].includes(attr.name))
-            .reduce((acc, attr) => {
-                acc[attr.name] = attr.value;
-                return acc;
-            }, {} as Record<string, string>);
+        const attrs = getNativeAttributes(this.hostEl.attributes, [
+            'year',
+            'month',
+            'week',
+            'day',
+            'selectedDate',
+            'interactive',
+            'holidayEventType',
+            'calendarEvents',
+            'dayClick',
+        ]);
 
+        const date = this.cardDate ?? validDate(civilDate(this.year, this.month, this.currentDay + 1)) ?? new Date();
         const holidays = HolidayService.getHolidaysForMonth(
-            this.year,
-            this.month,
+            date.getFullYear(),
+            date.getMonth(),
             this.holidayEventType
         );
 
         const holidayMap = new Map<string, Holiday[]>();
 
         holidays.forEach(h => {
-            const key = `${this.year}-${h.month}-${h.day}`;
+            const key = `${date.getFullYear()}-${h.month}-${h.day}`;
 
             if (!holidayMap.has(key)) {
                 holidayMap.set(key, []);
@@ -113,44 +141,31 @@ export class EUIDayView {
                     </span>
                     {
                         (() => {
-                            const todayEvents = getEventsOfTheDay(this.calendarEvents, new Date(this.year, this.month, this.currentDay + 1))
+                            const todayEvents = getEventsOfTheDay(this.calendarEvents, date)
                             const events = mergeEventsIntoPacks(todayEvents);
-                            const key = `${this.year}-${this.month + 1}-${this.currentDay + 1}`;
+                            const geometry = eventGeometryForDay(date, this.pxPerHour);
+                            const key = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
                             const dayHolidays = holidayMap.get(key) ?? [];
 
 
                             return (
-                                <div style={this.styleValue ? parseStyleString(this.styleValue) : undefined}
+                                <div style={parseStyleString(this.styleValue)}
                                     class={{
                                         'day-cell': true,
                                     }}
                                     title={dayHolidays.map(h => h.name).join(' • ')}
-                                    onClick={() => this.dayClick?.emit(new Date(this.year, this.month, this.currentDay + 1))}
+                                    {...(this.interactive ? navigationAction(() => this.dayClick?.emit(new Date(date)), [navigationDate(this.hostEl, date), ...todayEvents.map(event => `${event.title}, ${formatHour12(event.startDate)} - ${formatHour12(event.dueDate)}`)].join(', ')) : { role: 'group', 'aria-label': navigationDate(this.hostEl, date) })}
+                                    onClick={() => { if (this.interactive) this.dayClick?.emit(new Date(date)); }}
                                 >
                                     <div class="day-box">
                                         <span class="event-box">
                                             {events && events.map(pack => {
-                                                const dayStart = new Date(this.year, this.month, this.currentDay + 1);
-                                                dayStart.setHours(0, 0, 0, 0);
-
-                                                const dayEnd = new Date(this.year, this.month, this.currentDay + 1);
-                                                dayEnd.setHours(23, 59, 59, 999);
-
-                                                const visualStart = pack.startDate < dayStart ? dayStart : pack.startDate;
-
-                                                const visualEnd = pack.dueDate > dayEnd ? dayEnd : pack.dueDate;
-
-                                                const top =
-                                                    this.pxPerHour *
-                                                    ((visualStart.getHours() * 60 + visualStart.getMinutes()) / 60);
-
-                                                const height =
-                                                    this.pxPerHour *
-                                                    ((visualEnd.getTime() - visualStart.getTime()) / (1000 * 60 * 60));
+                                                const { top, height } = geometry(pack.startDate, pack.dueDate);
 
                                                 return (
                                                     <span
                                                         class="event event-pack random-1"
+                                                        title={pack.calendarEvents.map(e => `${e.title} (${formatHour12(e.startDate)} - ${formatHour12(e.dueDate)})`).join("\n")}
                                                         style={{
                                                             top: top + "px",
                                                             height: height + "px" // precise hours including minutes
@@ -177,7 +192,7 @@ export class EUIDayView {
                     }
                 </div>
                 <span class="month-card-container">
-                    <eui-month-card month={this.month} year={+this.year} onDayClick={this.changeDay} holidayEventType={this.holidayEventType} />
+                    <eui-month-card interactive={this.interactive} month={date.getMonth()} year={date.getFullYear()} selectedDate={date} {...{ selectionControlled: true }} onDayClick={this.changeDay} holidayEventType={this.holidayEventType} />
                 </span>
             </div >
         );

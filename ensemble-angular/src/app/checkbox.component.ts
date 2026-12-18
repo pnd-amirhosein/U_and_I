@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { EuiCheckbox } from "ensemble-ui/angular";
+import { EuiCheckbox } from "@ilecy/ensemble-ui/angular";
 
 @Component({
   selector: 'app-root',

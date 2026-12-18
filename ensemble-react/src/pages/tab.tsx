@@ -1,4 +1,4 @@
-import { EuiTab } from 'ensemble-ui/react'
+import { EuiTab } from '@ilecy/ensemble-ui/react'
 
 interface TabData {
   Title: string

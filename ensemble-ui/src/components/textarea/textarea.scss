@@ -1,32 +1,37 @@
-:host {
+@use "../../../packages/core/theme/color-scheme" as scheme;
+@use "../../../packages/core/theme/popup" as popup;
+@use "../../../packages/core/theme/text-control" as textControl;
 
-    .textarea,
-    .icon-bar {
-        display: block;
-        background-color: inherit;
-        color: inherit;
-    }
+:where(eui-textarea) {
+    min-width: 0;
+    max-width: 100%;
 }
 
-.textarea-wrapper {
+:where(eui-textarea) > .textarea-wrapper {
     position: relative;
 
     $icon-height: var(--space-5xl);
     $icon-padding: var(--space-lg);
-    $textarea-right-padding: calc(#{$icon-height} + (2 * #{$icon-padding}) + 2px);
 
     .textarea {
         position: relative;
         display: flex;
-        align-items: flex-start;
-        justify-content: center;
+        flex-wrap: wrap;
+        align-items: stretch;
+        // Resize the entire bordered field, not just the native text column.
+        resize: vertical;
+        overflow: auto;
+        @include popup.scrollbar;
+        min-height: calc(2 * var(--space-xl) + 1em + 2px);
+        justify-content: flex-start;
         gap: var(--space-sm);
-        border: 1px solid var(--color-neutral-500);
-        border-radius: var(--radius-lg);
+        border: 1px solid var(--eui-textarea-border, var(--color-neutral-500));
+        border-radius: var(--eui-textarea-radius, var(--radius-lg));
         background-color: var(--color-neutral-50);
         background-color: inherit;
-        color: var(--color-neutral-800);
-        transition: all 0.2s ease;
+        color: var(--eui-textarea-text, var(--eui-text-secondary, var(--color-neutral-800)));
+        // Native resize dragging must track the pointer without interpolating height.
+        transition: none;
 
         textarea {
             font-size: var(--font-form-fontSize);
@@ -34,17 +39,22 @@
             font-family: inherit;
             background-color: transparent;
             padding: var(--space-xl) var(--space-2xl);
-            padding-right: $textarea-right-padding;
             border: none;
             color: inherit;
             width: 100%;
+            min-width: 0;
+            max-width: 100%;
+            flex: 1 1 4ch;
+            box-sizing: border-box;
             transition: none;
-            resize: vertical;
+            min-height: calc(2 * var(--space-xl) + 1em);
+            resize: none;
+            @include popup.scrollbar;
 
 
             &:focus-visible {
                 outline: none !important;
-                caret-color: var(--color-primary-300);
+                caret-color: var(--eui-focus-border, var(--color-primary-300));
             }
 
             /* Hide default number arrows */
@@ -61,41 +71,44 @@
 
         }
 
-        &:has(textarea:focus-visible) {
-            border-color: var(--color-primary-300);
-        }
-
         &.danger {
-            border-color: var(--color-danger-300);
+            border-color: var(--eui-textarea-invalid-color, var(--eui-field-invalid, var(--color-danger-400)));
+            @include scheme.dark { border-color: var(--eui-textarea-invalid-color, var(--eui-field-invalid, var(--color-danger-200))); }
         }
 
         &.success {
-            border-color: var(--color-success-300);
+            border-color: var(--eui-textarea-valid-color, var(--eui-field-valid, var(--color-success-400)));
+            @include scheme.dark { border-color: var(--eui-textarea-valid-color, var(--eui-field-valid, var(--color-success-200))); }
         }
 
         .icon-bar {
-            position: absolute;
-            top: 0;
-            right: 0;
+            align-self: flex-start;
+            // Keep the action column in normal flow, including on narrow fields.
             border-radius: var(--radius-full);
-            height: $icon-height;
             display: flex;
+            flex-wrap: wrap;
+            flex: 0 1 auto;
+            min-width: 0;
+            max-width: 100%;
             align-items: center;
             background-color: inherit;
             color: inherit;
             padding: $icon-padding;
             background-color: inherit;
-            box-sizing: content-box;
+            box-sizing: border-box;
+
+            &:not(:has(> *)) {
+                display: none;
+            }
 
             eui-icon {
-                border-radius: var(--radius-md);
-                cursor: pointer;
-                padding: var(--space-lg);
-                box-sizing: border-box;
-                height: 100%;
+                @include textControl.icon-action;
+                flex: 0 0 auto;
+                width: $icon-height;
+                height: $icon-height;
 
                 &:hover {
-                    color: var(--color-neutral-800);
+                    color: var(--eui-textarea-text, var(--eui-text-secondary, var(--color-neutral-800)));
                 }
             }
 
@@ -107,11 +120,11 @@
             }
 
             .number-controls {
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
+                @include textControl.number-controls;
 
                 eui-icon {
+                    width: var(--space-3xl);
+                    height: calc(var(--space-3xl) / 2);
                     padding: unset;
                 }
             }
@@ -119,22 +132,18 @@
     }
 
     .alert {
-        position: absolute;
-        top: calc(100% + var(--space-sm));
-        left: var(--space-sm);
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-md);
-        font-size: var(--font-caption-fontSize);
-        font-weight: var(--font-caption-fontWeight);
-        font-family: inherit;
+        @include textControl.alert;
+        max-width: calc(100% - var(--space-sm) * 2);
+        overflow-wrap: anywhere;
 
         &.danger {
-            color: var(--color-danger-300);
+            color: var(--eui-textarea-invalid-color, var(--eui-field-invalid, var(--color-danger-400)));
+            @include scheme.dark { color: var(--eui-textarea-invalid-color, var(--eui-field-invalid, var(--color-danger-200))); }
         }
 
         &.success {
-            color: var(--color-success-300);
+            color: var(--eui-textarea-valid-color, var(--eui-field-valid, var(--color-success-400)));
+            @include scheme.dark { color: var(--eui-textarea-valid-color, var(--eui-field-valid, var(--color-success-200))); }
         }
 
         .alert-text {
@@ -147,10 +156,14 @@
         }
     }
 
-    @media (prefers-color-scheme: dark) {
+    @include scheme.dark {
         .textarea {
-            background-color: var(--color-neutral-900);
-            color: var(--color-neutral-100);
+            @include popup.dark-scrollbar;
+
+            textarea { @include popup.dark-scrollbar; }
+
+            background-color: var(--eui-surface, var(--color-neutral-900));
+            color: var(--eui-textarea-text, var(--eui-text-secondary, var(--color-neutral-100)));
 
             .icon-bar {
                 background-color: inherit;
@@ -160,10 +173,49 @@
                     color: var(--color-neutral-300);
 
                     &:hover {
-                        color: var(--color-neutral-100);
+                        color: var(--eui-textarea-text, var(--eui-text-secondary, var(--color-neutral-100)));
                     }
                 }
             }
         }
     }
+}
+
+:where(eui-textarea) > .textarea-wrapper[data-eui-disabled="true"] { opacity: .6; cursor: not-allowed; }
+:where(eui-textarea) > .textarea-wrapper[data-eui-disabled="true"] textarea { cursor: not-allowed; }
+:where(eui-textarea) > .textarea-wrapper .textarea .icon-bar > eui-icon.eui-text-loading {
+    flex: 0 0 auto;
+    width: var(--space-3xl);
+    height: var(--space-3xl);
+    padding: var(--space-xs);
+    cursor: default;
+    animation: eui-textarea-spin 1s linear infinite;
+}
+@keyframes eui-textarea-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+    :where(eui-textarea) > .textarea-wrapper .textarea .icon-bar > eui-icon.eui-text-loading { animation: none; }
+}
+
+:where(eui-textarea) > .textarea-wrapper .icon-bar eui-icon[role="button"]:focus-visible {
+    outline: none;
+    background-color: var(--eui-popup-hover-background, var(--color-secondary-300));
+    color: var(--eui-popup-hover-text, var(--color-neutral-800));
+    border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(eui-textarea) > .textarea-wrapper .textarea { transition: none; }
+}
+:where(eui-textarea) > .textarea-wrapper .textarea:focus-within {
+    border-color: var(--eui-textarea-focus-border, var(--eui-focus-border, var(--color-primary-300)));
+}
+:where(eui-textarea) > .textarea-wrapper .textarea.danger:focus-within { border-style: dashed; }
+@media (forced-colors: active) {
+    :where(eui-textarea) > .textarea-wrapper .textarea:focus-within { border-color: Highlight; }
+}
+
+:where(eui-textarea) > .textarea-wrapper:not(:has(.alert.danger)) .textarea.danger { border-style: dashed; }
+
+@media (forced-colors: active) {
+    :where(eui-textarea) > .textarea-wrapper .icon-bar eui-icon[role="button"]:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
 }

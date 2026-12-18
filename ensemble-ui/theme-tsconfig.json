@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM"],
+    "types": [],
+    "strict": true,
+    "declaration": true,
+    "rootDir": "packages/core/theme",
+    "outDir": "dist/theme"
+  },
+  "files": ["packages/core/theme/themeRuntime.ts"]
+}

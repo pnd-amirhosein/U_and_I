@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiCard } from 'ensemble-ui/vue';
+import { EuiCard } from '@ilecy/ensemble-ui/vue';
 
 </script>
 

@@ -11,8 +11,8 @@ import type { StencilReactComponent } from '@stencil/react-output-target/runtime
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 
-import type { Components } from "ensemble-ui/dist/components";
-import { EuiCard as EuiCardElement, defineCustomElement as defineEuiCard } from "ensemble-ui/dist/components/eui-card.js";
+import type { Components } from "@ilecy/ensemble-ui/dist/components";
+import { EuiCard as EuiCardElement, defineCustomElement as defineEuiCard } from "@ilecy/ensemble-ui/dist/components/eui-card.js";
 
 export type EuiCardEvents = NonNullable<unknown>;
 

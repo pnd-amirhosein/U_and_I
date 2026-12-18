@@ -63,5 +63,6 @@ export const routes: Routes = [
     { path: "radio", component: RadioComponent },
     { path: "empty", component: EmptyStateComponent },
     { path: "color", component: ColorPickerComponent },
+    { path: "forms", loadComponent: () => import("./forms.component").then(m => m.FormsComponent) },
 
 ];

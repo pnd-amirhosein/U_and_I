@@ -1,0 +1,88 @@
+{
+  "sourceVersion": "0.0.69",
+  "method": "Current TypeScript source sizes, not a compiled or network bundle.",
+  "types": {
+    "micro": {
+      "count": 322,
+      "raw": 301807
+    },
+    "mini": {
+      "count": 322,
+      "raw": 327156
+    },
+    "outline": {
+      "count": 322,
+      "raw": 219933
+    },
+    "solid": {
+      "count": 322,
+      "raw": 362791
+    }
+  },
+  "svgCount": 1288,
+  "registryEntries": 1288,
+  "registry": {
+    "raw": 1244738,
+    "gzip": 336602,
+    "brotli": 303252,
+    "sha256": "74b51722737018383dd3b4f4645a72f0ea25723a50ab5847c40c5a3bdc2e027c"
+  },
+  "architecture": "essential-plus-type-modules",
+  "modules": [
+    {
+      "name": "essential",
+      "entries": 76,
+      "raw": 46784,
+      "gzip": 10720,
+      "brotli": 10201,
+      "sha256": "099996a8b2a66597522e594e2d1b83c504cd18c6d0eae9fededfb6ae67cbc32f"
+    },
+    {
+      "name": "micro",
+      "entries": 303,
+      "raw": 297643,
+      "gzip": 83058,
+      "brotli": 79532,
+      "sha256": "923e6517923506255af9db86aea61ed6d95faf0fcc1e9a32c9068358f04ab61c"
+    },
+    {
+      "name": "mini",
+      "entries": 303,
+      "raw": 322041,
+      "gzip": 92544,
+      "brotli": 88260,
+      "sha256": "6a58d4757ecd1083b6ffa88873a9a165efa9fc38ca852a2a87a0428296c38e95"
+    },
+    {
+      "name": "outline",
+      "entries": 303,
+      "raw": 220494,
+      "gzip": 52073,
+      "brotli": 50351,
+      "sha256": "6ecd9b60d051e5cd96b423d19e81e9ebb3129404a7855ccf9a0da69a9ba85a2a"
+    },
+    {
+      "name": "solid",
+      "entries": 303,
+      "raw": 357221,
+      "gzip": 99423,
+      "brotli": 95502,
+      "sha256": "748ea5c5eee20f5ee40a715203794c3dc1bd02eed0b86f11b83df8a12f574c53"
+    },
+    {
+      "name": "manifest",
+      "entries": 0,
+      "raw": 4864,
+      "gzip": 1635,
+      "brotli": 1573,
+      "sha256": "29c011dd34e14d66d01106a6996441069586fbb8a6d786556b0313d92b49b53b"
+    }
+  ],
+  "eagerSource": {
+    "raw": 53407,
+    "gzip": 13329,
+    "brotli": 12579,
+    "sha256": "62580a1530a890bce1d13f7d2592143f87adc72c8a3a151be4b20c42d785d677"
+  },
+  "registryMethod": "Concatenated source modules and compatibility aggregate; not a compiled bundle."
+}

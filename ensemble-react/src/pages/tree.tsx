@@ -1,4 +1,4 @@
-import { EuiTree } from 'ensemble-ui/react'
+import { EuiTree } from '@ilecy/ensemble-ui/react'
 
 interface TreeData {
   id?: string

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiIcon } from 'ensemble-ui/vue';
+import { EuiIcon } from '@ilecy/ensemble-ui/vue';
 </script>
 
 <template>

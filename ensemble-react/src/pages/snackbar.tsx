@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { EuiButton, EuiSnackbar } from 'ensemble-ui/react'
+import { EuiButton, EuiSnackbar } from '@ilecy/ensemble-ui/react'
 
 export default function SnackbarPage() {
   const [open, setOpen] = useState<boolean[]>(

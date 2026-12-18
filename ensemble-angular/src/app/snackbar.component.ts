@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
 import { fakeProduct } from "./fakeData.const";
-import { EuiButton, EuiSnackbar } from "ensemble-ui/angular";
+import { EuiButton, EuiSnackbar } from "@ilecy/ensemble-ui/angular";
 
 @Component({
   selector: 'app-root',

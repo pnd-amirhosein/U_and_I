@@ -1,18 +1,20 @@
-.tgl {
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
+:where(eui-toggle) > .tgl {
     position: relative;
     display: inline-flex;
     padding: var(--space-sm);
     gap: var(--space-sm);
-    border-radius: var(--radius-full);
-    background: var(--color-primary-300);
+    border-radius: var(--eui-toggle-radius, var(--radius-full));
+    background: var(--eui-toggle-active-color, var(--eui-action-primary, var(--color-primary-300)));
 
-    @media (prefers-color-scheme: dark) {
-        background-color: var(--color-primary-300);
+    @include scheme.dark {
+        background-color: var(--eui-toggle-active-color, var(--eui-action-primary, var(--color-primary-300)));
     }
 
     .island {
         position: absolute;
-        left: var(--space-sm);
+        left: 0; // Item offsetLeft already includes track padding.
         top: var(--space-sm);
         bottom: var(--space-sm);
         width: 0;
@@ -23,7 +25,7 @@
             width .28s cubic-bezier(.22, .8, .2, 1);
         z-index: 0;
 
-        @media (prefers-color-scheme: dark) {
+        @include scheme.dark {
             background-color: var(--color-neutral-700);
         }
     }
@@ -43,12 +45,13 @@
         transition: color .25s ease;
         color: var(--color-neutral-100);
 
-        @media (prefers-color-scheme: dark) {
-            color: var(--color-neutral-700);
+        @include scheme.dark {
+            color: var(--color-neutral-50);
         }
 
         &.selected {
-            color: var(--color-primary-300);
+            color: var(--eui-toggle-active-color, var(--eui-action-primary, var(--color-primary-300)));
+            @include scheme.dark { color: var(--color-primary-100); }
         }
 
     }
@@ -56,14 +59,14 @@
     &.tgl--disabled {
         background-color: var(--color-neutral-300);
 
-        @media (prefers-color-scheme: dark) {
+        @include scheme.dark {
             background-color: var(--color-neutral-700);
         }
 
         .island {
             background-color: var(--color-neutral-200);
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.dark {
                 background-color: var(--color-neutral-600);
             }
         }
@@ -71,7 +74,7 @@
         .item {
             color: var(--color-neutral-200);
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.dark {
                 color: var(--color-neutral-900);
             }
 
@@ -82,7 +85,7 @@
             &.selected {
                 color: var(--color-neutral-300);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     color: var(--color-neutral-500);
                 }
             }
@@ -90,3 +93,27 @@
     }
 
 }
+
+eui-toggle .tgl[data-eui-readonly="true"] .item { cursor: default; }
+
+:where(eui-toggle) > .tgl .item:focus-visible {
+    outline: none;
+    background-color: var(--eui-popup-hover-background, var(--color-secondary-300));
+    color: var(--eui-popup-hover-text, var(--color-neutral-800));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(eui-toggle) > .tgl :is(.island, .item) { transition: none; }
+}
+
+:where(eui-toggle) > .tgl .item.selected { text-decoration: underline; text-underline-offset: .2em; }
+@media (forced-colors: active) {
+    :where(eui-toggle) > .tgl .item.selected { border: 1px solid Highlight; }
+    :where(eui-toggle) > .tgl .item:focus-visible { color: HighlightText; background: Highlight; }
+}
+
+@media (forced-colors: active) {
+    :where(eui-toggle) > .tgl .item:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
+}
+
+:where(eui-toggle) > .tgl .item.selected:focus-visible { text-decoration-style: double; }

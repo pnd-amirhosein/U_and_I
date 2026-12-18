@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { EuiButton, EuiKnob } from 'ensemble-ui/react'
+import { EuiButton, EuiKnob } from '@ilecy/ensemble-ui/react'
 
 export default function KnobPage() {
   const [counter, setCounter] = useState(0)

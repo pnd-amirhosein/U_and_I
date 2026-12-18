@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiChips } from 'ensemble-ui/vue'
+import { EuiChips } from '@ilecy/ensemble-ui/vue'
 import { fakeProduct } from './fakeData.const'
 
 const data = fakeProduct.products

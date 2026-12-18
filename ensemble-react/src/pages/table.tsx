@@ -1,4 +1,4 @@
-import { EuiBadge } from 'ensemble-ui/react'
+import { EuiBadge } from '@ilecy/ensemble-ui/react'
 
 export default function TablePage() {
   return (

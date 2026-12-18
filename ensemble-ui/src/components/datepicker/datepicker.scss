@@ -1,21 +1,36 @@
-.date-context-menu {
-    background: var(--color-neutral-50);
-    color: var(--color-neutral-900);
-    border: 1px solid var(--color-neutral-500);
-    border-radius: var(--radius-lg);
+@use "../../../packages/core/theme/color-scheme" as scheme;
+@use "../../../packages/core/theme/popup" as popup;
+
+.eui-datepicker-menu {
+    background: var(--eui-datepicker-popup-background, var(--eui-surface, var(--color-neutral-50)));
+    color: var(--eui-datepicker-popup-text, var(--eui-text, var(--color-neutral-900)));
+    border: 1px solid var(--eui-datepicker-popup-border, var(--eui-popup-border, var(--color-neutral-500)));
+    border-radius: var(--eui-datepicker-popup-radius, var(--radius-lg));
     list-style: none;
     margin: 0;
     position: absolute;
     padding: 0;
     overflow-y: auto;
+    @include popup.scrollbar;
+    // Keep a usable calendar when the trigger is narrow, without exceeding the viewport.
+    box-sizing: border-box;
+    min-width: min(24rem, calc(100vw - 16px));
+    max-width: calc(100vw - 16px);
+    max-height: calc(100vh - 16px);
     font-size: var(--font-paragraph-fontSize);
     font-weight: var(--font-paragraph-fontWeight);
     font-family: inherit;
+    // The retained Stencil-owned popup must not render or receive input until opened.
+    display: none;
+    visibility: hidden;
+    pointer-events: none;
     opacity: 0;
     transform: translateY(calc(var(--space-sm) * -1));
     transition: opacity var(--transition-fast), transform var(--transition-fast);
+    @media (prefers-reduced-motion: reduce) { transition: none; }
 
     &[style*="visibility: visible"] {
+        pointer-events: auto;
         opacity: 1;
         transform: translateY(0);
     }
@@ -23,11 +38,50 @@
     .eui--mntcard {
         border: unset !important;
 
-        background-color: var(--color-neutral-10);
+        background-color: var(--eui-surface, var(--color-neutral-50));
 
-        @media (prefers-color-scheme: dark) {
-            background-color: var(--color-neutral-900);
+        @include scheme.dark {
+            background-color: var(--eui-surface, var(--color-neutral-900));
         }
+    }
+
+    // Calendar cards also appear in standalone views; compact only the popup grids.
+    .date-container .days-grid,
+    .date-container .weekdays,
+    .date-container .months-grid,
+    .date-container .decade-grid {
+        gap: var(--space-sm);
+        row-gap: var(--space-lg);
+        padding-inline: var(--space-lg);
+    }
+
+    .date-container .days-grid,
+    .date-container .weekdays {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+
+    .date-container .months-grid,
+    .date-container .decade-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .date-container .days-grid .day-cell {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 2.5rem;
+        padding-inline: var(--space-xs);
+        text-align: center;
+        &:not(.is-selected) {
+            border: 1px solid transparent;
+        }
+    }
+
+    .date-container .months-grid .day-cell,
+    .date-container .decade-grid .year-cell {
+        min-width: 0;
+        padding-inline: var(--space-xs);
+        text-align: center;
+        overflow-wrap: anywhere;
     }
 
     eui-decade-card {
@@ -43,11 +97,17 @@
         .topbar {
             display: grid;
             align-items: center;
-            gap: var(--space-2xl);
-            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-sm);
+            grid-template-columns: auto minmax(0, 1fr) auto;
             justify-items: center;
-            padding: var(--space-2xl) var(--space-3xl);
+            padding: var(--space-2xl) var(--space-lg);
             padding-bottom: var(--space-lg);
+
+            .central-value {
+                min-width: 0;
+                text-align: center;
+                overflow-wrap: anywhere;
+            }
 
             &>* {
                 font-size: var(--font-h5-fontSize);
@@ -57,10 +117,10 @@
 
                 &:hover {
                     cursor: pointer;
-                    background-color: var(--color-neutral-100);
+                    background-color: var(--eui-surface-hover-strong, var(--color-neutral-100));
 
-                    @media (prefers-color-scheme: dark) {
-                        background-color: var(--color-neutral-700);
+                    @include scheme.dark {
+                        background-color: var(--eui-surface-hover-strong, var(--color-neutral-700));
                     }
                 }
             }
@@ -68,13 +128,44 @@
     }
 }
 
-.icon-end {
+// Match the existing toolbar hover treatment on every selectable date cell,
+// including the adjacent-month days. Keep selected borders and text intact.
+.eui-datepicker-menu .date-container :is(.eui--mntcard, .eui--yrcard, .eui--dcdcard) :is(.days-grid, .months-grid, .decade-grid) :is(.day-cell, .year-cell):hover {
+    cursor: pointer;
+    background-color: var(--eui-surface-hover-strong, var(--color-neutral-100));
+
+    @include scheme.dark {
+        background-color: var(--eui-surface-hover-strong, var(--color-neutral-700));
+    }
+}
+
+:where(eui-datepicker) .icon-end {
     display: flex;
 }
 
-@media (prefers-color-scheme: dark) {
-    .date-context-menu {
-        background: var(--color-neutral-900);
-        color: var(--color-neutral-50);
+@include scheme.dark {
+    .eui-datepicker-menu {
+        @include popup.dark-scrollbar;
+        background: var(--eui-datepicker-popup-background, var(--eui-surface, var(--color-neutral-900)));
+        color: var(--eui-datepicker-popup-text, var(--eui-text, var(--color-neutral-50)));
     }
+}
+
+eui-datepicker .eui--datepicker[data-eui-disabled="true"] .menu-opener { cursor: not-allowed; }
+eui-datepicker .eui--datepicker[data-eui-readonly="true"] .menu-opener { cursor: default; }
+
+
+.eui-datepicker-menu:dir(rtl) .topbar > eui-icon.menu-opener { scale: -1 1; }
+
+
+:where(eui-datepicker) .menu-opener:focus-visible,
+.eui-datepicker-menu :is(.menu-opener, .central-value):focus-visible {
+    outline: none;
+    background-color: var(--eui-popup-hover-background, var(--color-secondary-300));
+    color: var(--eui-popup-hover-text, var(--color-neutral-800));
+}
+
+@media (forced-colors: active) {
+    :where(eui-datepicker) .menu-opener:focus-visible,
+    .eui-datepicker-menu :is(.menu-opener, .central-value):focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
 }

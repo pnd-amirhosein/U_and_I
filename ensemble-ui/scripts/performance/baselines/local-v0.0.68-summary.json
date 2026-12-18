@@ -1,0 +1,1390 @@
+{
+  "schema": 1,
+  "sourceVersion": "0.0.68",
+  "provenance": "User-supplied local Windows reports; artifact freshness self-reported, not independently verified. Computation values transcribed from user message.",
+  "package": {
+    "artifactLabel": "v0.0.68 fresh local build",
+    "freshnessVerified": false,
+    "environment": {
+      "node": "v22.23.2",
+      "platform": "win32",
+      "arch": "x64",
+      "release": "10.0.26300",
+      "cpu": "Intel(R) Core(TM) i3-14100"
+    },
+    "npmPack": {
+      "fileCount": 645,
+      "tarballBytes": 3296889,
+      "unpackedBytes": 14194016
+    },
+    "total": {
+      "files": 645,
+      "raw": 14194016,
+      "gzip": 3606781,
+      "brotli": 3303862
+    },
+    "exportVerification": {
+      "passed": true,
+      "targets": 102
+    },
+    "missingExports": [],
+    "icons": {
+      "types": {
+        "micro": {
+          "count": 322,
+          "raw": 301807
+        },
+        "mini": {
+          "count": 322,
+          "raw": 327156
+        },
+        "outline": {
+          "count": 322,
+          "raw": 219933
+        },
+        "solid": {
+          "count": 322,
+          "raw": 362791
+        }
+      },
+      "svgCount": 1288,
+      "registryEntries": 1288,
+      "registry": {
+        "raw": 1243697,
+        "gzip": 334983,
+        "brotli": 302239,
+        "sha256": "ca13a92306f447593a9cfc1a3f08f1d950c16e5c6a42d948b18d5f3d6eee9b30"
+      }
+    },
+    "iconRegistryEvidence": [
+      {
+        "path": "dist/cjs/eui-button_2.cjs.entry.js",
+        "raw": 1282960,
+        "gzip": 340811,
+        "brotli": 307413
+      },
+      {
+        "path": "dist/components/p-BVoxGVJ7.js",
+        "raw": 1241063,
+        "gzip": 336081,
+        "brotli": 303485
+      },
+      {
+        "path": "dist/ensemble-ui/p-856b2787.entry.js",
+        "raw": 1272261,
+        "gzip": 339526,
+        "brotli": 306233
+      },
+      {
+        "path": "dist/esm/eui-button_2.entry.js",
+        "raw": 1282886,
+        "gzip": 340822,
+        "brotli": 307394
+      },
+      {
+        "path": "dist/packages/icons/index.js",
+        "raw": 1246250,
+        "gzip": 335034,
+        "brotli": 302270
+      }
+    ],
+    "duplicateRawBytes": 350559
+  },
+  "browser": {
+    "artifactLabel": "v0.0.68 fresh local build",
+    "freshnessVerified": false,
+    "environment": {
+      "node": "v22.23.2",
+      "browser": "Chrome/157.0.8103.79",
+      "platform": "win32",
+      "arch": "x64",
+      "cpu": "Intel(R) Core(TM) i3-14100",
+      "viewport": "1280x900@1",
+      "scheme": "light",
+      "direction": "ltr",
+      "reducedMotion": true
+    },
+    "settings": {
+      "runs": 10,
+      "warmups": 2,
+      "label": "v0.0.68 fresh local build"
+    },
+    "method": "One fresh page per scenario; cold first sample then warmups and recorded samples in same document. Mount/update include two animation frames, not pure CPU or network timings. Resources include localhost fixture and CSS, uncompressed. DOM counts exclude shadow DOM. Cleanup after each sample.",
+    "results": [
+      {
+        "name": "button",
+        "size": 1,
+        "cold": {
+          "mountMs": 75.70000004768372,
+          "updateMs": 50.200000047683716,
+          "documentElements": 11,
+          "fixtureElements": 2
+        },
+        "setupMs": 70.19999980926514,
+        "resources": [
+          {
+            "path": "/dist/ensemble-ui/ensemble-ui.css",
+            "decodedBytes": 11848,
+            "encodedBytes": 11848
+          },
+          {
+            "path": "/loader/index.js",
+            "decodedBytes": 359,
+            "encodedBytes": 359
+          },
+          {
+            "path": "/dist/esm/loader.js",
+            "decodedBytes": 17612,
+            "encodedBytes": 17612
+          },
+          {
+            "path": "/dist/esm/index-CKAlrqrR.js",
+            "decodedBytes": 92582,
+            "encodedBytes": 92582
+          },
+          {
+            "path": "/scripts/performance/browser-fixture.mjs",
+            "decodedBytes": 4356,
+            "encodedBytes": 4356
+          },
+          {
+            "path": "/scripts/performance/fixtures.mjs",
+            "decodedBytes": 828,
+            "encodedBytes": 828
+          },
+          {
+            "path": "/dist/esm/eui-button_2.entry.js",
+            "decodedBytes": 1282886,
+            "encodedBytes": 1282886
+          },
+          {
+            "path": "/dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2",
+            "decodedBytes": 170164,
+            "encodedBytes": 170164
+          },
+          {
+            "path": "/dist/esm/presentation-DgrtwkRq.js",
+            "decodedBytes": 1595,
+            "encodedBytes": 1595
+          },
+          {
+            "path": "/dist/esm/interaction-BGYEMhuW.js",
+            "decodedBytes": 1023,
+            "encodedBytes": 1023
+          },
+          {
+            "path": "/dist/esm/parseStyle-D2NJ6L-h.js",
+            "decodedBytes": 3886,
+            "encodedBytes": 3886
+          }
+        ],
+        "measurements": {
+          "mountMs": {
+            "count": 10,
+            "min": 29.299999952316284,
+            "median": 31.199999928474426,
+            "p95": 31.800000190734863,
+            "max": 31.800000190734863
+          },
+          "updateMs": {
+            "count": 10,
+            "min": 49.799999952316284,
+            "median": 50.14999997615814,
+            "p95": 50.30000019073486,
+            "max": 50.30000019073486
+          },
+          "documentElements": {
+            "count": 10,
+            "min": 11,
+            "median": 11,
+            "p95": 11,
+            "max": 11
+          },
+          "fixtureElements": {
+            "count": 10,
+            "min": 2,
+            "median": 2,
+            "p95": 2,
+            "max": 2
+          }
+        }
+      },
+      {
+        "name": "icons",
+        "size": 100,
+        "cold": {
+          "mountMs": 35.39999985694885,
+          "updateMs": 49.39999985694885,
+          "documentElements": 509,
+          "fixtureElements": 500
+        },
+        "setupMs": 31,
+        "resources": [
+          {
+            "path": "/dist/ensemble-ui/ensemble-ui.css",
+            "decodedBytes": 11848,
+            "encodedBytes": 11848
+          },
+          {
+            "path": "/loader/index.js",
+            "decodedBytes": 359,
+            "encodedBytes": 359
+          },
+          {
+            "path": "/dist/esm/loader.js",
+            "decodedBytes": 17612,
+            "encodedBytes": 17612
+          },
+          {
+            "path": "/dist/esm/index-CKAlrqrR.js",
+            "decodedBytes": 92582,
+            "encodedBytes": 92582
+          },
+          {
+            "path": "/scripts/performance/browser-fixture.mjs",
+            "decodedBytes": 4356,
+            "encodedBytes": 4356
+          },
+          {
+            "path": "/scripts/performance/fixtures.mjs",
+            "decodedBytes": 828,
+            "encodedBytes": 828
+          },
+          {
+            "path": "/dist/esm/eui-button_2.entry.js",
+            "decodedBytes": 1282886,
+            "encodedBytes": 1282886
+          },
+          {
+            "path": "/dist/esm/interaction-BGYEMhuW.js",
+            "decodedBytes": 1023,
+            "encodedBytes": 1023
+          },
+          {
+            "path": "/dist/esm/presentation-DgrtwkRq.js",
+            "decodedBytes": 1595,
+            "encodedBytes": 1595
+          },
+          {
+            "path": "/dist/esm/parseStyle-D2NJ6L-h.js",
+            "decodedBytes": 3886,
+            "encodedBytes": 3886
+          }
+        ],
+        "measurements": {
+          "mountMs": {
+            "count": 10,
+            "min": 26.5,
+            "median": 30.600000023841858,
+            "p95": 31.799999952316284,
+            "max": 31.799999952316284
+          },
+          "updateMs": {
+            "count": 10,
+            "min": 48.90000009536743,
+            "median": 49.699999928474426,
+            "p95": 50.09999990463257,
+            "max": 50.09999990463257
+          },
+          "documentElements": {
+            "count": 10,
+            "min": 509,
+            "median": 509,
+            "p95": 509,
+            "max": 509
+          },
+          "fixtureElements": {
+            "count": 10,
+            "min": 500,
+            "median": 500,
+            "p95": 500,
+            "max": 500
+          }
+        }
+      },
+      {
+        "name": "tree",
+        "size": 100,
+        "cold": {
+          "mountMs": 43.69999980926514,
+          "updateMs": 48.700000047683716,
+          "documentElements": 322,
+          "fixtureElements": 313
+        },
+        "setupMs": 30.600000143051147,
+        "resources": [
+          {
+            "path": "/dist/ensemble-ui/ensemble-ui.css",
+            "decodedBytes": 11848,
+            "encodedBytes": 11848
+          },
+          {
+            "path": "/loader/index.js",
+            "decodedBytes": 359,
+            "encodedBytes": 359
+          },
+          {
+            "path": "/dist/esm/loader.js",
+            "decodedBytes": 17612,
+            "encodedBytes": 17612
+          },
+          {
+            "path": "/dist/esm/index-CKAlrqrR.js",
+            "decodedBytes": 92582,
+            "encodedBytes": 92582
+          },
+          {
+            "path": "/scripts/performance/browser-fixture.mjs",
+            "decodedBytes": 4356,
+            "encodedBytes": 4356
+          },
+          {
+            "path": "/scripts/performance/fixtures.mjs",
+            "decodedBytes": 828,
+            "encodedBytes": 828
+          },
+          {
+            "path": "/dist/esm/eui-tree.entry.js",
+            "decodedBytes": 12665,
+            "encodedBytes": 12665
+          },
+          {
+            "path": "/dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2",
+            "decodedBytes": 170164,
+            "encodedBytes": 170164
+          },
+          {
+            "path": "/dist/esm/navigationAccessibility-BhPzdImI.js",
+            "decodedBytes": 5717,
+            "encodedBytes": 5717
+          },
+          {
+            "path": "/dist/esm/parseStyle-D2NJ6L-h.js",
+            "decodedBytes": 3886,
+            "encodedBytes": 3886
+          },
+          {
+            "path": "/dist/esm/keyboard-OlQXhuSm.js",
+            "decodedBytes": 952,
+            "encodedBytes": 952
+          }
+        ],
+        "measurements": {
+          "mountMs": {
+            "count": 10,
+            "min": 29.799999952316284,
+            "median": 31.899999856948853,
+            "p95": 32.59999990463257,
+            "max": 32.59999990463257
+          },
+          "updateMs": {
+            "count": 10,
+            "min": 49.90000009536743,
+            "median": 50,
+            "p95": 50.299999952316284,
+            "max": 50.299999952316284
+          },
+          "documentElements": {
+            "count": 10,
+            "min": 322,
+            "median": 322,
+            "p95": 322,
+            "max": 322
+          },
+          "fixtureElements": {
+            "count": 10,
+            "min": 313,
+            "median": 313,
+            "p95": 313,
+            "max": 313
+          }
+        }
+      },
+      {
+        "name": "dropdown",
+        "size": 100,
+        "cold": {
+          "mountMs": 96.79999995231628,
+          "updateMs": 50,
+          "documentElements": 525,
+          "fixtureElements": 13
+        },
+        "setupMs": 35.90000009536743,
+        "resources": [
+          {
+            "path": "/dist/ensemble-ui/ensemble-ui.css",
+            "decodedBytes": 11848,
+            "encodedBytes": 11848
+          },
+          {
+            "path": "/loader/index.js",
+            "decodedBytes": 359,
+            "encodedBytes": 359
+          },
+          {
+            "path": "/dist/esm/loader.js",
+            "decodedBytes": 17612,
+            "encodedBytes": 17612
+          },
+          {
+            "path": "/dist/esm/index-CKAlrqrR.js",
+            "decodedBytes": 92582,
+            "encodedBytes": 92582
+          },
+          {
+            "path": "/scripts/performance/browser-fixture.mjs",
+            "decodedBytes": 4356,
+            "encodedBytes": 4356
+          },
+          {
+            "path": "/scripts/performance/fixtures.mjs",
+            "decodedBytes": 828,
+            "encodedBytes": 828
+          },
+          {
+            "path": "/dist/esm/eui-calendar-navigator_2.entry.js",
+            "decodedBytes": 83172,
+            "encodedBytes": 83172
+          },
+          {
+            "path": "/dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2",
+            "decodedBytes": 170164,
+            "encodedBytes": 170164
+          },
+          {
+            "path": "/dist/esm/parseStyle-D2NJ6L-h.js",
+            "decodedBytes": 3886,
+            "encodedBytes": 3886
+          },
+          {
+            "path": "/dist/esm/navigationAccessibility-BhPzdImI.js",
+            "decodedBytes": 5717,
+            "encodedBytes": 5717
+          },
+          {
+            "path": "/dist/esm/enums-vrBuLEsM.js",
+            "decodedBytes": 1218,
+            "encodedBytes": 1218
+          },
+          {
+            "path": "/dist/esm/calendar.utils-C-cD-1DH.js",
+            "decodedBytes": 4326,
+            "encodedBytes": 4326
+          },
+          {
+            "path": "/dist/esm/textEditing-CcgyFyG0.js",
+            "decodedBytes": 2767,
+            "encodedBytes": 2767
+          },
+          {
+            "path": "/dist/esm/selectionNavigation-Bi2RvrRc.js",
+            "decodedBytes": 7908,
+            "encodedBytes": 7908
+          },
+          {
+            "path": "/dist/esm/interaction-BGYEMhuW.js",
+            "decodedBytes": 1023,
+            "encodedBytes": 1023
+          },
+          {
+            "path": "/dist/esm/nativeForms-D43oIub3.js",
+            "decodedBytes": 6460,
+            "encodedBytes": 6460
+          },
+          {
+            "path": "/dist/esm/accessibility-BN0KhGZS.js",
+            "decodedBytes": 12006,
+            "encodedBytes": 12006
+          },
+          {
+            "path": "/dist/esm/values-Bw0UUFMM.js",
+            "decodedBytes": 2880,
+            "encodedBytes": 2880
+          },
+          {
+            "path": "/dist/esm/lifecycle-DcDUOOYI.js",
+            "decodedBytes": 1489,
+            "encodedBytes": 1489
+          },
+          {
+            "path": "/dist/esm/events-Cn28l0I2.js",
+            "decodedBytes": 1001,
+            "encodedBytes": 1001
+          },
+          {
+            "path": "/dist/esm/floatingOverlay-CPZlAmeF.js",
+            "decodedBytes": 67452,
+            "encodedBytes": 67452
+          },
+          {
+            "path": "/dist/esm/keyboard-OlQXhuSm.js",
+            "decodedBytes": 952,
+            "encodedBytes": 952
+          },
+          {
+            "path": "/dist/esm/themeScheme-DnYNXeQ5.js",
+            "decodedBytes": 400,
+            "encodedBytes": 400
+          },
+          {
+            "path": "/dist/esm/themeStyle-B8G63aHM.js",
+            "decodedBytes": 1457,
+            "encodedBytes": 1457
+          },
+          {
+            "path": "/dist/esm/deep-DX0BDsoe.js",
+            "decodedBytes": 2350,
+            "encodedBytes": 2350
+          },
+          {
+            "path": "/dist/esm/eui-input.entry.js",
+            "decodedBytes": 29710,
+            "encodedBytes": 29710
+          },
+          {
+            "path": "/dist/esm/eui-button_2.entry.js",
+            "decodedBytes": 1282886,
+            "encodedBytes": 1282886
+          },
+          {
+            "path": "/dist/esm/presentation-DgrtwkRq.js",
+            "decodedBytes": 1595,
+            "encodedBytes": 1595
+          },
+          {
+            "path": "/dist/esm/validation-Dr-5QOsP.js",
+            "decodedBytes": 1952,
+            "encodedBytes": 1952
+          },
+          {
+            "path": "/dist/esm/classNames-DzQG7lAe.js",
+            "decodedBytes": 424,
+            "encodedBytes": 424
+          }
+        ],
+        "measurements": {
+          "mountMs": {
+            "count": 10,
+            "min": 30.399999856948853,
+            "median": 31.799999952316284,
+            "p95": 32.39999985694885,
+            "max": 32.39999985694885
+          },
+          "updateMs": {
+            "count": 10,
+            "min": 49.799999952316284,
+            "median": 50,
+            "p95": 50.299999952316284,
+            "max": 50.299999952316284
+          },
+          "documentElements": {
+            "count": 10,
+            "min": 525,
+            "median": 525,
+            "p95": 525,
+            "max": 525
+          },
+          "fixtureElements": {
+            "count": 10,
+            "min": 13,
+            "median": 13,
+            "p95": 13,
+            "max": 13
+          }
+        }
+      },
+      {
+        "name": "calendar",
+        "size": 100,
+        "cold": {
+          "mountMs": 166.20000004768372,
+          "updateMs": 50.10000014305115,
+          "documentElements": 489,
+          "fixtureElements": 474
+        },
+        "setupMs": 42.299999952316284,
+        "resources": [
+          {
+            "path": "/dist/ensemble-ui/ensemble-ui.css",
+            "decodedBytes": 11848,
+            "encodedBytes": 11848
+          },
+          {
+            "path": "/loader/index.js",
+            "decodedBytes": 359,
+            "encodedBytes": 359
+          },
+          {
+            "path": "/dist/esm/loader.js",
+            "decodedBytes": 17612,
+            "encodedBytes": 17612
+          },
+          {
+            "path": "/dist/esm/index-CKAlrqrR.js",
+            "decodedBytes": 92582,
+            "encodedBytes": 92582
+          },
+          {
+            "path": "/scripts/performance/browser-fixture.mjs",
+            "decodedBytes": 4356,
+            "encodedBytes": 4356
+          },
+          {
+            "path": "/scripts/performance/fixtures.mjs",
+            "decodedBytes": 828,
+            "encodedBytes": 828
+          },
+          {
+            "path": "/dist/esm/eui-calendar.entry.js",
+            "decodedBytes": 57032,
+            "encodedBytes": 57032
+          },
+          {
+            "path": "/dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2",
+            "decodedBytes": 170164,
+            "encodedBytes": 170164
+          },
+          {
+            "path": "/dist/esm/enums-vrBuLEsM.js",
+            "decodedBytes": 1218,
+            "encodedBytes": 1218
+          },
+          {
+            "path": "/dist/esm/parseStyle-D2NJ6L-h.js",
+            "decodedBytes": 3886,
+            "encodedBytes": 3886
+          },
+          {
+            "path": "/dist/esm/calendar.utils-C-cD-1DH.js",
+            "decodedBytes": 4326,
+            "encodedBytes": 4326
+          },
+          {
+            "path": "/dist/esm/eui-calendar-header_5.entry.js",
+            "decodedBytes": 293025,
+            "encodedBytes": 293025
+          },
+          {
+            "path": "/dist/esm/navigationAccessibility-BhPzdImI.js",
+            "decodedBytes": 5717,
+            "encodedBytes": 5717
+          },
+          {
+            "path": "/dist/esm/events-Cn28l0I2.js",
+            "decodedBytes": 1001,
+            "encodedBytes": 1001
+          },
+          {
+            "path": "/dist/esm/deep-DX0BDsoe.js",
+            "decodedBytes": 2350,
+            "encodedBytes": 2350
+          },
+          {
+            "path": "/dist/esm/lifecycle-DcDUOOYI.js",
+            "decodedBytes": 1489,
+            "encodedBytes": 1489
+          },
+          {
+            "path": "/dist/esm/themeStyle-B8G63aHM.js",
+            "decodedBytes": 1457,
+            "encodedBytes": 1457
+          },
+          {
+            "path": "/dist/esm/holiday.service-BUXg5H98.js",
+            "decodedBytes": 17899,
+            "encodedBytes": 17899
+          },
+          {
+            "path": "/dist/esm/keyboard-OlQXhuSm.js",
+            "decodedBytes": 952,
+            "encodedBytes": 952
+          },
+          {
+            "path": "/dist/esm/classNames-DzQG7lAe.js",
+            "decodedBytes": 424,
+            "encodedBytes": 424
+          },
+          {
+            "path": "/dist/esm/eui-calendar-navigator_2.entry.js",
+            "decodedBytes": 83172,
+            "encodedBytes": 83172
+          },
+          {
+            "path": "/dist/esm/selectionNavigation-Bi2RvrRc.js",
+            "decodedBytes": 7908,
+            "encodedBytes": 7908
+          },
+          {
+            "path": "/dist/esm/textEditing-CcgyFyG0.js",
+            "decodedBytes": 2767,
+            "encodedBytes": 2767
+          },
+          {
+            "path": "/dist/esm/accessibility-BN0KhGZS.js",
+            "decodedBytes": 12006,
+            "encodedBytes": 12006
+          },
+          {
+            "path": "/dist/esm/nativeForms-D43oIub3.js",
+            "decodedBytes": 6460,
+            "encodedBytes": 6460
+          },
+          {
+            "path": "/dist/esm/interaction-BGYEMhuW.js",
+            "decodedBytes": 1023,
+            "encodedBytes": 1023
+          },
+          {
+            "path": "/dist/esm/values-Bw0UUFMM.js",
+            "decodedBytes": 2880,
+            "encodedBytes": 2880
+          },
+          {
+            "path": "/dist/esm/themeScheme-DnYNXeQ5.js",
+            "decodedBytes": 400,
+            "encodedBytes": 400
+          },
+          {
+            "path": "/dist/esm/floatingOverlay-CPZlAmeF.js",
+            "decodedBytes": 67452,
+            "encodedBytes": 67452
+          },
+          {
+            "path": "/dist/esm/eui-input.entry.js",
+            "decodedBytes": 29710,
+            "encodedBytes": 29710
+          },
+          {
+            "path": "/dist/esm/eui-button_2.entry.js",
+            "decodedBytes": 1282886,
+            "encodedBytes": 1282886
+          },
+          {
+            "path": "/dist/esm/validation-Dr-5QOsP.js",
+            "decodedBytes": 1952,
+            "encodedBytes": 1952
+          },
+          {
+            "path": "/dist/esm/presentation-DgrtwkRq.js",
+            "decodedBytes": 1595,
+            "encodedBytes": 1595
+          }
+        ],
+        "measurements": {
+          "mountMs": {
+            "count": 10,
+            "min": 29.899999856948853,
+            "median": 31.300000071525574,
+            "p95": 32.40000009536743,
+            "max": 32.40000009536743
+          },
+          "updateMs": {
+            "count": 10,
+            "min": 47.10000014305115,
+            "median": 50.10000014305115,
+            "p95": 51.09999990463257,
+            "max": 51.09999990463257
+          },
+          "documentElements": {
+            "count": 10,
+            "min": 489,
+            "median": 489,
+            "p95": 489,
+            "max": 489
+          },
+          "fixtureElements": {
+            "count": 10,
+            "min": 474,
+            "median": 474,
+            "p95": 474,
+            "max": 474
+          }
+        }
+      },
+      {
+        "name": "tree",
+        "size": 1000,
+        "cold": {
+          "mountMs": 46.5,
+          "updateMs": 43,
+          "documentElements": 3112,
+          "fixtureElements": 3103
+        },
+        "setupMs": 28.299999952316284,
+        "resources": [
+          {
+            "path": "/dist/ensemble-ui/ensemble-ui.css",
+            "decodedBytes": 11848,
+            "encodedBytes": 11848
+          },
+          {
+            "path": "/loader/index.js",
+            "decodedBytes": 359,
+            "encodedBytes": 359
+          },
+          {
+            "path": "/dist/esm/loader.js",
+            "decodedBytes": 17612,
+            "encodedBytes": 17612
+          },
+          {
+            "path": "/dist/esm/index-CKAlrqrR.js",
+            "decodedBytes": 92582,
+            "encodedBytes": 92582
+          },
+          {
+            "path": "/scripts/performance/browser-fixture.mjs",
+            "decodedBytes": 4356,
+            "encodedBytes": 4356
+          },
+          {
+            "path": "/scripts/performance/fixtures.mjs",
+            "decodedBytes": 828,
+            "encodedBytes": 828
+          },
+          {
+            "path": "/dist/esm/eui-tree.entry.js",
+            "decodedBytes": 12665,
+            "encodedBytes": 12665
+          },
+          {
+            "path": "/dist/esm/navigationAccessibility-BhPzdImI.js",
+            "decodedBytes": 5717,
+            "encodedBytes": 5717
+          },
+          {
+            "path": "/dist/esm/keyboard-OlQXhuSm.js",
+            "decodedBytes": 952,
+            "encodedBytes": 952
+          },
+          {
+            "path": "/dist/esm/parseStyle-D2NJ6L-h.js",
+            "decodedBytes": 3886,
+            "encodedBytes": 3886
+          },
+          {
+            "path": "/dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2",
+            "decodedBytes": 170164,
+            "encodedBytes": 170164
+          }
+        ],
+        "measurements": {
+          "mountMs": {
+            "count": 10,
+            "min": 28.5,
+            "median": 30.700000047683716,
+            "p95": 31.59999990463257,
+            "max": 31.59999990463257
+          },
+          "updateMs": {
+            "count": 10,
+            "min": 48.799999952316284,
+            "median": 50.049999952316284,
+            "p95": 50.5,
+            "max": 50.5
+          },
+          "documentElements": {
+            "count": 10,
+            "min": 3112,
+            "median": 3112,
+            "p95": 3112,
+            "max": 3112
+          },
+          "fixtureElements": {
+            "count": 10,
+            "min": 3103,
+            "median": 3103,
+            "p95": 3103,
+            "max": 3103
+          }
+        }
+      },
+      {
+        "name": "dropdown",
+        "size": 1000,
+        "cold": {
+          "mountMs": 87.89999985694885,
+          "updateMs": 100.10000014305115,
+          "documentElements": 5025,
+          "fixtureElements": 13
+        },
+        "setupMs": 27.5,
+        "resources": [
+          {
+            "path": "/dist/ensemble-ui/ensemble-ui.css",
+            "decodedBytes": 11848,
+            "encodedBytes": 11848
+          },
+          {
+            "path": "/loader/index.js",
+            "decodedBytes": 359,
+            "encodedBytes": 359
+          },
+          {
+            "path": "/dist/esm/loader.js",
+            "decodedBytes": 17612,
+            "encodedBytes": 17612
+          },
+          {
+            "path": "/dist/esm/index-CKAlrqrR.js",
+            "decodedBytes": 92582,
+            "encodedBytes": 92582
+          },
+          {
+            "path": "/scripts/performance/browser-fixture.mjs",
+            "decodedBytes": 4356,
+            "encodedBytes": 4356
+          },
+          {
+            "path": "/scripts/performance/fixtures.mjs",
+            "decodedBytes": 828,
+            "encodedBytes": 828
+          },
+          {
+            "path": "/dist/esm/eui-calendar-navigator_2.entry.js",
+            "decodedBytes": 83172,
+            "encodedBytes": 83172
+          },
+          {
+            "path": "/dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2",
+            "decodedBytes": 170164,
+            "encodedBytes": 170164
+          },
+          {
+            "path": "/dist/esm/parseStyle-D2NJ6L-h.js",
+            "decodedBytes": 3886,
+            "encodedBytes": 3886
+          },
+          {
+            "path": "/dist/esm/navigationAccessibility-BhPzdImI.js",
+            "decodedBytes": 5717,
+            "encodedBytes": 5717
+          },
+          {
+            "path": "/dist/esm/enums-vrBuLEsM.js",
+            "decodedBytes": 1218,
+            "encodedBytes": 1218
+          },
+          {
+            "path": "/dist/esm/textEditing-CcgyFyG0.js",
+            "decodedBytes": 2767,
+            "encodedBytes": 2767
+          },
+          {
+            "path": "/dist/esm/calendar.utils-C-cD-1DH.js",
+            "decodedBytes": 4326,
+            "encodedBytes": 4326
+          },
+          {
+            "path": "/dist/esm/selectionNavigation-Bi2RvrRc.js",
+            "decodedBytes": 7908,
+            "encodedBytes": 7908
+          },
+          {
+            "path": "/dist/esm/interaction-BGYEMhuW.js",
+            "decodedBytes": 1023,
+            "encodedBytes": 1023
+          },
+          {
+            "path": "/dist/esm/nativeForms-D43oIub3.js",
+            "decodedBytes": 6460,
+            "encodedBytes": 6460
+          },
+          {
+            "path": "/dist/esm/accessibility-BN0KhGZS.js",
+            "decodedBytes": 12006,
+            "encodedBytes": 12006
+          },
+          {
+            "path": "/dist/esm/lifecycle-DcDUOOYI.js",
+            "decodedBytes": 1489,
+            "encodedBytes": 1489
+          },
+          {
+            "path": "/dist/esm/values-Bw0UUFMM.js",
+            "decodedBytes": 2880,
+            "encodedBytes": 2880
+          },
+          {
+            "path": "/dist/esm/events-Cn28l0I2.js",
+            "decodedBytes": 1001,
+            "encodedBytes": 1001
+          },
+          {
+            "path": "/dist/esm/floatingOverlay-CPZlAmeF.js",
+            "decodedBytes": 67452,
+            "encodedBytes": 67452
+          },
+          {
+            "path": "/dist/esm/deep-DX0BDsoe.js",
+            "decodedBytes": 2350,
+            "encodedBytes": 2350
+          },
+          {
+            "path": "/dist/esm/keyboard-OlQXhuSm.js",
+            "decodedBytes": 952,
+            "encodedBytes": 952
+          },
+          {
+            "path": "/dist/esm/themeStyle-B8G63aHM.js",
+            "decodedBytes": 1457,
+            "encodedBytes": 1457
+          },
+          {
+            "path": "/dist/esm/themeScheme-DnYNXeQ5.js",
+            "decodedBytes": 400,
+            "encodedBytes": 400
+          },
+          {
+            "path": "/dist/esm/eui-input.entry.js",
+            "decodedBytes": 29710,
+            "encodedBytes": 29710
+          },
+          {
+            "path": "/dist/esm/eui-button_2.entry.js",
+            "decodedBytes": 1282886,
+            "encodedBytes": 1282886
+          },
+          {
+            "path": "/dist/esm/validation-Dr-5QOsP.js",
+            "decodedBytes": 1952,
+            "encodedBytes": 1952
+          },
+          {
+            "path": "/dist/esm/classNames-DzQG7lAe.js",
+            "decodedBytes": 424,
+            "encodedBytes": 424
+          },
+          {
+            "path": "/dist/esm/presentation-DgrtwkRq.js",
+            "decodedBytes": 1595,
+            "encodedBytes": 1595
+          }
+        ],
+        "measurements": {
+          "mountMs": {
+            "count": 10,
+            "min": 30,
+            "median": 32.09999990463257,
+            "p95": 32.5,
+            "max": 32.5
+          },
+          "updateMs": {
+            "count": 10,
+            "min": 82.70000004768372,
+            "median": 83.35000002384186,
+            "p95": 116.89999985694885,
+            "max": 116.89999985694885
+          },
+          "documentElements": {
+            "count": 10,
+            "min": 5025,
+            "median": 5025,
+            "p95": 5025,
+            "max": 5025
+          },
+          "fixtureElements": {
+            "count": 10,
+            "min": 13,
+            "median": 13,
+            "p95": 13,
+            "max": 13
+          }
+        }
+      },
+      {
+        "name": "calendar",
+        "size": 1000,
+        "cold": {
+          "mountMs": 141.70000004768372,
+          "updateMs": 49,
+          "documentElements": 3189,
+          "fixtureElements": 3174
+        },
+        "setupMs": 27.59999990463257,
+        "resources": [
+          {
+            "path": "/dist/ensemble-ui/ensemble-ui.css",
+            "decodedBytes": 11848,
+            "encodedBytes": 11848
+          },
+          {
+            "path": "/loader/index.js",
+            "decodedBytes": 359,
+            "encodedBytes": 359
+          },
+          {
+            "path": "/dist/esm/loader.js",
+            "decodedBytes": 17612,
+            "encodedBytes": 17612
+          },
+          {
+            "path": "/dist/esm/index-CKAlrqrR.js",
+            "decodedBytes": 92582,
+            "encodedBytes": 92582
+          },
+          {
+            "path": "/scripts/performance/browser-fixture.mjs",
+            "decodedBytes": 4356,
+            "encodedBytes": 4356
+          },
+          {
+            "path": "/scripts/performance/fixtures.mjs",
+            "decodedBytes": 828,
+            "encodedBytes": 828
+          },
+          {
+            "path": "/dist/esm/eui-calendar.entry.js",
+            "decodedBytes": 57032,
+            "encodedBytes": 57032
+          },
+          {
+            "path": "/dist/esm/enums-vrBuLEsM.js",
+            "decodedBytes": 1218,
+            "encodedBytes": 1218
+          },
+          {
+            "path": "/dist/esm/calendar.utils-C-cD-1DH.js",
+            "decodedBytes": 4326,
+            "encodedBytes": 4326
+          },
+          {
+            "path": "/dist/esm/parseStyle-D2NJ6L-h.js",
+            "decodedBytes": 3886,
+            "encodedBytes": 3886
+          },
+          {
+            "path": "/dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2",
+            "decodedBytes": 170164,
+            "encodedBytes": 170164
+          },
+          {
+            "path": "/dist/esm/eui-calendar-header_5.entry.js",
+            "decodedBytes": 293025,
+            "encodedBytes": 293025
+          },
+          {
+            "path": "/dist/esm/navigationAccessibility-BhPzdImI.js",
+            "decodedBytes": 5717,
+            "encodedBytes": 5717
+          },
+          {
+            "path": "/dist/esm/events-Cn28l0I2.js",
+            "decodedBytes": 1001,
+            "encodedBytes": 1001
+          },
+          {
+            "path": "/dist/esm/deep-DX0BDsoe.js",
+            "decodedBytes": 2350,
+            "encodedBytes": 2350
+          },
+          {
+            "path": "/dist/esm/lifecycle-DcDUOOYI.js",
+            "decodedBytes": 1489,
+            "encodedBytes": 1489
+          },
+          {
+            "path": "/dist/esm/themeStyle-B8G63aHM.js",
+            "decodedBytes": 1457,
+            "encodedBytes": 1457
+          },
+          {
+            "path": "/dist/esm/holiday.service-BUXg5H98.js",
+            "decodedBytes": 17899,
+            "encodedBytes": 17899
+          },
+          {
+            "path": "/dist/esm/classNames-DzQG7lAe.js",
+            "decodedBytes": 424,
+            "encodedBytes": 424
+          },
+          {
+            "path": "/dist/esm/keyboard-OlQXhuSm.js",
+            "decodedBytes": 952,
+            "encodedBytes": 952
+          },
+          {
+            "path": "/dist/esm/eui-calendar-navigator_2.entry.js",
+            "decodedBytes": 83172,
+            "encodedBytes": 83172
+          },
+          {
+            "path": "/dist/esm/textEditing-CcgyFyG0.js",
+            "decodedBytes": 2767,
+            "encodedBytes": 2767
+          },
+          {
+            "path": "/dist/esm/selectionNavigation-Bi2RvrRc.js",
+            "decodedBytes": 7908,
+            "encodedBytes": 7908
+          },
+          {
+            "path": "/dist/esm/nativeForms-D43oIub3.js",
+            "decodedBytes": 6460,
+            "encodedBytes": 6460
+          },
+          {
+            "path": "/dist/esm/accessibility-BN0KhGZS.js",
+            "decodedBytes": 12006,
+            "encodedBytes": 12006
+          },
+          {
+            "path": "/dist/esm/interaction-BGYEMhuW.js",
+            "decodedBytes": 1023,
+            "encodedBytes": 1023
+          },
+          {
+            "path": "/dist/esm/values-Bw0UUFMM.js",
+            "decodedBytes": 2880,
+            "encodedBytes": 2880
+          },
+          {
+            "path": "/dist/esm/themeScheme-DnYNXeQ5.js",
+            "decodedBytes": 400,
+            "encodedBytes": 400
+          },
+          {
+            "path": "/dist/esm/floatingOverlay-CPZlAmeF.js",
+            "decodedBytes": 67452,
+            "encodedBytes": 67452
+          },
+          {
+            "path": "/dist/esm/eui-input.entry.js",
+            "decodedBytes": 29710,
+            "encodedBytes": 29710
+          },
+          {
+            "path": "/dist/esm/eui-button_2.entry.js",
+            "decodedBytes": 1282886,
+            "encodedBytes": 1282886
+          },
+          {
+            "path": "/dist/esm/validation-Dr-5QOsP.js",
+            "decodedBytes": 1952,
+            "encodedBytes": 1952
+          },
+          {
+            "path": "/dist/esm/presentation-DgrtwkRq.js",
+            "decodedBytes": 1595,
+            "encodedBytes": 1595
+          }
+        ],
+        "measurements": {
+          "mountMs": {
+            "count": 10,
+            "min": 33.60000014305115,
+            "median": 37.700000047683716,
+            "p95": 48,
+            "max": 48
+          },
+          "updateMs": {
+            "count": 10,
+            "min": 38.799999952316284,
+            "median": 44.00000011920929,
+            "p95": 50,
+            "max": 50
+          },
+          "documentElements": {
+            "count": 10,
+            "min": 3189,
+            "median": 3189,
+            "p95": 3189,
+            "max": 3189
+          },
+          "fixtureElements": {
+            "count": 10,
+            "min": 3174,
+            "median": 3174,
+            "p95": 3174,
+            "max": 3174
+          }
+        }
+      }
+    ]
+  },
+  "computation": {
+    "environment": {
+      "node": "v22.23.2",
+      "platform": "win32",
+      "arch": "x64",
+      "cpu": "Intel(R) Core(TM) i3-14100",
+      "timeZone": "Asia/Tehran"
+    },
+    "runs": 20,
+    "warmups": 5,
+    "results": [
+      {
+        "name": "selection-filter",
+        "size": 100,
+        "median": 0.1586,
+        "p95": 0.5006,
+        "unit": "ms",
+        "count": 20
+      },
+      {
+        "name": "selection-filter",
+        "size": 1000,
+        "median": 1.1588,
+        "p95": 1.841,
+        "unit": "ms",
+        "count": 20
+      },
+      {
+        "name": "selection-filter",
+        "size": 5000,
+        "median": 4.92705,
+        "p95": 8.3255,
+        "unit": "ms",
+        "count": 20
+      },
+      {
+        "name": "calendar-month-membership",
+        "size": 100,
+        "median": 1.2216,
+        "p95": 1.5541,
+        "unit": "ms",
+        "count": 20
+      },
+      {
+        "name": "calendar-month-membership",
+        "size": 1000,
+        "median": 11.96495,
+        "p95": 14.2258,
+        "unit": "ms",
+        "count": 20
+      },
+      {
+        "name": "calendar-month-membership",
+        "size": 5000,
+        "median": 61.20355,
+        "p95": 64.8645,
+        "unit": "ms",
+        "count": 20
+      },
+      {
+        "name": "calendar-overlap-pack",
+        "size": 100,
+        "median": 0.07145,
+        "p95": 0.1314,
+        "unit": "ms",
+        "count": 20
+      },
+      {
+        "name": "calendar-overlap-pack",
+        "size": 1000,
+        "median": 0.2864,
+        "p95": 0.4474,
+        "unit": "ms",
+        "count": 20
+      },
+      {
+        "name": "calendar-overlap-pack",
+        "size": 5000,
+        "median": 1.5009,
+        "p95": 1.7251,
+        "unit": "ms",
+        "count": 20
+      }
+    ]
+  }
+}

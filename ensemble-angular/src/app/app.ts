@@ -3,11 +3,13 @@ import { Component, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { FakeDataService } from './fake.api.service';
-import { EuiButton } from 'ensemble-ui/angular';
+import { EuiButton } from '@ilecy/ensemble-ui/angular';
+
+import { ThemePlaygroundComponent } from './theme-playground/theme-playground.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, EuiButton],
+  imports: [RouterOutlet, EuiButton, ThemePlaygroundComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -45,6 +47,9 @@ export class App {
   public async openButtons() {
     await this.fetch()
     this.router.navigateByUrl("button")
+  }
+  public openForms() {
+    this.router.navigateByUrl("/forms")
   }
   public openInputs() {
     this.router.navigateByUrl("input")

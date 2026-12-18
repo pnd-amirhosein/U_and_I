@@ -1,6 +1,8 @@
-.rdo--group {
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
+:where(eui-radio-group) > .rdo--group {
     display: flex;
-    border-radius: var(--radius-lg);
+    border-radius: var(--eui-radio-group-radius, var(--radius-lg));
 
     &.rdo--horizontal {
         flex-direction: row;
@@ -24,21 +26,21 @@
         }
 
         eui-radio:last-of-type .rdo {
-            border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+            border-radius: 0 var(--eui-radio-group-radius, var(--radius-lg)) var(--radius-lg) 0;
         }
 
         eui-radio:first-of-type .rdo {
-            border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+            border-radius: var(--eui-radio-group-radius, var(--radius-lg)) 0 0 var(--radius-lg);
         }
     }
 
     &.rdo--stacked.rdo--vertical {
         eui-radio:last-of-type .rdo {
-            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            border-radius: 0 0 var(--eui-radio-group-radius, var(--radius-lg)) var(--radius-lg);
         }
         
         eui-radio:first-of-type .rdo {
-            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            border-radius: var(--eui-radio-group-radius, var(--radius-lg)) var(--radius-lg) 0 0;
         }
     }
 
@@ -46,30 +48,30 @@
         gap: var(--space-lg);
 
         .rdo {
-            border-radius: var(--radius-lg);
+            border-radius: var(--eui-radio-group-radius, var(--radius-lg));
         }
     }
 
     .rdo {
         flex-grow: 1;
-        border: 1px solid var(--color-neutral-200);
+        border: 1px solid var(--eui-radio-group-border, var(--eui-border, var(--color-neutral-200)));
 
-        @media (prefers-color-scheme: dark) {
-            border: 1px solid var(--color-neutral-500);
+        @include scheme.dark {
+            border: 1px solid var(--eui-radio-group-border, var(--eui-border, var(--color-neutral-500)));
         }
 
         &:hover {
             border: 1px solid var(--color-neutral-300);
-            background-color: var(--color-neutral-100);
+            background-color: var(--eui-surface-hover-strong, var(--color-neutral-100));
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.dark {
                 border: 1px solid var(--color-neutral-400);
-                background-color: var(--color-neutral-700);
+                background-color: var(--eui-surface-hover-strong, var(--color-neutral-700));
             }
         }
 
         &.rdo--selected {
-            border: 1px solid var(--color-secondary-300);
+            border: 1px solid var(--eui-radio-group-selected-color, var(--eui-selection-accent, var(--color-secondary-300)));
         }
 
         label {
@@ -87,7 +89,7 @@
         }
 
         .icon {
-            color: var(--color-secondary-300);
+            color: var(--eui-radio-group-selected-color, var(--eui-selection-accent, var(--color-secondary-300)));
         }
 
         &:not(.rdo--selected) {
@@ -96,4 +98,24 @@
             }
         }
     }
+}
+
+/* Keep the prior group layout while using native fieldset disabled semantics. */
+:where(eui-radio-group) > fieldset.rdo--group { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+:where(eui-radio-group) > fieldset.rdo--group:disabled { opacity: .6; }
+:where(eui-radio-group) > fieldset.rdo--group:disabled eui-radio,
+:where(eui-radio-group) > fieldset.rdo--group:disabled .rdo label,
+:where(eui-radio) > .rdo--disabled label { cursor: not-allowed; }
+:where(eui-radio) > .rdo--disabled { opacity: .6; }
+:where(eui-radio-group) > fieldset.rdo--group[data-eui-readonly="true"] eui-radio,
+:where(eui-radio-group) > fieldset.rdo--group[data-eui-readonly="true"] .rdo label,
+:where(eui-radio) > .rdo[data-eui-readonly="true"] label { cursor: default; }
+
+:where(eui-radio-group) .rdo:has(input:focus-visible) {
+    border-color: var(--eui-focus-border, var(--color-primary-300));
+    background-color: var(--eui-popup-hover-background, var(--color-secondary-300));
+    color: var(--eui-popup-hover-text, var(--color-neutral-800));
+}
+@media (forced-colors: active) {
+    :where(eui-radio-group) .rdo:has(input:focus-visible) { border-color: Highlight; outline: 2px solid Highlight; outline-offset: -2px; }
 }

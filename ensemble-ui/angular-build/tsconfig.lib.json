@@ -3,10 +3,10 @@
   "compilerOptions": {
     "baseUrl": "..",
     "paths": {
-      "ensemble-ui/components": [
+      "@ilecy/ensemble-ui/components": [
         "dist/types/components.d.ts"
       ],
-      "ensemble-ui/components/*": [
+      "@ilecy/ensemble-ui/components/*": [
         "dist/components/*"
       ]
     },

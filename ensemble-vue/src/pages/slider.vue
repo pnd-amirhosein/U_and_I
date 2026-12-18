@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiSlider } from 'ensemble-ui/vue';
+import { EuiSlider } from '@ilecy/ensemble-ui/vue';
 import { ref } from 'vue'
 
 const values = ref([0.5, 0.5, 0.5])

@@ -2,7 +2,7 @@ import { Component } from "@angular/core";
 import { FakeDataService } from "./fake.api.service";
 import { map } from "rxjs";
 import { fakeProduct } from "./fakeData.const";
-import { EuiDropdown } from "ensemble-ui/angular";
+import { EuiDropdown } from "@ilecy/ensemble-ui/angular";
 
 @Component({
   selector: 'app-root',
@@ -45,6 +45,18 @@ import { EuiDropdown } from "ensemble-ui/angular";
         <h4 class="title">Defalut value</h4>
         <eui-dropdown
           [data]="data"
+          displayField="title" 
+          defaultValue="Red Nail Polish"
+          (itemSelected)="onProductSelected($event)"
+          styleValue="width: 25vw;"
+          placeholder="Search products..."
+        />
+      </span>
+      <span class="flex">
+        <h4 class="title">Compact - Defalut value</h4>
+        <eui-dropdown
+          [data]="data"
+          [compact]="true"
           displayField="title" 
           defaultValue="Red Nail Polish"
           (itemSelected)="onProductSelected($event)"

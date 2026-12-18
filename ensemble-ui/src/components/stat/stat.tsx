@@ -1,6 +1,10 @@
-import { Component, Prop, h, Host, Element, State } from '@stencil/core';
+import { displayText, isDisplayRecord, visualVariant } from 'packages/core/utils/helpers/presentation';
+import type { Orientation } from 'packages/core/utils/helpers/types';
+import { Component, Prop, h, Host, Element } from '@stencil/core';
+import { getNativeAttributes } from 'packages/core/utils/helpers/nativeAttributes';
 import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 
+/** Presents supplied statistical data in a compact layout. */
 @Component({
     tag: 'eui-stat',
     styleUrl: "./stat.scss",
@@ -9,45 +13,35 @@ import { parseStyleString } from 'packages/core/utils/helpers/parseStyle';
 export class EUIStat {
     @Element() hostEl!: HTMLElement;
 
+    /** Inline CSS declaration string applied to the component’s rendered element. */
     @Prop({ attribute: "styleValue" }) styleValue?: string;
+    /** Additional native attributes for the component’s rendered element; component-owned attributes and interaction rules may take precedence. */
     @Prop() nativeAttrs?: Record<string, any>;
+    /** Record of named statistics; keys supply labels and values supply displayed content. */
     @Prop() data: any;
-    @Prop() orientation?: "vertical" | "horizontal" = "horizontal";
-
-    @State() localData: any = {}
+    /** Horizontal or vertical layout axis. */
+    @Prop() orientation?: Orientation = "horizontal";
 
     render() {
 
-        if (!this.data) return (<></>)
+        if (!isDisplayRecord(this.data)) return null;
+        const data = this.data as Record<string, unknown>;
 
-        this.localData = this.data;
-
-        const attrs = Array.from(this.hostEl.attributes)
-            .filter(attr => ![
-                'class',
-                'styleValue',
-                'nativeAttrs',
-                'data',
-                'orientation'
-            ].includes(attr.name))
-            .reduce((acc, attr) => {
-                acc[attr.name] = attr.value;
-                return acc;
-            }, {} as Record<string, string>);
+        const attrs = getNativeAttributes(this.hostEl.attributes, ['data', 'orientation']);
 
         return (
             <Host>
                 <div
-                    style={this.styleValue ? parseStyleString(this.styleValue) : undefined}
+                    style={parseStyleString(this.styleValue)}
                     {...attrs} {...this.nativeAttrs}
                     class={{
                         stt: true,
-                        [`stt--${this.orientation}`]: true,
+                        [`stt--${visualVariant(this.orientation, ['horizontal', 'vertical'], 'horizontal')}`]: true,
                     }}
                 >
-                    {Object.keys(this.localData).map((item) => (
+                    {Object.keys(data).map((item) => (
                         <span class="stat--item">
-                            <span class="stat--data">{this.localData[item]}</span>
+                            <span class="stat--data">{displayText(data[item])}</span>
                             <span class="stat--title">{item}</span>
                         </span>
                     ))}

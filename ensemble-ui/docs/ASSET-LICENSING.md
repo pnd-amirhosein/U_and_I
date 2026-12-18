@@ -1,0 +1,46 @@
+# Asset licensing and third-party notices
+
+> The maintainer approved the 1.0.0 producer package. The approved asset inventory, notice digests and recorded approval scope remain in the source ledger. The original development review below is historical. Yekan and the seven held brand names remain excluded from published assets.
+
+## Development versus redistribution
+
+EUI is published under MIT, with separate third-party licenses and notices. `npm run audit:licenses` checks the source inventory and recorded review scope. `npm run verify:licenses` is the release gate and rejects unresolved rights or changed runtime dependency inventory. Build and pack checks preserve asset and notice integrity. The original development review table below is historical.
+
+## Asset ownership and open decisions
+
+| Asset | Evidence | Required action |
+| --- | --- | --- |
+| Hubot Sans | Embedded version 1.001, OFL 1.1, upstream and embedded copyright notices | Keep the full OFL and reserved names; confirm origin/revision when replacing or modifying the font. |
+| Yekan Bakh NoEn VF | Previously bundled version 3.100, proprietary Fontiran notice; excluded by maintainer decision in 0.0.117 | Optional development source may retain the reviewed binary and vendor notice. Consumers supply their own licensed copy. Verify clean outputs and actual tarball exclusion; no redistribution permission is asserted. |
+| Heroicons candidates | Local SVG names and styles resemble Heroicons; upstream MIT notice verified | Confirm source revision, modified artwork and rights; the upstream notice does not prove every local file is derived from it. |
+| Additional artwork | Seven brand/framework names and eight nonstandard names, four variants each | Confirm original author/source, applicable artwork permissions and brand guidelines. |
+| Bundled dependency code | Lockfile declarations, not a verified bundle bill of materials | 12.04 records actual archived package import, marker and source-map clues; reconcile fresh bundled copies to exact installed license texts before release. See [distribution policy](DISTRIBUTION.md). |
+| Other copied source and demo assets | Separate showcases and non-asset source have not been provenance-certified | Confirm origin and permitted source/demo distribution; demo images are outside the npm package. |
+
+Preserve the reviewed Hubot Sans and icon bytes. The proprietary font is an optional development-only asset, not a distributable library asset. Source hosting and contributor download permissions are not established by this policy. Restore Hubot only from an authorized source. Do not add a fake license number or commit confidential purchase credentials. Record a nonsecret reference to the actual grant and retain the original evidence privately.
+
+## Maintenance and evidence
+
+- `scripts/validation/asset-licenses.json` is the reviewed inventory of standalone assets under `src/` and `packages/` (including every source SVG variant). It pins SHA-256 digests; text SVG and notice line endings are normalized to LF, binary hashes use raw bytes. Do not automatically refresh digests for unreviewed assets.
+- `THIRD-PARTY-NOTICES.md` and the full license texts under `licenses/` are explicitly included in npm publication. `pack:check` checks their presence and canonical font identity, rejects unexpected standalone asset file types, and preserves the existing duplicate-font exclusion.
+- `npm run --silent audit:licenses` emits JSON (keep output outside the repository). It inventories all locked package entries, including development and optional dependencies, and flags absent license declarations. This does not install packages, query advisories, validate licenses inside installed modules, fully parse arbitrary obfuscated embedded data, or establish compiled bundle provenance.
+- If an asset changes, review its origin and applicable permission first, update the inventory and notices deliberately, rerun targeted tests, then check the actual candidate package. Removing or replacing fonts/icons needs explicit approval and visual/runtime verification. There is no command to auto-approve rights. The current mission guard intentionally requires the private flag; revise that guard only during an explicitly authorized later release-policy change.
+
+References: [Hubot Sans license](https://github.com/github/hubot-sans/blob/main/LICENSE), [Heroicons license](https://github.com/tailwindlabs/heroicons/blob/master/LICENSE), [Fontiran licensing](https://fontiran.com/licenses), [Yekan Bakh commercial listing](https://noonfont.com/fonts/yekan-bakh/). The listing describes a newer font version, not a license for the local 3.100 binary. See [production readiness](PRODUCTION-READINESS.md).
+
+0.0.117: the Yekan Bakh review is recorded as excluded, not approved for redistribution. Source inventory requires the reviewed Hubot font and permits the exact reviewed Yekan development copy when present; compiled and package guards reject unknown font payloads, the known excluded digest, common embedded font data and proprietary loading references. A fresh package must still be inspected. Keep the development license notice separate from packed docs and outputs; public source hosting remains subject to Fontiran terms.
+
+## Optional licensed local showcases
+
+Keep `src/fonts/YekanBakhNoEn-VF.woff2` in the producer source if desired. The normal build requires only Hubot and never copies Yekan into the library outputs. To use the optional face in the four private showcases, save the vendor-noticed development CSS as `src/yekan-bakh.dev.css`, with its existing `./fonts/YekanBakhNoEn-VF.woff2` URL. Run `node scripts/dev/prepare-local-font.mjs` from the producer. This copies the exact reviewed font and your notice to each showcase's ignored `public/eui-dev-fonts/` directory; it does not install dependencies or alter the source font. Open the local showcase URL with `?euiDevFont=1` to enable it. Without the query, or on a non-loopback host, the optional stylesheet is not requested. Do not deploy the generated local showcase asset directories; remove them before creating a showcase for external use. The isolated release workspace excludes the named development font, notice and generated showcase assets. Source retention is not a grant of public hosting or contributor redistribution rights.
+
+
+## Collect provenance evidence before approval
+
+Run `npm run --silent audit:provenance` after a normal build and locked dependency installation. Redirect JSON to a private file outside the repository. This read-only diagnostic inventories the current producer source, all four showcase `src` and `public` trees, icon identities, installed producer package versions and top-level license/notice candidate files, and the existing pack's lexical import, marker and source-map clues. Development font payloads and private development CSS are excluded from this report. Source and demo hashes are raw bytes; icon and notice identity normalizes CRLF. Missing platform-optional packages are reported, not automatically treated as violations. A license candidate hash does not establish completeness, license compliance, exact bundle attribution or permission. No registry access or installation is attempted.
+
+For upstream comparison, acquire the Heroicons tagged tree from its [official repository](https://github.com/tailwindlabs/heroicons/tree/v2.2.0) in a separate directory, and record its actual commit and origin. Run `npm run --silent audit:provenance -- --heroicons <local-tagged-tree>` (replace the placeholder with a directory path). The comparison checks the same named SVG under the original and optimized source trees for each matching size/style (micro 16 solid, mini 20 solid, outline 24 outline, solid 24 solid). The supplied tree's license and local notice fingerprints are reported. Exact LF-normalized text matches support provenance; mismatches can reflect re-export, optimization, customization or unrelated artwork. Review the differences and record the actual design source, including modified art. The tool does not verify the caller-supplied tree's identity or automatically approve any group.
+
+For each remaining review, obtain evidence of origin and rights covering the intended use and distribution, not just a filename or a license identifier. The four blocked groups remain independent. An approval requires an explicit `approval` object with a named `reviewer`, ISO date `reviewedOn`, specific `scope`, and nonempty `evidenceRefs` (nonsecret identifiers for retained evidence), as well as the existing evidence description. The audit checks the record shape, not the authenticity of legal grants. Re-review changed bytes, new dependencies and distribution surfaces. Never mark a review approved merely because a diagnostic succeeds.
+
+The current root MIT license remains operative for EUI-owned code. A future source-available license requires explicit owner adoption and review of prior grants, contributor rights, third-party exclusions and hosting platform terms. Do not retroactively revoke previously granted MIT rights or impose new restrictions on third-party MIT/OFL materials. No draft is a license until adopted; repository access and package use are separate from the vendor's development-font rights.

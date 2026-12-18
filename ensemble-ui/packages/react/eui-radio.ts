@@ -11,9 +11,9 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 
-import { type EuiRadioCustomEvent } from "ensemble-ui";
-import type { Components } from "ensemble-ui/dist/components";
-import { EuiRadio as EuiRadioElement, defineCustomElement as defineEuiRadio } from "ensemble-ui/dist/components/eui-radio.js";
+import { type EuiRadioCustomEvent } from "@ilecy/ensemble-ui";
+import type { Components } from "@ilecy/ensemble-ui/dist/components";
+import { EuiRadio as EuiRadioElement, defineCustomElement as defineEuiRadio } from "@ilecy/ensemble-ui/dist/components/eui-radio.js";
 
 export type EuiRadioEvents = { onSelected: EventName<EuiRadioCustomEvent<string>> };
 

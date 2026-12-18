@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { EuiCheckbox } from 'ensemble-ui/react'
+import { EuiCheckbox } from '@ilecy/ensemble-ui/react'
 
 export default function CheckboxPage() {
   const [vals, setVals] = useState([

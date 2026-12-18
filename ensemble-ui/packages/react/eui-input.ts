@@ -11,13 +11,14 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 
-import { type EuiInputCustomEvent } from "ensemble-ui";
-import type { Components } from "ensemble-ui/dist/components";
-import { EuiInput as EuiInputElement, defineCustomElement as defineEuiInput } from "ensemble-ui/dist/components/eui-input.js";
+import { type EuiInputCustomEvent } from "@ilecy/ensemble-ui";
+import type { Components } from "@ilecy/ensemble-ui/dist/components";
+import { EuiInput as EuiInputElement, defineCustomElement as defineEuiInput } from "@ilecy/ensemble-ui/dist/components/eui-input.js";
 
 export type EuiInputEvents = {
     onClear: EventName<EuiInputCustomEvent<any>>,
     onChange: EventName<EuiInputCustomEvent<any>>,
+    onValueChange: EventName<EuiInputCustomEvent<string>>,
     onKeyUp: EventName<EuiInputCustomEvent<any>>,
     onKeyDown: EventName<EuiInputCustomEvent<any>>,
     onKeyPress: EventName<EuiInputCustomEvent<any>>
@@ -31,6 +32,7 @@ export const EuiInput: StencilReactComponent<EuiInputElement, EuiInputEvents, Co
     events: {
         onClear: 'clear',
         onChange: 'change',
+        onValueChange: 'valueChange',
         onKeyUp: 'keyUp',
         onKeyDown: 'keyDown',
         onKeyPress: 'keyPress'

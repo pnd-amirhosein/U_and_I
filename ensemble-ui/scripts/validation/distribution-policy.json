@@ -1,0 +1,2501 @@
+{
+  "schema": 1,
+  "packageName": "@ilecy/ensemble-ui",
+  "baseline": "Reviewed v0.0.111 archived pack inventory; excludes internal compiler config and APF README; no authorization; v0.0.117 excludes proprietary font",
+  "manifestFiles": [
+    "THIRD-PARTY-NOTICES.md",
+    "licenses/Hubot-Sans-OFL-1.1.txt",
+    "licenses/Heroicons-MIT.txt",
+    "dist/",
+    "!dist/stencil.config.js",
+    "!dist/collection/fonts/*.woff2",
+    "!dist/**/Yekan*.woff2",
+    "!dist/**/yekan*.woff2",
+    "loader/",
+    "dist-angular/",
+    "!dist-angular/README.md",
+    "dist-react/",
+    "dist-vue/",
+    "installation.md",
+    "overview.md",
+    "ANGULAR-APF.md",
+    "docs/API-CONVENTIONS.md",
+    "docs/API-MIGRATION-0.0.18.md",
+    "docs/API-MIGRATION-0.0.19.md",
+    "docs/API-MIGRATION-0.0.20.md",
+    "docs/API-MIGRATION-0.0.21.md",
+    "docs/API-MIGRATION-0.0.23.md",
+    "docs/API-MIGRATION-0.0.24.md",
+    "docs/API-MIGRATION-0.0.25.md",
+    "docs/SEMANTIC-TOKENS.md",
+    "docs/COMPONENT-TOKENS.md",
+    "docs/RUNTIME-THEMES.md",
+    "docs/COLOR-SCHEMES.md",
+    "docs/CUSTOM-BRANDING.md",
+    "docs/TYPOGRAPHY.md",
+    "docs/TOKEN-GENERATION.md",
+    "docs/CSS-ISOLATION.md",
+    "docs/CSS-SPECIFICITY.md",
+    "docs/CSS-FOUNDATIONS.md",
+    "docs/CSS-TOKEN-ADOPTION.md",
+    "docs/CSS-RESPONSIVE.md",
+    "docs/CSS-RTL.md",
+    "docs/CSS-COMPATIBILITY.md",
+    "docs/ACCESSIBLE-SEMANTICS.md",
+    "docs/KEYBOARD-AND-CALENDAR.md",
+    "docs/ACCESSIBLE-SELECTION.md",
+    "docs/ACCESSIBLE-NAVIGATION.md",
+    "docs/ACCESSIBLE-OVERLAYS.md",
+    "docs/NATIVE-FORMS.md",
+    "docs/ANGULAR-FORMS.md",
+    "docs/ACCESSIBLE-VISUAL-STATES.md",
+    "docs/ACCESSIBILITY-COMPATIBILITY.md",
+    "docs/TEXT-CONTROL-HARDENING.md",
+    "docs/SELECTION-HARDENING.md",
+    "docs/NAVIGATION-HARDENING.md",
+    "docs/NUMERIC-HARDENING.md",
+    "docs/FEEDBACK-HARDENING.md",
+    "docs/PRESENTATION-HARDENING.md",
+    "docs/ICON-PERFORMANCE.md",
+    "docs/RENDERING-PERFORMANCE.md",
+    "docs/LIST-PERFORMANCE.md",
+    "docs/CALENDAR-PERFORMANCE.md",
+    "docs/ASSET-PERFORMANCE.md",
+    "docs/RESOURCE-LIFETIMES.md",
+    "docs/PERFORMANCE-BUDGETS.md",
+    "docs/NATIVE-INTEGRATION.md",
+    "docs/ANGULAR-WRAPPERS.md",
+    "docs/ANGULAR-CONSUMER-COMPATIBILITY.md",
+    "docs/REACT-FORMS.md",
+    "docs/VUE-FORMS.md",
+    "docs/SSR-AND-HYDRATION.md",
+    "docs/PACKAGE-PORTABILITY.md",
+    "docs/COMPONENT-DISCOVERY.md",
+    "docs/METADATA-CONSUMER.md",
+    "docs/PROPERTY-REFERENCE.md",
+    "docs/EVENT-METHOD-REFERENCE.md",
+    "docs/SLOT-COMPOSITION-REFERENCE.md",
+    "docs/TOKEN-STYLE-REFERENCE.md",
+    "docs/FRAMEWORK-USAGE-REFERENCE.md",
+    "docs/INTERACTIVE-PLAYGROUND.md",
+    "docs/COMPATIBILITY-POLICY.md"
+  ],
+  "files": [
+    {
+      "path": "ANGULAR-APF.md",
+      "count": 1
+    },
+    {
+      "path": "LICENSE",
+      "count": 1
+    },
+    {
+      "path": "THIRD-PARTY-NOTICES.md",
+      "count": 1
+    },
+    {
+      "path": "dist-angular/fesm2022/angular-forms.mjs",
+      "count": 1
+    },
+    {
+      "path": "dist-angular/fesm2022/angular-forms.mjs.map",
+      "count": 1
+    },
+    {
+      "path": "dist-angular/fesm2022/angular.mjs",
+      "count": 1
+    },
+    {
+      "path": "dist-angular/fesm2022/angular.mjs.map",
+      "count": 1
+    },
+    {
+      "path": "dist-angular/forms/index.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-angular/index.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/components.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/components.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-auto-complete.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-auto-complete.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-badge.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-badge.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-breadcrumb.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-breadcrumb.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-button.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-button.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-calendar-header.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-calendar-header.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-calendar-navigator.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-calendar-navigator.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-calendar.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-calendar.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-card.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-card.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-checkbox.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-checkbox.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-chips.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-chips.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-color-picker.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-color-picker.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-datepicker.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-datepicker.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-day-view.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-day-view.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-decade-card.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-decade-card.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-dialogue.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-dialogue.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-dropdown.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-dropdown.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-empty-state.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-empty-state.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-feed.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-feed.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-icon.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-icon.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-input.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-input.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-knob.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-knob.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-month-card.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-month-card.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-month-view.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-month-view.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-paginator.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-paginator.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-progressbar.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-progressbar.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-radio-group.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-radio-group.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-radio.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-radio.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-side-nav.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-side-nav.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-slider.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-slider.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-snackbar.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-snackbar.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-stat.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-stat.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-stepper.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-stepper.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-tab.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-tab.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-textarea.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-textarea.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-toggle.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-toggle.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-tree.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-tree.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-week-view.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-week-view.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-year-card.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-year-card.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-year.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/eui-year.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/forms/react/index.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/forms/react/index.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/forms/shared/field.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-react/forms/shared/field.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/hydration-runtime.js",
+      "count": 1
+    },
+    {
+      "path": "dist-react/package.json",
+      "count": 1
+    },
+    {
+      "path": "dist-vue/components.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-vue/components.js",
+      "count": 1
+    },
+    {
+      "path": "dist-vue/forms/shared/field.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-vue/forms/shared/field.js",
+      "count": 1
+    },
+    {
+      "path": "dist-vue/forms/vue/index.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist-vue/forms/vue/index.js",
+      "count": 1
+    },
+    {
+      "path": "dist-vue/hydration-runtime.js",
+      "count": 1
+    },
+    {
+      "path": "dist-vue/package.json",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/accessibility-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/calendar.utils-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/classNames-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/deep-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/ensemble-ui.cjs.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/enums-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-auto-complete.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-badge.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-breadcrumb.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-button_2.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-calendar-header_5.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-calendar-navigator_2.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-calendar.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-card.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-checkbox.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-chips.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-color-picker.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-datepicker.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-decade-card_2.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-dialogue.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-empty-state.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-feed.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-input.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-knob.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-month-card.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-paginator.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-progressbar.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-radio-group.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-radio.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-side-nav.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-slider.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-snackbar.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-stat.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-stepper.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-tab.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-textarea.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-toggle.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/eui-tree.cjs.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/events-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/floatingOverlay-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/holiday.service-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/index-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/index.cjs.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/interaction-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/keyboard-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/lifecycle-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/loader.cjs.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/micro-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/mini-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/nativeForms-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/navigationAccessibility-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/outline-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/parseStyle-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/presentation-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/radioFocus-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/selectionNavigation-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/solid-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/textEditing-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/themeScheme-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/themeStyle-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/validation-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/cjs/values-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/collection-manifest.json",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/autocomplete/autocomplete.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/autocomplete/autocomplete.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/badge/badge.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/badge/badge.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/breadcrumb/breadcrumb.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/breadcrumb/breadcrumb.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/button/button.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/button/button.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/calendars/calendars.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/calendars/eui-calendar-body/eui-calendar-day.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/calendars/eui-calendar-body/eui-calendar-header.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/calendars/eui-calendar-body/eui-calendar-month.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/calendars/eui-calendar-body/eui-calendar-navigator.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/calendars/eui-calendar-body/eui-calendar-week.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/calendars/eui-calendar-body/eui-calendar-year.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/calendars/eui-calendar-body/eui-decade-card.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/calendars/eui-calendar-body/eui-month-card.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/calendars/eui-calendar-body/eui-year-card.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/calendars/eui-calendar.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/card/card.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/card/card.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/checkbox/checkbox.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/checkbox/checkbox.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/chips/chips.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/chips/chips.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/color-picker/color-picker.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/color-picker/color-picker.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/datepicker/datepicker.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/datepicker/datepicker.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/dialogue/dialogue.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/dialogue/dialogue.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/dropdown/dropdown.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/dropdown/dropdown.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/empty-state/empty-state.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/empty-state/empty-state.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/feed/feed.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/feed/feed.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/icon/icon.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/icon/icon.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/icon/iconPaint.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/input/input.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/input/input.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/knob/knob.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/knob/knob.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/paginator/paginator.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/paginator/paginator.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/progress-bar/progress-bar.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/progress-bar/progress-bar.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/radio-group/radio-group.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/radio-group/radio.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/radio-group/radio.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/side-nav/side-nav.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/side-nav/side-nav.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/slider/slider.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/slider/slider.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/snackbar/snackbar.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/snackbar/snackbar.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/stat/stat.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/stat/stat.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/stepper/stepper.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/stepper/stepper.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/tab/tab.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/tab/tab.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/textarea/textarea.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/textarea/textarea.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/toggle/toggle.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/toggle/toggle.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/tree/tree.css",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/components/tree/tree.js",
+      "count": 1
+    },
+    {
+      "path": "dist/collection/index.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components.json",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-auto-complete.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-auto-complete.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-badge.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-badge.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-breadcrumb.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-breadcrumb.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-button.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-button.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-calendar-header.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-calendar-header.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-calendar-navigator.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-calendar-navigator.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-calendar.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-calendar.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-card.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-card.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-checkbox.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-checkbox.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-chips.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-chips.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-color-picker.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-color-picker.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-datepicker.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-datepicker.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-day-view.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-day-view.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-decade-card.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-decade-card.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-dialogue.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-dialogue.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-dropdown.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-dropdown.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-empty-state.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-empty-state.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-feed.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-feed.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-icon.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-icon.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-input.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-input.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-knob.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-knob.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-month-card.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-month-card.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-month-view.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-month-view.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-paginator.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-paginator.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-progressbar.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-progressbar.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-radio-group.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-radio-group.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-radio.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-radio.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-side-nav.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-side-nav.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-slider.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-slider.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-snackbar.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-snackbar.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-stat.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-stat.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-stepper.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-stepper.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-tab.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-tab.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-textarea.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-textarea.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-toggle.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-toggle.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-tree.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-tree.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-week-view.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-week-view.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-year-card.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-year-card.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-year.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/eui-year.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/index.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/components/index.js",
+      "count": 1
+    },
+    {
+      "path": "dist/components/p-<hash>.js",
+      "count": 40
+    },
+    {
+      "path": "dist/components/package.json",
+      "count": 1
+    },
+    {
+      "path": "dist/ensemble-ui/ensemble-ui.css",
+      "count": 1
+    },
+    {
+      "path": "dist/ensemble-ui/ensemble-ui.esm.js",
+      "count": 1
+    },
+    {
+      "path": "dist/ensemble-ui/fonts/HubotSans[slnt,wdth,wght].woff2",
+      "count": 1
+    },
+    {
+      "path": "dist/ensemble-ui/index.esm.js",
+      "count": 1
+    },
+    {
+      "path": "dist/ensemble-ui/p-<hash>.entry.js",
+      "count": 32
+    },
+    {
+      "path": "dist/ensemble-ui/p-<hash>.js",
+      "count": 27
+    },
+    {
+      "path": "dist/ensemble-ui/package.json",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/accessibility-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/calendar.utils-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/classNames-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/deep-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/ensemble-ui.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/enums-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-auto-complete.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-badge.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-breadcrumb.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-button_2.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-calendar-header_5.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-calendar-navigator_2.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-calendar.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-card.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-checkbox.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-chips.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-color-picker.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-datepicker.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-decade-card_2.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-dialogue.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-empty-state.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-feed.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-input.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-knob.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-month-card.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-paginator.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-progressbar.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-radio-group.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-radio.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-side-nav.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-slider.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-snackbar.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-stat.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-stepper.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-tab.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-textarea.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-toggle.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/eui-tree.entry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/events-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/floatingOverlay-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/holiday.service-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/index-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/index.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/interaction-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/keyboard-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/lifecycle-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/loader.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/micro-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/mini-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/nativeForms-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/navigationAccessibility-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/outline-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/package.json",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/parseStyle-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/presentation-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/radioFocus-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/selectionNavigation-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/solid-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/textEditing-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/themeScheme-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/themeStyle-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/validation-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/esm/values-<hash>.js",
+      "count": 1
+    },
+    {
+      "path": "dist/index.cjs.js",
+      "count": 1
+    },
+    {
+      "path": "dist/index.js",
+      "count": 1
+    },
+    {
+      "path": "dist/metadata/index.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/metadata/manifest.json",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/theme/overlayTheme.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/theme/overlayTheme.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/theme/themeScheme.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/theme/themeScheme.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/theme/themeStyle.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/theme/themeStyle.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/theme/tokenNames.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/theme/tokenNames.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/accessibility.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/accessibility.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/classNames.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/classNames.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/date/calendar.utils.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/date/calendar.utils.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/date/calendarGeometry.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/date/calendarGeometry.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/date/eventsOfTheDay.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/date/eventsOfTheDay.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/date/holiday.converters.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/date/holiday.converters.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/date/holiday.data.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/date/holiday.data.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/date/holiday.service.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/date/holiday.service.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/date/mergeEvents.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/date/mergeEvents.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/deep.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/deep.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/enums.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/enums.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/events.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/events.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/floatingOverlay.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/floatingOverlay.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/interaction.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/interaction.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/keyboard.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/keyboard.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/lifecycle.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/lifecycle.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/nativeAttributes.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/nativeAttributes.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/nativeForms.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/nativeForms.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/navigationAccessibility.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/navigationAccessibility.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/numberToText.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/numberToText.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/overlayPosition.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/overlayPosition.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/parseStyle.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/parseStyle.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/presentation.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/presentation.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/radioFocus.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/radioFocus.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/selectionData.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/selectionData.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/selectionNavigation.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/selectionNavigation.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/textEditing.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/textEditing.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/types.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/types.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/validation.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/validation.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/values.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/core/utils/helpers/values.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/icons/generated/essential.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/icons/generated/essential.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/icons/generated/manifest.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/icons/generated/manifest.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/icons/generated/micro.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/icons/generated/micro.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/icons/generated/mini.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/icons/generated/mini.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/icons/generated/outline.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/icons/generated/outline.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/icons/generated/solid.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/icons/generated/solid.js",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/icons/lookup.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/packages/icons/lookup.js",
+      "count": 1
+    },
+    {
+      "path": "dist/theme/branding.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/theme/branding.js",
+      "count": 1
+    },
+    {
+      "path": "dist/theme/package.json",
+      "count": 1
+    },
+    {
+      "path": "dist/theme/themeRuntime.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/theme/themeRuntime.js",
+      "count": 1
+    },
+    {
+      "path": "dist/theme/themeScheme.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/theme/themeScheme.js",
+      "count": 1
+    },
+    {
+      "path": "dist/theme/themeStyle.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/theme/themeStyle.js",
+      "count": 1
+    },
+    {
+      "path": "dist/theme/tokenNames.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/theme/tokenNames.js",
+      "count": 1
+    },
+    {
+      "path": "dist/theme/typographyTheme.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/theme/typographyTheme.js",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/autocomplete/autocomplete.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/badge/badge.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/breadcrumb/breadcrumb.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/button/button.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/calendars/eui-calendar-body/eui-calendar-day.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/calendars/eui-calendar-body/eui-calendar-header.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/calendars/eui-calendar-body/eui-calendar-month.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/calendars/eui-calendar-body/eui-calendar-navigator.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/calendars/eui-calendar-body/eui-calendar-week.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/calendars/eui-calendar-body/eui-calendar-year.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/calendars/eui-calendar-body/eui-decade-card.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/calendars/eui-calendar-body/eui-month-card.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/calendars/eui-calendar-body/eui-year-card.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/calendars/eui-calendar.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/card/card.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/checkbox/checkbox.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/chips/chips.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/color-picker/color-picker.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/datepicker/datepicker.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/dialogue/dialogue.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/dropdown/dropdown.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/empty-state/empty-state.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/feed/feed.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/icon/icon.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/icon/iconPaint.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/input/input.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/knob/knob.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/paginator/paginator.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/progress-bar/progress-bar.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/radio-group/radio-group.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/radio-group/radio.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/side-nav/side-nav.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/slider/slider.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/snackbar/snackbar.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/stat/stat.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/stepper/stepper.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/tab/tab.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/textarea/textarea.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/toggle/toggle.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/components/tree/tree.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/index.d.ts",
+      "count": 1
+    },
+    {
+      "path": "dist/types/stencil-public-runtime.d.ts",
+      "count": 1
+    },
+    {
+      "path": "docs/ACCESSIBILITY-COMPATIBILITY.md",
+      "count": 1
+    },
+    {
+      "path": "docs/ACCESSIBLE-NAVIGATION.md",
+      "count": 1
+    },
+    {
+      "path": "docs/ACCESSIBLE-OVERLAYS.md",
+      "count": 1
+    },
+    {
+      "path": "docs/ACCESSIBLE-SELECTION.md",
+      "count": 1
+    },
+    {
+      "path": "docs/ACCESSIBLE-SEMANTICS.md",
+      "count": 1
+    },
+    {
+      "path": "docs/ACCESSIBLE-VISUAL-STATES.md",
+      "count": 1
+    },
+    {
+      "path": "docs/ANGULAR-CONSUMER-COMPATIBILITY.md",
+      "count": 1
+    },
+    {
+      "path": "docs/ANGULAR-FORMS.md",
+      "count": 1
+    },
+    {
+      "path": "docs/ANGULAR-WRAPPERS.md",
+      "count": 1
+    },
+    {
+      "path": "docs/API-CONVENTIONS.md",
+      "count": 1
+    },
+    {
+      "path": "docs/API-MIGRATION-0.0.18.md",
+      "count": 1
+    },
+    {
+      "path": "docs/API-MIGRATION-0.0.19.md",
+      "count": 1
+    },
+    {
+      "path": "docs/API-MIGRATION-0.0.20.md",
+      "count": 1
+    },
+    {
+      "path": "docs/API-MIGRATION-0.0.21.md",
+      "count": 1
+    },
+    {
+      "path": "docs/API-MIGRATION-0.0.23.md",
+      "count": 1
+    },
+    {
+      "path": "docs/API-MIGRATION-0.0.24.md",
+      "count": 1
+    },
+    {
+      "path": "docs/API-MIGRATION-0.0.25.md",
+      "count": 1
+    },
+    {
+      "path": "docs/ASSET-PERFORMANCE.md",
+      "count": 1
+    },
+    {
+      "path": "docs/CALENDAR-PERFORMANCE.md",
+      "count": 1
+    },
+    {
+      "path": "docs/COLOR-SCHEMES.md",
+      "count": 1
+    },
+    {
+      "path": "docs/COMPATIBILITY-POLICY.md",
+      "count": 1
+    },
+    {
+      "path": "docs/COMPONENT-DISCOVERY.md",
+      "count": 1
+    },
+    {
+      "path": "docs/COMPONENT-TOKENS.md",
+      "count": 1
+    },
+    {
+      "path": "docs/CSS-COMPATIBILITY.md",
+      "count": 1
+    },
+    {
+      "path": "docs/CSS-FOUNDATIONS.md",
+      "count": 1
+    },
+    {
+      "path": "docs/CSS-ISOLATION.md",
+      "count": 1
+    },
+    {
+      "path": "docs/CSS-RESPONSIVE.md",
+      "count": 1
+    },
+    {
+      "path": "docs/CSS-RTL.md",
+      "count": 1
+    },
+    {
+      "path": "docs/CSS-SPECIFICITY.md",
+      "count": 1
+    },
+    {
+      "path": "docs/CSS-TOKEN-ADOPTION.md",
+      "count": 1
+    },
+    {
+      "path": "docs/CUSTOM-BRANDING.md",
+      "count": 1
+    },
+    {
+      "path": "docs/EVENT-METHOD-REFERENCE.md",
+      "count": 1
+    },
+    {
+      "path": "docs/FEEDBACK-HARDENING.md",
+      "count": 1
+    },
+    {
+      "path": "docs/FRAMEWORK-USAGE-REFERENCE.md",
+      "count": 1
+    },
+    {
+      "path": "docs/ICON-PERFORMANCE.md",
+      "count": 1
+    },
+    {
+      "path": "docs/INTERACTIVE-PLAYGROUND.md",
+      "count": 1
+    },
+    {
+      "path": "docs/KEYBOARD-AND-CALENDAR.md",
+      "count": 1
+    },
+    {
+      "path": "docs/LIST-PERFORMANCE.md",
+      "count": 1
+    },
+    {
+      "path": "docs/METADATA-CONSUMER.md",
+      "count": 1
+    },
+    {
+      "path": "docs/NATIVE-FORMS.md",
+      "count": 1
+    },
+    {
+      "path": "docs/NATIVE-INTEGRATION.md",
+      "count": 1
+    },
+    {
+      "path": "docs/NAVIGATION-HARDENING.md",
+      "count": 1
+    },
+    {
+      "path": "docs/NUMERIC-HARDENING.md",
+      "count": 1
+    },
+    {
+      "path": "docs/PACKAGE-PORTABILITY.md",
+      "count": 1
+    },
+    {
+      "path": "docs/PERFORMANCE-BUDGETS.md",
+      "count": 1
+    },
+    {
+      "path": "docs/PRESENTATION-HARDENING.md",
+      "count": 1
+    },
+    {
+      "path": "docs/PROPERTY-REFERENCE.md",
+      "count": 1
+    },
+    {
+      "path": "docs/REACT-FORMS.md",
+      "count": 1
+    },
+    {
+      "path": "docs/RENDERING-PERFORMANCE.md",
+      "count": 1
+    },
+    {
+      "path": "docs/RESOURCE-LIFETIMES.md",
+      "count": 1
+    },
+    {
+      "path": "docs/RUNTIME-THEMES.md",
+      "count": 1
+    },
+    {
+      "path": "docs/SELECTION-HARDENING.md",
+      "count": 1
+    },
+    {
+      "path": "docs/SEMANTIC-TOKENS.md",
+      "count": 1
+    },
+    {
+      "path": "docs/SLOT-COMPOSITION-REFERENCE.md",
+      "count": 1
+    },
+    {
+      "path": "docs/SSR-AND-HYDRATION.md",
+      "count": 1
+    },
+    {
+      "path": "docs/TEXT-CONTROL-HARDENING.md",
+      "count": 1
+    },
+    {
+      "path": "docs/TOKEN-GENERATION.md",
+      "count": 1
+    },
+    {
+      "path": "docs/TOKEN-STYLE-REFERENCE.md",
+      "count": 1
+    },
+    {
+      "path": "docs/TYPOGRAPHY.md",
+      "count": 1
+    },
+    {
+      "path": "docs/VUE-FORMS.md",
+      "count": 1
+    },
+    {
+      "path": "installation.md",
+      "count": 1
+    },
+    {
+      "path": "licenses/Heroicons-MIT.txt",
+      "count": 1
+    },
+    {
+      "path": "licenses/Hubot-Sans-OFL-1.1.txt",
+      "count": 1
+    },
+    {
+      "path": "loader/cdn.js",
+      "count": 1
+    },
+    {
+      "path": "loader/index.cjs.js",
+      "count": 1
+    },
+    {
+      "path": "loader/index.d.ts",
+      "count": 1
+    },
+    {
+      "path": "loader/index.es2017.js",
+      "count": 1
+    },
+    {
+      "path": "loader/index.js",
+      "count": 1
+    },
+    {
+      "path": "loader/index.mjs",
+      "count": 1
+    },
+    {
+      "path": "overview.md",
+      "count": 1
+    },
+    {
+      "path": "package.json",
+      "count": 1
+    },
+    {
+      "path": "readme.md",
+      "count": 1
+    }
+  ]
+}

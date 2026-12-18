@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiButton, EuiSnackbar } from 'ensemble-ui/vue'
+import { EuiButton, EuiSnackbar } from '@ilecy/ensemble-ui/vue'
 import { ref } from 'vue'
 
 const open = ref<boolean[]>(

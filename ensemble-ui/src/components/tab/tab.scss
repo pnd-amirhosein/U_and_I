@@ -1,45 +1,58 @@
-.tb {
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
+:where(eui-tab) {
+    min-width: 0;
+    max-width: 100%;
+}
+
+:where(eui-tab) > .tb {
     display: flex;
+    min-width: 0;
+    overflow-x: auto;
     gap: 20px;
     padding: var(--space-lg) var(--space-xl);
-    border: 1px solid var(--color-neutral-200);
-    border-radius: var(--radius-lg);
+    border: 1px solid var(--eui-tab-border, var(--eui-border, var(--color-neutral-200)));
+    border-radius: var(--eui-tab-radius, var(--radius-lg));
 
-    @media (prefers-color-scheme: dark) {
-        border: 1px solid var(--color-neutral-500);
+    @include scheme.dark {
+        border: 1px solid var(--eui-tab-border, var(--eui-border, var(--color-neutral-500)));
     }
 
     .tab-item {
         display: flex;
         align-items: center;
         width: fit-content;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+        flex: 0 0 auto;
         gap: var(--space-lg);
         padding: var(--space-lg);
-        border-radius: var(--radius-lg);
+        border-radius: var(--eui-tab-radius, var(--radius-lg));
 
         &:hover {
             cursor: pointer;
-            background-color: var(--color-neutral-100);
+            background-color: var(--eui-tab-hover-background, var(--eui-surface-hover, var(--color-neutral-100)));
 
-            @media (prefers-color-scheme: dark) {
-                background-color: var(--color-neutral-600);
+            @include scheme.dark {
+                background-color: var(--eui-tab-hover-background, var(--eui-surface-hover, var(--color-neutral-600)));
             }
         }
 
         &.selected-tab {
-            width: 100%;
-            background-color: var(--color-secondary-100);
-            color: var(--color-secondary-400);
+            flex-grow: 1;
+            background-color: var(--eui-tab-selected-background, var(--eui-selection-surface, var(--color-secondary-100)));
+            color: var(--eui-tab-selected-text, var(--eui-selection-text, var(--color-secondary-500)));
 
-            @media (prefers-color-scheme: dark) {
-                background-color: var(--color-secondary-400);
-                color: var(--color-secondary-100);
+            @include scheme.dark {
+                background-color: var(--eui-tab-selected-background, var(--eui-selection-surface, var(--color-secondary-400)));
+                color: var(--eui-tab-selected-text, var(--eui-selection-text, var(--color-neutral-50)));
             }
 
             &:hover {
                 filter: brightness(0.9);
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     filter: brightness(1.1);
                 }
             }
@@ -55,6 +68,7 @@
 
         .icon {
             width: 24px;
+            flex: 0 0 24px;
         }
     }
 
@@ -72,10 +86,10 @@
 
     &.tb--disabled {
         .tab-item {
-            color: var(--color-neutral-300);
+            color: var(--eui-tab-disabled-text, var(--eui-text-disabled, var(--color-neutral-300)));
 
-            @media (prefers-color-scheme: dark) {
-                color: var(--color-neutral-500);
+            @include scheme.dark {
+                color: var(--eui-tab-disabled-text, var(--eui-text-disabled, var(--color-neutral-500)));
             }
 
             &:hover {
@@ -84,12 +98,36 @@
             }
 
             &.selected-tab {
-                background-color: var(--color-neutral-100);
+                background-color: var(--eui-tab-disabled-selected-background, var(--eui-selection-disabled-surface, var(--color-neutral-100)));
 
-                @media (prefers-color-scheme: dark) {
-                    background-color: var(--color-neutral-600);
+                @include scheme.dark {
+                    background-color: var(--eui-tab-disabled-selected-background, var(--eui-selection-disabled-surface, var(--color-neutral-600)));
                 }
             }
         }
     }
+}
+
+eui-tab .tb[data-eui-readonly="true"] .tab-item { cursor: default; }
+
+
+:where(eui-tab) .tab-item:focus-visible {
+    outline: none;
+    background-color: var(--eui-popup-hover-background, var(--color-secondary-300));
+    color: var(--eui-popup-hover-text, var(--color-neutral-800));
+}
+
+:where(eui-tab) > .tb .selected-tab .title {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+@media (forced-colors: active) {
+    :where(eui-tab) > .tb .selected-tab { border: 1px solid Highlight; }
+}
+
+:where(eui-tab) > .tb .selected-tab:focus-visible { background-color: var(--eui-popup-hover-background, var(--color-secondary-300)); color: var(--eui-popup-hover-text, var(--color-neutral-800)); }
+:where(eui-tab) > .tb .selected-tab:focus-visible .title { text-decoration-style: double; }
+
+@media (forced-colors: active) {
+    :where(eui-tab) .tab-item:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
 }

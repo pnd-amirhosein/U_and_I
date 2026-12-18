@@ -1,6 +1,6 @@
 import { Component } from "@angular/core";
 import { fakeProduct } from "./fakeData.const";
-import { EuiDatepicker } from "ensemble-ui/angular";
+import { EuiDatepicker } from "@ilecy/ensemble-ui/angular";
 
 @Component({
   selector: 'app-root',

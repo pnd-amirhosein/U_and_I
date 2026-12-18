@@ -1,4 +1,4 @@
-import { EuiAutoComplete } from 'ensemble-ui/react'
+import { EuiAutoComplete } from '@ilecy/ensemble-ui/react'
 
 type Product = {
   id: number

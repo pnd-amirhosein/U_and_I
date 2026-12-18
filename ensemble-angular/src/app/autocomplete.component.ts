@@ -1,7 +1,7 @@
 import { Component } from "@angular/core";
 import { FakeDataService } from "./fake.api.service";
 import { map } from "rxjs";
-import { EuiAutoComplete } from "ensemble-ui/angular";
+import { EuiAutoComplete } from "@ilecy/ensemble-ui/angular";
 
 
 @Component({

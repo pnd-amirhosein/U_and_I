@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 
 import './index.css'
-import 'ensemble-ui/styles.css'
+import '@ilecy/ensemble-ui/styles.css'
 
 import App from './App'
 

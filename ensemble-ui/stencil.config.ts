@@ -34,7 +34,7 @@ export const config: Config = {
   minifyJs: true,
   minifyCss: true,
   outputTargets: [
-    { type: 'dist', esmLoaderPath: '../loader', copy: [{ src: './fonts', dest: 'fonts' }] },
+    { type: 'dist', esmLoaderPath: '../loader', copy: [{ src: './fonts/HubotSans*.woff2', dest: 'fonts' }] },
     {
       type: 'dist-custom-elements',
       customElementsExportBehavior: 'single-export-module',
@@ -46,17 +46,17 @@ export const config: Config = {
     { type: 'www', serviceWorker: null },
     reactOutputTarget({
       outDir: './packages/react',
-      stencilPackageName: 'ensemble-ui',
+      stencilPackageName: '@ilecy/ensemble-ui',
       esModules: true,
     }),
     angularOutputTarget({
-      componentCorePackage: 'ensemble-ui',
+      componentCorePackage: '@ilecy/ensemble-ui',
       directivesProxyFile: './angular-build/src/generated/components.ts',
       outputType: 'standalone',
       inlineProperties: true
     }),
     vueOutputTarget({
-      componentCorePackage: 'ensemble-ui',
+      componentCorePackage: '@ilecy/ensemble-ui',
       proxiesFile: './packages/vue/components.ts',
       includeImportCustomElements: true
     })

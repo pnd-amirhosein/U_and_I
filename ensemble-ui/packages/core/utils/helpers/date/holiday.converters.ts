@@ -1,28 +1,13 @@
-// holiday.converters.ts
+// Map a Gregorian civil date to the zero-based Persian holiday table.
+// Explicit calendar, numbering and local time avoid language/default-zone ambiguity.
+const persianCalendar = new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn', {
+    month: 'numeric', day: 'numeric',
+});
 
-import moment from "jalali-moment";
-import { Holiday } from "../types";
-
-export interface GregorianHoliday extends Holiday {
-    gMonth: number;
-    gDay: number;
-}
-
-export function convertJalaliToGregorian(
-    holiday: Holiday,
-    year: number
-): GregorianHoliday {
-    const g = moment
-        .from(
-            `${year}/${holiday.month + 1}/${holiday.day}`,
-            "fa",
-            "YYYY/MM/DD"
-        )
-        .locale("en");
-
-    return {
-        ...holiday,
-        gMonth: g.month(),
-        gDay: g.date(),
-    };
+export function persianHolidayIndex(date: Date): { month: number; day: number } | undefined {
+    if (!Number.isFinite(+date) || persianCalendar.resolvedOptions().calendar !== 'persian') return undefined;
+    const parts = persianCalendar.formatToParts(date);
+    const month = Number(parts.find(part => part.type === 'month')?.value) - 1;
+    const day = Number(parts.find(part => part.type === 'day')?.value) - 1;
+    return Number.isInteger(month) && Number.isInteger(day) ? { month, day } : undefined;
 }

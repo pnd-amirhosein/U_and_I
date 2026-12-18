@@ -3,7 +3,7 @@
 
 
 
-import { EuiIcon } from 'ensemble-ui/react'
+import { EuiIcon } from '@ilecy/ensemble-ui/react'
 
 export default function IconPage() {
   return (

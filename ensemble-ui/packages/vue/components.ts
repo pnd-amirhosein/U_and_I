@@ -3,59 +3,69 @@
 /* auto-generated vue proxies */
 import { defineContainer, type StencilVueComponent } from '@stencil/vue-output-target/runtime';
 
-import type { JSX } from 'ensemble-ui';
+import type { JSX } from '@ilecy/ensemble-ui';
 
-import { defineCustomElement as defineEuiAutoComplete } from 'ensemble-ui/components/eui-auto-complete.js';
-import { defineCustomElement as defineEuiBadge } from 'ensemble-ui/components/eui-badge.js';
-import { defineCustomElement as defineEuiBreadcrumb } from 'ensemble-ui/components/eui-breadcrumb.js';
-import { defineCustomElement as defineEuiButton } from 'ensemble-ui/components/eui-button.js';
-import { defineCustomElement as defineEuiCalendar } from 'ensemble-ui/components/eui-calendar.js';
-import { defineCustomElement as defineEuiCalendarHeader } from 'ensemble-ui/components/eui-calendar-header.js';
-import { defineCustomElement as defineEuiCalendarNavigator } from 'ensemble-ui/components/eui-calendar-navigator.js';
-import { defineCustomElement as defineEuiCard } from 'ensemble-ui/components/eui-card.js';
-import { defineCustomElement as defineEuiCheckbox } from 'ensemble-ui/components/eui-checkbox.js';
-import { defineCustomElement as defineEuiChips } from 'ensemble-ui/components/eui-chips.js';
-import { defineCustomElement as defineEuiColorPicker } from 'ensemble-ui/components/eui-color-picker.js';
-import { defineCustomElement as defineEuiDatepicker } from 'ensemble-ui/components/eui-datepicker.js';
-import { defineCustomElement as defineEuiDayView } from 'ensemble-ui/components/eui-day-view.js';
-import { defineCustomElement as defineEuiDecadeCard } from 'ensemble-ui/components/eui-decade-card.js';
-import { defineCustomElement as defineEuiDialogue } from 'ensemble-ui/components/eui-dialogue.js';
-import { defineCustomElement as defineEuiDropdown } from 'ensemble-ui/components/eui-dropdown.js';
-import { defineCustomElement as defineEuiEmptyState } from 'ensemble-ui/components/eui-empty-state.js';
-import { defineCustomElement as defineEuiFeed } from 'ensemble-ui/components/eui-feed.js';
-import { defineCustomElement as defineEuiIcon } from 'ensemble-ui/components/eui-icon.js';
-import { defineCustomElement as defineEuiInput } from 'ensemble-ui/components/eui-input.js';
-import { defineCustomElement as defineEuiKnob } from 'ensemble-ui/components/eui-knob.js';
-import { defineCustomElement as defineEuiMonthCard } from 'ensemble-ui/components/eui-month-card.js';
-import { defineCustomElement as defineEuiMonthView } from 'ensemble-ui/components/eui-month-view.js';
-import { defineCustomElement as defineEuiPaginator } from 'ensemble-ui/components/eui-paginator.js';
-import { defineCustomElement as defineEuiProgressbar } from 'ensemble-ui/components/eui-progressbar.js';
-import { defineCustomElement as defineEuiRadio } from 'ensemble-ui/components/eui-radio.js';
-import { defineCustomElement as defineEuiRadioGroup } from 'ensemble-ui/components/eui-radio-group.js';
-import { defineCustomElement as defineEuiSideNav } from 'ensemble-ui/components/eui-side-nav.js';
-import { defineCustomElement as defineEuiSlider } from 'ensemble-ui/components/eui-slider.js';
-import { defineCustomElement as defineEuiSnackbar } from 'ensemble-ui/components/eui-snackbar.js';
-import { defineCustomElement as defineEuiStat } from 'ensemble-ui/components/eui-stat.js';
-import { defineCustomElement as defineEuiStepper } from 'ensemble-ui/components/eui-stepper.js';
-import { defineCustomElement as defineEuiTab } from 'ensemble-ui/components/eui-tab.js';
-import { defineCustomElement as defineEuiTextarea } from 'ensemble-ui/components/eui-textarea.js';
-import { defineCustomElement as defineEuiToggle } from 'ensemble-ui/components/eui-toggle.js';
-import { defineCustomElement as defineEuiTree } from 'ensemble-ui/components/eui-tree.js';
-import { defineCustomElement as defineEuiWeekView } from 'ensemble-ui/components/eui-week-view.js';
-import { defineCustomElement as defineEuiYear } from 'ensemble-ui/components/eui-year.js';
-import { defineCustomElement as defineEuiYearCard } from 'ensemble-ui/components/eui-year-card.js';
+import { defineCustomElement as defineEuiAutoComplete } from '@ilecy/ensemble-ui/components/eui-auto-complete.js';
+import { defineCustomElement as defineEuiBadge } from '@ilecy/ensemble-ui/components/eui-badge.js';
+import { defineCustomElement as defineEuiBreadcrumb } from '@ilecy/ensemble-ui/components/eui-breadcrumb.js';
+import { defineCustomElement as defineEuiButton } from '@ilecy/ensemble-ui/components/eui-button.js';
+import { defineCustomElement as defineEuiCalendar } from '@ilecy/ensemble-ui/components/eui-calendar.js';
+import { defineCustomElement as defineEuiCalendarHeader } from '@ilecy/ensemble-ui/components/eui-calendar-header.js';
+import { defineCustomElement as defineEuiCalendarNavigator } from '@ilecy/ensemble-ui/components/eui-calendar-navigator.js';
+import { defineCustomElement as defineEuiCard } from '@ilecy/ensemble-ui/components/eui-card.js';
+import { defineCustomElement as defineEuiCheckbox } from '@ilecy/ensemble-ui/components/eui-checkbox.js';
+import { defineCustomElement as defineEuiChips } from '@ilecy/ensemble-ui/components/eui-chips.js';
+import { defineCustomElement as defineEuiColorPicker } from '@ilecy/ensemble-ui/components/eui-color-picker.js';
+import { defineCustomElement as defineEuiDatepicker } from '@ilecy/ensemble-ui/components/eui-datepicker.js';
+import { defineCustomElement as defineEuiDayView } from '@ilecy/ensemble-ui/components/eui-day-view.js';
+import { defineCustomElement as defineEuiDecadeCard } from '@ilecy/ensemble-ui/components/eui-decade-card.js';
+import { defineCustomElement as defineEuiDialogue } from '@ilecy/ensemble-ui/components/eui-dialogue.js';
+import { defineCustomElement as defineEuiDropdown } from '@ilecy/ensemble-ui/components/eui-dropdown.js';
+import { defineCustomElement as defineEuiEmptyState } from '@ilecy/ensemble-ui/components/eui-empty-state.js';
+import { defineCustomElement as defineEuiFeed } from '@ilecy/ensemble-ui/components/eui-feed.js';
+import { defineCustomElement as defineEuiIcon } from '@ilecy/ensemble-ui/components/eui-icon.js';
+import { defineCustomElement as defineEuiInput } from '@ilecy/ensemble-ui/components/eui-input.js';
+import { defineCustomElement as defineEuiKnob } from '@ilecy/ensemble-ui/components/eui-knob.js';
+import { defineCustomElement as defineEuiMonthCard } from '@ilecy/ensemble-ui/components/eui-month-card.js';
+import { defineCustomElement as defineEuiMonthView } from '@ilecy/ensemble-ui/components/eui-month-view.js';
+import { defineCustomElement as defineEuiPaginator } from '@ilecy/ensemble-ui/components/eui-paginator.js';
+import { defineCustomElement as defineEuiProgressbar } from '@ilecy/ensemble-ui/components/eui-progressbar.js';
+import { defineCustomElement as defineEuiRadio } from '@ilecy/ensemble-ui/components/eui-radio.js';
+import { defineCustomElement as defineEuiRadioGroup } from '@ilecy/ensemble-ui/components/eui-radio-group.js';
+import { defineCustomElement as defineEuiSideNav } from '@ilecy/ensemble-ui/components/eui-side-nav.js';
+import { defineCustomElement as defineEuiSlider } from '@ilecy/ensemble-ui/components/eui-slider.js';
+import { defineCustomElement as defineEuiSnackbar } from '@ilecy/ensemble-ui/components/eui-snackbar.js';
+import { defineCustomElement as defineEuiStat } from '@ilecy/ensemble-ui/components/eui-stat.js';
+import { defineCustomElement as defineEuiStepper } from '@ilecy/ensemble-ui/components/eui-stepper.js';
+import { defineCustomElement as defineEuiTab } from '@ilecy/ensemble-ui/components/eui-tab.js';
+import { defineCustomElement as defineEuiTextarea } from '@ilecy/ensemble-ui/components/eui-textarea.js';
+import { defineCustomElement as defineEuiToggle } from '@ilecy/ensemble-ui/components/eui-toggle.js';
+import { defineCustomElement as defineEuiTree } from '@ilecy/ensemble-ui/components/eui-tree.js';
+import { defineCustomElement as defineEuiWeekView } from '@ilecy/ensemble-ui/components/eui-week-view.js';
+import { defineCustomElement as defineEuiYear } from '@ilecy/ensemble-ui/components/eui-year.js';
+import { defineCustomElement as defineEuiYearCard } from '@ilecy/ensemble-ui/components/eui-year-card.js';
 
 
 
 export const EuiAutoComplete: StencilVueComponent<JSX.EuiAutoComplete> = /*@__PURE__*/ defineContainer<JSX.EuiAutoComplete>('eui-auto-complete', defineEuiAutoComplete, [
+  'name',
+  'form',
+  'required',
   'placeholder',
   'fetchSuggestions',
   'displayField',
   'styleValue',
   'nativeAttrs',
-  'itemSelected'
+  'disabled',
+  'readonly',
+  'loading',
+  'value',
+  'defaultValue',
+  'itemSelected',
+  'valueChange'
 ], [
-  'itemSelected'
+  'itemSelected',
+  'valueChange'
 ]);
 
 
@@ -80,6 +90,8 @@ export const EuiBreadcrumb: StencilVueComponent<JSX.EuiBreadcrumb> = /*@__PURE__
 export const EuiButton: StencilVueComponent<JSX.EuiButton> = /*@__PURE__*/ defineContainer<JSX.EuiButton>('eui-button', defineEuiButton, [
   'styleValue',
   'nativeAttrs',
+  'disabled',
+  'loading',
   'size',
   'variant',
   'mode'
@@ -133,9 +145,16 @@ export const EuiCard: StencilVueComponent<JSX.EuiCard> = /*@__PURE__*/ defineCon
 
 
 export const EuiCheckbox: StencilVueComponent<JSX.EuiCheckbox> = /*@__PURE__*/ defineContainer<JSX.EuiCheckbox>('eui-checkbox', defineEuiCheckbox, [
+  'name',
+  'form',
+  'required',
   'styleValue',
   'nativeAttrs',
+  'disabled',
+  'readonly',
   'value',
+  'valueMode',
+  'defaultValue',
   'states',
   'size',
   'mode',
@@ -146,40 +165,69 @@ export const EuiCheckbox: StencilVueComponent<JSX.EuiCheckbox> = /*@__PURE__*/ d
 
 
 export const EuiChips: StencilVueComponent<JSX.EuiChips> = /*@__PURE__*/ defineContainer<JSX.EuiChips>('eui-chips', defineEuiChips, [
+  'name',
+  'form',
+  'required',
   'styleValue',
   'nativeAttrs',
+  'disabled',
+  'readonly',
+  'loading',
   'displayField',
   'placeholder',
   'data',
   'suggestions',
-  'itemSelected'
+  'value',
+  'defaultValue',
+  'itemSelected',
+  'valueChange'
 ], [
-  'itemSelected'
+  'itemSelected',
+  'valueChange'
 ]);
 
 
 export const EuiColorPicker: StencilVueComponent<JSX.EuiColorPicker> = /*@__PURE__*/ defineContainer<JSX.EuiColorPicker>('eui-color-picker', defineEuiColorPicker, [
+  'name',
+  'form',
+  'required',
   'styleValue',
   'nativeAttrs',
+  'disabled',
+  'readonly',
+  'value',
+  'defaultValue',
   'mode',
-  'changed'
+  'changed',
+  'valueChange'
 ], [
-  'changed'
+  'changed',
+  'valueChange'
 ]);
 
 
 export const EuiDatepicker: StencilVueComponent<JSX.EuiDatepicker> = /*@__PURE__*/ defineContainer<JSX.EuiDatepicker>('eui-datepicker', defineEuiDatepicker, [
+  'name',
+  'form',
+  'required',
   'styleValue',
   'nativeAttrs',
+  'disabled',
+  'readonly',
+  'loading',
   'displayField',
   'placeholder',
   'suggestions',
   'defaultValue',
   'noClearButton',
   'date',
-  'dateChanged'
+  'value',
+  'defaultSelection',
+  'dateChanged',
+  'valueChange'
 ], [
-  'dateChanged'
+  'dateChanged',
+  'valueChange'
 ]);
 
 
@@ -223,17 +271,28 @@ export const EuiDialogue: StencilVueComponent<JSX.EuiDialogue> = /*@__PURE__*/ d
 
 
 export const EuiDropdown: StencilVueComponent<JSX.EuiDropdown> = /*@__PURE__*/ defineContainer<JSX.EuiDropdown>('eui-dropdown', defineEuiDropdown, [
+  'name',
+  'form',
+  'required',
   'styleValue',
   'nativeAttrs',
+  'disabled',
+  'readonly',
+  'loading',
+  'value',
+  'defaultSelection',
   'displayField',
   'placeholder',
   'data',
   'suggestions',
   'defaultValue',
   'noClearButton',
-  'itemSelected'
+  'compact',
+  'itemSelected',
+  'valueChange'
 ], [
-  'itemSelected'
+  'itemSelected',
+  'valueChange'
 ]);
 
 
@@ -269,7 +328,12 @@ export const EuiIcon: StencilVueComponent<JSX.EuiIcon> = /*@__PURE__*/ defineCon
 
 export const EuiInput: StencilVueComponent<JSX.EuiInput> = /*@__PURE__*/ defineContainer<JSX.EuiInput>('eui-input', defineEuiInput, [
   'value',
+  'valueMode',
+  'defaultValue',
   'validation',
+  'invalid',
+  'errorMessage',
+  'validationDisplay',
   'alert',
   'mode',
   'type',
@@ -277,18 +341,24 @@ export const EuiInput: StencilVueComponent<JSX.EuiInput> = /*@__PURE__*/ defineC
   'step',
   'min',
   'max',
+  'compact',
   'showClear',
   'styleValue',
   'nativeAttrs',
+  'disabled',
+  'readonly',
+  'loading',
   'noClearButton',
   'clear',
   'change',
+  'valueChange',
   'keyUp',
   'keyDown',
   'keyPress'
 ], [
   'clear',
   'change',
+  'valueChange',
   'keyUp',
   'keyDown',
   'keyPress'
@@ -311,6 +381,7 @@ export const EuiMonthCard: StencilVueComponent<JSX.EuiMonthCard> = /*@__PURE__*/
   'year',
   'month',
   'selectedDate',
+  'selectionControlled',
   'interactive',
   'holidayEventType',
   'showHeader',
@@ -338,12 +409,18 @@ export const EuiMonthView: StencilVueComponent<JSX.EuiMonthView> = /*@__PURE__*/
 export const EuiPaginator: StencilVueComponent<JSX.EuiPaginator> = /*@__PURE__*/ defineContainer<JSX.EuiPaginator>('eui-paginator', defineEuiPaginator, [
   'styleValue',
   'nativeAttrs',
+  'readonly',
   'defaultCurrentPage',
+  'value',
+  'valueMode',
+  'defaultValue',
   'totalPages',
   'disabled',
-  'currentPage'
+  'currentPage',
+  'valueChange'
 ], [
-  'currentPage'
+  'currentPage',
+  'valueChange'
 ]);
 
 
@@ -358,6 +435,7 @@ export const EuiProgressbar: StencilVueComponent<JSX.EuiProgressbar> = /*@__PURE
 export const EuiRadio: StencilVueComponent<JSX.EuiRadio> = /*@__PURE__*/ defineContainer<JSX.EuiRadio>('eui-radio', defineEuiRadio, [
   'styleValue',
   'nativeAttrs',
+  'readonly',
   'value',
   'checked',
   'disabled',
@@ -368,14 +446,25 @@ export const EuiRadio: StencilVueComponent<JSX.EuiRadio> = /*@__PURE__*/ defineC
 
 
 export const EuiRadioGroup: StencilVueComponent<JSX.EuiRadioGroup> = /*@__PURE__*/ defineContainer<JSX.EuiRadioGroup>('eui-radio-group', defineEuiRadioGroup, [
+  'name',
+  'form',
+  'required',
   'styleValue',
   'nativeAttrs',
+  'disabled',
+  'readonly',
   'alignment',
+  'orientation',
   'stacked',
   'selected',
-  'changed'
+  'value',
+  'valueMode',
+  'defaultValue',
+  'changed',
+  'valueChange'
 ], [
-  'changed'
+  'changed',
+  'valueChange'
 ]);
 
 
@@ -389,13 +478,22 @@ export const EuiSideNav: StencilVueComponent<JSX.EuiSideNav> = /*@__PURE__*/ def
 
 
 export const EuiSlider: StencilVueComponent<JSX.EuiSlider> = /*@__PURE__*/ defineContainer<JSX.EuiSlider>('eui-slider', defineEuiSlider, [
+  'name',
+  'form',
+  'required',
   'styleValue',
   'nativeAttrs',
+  'disabled',
+  'readonly',
   'size',
   'value',
-  'change'
+  'valueMode',
+  'defaultValue',
+  'change',
+  'valueChange'
 ], [
-  'change'
+  'change',
+  'valueChange'
 ]);
 
 
@@ -426,31 +524,49 @@ export const EuiStat: StencilVueComponent<JSX.EuiStat> = /*@__PURE__*/ defineCon
 export const EuiStepper: StencilVueComponent<JSX.EuiStepper> = /*@__PURE__*/ defineContainer<JSX.EuiStepper>('eui-stepper', defineEuiStepper, [
   'styleValue',
   'nativeAttrs',
+  'disabled',
+  'readonly',
   'orientation',
   'steps',
   'currentStep',
-  'stepSelect'
+  'value',
+  'valueMode',
+  'defaultValue',
+  'stepSelect',
+  'valueChange'
 ], [
-  'stepSelect'
+  'stepSelect',
+  'valueChange'
 ]);
 
 
 export const EuiTab: StencilVueComponent<JSX.EuiTab> = /*@__PURE__*/ defineContainer<JSX.EuiTab>('eui-tab', defineEuiTab, [
   'styleValue',
   'nativeAttrs',
+  'readonly',
   'disabled',
   'collapse',
   'data',
   'selectedTab',
-  'itemSelected'
+  'value',
+  'valueMode',
+  'defaultValue',
+  'itemSelected',
+  'valueChange'
 ], [
-  'itemSelected'
+  'itemSelected',
+  'valueChange'
 ]);
 
 
 export const EuiTextarea: StencilVueComponent<JSX.EuiTextarea> = /*@__PURE__*/ defineContainer<JSX.EuiTextarea>('eui-textarea', defineEuiTextarea, [
   'value',
+  'valueMode',
+  'defaultValue',
   'validation',
+  'invalid',
+  'errorMessage',
+  'validationDisplay',
   'alert',
   'mode',
   'type',
@@ -461,15 +577,20 @@ export const EuiTextarea: StencilVueComponent<JSX.EuiTextarea> = /*@__PURE__*/ d
   'showClear',
   'styleValue',
   'nativeAttrs',
+  'disabled',
+  'readonly',
+  'loading',
   'noClearButton',
   'clear',
   'change',
+  'valueChange',
   'keyUp',
   'keyDown',
   'keyPress'
 ], [
   'clear',
   'change',
+  'valueChange',
   'keyUp',
   'keyDown',
   'keyPress'
@@ -477,14 +598,22 @@ export const EuiTextarea: StencilVueComponent<JSX.EuiTextarea> = /*@__PURE__*/ d
 
 
 export const EuiToggle: StencilVueComponent<JSX.EuiToggle> = /*@__PURE__*/ defineContainer<JSX.EuiToggle>('eui-toggle', defineEuiToggle, [
+  'name',
+  'form',
+  'required',
   'styleValue',
   'nativeAttrs',
+  'readonly',
   'data',
   'value',
+  'valueMode',
+  'defaultValue',
   'disabled',
-  'valueChanged'
+  'valueChanged',
+  'valueChange'
 ], [
-  'valueChanged'
+  'valueChanged',
+  'valueChange'
 ]);
 
 
@@ -515,6 +644,7 @@ export const EuiWeekView: StencilVueComponent<JSX.EuiWeekView> = /*@__PURE__*/ d
 export const EuiYear: StencilVueComponent<JSX.EuiYear> = /*@__PURE__*/ defineContainer<JSX.EuiYear>('eui-year', defineEuiYear, [
   'styleValue',
   'nativeAttrs',
+  'interactive',
   'year',
   'holidayEventType'
 ]);

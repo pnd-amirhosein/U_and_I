@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { EuiRadio, EuiRadioGroup } from "ensemble-ui/angular";
+import { EuiRadio, EuiRadioGroup } from "@ilecy/ensemble-ui/angular";
 
 @Component({
   selector: 'app-root',

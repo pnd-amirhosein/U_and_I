@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EuiDialogue } from 'ensemble-ui/vue';
+import { EuiDialogue } from '@ilecy/ensemble-ui/vue';
 
 </script>
 

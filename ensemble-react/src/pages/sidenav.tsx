@@ -4,7 +4,7 @@ import {
   EuiIcon,
   EuiInput,
   EuiSideNav,
-} from 'ensemble-ui/react'
+} from '@ilecy/ensemble-ui/react'
 
 export default function SideNavPage() {
   return (

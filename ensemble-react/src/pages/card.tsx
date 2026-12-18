@@ -1,4 +1,4 @@
-import { EuiCard } from 'ensemble-ui/react'
+import { EuiCard } from '@ilecy/ensemble-ui/react'
 
 export default function CardPage() {
   return (

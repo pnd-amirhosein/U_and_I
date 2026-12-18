@@ -11,8 +11,8 @@ import type { StencilReactComponent } from '@stencil/react-output-target/runtime
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 
-import type { Components } from "ensemble-ui/dist/components";
-import { EuiYear as EuiYearElement, defineCustomElement as defineEuiYear } from "ensemble-ui/dist/components/eui-year.js";
+import type { Components } from "@ilecy/ensemble-ui/dist/components";
+import { EuiYear as EuiYearElement, defineCustomElement as defineEuiYear } from "@ilecy/ensemble-ui/dist/components/eui-year.js";
 
 export type EuiYearEvents = NonNullable<unknown>;
 

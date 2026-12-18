@@ -1,0 +1,37 @@
+// The document mode is explicit only for light/dark. Otherwise keep OS behavior.
+// :where() contributes zero specificity, preserving the original state cascade.
+@mixin dark {
+    @if & {
+        @media (prefers-color-scheme: dark) {
+            :where(:root:not([data-eui-scheme="light"], [data-eui-scheme="dark"])) & {
+                @content;
+            }
+        }
+        :where(:root[data-eui-scheme="dark"]) & {
+            @content;
+        }
+    } @else {
+        @media (prefers-color-scheme: dark) {
+            :where(:root:not([data-eui-scheme="light"], [data-eui-scheme="dark"])) {
+                @content;
+            }
+        }
+        :where(:root[data-eui-scheme="dark"]) {
+            @content;
+        }
+    }
+}
+
+// Shadow roots cannot select document ancestors. Checkbox mirrors only the
+// explicit mode onto its host. Put :where around the host selector to avoid
+// increasing specificity over hover/focus/active rules.
+@mixin shadow-dark {
+    @media (prefers-color-scheme: dark) {
+        :where(:host(:not([data-eui-checkbox-scheme="light"], [data-eui-checkbox-scheme="dark"]))) & {
+            @content;
+        }
+    }
+    :where(:host([data-eui-checkbox-scheme="dark"])) & {
+        @content;
+    }
+}

@@ -11,9 +11,9 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 
-import { type BreadcrumbData, type EuiBreadcrumbCustomEvent } from "ensemble-ui";
-import type { Components } from "ensemble-ui/dist/components";
-import { EuiBreadcrumb as EuiBreadcrumbElement, defineCustomElement as defineEuiBreadcrumb } from "ensemble-ui/dist/components/eui-breadcrumb.js";
+import { type BreadcrumbData, type EuiBreadcrumbCustomEvent } from "@ilecy/ensemble-ui";
+import type { Components } from "@ilecy/ensemble-ui/dist/components";
+import { EuiBreadcrumb as EuiBreadcrumbElement, defineCustomElement as defineEuiBreadcrumb } from "@ilecy/ensemble-ui/dist/components/eui-breadcrumb.js";
 
 export type EuiBreadcrumbEvents = { onItemClick: EventName<EuiBreadcrumbCustomEvent<BreadcrumbData>> };
 

@@ -27,10 +27,15 @@ button {
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:where(:not([data-eui-scheme="light"], [data-eui-scheme="dark"])) {
     color: var(--color-neutral-50, #f9fafb);
     background-color: var(--color-neutral-900, #111827);
   }
+}
+
+:root:where([data-eui-scheme="dark"]) {
+  color: var(--color-neutral-50, #f9fafb);
+  background-color: var(--color-neutral-900, #111827);
 }
 
 
@@ -174,13 +179,22 @@ app-button {
 }
 
 @media (prefers-color-scheme: dark) {
-  body {
+  :where(:root:not([data-eui-scheme="light"], [data-eui-scheme="dark"])) body {
     background-color: var(--color-neutral-900);
     color: white;
 
     .home {
       box-shadow: 0px 1px 7px 7px #00000050;
     }
+  }
+}
+
+:where(:root[data-eui-scheme="dark"]) body {
+  background-color: var(--color-neutral-900);
+  color: white;
+
+  .home {
+    box-shadow: 0px 1px 7px 7px #00000050;
   }
 }
 
@@ -220,9 +234,13 @@ app-button {
 }
 
 @media (prefers-color-scheme: dark) {
-  .simulator .header {
+  :where(:root:not([data-eui-scheme="light"], [data-eui-scheme="dark"])) .simulator .header {
     border: 1px solid var(--color-neutral-600);
   }
+}
+
+:where(:root[data-eui-scheme="dark"]) .simulator .header {
+  border: 1px solid var(--color-neutral-600);
 }
 
 .simulator .header .user {
@@ -245,9 +263,13 @@ app-button {
 }
 
 @media (prefers-color-scheme: dark) {
-  .simulator .body {
+  :where(:root:not([data-eui-scheme="light"], [data-eui-scheme="dark"])) .simulator .body {
     border: 1px solid var(--color-neutral-600);
   }
+}
+
+:where(:root[data-eui-scheme="dark"]) .simulator .body {
+  border: 1px solid var(--color-neutral-600);
 }
 
 .simulator .body>span:nth-child(1) {

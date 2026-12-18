@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" data-eui-scheme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Ensemble UI | Component playground</title>
+  <link rel="stylesheet" href="/dist/ensemble-ui/ensemble-ui.css">
+  <link rel="stylesheet" href="/playground/styles.css">
+  <script type="module" src="/playground/app.mjs"></script>
+</head>
+<body>
+  <a class="pg-skip" href="#workspace">Skip to playground</a>
+  <header class="pg-header"><div><p class="pg-kicker">ENSEMBLE UI / DEVELOPER TOOLS</p><h1>Component playground</h1><p>Explore real EUI components and generate framework source.</p></div><div class="pg-theme"><label for="scheme">Theme</label><select id="scheme"><option>light</option><option>dark</option><option>system</option></select><label for="direction">Direction</label><select id="direction"><option>ltr</option><option>rtl</option></select></div></header>
+  <main id="workspace" class="pg-layout">
+    <aside class="pg-panel pg-picker"><h2>Components</h2><label for="search">Filter</label><input id="search" type="search" placeholder="Name or category"><label for="component">Select component</label><select id="component" size="12"></select><p id="count" class="pg-muted"></p></aside>
+    <section class="pg-workspace"><div class="pg-panel"><div class="pg-heading"><div><p id="tag" class="pg-kicker"></p><h2 id="title">Loading components…</h2></div><button id="reset" type="button">Reset example</button></div><p id="description"></p><p id="notes" class="pg-muted"></p><div id="preview" class="pg-preview" aria-label="Live component preview"></div><p id="status" role="status" class="pg-muted">Initializing EUI…</p><p id="error" role="alert" class="pg-error"></p></div>
+      <section class="pg-panel"><div class="pg-heading"><h2>Generated source</h2><button id="copy" type="button">Copy source</button></div><label for="framework">Framework</label><select id="framework"><option value="native">Native TypeScript</option><option value="react">React</option><option value="angular">Angular</option><option value="vue">Vue</option></select><p class="pg-muted">Source uses the current example configuration; uncontrolled interaction state is not exported.</p><pre id="source" tabindex="0"></pre></section>
+      <section class="pg-panel"><div class="pg-heading"><h2>Event log</h2><button id="clear-events" type="button">Clear</button></div><p class="pg-muted">Latest 50 events from the preview, including native click and bubbling EUI events.</p><ol id="events" aria-label="Event log"></ol></section>
+    </section>
+    <aside class="pg-inspector"><section class="pg-panel"><h2>Properties</h2><p class="pg-muted">Edit curated properties. Applying a change remounts the example; initialization ownership is preserved.</p><div id="properties"></div><details><summary>Other declared properties</summary><div id="readonly-props"></div></details></section><section class="pg-panel"><h2>Slot content</h2><div id="slots"></div></section><section class="pg-panel"><h2>Theme tokens</h2><label for="token">Registered token used by this component</label><select id="token"></select><label for="token-value">Override (hex, CSS length or number)</label><input id="token-value" placeholder="#6750A4"><div class="pg-actions"><button id="apply-token" type="button">Apply</button><button id="reset-tokens" type="button">Reset tokens</button></div><pre id="token-source" tabindex="0"></pre></section><section class="pg-panel"><h2>Public methods</h2><div id="methods"></div></section></aside>
+  </main>
+</body>
+</html>

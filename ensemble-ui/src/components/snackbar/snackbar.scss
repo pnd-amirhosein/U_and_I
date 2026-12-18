@@ -1,3 +1,5 @@
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
 eui-snackbar {
     width: 100%;
 
@@ -7,45 +9,45 @@ eui-snackbar {
         align-items: flex-end;
         flex-direction: row;
         padding: var(--space-xl) var(--space-2xl);
-        border-radius: var(--radius-lg);
+        border-radius: var(--eui-snackbar-radius, var(--radius-lg));
 
         &.snck--success {
-            color: var(--color-success-400);
-            background-color: var(--color-success-100);
+            color: var(--eui-snackbar-success-text, var(--eui-status-success-text, var(--color-success-500)));
+            background-color: var(--eui-snackbar-success-background, var(--eui-status-success-surface, var(--color-success-100)));
 
-            @media (prefers-color-scheme: dark) {
-                background-color: var(--color-success-400);
-                color: var(--color-success-100);
+            @include scheme.dark {
+                background-color: var(--eui-snackbar-success-background, var(--eui-status-success-surface, var(--color-success-400)));
+                color: var(--eui-snackbar-success-text, var(--eui-status-success-text, var(--color-neutral-50)));
             }
         }
 
         &.snck--info {
-            color: var(--color-info-400);
-            background-color: var(--color-info-100);
+            color: var(--eui-snackbar-info-text, var(--eui-status-info-text, var(--color-info-400)));
+            background-color: var(--eui-snackbar-info-background, var(--eui-status-info-surface, var(--color-info-100)));
 
-            @media (prefers-color-scheme: dark) {
-                background-color: var(--color-info-400);
-                color: var(--color-info-100);
+            @include scheme.dark {
+                background-color: var(--eui-snackbar-info-background, var(--eui-status-info-surface, var(--color-info-400)));
+                color: var(--eui-snackbar-info-text, var(--eui-status-info-text, var(--color-info-100)));
             }
         }
 
         &.snck--warning {
-            color: var(--color-warning-400);
-            background-color: var(--color-warning-100);
+            color: var(--eui-snackbar-warning-text, var(--eui-status-warning-text, var(--color-neutral-800)));
+            background-color: var(--eui-snackbar-warning-background, var(--eui-status-warning-surface, var(--color-warning-100)));
 
-            @media (prefers-color-scheme: dark) {
-                background-color: var(--color-warning-400);
-                color: var(--color-warning-100);
+            @include scheme.dark {
+                background-color: var(--eui-snackbar-warning-background, var(--eui-status-warning-surface, var(--color-warning-400)));
+                color: var(--eui-snackbar-warning-text, var(--eui-status-warning-text, var(--color-neutral-800)));
             }
         }
 
         &.snck--danger {
-            color: var(--color-danger-400);
-            background-color: var(--color-danger-100);
+            color: var(--eui-snackbar-danger-text, var(--eui-status-danger-text, var(--color-neutral-800)));
+            background-color: var(--eui-snackbar-danger-background, var(--eui-status-danger-surface, var(--color-danger-100)));
 
-            @media (prefers-color-scheme: dark) {
-                background-color: var(--color-danger-400);
-                color: var(--color-danger-100);
+            @include scheme.dark {
+                background-color: var(--eui-snackbar-danger-background, var(--eui-status-danger-surface, var(--color-danger-400)));
+                color: var(--eui-snackbar-danger-text, var(--eui-status-danger-text, var(--color-neutral-50)));
             }
         }
 
@@ -110,4 +112,19 @@ eui-snackbar {
             pointer-events: auto;
         }
     }
+}
+
+// Stable, noninteractive live regions; the visual panel can remain animated and inert.
+eui-snackbar > .snck-announcement {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    eui-snackbar .snck { transition: none; }
 }

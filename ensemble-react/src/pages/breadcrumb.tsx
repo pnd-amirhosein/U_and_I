@@ -1,4 +1,4 @@
-import { EuiBreadcrumb } from 'ensemble-ui/react'
+import { EuiBreadcrumb } from '@ilecy/ensemble-ui/react'
 
 type BreadcrumbData = {
   id: number

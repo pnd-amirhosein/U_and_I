@@ -1,26 +1,61 @@
-.brd {
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
+:where(eui-breadcrumb) {
+    min-width: 0;
+    max-width: 100%;
+}
+
+:where(eui-breadcrumb) > .brd {
     display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
     gap: var(--space-lg);
 
     .brd--item {
         display: flex;
         gap: var(--space-lg);
         padding: var(--space-sm);
-        border-radius: var(--radius-md);
+        border-radius: var(--eui-breadcrumb-radius, var(--radius-md));
         align-items: center;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+
+        .brd--title {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .icon { flex-shrink: 0; }
         justify-content: center;
 
         &:last-of-type {
-            color: var(--color-secondary-300);
+            color: var(--eui-breadcrumb-current-text, var(--eui-text-accent, var(--color-secondary-400)));
+            @include scheme.dark { color: var(--eui-breadcrumb-current-text, var(--eui-text-accent, var(--color-secondary-300))); }
         }
 
         &:hover {
             cursor: pointer;
-            background-color: var(--color-neutral-100);
+            background-color: var(--eui-breadcrumb-hover-background, var(--eui-surface-hover, var(--color-neutral-100)));
             
-            @media (prefers-color-scheme: dark) {
-                background-color: var(--color-neutral-600);
+            @include scheme.dark {
+                background-color: var(--eui-breadcrumb-hover-background, var(--eui-surface-hover, var(--color-neutral-600)));
             }
         }
     }
+}
+
+:where(eui-breadcrumb) > .brd:dir(rtl) .brd--item > .icon > eui-icon { scale: -1 1; }
+
+
+:where(eui-breadcrumb) .brd--item:focus-visible {
+    outline: none;
+    background-color: var(--eui-popup-hover-background, var(--color-secondary-300));
+    color: var(--eui-popup-hover-text, var(--color-neutral-800));
+}
+
+:where(eui-breadcrumb) > .brd .brd--item { min-inline-size: var(--space-3xl); min-block-size: var(--space-3xl); }
+
+@media (forced-colors: active) {
+    :where(eui-breadcrumb) .brd--item:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
 }

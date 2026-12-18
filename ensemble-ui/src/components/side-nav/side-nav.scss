@@ -1,19 +1,29 @@
+@use "../../../packages/core/theme/color-scheme" as scheme;
+@use "../../../packages/core/theme/popup" as popup;
+
 eui-side-nav {
+    --snv-rail-width: auto;
+    width: var(--snv-rail-width);
     padding: calc(var(--space-2xl)/2);
     position: relative;
     box-sizing: content-box;
 
     .snv {
-        background-color: var(--color-neutral-50);
-        color: var(--color-neutral-900);
+        background-color: var(--eui-side-nav-background, var(--eui-surface, var(--color-neutral-50)));
+        color: var(--eui-side-nav-text, var(--eui-text, var(--color-neutral-900)));
         display: flex;
         flex-direction: column;
         overflow: hidden;
+        --snv-available-width: 100vw;
+        --snv-expanded-width: 100%;
+        --snv-panel-edges: 0px;
         position: absolute;
         top: 0;
-        left: 0;
+        inset-inline-start: 0;
         height: 100%;
         width: 100%;
+        transition: width var(--transition-normal);
+        @include popup.scrollbar;
         z-index: 5;
         padding: var(--space-2xl);
         box-sizing: border-box;
@@ -24,36 +34,23 @@ eui-side-nav {
             align-items: flex-start;
             justify-content: space-between;
 
-            &.snv--ltr {
-                border-right: 1px solid var(--color-neutral-200);
-            }
-
-            &.snv--rtl {
-                border-left: 1px solid var(--color-neutral-200);
-            }
+            border-inline-end: 1px solid var(--eui-side-nav-border, var(--eui-border-subtle, var(--color-neutral-200)));
         }
 
         &.snv--compact {
             top: 50%;
             transform: translateY(-50%);
-            left: calc(var(--space-2xl)/2);
+            inset-inline-start: calc(var(--space-2xl)/2);
             height: fit-content;
+            max-height: 100%;
             align-items: flex-start;
             justify-content: center;
-            border-right: unset;
-            border: 1px solid var(--color-neutral-200);
-            border-radius: var(--radius-5xl);
+            border: 1px solid var(--eui-side-nav-border, var(--eui-border-subtle, var(--color-neutral-200)));
+            border-radius: var(--eui-side-nav-compact-radius, var(--radius-5xl));
         }
 
-        &.snv--rtl {
-            direction: rtl;
-            left: unset;
-            right: 0;
-
-            &.snv--compact {
-                right: calc(var(--space-2xl)/2);
-            }
-        }
+        &.snv--ltr { direction: ltr; }
+        &.snv--rtl { direction: rtl; }
 
         &.snv--start {
             justify-content: flex-start !important;
@@ -62,6 +59,8 @@ eui-side-nav {
         .snv--middle,
         .snv--top,
         .snv--bottom {
+            width: max(0px, calc(min(var(--snv-expanded-width), var(--snv-available-width)) - var(--snv-panel-edges)));
+            flex-shrink: 0;
 
             &>* {
                 display: flex;
@@ -74,7 +73,7 @@ eui-side-nav {
                 position: relative;
                 align-items: center;
                 padding: var(--space-sm) var(--space-lg);
-                border-radius: var(--radius-lg);
+                border-radius: var(--eui-side-nav-item-radius, var(--radius-lg));
                 gap: var(--space-2xl);
 
                 &:hover {
@@ -82,15 +81,23 @@ eui-side-nav {
                     cursor: pointer;
                 }
 
-                @media (prefers-color-scheme: dark) {
+                @include scheme.dark {
                     &:hover {
                         background-color: var(--color-neutral-700);
                     }
                 }
 
+                eui-icon {
+                    flex-shrink: 0;
+                }
+
                 .text {
-                    text-wrap-mode: nowrap;
+                    white-space: nowrap;
+                    min-width: 0;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
                     opacity: 0;
+                    transition: opacity var(--transition-fast);
                     font-size: var(--font-form-fontSize);
                     font-weight: var(--font-form-fontWeight);
                     font-family: inherit;
@@ -98,20 +105,44 @@ eui-side-nav {
             }
         }
 
-        &:hover {
-            width: 200px !important;
+        &:hover,
+        &:focus-within {
+            width: min(var(--snv-expanded-width, 100%), var(--snv-available-width));
+            min-width: min(100%, var(--snv-available-width));
+            max-width: var(--snv-available-width);
+            overflow-y: auto;
+            overflow-x: hidden;
 
-            .text {
-                opacity: 1 !important;
+            .snv--middle,
+            .snv--top,
+            .snv--bottom {
+                .item .text {
+                    opacity: 1;
+                }
             }
         }
 
-        @media (prefers-color-scheme: dark) {
-            border-color: var(--color-neutral-600) !important;
-            border-right-color: var(--color-neutral-600) !important;
-            border-left-color: var(--color-neutral-600) !important;
-            background-color: var(--color-neutral-900);
-            color: var(--color-neutral-50);
+        @include scheme.dark {
+            @include popup.dark-scrollbar;
+            border-color: var(--eui-side-nav-border, var(--eui-border-subtle, var(--color-neutral-600))) !important;
+            background-color: var(--eui-side-nav-background, var(--eui-surface, var(--color-neutral-900)));
+            color: var(--eui-side-nav-text, var(--eui-text, var(--color-neutral-50)));
         }
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    eui-side-nav .snv,
+    eui-side-nav .snv .item .text { transition: none; }
+}
+
+
+eui-side-nav .snv .item:focus-visible {
+    outline: none;
+    background-color: var(--eui-popup-hover-background, var(--color-secondary-300));
+    color: var(--eui-popup-hover-text, var(--color-neutral-800));
+}
+
+@media (forced-colors: active) {
+    eui-side-nav .snv .item:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
 }

@@ -3,7 +3,8 @@
 import { Holiday } from "../types";
 import { HolidayEventType } from "../types";
 import { fixedHolidays, jalaliHolidays } from "./holiday.data";
-import { convertJalaliToGregorian } from "./holiday.converters";
+import { persianHolidayIndex } from "./holiday.converters";
+import { civilDate, validCalendarMonth } from "./calendar.utils";
 
 export class HolidayService {
     static getHolidaysForMonth(
@@ -11,7 +12,7 @@ export class HolidayService {
         month: number,
         type: HolidayEventType = "none"
     ): Holiday[] {
-        if (type === "none") return [];
+        if (type === "none" || !validCalendarMonth(year, month)) return [];
 
         const result: Holiday[] = [];
 
@@ -23,16 +24,16 @@ export class HolidayService {
         }
 
         if (type === "persian" || type === "both") {
-            const converted = jalaliHolidays
-                .map(h => convertJalaliToGregorian(h, year))
-                .filter(h => h.gMonth === month)
-                .map(h => ({
-                    ...h,
-                    month: h.gMonth,
-                    day: h.gDay,
-                }));
-
-            result.push(...converted);
+            const lastDay = civilDate(year, month + 1, 0).getDate();
+            for (let day = 1; day <= lastDay; day++) {
+                const persian = persianHolidayIndex(civilDate(year, month, day));
+                if (!persian) continue;
+                for (const holiday of jalaliHolidays) {
+                    if (holiday.month === persian.month && holiday.day === persian.day) {
+                        result.push({ ...holiday, month, day });
+                    }
+                }
+            }
         }
 
         return result
@@ -44,6 +45,7 @@ export class HolidayService {
                         x.name === h.name
                     ) === i
             )
-            .sort((a, b) => a.day - b.day);
+            .sort((a, b) => a.day - b.day)
+            .map(holiday => ({ ...holiday }));
     }
 }

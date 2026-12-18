@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { EuiButton, EuiStepper } from 'ensemble-ui/react'
+import { EuiButton, EuiStepper } from '@ilecy/ensemble-ui/react'
 
 export default function StepperPage() {
   const steps = [

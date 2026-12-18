@@ -6,6 +6,15 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+<!-- Local licensed development font: never requested by default or on a remote host. -->
+  <script>
+    if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) && new URLSearchParams(location.search).get('euiDevFont') === '1') {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = '/eui-dev-fonts/font.css';
+      document.head.appendChild(link);
+    }
+  </script>
 </head>
 <body>
   <app-root></app-root>

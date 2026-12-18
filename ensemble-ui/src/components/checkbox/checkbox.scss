@@ -1,3 +1,5 @@
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
 input {
     visibility: hidden;
     user-select: none;
@@ -5,9 +7,9 @@ input {
 }
 
 .chk {
-    border: 1px solid var(--color-neutral-200);
-    border-radius: var(--radius-md);
-    background-color: var(--color-secondary-300);
+    border: 1px solid var(--eui-checkbox-border, var(--eui-border, var(--color-neutral-200)));
+    border-radius: var(--eui-checkbox-radius, var(--radius-md));
+    background-color: var(--eui-checkbox-selected-color, var(--eui-selection-accent, var(--color-secondary-300)));
     display: block;
     font-size: var(--font-form-fontSize);
     font-weight: var(--font-form-fontWeight);
@@ -17,35 +19,35 @@ input {
         transition: unset !important;
     }
 
-    @media (prefers-color-scheme: dark) {
-        border-color: var(--color-neutral-500);
+    @include scheme.shadow-dark {
+        border-color: var(--eui-checkbox-border, var(--eui-border, var(--color-neutral-500)));
     }
 
     svg {
         fill: var(--color-neutral-50) !important;
 
 
-        @media (prefers-color-scheme: dark) {
+        @include scheme.shadow-dark {
             fill: var(--color-neutral-900) !important;
         }
     }
 
     &:hover {
-        border-color: var(--color-secondary-300);
+        border-color: var(--eui-checkbox-selected-color, var(--eui-selection-accent, var(--color-secondary-300)));
     }
 
     &:focus-visible,
     &:focus {
         outline: none;
-        border-color: var(--color-primary-300);
+        border-color: var(--eui-checkbox-focus-color, var(--eui-focus-border, var(--color-primary-300)));
     }
 
     &:active {
         outline: none;
-        border-color: var(--color-primary-300);
+        border-color: var(--eui-checkbox-focus-color, var(--eui-focus-border, var(--color-primary-300)));
 
         svg {
-            fill: var(--color-primary-300) !important;
+            fill: var(--eui-checkbox-focus-color, var(--eui-focus-border, var(--color-primary-300))) !important;
         }
     }
 
@@ -72,7 +74,7 @@ input {
         &:hover {
             background-color: var(--color-secondary-50);
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.shadow-dark {
                 background-color: var(--color-secondary-500);
             }
         }
@@ -82,15 +84,47 @@ input {
         background-color: unset;
 
         svg {
-            fill: var(--color-secondary-300) !important;
+            fill: var(--eui-checkbox-selected-color, var(--eui-selection-accent, var(--color-secondary-300))) !important;
         }
 
         &:hover {
             background-color: var(--color-secondary-50);
 
-            @media (prefers-color-scheme: dark) {
+            @include scheme.shadow-dark {
                 background-color: var(--color-secondary-500);
             }
         }
     }
+}
+
+.chk[aria-disabled="true"] { opacity: .6; cursor: not-allowed; }
+.chk[aria-readonly="true"] { cursor: default; }
+
+.chk:focus-visible {
+    outline: none;
+    border-color: var(--eui-checkbox-focus-color, var(--eui-focus-border, var(--color-primary-300)));
+}
+
+// Reserve a target-sized host without scaling the three visual Checkbox sizes.
+:host {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: max(24px, var(--space-3xl));
+    min-block-size: max(24px, var(--space-3xl));
+}
+.chk { position: relative; }
+.chk::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    transform: translate(-50%, -50%);
+    inline-size: max(100%, 24px, var(--space-3xl));
+    block-size: max(100%, 24px, var(--space-3xl));
+}
+.chk:dir(rtl)::after { transform: translate(50%, -50%); }
+@media (forced-colors: active) {
+    .chk:focus-visible { border-color: Highlight; outline: 2px solid Highlight; outline-offset: 2px; }
+    .chk[aria-checked="true"], .chk[aria-checked="mixed"] { outline: 1px solid CanvasText; outline-offset: -1px; }
+    .chk[aria-checked="true"]:focus-visible, .chk[aria-checked="mixed"]:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
 }

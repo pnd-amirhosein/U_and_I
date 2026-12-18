@@ -1,4 +1,4 @@
-import { EuiDropdown } from 'ensemble-ui/react'
+import { EuiDropdown } from '@ilecy/ensemble-ui/react'
 import { fakeProduct } from './fakeData.const'
 
 export default function DropdownPage() {
@@ -57,6 +57,21 @@ export default function DropdownPage() {
 
         <EuiDropdown
           data={data}
+          displayField="title"
+          defaultValue="Red Nail Polish"
+          onItemSelected={onProductSelected}
+          styleValue="width: 25vw;"
+          placeholder="Search products..."
+        />
+      </span>
+     
+     
+      <span className="flex">
+        <h4 className="title">Compact - Default value</h4>
+
+        <EuiDropdown
+          data={data}
+          compact
           displayField="title"
           defaultValue="Red Nail Polish"
           onItemSelected={onProductSelected}
