@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.126
+
+- EUI-12.09.03D: adopt reviewed fourth-wave registry records, remove unused Angular-only services from React and Vue, and guard the Vue diagnostic exposed method. Advance only producer/local link version headers. Keep legacy glob/tar findings, lifecycle and rights reviews, and intermittent Angular Forms reset open; fresh locked installations and release acceptance remain pending.
+
 ## 0.0.125
 
 - Add isolated fourth-wave candidate verification and script-disabled locked installation evidence; retain major API validation and legacy blockers.

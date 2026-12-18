@@ -168,7 +168,7 @@ test('wave two preserves public producer dependencies and all existing overrides
   const pkg=read(join(root,project,'package.json')),next=proposedManifest(pkg,project,2);
   for(const key of ['scripts','peerDependencies','peerDependenciesMeta','exports','files','private'])assert.deepEqual(next[key],pkg[key]);
   for(const [name,value] of Object.entries(pkg.overrides??{}))assert.deepEqual(next.overrides[name],value);
-  assert.ok(!Object.keys(next.overrides??{}).some(n=>n==='tar'||n.startsWith('tar@')));
+  assert.ok(!Object.keys(next.overrides??{}).some(n=>!Object.hasOwn(pkg.overrides??{},n)&&(n==='tar'||n.startsWith('tar@'))));
   if(project==='ensemble-ui')assert.deepEqual(next.dependencies,pkg.dependencies);
   if(project.startsWith('ensemble-angular')){assert.equal(next.dependencies['@angular/core'],'20.3.34');assert.equal(next.devDependencies['@angular/build'],'20.3.43');assert.equal(next.devDependencies['@angular/compiler-cli'],'20.3.34');}
   if(project==='ensemble-vue')assert.equal(next.dependencies.vue,'3.5.42');
@@ -335,7 +335,7 @@ test('third wave changes only reviewed candidate fields and retains earlier pins
   const pkg=read(join(root,project,'package.json')),next=proposedManifest(pkg,project,3);
   for(const key of ['scripts','peerDependencies','peerDependenciesMeta','exports','files','private','engines'])assert.deepEqual(next[key],pkg[key]);
   for(const [name,value] of Object.entries(pkg.overrides??{}))assert.deepEqual(next.overrides[name],value);
-  assert.ok(!Object.keys(next.overrides??{}).some(n=>/^(tar|glob|css-what|minimatch@10)(@|$)/.test(n)));
+  assert.ok(!Object.keys(next.overrides??{}).some(n=>!Object.hasOwn(pkg.overrides??{},n)&&/^(tar|glob|css-what|minimatch@10)(@|$)/.test(n)));
   if(project==='ensemble-ui'){assert.equal(next.devDependencies.puppeteer,'26.2.0');assert.deepEqual(next.dependencies,pkg.dependencies);}
   if(project==='ensemble-react')assert.equal(next.dependencies['react-router'],'7.18.5');
   if(project==='ensemble-vue')assert.deepEqual(next,pkg);
@@ -448,15 +448,21 @@ test('fourth wave is a review-only major trial without legacy glob or tar overri
  assert.deepEqual(waveFourTargets['ensemble-vue'],{});
 });
 test('major refresh leaves legacy records intact and preserves all earlier gates',()=>{
- const original=read(join(root,'ensemble-angular/package-lock.json')),snapshot=structuredClone(original);
+ const original=read(join(root,'ensemble-angular/package-lock.json'));
+ // Explicit stale rows reproduce the pre-adoption seed independent of current locked versions.
+ for(const [path,version] of Object.entries({'node_modules/ignore-walk/node_modules/minimatch':'10.0.3','node_modules/node-gyp':'12.4.0','node_modules/css-what':'7.0.0'}))original.packages[path].version=version;
+ const snapshot=structuredClone(original);
  const {seed,removed}=refreshScopedSeed(original,'ensemble-angular',4);
  assert.deepEqual(original,snapshot);assert.ok(removed.some(r=>r.path==='node_modules/ignore-walk/node_modules/minimatch'));assert.ok(removed.some(r=>r.path==='node_modules/node-gyp'));assert.ok(removed.some(r=>r.path==='node_modules/css-what'));
  for(const name of ['glob','tar','minimatch','@angular/core','vite','postcss'])assert.deepEqual(seed.packages[`node_modules/${name}`],original.packages[`node_modules/${name}`]);
- const inv=inspectDependencies(root);assert.deepEqual(targetIssues(inv,3),[]);assert.ok(targetIssues(inv,4).some(f=>f.name==='minimatch'));
+ const inv=inspectDependencies(root);assert.deepEqual(targetIssues(inv,3),[]);assert.deepEqual(targetIssues(inv,4),[]);
+ const stale=structuredClone(inv);stale.projects.find(p=>p.project==='ensemble-angular').entries.find(e=>e.path==='node_modules/ignore-walk/node_modules/minimatch').version='10.0.3';assert.ok(targetIssues(stale,4).some(f=>f.name==='minimatch'));
  const broken=structuredClone(inv);broken.projects[0].entries.find(e=>e.name==='puppeteer').version='24.43.1';assert.ok(targetIssues(broken,4).some(f=>f.name==='puppeteer'));
 });
 test('node-gyp needs its own resolved tar 8 edge, not an unrelated tar record',t=>{
- const {dir,edit}=fixture(t);assert.equal(majorMigrationIssues(dir).length,2);
+ const {dir,edit}=fixture(t);assert.deepEqual(majorMigrationIssues(dir),[]);
+ for(const project of projects.filter(p=>p.startsWith('ensemble-angular')))edit(`${project}/package-lock.json`,l=>{l.packages['node_modules/node-gyp'].version='12.4.0';l.packages['node_modules/node-gyp'].dependencies.tar='^7.5.4';delete l.packages['node_modules/node-gyp/node_modules/tar'];});
+ assert.equal(majorMigrationIssues(dir).length,2);
  for(const project of projects.filter(p=>p.startsWith('ensemble-angular'))){edit(`${project}/package-lock.json`,l=>{
   const row=l.packages['node_modules/node-gyp'];row.version='13.2.0';row.dependencies.tar='^8.0.2';l.packages['node_modules/other/node_modules/tar']={version:'8.1.9'};
  });}
@@ -515,4 +521,16 @@ test('fourth wave retains earlier targets, verifies registry metadata, reuses Vu
 test('trial install is offline by default, cache-first online by explicit opt-in, and never enables scripts',()=>{
  for(const online of [false,true]){const args=trialInstallArgs('/local/npm-cli.js',online);for(const flag of ['--ignore-scripts','--install-links=false','--strict-peer-deps','--engine-strict=true','--legacy-peer-deps=false','--force=false','--prefer-offline=true',`--offline=${!online}`])assert.ok(args.includes(flag));assert.equal(args[1],'ci');assert.ok(!args.includes('install'));}
  assert.throws(()=>trialInstallArgs('npm'));
+});
+
+test('fourth-wave adopted checkpoint retains reviewed scoped targets, producer links and remaining blockers',()=>{
+ const inventory=inspectDependencies(root);
+ assert.equal(inventory.inventoryPassed,true);assert.deepEqual(targetIssues(inventory,4),[]);assert.deepEqual(majorMigrationIssues(root),[]);assert.deepEqual(linkedProducerIssues(root),[]);
+ assert.ok(inventory.findings.some(f=>f.kind==='advisory'&&f.name==='glob'&&f.version==='7.2.3'));
+ assert.ok(inventory.findings.some(f=>f.kind==='advisory'&&f.name==='tar'&&f.version==='7.5.24'));
+ assert.ok(inventory.findings.some(f=>f.kind==='lifecycle-review'));assert.equal(inventory.releaseReady,false);
+ for(const project of projects){
+  const pkg=read(join(root,project,'package.json'));
+  for(const key of ['glob','glob@7','tar','tar@7','minimatch'])assert.ok(!Object.hasOwn(pkg.overrides??{},key));
+ }
 });
