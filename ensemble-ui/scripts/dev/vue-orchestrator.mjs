@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -8,6 +9,8 @@ const VUE_ROOT = resolve('../ensemble-vue');
 
 await runMain('Vue development orchestration', async () => {
   log.title('Ensemble UI · Vue Dev', 'Build, link the live package, clear Vite caches, and launch the demo.');
+
+  if (!existsSync('../ensemble-vue')) { log.warn('Skipped: ensemble-vue is not checked out.'); return; }
 
   log.step('Building core and Vue wrapper');
   run('npm run build:core && npm run build:vue');

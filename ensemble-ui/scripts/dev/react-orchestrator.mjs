@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -8,6 +9,8 @@ const REACT_ROOT = resolve('../ensemble-react');
 
 await runMain('React development orchestration', async () => {
   log.title('Ensemble UI · React Dev', 'Build, link the live package, clear Vite caches, and launch the demo.');
+
+  if (!existsSync('../ensemble-react')) { log.warn('Skipped: ensemble-react is not checked out.'); return; }
 
   log.step('Building core and React wrapper');
   run('npm run build:core && npm run build:react');

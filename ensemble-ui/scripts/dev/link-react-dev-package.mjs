@@ -71,6 +71,8 @@ function verifyLink() {
 await runMain('React development package link', async () => {
   log.title('Ensemble UI · React Live Link');
 
+  if (!existsSync(REACT_ROOT)) { log.warn('Skipped: ensemble-react is not checked out.'); return; }
+
   log.step('Validating React demo and wrapper output');
   assertEnvironment();
 

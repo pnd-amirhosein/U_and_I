@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import postcss from 'postcss';
 import { root, component } from '../helpers/component-source.mjs';
@@ -63,6 +63,7 @@ test('Chips constrains the flex item itself, wraps whole preview pills, and rese
 });
 test('Each of the four showcase navigation lists is in case-insensitive alphabetical source order',()=>{
     for(const app of ['ensemble-angular','ensemble-angular-web','ensemble-react','ensemble-vue']){
+        if(!existsSync(join(root,'..',app)))continue;
         const angular=app.startsWith('ensemble-angular');
         const text=readFileSync(join(root,'..',app,angular?'src/app/app.html':'src/docs.ts'),'utf8');
         const labels=[...text.matchAll(angular?/<eui-button\b[^>]*>([^<]+)<\/eui-button>/g:/label: '([^']+)'/g)].map(m=>m[1].toLowerCase());

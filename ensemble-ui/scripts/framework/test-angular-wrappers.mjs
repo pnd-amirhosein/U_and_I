@@ -13,6 +13,7 @@ const app = resolve(root, '../ensemble-angular');
 const forms = process.argv.includes('--forms');
 const label = forms ? 'Angular Forms contracts' : 'Angular wrapper contracts';
 await runMain(label, async () => {
+  if (!existsSync(app)) { log.warn('Skipped: ensemble-angular is not checked out.'); return; }
   const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
   const report = await auditFrameworks(root);
   if (!report.exportTargets.passed) throw new Error(`Incomplete compiled distribution. Run npm run build first.\n${report.exportTargets.errors.join('\n')}`);

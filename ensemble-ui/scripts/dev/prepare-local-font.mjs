@@ -17,7 +17,7 @@ export function prepareLocalFont(producer) {
   assert.equal(sha(bytes), excludedDigest, 'Development font differs from the inventoried version');
   assert.match(css.toString('utf8'), /This set of fonts are used in this project under the license:\s*\S+/i, 'Add your actual vendor license notice');
   assert.match(css.toString('utf8'), /url\(["']?\.\/fonts\/YekanBakhNoEn-VF\.woff2["']?\)/, 'Use the relative ./fonts/ URL');
-  const targets = apps.map(app => join(producer,'..',app,'public'));
+  const targets = apps.filter(app => existsSync(join(producer,'..',app))).map(app => join(producer,'..',app,'public'));
   // Validate all destinations before copying. Do not follow links or overwrite existing differing bytes.
   const plans = targets.map(publicDir => {
     directory(resolve(publicDir,'..')); directory(publicDir);

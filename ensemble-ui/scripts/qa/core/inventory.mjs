@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import { sourceComponents } from '../../metadata/audit.mjs';
@@ -60,15 +60,16 @@ export function inspectInventory(root,{includeConsumers=true}={}) {
   for(const n of commandNames)if(!policy.commands[n])differences.push(`Unclassified diagnostic: ${n}`);
   for(const n of Object.keys(policy.commands))if(!commandNames.includes(n))differences.push(`Stale diagnostic: ${n}`);
   const commands=commandNames.map(name=>({name,...policy.commands[name]}));
-  const external=[];
+  const external=[], skippedConsumers=[];
   for(const app of includeConsumers?['ensemble-angular','ensemble-angular-web','ensemble-react','ensemble-vue']:[]){
+    if(!existsSync(resolve(root,'..',app))){skippedConsumers.push(app);continue;}
     const dir=resolve(root,'..',app,'src');
     try{
       const paths=readdirSync(dir,{recursive:true}).map(posix).filter(p=>/\.spec\.ts$|(?:^|\/)(?:react|vue)-contracts\.(?:tsx|ts|vue)$/.test(p)).sort();
       for(const path of paths)external.push({app,file:`src/${path}`,lexicalDeclarations:path.endsWith('.spec.ts')?syntax(path,readFileSync(join(dir,path),'utf8')).length:null});
     }catch(error){differences.push(`Consumer inventory unavailable: ${app}: ${error.code??error.message}`);}
   }
-  const expectedExternal=policy.external.slice().sort(), actualExternal=external.map(f=>`${f.app}/${f.file}`).sort();
+  const expectedExternal=policy.external.filter(p=>!skippedConsumers.some(app=>p.startsWith(app+'/'))).sort(), actualExternal=external.map(f=>`${f.app}/${f.file}`).sort();
   if(includeConsumers&&JSON.stringify(expectedExternal)!==JSON.stringify(actualExternal))differences.push('External fixture inventory differs from policy');
   const contracts=policy.contracts.map(c=>{
     for(const n of c.existing)if(!commandNames.includes(n))differences.push(`Unknown diagnostic ${n} for ${c.id}`);
@@ -96,5 +97,5 @@ export function inspectInventory(root,{includeConsumers=true}={}) {
   if(new Set(visualCases.map(c=>c.id)).size!==visualCases.length||visualCases.some(c=>c.scene.tags.some(t=>!tags.includes(t))||!c.scene.checks.length))differences.push('Invalid visual fixture inventory');
   if(new Set(a11yCases.map(c=>c.id)).size!==a11yCases.length||a11yCases.some(c=>c.scene.tags.some(t=>!tags.includes(t))||!c.checks.length||new Set(c.checks).size!==c.checks.length))differences.push('Invalid accessibility fixture inventory');
   const components=source.map(c=>({tag:c.tag,props:c.members.Prop.length,events:c.members.Event.length,methods:c.members.Method.length,slots:c.slots.length,registrationTarget:true,representativeNativeFixture:nativeTags.includes(c.tag),compiledFixturePlanned:compiledPlan.some(r=>r.tag===c.tag),compiledBehavior:'not-measured-by-this-audit'}));
-  return {schema:1,sourceVersion:pkg.version,freshnessVerified:false,consumerInventoryChecked:includeConsumers,passed:!differences.length,differences,method:'Read-only source inventory, explicit file/diagnostic classification and reviewed fixture scope. Lexical declarations are not executed test totals; no browser, code coverage or behavioral certification.',totals:{testFiles:tests.length,lexicalDeclarations:tests.reduce((n,t)=>n+t.lexicalDeclarations,0),layers:Object.fromEntries(allowedLayers.map(l=>[l,tests.filter(t=>t.layer===l).length])),diagnostics:commands.length,externalFixtures:external.length,components:components.length,compiledFixturesPlanned:compiledPlan.length,representativeNativeFixtures:nativeTags.length,withoutRepresentativeNativeFixture:tags.length-nativeTags.length},tests,commands,external,components,contracts,compiledPlan,e2ePlan,visualCases,a11yCases,performanceCases,consumerMatrix:profileIds.flatMap(profile=>consumerScenes.map(scene=>({profile,...scene})))};
+  return {schema:1,sourceVersion:pkg.version,freshnessVerified:false,skippedConsumers,consumerInventoryChecked:includeConsumers&&skippedConsumers.length===0,passed:!differences.length,differences,method:'Read-only source inventory, explicit file/diagnostic classification and reviewed fixture scope. Lexical declarations are not executed test totals; no browser, code coverage or behavioral certification.',totals:{testFiles:tests.length,lexicalDeclarations:tests.reduce((n,t)=>n+t.lexicalDeclarations,0),layers:Object.fromEntries(allowedLayers.map(l=>[l,tests.filter(t=>t.layer===l).length])),diagnostics:commands.length,externalFixtures:external.length,components:components.length,compiledFixturesPlanned:compiledPlan.length,representativeNativeFixtures:nativeTags.length,withoutRepresentativeNativeFixture:tags.length-nativeTags.length},tests,commands,external,components,contracts,compiledPlan,e2ePlan,visualCases,a11yCases,performanceCases,consumerMatrix:profileIds.flatMap(profile=>consumerScenes.map(scene=>({profile,...scene})))};
 }

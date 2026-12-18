@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
@@ -18,6 +18,7 @@ export function syncReleaseVersion(root = repo) {
         throw new Error('Producer manifest and lock version must match');
     const pending = [];
     for (const project of projects) {
+        if (!existsSync(join(root, project))) { console.log('Skipped absent showcase: ' + project); continue; }
         const path = join(root, project, 'package-lock.json');
         const consumerLock = read(path);
         const local = consumerLock.packages?.['../ensemble-ui'];

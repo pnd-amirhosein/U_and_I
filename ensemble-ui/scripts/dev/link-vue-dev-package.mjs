@@ -72,6 +72,8 @@ function verifyLink() {
 await runMain('Vue development package link', async () => {
   log.title('Ensemble UI · Vue Live Link');
 
+  if (!existsSync(VUE_ROOT)) { log.warn('Skipped: ensemble-vue is not checked out.'); return; }
+
   log.step('Validating Vue demo and wrapper output');
   assertEnvironment();
 

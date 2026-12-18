@@ -6,6 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { collectPackageFiles } from '../_shared/package-exports.mjs';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const app = resolve(root, '../ensemble-react');
+if (!existsSync(app)) { console.log('Skipped: ensemble-react is not checked out.'); process.exit(0); }
 let server, browser, page;
 try {
     const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));

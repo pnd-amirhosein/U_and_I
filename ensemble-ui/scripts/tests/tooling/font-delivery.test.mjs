@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { verifyFontDelivery } from '../../_shared/font-delivery.mjs';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const pkg = JSON.parse(readFileSync(new URL('../../../package.json', import.meta.url), 'utf8'));
 const name = 'Example[weight].woff2';
@@ -96,6 +96,7 @@ test('private showcase preparation rejects missing or changed source and never w
 test('local showcase loader is explicitly loopback and query gated; no default private font request',()=>{
   const repo=new URL('../../../../',import.meta.url);
   for(const path of ['ensemble-angular/src/index.html','ensemble-angular-web/src/index.html','ensemble-react/index.html','ensemble-vue/index.html']){
+    if(!existsSync(new URL(path.split('/')[0]+'/',repo)))continue;
     const html=readFileSync(new URL(path,repo),'utf8');
     assert.match(html,/\['localhost', '127\.0\.0\.1', '\[::1\]'\]\.includes\(location\.hostname\)/);
     assert.match(html,/get\('euiDevFont'\) === '1'/);

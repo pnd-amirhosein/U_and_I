@@ -21,7 +21,9 @@ try {
     if(coverage)opts.push('--experimental-test-coverage','--test-coverage-include=scripts/**/*.mjs','--test-coverage-exclude=scripts/tests/**','--test-coverage-exclude=scripts/qa/core/reporter.mjs');
     console.error(`RUN ${name}: ${files.length} registered files`);
     const result=spawnSync(process.execPath,[...opts,...files],{cwd:root,env:{...process.env,EUI_QA_TRACE_DIR:trace},encoding:'utf8',timeout:15*60*1000,maxBuffer:32*1024*1024,windowsHide:true});
-    const summary=inspectNodeResult(root,files,result,{coverage});
+    const summary=inspectNodeResult(root,files,result,{coverage,allowedWorkspaceSkips:inventory.skippedConsumers.length>0});
+    report.skippedConsumers=inventory.skippedConsumers;
+    report.fullWorkspaceChecked=inventory.skippedConsumers.length===0;
     report.suites.push({name,...summary});
     console.error(`${summary.passed?'PASS':'FAIL'} ${name}: ${JSON.stringify(summary.counts)} ${summary.errors.join('; ')}`);
   }

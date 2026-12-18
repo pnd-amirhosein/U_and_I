@@ -76,9 +76,10 @@ export function collectProvenance(root=ROOT,{upstream,pack=true}={}) {
   const sources=[];for(const folder of ['src','packages'])sources.push(...walk(root,join(root,folder),issues));
   const showcases=[];for(const name of appNames) {
     const app=join(dirname(root),name),files=[];
+    if (!lstatSync(app,{throwIfNoEntry:false})) { showcases.push({name,available:false,files}); continue; }
     for(const folder of ['src','public']){try{if(lstatSync(join(app,folder)).isDirectory())files.push(...walk(app,join(app,folder),issues));}catch(error){if(error.code!=='ENOENT')throw error;}}
     if(!files.length)issues.push(`Missing showcase source inventory: ${name}`);
-    showcases.push({name,files});
+    showcases.push({name,available:true,files});
   }
   let distribution=null;
   if(pack){const report=inspectPack(root,dryRunPack(root));issues.push(...report.issues);distribution={contentSha256:report.contentSha256,entryCount:report.entryCount,signals:inspectBundleSignals(root,report.files)};}

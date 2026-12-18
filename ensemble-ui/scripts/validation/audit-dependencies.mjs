@@ -1,6 +1,6 @@
 import { validPublicationIdentity } from '../_shared/publication-policy.mjs';
 import { createHash } from 'node:crypto';
-import { readFileSync, realpathSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -93,7 +93,8 @@ export function auditCommand(npmCli) {
 export function inspectDependencies(root=ROOT,{online=false,run=spawnSync,npmCli=process.env.npm_execpath,offline=/^(true|1)$/i.test(process.env.npm_config_offline??process.env.NPM_CONFIG_OFFLINE??'')}={}) {
   const policy=JSON.parse(readFileSync(join(root,'ensemble-ui/scripts/validation/dependency-policy.json'),'utf8'));
   if(policy.schema!==1 || !Array.isArray(policy.advisories) || !policy.advisories.length || policy.advisories.some(a=>!a.id || !a.name || !Array.isArray(a.ranges) || !a.ranges.length || a.ranges.some(r=>(!r.min&&!r.maxExclusive)||(r.min&&!versionParts(r.min))||(r.maxExclusive&&!versionParts(r.maxExclusive))))) throw Error('Unsupported or empty dependency policy');
-  const inventory=projects.map(project=>inspectProject(root,project,policy));
+  const skippedProjects=projects.slice(1).filter(project=>!existsSync(join(root,project)));
+  const inventory=projects.filter(project=>!skippedProjects.includes(project)).map(project=>inspectProject(root,project,policy));
   for(const row of inventory) {
     row.onlineAudit={status:'not-run'};
     if(online) {
@@ -111,7 +112,7 @@ export function inspectDependencies(root=ROOT,{online=false,run=spawnSync,npmCli
   const producerBlockers = producer.findings.filter(f => !allowed(f));
   const producerReleaseReady = Boolean(policy.producerRelease) && producer.issues.length === 0 &&
     producerBlockers.length === 0 && producer.onlineAudit.status === 'clean';
-  return {schema:1,producerReleaseReady,producerBlockers,sourceVersion:inventory[0].version,checkedAt:new Date().toISOString(),scope:'Five source lockfiles; selected public advisory matches, not an exhaustive offline vulnerability scan. Non-dev lock flags do not prove bundled-code reachability. Online npm audit is registry-dependent; no installed-code, signature or license certification.',inventoryPassed,releaseReady:inventoryPassed&&!findings.length&&inventory.every(r=>r.onlineAudit.status==='clean'),onlineRequested:online,findings,projects:inventory};
+  return {schema:1,producerReleaseReady,producerBlockers,sourceVersion:inventory[0].version,checkedAt:new Date().toISOString(),skippedProjects, fullWorkspaceChecked:skippedProjects.length===0,scope:'Checked available source lockfiles; selected public advisory matches, not an exhaustive offline vulnerability scan. Non-dev lock flags do not prove bundled-code reachability. Online npm audit is registry-dependent; no installed-code, signature or license certification.',inventoryPassed,releaseReady:skippedProjects.length===0&&inventoryPassed&&!findings.length&&inventory.every(r=>r.onlineAudit.status==='clean'),onlineRequested:online,findings,projects:inventory};
 }
 if(process.argv[1] && realpathSync(resolve(process.argv[1]))===realpathSync(fileURLToPath(import.meta.url))) {
   try {

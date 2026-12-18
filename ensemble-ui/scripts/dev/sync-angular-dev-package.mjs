@@ -9,6 +9,7 @@ const UI_ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const APP_ROOT = resolve(UI_ROOT, '../ensemble-angular');
 
 await runMain('Angular development package synchronization', async () => {
+  if (!existsSync(APP_ROOT)) { log.warn('Skipped: ensemble-angular is not checked out.'); return; }
   const pkg = JSON.parse(readFileSync(join(UI_ROOT, 'package.json'), 'utf8'));
   for (const entry of ['./angular', './angular/forms']) {
     const target = pkg.exports?.[entry]?.import;

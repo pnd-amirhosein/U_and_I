@@ -29,7 +29,7 @@ export function sourceFingerprint(root){
     for(const dir of ['src','packages','angular-build','scripts','docs'])paths.push(...walk(base,join(root,dir),skip));
     for(const name of readdirSync(root).filter(n=>n==='.npmrc'||n==='package.json'||n==='package-lock.json'||n==='stencil.config.ts'||n.endsWith('tsconfig.json')))paths.push(producer+name);
     for(const app of ['ensemble-angular','ensemble-angular-web','ensemble-react','ensemble-vue']){
-        const dir=join(base,app);for(const n of readdirSync(dir).filter(n=>['src','public','package.json','package-lock.json','angular.json','index.html','react-contracts.html','vue-contracts.html','.npmrc'].includes(n)||/^(vite\.config|karma\.conf|tsconfig)/.test(n)))paths.push(...walk(base,join(dir,n),isLocalDevelopmentFontPath));
+        const dir=join(base,app);if(!lstatSync(dir,{throwIfNoEntry:false}))continue;for(const n of readdirSync(dir).filter(n=>['src','public','package.json','package-lock.json','angular.json','index.html','react-contracts.html','vue-contracts.html','.npmrc'].includes(n)||/^(vite\.config|karma\.conf|tsconfig)/.test(n)))paths.push(...walk(base,join(dir,n),isLocalDevelopmentFontPath));
     }
     return fingerprint(base,paths);
 }

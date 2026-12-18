@@ -84,3 +84,20 @@ test('Hubot is required; optional Yekan source is allowed but unreviewed names f
     write(root, 'src/fonts/unknown.woff2', 'fixture only');
     assert.match(inspectBuildInputs(root, { platform: 'linux' }).issues.join('\n'), /Unapproved source font entry/);
 });
+
+
+test('version synchronization handles core alone or one checkout, but rejects a broken present checkout', async t => {
+    const { syncReleaseVersion } = await import('../../build/sync-release-version.mjs');
+    const root = scratch(t);
+    const manifest = { name: '@ilecy/ensemble-ui', version: '1.0.1' };
+    write(root, 'ensemble-ui/package.json', JSON.stringify(manifest));
+    write(root, 'ensemble-ui/package-lock.json', JSON.stringify({...manifest, packages: {'': manifest}}));
+    assert.equal(syncReleaseVersion(root), 0);
+    const consumer = {'../ensemble-ui': {...manifest, version:'1.0.0'}, 'node_modules/@ilecy/ensemble-ui': {link:true,resolved:'../ensemble-ui'}};
+    write(root,'ensemble-react/package-lock.json', JSON.stringify({packages:consumer}));
+    assert.equal(syncReleaseVersion(root), 1);
+    assert.equal(JSON.parse(readFileSync(join(root,'ensemble-react/package-lock.json'),'utf8')).packages['../ensemble-ui'].version,'1.0.1');
+    assert.equal(syncReleaseVersion(root), 0);
+    mkdirSync(join(root,'ensemble-vue'));
+    assert.throws(()=>syncReleaseVersion(root), /ENOENT/);
+});
